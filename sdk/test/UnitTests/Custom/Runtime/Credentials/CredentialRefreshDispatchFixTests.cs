@@ -178,7 +178,53 @@ namespace AWSSDK.UnitTests
                 "the outermost service exception with a code is the credential source's answer");
         }
 
+        /// <summary>
+        /// A provider's own non-recoverable classification must survive the wrapper its client adds, so that a
+        /// provider using those credentials as its source reaches the same verdict. Before the fix the verdict was
+        /// known only inside the provider that made it.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task ProviderClassification_SurvivesTheClientWrapper(bool useAsync)
+        {
+            var clock = new TestClock(T0);
+            var source = new ProviderClassifiedFailureCredentials(clock);
+
+            // The provider raises its own service exception type, classified non-recoverable by its override.
+            Exception raised = null;
+            try { await Get(source, useAsync); } catch (Exception e) { raised = e; }
+
+            Assert.IsInstanceOfType<AmazonServiceException>(raised,
+                "the provider's own exception type must still reach the caller unchanged");
+
+            // Wrapped as the STS client wraps a source failure, the base classifier must still see it.
+            var wrapped = new AmazonClientException("Error calling AssumeRole for role someRoleArn", raised);
+            Assert.IsTrue(CredentialRefreshPolicy.IsNonRecoverableError(wrapped),
+                "a provider's non-recoverable classification must survive the wrapper its client adds");
+        }
+
         // ------------------------------------------------------------------ doubles
+
+        /// <summary>
+        /// Stands in for a provider that classifies its own service exception as non-recoverable, as
+        /// CognitoAWSCredentials does for NotAuthorizedException and ResourceNotFoundException.
+        /// </summary>
+        private sealed class ProviderClassifiedFailureCredentials : RefreshingAWSCredentials
+        {
+            public ProviderClassifiedFailureCredentials(ITimeProvider clock) : base(clock) { }
+
+            protected override bool UsesManagedRefreshLifecycle => true;
+
+            protected override bool IsNonRecoverableError(Exception exception)
+                => exception is AmazonServiceException service && service.ErrorCode == "NotAuthorized";
+
+            protected override CredentialsRefreshState GenerateNewCredentials()
+                => throw new AmazonServiceException("Access to Identity is forbidden.") { ErrorCode = "NotAuthorized" };
+
+            protected override Task<CredentialsRefreshState> GenerateNewCredentialsAsync()
+                => Task.FromResult(GenerateNewCredentials());
+        }
 
         private sealed class LogCapture : IDisposable
         {

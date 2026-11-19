@@ -1618,12 +1618,17 @@ namespace Amazon.Runtime
         /// <see cref="AmazonNonRecoverableCredentialsException"/> with the same message and the same inner exception,
         /// so the error can be caught by that type. It derives from <see cref="AmazonClientException"/>, so handlers
         /// for the wrapper still catch it. Any other exception, including a service exception that a provider
-        /// classifies as non-recoverable, is returned unchanged.
+        /// classifies as non-recoverable, is returned unchanged, so that handlers for its own type keep working; it
+        /// is marked instead (see <see cref="CredentialRefreshPolicy.MarkNonRecoverable"/>) so that a provider which
+        /// uses these credentials as its source sees the classification through the wrapper its client adds.
         /// </summary>
         private static Exception AsNonRecoverableException(Exception e)
         {
             if (e.GetType() != typeof(AmazonClientException) || e.InnerException == null)
+            {
+                CredentialRefreshPolicy.MarkNonRecoverable(e);
                 return e;
+            }
             return new AmazonNonRecoverableCredentialsException(e.Message, e.InnerException);
         }
 

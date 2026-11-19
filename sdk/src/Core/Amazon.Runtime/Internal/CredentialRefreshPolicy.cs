@@ -92,6 +92,36 @@ namespace Amazon.Runtime.Internal
         internal const int MaxInnerExceptionDepth = 32;
 
         /// <summary>
+        /// Key under which <see cref="MarkNonRecoverable"/> records, in <see cref="Exception.Data"/>, that a provider
+        /// classified an exception as non-recoverable through its own
+        /// <c>RefreshingAWSCredentials.IsNonRecoverableError</c> override.
+        /// </summary>
+        private const string NonRecoverableMarkerKey = "Amazon.Runtime.NonRecoverableCredentialsError";
+
+        /// <summary>
+        /// Records on <paramref name="exception"/> that a provider classified it as non-recoverable, so that a
+        /// provider which uses those credentials as its source reaches the same verdict. The base classifier knows
+        /// only <see cref="AmazonNonRecoverableCredentialsException"/> and <see cref="NonRecoverableErrorCodes"/>, so
+        /// without this a provider-specific classification (for example Cognito's <c>NotAuthorizedException</c>) is
+        /// recoverable as soon as the provider's client wraps it. The exception's own type is left unchanged, so
+        /// handlers that catch it by type keep working.
+        /// </summary>
+        internal static void MarkNonRecoverable(Exception exception)
+        {
+            // Data is read/write on every exception the SDK raises, but a custom exception can override it to null.
+            var data = exception?.Data;
+            if (data == null || data.IsReadOnly)
+                return;
+            data[NonRecoverableMarkerKey] = true;
+        }
+
+        private static bool IsMarkedNonRecoverable(Exception exception)
+        {
+            var data = exception?.Data;
+            return data != null && data.Contains(NonRecoverableMarkerKey);
+        }
+
+        /// <summary>
         /// Walks <paramref name="exception"/> and the exceptions it wraps, breadth first, stopping after
         /// <see cref="MaxInnerExceptionDepth"/> exceptions. Every <see cref="AggregateException.InnerExceptions"/>
         /// entry is walked, not only <see cref="Exception.InnerException"/> (which is just the first of them), so a
@@ -148,7 +178,7 @@ namespace Amazon.Runtime.Internal
             // AggregateException) cannot swallow a failure the SDK has already classified.
             foreach (var current in EnumerateExceptions(exception))
             {
-                if (current is AmazonNonRecoverableCredentialsException)
+                if (current is AmazonNonRecoverableCredentialsException || IsMarkedNonRecoverable(current))
                     return true;
             }
 
