@@ -99,9 +99,12 @@ namespace AWSSDK.UnitTests
                 var creds = new TestCredentials(clock, usesLifecycle) { PreemptExpiryTime = TimeSpan.FromMinutes(15) };
                 var gen1 = await Get(creds, useAsync);
 
-                // The background refresh cannot take the refresh lock of a disposed provider. That failure is not a
-                // credential source failure and reaches the last-resort handler of the background refresh.
-                creds.Dispose();
+                // A failure before the background refresh takes the refresh lock. It is not a credential source failure
+                // and reaches the last-resort handler of the background refresh. In production this is a disposed
+                // refresh semaphore; an advisory call on a disposed provider no longer dispatches a background refresh
+                // at all, so the failure is injected here instead.
+                creds._backgroundRefreshStartingHookForTests =
+                    () => throw new ObjectDisposedException(nameof(SemaphoreSlim));
 
                 clock.Now = At(50); // inside the 15-minute background refresh window, before Expiration
                 Assert.AreSame(gen1, await Get(creds, useAsync));

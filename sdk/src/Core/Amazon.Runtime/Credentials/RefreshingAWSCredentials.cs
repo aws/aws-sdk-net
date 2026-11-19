@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -286,6 +286,9 @@ namespace Amazon.Runtime
         // refresh starts; the credentials are refreshed when a call finds them at Expiration. Cleared when new
         // credentials are cached and by ClearCredentials. Accessed through Volatile.
         private CredentialsRefreshState _backgroundRefreshDeferredState;
+
+        // Test seam; see its use in BackgroundCredentialsRefreshAsync. Never set in production.
+        internal Action _backgroundRefreshStartingHookForTests;
 
         // Number of times the refresh backoff has been applied, and the value it had when the cached credentials were
         // last logged as served during the backoff. Every call made while the backoff lasts returns the cached
@@ -974,6 +977,10 @@ namespace Amazon.Runtime
         /// </summary>
         private void TriggerBackgroundRefreshIfNeeded(CredentialsRefreshState state)
         {
+            // Nothing to refresh into once the provider is disposed, and the refresh semaphore is gone, so the task
+            // would only fail on it and log. StartProactiveRefresh makes the same check.
+            if (_disposed)
+                return;
             if (UsesManagedRefreshLifecycle)
             {
                 // Born at or inside the advisory window: a background refresh would be due immediately and, because
@@ -983,11 +990,13 @@ namespace Amazon.Runtime
                     return;
                 if (IsRefreshRateLimited())
                     return;
+                // A background refresh of these credentials already ended because the refresh needs the caller: they
+                // are refreshed when a call finds them at Expiration. Only for providers that opt in to the refresh
+                // lifecycle: the others keep the earlier behavior described below, where the next call inside the
+                // window starts another background refresh.
+                if (ReferenceEquals(state, Volatile.Read(ref _backgroundRefreshDeferredState)))
+                    return;
             }
-            // A background refresh of these credentials already ended because the refresh needs the caller: they are
-            // refreshed when a call finds them at Expiration.
-            if (ReferenceEquals(state, Volatile.Read(ref _backgroundRefreshDeferredState)))
-                return;
             // Providers that do not opt in to the refresh lifecycle keep the background refresh of earlier versions of
             // the SDK: it starts whenever their credentials are inside PreemptExpiryTime and no background refresh is
             // running, including for credentials fetched inside that window, and a failed one is started again by the
@@ -1082,6 +1091,9 @@ namespace Amazon.Runtime
             // non-recoverable error or as the refresh backoff, which the next on-demand call acts on.
             try
             {
+                // Test seam: lets a test drive the last-resort handler below, which only a failure outside the inner
+                // try reaches (in practice a disposed refresh semaphore). Never set in production.
+                _backgroundRefreshStartingHookForTests?.Invoke();
                 // Single-flight against the mandatory path: try_acquire and hold the semaphore around the
                 // ENTIRE source call. If a mandatory (or another) caller already holds it we skip -- they will
                 // produce credentials at least as fresh as ours, and a second concurrent fetch would mean
@@ -1097,8 +1109,19 @@ namespace Amazon.Runtime
                     // applied the backoff while this task was being scheduled. A cached error is left for the next
                     // on-demand caller to receive; this task does not contact the source again.
                     state = currentState;
+                    // Nothing cached any more: ClearCredentials ran while this task was being scheduled. There is
+                    // nothing to refresh, and the source must not be contacted on a background task with no caller.
+                    if (state == null)
+                        return;
                     var phase = ClassifyState(state);
                     if ((phase == RefreshPhase.Valid && !proactive) || GetLiveCachedError() != null || IsRefreshRateLimited())
+                        return;
+                    // Repeat the dispatch conditions from TriggerBackgroundRefreshIfNeeded. They were evaluated on a
+                    // lock-free read of the caller's state, and the state can have been replaced since: another
+                    // background refresh may have published new credentials or recorded a deferral in the meantime.
+                    if (UsesManagedRefreshLifecycle &&
+                        (ReferenceEquals(state, Volatile.Read(ref _backgroundRefreshDeferredState)) ||
+                         (state.AdvisoryUnreachable && !proactive)))
                         return;
 
                     var newState = await GenerateNewCredentialsInBackgroundAsync().ConfigureAwait(false);
@@ -1198,9 +1221,9 @@ namespace Amazon.Runtime
         // of its source credentials, and a derived provider can wrap the exceptions of its base class.
         private static CredentialRefreshDeferredException FindRefreshDeferral(Exception e)
         {
-            for (var depth = 0; e != null && depth < CredentialRefreshPolicy.MaxInnerExceptionDepth; depth++, e = e.InnerException)
+            foreach (var current in CredentialRefreshPolicy.EnumerateExceptions(e))
             {
-                if (e is CredentialRefreshDeferredException deferral)
+                if (current is CredentialRefreshDeferredException deferral)
                     return deferral;
             }
             return null;
@@ -1214,7 +1237,11 @@ namespace Amazon.Runtime
         {
             if (state == null)
                 return;
-            Volatile.Write(ref _backgroundRefreshDeferredState, state);
+            // Only providers that opt in to the refresh lifecycle record the deferral. For the others the class
+            // documentation promises the background refresh of earlier versions of the SDK, where the next call inside
+            // PreemptExpiryTime starts another one, so recording it here would stop a refresh they are promised.
+            if (UsesManagedRefreshLifecycle)
+                Volatile.Write(ref _backgroundRefreshDeferredState, state);
             _logger.InfoFormat(
                 "The background credential refresh stopped without refreshing the credentials: {0} " +
                 "The credentials will be refreshed when a request for credentials finds them expired, at {1}.",

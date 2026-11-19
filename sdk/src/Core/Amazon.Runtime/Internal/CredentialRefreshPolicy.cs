@@ -83,13 +83,47 @@ namespace Amazon.Runtime.Internal
             };
 
         /// <summary>
-        /// The maximum number of exceptions in an <see cref="Exception.InnerException"/> chain that
-        /// <see cref="IsNonRecoverableError"/> inspects. Credential providers wrap the source error only a few levels
-        /// deep (the STS client wraps the service error in an <see cref="AmazonClientException"/>, and each
-        /// assume-role hop over a source profile adds one more wrapper), so the bound only guards against a
-        /// pathological chain.
+        /// The maximum number of exceptions that <see cref="IsNonRecoverableError"/> inspects. Credential providers
+        /// wrap the source error only a few levels deep (the STS client wraps the service error in an
+        /// <see cref="AmazonClientException"/>, and each assume-role hop over a source profile adds one more wrapper),
+        /// so the bound only guards against a pathological chain. It counts exceptions rather than chain depth,
+        /// because <see cref="AggregateException"/> makes the walk a tree (see <see cref="EnumerateExceptions"/>).
         /// </summary>
-        internal const int MaxInnerExceptionDepth = 8;
+        internal const int MaxInnerExceptionDepth = 32;
+
+        /// <summary>
+        /// Walks <paramref name="exception"/> and the exceptions it wraps, breadth first, stopping after
+        /// <see cref="MaxInnerExceptionDepth"/> exceptions. Every <see cref="AggregateException.InnerExceptions"/>
+        /// entry is walked, not only <see cref="Exception.InnerException"/> (which is just the first of them), so a
+        /// failure recorded in a later slot of an aggregate is inspected too. Breadth first keeps the outermost
+        /// exceptions first, which is what the "first service exception with an error code decides" rule needs.
+        /// </summary>
+        internal static IEnumerable<Exception> EnumerateExceptions(Exception exception)
+        {
+            if (exception == null)
+                yield break;
+
+            var queue = new Queue<Exception>();
+            queue.Enqueue(exception);
+            for (var seen = 0; queue.Count > 0 && seen < MaxInnerExceptionDepth; seen++)
+            {
+                var current = queue.Dequeue();
+                yield return current;
+
+                if (current is AggregateException aggregate)
+                {
+                    foreach (var inner in aggregate.InnerExceptions)
+                    {
+                        if (inner != null)
+                            queue.Enqueue(inner);
+                    }
+                }
+                else if (current.InnerException != null)
+                {
+                    queue.Enqueue(current.InnerException);
+                }
+            }
+        }
 
         /// <summary>
         /// Returns true when <paramref name="exception"/>, or an exception in its inner-exception chain, means the
@@ -101,19 +135,25 @@ namespace Amazon.Runtime.Internal
         /// <para />
         /// The chain is walked because the STS client wraps the service error in an
         /// <see cref="AmazonClientException"/>, and wraps an error raised by the source credentials of an
-        /// assume-role provider the same way. The walk stops at the first service exception that carries an error code:
-        /// that exception is the credential source's own answer, and its inner exceptions only describe the
-        /// transport. Transport failures (for example <see cref="System.IO.IOException"/>, HttpRequestException or
-        /// WebException) and service errors with other codes (throttling, 5xx) are recoverable.
+        /// assume-role provider the same way. An <see cref="AmazonNonRecoverableCredentialsException"/> anywhere in
+        /// the walk decides, because the SDK raises that type only when it already knows the refresh cannot succeed.
+        /// Otherwise the walk stops at the first service exception that carries an error code: that exception is the
+        /// credential source's own answer, and its inner exceptions only describe the transport. Transport failures
+        /// (for example <see cref="System.IO.IOException"/>, HttpRequestException or WebException) and service errors
+        /// with other codes (throttling, 5xx) are recoverable.
         /// </summary>
         internal static bool IsNonRecoverableError(Exception exception)
         {
-            var current = exception;
-            for (var depth = 0; current != null && depth < MaxInnerExceptionDepth; depth++, current = current.InnerException)
+            // The explicit marker wins wherever it sits, so a coded recoverable wrapper (or a sibling in an
+            // AggregateException) cannot swallow a failure the SDK has already classified.
+            foreach (var current in EnumerateExceptions(exception))
             {
                 if (current is AmazonNonRecoverableCredentialsException)
                     return true;
+            }
 
+            foreach (var current in EnumerateExceptions(exception))
+            {
                 if (current is AmazonServiceException serviceException)
                 {
                     var code = (current as ICredentialRefreshErrorCode)?.EffectiveRefreshErrorCode;
@@ -146,8 +186,7 @@ namespace Amazon.Runtime.Internal
             if (IsNonRecoverableError(exception))
                 return true;
 
-            var current = exception;
-            for (var depth = 0; current != null && depth < MaxInnerExceptionDepth; depth++, current = current.InnerException)
+            foreach (var current in EnumerateExceptions(exception))
             {
                 if (current is AmazonServiceException serviceException && !string.IsNullOrEmpty(serviceException.ErrorCode))
                     return string.Equals(serviceException.ErrorCode, SigninValidationExceptionCode, StringComparison.Ordinal);
