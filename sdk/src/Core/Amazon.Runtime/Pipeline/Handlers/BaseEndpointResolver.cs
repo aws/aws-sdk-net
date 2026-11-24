@@ -149,7 +149,6 @@ namespace Amazon.Runtime.Internal
         }
 
         private static readonly string[] SupportedAuthSchemas = { "sigv4-s3express", "sigv4", "sigv4a" };
-        // internal (via InternalsVisibleTo) so unit tests can compare the typed and attributes-bag auth paths.
         internal static void SetAuthenticationAndHeaders(IRequest request, Endpoint endpoint)
         {
             if (endpoint.AuthSchemes != null)
@@ -249,7 +248,7 @@ namespace Amazon.Runtime.Internal
                     case "sigv4a":
                         request.SignatureVersion = SignatureVersion.SigV4a;
                         // The authentication region could be overriden in the auth resolver by the set in the
-                        // client config (and that must take precedence over the endpoint rules).
+                        // client config which must take precedence over the endpoint rules.
                         if (string.IsNullOrEmpty(request.AuthenticationRegion) && scheme.SigningRegionSet != null)
                         {
                             var authenticationRegion = string.Join(",", scheme.SigningRegionSet);

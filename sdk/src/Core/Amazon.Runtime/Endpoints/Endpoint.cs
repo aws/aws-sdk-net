@@ -15,6 +15,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using System.Threading;
 
 namespace Amazon.Runtime.Endpoints
 {
@@ -77,11 +78,14 @@ namespace Amazon.Runtime.Endpoints
         private IPropertyBag _attributes;
         private IReadOnlyList<AuthScheme> _authSchemes;
         private bool _authSchemesSynthesized;
-        private readonly object _synthesisLock = new object();
+
+        // Guards the one-time synthesis of Attributes["authSchemes"]. Created on first use so endpoints
+        // whose Attributes are never read allocate no lock.
+        private object _synthesisLock;
 
         /// <summary>
         /// Custom endpoint attributes. When typed <see cref="AuthSchemes"/> are set, reading this
-        /// builds (once) an "authSchemes" entry in the same shape the rules-based provider produces.
+        /// builds an "authSchemes" entry in the same shape the rules-based provider produces.
         /// </summary>
         public IPropertyBag Attributes
         {
@@ -95,17 +99,13 @@ namespace Amazon.Runtime.Endpoints
             }
             set
             {
-                lock (_synthesisLock)
-                {
-                    _attributes = value;
-                    _authSchemesSynthesized = false;
-                }
+                _attributes = value;
+                _authSchemesSynthesized = false;
             }
         }
 
         /// <summary>
         /// Internal fast-path accessor returning the raw attributes bag, or null when none was set.
-        /// Never synthesizes: Core's request path reads typed AuthSchemes directly.
         /// </summary>
         internal IPropertyBag RawAttributesOrNull => _attributes;
 
@@ -122,17 +122,14 @@ namespace Amazon.Runtime.Endpoints
             get => _authSchemes;
             set
             {
-                lock (_synthesisLock)
-                {
-                    _authSchemes = value;
-                    _authSchemesSynthesized = false;
-                }
+                _authSchemes = value;
+                _authSchemesSynthesized = false;
             }
         }
 
         private void SynthesizeAuthSchemes()
         {
-            lock (_synthesisLock)
+            lock (LazyInitializer.EnsureInitialized(ref _synthesisLock, () => new object()))
             {
                 if (_authSchemesSynthesized || _authSchemes == null)
                 {
@@ -155,8 +152,6 @@ namespace Amazon.Runtime.Endpoints
             }
         }
 
-        // Mirrors PropertyBag.FromJsonElement: arrays are List<object>, and absent keys stay absent
-        // so readers see null exactly as they would for JSON without that key.
         private static PropertyBag ToPropertyBag(AuthScheme scheme)
         {
             var bag = new PropertyBag();
