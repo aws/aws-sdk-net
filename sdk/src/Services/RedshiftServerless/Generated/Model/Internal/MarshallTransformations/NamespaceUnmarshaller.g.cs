@@ -109,6 +109,13 @@ namespace Amazon.RedshiftServerless.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("identityConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = IdentityConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.IdentityConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("kmsKeyId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

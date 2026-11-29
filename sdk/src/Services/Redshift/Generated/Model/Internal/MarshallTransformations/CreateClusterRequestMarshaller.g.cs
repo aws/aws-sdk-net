@@ -165,6 +165,43 @@ namespace Amazon.Redshift.Model.Internal.MarshallTransformations
                     }
                 }
             }
+            if (publicRequest.IsSetIdentityConfiguration())
+            {
+                if (publicRequest.IdentityConfiguration.IsSetIdentityFederation())
+                {
+                    if (publicRequest.IdentityConfiguration.IdentityFederation.IsSetInherited())
+                    {
+                        request.Parameters.Add("IdentityConfiguration" + ".IdentityFederation" + ".Inherited", StringUtils.FromBool(publicRequest.IdentityConfiguration.IdentityFederation.Inherited.Value));
+                    }
+                    if (publicRequest.IdentityConfiguration.IdentityFederation.IsSetMode())
+                    {
+                        request.Parameters.Add("IdentityConfiguration" + ".IdentityFederation" + ".Mode", StringUtils.FromString(publicRequest.IdentityConfiguration.IdentityFederation.Mode));
+                    }
+                }
+                if (publicRequest.IdentityConfiguration.IsSetSystemRolesFederation())
+                {
+                    if (publicRequest.IdentityConfiguration.SystemRolesFederation.IsSetInherited())
+                    {
+                        request.Parameters.Add("IdentityConfiguration" + ".SystemRolesFederation" + ".Inherited", StringUtils.FromBool(publicRequest.IdentityConfiguration.SystemRolesFederation.Inherited.Value));
+                    }
+                    if (publicRequest.IdentityConfiguration.SystemRolesFederation.IsSetRoles())
+                    {
+                        if (publicRequest.IdentityConfiguration.SystemRolesFederation.Roles.Count == 0)
+                        {
+                            request.Parameters.Add("IdentityConfiguration" + ".SystemRolesFederation" + ".Roles", "");
+                        }
+                        else
+                        {
+                            int index2 = 1;
+                            foreach (var item2 in publicRequest.IdentityConfiguration.SystemRolesFederation.Roles)
+                            {
+                                request.Parameters.Add("IdentityConfiguration" + ".SystemRolesFederation" + ".Roles" + ".SystemRoleName" + "." + index2, StringUtils.FromString(item2));
+                                index2++;
+                            }
+                        }
+                    }
+                }
+            }
             if (publicRequest.IsSetIpAddressType())
             {
                 request.Parameters.Add("IpAddressType", StringUtils.FromString(publicRequest.IpAddressType));

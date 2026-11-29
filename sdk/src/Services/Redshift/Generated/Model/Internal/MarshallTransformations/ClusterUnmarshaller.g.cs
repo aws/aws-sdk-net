@@ -327,6 +327,13 @@ namespace Amazon.Redshift.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("IdentityConfiguration", targetDepth))
+                    {
+                        var unmarshaller = IdentityConfigurationUnmarshaller.Instance;
+                        unmarshalledObject.IdentityConfiguration = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("IpAddressType", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

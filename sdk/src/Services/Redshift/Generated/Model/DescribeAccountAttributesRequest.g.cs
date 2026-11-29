@@ -30,8 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Redshift.Model
 {
     /// <summary>
-    /// Container for the parameters to the DescribeAccountAttributes operation. Returns a
-    /// list of attributes attached to an account
+    /// Container for the parameters to the DescribeAccountAttributes operation. Returns the
+    /// attributes and account-level settings of your Amazon Redshift account, grouped by
+    /// functional area.
     /// </summary>
     public partial class DescribeAccountAttributesRequest : AmazonRedshiftRequest
     {

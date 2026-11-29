@@ -487,6 +487,52 @@ namespace Amazon.Redshift
     }
 
     /// <summary>
+    /// Constants used for properties of type IdentityFederationValue.
+    /// </summary>
+    public class IdentityFederationValue : ConstantClass
+    {
+        /// <summary>
+        /// Constant DEFAULT for IdentityFederationValue
+        /// </summary>
+        public static readonly IdentityFederationValue DEFAULT = new IdentityFederationValue("DEFAULT");
+
+        /// <summary>
+        /// Constant FEDERATED for IdentityFederationValue
+        /// </summary>
+        public static readonly IdentityFederationValue FEDERATED = new IdentityFederationValue("FEDERATED");
+
+        /// <summary>
+        /// Constant FEDERATED_WITH_GROUPS for IdentityFederationValue
+        /// </summary>
+        public static readonly IdentityFederationValue FEDERATED_WITH_GROUPS = new IdentityFederationValue("FEDERATED_WITH_GROUPS");
+
+        /// <summary>
+        /// Constructs a custom IdentityFederationValue for a value not among the defined constants.
+        /// </summary>
+        public IdentityFederationValue(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IdentityFederationValue FindValue(string value)
+        {
+            return FindValue<IdentityFederationValue>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IdentityFederationValue(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ImpactRankingType.
     /// </summary>
     public class ImpactRankingType : ConstantClass

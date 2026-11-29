@@ -22,6 +22,52 @@ using Amazon.Runtime;
 namespace Amazon.RedshiftServerless
 {
     /// <summary>
+    /// Constants used for properties of type IdentityFederationMode.
+    /// </summary>
+    public class IdentityFederationMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant DEFAULT for IdentityFederationMode
+        /// </summary>
+        public static readonly IdentityFederationMode DEFAULT = new IdentityFederationMode("DEFAULT");
+
+        /// <summary>
+        /// Constant FEDERATED for IdentityFederationMode
+        /// </summary>
+        public static readonly IdentityFederationMode FEDERATED = new IdentityFederationMode("FEDERATED");
+
+        /// <summary>
+        /// Constant FEDERATED_WITH_GROUPS for IdentityFederationMode
+        /// </summary>
+        public static readonly IdentityFederationMode FEDERATED_WITH_GROUPS = new IdentityFederationMode("FEDERATED_WITH_GROUPS");
+
+        /// <summary>
+        /// Constructs a custom IdentityFederationMode for a value not among the defined constants.
+        /// </summary>
+        public IdentityFederationMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IdentityFederationMode FindValue(string value)
+        {
+            return FindValue<IdentityFederationMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IdentityFederationMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type LakehouseIdcRegistration.
     /// </summary>
     public class LakehouseIdcRegistration : ConstantClass
