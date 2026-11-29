@@ -97,6 +97,14 @@ namespace Amazon.CertificateManager.Internal
                     }
                     throw new AmazonClientException("ACME operations are only available in the aws and aws-us-gov partitions");
                 }
+                if (Equals(refs["ServiceType"], "ACM-INVENTORY"))
+                {
+                    if (Equals(refs["UseFIPS"], true))
+                    {
+                        return new Endpoint(Interpolate(@"https://acm-inventory-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                    }
+                    return new Endpoint(Interpolate(@"https://acm-inventory.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                }
                 if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
                 {
                     return new Endpoint(Interpolate(@"https://acm-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));

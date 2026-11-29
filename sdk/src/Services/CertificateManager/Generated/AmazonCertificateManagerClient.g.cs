@@ -1205,6 +1205,198 @@ namespace Amazon.CertificateManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+        /// organization. ACM applies the rules of its DeleteCertificate operation, including
+        /// when it cannot delete a certificate. For details, see DeleteCertificate in the AWS
+        /// Certificate Manager API Reference. The caller must be the organization's management
+        /// account or its delegated administrator, Certificate actions for organizations must
+        /// be on, and the call must be made in the organization's home Region. For every check
+        /// and error, see RenewMemberCertificate.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteMemberCertificate service method.</param>
+        /// <returns>The response from the DeleteMemberCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificate">REST API Reference for DeleteMemberCertificate Operation</seealso>
+        public virtual DeleteMemberCertificateResponse DeleteMemberCertificate(DeleteMemberCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteMemberCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteMemberCertificateResponse>(request, options);
+        }
+#else
+        internal virtual DeleteMemberCertificateResponse DeleteMemberCertificate(DeleteMemberCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteMemberCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteMemberCertificateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+        /// organization. ACM applies the rules of its DeleteCertificate operation, including
+        /// when it cannot delete a certificate. For details, see DeleteCertificate in the AWS
+        /// Certificate Manager API Reference. The caller must be the organization's management
+        /// account or its delegated administrator, Certificate actions for organizations must
+        /// be on, and the call must be made in the organization's home Region. For every check
+        /// and error, see RenewMemberCertificate.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteMemberCertificate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteMemberCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificate">REST API Reference for DeleteMemberCertificate Operation</seealso>
+        public virtual Task<DeleteMemberCertificateResponse> DeleteMemberCertificateAsync(DeleteMemberCertificateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteMemberCertificateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteMemberCertificateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a private certificate authority (CA) in a member account of the caller's organization.
+        /// AWS Private Certificate Authority (AWS Private CA) applies the rules of its DeleteCertificateAuthority
+        /// operation, including which CA states can be deleted and how long a deleted CA can
+        /// be restored. For details, see DeleteCertificateAuthority in the AWS Private CA API
+        /// Reference. The caller must be the organization's management account or its delegated
+        /// administrator, Certificate actions for organizations must be on, and the call must
+        /// be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteMemberCertificateAuthority service method.</param>
+        /// <returns>The response from the DeleteMemberCertificateAuthority service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificateAuthority">REST API Reference for DeleteMemberCertificateAuthority Operation</seealso>
+        public virtual DeleteMemberCertificateAuthorityResponse DeleteMemberCertificateAuthority(DeleteMemberCertificateAuthorityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteMemberCertificateAuthorityResponse>(request, options);
+        }
+#else
+        internal virtual DeleteMemberCertificateAuthorityResponse DeleteMemberCertificateAuthority(DeleteMemberCertificateAuthorityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteMemberCertificateAuthorityResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a private certificate authority (CA) in a member account of the caller's organization.
+        /// AWS Private Certificate Authority (AWS Private CA) applies the rules of its DeleteCertificateAuthority
+        /// operation, including which CA states can be deleted and how long a deleted CA can
+        /// be restored. For details, see DeleteCertificateAuthority in the AWS Private CA API
+        /// Reference. The caller must be the organization's management account or its delegated
+        /// administrator, Certificate actions for organizations must be on, and the call must
+        /// be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteMemberCertificateAuthority service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteMemberCertificateAuthority service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificateAuthority">REST API Reference for DeleteMemberCertificateAuthority Operation</seealso>
+        public virtual Task<DeleteMemberCertificateAuthorityResponse> DeleteMemberCertificateAuthorityAsync(DeleteMemberCertificateAuthorityRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteMemberCertificateAuthorityResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns detailed metadata about the specified ACME account, including its status,
         /// public key thumbprint, and associated external account binding.
         /// </summary>
@@ -2057,6 +2249,206 @@ namespace Amazon.CertificateManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the organization's configuration for Certificate inventory for organizations.
+        /// The certificate inventory is the set of certificates observed in the organization's
+        /// accounts. The configuration says which Regions and accounts are collected, how long
+        /// data is kept, and whether collection is on. It also shows how far setup has progressed,
+        /// the organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), and whether
+        /// Certificate actions for organizations are on. Certificate actions are the operations
+        /// that act on certificates and certificate authorities in the organization's member
+        /// accounts. The caller must be the organization's management account or its delegated
+        /// administrator. If the caller's account is not in an organization, or the caller is
+        /// neither of these accounts, the operation returns AccessDeniedException. The message
+        /// names the unmet condition. Before the first PutInventoryConfiguration call, the operation
+        /// returns ResourceNotFoundException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetInventoryConfiguration service method.</param>
+        /// <returns>The response from the GetInventoryConfiguration service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryConfiguration">REST API Reference for GetInventoryConfiguration Operation</seealso>
+        public virtual GetInventoryConfigurationResponse GetInventoryConfiguration(GetInventoryConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetInventoryConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetInventoryConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<GetInventoryConfigurationResponse>(request, options);
+        }
+#else
+        internal virtual GetInventoryConfigurationResponse GetInventoryConfiguration(GetInventoryConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetInventoryConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetInventoryConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<GetInventoryConfigurationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the organization's configuration for Certificate inventory for organizations.
+        /// The certificate inventory is the set of certificates observed in the organization's
+        /// accounts. The configuration says which Regions and accounts are collected, how long
+        /// data is kept, and whether collection is on. It also shows how far setup has progressed,
+        /// the organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), and whether
+        /// Certificate actions for organizations are on. Certificate actions are the operations
+        /// that act on certificates and certificate authorities in the organization's member
+        /// accounts. The caller must be the organization's management account or its delegated
+        /// administrator. If the caller's account is not in an organization, or the caller is
+        /// neither of these accounts, the operation returns AccessDeniedException. The message
+        /// names the unmet condition. Before the first PutInventoryConfiguration call, the operation
+        /// returns ResourceNotFoundException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetInventoryConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetInventoryConfiguration service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryConfiguration">REST API Reference for GetInventoryConfiguration Operation</seealso>
+        public virtual Task<GetInventoryConfigurationResponse> GetInventoryConfigurationAsync(GetInventoryConfigurationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetInventoryConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetInventoryConfigurationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetInventoryConfigurationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns certificate counts from Certificate inventory for organizations, broken down
+        /// by the requested aggregates. The certificate inventory is the set of certificates
+        /// observed in the organization's accounts. An aggregate groups the count by one property,
+        /// such as Region or key algorithm. Every aggregate except EXPIRY_WINDOW is ranked: it
+        /// lists groups largest first and omits empty groups. The counts are precomputed, so
+        /// the response and each aggregate result carry their own UpdatedAt, which can be earlier
+        /// than the request. For a count under any other filter, use SearchInventory, whose TotalCount
+        /// is computed at query time. Each aggregate is computed on its own, so one aggregate
+        /// can be FAILED while the others are COMPLETE. Before the first PutInventoryConfiguration
+        /// call, and while ProvisioningStatus is ENABLING, the counts might not be computed yet.
+        /// Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are
+        /// COMPLETE with an empty Groups list. EXPIRY_WINDOW is FAILED until the first daily
+        /// EXPIRY_WINDOW computation has run. While Status is DISABLED, retained data is served
+        /// until retention removes it. The caller must be the organization's management account
+        /// or its delegated administrator. If the caller's account is not in an organization,
+        /// or the caller is neither of these accounts, the operation returns AccessDeniedException.
+        /// The message names the unmet condition. GetInventoryInsights does not return ResourceNotFoundException.
+        /// Before the first PutInventoryConfiguration call, only the management account can call
+        /// it; a delegated administrator receives AccessDeniedException. A repeated aggregate
+        /// returns ValidationException. An entry that selects no aggregate, or more than one,
+        /// also returns ValidationException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetInventoryInsights service method.</param>
+        /// <returns>The response from the GetInventoryInsights service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryInsights">REST API Reference for GetInventoryInsights Operation</seealso>
+        public virtual GetInventoryInsightsResponse GetInventoryInsights(GetInventoryInsightsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetInventoryInsightsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetInventoryInsightsResponseUnmarshaller.Instance;
+
+            return Invoke<GetInventoryInsightsResponse>(request, options);
+        }
+#else
+        internal virtual GetInventoryInsightsResponse GetInventoryInsights(GetInventoryInsightsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetInventoryInsightsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetInventoryInsightsResponseUnmarshaller.Instance;
+
+            return Invoke<GetInventoryInsightsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns certificate counts from Certificate inventory for organizations, broken down
+        /// by the requested aggregates. The certificate inventory is the set of certificates
+        /// observed in the organization's accounts. An aggregate groups the count by one property,
+        /// such as Region or key algorithm. Every aggregate except EXPIRY_WINDOW is ranked: it
+        /// lists groups largest first and omits empty groups. The counts are precomputed, so
+        /// the response and each aggregate result carry their own UpdatedAt, which can be earlier
+        /// than the request. For a count under any other filter, use SearchInventory, whose TotalCount
+        /// is computed at query time. Each aggregate is computed on its own, so one aggregate
+        /// can be FAILED while the others are COMPLETE. Before the first PutInventoryConfiguration
+        /// call, and while ProvisioningStatus is ENABLING, the counts might not be computed yet.
+        /// Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are
+        /// COMPLETE with an empty Groups list. EXPIRY_WINDOW is FAILED until the first daily
+        /// EXPIRY_WINDOW computation has run. While Status is DISABLED, retained data is served
+        /// until retention removes it. The caller must be the organization's management account
+        /// or its delegated administrator. If the caller's account is not in an organization,
+        /// or the caller is neither of these accounts, the operation returns AccessDeniedException.
+        /// The message names the unmet condition. GetInventoryInsights does not return ResourceNotFoundException.
+        /// Before the first PutInventoryConfiguration call, only the management account can call
+        /// it; a delegated administrator receives AccessDeniedException. A repeated aggregate
+        /// returns ValidationException. An entry that selects no aggregate, or more than one,
+        /// also returns ValidationException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetInventoryInsights service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetInventoryInsights service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryInsights">REST API Reference for GetInventoryInsights Operation</seealso>
+        public virtual Task<GetInventoryInsightsResponse> GetInventoryInsightsAsync(GetInventoryInsightsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetInventoryInsightsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetInventoryInsightsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetInventoryInsightsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Imports a certificate into Certificate Manager (ACM) to use with services that are
         /// integrated with ACM. Note that <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html">integrated
         /// services</a> allow only certificate types and keys they support to be associated with
@@ -2861,6 +3253,328 @@ namespace Amazon.CertificateManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the open findings for one certificate. Returns one page of findings and the
+        /// total number of findings. A finding says that a certificate series has a problem you
+        /// can fix, and how severe it is. A series is the set of certificates that one AWS Certificate
+        /// Manager (ACM) certificate holds across renewals and reimports. A certificate's findings
+        /// are the open findings of every series in which it is a current certificate. A rule
+        /// that passes or does not apply produces no finding, so a certificate with no problems
+        /// returns an empty list. Findings are sorted by severity, highest first, and then by
+        /// RuleId in alphabetical order. Ties are broken in a fixed order that is unique to each
+        /// finding, so paging returns every finding at least once. A finding can change while
+        /// you page, for example when its severity rises. Then it is returned again, with its
+        /// new values, at the top of a later page. Its FindingId does not change, so you can
+        /// replace the copy you already have. To read the next page, repeat the request with
+        /// the NextToken from the previous response. Keep the same CertificateIdentifier and
+        /// Severity. A NextToken from a request with a different CertificateIdentifier or Severity
+        /// returns ValidationException. Every response also reports the certificate's HighestFindingSeverity.
+        /// It is NOT_EVALUATED until the certificate's findings have been evaluated. The caller
+        /// must be the organization's management account or its delegated administrator. If the
+        /// caller's account is not in an organization, or the caller is neither of these accounts,
+        /// the operation returns AccessDeniedException. The message names the unmet condition.
+        /// The operation returns ResourceNotFoundException in two cases, each with its own message:
+        /// - The inventory is not configured: no PutInventoryConfiguration call has run. - The
+        /// inventory has no certificate with the identifier. Do not match on the message to tell
+        /// the cases apart. GetInventoryConfiguration says whether the inventory is configured.
+        /// Before the first PutInventoryConfiguration call, only the management account can call
+        /// it; a delegated administrator receives AccessDeniedException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInventoryFindings service method.</param>
+        /// <returns>The response from the ListInventoryFindings service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryFindings">REST API Reference for ListInventoryFindings Operation</seealso>
+        public virtual ListInventoryFindingsResponse ListInventoryFindings(ListInventoryFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<ListInventoryFindingsResponse>(request, options);
+        }
+#else
+        internal virtual ListInventoryFindingsResponse ListInventoryFindings(ListInventoryFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<ListInventoryFindingsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the open findings for one certificate. Returns one page of findings and the
+        /// total number of findings. A finding says that a certificate series has a problem you
+        /// can fix, and how severe it is. A series is the set of certificates that one AWS Certificate
+        /// Manager (ACM) certificate holds across renewals and reimports. A certificate's findings
+        /// are the open findings of every series in which it is a current certificate. A rule
+        /// that passes or does not apply produces no finding, so a certificate with no problems
+        /// returns an empty list. Findings are sorted by severity, highest first, and then by
+        /// RuleId in alphabetical order. Ties are broken in a fixed order that is unique to each
+        /// finding, so paging returns every finding at least once. A finding can change while
+        /// you page, for example when its severity rises. Then it is returned again, with its
+        /// new values, at the top of a later page. Its FindingId does not change, so you can
+        /// replace the copy you already have. To read the next page, repeat the request with
+        /// the NextToken from the previous response. Keep the same CertificateIdentifier and
+        /// Severity. A NextToken from a request with a different CertificateIdentifier or Severity
+        /// returns ValidationException. Every response also reports the certificate's HighestFindingSeverity.
+        /// It is NOT_EVALUATED until the certificate's findings have been evaluated. The caller
+        /// must be the organization's management account or its delegated administrator. If the
+        /// caller's account is not in an organization, or the caller is neither of these accounts,
+        /// the operation returns AccessDeniedException. The message names the unmet condition.
+        /// The operation returns ResourceNotFoundException in two cases, each with its own message:
+        /// - The inventory is not configured: no PutInventoryConfiguration call has run. - The
+        /// inventory has no certificate with the identifier. Do not match on the message to tell
+        /// the cases apart. GetInventoryConfiguration says whether the inventory is configured.
+        /// Before the first PutInventoryConfiguration call, only the management account can call
+        /// it; a delegated administrator receives AccessDeniedException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInventoryFindings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListInventoryFindings service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryFindings">REST API Reference for ListInventoryFindings Operation</seealso>
+        public virtual Task<ListInventoryFindingsResponse> ListInventoryFindingsAsync(ListInventoryFindingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryFindingsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListInventoryFindingsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the resources that one certificate maps to: AWS Certificate Manager certificates,
+        /// AWS Private Certificate Authority (AWS Private CA) certificates, and AWS Private CA
+        /// certificate authorities. Returns one page of related resources and the total number
+        /// of related resources. Related resources are sorted by ResourceArn, in ascending order.
+        /// To read the next page, repeat the request with the NextToken from the previous response
+        /// and the same CertificateIdentifier. A NextToken from a request for a different certificate
+        /// returns ValidationException. The caller must be the organization's management account
+        /// or its delegated administrator. If the caller's account is not in an organization,
+        /// or the caller is neither of these accounts, the operation returns AccessDeniedException.
+        /// The message names the unmet condition. The operation returns ResourceNotFoundException
+        /// before the first PutInventoryConfiguration call. Until then, only the management account
+        /// can call it; a delegated administrator receives AccessDeniedException. It also returns
+        /// ResourceNotFoundException when the inventory has no certificate with the identifier.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInventoryRelatedResources service method.</param>
+        /// <returns>The response from the ListInventoryRelatedResources service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryRelatedResources">REST API Reference for ListInventoryRelatedResources Operation</seealso>
+        public virtual ListInventoryRelatedResourcesResponse ListInventoryRelatedResources(ListInventoryRelatedResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryRelatedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryRelatedResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<ListInventoryRelatedResourcesResponse>(request, options);
+        }
+#else
+        internal virtual ListInventoryRelatedResourcesResponse ListInventoryRelatedResources(ListInventoryRelatedResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryRelatedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryRelatedResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<ListInventoryRelatedResourcesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the resources that one certificate maps to: AWS Certificate Manager certificates,
+        /// AWS Private Certificate Authority (AWS Private CA) certificates, and AWS Private CA
+        /// certificate authorities. Returns one page of related resources and the total number
+        /// of related resources. Related resources are sorted by ResourceArn, in ascending order.
+        /// To read the next page, repeat the request with the NextToken from the previous response
+        /// and the same CertificateIdentifier. A NextToken from a request for a different certificate
+        /// returns ValidationException. The caller must be the organization's management account
+        /// or its delegated administrator. If the caller's account is not in an organization,
+        /// or the caller is neither of these accounts, the operation returns AccessDeniedException.
+        /// The message names the unmet condition. The operation returns ResourceNotFoundException
+        /// before the first PutInventoryConfiguration call. Until then, only the management account
+        /// can call it; a delegated administrator receives AccessDeniedException. It also returns
+        /// ResourceNotFoundException when the inventory has no certificate with the identifier.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInventoryRelatedResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListInventoryRelatedResources service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryRelatedResources">REST API Reference for ListInventoryRelatedResources Operation</seealso>
+        public virtual Task<ListInventoryRelatedResourcesResponse> ListInventoryRelatedResourcesAsync(ListInventoryRelatedResourcesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryRelatedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryRelatedResourcesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListInventoryRelatedResourcesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the places where one certificate was observed in use, such as load balancers
+        /// and Amazon CloudFront distributions. Returns one page of usages and the total number
+        /// of usages. Usages are sorted by target, in ascending order. To read the next page,
+        /// repeat the request with the NextToken from the previous response and the same CertificateIdentifier.
+        /// A NextToken from a request for a different certificate returns ValidationException.
+        /// The caller must be the organization's management account or its delegated administrator.
+        /// If the caller's account is not in an organization, or the caller is neither of these
+        /// accounts, the operation returns AccessDeniedException. The message names the unmet
+        /// condition. The operation returns ResourceNotFoundException before the first PutInventoryConfiguration
+        /// call. Until then, only the management account can call it; a delegated administrator
+        /// receives AccessDeniedException. It also returns ResourceNotFoundException when the
+        /// inventory has no certificate with the identifier.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInventoryUsages service method.</param>
+        /// <returns>The response from the ListInventoryUsages service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryUsages">REST API Reference for ListInventoryUsages Operation</seealso>
+        public virtual ListInventoryUsagesResponse ListInventoryUsages(ListInventoryUsagesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryUsagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryUsagesResponseUnmarshaller.Instance;
+
+            return Invoke<ListInventoryUsagesResponse>(request, options);
+        }
+#else
+        internal virtual ListInventoryUsagesResponse ListInventoryUsages(ListInventoryUsagesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryUsagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryUsagesResponseUnmarshaller.Instance;
+
+            return Invoke<ListInventoryUsagesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the places where one certificate was observed in use, such as load balancers
+        /// and Amazon CloudFront distributions. Returns one page of usages and the total number
+        /// of usages. Usages are sorted by target, in ascending order. To read the next page,
+        /// repeat the request with the NextToken from the previous response and the same CertificateIdentifier.
+        /// A NextToken from a request for a different certificate returns ValidationException.
+        /// The caller must be the organization's management account or its delegated administrator.
+        /// If the caller's account is not in an organization, or the caller is neither of these
+        /// accounts, the operation returns AccessDeniedException. The message names the unmet
+        /// condition. The operation returns ResourceNotFoundException before the first PutInventoryConfiguration
+        /// call. Until then, only the management account can call it; a delegated administrator
+        /// receives AccessDeniedException. It also returns ResourceNotFoundException when the
+        /// inventory has no certificate with the identifier.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInventoryUsages service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListInventoryUsages service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryUsages">REST API Reference for ListInventoryUsages Operation</seealso>
+        public virtual Task<ListInventoryUsagesResponse> ListInventoryUsagesAsync(ListInventoryUsagesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInventoryUsagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInventoryUsagesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListInventoryUsagesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the tags that have been applied to the ACM certificate. Use the certificate's
         /// Amazon Resource Name (ARN) to specify the certificate. To add a tag to an ACM certificate,
         /// use the <a>AddTagsToCertificate</a> action. To delete a tag, use the <a>RemoveTagsFromCertificate</a>
@@ -3111,6 +3825,192 @@ namespace Amazon.CertificateManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Sets the organization's configuration for Certificate inventory for organizations,
+        /// and returns it. The certificate inventory is the set of certificates observed in the
+        /// organization's accounts. The first call with Status ENABLED creates the configuration.
+        /// The Region of that call becomes the home Region, and later calls must be made there.
+        /// Setup in the organization's accounts continues after the call returns. To follow it,
+        /// read ProvisioningStatus with GetInventoryConfiguration. The caller must be the organization's
+        /// management account or its delegated administrator in AWS Organizations. Otherwise,
+        /// the operation returns AccessDeniedException. The first call starts the organization's
+        /// AWS Certificate Manager (ACM) plan (Essentials or Pro), so only the management account
+        /// can make it. A delegated administrator can make later calls as soon as it is registered.
+        /// The call does not require that AWS Organizations trusted access is on, that all features
+        /// are enabled in the organization, or that a delegated administrator is registered.
+        /// Setup requires them. If a requirement is not met, GetInventoryConfiguration shows
+        /// ProvisioningStatus FAILED, with a reason code and a message. The operation returns
+        /// ConflictException for these calls: - A first call with Status DISABLED. - A call from
+        /// a Region other than the home Region. - A call while a previous change is still being
+        /// set up, unless it repeats the stored configuration. DataRetentionDays is not kept
+        /// when you omit it. A call without it sets retention to 90 days, even if a different
+        /// value is stored. LifecycleManagement turns Certificate actions for organizations on
+        /// or off. Certificate actions are the operations that act on certificates and certificate
+        /// authorities in the organization's member accounts. Omit LifecycleManagement to keep
+        /// the stored value. The first call can turn certificate actions on, and no registered
+        /// delegated administrator is needed. Status DISABLED also turns certificate actions
+        /// off. Turning them on while Status is DISABLED returns ValidationException. To follow
+        /// setup in the member accounts, read LifecycleManagement.ProvisioningStatus with GetInventoryConfiguration.
+        /// ExpiryNotification sets certificate expiry notifications. Omit it to keep the stored
+        /// setting, or set Enabled to false to turn notifications off. With Enabled true, Channel
+        /// and TopicArn are required. The topic must be a standard (non-FIFO) Amazon SNS topic
+        /// in the management account and the home Region. It must also be in the partition of
+        /// the endpoint you call. Otherwise, the operation returns ValidationException. Each
+        /// save with Enabled true verifies the topic again after the call returns. To follow
+        /// it, read LastDeliveryStatus with GetInventoryConfiguration. A call that repeats the
+        /// stored configuration returns it, even while a previous change is still being set up.
+        /// To retry a failed setup, repeat the call with Status ENABLED after ProvisioningStatus
+        /// is FAILED. With ExpiryNotification Enabled true, a repeated call also verifies the
+        /// topic again. InventoryTier names the organization's ACM plan: Essentials or Pro. It
+        /// is optional. Omit it to keep the current plan. While the organization has no plan,
+        /// such as on the first call, a call with Status ENABLED must name one. Otherwise, it
+        /// returns ValidationException. With Status ENABLED, the named plan is the plan to subscribe
+        /// to. The first plan and a higher plan take effect immediately. A lower plan takes effect
+        /// at the end of the billing period. With Status DISABLED, InventoryTier is ignored.
+        /// Certificate actions turn off immediately. The plan ends at the end of the billing
+        /// period, and collection stays on until then. Repeating the DISABLED call before then
+        /// does not change the plan again. If the organization has no plan, a DISABLED call turns
+        /// collection off immediately. Until the plan ends, a Status ENABLED call that omits
+        /// InventoryTier leaves the end in place. To read the scheduled end, use InventoryTierConfiguration.ScheduledChange
+        /// in GetInventoryConfiguration. A call that names the ending plan returns ConflictException.
+        /// A call that names the other plan replaces the scheduled end with that plan. A scheduled
+        /// downgrade cannot be taken back either. While one is scheduled, a call that names the
+        /// plan in effect returns ConflictException. Only the management account can start, change,
+        /// or end the plan. A delegated administrator call that would do so returns AccessDeniedException.
+        /// A delegated administrator call succeeds when it omits InventoryTier or names the plan
+        /// last requested. While the plan is scheduled to end, there is no requested plan, so
+        /// a delegated administrator call that names any plan returns AccessDeniedException.
+        /// The response does not include the plan. Read InventoryTierConfiguration with GetInventoryConfiguration,
+        /// which can take a few seconds to show a change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutInventoryConfiguration service method.</param>
+        /// <returns>The response from the PutInventoryConfiguration service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/PutInventoryConfiguration">REST API Reference for PutInventoryConfiguration Operation</seealso>
+        public virtual PutInventoryConfigurationResponse PutInventoryConfiguration(PutInventoryConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutInventoryConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutInventoryConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<PutInventoryConfigurationResponse>(request, options);
+        }
+#else
+        internal virtual PutInventoryConfigurationResponse PutInventoryConfiguration(PutInventoryConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutInventoryConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutInventoryConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<PutInventoryConfigurationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Sets the organization's configuration for Certificate inventory for organizations,
+        /// and returns it. The certificate inventory is the set of certificates observed in the
+        /// organization's accounts. The first call with Status ENABLED creates the configuration.
+        /// The Region of that call becomes the home Region, and later calls must be made there.
+        /// Setup in the organization's accounts continues after the call returns. To follow it,
+        /// read ProvisioningStatus with GetInventoryConfiguration. The caller must be the organization's
+        /// management account or its delegated administrator in AWS Organizations. Otherwise,
+        /// the operation returns AccessDeniedException. The first call starts the organization's
+        /// AWS Certificate Manager (ACM) plan (Essentials or Pro), so only the management account
+        /// can make it. A delegated administrator can make later calls as soon as it is registered.
+        /// The call does not require that AWS Organizations trusted access is on, that all features
+        /// are enabled in the organization, or that a delegated administrator is registered.
+        /// Setup requires them. If a requirement is not met, GetInventoryConfiguration shows
+        /// ProvisioningStatus FAILED, with a reason code and a message. The operation returns
+        /// ConflictException for these calls: - A first call with Status DISABLED. - A call from
+        /// a Region other than the home Region. - A call while a previous change is still being
+        /// set up, unless it repeats the stored configuration. DataRetentionDays is not kept
+        /// when you omit it. A call without it sets retention to 90 days, even if a different
+        /// value is stored. LifecycleManagement turns Certificate actions for organizations on
+        /// or off. Certificate actions are the operations that act on certificates and certificate
+        /// authorities in the organization's member accounts. Omit LifecycleManagement to keep
+        /// the stored value. The first call can turn certificate actions on, and no registered
+        /// delegated administrator is needed. Status DISABLED also turns certificate actions
+        /// off. Turning them on while Status is DISABLED returns ValidationException. To follow
+        /// setup in the member accounts, read LifecycleManagement.ProvisioningStatus with GetInventoryConfiguration.
+        /// ExpiryNotification sets certificate expiry notifications. Omit it to keep the stored
+        /// setting, or set Enabled to false to turn notifications off. With Enabled true, Channel
+        /// and TopicArn are required. The topic must be a standard (non-FIFO) Amazon SNS topic
+        /// in the management account and the home Region. It must also be in the partition of
+        /// the endpoint you call. Otherwise, the operation returns ValidationException. Each
+        /// save with Enabled true verifies the topic again after the call returns. To follow
+        /// it, read LastDeliveryStatus with GetInventoryConfiguration. A call that repeats the
+        /// stored configuration returns it, even while a previous change is still being set up.
+        /// To retry a failed setup, repeat the call with Status ENABLED after ProvisioningStatus
+        /// is FAILED. With ExpiryNotification Enabled true, a repeated call also verifies the
+        /// topic again. InventoryTier names the organization's ACM plan: Essentials or Pro. It
+        /// is optional. Omit it to keep the current plan. While the organization has no plan,
+        /// such as on the first call, a call with Status ENABLED must name one. Otherwise, it
+        /// returns ValidationException. With Status ENABLED, the named plan is the plan to subscribe
+        /// to. The first plan and a higher plan take effect immediately. A lower plan takes effect
+        /// at the end of the billing period. With Status DISABLED, InventoryTier is ignored.
+        /// Certificate actions turn off immediately. The plan ends at the end of the billing
+        /// period, and collection stays on until then. Repeating the DISABLED call before then
+        /// does not change the plan again. If the organization has no plan, a DISABLED call turns
+        /// collection off immediately. Until the plan ends, a Status ENABLED call that omits
+        /// InventoryTier leaves the end in place. To read the scheduled end, use InventoryTierConfiguration.ScheduledChange
+        /// in GetInventoryConfiguration. A call that names the ending plan returns ConflictException.
+        /// A call that names the other plan replaces the scheduled end with that plan. A scheduled
+        /// downgrade cannot be taken back either. While one is scheduled, a call that names the
+        /// plan in effect returns ConflictException. Only the management account can start, change,
+        /// or end the plan. A delegated administrator call that would do so returns AccessDeniedException.
+        /// A delegated administrator call succeeds when it omits InventoryTier or names the plan
+        /// last requested. While the plan is scheduled to end, there is no requested plan, so
+        /// a delegated administrator call that names any plan returns AccessDeniedException.
+        /// The response does not include the plan. Read InventoryTierConfiguration with GetInventoryConfiguration,
+        /// which can take a few seconds to show a change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutInventoryConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutInventoryConfiguration service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/PutInventoryConfiguration">REST API Reference for PutInventoryConfiguration Operation</seealso>
+        public virtual Task<PutInventoryConfigurationResponse> PutInventoryConfigurationAsync(PutInventoryConfigurationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutInventoryConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutInventoryConfigurationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutInventoryConfigurationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Remove one or more tags from an ACM certificate. A tag consists of a key-value pair.
         /// If you do not specify the value portion of the tag when calling this function, the
         /// tag will be removed regardless of value. If you specify a value, the tag is removed
@@ -3307,6 +4207,154 @@ namespace Amazon.CertificateManager
             options.ResponseUnmarshaller = RenewCertificateResponseUnmarshaller.Instance;
 
             return InvokeAsync<RenewCertificateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+        /// organization. ACM applies the rules of its RenewCertificate operation, including which
+        /// certificates it can renew. For details, see RenewCertificate in the AWS Certificate
+        /// Manager API Reference. The caller must be the organization's management account or
+        /// its delegated administrator. The operation acts in the member account and Region that
+        /// the certificate ARN names. It returns AccessDeniedException in these cases, and, except
+        /// where noted, the message names the unmet condition: - The caller's account is not
+        /// in an organization, or the organization is not active in AWS Certificate Manager.
+        /// - The caller is neither the management account nor the delegated administrator. -
+        /// The certificate is in the caller's own account. Call the ACM operation in that account
+        /// instead. - The organization has no certificate inventory configuration. - Certificate
+        /// actions for organizations are turned off. Certificate actions are the operations that
+        /// act on certificates and certificate authorities in member accounts. Turn them on with
+        /// LifecycleManagement in PutInventoryConfiguration. - The certificate's Region is outside
+        /// the RegionalScope of the configuration. - The certificate's account is not an active
+        /// member of the organization, or is outside the AccountScope of the configuration. -
+        /// The Regions enabled for the certificate's account are not recorded yet. - AWS Certificate
+        /// Manager is not authorized to act in the certificate's account, because the account
+        /// is not in the organization or access setup there has not finished. If member operations
+        /// are not available in the Region you call, the operation returns AccessDeniedException
+        /// with the message Unauthorized, before any of the checks above. An ARN that is malformed,
+        /// does not name an ACM certificate, is in another partition, or names an unknown Region
+        /// also returns AccessDeniedException with the message Unauthorized. A call outside the
+        /// organization's home Region returns ResourceNotFoundException, and the message names
+        /// the home Region. A certificate ARN whose Region is not enabled for its account, or
+        /// where ACM is not available, returns ValidationException. A certificate ARN that is
+        /// too long for the operation to act on, even within the length limit of CertificateArn,
+        /// also returns ValidationException. Errors that ACM returns in the member account are
+        /// returned as these errors: - ResourceNotFoundException: ACM did not find the certificate.
+        /// - ConflictException: ACM reports a conflict, such as a certificate state that does
+        /// not allow the change. - ValidationException: ACM rejects the request, or reports that
+        /// a quota is reached. - ThrottlingException: ACM throttles the call. Any other error
+        /// returns InternalServerException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RenewMemberCertificate service method.</param>
+        /// <returns>The response from the RenewMemberCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RenewMemberCertificate">REST API Reference for RenewMemberCertificate Operation</seealso>
+        public virtual RenewMemberCertificateResponse RenewMemberCertificate(RenewMemberCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RenewMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RenewMemberCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<RenewMemberCertificateResponse>(request, options);
+        }
+#else
+        internal virtual RenewMemberCertificateResponse RenewMemberCertificate(RenewMemberCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RenewMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RenewMemberCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<RenewMemberCertificateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+        /// organization. ACM applies the rules of its RenewCertificate operation, including which
+        /// certificates it can renew. For details, see RenewCertificate in the AWS Certificate
+        /// Manager API Reference. The caller must be the organization's management account or
+        /// its delegated administrator. The operation acts in the member account and Region that
+        /// the certificate ARN names. It returns AccessDeniedException in these cases, and, except
+        /// where noted, the message names the unmet condition: - The caller's account is not
+        /// in an organization, or the organization is not active in AWS Certificate Manager.
+        /// - The caller is neither the management account nor the delegated administrator. -
+        /// The certificate is in the caller's own account. Call the ACM operation in that account
+        /// instead. - The organization has no certificate inventory configuration. - Certificate
+        /// actions for organizations are turned off. Certificate actions are the operations that
+        /// act on certificates and certificate authorities in member accounts. Turn them on with
+        /// LifecycleManagement in PutInventoryConfiguration. - The certificate's Region is outside
+        /// the RegionalScope of the configuration. - The certificate's account is not an active
+        /// member of the organization, or is outside the AccountScope of the configuration. -
+        /// The Regions enabled for the certificate's account are not recorded yet. - AWS Certificate
+        /// Manager is not authorized to act in the certificate's account, because the account
+        /// is not in the organization or access setup there has not finished. If member operations
+        /// are not available in the Region you call, the operation returns AccessDeniedException
+        /// with the message Unauthorized, before any of the checks above. An ARN that is malformed,
+        /// does not name an ACM certificate, is in another partition, or names an unknown Region
+        /// also returns AccessDeniedException with the message Unauthorized. A call outside the
+        /// organization's home Region returns ResourceNotFoundException, and the message names
+        /// the home Region. A certificate ARN whose Region is not enabled for its account, or
+        /// where ACM is not available, returns ValidationException. A certificate ARN that is
+        /// too long for the operation to act on, even within the length limit of CertificateArn,
+        /// also returns ValidationException. Errors that ACM returns in the member account are
+        /// returned as these errors: - ResourceNotFoundException: ACM did not find the certificate.
+        /// - ConflictException: ACM reports a conflict, such as a certificate state that does
+        /// not allow the change. - ValidationException: ACM rejects the request, or reports that
+        /// a quota is reached. - ThrottlingException: ACM throttles the call. Any other error
+        /// returns InternalServerException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RenewMemberCertificate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RenewMemberCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RenewMemberCertificate">REST API Reference for RenewMemberCertificate Operation</seealso>
+        public virtual Task<RenewMemberCertificateResponse> RenewMemberCertificateAsync(RenewMemberCertificateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RenewMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RenewMemberCertificateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<RenewMemberCertificateResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3660,6 +4708,102 @@ namespace Amazon.CertificateManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Restores a deleted private certificate authority (CA) in a member account of the caller's
+        /// organization. AWS Private Certificate Authority (AWS Private CA) applies the rules
+        /// of its RestoreCertificateAuthority operation, including which CAs can be restored
+        /// and until when. For details, see RestoreCertificateAuthority in the AWS Private CA
+        /// API Reference. The caller must be the organization's management account or its delegated
+        /// administrator, Certificate actions for organizations must be on, and the call must
+        /// be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RestoreMemberCertificateAuthority service method.</param>
+        /// <returns>The response from the RestoreMemberCertificateAuthority service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RestoreMemberCertificateAuthority">REST API Reference for RestoreMemberCertificateAuthority Operation</seealso>
+        public virtual RestoreMemberCertificateAuthorityResponse RestoreMemberCertificateAuthority(RestoreMemberCertificateAuthorityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RestoreMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RestoreMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return Invoke<RestoreMemberCertificateAuthorityResponse>(request, options);
+        }
+#else
+        internal virtual RestoreMemberCertificateAuthorityResponse RestoreMemberCertificateAuthority(RestoreMemberCertificateAuthorityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RestoreMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RestoreMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return Invoke<RestoreMemberCertificateAuthorityResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Restores a deleted private certificate authority (CA) in a member account of the caller's
+        /// organization. AWS Private Certificate Authority (AWS Private CA) applies the rules
+        /// of its RestoreCertificateAuthority operation, including which CAs can be restored
+        /// and until when. For details, see RestoreCertificateAuthority in the AWS Private CA
+        /// API Reference. The caller must be the organization's management account or its delegated
+        /// administrator, Certificate actions for organizations must be on, and the call must
+        /// be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RestoreMemberCertificateAuthority service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RestoreMemberCertificateAuthority service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RestoreMemberCertificateAuthority">REST API Reference for RestoreMemberCertificateAuthority Operation</seealso>
+        public virtual Task<RestoreMemberCertificateAuthorityResponse> RestoreMemberCertificateAuthorityAsync(RestoreMemberCertificateAuthorityRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RestoreMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RestoreMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return InvokeAsync<RestoreMemberCertificateAuthorityResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Revokes an ACME account, preventing it from requesting or revoking certificates. This
         /// operation is irreversible.
         /// </summary>
@@ -3942,6 +5086,198 @@ namespace Amazon.CertificateManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Revokes an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+        /// organization, and returns the ARN of the revoked certificate. ACM applies the rules
+        /// of its RevokeCertificate operation, including which certificates it can revoke. For
+        /// details, see RevokeCertificate in the AWS Certificate Manager API Reference. The caller
+        /// must be the organization's management account or its delegated administrator, Certificate
+        /// actions for organizations must be on, and the call must be made in the organization's
+        /// home Region. For every check and error, see RenewMemberCertificate.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RevokeMemberCertificate service method.</param>
+        /// <returns>The response from the RevokeMemberCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberCertificate">REST API Reference for RevokeMemberCertificate Operation</seealso>
+        public virtual RevokeMemberCertificateResponse RevokeMemberCertificate(RevokeMemberCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RevokeMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RevokeMemberCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<RevokeMemberCertificateResponse>(request, options);
+        }
+#else
+        internal virtual RevokeMemberCertificateResponse RevokeMemberCertificate(RevokeMemberCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RevokeMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RevokeMemberCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<RevokeMemberCertificateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Revokes an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+        /// organization, and returns the ARN of the revoked certificate. ACM applies the rules
+        /// of its RevokeCertificate operation, including which certificates it can revoke. For
+        /// details, see RevokeCertificate in the AWS Certificate Manager API Reference. The caller
+        /// must be the organization's management account or its delegated administrator, Certificate
+        /// actions for organizations must be on, and the call must be made in the organization's
+        /// home Region. For every check and error, see RenewMemberCertificate.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RevokeMemberCertificate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RevokeMemberCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberCertificate">REST API Reference for RevokeMemberCertificate Operation</seealso>
+        public virtual Task<RevokeMemberCertificateResponse> RevokeMemberCertificateAsync(RevokeMemberCertificateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RevokeMemberCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RevokeMemberCertificateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<RevokeMemberCertificateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Revokes a certificate that a private certificate authority (CA) in a member account
+        /// of the caller's organization issued. AWS Private Certificate Authority (AWS Private
+        /// CA) applies the rules of its RevokeCertificate operation, including which certificates
+        /// it can revoke. For details, see RevokeCertificate in the AWS Private CA API Reference.
+        /// The caller must be the organization's management account or its delegated administrator,
+        /// Certificate actions for organizations must be on, and the call must be made in the
+        /// organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RevokeMemberIssuedCertificate service method.</param>
+        /// <returns>The response from the RevokeMemberIssuedCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberIssuedCertificate">REST API Reference for RevokeMemberIssuedCertificate Operation</seealso>
+        public virtual RevokeMemberIssuedCertificateResponse RevokeMemberIssuedCertificate(RevokeMemberIssuedCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RevokeMemberIssuedCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RevokeMemberIssuedCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<RevokeMemberIssuedCertificateResponse>(request, options);
+        }
+#else
+        internal virtual RevokeMemberIssuedCertificateResponse RevokeMemberIssuedCertificate(RevokeMemberIssuedCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RevokeMemberIssuedCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RevokeMemberIssuedCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<RevokeMemberIssuedCertificateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Revokes a certificate that a private certificate authority (CA) in a member account
+        /// of the caller's organization issued. AWS Private Certificate Authority (AWS Private
+        /// CA) applies the rules of its RevokeCertificate operation, including which certificates
+        /// it can revoke. For details, see RevokeCertificate in the AWS Private CA API Reference.
+        /// The caller must be the organization's management account or its delegated administrator,
+        /// Certificate actions for organizations must be on, and the call must be made in the
+        /// organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RevokeMemberIssuedCertificate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RevokeMemberIssuedCertificate service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberIssuedCertificate">REST API Reference for RevokeMemberIssuedCertificate Operation</seealso>
+        public virtual Task<RevokeMemberIssuedCertificateResponse> RevokeMemberIssuedCertificateAsync(RevokeMemberIssuedCertificateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RevokeMemberIssuedCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RevokeMemberIssuedCertificateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<RevokeMemberIssuedCertificateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves a list of certificates matching search criteria. You can filter certificates
         /// by X.509 attributes and ACM specific properties like certificate status, type and
         /// renewal eligibility. This operation provides more flexible filtering than <a>ListCertificates</a>
@@ -4006,6 +5342,114 @@ namespace Amazon.CertificateManager
             options.ResponseUnmarshaller = SearchCertificatesResponseUnmarshaller.Instance;
 
             return InvokeAsync<SearchCertificatesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Searches Certificate inventory for organizations and returns one page of certificates,
+        /// with the number that match. The certificate inventory is the set of certificates observed
+        /// in the organization's accounts. Filter combines typed predicates with And, Or, and
+        /// Not. Omit it to search every certificate. These limits apply: - An And or Or list
+        /// holds 1 to 15 statements. - Statements nest at most 3 levels deep. Filter itself is
+        /// level 1, and each statement inside an And, Or, or Not is one level deeper. For example,
+        /// an And of Not statements that each hold a predicate is 3 levels deep. - A filter holds
+        /// at most 20 predicates in total. Results are sorted by NotAfter, latest first, unless
+        /// SortBy and SortOrder say otherwise. To read the next page, repeat the request with
+        /// the NextToken from the previous response. Keep the same Filter, SortBy, and SortOrder.
+        /// A NextToken from a search with a different Filter, SortBy, or SortOrder returns ValidationException.
+        /// The caller must be the organization's management account or its delegated administrator.
+        /// If the caller's account is not in an organization, or the caller is neither of these
+        /// accounts, the operation returns AccessDeniedException. The message names the unmet
+        /// condition. Before the first PutInventoryConfiguration call, the operation returns
+        /// ResourceNotFoundException. Until then, only the management account can call it; a
+        /// delegated administrator receives AccessDeniedException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchInventory service method.</param>
+        /// <returns>The response from the SearchInventory service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/SearchInventory">REST API Reference for SearchInventory Operation</seealso>
+        public virtual SearchInventoryResponse SearchInventory(SearchInventoryRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchInventoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchInventoryResponseUnmarshaller.Instance;
+
+            return Invoke<SearchInventoryResponse>(request, options);
+        }
+#else
+        internal virtual SearchInventoryResponse SearchInventory(SearchInventoryRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchInventoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchInventoryResponseUnmarshaller.Instance;
+
+            return Invoke<SearchInventoryResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Searches Certificate inventory for organizations and returns one page of certificates,
+        /// with the number that match. The certificate inventory is the set of certificates observed
+        /// in the organization's accounts. Filter combines typed predicates with And, Or, and
+        /// Not. Omit it to search every certificate. These limits apply: - An And or Or list
+        /// holds 1 to 15 statements. - Statements nest at most 3 levels deep. Filter itself is
+        /// level 1, and each statement inside an And, Or, or Not is one level deeper. For example,
+        /// an And of Not statements that each hold a predicate is 3 levels deep. - A filter holds
+        /// at most 20 predicates in total. Results are sorted by NotAfter, latest first, unless
+        /// SortBy and SortOrder say otherwise. To read the next page, repeat the request with
+        /// the NextToken from the previous response. Keep the same Filter, SortBy, and SortOrder.
+        /// A NextToken from a search with a different Filter, SortBy, or SortOrder returns ValidationException.
+        /// The caller must be the organization's management account or its delegated administrator.
+        /// If the caller's account is not in an organization, or the caller is neither of these
+        /// accounts, the operation returns AccessDeniedException. The message names the unmet
+        /// condition. Before the first PutInventoryConfiguration call, the operation returns
+        /// ResourceNotFoundException. Until then, only the management account can call it; a
+        /// delegated administrator receives AccessDeniedException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SearchInventory service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SearchInventory service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/SearchInventory">REST API Reference for SearchInventory Operation</seealso>
+        public virtual Task<SearchInventoryResponse> SearchInventoryAsync(SearchInventoryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SearchInventoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SearchInventoryResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SearchInventoryResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4438,6 +5882,266 @@ namespace Amazon.CertificateManager
             options.ResponseUnmarshaller = UpdateCertificateOptionsResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateCertificateOptionsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the status or the revocation configuration of a private certificate authority
+        /// (CA) in a member account of the caller's organization. AWS Private Certificate Authority
+        /// (AWS Private CA) applies the rules of its UpdateCertificateAuthority operation, including
+        /// which status changes and revocation settings it accepts. For details, see UpdateCertificateAuthority
+        /// in the AWS Private CA API Reference. A parameter you omit is not sent to AWS Private
+        /// CA, so that setting is unchanged. AWS Private CA writes CRLs to the Amazon S3 bucket
+        /// named by S3BucketName in its own CrlConfiguration, which you set with AWS Private
+        /// CA in the member account. The caller must be the organization's management account
+        /// or its delegated administrator. The operation acts in the member account and Region
+        /// that the certificate authority ARN names. It returns AccessDeniedException in these
+        /// cases, and, except where noted, the message names the unmet condition: - The caller's
+        /// account is not in an organization, or the organization is not active in AWS Certificate
+        /// Manager. - The caller is neither the management account nor the delegated administrator.
+        /// - The certificate authority is in the caller's own account. Call the AWS Private CA
+        /// operation in that account instead. - The organization has no certificate inventory
+        /// configuration. - Certificate actions for organizations are turned off. Certificate
+        /// actions are the operations that act on certificates and certificate authorities in
+        /// member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration.
+        /// - The certificate authority's Region is outside the RegionalScope of the configuration.
+        /// - The certificate authority's account is not an active member of the organization,
+        /// or is outside the AccountScope of the configuration. - The Regions enabled for the
+        /// certificate authority's account are not recorded yet. - AWS Certificate Manager is
+        /// not authorized to act in the certificate authority's account, because the account
+        /// is not in the organization or access setup there has not finished. If member operations
+        /// are not available in the Region you call, the operation returns AccessDeniedException
+        /// with the message Unauthorized, before any of the checks above. An ARN that is malformed,
+        /// does not name an AWS Private CA certificate authority, is in another partition, or
+        /// names an unknown Region also returns AccessDeniedException with the message Unauthorized.
+        /// A call outside the organization's home Region returns ResourceNotFoundException, and
+        /// the message names the home Region. A certificate authority ARN whose Region is not
+        /// enabled for its account, or where AWS Private CA is not available, returns ValidationException.
+        /// A certificate authority ARN that is too long for the operation to act on, even within
+        /// the length limit of CertificateAuthorityArn, also returns ValidationException. Errors
+        /// that AWS Private CA returns in the member account are returned as these errors: -
+        /// ResourceNotFoundException: AWS Private CA did not find the certificate authority.
+        /// - ConflictException: AWS Private CA reports a conflict, such as a certificate authority
+        /// state that does not allow the change. - ValidationException: AWS Private CA rejects
+        /// the request, or reports that a quota is reached. - ThrottlingException: AWS Private
+        /// CA throttles the call. Any other error returns InternalServerException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateMemberCertificateAuthority service method.</param>
+        /// <returns>The response from the UpdateMemberCertificateAuthority service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateAuthority">REST API Reference for UpdateMemberCertificateAuthority Operation</seealso>
+        public virtual UpdateMemberCertificateAuthorityResponse UpdateMemberCertificateAuthority(UpdateMemberCertificateAuthorityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateMemberCertificateAuthorityResponse>(request, options);
+        }
+#else
+        internal virtual UpdateMemberCertificateAuthorityResponse UpdateMemberCertificateAuthority(UpdateMemberCertificateAuthorityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateMemberCertificateAuthorityResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the status or the revocation configuration of a private certificate authority
+        /// (CA) in a member account of the caller's organization. AWS Private Certificate Authority
+        /// (AWS Private CA) applies the rules of its UpdateCertificateAuthority operation, including
+        /// which status changes and revocation settings it accepts. For details, see UpdateCertificateAuthority
+        /// in the AWS Private CA API Reference. A parameter you omit is not sent to AWS Private
+        /// CA, so that setting is unchanged. AWS Private CA writes CRLs to the Amazon S3 bucket
+        /// named by S3BucketName in its own CrlConfiguration, which you set with AWS Private
+        /// CA in the member account. The caller must be the organization's management account
+        /// or its delegated administrator. The operation acts in the member account and Region
+        /// that the certificate authority ARN names. It returns AccessDeniedException in these
+        /// cases, and, except where noted, the message names the unmet condition: - The caller's
+        /// account is not in an organization, or the organization is not active in AWS Certificate
+        /// Manager. - The caller is neither the management account nor the delegated administrator.
+        /// - The certificate authority is in the caller's own account. Call the AWS Private CA
+        /// operation in that account instead. - The organization has no certificate inventory
+        /// configuration. - Certificate actions for organizations are turned off. Certificate
+        /// actions are the operations that act on certificates and certificate authorities in
+        /// member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration.
+        /// - The certificate authority's Region is outside the RegionalScope of the configuration.
+        /// - The certificate authority's account is not an active member of the organization,
+        /// or is outside the AccountScope of the configuration. - The Regions enabled for the
+        /// certificate authority's account are not recorded yet. - AWS Certificate Manager is
+        /// not authorized to act in the certificate authority's account, because the account
+        /// is not in the organization or access setup there has not finished. If member operations
+        /// are not available in the Region you call, the operation returns AccessDeniedException
+        /// with the message Unauthorized, before any of the checks above. An ARN that is malformed,
+        /// does not name an AWS Private CA certificate authority, is in another partition, or
+        /// names an unknown Region also returns AccessDeniedException with the message Unauthorized.
+        /// A call outside the organization's home Region returns ResourceNotFoundException, and
+        /// the message names the home Region. A certificate authority ARN whose Region is not
+        /// enabled for its account, or where AWS Private CA is not available, returns ValidationException.
+        /// A certificate authority ARN that is too long for the operation to act on, even within
+        /// the length limit of CertificateAuthorityArn, also returns ValidationException. Errors
+        /// that AWS Private CA returns in the member account are returned as these errors: -
+        /// ResourceNotFoundException: AWS Private CA did not find the certificate authority.
+        /// - ConflictException: AWS Private CA reports a conflict, such as a certificate authority
+        /// state that does not allow the change. - ValidationException: AWS Private CA rejects
+        /// the request, or reports that a quota is reached. - ThrottlingException: AWS Private
+        /// CA throttles the call. Any other error returns InternalServerException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateMemberCertificateAuthority service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateMemberCertificateAuthority service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateAuthority">REST API Reference for UpdateMemberCertificateAuthority Operation</seealso>
+        public virtual Task<UpdateMemberCertificateAuthorityResponse> UpdateMemberCertificateAuthorityAsync(UpdateMemberCertificateAuthorityRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateMemberCertificateAuthorityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateMemberCertificateAuthorityResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateMemberCertificateAuthorityResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the options of an AWS Certificate Manager (ACM) certificate in a member account
+        /// of the caller's organization. ACM applies the rules of its UpdateCertificateOptions
+        /// operation, including which options can change after a certificate is created. For
+        /// details, see UpdateCertificateOptions in the AWS Certificate Manager API Reference.
+        /// An option you omit is not sent to ACM, so it is unchanged. A request that sets neither
+        /// Export nor ValidationMethod returns ValidationException. The caller must be the organization's
+        /// management account or its delegated administrator, Certificate actions for organizations
+        /// must be on, and the call must be made in the organization's home Region. For every
+        /// check and error, see RenewMemberCertificate.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateMemberCertificateOptions service method.</param>
+        /// <returns>The response from the UpdateMemberCertificateOptions service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateOptions">REST API Reference for UpdateMemberCertificateOptions Operation</seealso>
+        public virtual UpdateMemberCertificateOptionsResponse UpdateMemberCertificateOptions(UpdateMemberCertificateOptionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateMemberCertificateOptionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateMemberCertificateOptionsResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateMemberCertificateOptionsResponse>(request, options);
+        }
+#else
+        internal virtual UpdateMemberCertificateOptionsResponse UpdateMemberCertificateOptions(UpdateMemberCertificateOptionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateMemberCertificateOptionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateMemberCertificateOptionsResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateMemberCertificateOptionsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the options of an AWS Certificate Manager (ACM) certificate in a member account
+        /// of the caller's organization. ACM applies the rules of its UpdateCertificateOptions
+        /// operation, including which options can change after a certificate is created. For
+        /// details, see UpdateCertificateOptions in the AWS Certificate Manager API Reference.
+        /// An option you omit is not sent to ACM, so it is unchanged. A request that sets neither
+        /// Export nor ValidationMethod returns ValidationException. The caller must be the organization's
+        /// management account or its delegated administrator, Certificate actions for organizations
+        /// must be on, and the call must be made in the organization's home Region. For every
+        /// check and error, see RenewMemberCertificate.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateMemberCertificateOptions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateMemberCertificateOptions service method, as returned by CertificateManager.</returns>
+        /// <exception cref="Amazon.CertificateManager.Model.AccessDeniedException">
+        /// You do not have access required to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ConflictException">
+        /// You are trying to update a resource or configuration that is already being created
+        /// or updated. Wait for the previous operation to finish and try again.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ResourceNotFoundException">
+        /// The specified certificate cannot be found in the caller's account or the caller's
+        /// account cannot be found.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ThrottlingException">
+        /// The request was denied because it exceeded a quota.
+        /// </exception>
+        /// <exception cref="Amazon.CertificateManager.Model.ValidationException">
+        /// The supplied input failed to satisfy constraints of an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateOptions">REST API Reference for UpdateMemberCertificateOptions Operation</seealso>
+        public virtual Task<UpdateMemberCertificateOptionsResponse> UpdateMemberCertificateOptionsAsync(UpdateMemberCertificateOptionsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateMemberCertificateOptionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateMemberCertificateOptionsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateMemberCertificateOptionsResponse>(request, options, cancellationToken);
         }
 
         /// <summary>

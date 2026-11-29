@@ -69,9 +69,33 @@ namespace Amazon.CertificateManager.Model
         IListCertificatesPaginator ListCertificates(ListCertificatesRequest request);
 
         /// <summary>
+        /// Paginator for ListInventoryFindings operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListInventoryFindingsPaginator ListInventoryFindings(ListInventoryFindingsRequest request);
+
+        /// <summary>
+        /// Paginator for ListInventoryRelatedResources operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListInventoryRelatedResourcesPaginator ListInventoryRelatedResources(ListInventoryRelatedResourcesRequest request);
+
+        /// <summary>
+        /// Paginator for ListInventoryUsages operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListInventoryUsagesPaginator ListInventoryUsages(ListInventoryUsagesRequest request);
+
+        /// <summary>
         /// Paginator for SearchCertificates operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         ISearchCertificatesPaginator SearchCertificates(SearchCertificatesRequest request);
+
+        /// <summary>
+        /// Paginator for SearchInventory operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        ISearchInventoryPaginator SearchInventory(SearchInventoryRequest request);
     }
 }

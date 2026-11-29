@@ -67,6 +67,23 @@
     <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.DeleteMemberCertificateRequest.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest.PermanentDeletionTimeInDays</property>
+    <min>7</min>
+    <max>30</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.DescribeAcmeAccountRequest.AcmeEndpointArn</property>
     <min>1</min>
     <max>200</max>
@@ -255,6 +272,54 @@
     <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryFindingsRequest.CertificateIdentifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryFindingsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryFindingsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest.CertificateIdentifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryUsagesRequest.CertificateIdentifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryUsagesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.ListInventoryUsagesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.ListTagsForCertificateRequest.CertificateArn</property>
     <min>20</min>
     <max>2048</max>
@@ -273,6 +338,11 @@
     <pattern>^\w+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PutInventoryConfigurationRequest.DataRetentionDays</property>
+    <min>90</min>
+    <max>365</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.RemoveTagsFromCertificateRequest.CertificateArn</property>
     <min>20</min>
     <max>2048</max>
@@ -280,6 +350,12 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.RenewCertificateRequest.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.RenewMemberCertificateRequest.CertificateArn</property>
     <min>20</min>
     <max>2048</max>
     <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
@@ -327,6 +403,12 @@
     <pattern>^(\*\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.RevokeAcmeAccountRequest.AcmeEndpointArn</property>
     <min>1</min>
     <max>200</max>
@@ -351,6 +433,29 @@
     <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.RevokeMemberCertificateRequest.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.RevokeMemberCertificateResponse.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest.CertificateSerial</property>
+    <min>0</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.SearchCertificatesRequest.MaxResults</property>
     <min>1</min>
     <max>500</max>
@@ -366,6 +471,16 @@
     <min>1</min>
     <max>10000</max>
     <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.SearchInventoryRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.SearchInventoryRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.TagResourceRequest.ResourceArn</property>
@@ -398,6 +513,24 @@
     <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmCertificateArnPredicate.Value</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.AcmCertificateMetadata.AcmeAccountId</property>
     <min>36</min>
     <max>36</max>
@@ -418,6 +551,37 @@
     <min>20</min>
     <max>2048</max>
     <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmMetadataCertificate.AcmeAccountId</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmMetadataCertificate.AcmeEndpointArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]{12}:acme-endpoint/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmMetadataCertificate.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmMetadataCertificate.DomainName</property>
+    <min>1</min>
+    <max>253</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmMetadataCertificate.InUseByCount</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AcmMetadataCertificate.Serial</property>
+    <min>0</min>
+    <max>128</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.AcmeAccount.AcmeExternalAccountBindingArn</property>
@@ -516,6 +680,22 @@
     <pattern>^arn:aws[a-z-]*:iam::[0-9]{12}:role/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AgentAutomationDetail.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]{12}:certificate/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AgentDiscoveryDetail.Port</property>
+    <min>1</min>
+    <max>65535</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.AgentDiscoveryDetail.ServerName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.CertificateDetail.AcmeAccountId</property>
     <min>36</min>
     <max>36</max>
@@ -591,6 +771,11 @@
     <pattern>^Z[A-Z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.DomainPredicate.Value</property>
+    <min>1</min>
+    <max>253</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.DomainValidation.DomainName</property>
     <min>1</min>
     <max>253</max>
@@ -635,6 +820,208 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CertificateManager.Model.FindingCounts.Critical</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.FindingCounts.High</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.FindingCounts.Informational</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.FindingCounts.Low</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.FindingCounts.Medium</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryAggregateGroup.Value</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryCertificate.Identifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryCertificate.RelatedResourceCount</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryConfiguration.HomeRegion</property>
+    <min>6</min>
+    <max>32</max>
+    <pattern>^[a-z]{2,4}(-[a-z]+)+-[0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryExpiryNotification.LeadTimeDays</property>
+    <min>7</min>
+    <max>90</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryExpiryNotification.TopicArn</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^arn:aws(-[a-z]+)*:sns:[a-z]{2,}(-[a-z]+)+-[0-9]+:[0-9]{12}:([A-Za-z0-9_-]{1,256}|[A-Za-z0-9_-]{1,251}\.fifo)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.Identifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.Issuer</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.IssuerWords</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.PcaCertificateArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:certificate-authority/[\w+=,.@-]+/certificate/[\w+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.Region</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[a-z]{2,4}(-[a-z]+)+-[0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFilterPredicate.SignatureAlgorithm</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFinding.Actual</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFinding.CertificateIdentifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFinding.Expected</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFinding.FindingId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryFinding.Remediation</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryNotificationDeliveryStatus.Message</property>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryRelatedResource.ResourceArn</property>
+    <min>11</min>
+    <max>2048</max>
+    <pattern>^arn:[a-z0-9-]+:[a-z0-9-]+:[^:]*:[^:]*:.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryUsage.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryUsage.CertificateIdentifier</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryUsage.Region</property>
+    <min>6</min>
+    <max>32</max>
+    <pattern>^[a-z]{2,4}(-[a-z]+)+-[0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.InventoryX509Details.KeySizeBits</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PrivateCaCertificateAuthorityArnPredicate.Value</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PrivateCaCrlConfiguration.CustomCname</property>
+    <min>0</min>
+    <max>253</max>
+    <pattern>^[-a-zA-Z0-9;/?:@&amp;=+$,%_.!~*()']*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PrivateCaCrlConfiguration.CustomPath</property>
+    <min>0</min>
+    <max>253</max>
+    <pattern>^(/|[-a-zA-Z0-9;?:@&amp;=+$,%_.!~*()']+(/[-a-zA-Z0-9;?:@&amp;=+$,%_.!~*()']+)*)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PrivateCaCrlConfiguration.ExpirationInDays</property>
+    <min>1</min>
+    <max>5000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PrivateCaMetadataCertificateAuthority.Serial</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.PrivateCaOcspConfiguration.OcspCustomCname</property>
+    <min>0</min>
+    <max>253</max>
+    <pattern>^[-a-zA-Z0-9;/?:@&amp;=+$,%_.!~*()']*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.SeriesFindingContext.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.SeriesFindingContext.CertificateArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.SeriesFindingContext.Region</property>
+    <min>6</min>
+    <max>32</max>
+    <pattern>^[a-z]{2,4}(-[a-z]+)+-[0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CertificateManager.Model.Tag.Key</property>
     <min>1</min>
     <max>128</max>
@@ -644,6 +1031,12 @@
     <property>Amazon.CertificateManager.Model.Tag.Value</property>
     <max>256</max>
     <pattern>^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CertificateManager.Model.UsageTarget.Arn</property>
+    <min>11</min>
+    <max>2048</max>
+    <pattern>^arn:[a-z0-9-]+:[a-z0-9-]+:[^:]*:[^:]*:.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.X509AttributeFilter.SerialNumber</property>
