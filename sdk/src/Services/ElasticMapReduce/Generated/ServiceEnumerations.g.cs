@@ -2450,6 +2450,195 @@ namespace Amazon.ElasticMapReduce
     }
 
     /// <summary>
+    /// Constants used for properties of type SystemTableStatus.
+    /// </summary>
+    public class SystemTableStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for SystemTableStatus
+        /// </summary>
+        public static readonly SystemTableStatus ACTIVE = new SystemTableStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant DISABLED for SystemTableStatus
+        /// </summary>
+        public static readonly SystemTableStatus DISABLED = new SystemTableStatus("DISABLED");
+
+        /// <summary>
+        /// Constant FAILED for SystemTableStatus
+        /// </summary>
+        public static readonly SystemTableStatus FAILED = new SystemTableStatus("FAILED");
+
+        /// <summary>
+        /// Constant PROVISIONING for SystemTableStatus
+        /// </summary>
+        public static readonly SystemTableStatus PROVISIONING = new SystemTableStatus("PROVISIONING");
+
+        /// <summary>
+        /// Constructs a custom SystemTableStatus for a value not among the defined constants.
+        /// </summary>
+        public SystemTableStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SystemTableStatus FindValue(string value)
+        {
+            return FindValue<SystemTableStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SystemTableStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SystemTableType.
+    /// </summary>
+    public class SystemTableType : ConstantClass
+    {
+        /// <summary>
+        /// Constant JOB_LIFECYCLE for SystemTableType
+        /// </summary>
+        public static readonly SystemTableType JOB_LIFECYCLE = new SystemTableType("JOB_LIFECYCLE");
+
+        /// <summary>
+        /// Constant JOB_RUNS for SystemTableType
+        /// </summary>
+        public static readonly SystemTableType JOB_RUNS = new SystemTableType("JOB_RUNS");
+
+        /// <summary>
+        /// Constant SESSIONS for SystemTableType
+        /// </summary>
+        public static readonly SystemTableType SESSIONS = new SystemTableType("SESSIONS");
+
+        /// <summary>
+        /// Constant SESSION_LIFECYCLE for SystemTableType
+        /// </summary>
+        public static readonly SystemTableType SESSION_LIFECYCLE = new SystemTableType("SESSION_LIFECYCLE");
+
+        /// <summary>
+        /// Constructs a custom SystemTableType for a value not among the defined constants.
+        /// </summary>
+        public SystemTableType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SystemTableType FindValue(string value)
+        {
+            return FindValue<SystemTableType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SystemTableType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SystemTablesMode.
+    /// </summary>
+    public class SystemTablesMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant ALL for SystemTablesMode
+        /// </summary>
+        public static readonly SystemTablesMode ALL = new SystemTablesMode("ALL");
+
+        /// <summary>
+        /// Constant NONE for SystemTablesMode
+        /// </summary>
+        public static readonly SystemTablesMode NONE = new SystemTablesMode("NONE");
+
+        /// <summary>
+        /// Constructs a custom SystemTablesMode for a value not among the defined constants.
+        /// </summary>
+        public SystemTablesMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SystemTablesMode FindValue(string value)
+        {
+            return FindValue<SystemTablesMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SystemTablesMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SystemTablesPlatform.
+    /// </summary>
+    public class SystemTablesPlatform : ConstantClass
+    {
+        /// <summary>
+        /// Constant EMR_EC2 for SystemTablesPlatform
+        /// </summary>
+        public static readonly SystemTablesPlatform EMR_EC2 = new SystemTablesPlatform("EMR_EC2");
+
+        /// <summary>
+        /// Constant EMR_EKS for SystemTablesPlatform
+        /// </summary>
+        public static readonly SystemTablesPlatform EMR_EKS = new SystemTablesPlatform("EMR_EKS");
+
+        /// <summary>
+        /// Constant EMR_SERVERLESS for SystemTablesPlatform
+        /// </summary>
+        public static readonly SystemTablesPlatform EMR_SERVERLESS = new SystemTablesPlatform("EMR_SERVERLESS");
+
+        /// <summary>
+        /// Constructs a custom SystemTablesPlatform for a value not among the defined constants.
+        /// </summary>
+        public SystemTablesPlatform(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SystemTablesPlatform FindValue(string value)
+        {
+            return FindValue<SystemTablesPlatform>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SystemTablesPlatform(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type Unit.
     /// </summary>
     public class Unit : ConstantClass
