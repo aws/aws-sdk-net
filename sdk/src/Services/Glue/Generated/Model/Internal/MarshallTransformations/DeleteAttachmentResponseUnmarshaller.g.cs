@@ -59,6 +59,13 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("AttachmentName", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.AttachmentName = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("ItemId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

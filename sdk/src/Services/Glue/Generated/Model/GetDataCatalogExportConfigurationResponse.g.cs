@@ -61,6 +61,32 @@ namespace Amazon.Glue.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
+        /// Gets and sets the property DataQuality. 
+        /// <para>
+        /// The export setting and current export state for data quality results.
+        /// </para>
+        /// </summary>
+        public DataQualityExportResult DataQuality { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataQuality property is set.
+        /// </summary>
+        internal bool IsSetDataQuality() => this.DataQuality != null;
+
+        /// <summary>
+        /// Gets and sets the property Lineage. 
+        /// <para>
+        /// The export setting and current export state for lineage events.
+        /// </para>
+        /// </summary>
+        public LineageExportResult Lineage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Lineage property is set.
+        /// </summary>
+        internal bool IsSetLineage() => this.Lineage != null;
+
+        /// <summary>
         /// Gets and sets the property S3TablesConfiguration. 
         /// <para>
         /// The S3 Tables configuration for the export, including the table bucket that holds

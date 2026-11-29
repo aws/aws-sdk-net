@@ -141,6 +141,22 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndArray();
             }
 
+            if (requestObject.IsSetLineageTargets())
+            {
+                context.Writer.WritePropertyName("LineageTargets");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectLineageTargetsListValue in requestObject.LineageTargets)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = LineageTargetMarshaller.Instance;
+                    marshaller.Marshall(requestObjectLineageTargetsListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetMongoDBTargets())
             {
                 context.Writer.WritePropertyName("MongoDBTargets");

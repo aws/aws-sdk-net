@@ -63,6 +63,19 @@ namespace Amazon.Glue.Model
         internal bool IsSetAttachmentName() => this.AttachmentName != null;
 
         /// <summary>
+        /// Gets and sets the property Content. 
+        /// <para>
+        /// The JSON content of the form that was attached.
+        /// </para>
+        /// </summary>
+        public string Content { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Content property is set.
+        /// </summary>
+        internal bool IsSetContent() => this.Content != null;
+
+        /// <summary>
         /// Gets and sets the property FormTypeId. 
         /// <para>
         /// The identifier of the form type for this attachment.

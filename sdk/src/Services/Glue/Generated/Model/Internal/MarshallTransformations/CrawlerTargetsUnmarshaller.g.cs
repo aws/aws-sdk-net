@@ -95,6 +95,13 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("LineageTargets", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<LineageTarget, LineageTargetUnmarshaller>(LineageTargetUnmarshaller.Instance);
+                    unmarshalledObject.LineageTargets = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("MongoDBTargets", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<MongoDBTarget, MongoDBTargetUnmarshaller>(MongoDBTargetUnmarshaller.Instance);

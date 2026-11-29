@@ -66,6 +66,39 @@ namespace Amazon.Glue.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
+        /// Gets and sets the property DataQuality. 
+        /// <para>
+        /// The export setting for data quality results. Set <c>S3TablesExport</c> to <c>ENABLED</c>
+        /// to start exporting Glue Data Quality results to tables in the same <c>aws-catalog</c>
+        /// table bucket and with the same encryption configuration as the catalog metadata export,
+        /// or to <c>DISABLED</c> to stop exporting. Results produced before the export is enabled
+        /// are not exported.
+        /// </para>
+        /// </summary>
+        public DataQualityExport DataQuality { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataQuality property is set.
+        /// </summary>
+        internal bool IsSetDataQuality() => this.DataQuality != null;
+
+        /// <summary>
+        /// Gets and sets the property Lineage. 
+        /// <para>
+        /// The export setting for lineage events. Set <c>S3TablesExport</c> to <c>ENABLED</c>
+        /// to start exporting lineage events to the <c>lineage.events</c> table in the same <c>aws-catalog</c>
+        /// table bucket and with the same encryption configuration as the catalog metadata export,
+        /// or to <c>DISABLED</c> to stop exporting.
+        /// </para>
+        /// </summary>
+        public LineageExport Lineage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Lineage property is set.
+        /// </summary>
+        internal bool IsSetLineage() => this.Lineage != null;
+
+        /// <summary>
         /// Gets and sets the property S3TablesConfiguration. 
         /// <para>
         /// The S3 Tables configuration for the export. The encryption configuration applies only

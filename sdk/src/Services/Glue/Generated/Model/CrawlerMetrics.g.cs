@@ -35,6 +35,48 @@ namespace Amazon.Glue.Model
     public partial class CrawlerMetrics
     {
         /// <summary>
+        /// Gets and sets the property AssetsCreated. 
+        /// <para>
+        /// The number of assets created by this crawler.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0)]
+        public int? AssetsCreated { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AssetsCreated property is set.
+        /// </summary>
+        internal bool IsSetAssetsCreated() => this.AssetsCreated.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property AssetsDeleted. 
+        /// <para>
+        /// The number of assets deleted by this crawler.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0)]
+        public int? AssetsDeleted { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AssetsDeleted property is set.
+        /// </summary>
+        internal bool IsSetAssetsDeleted() => this.AssetsDeleted.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property AssetsUpdated. 
+        /// <para>
+        /// The number of assets updated by this crawler.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0)]
+        public int? AssetsUpdated { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AssetsUpdated property is set.
+        /// </summary>
+        internal bool IsSetAssetsUpdated() => this.AssetsUpdated.HasValue;
+
+        /// <summary>
         /// Gets and sets the property CrawlerName. 
         /// <para>
         /// The name of the crawler.

@@ -75,5 +75,19 @@ namespace Amazon.Glue.Model
         /// Checks to see if the Schema property is set.
         /// </summary>
         internal bool IsSetSchema() => this.Schema != null;
+
+        /// <summary>
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp at which the form type was last updated. This value is not returned
+        /// for built-in form types.
+        /// </para>
+        /// </summary>
+        public DateTime? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UpdatedAt property is set.
+        /// </summary>
+        internal bool IsSetUpdatedAt() => this.UpdatedAt.HasValue;
     }
 }

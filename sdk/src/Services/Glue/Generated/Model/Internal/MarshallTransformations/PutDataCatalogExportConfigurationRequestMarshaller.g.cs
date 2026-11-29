@@ -90,6 +90,26 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ClientToken");
                 context.Writer.WriteStringValue(Guid.NewGuid().ToString());
             }
+            if (publicRequest.IsSetDataQuality())
+            {
+                context.Writer.WritePropertyName("DataQuality");
+                context.Writer.WriteStartObject();
+
+                var marshaller = DataQualityExportMarshaller.Instance;
+                marshaller.Marshall(publicRequest.DataQuality, context);
+
+                context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetLineage())
+            {
+                context.Writer.WritePropertyName("Lineage");
+                context.Writer.WriteStartObject();
+
+                var marshaller = LineageExportMarshaller.Instance;
+                marshaller.Marshall(publicRequest.Lineage, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetS3TablesConfiguration())
             {
                 context.Writer.WritePropertyName("S3TablesConfiguration");

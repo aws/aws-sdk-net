@@ -66,6 +66,20 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("DataQuality", targetDepth, ref reader))
+                {
+                    var unmarshaller = DataQualityExportResultUnmarshaller.Instance;
+                    unmarshalledObject.DataQuality = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("Lineage", targetDepth, ref reader))
+                {
+                    var unmarshaller = LineageExportResultUnmarshaller.Instance;
+                    unmarshalledObject.Lineage = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("S3TablesConfiguration", targetDepth, ref reader))
                 {
                     var unmarshaller = S3TablesConfigurationResultUnmarshaller.Instance;

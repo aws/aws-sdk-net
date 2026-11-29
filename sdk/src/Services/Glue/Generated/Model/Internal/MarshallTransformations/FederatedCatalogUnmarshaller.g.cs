@@ -73,6 +73,13 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                     unmarshalledObject.Identifier = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("SyncConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = SyncConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.SyncConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

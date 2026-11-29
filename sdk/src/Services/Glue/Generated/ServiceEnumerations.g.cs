@@ -521,6 +521,47 @@ namespace Amazon.Glue
     }
 
     /// <summary>
+    /// Constants used for properties of type CatalogDiscoveryMode.
+    /// </summary>
+    public class CatalogDiscoveryMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant OPTED_IN for CatalogDiscoveryMode
+        /// </summary>
+        public static readonly CatalogDiscoveryMode OPTED_IN = new CatalogDiscoveryMode("OPTED_IN");
+
+        /// <summary>
+        /// Constant OPTED_OUT for CatalogDiscoveryMode
+        /// </summary>
+        public static readonly CatalogDiscoveryMode OPTED_OUT = new CatalogDiscoveryMode("OPTED_OUT");
+
+        /// <summary>
+        /// Constructs a custom CatalogDiscoveryMode for a value not among the defined constants.
+        /// </summary>
+        public CatalogDiscoveryMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CatalogDiscoveryMode FindValue(string value)
+        {
+            return FindValue<CatalogDiscoveryMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CatalogDiscoveryMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type CatalogEncryptionMode.
     /// </summary>
     public class CatalogEncryptionMode : ConstantClass
@@ -2119,6 +2160,52 @@ namespace Amazon.Glue
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator CrawlerLineageSettings(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CrawlerProvisioningStatus.
+    /// </summary>
+    public class CrawlerProvisioningStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for CrawlerProvisioningStatus
+        /// </summary>
+        public static readonly CrawlerProvisioningStatus FAILED = new CrawlerProvisioningStatus("FAILED");
+
+        /// <summary>
+        /// Constant PROVISIONED for CrawlerProvisioningStatus
+        /// </summary>
+        public static readonly CrawlerProvisioningStatus PROVISIONED = new CrawlerProvisioningStatus("PROVISIONED");
+
+        /// <summary>
+        /// Constant PROVISIONING for CrawlerProvisioningStatus
+        /// </summary>
+        public static readonly CrawlerProvisioningStatus PROVISIONING = new CrawlerProvisioningStatus("PROVISIONING");
+
+        /// <summary>
+        /// Constructs a custom CrawlerProvisioningStatus for a value not among the defined constants.
+        /// </summary>
+        public CrawlerProvisioningStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CrawlerProvisioningStatus FindValue(string value)
+        {
+            return FindValue<CrawlerProvisioningStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CrawlerProvisioningStatus(string value)
         {
             return FindValue(value);
         }
@@ -5577,6 +5664,11 @@ namespace Amazon.Glue
         public static readonly OAuth2GrantType REFRESH_TOKEN = new OAuth2GrantType("REFRESH_TOKEN");
 
         /// <summary>
+        /// Constant TOKEN_EXCHANGE for OAuth2GrantType
+        /// </summary>
+        public static readonly OAuth2GrantType TOKEN_EXCHANGE = new OAuth2GrantType("TOKEN_EXCHANGE");
+
+        /// <summary>
         /// Constructs a custom OAuth2GrantType for a value not among the defined constants.
         /// </summary>
         public OAuth2GrantType(string value) : base(value) { }
@@ -7695,6 +7787,47 @@ namespace Amazon.Glue
     }
 
     /// <summary>
+    /// Constants used for properties of type SyncStatus.
+    /// </summary>
+    public class SyncStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for SyncStatus
+        /// </summary>
+        public static readonly SyncStatus DISABLED = new SyncStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for SyncStatus
+        /// </summary>
+        public static readonly SyncStatus ENABLED = new SyncStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom SyncStatus for a value not among the defined constants.
+        /// </summary>
+        public SyncStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SyncStatus FindValue(string value)
+        {
+            return FindValue<SyncStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SyncStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TableAttributes.
     /// </summary>
     public class TableAttributes : ConstantClass
@@ -8715,9 +8848,19 @@ namespace Amazon.Glue
         public static readonly WorkerType G12X = new WorkerType("G.12X");
 
         /// <summary>
+        /// Constant G12XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType G12XGRAVITON = new WorkerType("G.12X.GRAVITON");
+
+        /// <summary>
         /// Constant G16X for WorkerType
         /// </summary>
         public static readonly WorkerType G16X = new WorkerType("G.16X");
+
+        /// <summary>
+        /// Constant G16XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType G16XGRAVITON = new WorkerType("G.16X.GRAVITON");
 
         /// <summary>
         /// Constant G1X for WorkerType
@@ -8725,9 +8868,19 @@ namespace Amazon.Glue
         public static readonly WorkerType G1X = new WorkerType("G.1X");
 
         /// <summary>
+        /// Constant G1XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType G1XGRAVITON = new WorkerType("G.1X.GRAVITON");
+
+        /// <summary>
         /// Constant G2X for WorkerType
         /// </summary>
         public static readonly WorkerType G2X = new WorkerType("G.2X");
+
+        /// <summary>
+        /// Constant G2XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType G2XGRAVITON = new WorkerType("G.2X.GRAVITON");
 
         /// <summary>
         /// Constant G4X for WorkerType
@@ -8735,9 +8888,19 @@ namespace Amazon.Glue
         public static readonly WorkerType G4X = new WorkerType("G.4X");
 
         /// <summary>
+        /// Constant G4XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType G4XGRAVITON = new WorkerType("G.4X.GRAVITON");
+
+        /// <summary>
         /// Constant G8X for WorkerType
         /// </summary>
         public static readonly WorkerType G8X = new WorkerType("G.8X");
+
+        /// <summary>
+        /// Constant G8XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType G8XGRAVITON = new WorkerType("G.8X.GRAVITON");
 
         /// <summary>
         /// Constant R1X for WorkerType
@@ -8745,9 +8908,19 @@ namespace Amazon.Glue
         public static readonly WorkerType R1X = new WorkerType("R.1X");
 
         /// <summary>
+        /// Constant R1XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType R1XGRAVITON = new WorkerType("R.1X.GRAVITON");
+
+        /// <summary>
         /// Constant R2X for WorkerType
         /// </summary>
         public static readonly WorkerType R2X = new WorkerType("R.2X");
+
+        /// <summary>
+        /// Constant R2XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType R2XGRAVITON = new WorkerType("R.2X.GRAVITON");
 
         /// <summary>
         /// Constant R4X for WorkerType
@@ -8755,9 +8928,19 @@ namespace Amazon.Glue
         public static readonly WorkerType R4X = new WorkerType("R.4X");
 
         /// <summary>
+        /// Constant R4XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType R4XGRAVITON = new WorkerType("R.4X.GRAVITON");
+
+        /// <summary>
         /// Constant R8X for WorkerType
         /// </summary>
         public static readonly WorkerType R8X = new WorkerType("R.8X");
+
+        /// <summary>
+        /// Constant R8XGRAVITON for WorkerType
+        /// </summary>
+        public static readonly WorkerType R8XGRAVITON = new WorkerType("R.8X.GRAVITON");
 
         /// <summary>
         /// Constant Standard for WorkerType

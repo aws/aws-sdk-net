@@ -77,5 +77,19 @@ namespace Amazon.Glue.Model
         /// Checks to see if the Identifier property is set.
         /// </summary>
         internal bool IsSetIdentifier() => this.Identifier != null;
+
+        /// <summary>
+        /// Gets and sets the property SyncConfiguration. 
+        /// <para>
+        /// Configuration for synchronizing assets and lineage from the external data source into
+        /// the federated catalog.
+        /// </para>
+        /// </summary>
+        public SyncConfiguration SyncConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SyncConfiguration property is set.
+        /// </summary>
+        internal bool IsSetSyncConfiguration() => this.SyncConfiguration != null;
     }
 }

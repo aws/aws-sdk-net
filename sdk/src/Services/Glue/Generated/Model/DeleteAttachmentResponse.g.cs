@@ -49,6 +49,20 @@ namespace Amazon.Glue.Model
         internal bool IsSetAssetId() => this.AssetId != null;
 
         /// <summary>
+        /// Gets and sets the property AttachmentName. 
+        /// <para>
+        /// The name of the attachment that was deleted.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 256)]
+        public string AttachmentName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AttachmentName property is set.
+        /// </summary>
+        internal bool IsSetAttachmentName() => this.AttachmentName != null;
+
+        /// <summary>
         /// Gets and sets the property ItemId. 
         /// <para>
         /// The identifier of the item within the iterable form, if applicable.
