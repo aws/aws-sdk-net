@@ -1,3 +1,52 @@
+### 4.1.13.0 (2026-11-29 21:29 UTC)
+* AppConfigCloudExtension (4.1.0.0)
+	* Initial release of SDK for Cloud Extension support
+* AppMonetization (4.1.0.0)
+	* Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics.
+* Backup (4.1.3.0)
+	* AWS Backup adds support for on-premises and self-managed workloads.
+* BackupExternal (4.1.0.0)
+	* AWS Backup adds support for on-premises and self-managed workloads.
+* CertificateManager (4.1.2.0)
+	* AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.
+* CloudExtensions (4.1.0.0)
+	* Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information.
+* CloudWatchOmni (4.1.3.0)
+	* Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.
+* CredentialBroker (4.1.0.0)
+	* Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code.
+* CredentialBrokerControl (4.1.0.0)
+	* Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code.
+* EC2 (4.1.6.0)
+	* This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+* ElasticFileSystem (4.1.1.0)
+	* Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).
+* ElasticMapReduce (4.1.1.0)
+	* Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.
+* EMRContainers (4.1.2.0)
+	* This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+* Glue (4.1.3.0)
+	* This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.
+* MWAAServerless (4.1.2.0)
+	* Add support of Onbehalf of scheduling
+* NetworkManager (4.1.3.0)
+	* This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments.
+* Redshift (4.1.1.0)
+	* Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* RedshiftServerless (4.1.1.0)
+	* Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* S3 (4.1.3.0)
+	* Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+	* GetPreSignedURL now supports the GetPart operation. Setting both UploadId and PartNumber on GetPreSignedUrlRequest with a Verb of GET produces a url that reads a part of an in-progress multipart upload, by adding the part query marker that S3 routes GetPart on. Other verbs with the same pair of properties are unaffected, so existing UploadPart urls are unchanged.
+* S3Control (4.1.2.0)
+	* DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.
+* S3Files (4.1.1.0)
+	* Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+* S3Tables (4.1.2.0)
+	* Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows
+* WorkSpaces (4.1.3.0)
+	* Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies
+
 ### 4.1.12.0 (2026-11-27 19:12 UTC)
 * CloudWatch (4.1.2.0)
 	* CloudWatch OTel enrichment supports a free basic option and a paid tag enrichment option, using the EnableTagEnrichment flag. Set it to true (default) to enrich vended metrics with resource ARN and tag labels for PromQL queries. Set it to false to get the free basic option without resource tags.
