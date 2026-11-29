@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-16"?>
+<property-value-rules>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetConfigurationRequest.Application</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetConfigurationRequest.Configuration</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetConfigurationRequest.Environment</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetFlagRequest.Application</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetFlagRequest.Configuration</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetFlagRequest.Environment</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AppConfigCloudExtension.Model.GetFlagRequest.Flag</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z][a-zA-Z\d_-]{0,63}$</pattern>
+  </property-value-rule>
+</property-value-rules>
