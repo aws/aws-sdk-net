@@ -573,6 +573,11 @@ namespace Amazon.S3Control
     public class GranteeType : ConstantClass
     {
         /// <summary>
+        /// Constant ATTRIBUTE for GranteeType
+        /// </summary>
+        public static readonly GranteeType ATTRIBUTE = new GranteeType("ATTRIBUTE");
+
+        /// <summary>
         /// Constant DIRECTORY_GROUP for GranteeType
         /// </summary>
         public static readonly GranteeType DIRECTORY_GROUP = new GranteeType("DIRECTORY_GROUP");
