@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.DeleteMemberCertificate(Amazon.CertificateManager.Model.DeleteMemberCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.DeleteMemberCertificate(Amazon.CertificateManager.Model.DeleteMemberCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          No AWS resource in account 444455556666 uses the certificate any longer.
+        </para>
+        <code title="Delete a certificate in a member account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="DeleteMemberCertificate-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.DeleteMemberCertificate(Amazon.CertificateManager.Model.DeleteMemberCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.DeleteMemberCertificate(Amazon.CertificateManager.Model.DeleteMemberCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          A load balancer in the member account still uses the certificate.
+        </para>
+        <code title="Delete a certificate that is still in use" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="DeleteMemberCertificate-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.DeleteMemberCertificateAuthority(Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.DeleteMemberCertificateAuthority(Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate authority is DISABLED and can be restored for 7 days.
+        </para>
+        <code title="Delete a certificate authority in a member account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="DeleteMemberCertificateAuthority-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.DeleteMemberCertificateAuthority(Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.DeleteMemberCertificateAuthority(Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityRequest" />
+      <member name="T:Amazon.CertificateManager.Model.DeleteMemberCertificateAuthorityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          AWS Private CA rejects the request because the certificate authority is ACTIVE.
+        </para>
+        <code title="Delete a certificate authority that is still active" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="DeleteMemberCertificateAuthority-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Collection is on for every Region and for every account except one. Data is kept for 180 days. Expiry notifications go weekly to an Amazon SNS topic, starting 30 days before a certificate expires. The latest notification was delivered.
+        </para>
+        <code title="Get the inventory configuration" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization is on the Pro plan, and the plan is scheduled to end on December 1, 2026. The plan stays in effect until then. After that, the configuration has no InventoryTierConfiguration.
+        </para>
+        <code title="Get the configuration while the ACM plan is scheduled to end" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryConfiguration-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          PutInventoryConfiguration requested the Pro plan a few seconds ago. The plan is PENDING until it takes effect, usually within seconds.
+        </para>
+        <code title="Get the configuration while a new ACM plan is being applied" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryConfiguration-3" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryConfiguration(Amazon.CertificateManager.Model.GetInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization has never called PutInventoryConfiguration.
+        </para>
+        <code title="Get the configuration before inventory is set up" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryConfiguration-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The counts are precomputed, so UpdatedAt can be earlier than the request. EXPIRY_WINDOW is computed once a day, so it can be older than the other aggregates. EXPIRY_WINDOW returns all six groups, including the empty 0 to 7 day group. Its counts sum to CertificateCount. ISSUANCE_TYPE and IN_USE list only non-empty groups, largest first.
+        </para>
+        <code title="Summarize certificate expiry, issuance type, and usage across the organization" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryInsights-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          HIGHEST_FINDING_SEVERITY lists only non-empty groups, largest first, with ties ordered by Value. Twenty certificates have not had their findings evaluated yet. They are counted in NOT_EVALUATED, so the groups sum to CertificateCount.
+        </para>
+        <code title="Count certificates by their highest open finding severity" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryInsights-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          GroupBy CERTIFICATE_TYPE adds CertificateTypeGroups, ordered alphabetically by CertificateType value. Each type's severity groups are ranked like Groups. Groups still counts all types together. Four certificates have not had their findings evaluated yet: one IMPORTED, one PRIVATE_TLS, and two PUBLIC_TLS certificates. They are counted in NOT_EVALUATED, both in Groups and in their type's groups, so each type's groups sum to its CertificateCount.
+        </para>
+        <code title="Count certificates by highest open finding severity for each certificate type" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryInsights-3" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The inventory was enabled just now, and no counts have been computed, so CertificateCount is 0 and UpdatedAt is absent. The first daily EXPIRY_WINDOW computation has not run, so EXPIRY_WINDOW is FAILED with no Groups and no UpdatedAt. REGION is COMPLETE with an empty Groups list, because no certificate has been counted yet.
+        </para>
+        <code title="Read insights before the first EXPIRY_WINDOW computation" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryInsights-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.GetInventoryInsights(Amazon.CertificateManager.Model.GetInventoryInsightsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.GetInventoryInsightsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The second entry repeats ISSUANCE_TYPE, so the request is rejected and names the repeated entry.
+        </para>
+        <code title="Request the same aggregate twice" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="GetInventoryInsights-5" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          ACM has not renewed the exported certificate. The inventory cannot observe where an exported certificate is used.
+        </para>
+        <code title="List the findings of a certificate" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryFindings-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Every rule that applies to the certificate passes.
+        </para>
+        <code title="List the findings of a healthy certificate" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryFindings-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          No certificate in the organization's inventory has this identifier.
+        </para>
+        <code title="List the findings of a certificate the inventory has not observed" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryFindings-3" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryFindings(Amazon.CertificateManager.Model.ListInventoryFindingsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryFindingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The NextToken came from a request for HIGH findings, and this request asks for CRITICAL findings.
+        </para>
+        <code title="Continue with a token from another severity" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryFindings-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryRelatedResources(Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryRelatedResources(Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryRelatedResourcesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate is the one an ACM certificate holds now. The inventory last read the ACM certificate on November 2, 2026.
+        </para>
+        <code title="List the resources a certificate maps to" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryRelatedResources-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryRelatedResources(Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryRelatedResources(Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryRelatedResourcesRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryRelatedResourcesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The NextToken came from a request for a different certificate.
+        </para>
+        <code title="Continue with a token from another certificate" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryRelatedResources-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryUsages(Amazon.CertificateManager.Model.ListInventoryUsagesRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryUsages(Amazon.CertificateManager.Model.ListInventoryUsagesRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryUsagesRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryUsagesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate is attached to an Application Load Balancer and an Amazon CloudFront distribution.
+        </para>
+        <code title="List where a certificate is used" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryUsages-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.ListInventoryUsages(Amazon.CertificateManager.Model.ListInventoryUsagesRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.ListInventoryUsages(Amazon.CertificateManager.Model.ListInventoryUsagesRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryUsagesRequest" />
+      <member name="T:Amazon.CertificateManager.Model.ListInventoryUsagesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          No certificate in the organization's inventory has this identifier.
+        </para>
+        <code title="List the usages of a certificate the inventory has not observed" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="ListInventoryUsages-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          DataRetentionDays is omitted, so data is kept for 90 days. Setup is still running when the call returns.
+        </para>
+        <code title="Collect from two Regions and every account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization's first call. Setup in the member accounts is still running when the call returns.
+        </para>
+        <code title="Turn on collection and certificate actions" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Notifications go daily to an Amazon SNS topic in the management account and home Region. They start 30 days before a certificate expires. The topic is verified after the call returns.
+        </para>
+        <code title="Turn on expiry notifications" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-3" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The configuration's home Region is us-east-1, and this call was made in eu-west-1.
+        </para>
+        <code title="Put the configuration from another Region" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization is on the Pro plan. The plan ends at the end of the billing period, and collection stays on until then. GetInventoryConfiguration reports the scheduled end.
+        </para>
+        <code title="Turn off collection and end the ACM plan" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-5" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The delegated administrator narrows collection to two Regions. InventoryTier is omitted, so the organization's ACM plan is unchanged.
+        </para>
+        <code title="Change the Regions from the delegated administrator" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-6" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization's first call omits InventoryTier. The message calls the ACM plan a tier.
+        </para>
+        <code title="Turn on collection without an ACM plan" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-7" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization is on the Essentials plan, and the delegated administrator asks for Pro. Only the management account can change the plan. The message calls the ACM plan a tier.
+        </para>
+        <code title="Change the ACM plan from the delegated administrator" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-8" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.PutInventoryConfiguration(Amazon.CertificateManager.Model.PutInventoryConfigurationRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationRequest" />
+      <member name="T:Amazon.CertificateManager.Model.PutInventoryConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The Pro plan is scheduled to end on December 1, 2026, and the call asks for Pro again before then. The message calls the ACM plan a tier.
+        </para>
+        <code title="Turn collection back on before the ACM plan ends" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="PutInventoryConfiguration-9" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RenewMemberCertificate(Amazon.CertificateManager.Model.RenewMemberCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RenewMemberCertificate(Amazon.CertificateManager.Model.RenewMemberCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RenewMemberCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RenewMemberCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The delegated administrator renews a certificate that account 444455556666 holds in us-west-2.
+        </para>
+        <code title="Renew a certificate in a member account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RenewMemberCertificate-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RenewMemberCertificate(Amazon.CertificateManager.Model.RenewMemberCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RenewMemberCertificate(Amazon.CertificateManager.Model.RenewMemberCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RenewMemberCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RenewMemberCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          ACM in the member account has no certificate with this ARN.
+        </para>
+        <code title="Renew a certificate that does not exist" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RenewMemberCertificate-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RestoreMemberCertificateAuthority(Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RestoreMemberCertificateAuthority(Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate authority in account 444455556666 was deleted and is still in its permanent deletion period.
+        </para>
+        <code title="Restore a deleted certificate authority in a member account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RestoreMemberCertificateAuthority-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RestoreMemberCertificateAuthority(Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RestoreMemberCertificateAuthority(Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RestoreMemberCertificateAuthorityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          AWS Private CA rejects the request because the certificate authority is not deleted.
+        </para>
+        <code title="Restore a certificate authority that is not deleted" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RestoreMemberCertificateAuthority-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RevokeMemberCertificate(Amazon.CertificateManager.Model.RevokeMemberCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RevokeMemberCertificate(Amazon.CertificateManager.Model.RevokeMemberCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate's private key was exposed.
+        </para>
+        <code title="Revoke a certificate in a member account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RevokeMemberCertificate-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RevokeMemberCertificate(Amazon.CertificateManager.Model.RevokeMemberCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RevokeMemberCertificate(Amazon.CertificateManager.Model.RevokeMemberCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          ACM in the member account has already revoked the certificate.
+        </para>
+        <code title="Revoke a certificate that is already revoked" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RevokeMemberCertificate-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RevokeMemberIssuedCertificate(Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RevokeMemberIssuedCertificate(Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate authority in account 444455556666 issued a certificate whose private key was exposed.
+        </para>
+        <code title="Revoke a certificate a member account's certificate authority issued" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RevokeMemberIssuedCertificate-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.RevokeMemberIssuedCertificate(Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.RevokeMemberIssuedCertificate(Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateRequest" />
+      <member name="T:Amazon.CertificateManager.Model.RevokeMemberIssuedCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          AWS Private CA in the member account has already revoked the certificate.
+        </para>
+        <code title="Revoke a certificate that is already revoked" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="RevokeMemberIssuedCertificate-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.SearchInventory(Amazon.CertificateManager.Model.SearchInventoryRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.SearchInventory(Amazon.CertificateManager.Model.SearchInventoryRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.SearchInventoryRequest" />
+      <member name="T:Amazon.CertificateManager.Model.SearchInventoryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Certificates for example.com and its subdomains that expire before December 1, 2026. Results are soonest first, one per page.
+        </para>
+        <code title="Find certificates for a domain that expire soon" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="SearchInventory-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.SearchInventory(Amazon.CertificateManager.Model.SearchInventoryRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.SearchInventory(Amazon.CertificateManager.Model.SearchInventoryRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.SearchInventoryRequest" />
+      <member name="T:Amazon.CertificateManager.Model.SearchInventoryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The organization has never called PutInventoryConfiguration.
+        </para>
+        <code title="Search before inventory is set up" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="SearchInventory-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.UpdateMemberCertificateAuthority(Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.UpdateMemberCertificateAuthority(Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The delegated administrator stops the certificate authority in account 444455556666 from issuing certificates.
+        </para>
+        <code title="Disable a certificate authority in a member account" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="UpdateMemberCertificateAuthority-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.UpdateMemberCertificateAuthority(Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.UpdateMemberCertificateAuthority(Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityRequest" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateAuthorityResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          AWS Private CA in the member account has no certificate authority with this ARN.
+        </para>
+        <code title="Update a certificate authority that does not exist" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="UpdateMemberCertificateAuthority-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.UpdateMemberCertificateOptions(Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.UpdateMemberCertificateOptions(Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The certificate in account 444455556666 uses email validation, and the delegated administrator moves it to DNS validation.
+        </para>
+        <code title="Move a certificate in a member account to DNS validation" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="UpdateMemberCertificateOptions-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CertificateManager.IAmazonCertificateManager.UpdateMemberCertificateOptions(Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest)" />
+      <member name="M:Amazon.CertificateManager.AmazonCertificateManagerClient.UpdateMemberCertificateOptions(Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest)" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsRequest" />
+      <member name="T:Amazon.CertificateManager.Model.UpdateMemberCertificateOptionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          ACM in the member account has no certificate with this ARN.
+        </para>
+        <code title="Update the options of a certificate that does not exist" source=".\AWSSDKDocSamples\CertificateManager\CertificateManager.GeneratedSamples.cs" region="UpdateMemberCertificateOptions-2" />
+      </example>
+    </value>
+  </doc>
+</docs>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.CreateSseConnect(Amazon.NetworkManager.Model.CreateSseConnectRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.CreateSseConnect(Amazon.NetworkManager.Model.CreateSseConnectRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.CreateSseConnectRequest" />
+      <member name="T:Amazon.NetworkManager.Model.CreateSseConnectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an SSE connect to an SSE provider in aa-example-1 and aa-example-2.
+        </para>
+        <code title="To create an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="CreateSseConnect-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.CreateSseConnectAttachment(Amazon.NetworkManager.Model.CreateSseConnectAttachmentRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.CreateSseConnectAttachment(Amazon.NetworkManager.Model.CreateSseConnectAttachmentRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.CreateSseConnectAttachmentRequest" />
+      <member name="T:Amazon.NetworkManager.Model.CreateSseConnectAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an attachment between an SSE connect and a Cloud WAN core network.
+        </para>
+        <code title="To attach a core network to an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="CreateSseConnectAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.CreateSseConnectTransitGatewayAttachment(Amazon.NetworkManager.Model.CreateSseConnectTransitGatewayAttachmentRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.CreateSseConnectTransitGatewayAttachment(Amazon.NetworkManager.Model.CreateSseConnectTransitGatewayAttachmentRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.CreateSseConnectTransitGatewayAttachmentRequest" />
+      <member name="T:Amazon.NetworkManager.Model.CreateSseConnectTransitGatewayAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an attachment between an SSE connect and a transit gateway in aa-example-1.
+        </para>
+        <code title="To attach a transit gateway to an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="CreateSseConnectTransitGatewayAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.DeleteSseConnect(Amazon.NetworkManager.Model.DeleteSseConnectRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.DeleteSseConnect(Amazon.NetworkManager.Model.DeleteSseConnectRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.DeleteSseConnectRequest" />
+      <member name="T:Amazon.NetworkManager.Model.DeleteSseConnectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an SSE connect that has no attachments.
+        </para>
+        <code title="To delete an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="DeleteSseConnect-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.DeleteSseConnectTransitGatewayAttachment(Amazon.NetworkManager.Model.DeleteSseConnectTransitGatewayAttachmentRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.DeleteSseConnectTransitGatewayAttachment(Amazon.NetworkManager.Model.DeleteSseConnectTransitGatewayAttachmentRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.DeleteSseConnectTransitGatewayAttachmentRequest" />
+      <member name="T:Amazon.NetworkManager.Model.DeleteSseConnectTransitGatewayAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an SSE connect transit gateway attachment.
+        </para>
+        <code title="To delete an SSE connect transit gateway attachment" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="DeleteSseConnectTransitGatewayAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.GetSseConnect(Amazon.NetworkManager.Model.GetSseConnectRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.GetSseConnect(Amazon.NetworkManager.Model.GetSseConnectRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectRequest" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns an SSE connect that is linked to the SSE provider and has an attachment in aa-example-1.
+        </para>
+        <code title="To get an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="GetSseConnect-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.GetSseConnectAttachment(Amazon.NetworkManager.Model.GetSseConnectAttachmentRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.GetSseConnectAttachment(Amazon.NetworkManager.Model.GetSseConnectAttachmentRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectAttachmentRequest" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns an attachment between an SSE connect and a Cloud WAN core network.
+        </para>
+        <code title="To get an SSE connect core network attachment" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="GetSseConnectAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.GetSseConnectRoutes(Amazon.NetworkManager.Model.GetSseConnectRoutesRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.GetSseConnectRoutes(Amazon.NetworkManager.Model.GetSseConnectRoutesRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectRoutesRequest" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectRoutesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the routes of an SSE connect in aa-example-1. Traffic from the attached network uses the default route to reach the SSE provider. Traffic from the SSE provider uses the 10.0.0.0/16 route to reach the attached transit gateway.
+        </para>
+        <code title="To get the routes of an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="GetSseConnectRoutes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.GetSseConnectTransitGatewayAttachment(Amazon.NetworkManager.Model.GetSseConnectTransitGatewayAttachmentRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.GetSseConnectTransitGatewayAttachment(Amazon.NetworkManager.Model.GetSseConnectTransitGatewayAttachmentRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectTransitGatewayAttachmentRequest" />
+      <member name="T:Amazon.NetworkManager.Model.GetSseConnectTransitGatewayAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns an SSE connect transit gateway attachment that is waiting for the transit gateway owner to accept it.
+        </para>
+        <code title="To get an SSE connect transit gateway attachment" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="GetSseConnectTransitGatewayAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListSseConnects(Amazon.NetworkManager.Model.ListSseConnectsRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListSseConnects(Amazon.NetworkManager.Model.ListSseConnectsRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.ListSseConnectsRequest" />
+      <member name="T:Amazon.NetworkManager.Model.ListSseConnectsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the SSE connects in your account.
+        </para>
+        <code title="To list SSE connects" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListSseConnects-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListSseConnectTransitGatewayAttachments(Amazon.NetworkManager.Model.ListSseConnectTransitGatewayAttachmentsRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListSseConnectTransitGatewayAttachments(Amazon.NetworkManager.Model.ListSseConnectTransitGatewayAttachmentsRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.ListSseConnectTransitGatewayAttachmentsRequest" />
+      <member name="T:Amazon.NetworkManager.Model.ListSseConnectTransitGatewayAttachmentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the transit gateway attachments of an SSE connect.
+        </para>
+        <code title="To list the transit gateway attachments of an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListSseConnectTransitGatewayAttachments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListSSERegions(Amazon.NetworkManager.Model.ListSSERegionsRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListSSERegions(Amazon.NetworkManager.Model.ListSSERegionsRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.ListSSERegionsRequest" />
+      <member name="T:Amazon.NetworkManager.Model.ListSSERegionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists where an SSE provider is available.
+        </para>
+        <code title="To list the Regions where an SSE provider is available" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListSSERegions-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.UpdateSseConnect(Amazon.NetworkManager.Model.UpdateSseConnectRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.UpdateSseConnect(Amazon.NetworkManager.Model.UpdateSseConnectRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.UpdateSseConnectRequest" />
+      <member name="T:Amazon.NetworkManager.Model.UpdateSseConnectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example replaces the Regions of an SSE connect with aa-example-1, aa-example-2, and aa-example-3.
+        </para>
+        <code title="To update the Regions of an SSE connect" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="UpdateSseConnect-1" />
+      </example>
+    </value>
+  </doc>
+</docs>

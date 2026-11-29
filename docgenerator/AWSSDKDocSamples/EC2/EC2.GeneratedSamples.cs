@@ -723,6 +723,111 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             #endregion
         }
 
+        public void EC2CreateSecondaryNetworkAcl()
+        {
+            #region CreateSecondaryNetworkAcl-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateSecondaryNetworkAcl(new CreateSecondaryNetworkAclRequest
+            {
+                AddressType = "ipv4",
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                SecondaryNetworkId = "sn-1234567890abcdef0",
+                TagSpecifications = new List<TagSpecification> {
+                    new TagSpecification {
+                        ResourceType = "secondary-network-acl",
+                        Tags = new List<Tag> {
+                            new Tag {
+                                Key = "Name",
+                                Value = "Prod Network ACL"
+                            },
+                            new Tag {
+                                Key = "Environment",
+                                Value = "Production"
+                            }
+                        }
+                    }
+                }
+            });
+
+            string clientToken = response.ClientToken;
+            SecondaryNetworkAcl secondaryNetworkAcl = response.SecondaryNetworkAcl;
+
+            #endregion
+        }
+
+        public void EC2CreateSecondaryNetworkAclAssociation()
+        {
+            #region CreateSecondaryNetworkAclAssociation-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateSecondaryNetworkAclAssociation(new CreateSecondaryNetworkAclAssociationRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                SecondaryNetworkAclId = "snacl-1234567890abcdef0",
+                SecondarySubnetId = "ss-1234567890abcdef0",
+                TagSpecifications = new List<TagSpecification> {
+                    new TagSpecification {
+                        ResourceType = "secondary-network-acl-association",
+                        Tags = new List<Tag> {
+                            new Tag {
+                                Key = "Name",
+                                Value = "Prod Network ACL Association"
+                            },
+                            new Tag {
+                                Key = "Environment",
+                                Value = "Production"
+                            }
+                        }
+                    }
+                }
+            });
+
+            string clientToken = response.ClientToken;
+            SecondaryNetworkAclAssociation secondaryNetworkAclAssociation = response.SecondaryNetworkAclAssociation;
+
+            #endregion
+        }
+
+        public void EC2CreateSecondaryNetworkAclEntries()
+        {
+            #region CreateSecondaryNetworkAclEntries-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateSecondaryNetworkAclEntries(new CreateSecondaryNetworkAclEntriesRequest
+            {
+                Entries = new List<SecondaryNetworkAclEntryRequest> {
+                    new SecondaryNetworkAclEntryRequest {
+                        Action = "allow",
+                        Direction = "ingress",
+                        Ipv4CidrBlock = "0.0.0.0/0",
+                        PortRange = new SecondaryNetworkAclEntryPortRangeRequest {
+                            From = 443,
+                            To = 443
+                        },
+                        Protocol = 6,
+                        RuleNumber = 100
+                    },
+                    new SecondaryNetworkAclEntryRequest {
+                        Action = "allow",
+                        Direction = "ingress",
+                        Ipv4CidrBlock = "10.0.0.0/24",
+                        PortRange = new SecondaryNetworkAclEntryPortRangeRequest {
+                            From = 179,
+                            To = 179
+                        },
+                        Protocol = 6,
+                        RuleNumber = 110
+                    }
+                },
+                SecondaryNetworkAclId = "snacl-1234567890abcdef0"
+            });
+
+            List<SecondaryNetworkAclEntry> secondaryNetworkAclEntries = response.SecondaryNetworkAclEntries;
+
+            #endregion
+        }
+
         public void EC2CreateSecondarySubnet()
         {
             #region CreateSecondarySubnet-1
@@ -839,6 +944,205 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
                 }
             });
 
+
+            #endregion
+        }
+
+        public void EC2CreateVirtualEdgeNetworkGateway()
+        {
+            #region CreateVirtualEdgeNetworkGateway-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVirtualEdgeNetworkGateway(new CreateVirtualEdgeNetworkGatewayRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                SecondaryNetworkId = "sn-1234567890abcdef0",
+                TagSpecifications = new List<TagSpecification> {
+                    new TagSpecification {
+                        ResourceType = "virtual-edge-network-gateway",
+                        Tags = new List<Tag> {
+                            new Tag {
+                                Key = "Name",
+                                Value = "Prod Virtual Edge Network Gateway"
+                            },
+                            new Tag {
+                                Key = "Environment",
+                                Value = "Production"
+                            }
+                        }
+                    }
+                }
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkGateway virtualEdgeNetworkGateway = response.VirtualEdgeNetworkGateway;
+
+            #endregion
+        }
+
+        public void EC2CreateVirtualEdgeNetworkGatewayAllowedAdvertisement()
+        {
+            #region CreateVirtualEdgeNetworkGatewayAllowedAdvertisement-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(new CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest
+            {
+                IpamPoolId = "ipam-pool-1234567890abcdef0",
+                Ipv4CidrBlock = "203.0.113.0/24",
+                Types = new List<string> {
+                    "internet"
+                },
+                VirtualEdgeNetworkGatewayId = "vengw-1234567890abcdef0"
+            });
+
+            VirtualEdgeNetworkGatewayAllowedAdvertisement virtualEdgeNetworkGatewayAllowedAdvertisement = response.VirtualEdgeNetworkGatewayAllowedAdvertisement;
+
+            #endregion
+        }
+
+        public void EC2CreateVirtualEdgeNetworkGatewayRoutes()
+        {
+            #region CreateVirtualEdgeNetworkGatewayRoutes-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVirtualEdgeNetworkGatewayRoutes(new CreateVirtualEdgeNetworkGatewayRoutesRequest
+            {
+                Routes = new List<VirtualEdgeNetworkGatewayRouteRequest> {
+                    new VirtualEdgeNetworkGatewayRouteRequest {
+                        Ipv4DestinationCidrBlock = "203.0.113.0/24",
+                        ReachabilityScopes = new List<string> {
+                            "internet"
+                        },
+                        TargetType = "subnet",
+                        Targets = new List<VirtualEdgeNetworkGatewayRouteTargetRequest> {
+                            new VirtualEdgeNetworkGatewayRouteTargetRequest {
+                                SecondaryInterfaceId = "si-1234567890abcdef0",
+                                Weight = 1
+                            }
+                        }
+                    },
+                    new VirtualEdgeNetworkGatewayRouteRequest {
+                        Ipv4DestinationCidrBlock = "0.0.0.0/0",
+                        TargetType = "internet"
+                    }
+                },
+                VirtualEdgeNetworkGatewayRouteTableId = "vengw-rtb-1234567890abcdef0"
+            });
+
+            List<VirtualEdgeNetworkGatewayRoute> virtualEdgeNetworkGatewayRoutes = response.VirtualEdgeNetworkGatewayRoutes;
+
+            #endregion
+        }
+
+        public void EC2CreateVirtualEdgeNetworkGatewayRouteTable()
+        {
+            #region CreateVirtualEdgeNetworkGatewayRouteTable-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVirtualEdgeNetworkGatewayRouteTable(new CreateVirtualEdgeNetworkGatewayRouteTableRequest
+            {
+                AddressType = "ipv4",
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                TagSpecifications = new List<TagSpecification> {
+                    new TagSpecification {
+                        ResourceType = "virtual-edge-network-gateway-route-table",
+                        Tags = new List<Tag> {
+                            new Tag {
+                                Key = "Name",
+                                Value = "Prod Route Table"
+                            },
+                            new Tag {
+                                Key = "Environment",
+                                Value = "Production"
+                            }
+                        }
+                    }
+                },
+                VirtualEdgeNetworkGatewayId = "vengw-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkGatewayRouteTable virtualEdgeNetworkGatewayRouteTable = response.VirtualEdgeNetworkGatewayRouteTable;
+
+            #endregion
+        }
+
+        public void EC2CreateVirtualEdgeNetworkGatewayRouteTableAssociation()
+        {
+            #region CreateVirtualEdgeNetworkGatewayRouteTableAssociation-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(new CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest
+            {
+                BgpOptions = new VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest {
+                    RouteFilter = new VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest { MaxPrefixLength = 28 },
+                    RoutePropagationEnabled = true
+                },
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                SecondarySubnetId = "ss-1234567890abcdef0",
+                TagSpecifications = new List<TagSpecification> {
+                    new TagSpecification {
+                        ResourceType = "virtual-edge-network-gateway-route-table-association",
+                        Tags = new List<Tag> {
+                            new Tag {
+                                Key = "Name",
+                                Value = "Prod Route Table Association"
+                            },
+                            new Tag {
+                                Key = "Environment",
+                                Value = "Production"
+                            }
+                        }
+                    }
+                },
+                VirtualEdgeNetworkGatewayRouteTableId = "vengw-rtb-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkGatewayRouteTableAssociation virtualEdgeNetworkGatewayRouteTableAssociation = response.VirtualEdgeNetworkGatewayRouteTableAssociation;
+
+            #endregion
+        }
+
+        public void EC2CreateVirtualEdgeNetworkRouteServerPeer()
+        {
+            #region CreateVirtualEdgeNetworkRouteServerPeer-1
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVirtualEdgeNetworkRouteServerPeer(new CreateVirtualEdgeNetworkRouteServerPeerRequest
+            {
+                AmazonSideAsn = 64512,
+                BgpOptions = new VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest {
+                    BfdConfiguration = new VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest {
+                        Duration = 100,
+                        Multiplier = 3
+                    },
+                    PeerAsn = 65001,
+                    PeerLivenessDetection = "bfd"
+                },
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                Ipv4PeerAddressRange = "10.0.0.16/29",
+                RouteServerEndpoint = "endpoint-1",
+                SecondarySubnetId = "ss-1234567890abcdef0",
+                TagSpecifications = new List<TagSpecification> {
+                    new TagSpecification {
+                        ResourceType = "virtual-edge-network-route-server-peer",
+                        Tags = new List<Tag> {
+                            new Tag {
+                                Key = "Name",
+                                Value = "Prod Route Server Peer"
+                            },
+                            new Tag {
+                                Key = "Environment",
+                                Value = "Production"
+                            }
+                        }
+                    }
+                }
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkRouteServerPeer virtualEdgeNetworkRouteServerPeer = response.VirtualEdgeNetworkRouteServerPeer;
 
             #endregion
         }
@@ -1115,6 +1419,61 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             #endregion
         }
 
+        public void EC2DeleteSecondaryNetworkAcl()
+        {
+            #region DeleteSecondaryNetworkAcl-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteSecondaryNetworkAcl(new DeleteSecondaryNetworkAclRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                SecondaryNetworkAclId = "snacl-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            SecondaryNetworkAcl secondaryNetworkAcl = response.SecondaryNetworkAcl;
+
+            #endregion
+        }
+
+        public void EC2DeleteSecondaryNetworkAclAssociation()
+        {
+            #region DeleteSecondaryNetworkAclAssociation-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteSecondaryNetworkAclAssociation(new DeleteSecondaryNetworkAclAssociationRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                SecondaryNetworkAclAssociationId = "snacl-assoc-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            SecondaryNetworkAclAssociation secondaryNetworkAclAssociation = response.SecondaryNetworkAclAssociation;
+
+            #endregion
+        }
+
+        public void EC2DeleteSecondaryNetworkAclEntries()
+        {
+            #region DeleteSecondaryNetworkAclEntries-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteSecondaryNetworkAclEntries(new DeleteSecondaryNetworkAclEntriesRequest
+            {
+                Entries = new List<SecondaryNetworkAclEntryKeyRequest> {
+                    new SecondaryNetworkAclEntryKeyRequest {
+                        Direction = "ingress",
+                        RuleNumber = 100
+                    }
+                },
+                SecondaryNetworkAclId = "snacl-1234567890abcdef0"
+            });
+
+            List<SecondaryNetworkAclEntry> secondaryNetworkAclEntries = response.SecondaryNetworkAclEntries;
+
+            #endregion
+        }
+
         public void EC2DeleteSecondarySubnet()
         {
             #region DeleteSecondarySubnet-1
@@ -1205,6 +1564,108 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
                 }
             });
 
+
+            #endregion
+        }
+
+        public void EC2DeleteVirtualEdgeNetworkGateway()
+        {
+            #region DeleteVirtualEdgeNetworkGateway-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteVirtualEdgeNetworkGateway(new DeleteVirtualEdgeNetworkGatewayRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                VirtualEdgeNetworkGatewayId = "vengw-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkGateway virtualEdgeNetworkGateway = response.VirtualEdgeNetworkGateway;
+
+            #endregion
+        }
+
+        public void EC2DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement()
+        {
+            #region DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(new DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest
+            {
+                Ipv4CidrBlock = "203.0.113.0/24",
+                VirtualEdgeNetworkGatewayId = "vengw-1234567890abcdef0"
+            });
+
+            VirtualEdgeNetworkGatewayAllowedAdvertisement virtualEdgeNetworkGatewayAllowedAdvertisement = response.VirtualEdgeNetworkGatewayAllowedAdvertisement;
+
+            #endregion
+        }
+
+        public void EC2DeleteVirtualEdgeNetworkGatewayRoutes()
+        {
+            #region DeleteVirtualEdgeNetworkGatewayRoutes-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteVirtualEdgeNetworkGatewayRoutes(new DeleteVirtualEdgeNetworkGatewayRoutesRequest
+            {
+                Ipv4DestinationCidrBlocks = new List<string> {
+                    "0.0.0.0/0"
+                },
+                VirtualEdgeNetworkGatewayRouteTableId = "vengw-rtb-1234567890abcdef0"
+            });
+
+            List<VirtualEdgeNetworkGatewayRoute> virtualEdgeNetworkGatewayRoutes = response.VirtualEdgeNetworkGatewayRoutes;
+
+            #endregion
+        }
+
+        public void EC2DeleteVirtualEdgeNetworkGatewayRouteTable()
+        {
+            #region DeleteVirtualEdgeNetworkGatewayRouteTable-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteVirtualEdgeNetworkGatewayRouteTable(new DeleteVirtualEdgeNetworkGatewayRouteTableRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                VirtualEdgeNetworkGatewayRouteTableId = "vengw-rtb-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkGatewayRouteTable virtualEdgeNetworkGatewayRouteTable = response.VirtualEdgeNetworkGatewayRouteTable;
+
+            #endregion
+        }
+
+        public void EC2DeleteVirtualEdgeNetworkGatewayRouteTableAssociation()
+        {
+            #region DeleteVirtualEdgeNetworkGatewayRouteTableAssociation-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(new DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                VirtualEdgeNetworkGatewayRouteTableAssociationId = "vengw-rtb-assoc-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkGatewayRouteTableAssociation virtualEdgeNetworkGatewayRouteTableAssociation = response.VirtualEdgeNetworkGatewayRouteTableAssociation;
+
+            #endregion
+        }
+
+        public void EC2DeleteVirtualEdgeNetworkRouteServerPeer()
+        {
+            #region DeleteVirtualEdgeNetworkRouteServerPeer-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DeleteVirtualEdgeNetworkRouteServerPeer(new DeleteVirtualEdgeNetworkRouteServerPeerRequest
+            {
+                ClientToken = "550e8400-e29b-41d4-a716-446655440000",
+                VirtualEdgeNetworkRouteServerPeerId = "venrsp-1234567890abcdef0"
+            });
+
+            string clientToken = response.ClientToken;
+            VirtualEdgeNetworkRouteServerPeer virtualEdgeNetworkRouteServerPeer = response.VirtualEdgeNetworkRouteServerPeer;
 
             #endregion
         }
@@ -1873,6 +2334,64 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             #endregion
         }
 
+        public void EC2DescribeSecondaryNetworkAclAssociations()
+        {
+            #region DescribeSecondaryNetworkAclAssociations-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeSecondaryNetworkAclAssociations(new DescribeSecondaryNetworkAclAssociationsRequest
+            {
+                SecondaryNetworkAclAssociationIds = new List<string> {
+                    "snacl-assoc-1234567890abcdef0",
+                    "snacl-assoc-1234567890abcdef1"
+                }
+            });
+
+            List<SecondaryNetworkAclAssociation> secondaryNetworkAclAssociations = response.SecondaryNetworkAclAssociations;
+
+            #endregion
+        }
+
+        public void EC2DescribeSecondaryNetworkAclEntries()
+        {
+            #region DescribeSecondaryNetworkAclEntries-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeSecondaryNetworkAclEntries(new DescribeSecondaryNetworkAclEntriesRequest
+            {
+                Filters = new List<Filter> {
+                    new Filter {
+                        Name = "secondary-network-acl-id",
+                        Values = new List<string> {
+                            "snacl-1234567890abcdef0"
+                        }
+                    }
+                }
+            });
+
+            List<SecondaryNetworkAclEntry> secondaryNetworkAclEntries = response.SecondaryNetworkAclEntries;
+
+            #endregion
+        }
+
+        public void EC2DescribeSecondaryNetworkAcls()
+        {
+            #region DescribeSecondaryNetworkAcls-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeSecondaryNetworkAcls(new DescribeSecondaryNetworkAclsRequest
+            {
+                SecondaryNetworkAclIds = new List<string> {
+                    "snacl-1234567890abcdef0",
+                    "snacl-1234567890abcdef1"
+                }
+            });
+
+            List<SecondaryNetworkAcl> secondaryNetworkAcls = response.SecondaryNetworkAcls;
+
+            #endregion
+        }
+
         public void EC2DescribeSecondaryNetworks()
         {
             #region DescribeSecondaryNetworks-1
@@ -2199,6 +2718,152 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             });
 
             List<TagDescription> tags = response.Tags;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements()
+        {
+            #region DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(new DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest
+            {
+                Filters = new List<Filter> {
+                    new Filter {
+                        Name = "virtual-edge-network-gateway-id",
+                        Values = new List<string> {
+                            "vengw-1234567890abcdef0"
+                        }
+                    }
+                }
+            });
+
+            List<VirtualEdgeNetworkGatewayAllowedAdvertisement> virtualEdgeNetworkGatewayAllowedAdvertisements = response.VirtualEdgeNetworkGatewayAllowedAdvertisements;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGatewayRoutes()
+        {
+            #region DescribeVirtualEdgeNetworkGatewayRoutes-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGatewayRoutes(new DescribeVirtualEdgeNetworkGatewayRoutesRequest
+            {
+                Filters = new List<Filter> {
+                    new Filter {
+                        Name = "virtual-edge-network-gateway-route-table-id",
+                        Values = new List<string> {
+                            "vengw-rtb-1234567890abcdef0"
+                        }
+                    }
+                }
+            });
+
+            List<VirtualEdgeNetworkGatewayRoute> virtualEdgeNetworkGatewayRoutes = response.VirtualEdgeNetworkGatewayRoutes;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGatewayRouteTableAssociations()
+        {
+            #region DescribeVirtualEdgeNetworkGatewayRouteTableAssociations-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(new DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest
+            {
+                VirtualEdgeNetworkGatewayRouteTableAssociationIds = new List<string> {
+                    "vengw-rtb-assoc-1234567890abcdef0",
+                    "vengw-rtb-assoc-1234567890abcdef1"
+                }
+            });
+
+            List<VirtualEdgeNetworkGatewayRouteTableAssociation> virtualEdgeNetworkGatewayRouteTableAssociations = response.VirtualEdgeNetworkGatewayRouteTableAssociations;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGatewayRouteTableFib()
+        {
+            #region DescribeVirtualEdgeNetworkGatewayRouteTableFib-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGatewayRouteTableFib(new DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest
+            {
+                VirtualEdgeNetworkGatewayRouteTableId = "vengw-rtb-1234567890abcdef0"
+            });
+
+            List<VirtualEdgeNetworkGatewayRouteFibEntry> virtualEdgeNetworkGatewayRoutes = response.VirtualEdgeNetworkGatewayRoutes;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGatewayRouteTableRib()
+        {
+            #region DescribeVirtualEdgeNetworkGatewayRouteTableRib-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGatewayRouteTableRib(new DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest
+            {
+                VirtualEdgeNetworkGatewayRouteTableId = "vengw-rtb-1234567890abcdef0"
+            });
+
+            List<VirtualEdgeNetworkGatewayRouteRibEntry> virtualEdgeNetworkGatewayRoutes = response.VirtualEdgeNetworkGatewayRoutes;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGatewayRouteTables()
+        {
+            #region DescribeVirtualEdgeNetworkGatewayRouteTables-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGatewayRouteTables(new DescribeVirtualEdgeNetworkGatewayRouteTablesRequest
+            {
+                VirtualEdgeNetworkGatewayRouteTableIds = new List<string> {
+                    "vengw-rtb-1234567890abcdef0",
+                    "vengw-rtb-1234567890abcdef1"
+                }
+            });
+
+            List<VirtualEdgeNetworkGatewayRouteTable> virtualEdgeNetworkGatewayRouteTables = response.VirtualEdgeNetworkGatewayRouteTables;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkGateways()
+        {
+            #region DescribeVirtualEdgeNetworkGateways-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkGateways(new DescribeVirtualEdgeNetworkGatewaysRequest
+            {
+                VirtualEdgeNetworkGatewayIds = new List<string> {
+                    "vengw-1234567890abcdef0",
+                    "vengw-1234567890abcdef1"
+                }
+            });
+
+            List<VirtualEdgeNetworkGateway> virtualEdgeNetworkGateways = response.VirtualEdgeNetworkGateways;
+
+            #endregion
+        }
+
+        public void EC2DescribeVirtualEdgeNetworkRouteServerPeers()
+        {
+            #region DescribeVirtualEdgeNetworkRouteServerPeers-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVirtualEdgeNetworkRouteServerPeers(new DescribeVirtualEdgeNetworkRouteServerPeersRequest
+            {
+                VirtualEdgeNetworkRouteServerPeerIds = new List<string> {
+                    "venrsp-1234567890abcdef0",
+                    "venrsp-1234567890abcdef1"
+                }
+            });
+
+            List<VirtualEdgeNetworkRouteServerPeer> virtualEdgeNetworkRouteServerPeers = response.VirtualEdgeNetworkRouteServerPeers;
 
             #endregion
         }

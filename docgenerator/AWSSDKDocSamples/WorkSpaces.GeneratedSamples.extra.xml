@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.AssociateAccountModels(Amazon.WorkSpaces.Model.AssociateAccountModelsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.AssociateAccountModels(Amazon.WorkSpaces.Model.AssociateAccountModelsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateAccountModelsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateAccountModelsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds three models to the account's model list.
+        </para>
+        <code title="Example – Adding models to an account's model list" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="AssociateAccountModels-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.AssociateAgentEnforcedPolicy(Amazon.WorkSpaces.Model.AssociateAgentEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.AssociateAgentEnforcedPolicy(Amazon.WorkSpaces.Model.AssociateAgentEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateAgentEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateAgentEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example applies an agent-enforced policy to a WorkSpace.
+        </para>
+        <code title="Example – Applying an agent-enforced policy to a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="AssociateAgentEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.AssociateWorkspaceAgenticConnectors(Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticConnectorsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.AssociateWorkspaceAgenticConnectors(Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticConnectorsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticConnectorsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticConnectorsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds an activated connector to an agentic WorkSpace.
+        </para>
+        <code title="Example – Adding a connector to a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="AssociateWorkspaceAgenticConnectors-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.AssociateWorkspaceAgenticContexts(Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticContextsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.AssociateWorkspaceAgenticContexts(Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticContextsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticContextsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticContextsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds a context to an agentic WorkSpace.
+        </para>
+        <code title="Example – Adding a context to a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="AssociateWorkspaceAgenticContexts-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.AssociateWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.AssociateWorkspaceEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.AssociateWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.AssociateWorkspaceEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example applies a WorkSpace-enforced policy to a WorkSpace.
+        </para>
+        <code title="Example – Applying a WorkSpace-enforced policy to a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="AssociateWorkspaceEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.AssociateWorkspaceModels(Amazon.WorkSpaces.Model.AssociateWorkspaceModelsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.AssociateWorkspaceModels(Amazon.WorkSpaces.Model.AssociateWorkspaceModelsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceModelsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.AssociateWorkspaceModelsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds a model to an agentic WorkSpace. The model must already be on your account's model list. To add it, call AssociateAccountModels.
+        </para>
+        <code title="Example – Adding a model to a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="AssociateWorkspaceModels-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetAgentEnforcedPolicy(Amazon.WorkSpaces.Model.BatchGetAgentEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetAgentEnforcedPolicy(Amazon.WorkSpaces.Model.BatchGetAgentEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgentEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgentEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets an agent-enforced policy, including its policy document.
+        </para>
+        <code title="Example – Getting an agent-enforced policy" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetAgentEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetAgenticConnector(Amazon.WorkSpaces.Model.BatchGetAgenticConnectorRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetAgenticConnector(Amazon.WorkSpaces.Model.BatchGetAgenticConnectorRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgenticConnectorRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgenticConnectorResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets the configuration of a connector.
+        </para>
+        <code title="Example – Getting details for a connector" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetAgenticConnector-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetAgenticContextMetadata(Amazon.WorkSpaces.Model.BatchGetAgenticContextMetadataRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetAgenticContextMetadata(Amazon.WorkSpaces.Model.BatchGetAgenticContextMetadataRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgenticContextMetadataRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgenticContextMetadataResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets the metadata, without the body, of two contexts.
+        </para>
+        <code title="Example – Getting metadata for several contexts" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetAgenticContextMetadata-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetAgenticPersonaConfiguration(Amazon.WorkSpaces.Model.BatchGetAgenticPersonaConfigurationRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetAgenticPersonaConfiguration(Amazon.WorkSpaces.Model.BatchGetAgenticPersonaConfigurationRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgenticPersonaConfigurationRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgenticPersonaConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets a persona configuration.
+        </para>
+        <code title="Example – Getting a persona configuration" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetAgenticPersonaConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetAgentRuntime(Amazon.WorkSpaces.Model.BatchGetAgentRuntimeRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetAgentRuntime(Amazon.WorkSpaces.Model.BatchGetAgentRuntimeRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgentRuntimeRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetAgentRuntimeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets the name of an agent runtime.
+        </para>
+        <code title="Example – Getting details for an agent runtime" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetAgentRuntime-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetModel(Amazon.WorkSpaces.Model.BatchGetModelRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetModel(Amazon.WorkSpaces.Model.BatchGetModelRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetModelRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetModelResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets two models. The second model ID doesn't exist, so it's returned in Errors.
+        </para>
+        <code title="Example – Getting details for several models" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetModel-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.BatchGetWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.BatchGetWorkspaceEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.BatchGetWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.BatchGetWorkspaceEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetWorkspaceEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.BatchGetWorkspaceEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets a WorkSpace-enforced policy, including its policy document.
+        </para>
+        <code title="Example – Getting a WorkSpace-enforced policy" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="BatchGetWorkspaceEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.CreateAgentEnforcedPolicy(Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.CreateAgentEnforcedPolicy(Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an agent-enforced policy that blocks user-installed extensions.
+        </para>
+        <code title="Example – Creating an agent-enforced policy" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="CreateAgentEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.CreateAgenticContext(Amazon.WorkSpaces.Model.CreateAgenticContextRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.CreateAgenticContext(Amazon.WorkSpaces.Model.CreateAgenticContextRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateAgenticContextRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateAgenticContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a steering context that agents read from the file coding-standards.md.
+        </para>
+        <code title="Example – Creating a steering context" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="CreateAgenticContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.CreateAgenticPersonaConfiguration(Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.CreateAgenticPersonaConfiguration(Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a persona configuration with two models, a connector, a context, and both enforced policies.
+        </para>
+        <code title="Example – Creating a persona configuration" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="CreateAgenticPersonaConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.CreateWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.CreateWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a WorkSpace-enforced policy that keeps internet access on.
+        </para>
+        <code title="Example – Creating a WorkSpace-enforced policy" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="CreateWorkspaceEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DeleteAgentEnforcedPolicy(Amazon.WorkSpaces.Model.DeleteAgentEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DeleteAgentEnforcedPolicy(Amazon.WorkSpaces.Model.DeleteAgentEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteAgentEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteAgentEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an agent-enforced policy.
+        </para>
+        <code title="Example – Deleting an agent-enforced policy" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DeleteAgentEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DeleteAgenticContext(Amazon.WorkSpaces.Model.DeleteAgenticContextRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DeleteAgenticContext(Amazon.WorkSpaces.Model.DeleteAgenticContextRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteAgenticContextRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteAgenticContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a context.
+        </para>
+        <code title="Example – Deleting a context" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DeleteAgenticContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DeleteAgenticPersonaConfiguration(Amazon.WorkSpaces.Model.DeleteAgenticPersonaConfigurationRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DeleteAgenticPersonaConfiguration(Amazon.WorkSpaces.Model.DeleteAgenticPersonaConfigurationRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteAgenticPersonaConfigurationRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteAgenticPersonaConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a persona configuration.
+        </para>
+        <code title="Example – Deleting a persona configuration" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DeleteAgenticPersonaConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DeleteWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.DeleteWorkspaceEnforcedPolicyRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DeleteWorkspaceEnforcedPolicy(Amazon.WorkSpaces.Model.DeleteWorkspaceEnforcedPolicyRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteWorkspaceEnforcedPolicyRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DeleteWorkspaceEnforcedPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a WorkSpace-enforced policy.
+        </para>
+        <code title="Example – Deleting a WorkSpace-enforced policy" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DeleteWorkspaceEnforcedPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DisassociateAccountModels(Amazon.WorkSpaces.Model.DisassociateAccountModelsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DisassociateAccountModels(Amazon.WorkSpaces.Model.DisassociateAccountModelsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateAccountModelsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateAccountModelsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes two models from the account's model list.
+        </para>
+        <code title="Example – Removing models from an account" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DisassociateAccountModels-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DisassociateWorkspaceAgenticConnectors(Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticConnectorsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DisassociateWorkspaceAgenticConnectors(Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticConnectorsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticConnectorsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticConnectorsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes a connector from an agentic WorkSpace.
+        </para>
+        <code title="Example – Removing a connector from a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DisassociateWorkspaceAgenticConnectors-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DisassociateWorkspaceAgenticContexts(Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticContextsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DisassociateWorkspaceAgenticContexts(Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticContextsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticContextsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticContextsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes a context from an agentic WorkSpace.
+        </para>
+        <code title="Example – Removing a context from a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DisassociateWorkspaceAgenticContexts-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.DisassociateWorkspaceModels(Amazon.WorkSpaces.Model.DisassociateWorkspaceModelsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.DisassociateWorkspaceModels(Amazon.WorkSpaces.Model.DisassociateWorkspaceModelsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateWorkspaceModelsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.DisassociateWorkspaceModelsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes a model from an agentic WorkSpace.
+        </para>
+        <code title="Example – Removing a model from a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="DisassociateWorkspaceModels-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.GetAgenticAccountSetup(Amazon.WorkSpaces.Model.GetAgenticAccountSetupRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.GetAgenticAccountSetup(Amazon.WorkSpaces.Model.GetAgenticAccountSetupRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.GetAgenticAccountSetupRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.GetAgenticAccountSetupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the agentic setup status of the calling account.
+        </para>
+        <code title="Example – Checking the agentic setup status of an account" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="GetAgenticAccountSetup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.GetAgenticContext(Amazon.WorkSpaces.Model.GetAgenticContextRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.GetAgenticContext(Amazon.WorkSpaces.Model.GetAgenticContextRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.GetAgenticContextRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.GetAgenticContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets a context, including its body.
+        </para>
+        <code title="Example – Getting a context" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="GetAgenticContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.GetAgenticWorkspaceConfiguration(Amazon.WorkSpaces.Model.GetAgenticWorkspaceConfigurationRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.GetAgenticWorkspaceConfiguration(Amazon.WorkSpaces.Model.GetAgenticWorkspaceConfigurationRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.GetAgenticWorkspaceConfigurationRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.GetAgenticWorkspaceConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets the models, agent runtime, connectors, contexts, enforced policies, and agent health of a WorkSpace.
+        </para>
+        <code title="Example – Getting the agentic configuration of a WorkSpace" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="GetAgenticWorkspaceConfiguration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListAccountModels(Amazon.WorkSpaces.Model.ListAccountModelsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListAccountModels(Amazon.WorkSpaces.Model.ListAccountModelsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAccountModelsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAccountModelsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the models on the calling account's model list.
+        </para>
+        <code title="Example – Listing the models on an account's model list" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListAccountModels-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListAgentEnforcedPolicies(Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListAgentEnforcedPolicies(Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the agent-enforced policies that you created.
+        </para>
+        <code title="Example – Listing your agent-enforced policies" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListAgentEnforcedPolicies-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListAgenticConnectors(Amazon.WorkSpaces.Model.ListAgenticConnectorsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListAgenticConnectors(Amazon.WorkSpaces.Model.ListAgenticConnectorsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgenticConnectorsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgenticConnectorsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the connectors that are activated in the account.
+        </para>
+        <code title="Example – Listing activated connectors" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListAgenticConnectors-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListAgenticContexts(Amazon.WorkSpaces.Model.ListAgenticContextsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListAgenticContexts(Amazon.WorkSpaces.Model.ListAgenticContextsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgenticContextsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgenticContextsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the steering contexts in the account.
+        </para>
+        <code title="Example – Listing steering contexts" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListAgenticContexts-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListAgenticPersonaConfigurations(Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListAgenticPersonaConfigurations(Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the persona configurations in the account.
+        </para>
+        <code title="Example – Listing persona configurations" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListAgenticPersonaConfigurations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListSupportedModels(Amazon.WorkSpaces.Model.ListSupportedModelsRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListSupportedModels(Amazon.WorkSpaces.Model.ListSupportedModelsRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListSupportedModelsRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListSupportedModelsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the first two models that you can add to your account's model list. To get the next page, call ListSupportedModels again with the returned NextToken.
+        </para>
+        <code title="Example – Listing the models that Agentic WorkSpaces supports" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListSupportedModels-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.ListWorkspaceEnforcedPolicies(Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.ListWorkspaceEnforcedPolicies(Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the WorkSpace-enforced policies that you created.
+        </para>
+        <code title="Example – Listing your WorkSpace-enforced policies" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="ListWorkspaceEnforcedPolicies-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.StartAgenticAccountSetup(Amazon.WorkSpaces.Model.StartAgenticAccountSetupRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.StartAgenticAccountSetup(Amazon.WorkSpaces.Model.StartAgenticAccountSetupRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.StartAgenticAccountSetupRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.StartAgenticAccountSetupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example starts agentic setup for the calling account. Setup runs asynchronously. To track its progress, call GetAgenticAccountSetup.
+        </para>
+        <code title="Example – Setting up an account for Agentic WorkSpaces" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="StartAgenticAccountSetup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.WorkSpaces.IAmazonWorkSpaces.UpdateAgenticConnectorActivationStatus(Amazon.WorkSpaces.Model.UpdateAgenticConnectorActivationStatusRequest)" />
+      <member name="M:Amazon.WorkSpaces.AmazonWorkSpacesClient.UpdateAgenticConnectorActivationStatus(Amazon.WorkSpaces.Model.UpdateAgenticConnectorActivationStatusRequest)" />
+      <member name="T:Amazon.WorkSpaces.Model.UpdateAgenticConnectorActivationStatusRequest" />
+      <member name="T:Amazon.WorkSpaces.Model.UpdateAgenticConnectorActivationStatusResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example activates a connector so that it can be associated with WorkSpaces and persona configurations.
+        </para>
+        <code title="Example – Activating a connector" source=".\AWSSDKDocSamples\WorkSpaces\WorkSpaces.GeneratedSamples.cs" region="UpdateAgenticConnectorActivationStatus-1" />
+      </example>
+    </value>
+  </doc>
+</docs>
