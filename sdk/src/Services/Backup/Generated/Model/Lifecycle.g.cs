@@ -75,6 +75,10 @@ namespace Amazon.Backup.Model
         /// and <c>DeleteAfterEvent</c> will delete after whichever condition is satisfied first.
         /// Not valid as an input.
         /// </para>
+        ///  
+        /// <para>
+        /// Valid values: <c>DELETE_AFTER_COPY</c> | <c>DELETE_AFTER_NEXT_BACKUP</c>.
+        /// </para>
         /// </summary>
         public LifecycleDeleteAfterEvent DeleteAfterEvent { get; set; }
 

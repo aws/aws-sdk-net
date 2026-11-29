@@ -75,6 +75,25 @@ namespace Amazon.Backup.Model
         internal bool IsSetBackupVaultName() => this.BackupVaultName != null;
 
         /// <summary>
+        /// Gets and sets the property ReportsInS3. 
+        /// <para>
+        /// The configuration for delivering file-level error reports to an Amazon S3 bucket.
+        /// A file-level error report lists the individual files that Backup could not back up
+        /// or restore during a job.
+        /// </para>
+        ///  
+        /// <para>
+        /// This parameter is supported only for local backup vaults.
+        /// </para>
+        /// </summary>
+        public ReportsInS3Configuration ReportsInS3 { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReportsInS3 property is set.
+        /// </summary>
+        internal bool IsSetReportsInS3() => this.ReportsInS3 != null;
+
+        /// <summary>
         /// Gets and sets the property SNSTopicArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events;

@@ -411,6 +411,31 @@ namespace Amazon.Backup
         public static readonly BackupVaultEvent EKS_RESTORE_OBJECT_SKIPPED = new BackupVaultEvent("EKS_RESTORE_OBJECT_SKIPPED");
 
         /// <summary>
+        /// Constant LOG_BACKUP_CAPTURING for BackupVaultEvent
+        /// </summary>
+        public static readonly BackupVaultEvent LOG_BACKUP_CAPTURING = new BackupVaultEvent("LOG_BACKUP_CAPTURING");
+
+        /// <summary>
+        /// Constant LOG_BACKUP_NOT_CAPTURING for BackupVaultEvent
+        /// </summary>
+        public static readonly BackupVaultEvent LOG_BACKUP_NOT_CAPTURING = new BackupVaultEvent("LOG_BACKUP_NOT_CAPTURING");
+
+        /// <summary>
+        /// Constant LOG_BACKUP_PENDING for BackupVaultEvent
+        /// </summary>
+        public static readonly BackupVaultEvent LOG_BACKUP_PENDING = new BackupVaultEvent("LOG_BACKUP_PENDING");
+
+        /// <summary>
+        /// Constant LOG_BACKUP_RANGE_BREAK for BackupVaultEvent
+        /// </summary>
+        public static readonly BackupVaultEvent LOG_BACKUP_RANGE_BREAK = new BackupVaultEvent("LOG_BACKUP_RANGE_BREAK");
+
+        /// <summary>
+        /// Constant LOG_BACKUP_UNKNOWN for BackupVaultEvent
+        /// </summary>
+        public static readonly BackupVaultEvent LOG_BACKUP_UNKNOWN = new BackupVaultEvent("LOG_BACKUP_UNKNOWN");
+
+        /// <summary>
         /// Constant RECOVERY_POINT_INDEXING_FAILED for BackupVaultEvent
         /// </summary>
         public static readonly BackupVaultEvent RECOVERY_POINT_INDEXING_FAILED = new BackupVaultEvent("RECOVERY_POINT_INDEXING_FAILED");
@@ -857,6 +882,11 @@ namespace Amazon.Backup
         /// Constant DELETE_AFTER_COPY for LifecycleDeleteAfterEvent
         /// </summary>
         public static readonly LifecycleDeleteAfterEvent DELETE_AFTER_COPY = new LifecycleDeleteAfterEvent("DELETE_AFTER_COPY");
+
+        /// <summary>
+        /// Constant DELETE_AFTER_NEXT_BACKUP for LifecycleDeleteAfterEvent
+        /// </summary>
+        public static readonly LifecycleDeleteAfterEvent DELETE_AFTER_NEXT_BACKUP = new LifecycleDeleteAfterEvent("DELETE_AFTER_NEXT_BACKUP");
 
         /// <summary>
         /// Constructs a custom LifecycleDeleteAfterEvent for a value not among the defined constants.
@@ -1878,6 +1908,11 @@ namespace Amazon.Backup
         /// Constant BACKUP_VAULT for VaultType
         /// </summary>
         public static readonly VaultType BACKUP_VAULT = new VaultType("BACKUP_VAULT");
+
+        /// <summary>
+        /// Constant LOCAL_BACKUP_VAULT for VaultType
+        /// </summary>
+        public static readonly VaultType LOCAL_BACKUP_VAULT = new VaultType("LOCAL_BACKUP_VAULT");
 
         /// <summary>
         /// Constant LOGICALLY_AIR_GAPPED_BACKUP_VAULT for VaultType

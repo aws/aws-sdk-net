@@ -84,6 +84,16 @@ namespace Amazon.Backup.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+            if (publicRequest.IsSetReportsInS3())
+            {
+                context.Writer.WritePropertyName("ReportsInS3");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ReportsInS3ConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ReportsInS3, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetSNSTopicArn())
             {
                 context.Writer.WritePropertyName("SNSTopicArn");

@@ -959,6 +959,132 @@ namespace Amazon.Backup
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a local backup vault for a backup appliance. A local backup vault represents,
+        /// in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs
+        /// in your own environment. Recovery points in a local backup vault are stored on the
+        /// appliance.
+        /// 
+        ///  
+        /// <para>
+        /// Resources that you register with a backup appliance always back up to the appliance's
+        /// local backup vault. To store those recovery points in the Amazon Web Services Cloud,
+        /// copy them to a backup vault or a logically air-gapped backup vault.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each backup appliance can have one local backup vault. A local backup vault must be
+        /// encrypted with a customer managed KMS key, and you can't change the key after you
+        /// create the vault.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Do not include sensitive data, such as passport numbers, in the name of a backup vault.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLocalBackupVault service method.</param>
+        /// <returns>The response from the CreateLocalBackupVault service method, as returned by Backup.</returns>
+        /// <exception cref="Amazon.Backup.Model.AlreadyExistsException">
+        /// The required resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.InvalidParameterValueException">
+        /// Indicates that something is wrong with a parameter's value. For example, the value
+        /// is out of range.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.LimitExceededException">
+        /// A limit in the request has been exceeded; for example, a maximum number of items allowed
+        /// in a request.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.MissingParameterValueException">
+        /// Indicates that a required parameter is missing.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.ResourceNotFoundException">
+        /// A resource that is required for the action doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.ServiceUnavailableException">
+        /// The request failed due to a temporary failure of the server.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/CreateLocalBackupVault">REST API Reference for CreateLocalBackupVault Operation</seealso>
+        public virtual CreateLocalBackupVaultResponse CreateLocalBackupVault(CreateLocalBackupVaultRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLocalBackupVaultRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLocalBackupVaultResponseUnmarshaller.Instance;
+
+            return Invoke<CreateLocalBackupVaultResponse>(request, options);
+        }
+#else
+        internal virtual CreateLocalBackupVaultResponse CreateLocalBackupVault(CreateLocalBackupVaultRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLocalBackupVaultRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLocalBackupVaultResponseUnmarshaller.Instance;
+
+            return Invoke<CreateLocalBackupVaultResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a local backup vault for a backup appliance. A local backup vault represents,
+        /// in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs
+        /// in your own environment. Recovery points in a local backup vault are stored on the
+        /// appliance.
+        /// 
+        ///  
+        /// <para>
+        /// Resources that you register with a backup appliance always back up to the appliance's
+        /// local backup vault. To store those recovery points in the Amazon Web Services Cloud,
+        /// copy them to a backup vault or a logically air-gapped backup vault.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each backup appliance can have one local backup vault. A local backup vault must be
+        /// encrypted with a customer managed KMS key, and you can't change the key after you
+        /// create the vault.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Do not include sensitive data, such as passport numbers, in the name of a backup vault.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLocalBackupVault service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateLocalBackupVault service method, as returned by Backup.</returns>
+        /// <exception cref="Amazon.Backup.Model.AlreadyExistsException">
+        /// The required resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.InvalidParameterValueException">
+        /// Indicates that something is wrong with a parameter's value. For example, the value
+        /// is out of range.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.LimitExceededException">
+        /// A limit in the request has been exceeded; for example, a maximum number of items allowed
+        /// in a request.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.MissingParameterValueException">
+        /// Indicates that a required parameter is missing.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.ResourceNotFoundException">
+        /// A resource that is required for the action doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.Backup.Model.ServiceUnavailableException">
+        /// The request failed due to a temporary failure of the server.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/CreateLocalBackupVault">REST API Reference for CreateLocalBackupVault Operation</seealso>
+        public virtual Task<CreateLocalBackupVaultResponse> CreateLocalBackupVaultAsync(CreateLocalBackupVaultRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLocalBackupVaultRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLocalBackupVaultResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateLocalBackupVaultResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a logical container to where backups may be copied.
         /// 
         ///  
@@ -1860,6 +1986,10 @@ namespace Amazon.Backup
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteBackupVault service method.</param>
         /// <returns>The response from the DeleteBackupVault service method, as returned by Backup.</returns>
+        /// <exception cref="Amazon.Backup.Model.ConflictException">
+        /// Backup can't perform the action that you requested until it finishes performing a
+        /// previous action. Try again later.
+        /// </exception>
         /// <exception cref="Amazon.Backup.Model.InvalidParameterValueException">
         /// Indicates that something is wrong with a parameter's value. For example, the value
         /// is out of range.
@@ -1906,6 +2036,10 @@ namespace Amazon.Backup
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the DeleteBackupVault service method, as returned by Backup.</returns>
+        /// <exception cref="Amazon.Backup.Model.ConflictException">
+        /// Backup can't perform the action that you requested until it finishes performing a
+        /// previous action. Try again later.
+        /// </exception>
         /// <exception cref="Amazon.Backup.Model.InvalidParameterValueException">
         /// Indicates that something is wrong with a parameter's value. For example, the value
         /// is out of range.

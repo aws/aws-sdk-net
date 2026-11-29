@@ -35,6 +35,20 @@ namespace Amazon.Backup.Model
     public partial class DescribeBackupVaultResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property ApplianceArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the backup appliance that the local backup vault
+        /// is associated with. This value is returned only for local backup vaults.
+        /// </para>
+        /// </summary>
+        public string ApplianceArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ApplianceArn property is set.
+        /// </summary>
+        internal bool IsSetApplianceArn() => this.ApplianceArn != null;
+
+        /// <summary>
         /// Gets and sets the property BackupVaultArn. 
         /// <para>
         /// An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example,

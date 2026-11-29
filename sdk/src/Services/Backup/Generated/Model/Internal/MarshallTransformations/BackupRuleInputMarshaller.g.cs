@@ -100,6 +100,17 @@ namespace Amazon.Backup.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetLocalBackupConfiguration())
+            {
+                context.Writer.WritePropertyName("LocalBackupConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = LocalBackupConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.LocalBackupConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetRecoveryPointTags())
             {
                 context.Writer.WritePropertyName("RecoveryPointTags");

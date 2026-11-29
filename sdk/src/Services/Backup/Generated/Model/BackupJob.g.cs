@@ -524,8 +524,9 @@ namespace Amazon.Backup.Model
         /// Gets and sets the property VaultType. 
         /// <para>
         /// The type of backup vault where the recovery point is stored. Valid values are <c>BACKUP_VAULT</c>
-        /// for standard backup vaults and <c>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</c> for logically
-        /// air-gapped vaults.
+        /// for standard backup vaults, <c>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</c> for logically
+        /// air-gapped vaults, and <c>LOCAL_BACKUP_VAULT</c> for local backup vaults on a backup
+        /// appliance.
         /// </para>
         /// </summary>
         public string VaultType { get; set; }
