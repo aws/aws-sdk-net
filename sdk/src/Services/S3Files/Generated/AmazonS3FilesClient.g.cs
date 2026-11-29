@@ -432,6 +432,88 @@ namespace Amazon.S3Files
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a mount session for an S3 File System and returns a set of endpoints that
+        /// you can use to mount the file system. Each endpoint includes an IP address, a port,
+        /// and a mount token that a client presents when it connects to the endpoint.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateMountSession service method.</param>
+        /// <returns>The response from the CreateMountSession service method, as returned by S3Files.</returns>
+        /// <exception cref="Amazon.S3Files.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. This can occur when
+        /// trying to create a resource that already exists or delete a resource that is in use.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.InternalServerException">
+        /// An internal server error occurred. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.ResourceNotFoundException">
+        /// The specified resource was not found. Verify that the resource exists and that you
+        /// have permission to access it.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.ThrottlingException">
+        /// The request was throttled. Retry your request using exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.ValidationException">
+        /// The input parameters are not valid. Check the parameter values and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/CreateMountSession">REST API Reference for CreateMountSession Operation</seealso>
+        public virtual CreateMountSessionResponse CreateMountSession(CreateMountSessionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateMountSessionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateMountSessionResponseUnmarshaller.Instance;
+
+            return Invoke<CreateMountSessionResponse>(request, options);
+        }
+#else
+        internal virtual CreateMountSessionResponse CreateMountSession(CreateMountSessionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateMountSessionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateMountSessionResponseUnmarshaller.Instance;
+
+            return Invoke<CreateMountSessionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a mount session for an S3 File System and returns a set of endpoints that
+        /// you can use to mount the file system. Each endpoint includes an IP address, a port,
+        /// and a mount token that a client presents when it connects to the endpoint.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateMountSession service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateMountSession service method, as returned by S3Files.</returns>
+        /// <exception cref="Amazon.S3Files.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. This can occur when
+        /// trying to create a resource that already exists or delete a resource that is in use.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.InternalServerException">
+        /// An internal server error occurred. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.ResourceNotFoundException">
+        /// The specified resource was not found. Verify that the resource exists and that you
+        /// have permission to access it.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.ThrottlingException">
+        /// The request was throttled. Retry your request using exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.S3Files.Model.ValidationException">
+        /// The input parameters are not valid. Check the parameter values and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/CreateMountSession">REST API Reference for CreateMountSession Operation</seealso>
+        public virtual Task<CreateMountSessionResponse> CreateMountSessionAsync(CreateMountSessionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateMountSessionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateMountSessionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateMountSessionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a mount target resource as an endpoint for mounting the S3 File System from
         /// compute resources in a specific Availability Zone and VPC. Mount targets provide network
         /// access to the file system.

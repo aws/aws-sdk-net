@@ -60,6 +60,7 @@ namespace Amazon.S3Files.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
+        [AWSProperty(Min = 0, Max = 16)]
         public List<long> SecondaryGids { get; set; } = AWSConfigs.InitializeCollections ? new List<long>() : null;
 
         /// <summary>
