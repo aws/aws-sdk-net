@@ -30,12 +30,26 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CloudWatchOmni.Model
 {
     /// <summary>
-    /// Top-level rule definition. {@code telemetryRule} members are optional at the Smithy
-    /// level to support PATCH semantics on UpdateAlert (send only the sub-blocks you want
-    /// to change). On CreateAlert, presence is enforced by the service-side validator.
+    /// Top-level rule definition. Exactly one member is set. Rule members are optional at
+    /// the Smithy level to support PATCH semantics on UpdateAlert. Both rule kinds apply
+    /// only the sub-blocks supplied; a present block replaces that block whole. CreateAlert
+    /// requires a complete rule through service-side validation.
     /// </summary>
     public partial class Rule
     {
+        /// <summary>
+        /// Gets and sets the property SloRule. An alert on the burn rate or the error budget
+        /// of a service level objective (SLO) in the same space. On UpdateAlert, omitted members
+        /// stay unchanged and a supplied block replaces that block whole. An alert cannot switch
+        /// between telemetryRule and sloRule.
+        /// </summary>
+        public SloRule SloRule { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SloRule property is set.
+        /// </summary>
+        internal bool IsSetSloRule() => this.SloRule != null;
+
         /// <summary>
         /// Gets and sets the property TelemetryRule. The telemetry-based rule definition.
         /// </summary>

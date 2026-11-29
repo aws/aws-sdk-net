@@ -102,6 +102,16 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
 
                     context.Writer.WriteEndMap();
                 }
+                if (publicRequest.IsSetIdentityCenterConfiguration())
+                {
+                    context.Writer.WriteTextString("identityCenterConfiguration");
+                    context.Writer.WriteStartMap(null);
+
+                    var marshaller = SpaceIdentityCenterConfigurationMarshaller.Instance;
+                    marshaller.Marshall(publicRequest.IdentityCenterConfiguration, context);
+
+                    context.Writer.WriteEndMap();
+                }
                 if (publicRequest.IsSetName())
                 {
                     context.Writer.WriteTextString("name");

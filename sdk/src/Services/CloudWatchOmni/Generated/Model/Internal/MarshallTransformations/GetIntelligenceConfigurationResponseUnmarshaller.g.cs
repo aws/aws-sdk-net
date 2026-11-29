@@ -61,15 +61,33 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "autoInvestigations":
+                        context.AddPathSegment("AutoInvestigations");
+                        unmarshalledObject.AutoInvestigations = new CborListUnmarshaller<AutoInvestigationEntry, AutoInvestigationEntryUnmarshaller>(AutoInvestigationEntryUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "createdAt":
                         context.AddPathSegment("CreatedAt");
                         unmarshalledObject.CreatedAt = CborNullableDateTimeUnmarshaller.Instance.Unmarshall(context);
                         context.PopPathSegment();
                         break;
 
+                    case "intelligenceEnabled":
+                        context.AddPathSegment("IntelligenceEnabled");
+                        unmarshalledObject.IntelligenceEnabled = CborNullableBoolUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "kmsKeyArn":
                         context.AddPathSegment("KmsKeyArn");
                         unmarshalledObject.KmsKeyArn = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "notificationTargets":
+                        context.AddPathSegment("NotificationTargets");
+                        unmarshalledObject.NotificationTargets = new CborListUnmarshaller<IntelligenceNotificationTargetEntry, IntelligenceNotificationTargetEntryUnmarshaller>(IntelligenceNotificationTargetEntryUnmarshaller.Instance).Unmarshall(context);
                         context.PopPathSegment();
                         break;
 

@@ -102,6 +102,18 @@ namespace Amazon.CloudWatchOmni.Model
         internal bool IsSetProfileId() => this.ProfileId != null;
 
         /// <summary>
+        /// Gets and sets the property SloId. The SLO the alert is built on. Present only for
+        /// alerts with an sloRule; absent for telemetry alerts.
+        /// </summary>
+        [AWSProperty(Min = 32, Max = 32)]
+        public string SloId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SloId property is set.
+        /// </summary>
+        internal bool IsSetSloId() => this.SloId != null;
+
+        /// <summary>
         /// Gets and sets the property SpaceId. The ID of the space the alert belongs to.
         /// </summary>
         public string SpaceId { get; set; }

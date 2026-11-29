@@ -52,7 +52,7 @@ namespace Amazon.CloudWatchOmni.Model
 
         /// <summary>
         /// Gets and sets the property CredentialType. Selects which member-account credential
-        /// to return. Set this to SPACE_OPERATION.
+        /// to return.
         /// </summary>
         [AWSProperty(Required = true)]
         public OrganizationCredentialType CredentialType { get; set; }

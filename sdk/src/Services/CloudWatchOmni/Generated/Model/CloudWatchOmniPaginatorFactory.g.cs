@@ -73,6 +73,14 @@ namespace Amazon.CloudWatchOmni.Model
         }
 
         /// <summary>
+        /// Paginator for ListAnomalies operation
+        /// </summary>
+        public IListAnomaliesPaginator ListAnomalies(ListAnomaliesRequest request)
+        {
+            return new ListAnomaliesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListDomainAccessGrantsForOrganization operation
         /// </summary>
         public IListDomainAccessGrantsForOrganizationPaginator ListDomainAccessGrantsForOrganization(ListDomainAccessGrantsForOrganizationRequest request)
@@ -89,6 +97,22 @@ namespace Amazon.CloudWatchOmni.Model
         }
 
         /// <summary>
+        /// Paginator for ListExperimentRuns operation
+        /// </summary>
+        public IListExperimentRunsPaginator ListExperimentRuns(ListExperimentRunsRequest request)
+        {
+            return new ListExperimentRunsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListExperiments operation
+        /// </summary>
+        public IListExperimentsPaginator ListExperiments(ListExperimentsRequest request)
+        {
+            return new ListExperimentsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListIntegrations operation
         /// </summary>
         public IListIntegrationsPaginator ListIntegrations(ListIntegrationsRequest request)
@@ -97,11 +121,35 @@ namespace Amazon.CloudWatchOmni.Model
         }
 
         /// <summary>
+        /// Paginator for ListLookups operation
+        /// </summary>
+        public IListLookupsPaginator ListLookups(ListLookupsRequest request)
+        {
+            return new ListLookupsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListObservations operation
+        /// </summary>
+        public IListObservationsPaginator ListObservations(ListObservationsRequest request)
+        {
+            return new ListObservationsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListOmniDashboards operation
         /// </summary>
         public IListOmniDashboardsPaginator ListOmniDashboards(ListOmniDashboardsRequest request)
         {
             return new ListOmniDashboardsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListOmniSlos operation
+        /// </summary>
+        public IListOmniSlosPaginator ListOmniSlos(ListOmniSlosRequest request)
+        {
+            return new ListOmniSlosPaginator(this.client, request);
         }
 
         /// <summary>

@@ -47,6 +47,25 @@ namespace Amazon.CloudWatchOmni.Model
         internal bool IsSetAccountId() => this.AccountId != null;
 
         /// <summary>
+        /// Gets and sets the property AutoInvestigations. The automatic-investigation entries
+        /// for the account in this Region. Absent or empty means automatic investigations are
+        /// off. Observations is in preview release and is subject to change.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 1)]
+        public List<AutoInvestigationEntry> AutoInvestigations { get; set; } = AWSConfigs.InitializeCollections ? new List<AutoInvestigationEntry>() : null;
+
+        /// <summary>
+        /// Checks to see if the AutoInvestigations property is set.
+        /// </summary>
+        internal bool IsSetAutoInvestigations() => this.AutoInvestigations != null && (this.AutoInvestigations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property CreatedAt. ISO-8601 timestamp of initial creation.
         /// </summary>
         [AWSProperty(Required = true)]
@@ -56,6 +75,19 @@ namespace Amazon.CloudWatchOmni.Model
         /// Checks to see if the CreatedAt property is set.
         /// </summary>
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property IntelligenceEnabled. Whether Observations, which detects
+        /// anomalies and correlates them into observations, is enabled for the account. It is
+        /// false when the account has not enabled it. Observations is in preview release and
+        /// is subject to change.
+        /// </summary>
+        public bool? IntelligenceEnabled { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IntelligenceEnabled property is set.
+        /// </summary>
+        internal bool IsSetIntelligenceEnabled() => this.IntelligenceEnabled.HasValue;
 
         /// <summary>
         /// Gets and sets the property KmsKeyArn. The currently active KMS key ARN for customer-managed
@@ -68,6 +100,25 @@ namespace Amazon.CloudWatchOmni.Model
         /// Checks to see if the KmsKeyArn property is set.
         /// </summary>
         internal bool IsSetKmsKeyArn() => this.KmsKeyArn != null;
+
+        /// <summary>
+        /// Gets and sets the property NotificationTargets. The destinations Intelligence notifications
+        /// are sent to. Every entry carries its service-assigned targetId. Observations is in
+        /// preview release and is subject to change.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 10)]
+        public List<IntelligenceNotificationTargetEntry> NotificationTargets { get; set; } = AWSConfigs.InitializeCollections ? new List<IntelligenceNotificationTargetEntry>() : null;
+
+        /// <summary>
+        /// Checks to see if the NotificationTargets property is set.
+        /// </summary>
+        internal bool IsSetNotificationTargets() => this.NotificationTargets != null && (this.NotificationTargets.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property UpdatedAt. ISO-8601 timestamp of the last update.

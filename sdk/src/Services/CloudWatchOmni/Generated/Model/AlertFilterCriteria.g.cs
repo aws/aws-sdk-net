@@ -97,6 +97,26 @@ namespace Amazon.CloudWatchOmni.Model
         internal bool IsSetNotificationsEnabled() => this.NotificationsEnabled.HasValue;
 
         /// <summary>
+        /// Gets and sets the property SloIds. Filter to alerts whose {@code rule.sloRule.sloId}
+        /// matches any entry (OR semantics). Alerts with a telemetryRule never match, and an
+        /// unknown id matches nothing. Combines with the other filters using AND; it is not part
+        /// of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 50)]
+        public List<string> SloIds { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the SloIds property is set.
+        /// </summary>
+        internal bool IsSetSloIds() => this.SloIds != null && (this.SloIds.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property StateValue. Filter to alerts currently in any of these
         /// states (OR semantics).
         /// <para />

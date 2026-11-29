@@ -62,6 +62,12 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "sloRule":
+                        context.AddPathSegment("SloRule");
+                        unmarshalledObject.SloRule = SloRuleUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "telemetryRule":
                         context.AddPathSegment("TelemetryRule");
                         unmarshalledObject.TelemetryRule = TelemetryRuleUnmarshaller.Instance.Unmarshall(context);

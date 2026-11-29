@@ -1,0 +1,96 @@
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License").
+ * You may not use this file except in compliance with the License.
+ * A copy of the License is located at
+ * 
+ *  http://aws.amazon.com/apache2.0
+ * 
+ * or in the "license" file accompanying this file. This file is distributed
+ * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+ * express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+
+/*
+ * Do not modify this file. This file is generated from the smithy.json service model.
+ */
+using System;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+using System.Text;
+using System.IO;
+using System.Net;
+using Amazon.Runtime;
+using Amazon.Runtime.Internal;
+
+using Amazon.CloudWatchOmni.Model;
+using Amazon.Runtime.Internal.Transform;
+using Amazon.Runtime.Internal.Util;
+using Amazon.Extensions.CborProtocol;
+using Amazon.Extensions.CborProtocol.Internal;
+using Amazon.Extensions.CborProtocol.Internal.Transform;
+
+#pragma warning disable CS0612,CS0618
+
+namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
+{
+    /// <summary>
+    /// SloRule Marshaller
+    /// </summary>
+    public partial class SloRuleMarshaller : IRequestMarshaller<SloRule, CborMarshallerContext>
+    {
+        /// <summary>
+        /// Marshall the structure from the request object to the service
+        /// </summary>
+        public void Marshall(SloRule requestObject, CborMarshallerContext context)
+        {
+            if (requestObject == null) return;
+
+            if (requestObject.IsSetCondition())
+            {
+                context.Writer.WriteTextString("condition");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = SloAlertConditionMarshaller.Instance;
+                marshaller.Marshall(requestObject.Condition, context);
+
+                context.Writer.WriteEndMap();
+            }
+
+            if (requestObject.IsSetEvaluation())
+            {
+                context.Writer.WriteTextString("evaluation");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = AlertEvaluationMarshaller.Instance;
+                marshaller.Marshall(requestObject.Evaluation, context);
+
+                context.Writer.WriteEndMap();
+            }
+
+            if (requestObject.IsSetNoData())
+            {
+                context.Writer.WriteTextString("noData");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = NoDataMarshaller.Instance;
+                marshaller.Marshall(requestObject.NoData, context);
+
+                context.Writer.WriteEndMap();
+            }
+
+            if (requestObject.IsSetSloId())
+            {
+                context.Writer.WriteTextString("sloId");
+                context.Writer.WriteTextString(requestObject.SloId);
+            }
+        }
+
+        /// <summary>
+        /// Singleton Marshaller
+        /// </summary>
+        public readonly static SloRuleMarshaller Instance = new SloRuleMarshaller();
+    }
+}

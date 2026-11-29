@@ -48,6 +48,17 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetCrossRegionConfiguration())
+            {
+                context.Writer.WriteTextString("crossRegionConfiguration");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = IdentityCenterCrossRegionConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.CrossRegionConfiguration, context);
+
+                context.Writer.WriteEndMap();
+            }
+
             if (requestObject.IsSetIdentityCenterInstanceArn())
             {
                 context.Writer.WriteTextString("identityCenterInstanceArn");

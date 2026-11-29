@@ -118,6 +118,11 @@ namespace Amazon.CloudWatchOmni
         public static readonly AccessGrantPrincipalType IDC_USER = new AccessGrantPrincipalType("IDC_USER");
 
         /// <summary>
+        /// Constant SLO for AccessGrantPrincipalType
+        /// </summary>
+        public static readonly AccessGrantPrincipalType SLO = new AccessGrantPrincipalType("SLO");
+
+        /// <summary>
         /// Constructs a custom AccessGrantPrincipalType for a value not among the defined constants.
         /// </summary>
         public AccessGrantPrincipalType(string value) : base(value) { }
@@ -359,6 +364,52 @@ namespace Amazon.CloudWatchOmni
     }
 
     /// <summary>
+    /// Constants used for properties of type AnomalySignalType.
+    /// </summary>
+    public class AnomalySignalType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Logs for AnomalySignalType
+        /// </summary>
+        public static readonly AnomalySignalType Logs = new AnomalySignalType("logs");
+
+        /// <summary>
+        /// Constant Metrics for AnomalySignalType
+        /// </summary>
+        public static readonly AnomalySignalType Metrics = new AnomalySignalType("metrics");
+
+        /// <summary>
+        /// Constant Traces for AnomalySignalType
+        /// </summary>
+        public static readonly AnomalySignalType Traces = new AnomalySignalType("traces");
+
+        /// <summary>
+        /// Constructs a custom AnomalySignalType for a value not among the defined constants.
+        /// </summary>
+        public AnomalySignalType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AnomalySignalType FindValue(string value)
+        {
+            return FindValue<AnomalySignalType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AnomalySignalType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AssumeStatus.
     /// </summary>
     public class AssumeStatus : ConstantClass
@@ -446,6 +497,194 @@ namespace Amazon.CloudWatchOmni
     }
 
     /// <summary>
+    /// Constants used for properties of type CaseExecutionStatus.
+    /// </summary>
+    public class CaseExecutionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for CaseExecutionStatus
+        /// </summary>
+        public static readonly CaseExecutionStatus COMPLETED = new CaseExecutionStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant NOT_RUN for CaseExecutionStatus
+        /// </summary>
+        public static readonly CaseExecutionStatus NOT_RUN = new CaseExecutionStatus("NOT_RUN");
+
+        /// <summary>
+        /// Constant TARGET_ERROR for CaseExecutionStatus
+        /// </summary>
+        public static readonly CaseExecutionStatus TARGET_ERROR = new CaseExecutionStatus("TARGET_ERROR");
+
+        /// <summary>
+        /// Constant TIMED_OUT for CaseExecutionStatus
+        /// </summary>
+        public static readonly CaseExecutionStatus TIMED_OUT = new CaseExecutionStatus("TIMED_OUT");
+
+        /// <summary>
+        /// Constructs a custom CaseExecutionStatus for a value not among the defined constants.
+        /// </summary>
+        public CaseExecutionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CaseExecutionStatus FindValue(string value)
+        {
+            return FindValue<CaseExecutionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CaseExecutionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CaseStatus.
+    /// </summary>
+    public class CaseStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus COMPLETED = new CaseStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus FAILED = new CaseStatus("FAILED");
+
+        /// <summary>
+        /// Constant NOT_RUN for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus NOT_RUN = new CaseStatus("NOT_RUN");
+
+        /// <summary>
+        /// Constant NOT_SCORED for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus NOT_SCORED = new CaseStatus("NOT_SCORED");
+
+        /// <summary>
+        /// Constant PASSED for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus PASSED = new CaseStatus("PASSED");
+
+        /// <summary>
+        /// Constant TARGET_ERROR for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus TARGET_ERROR = new CaseStatus("TARGET_ERROR");
+
+        /// <summary>
+        /// Constant TIMED_OUT for CaseStatus
+        /// </summary>
+        public static readonly CaseStatus TIMED_OUT = new CaseStatus("TIMED_OUT");
+
+        /// <summary>
+        /// Constructs a custom CaseStatus for a value not among the defined constants.
+        /// </summary>
+        public CaseStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CaseStatus FindValue(string value)
+        {
+            return FindValue<CaseStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CaseStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CaseStatusReason.
+    /// </summary>
+    public class CaseStatusReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant EVALUATOR_ERROR for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason EVALUATOR_ERROR = new CaseStatusReason("EVALUATOR_ERROR");
+
+        /// <summary>
+        /// Constant RUN_STOPPED for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason RUN_STOPPED = new CaseStatusReason("RUN_STOPPED");
+
+        /// <summary>
+        /// Constant SCORING_ERROR for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason SCORING_ERROR = new CaseStatusReason("SCORING_ERROR");
+
+        /// <summary>
+        /// Constant SCORING_THROTTLED for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason SCORING_THROTTLED = new CaseStatusReason("SCORING_THROTTLED");
+
+        /// <summary>
+        /// Constant SPANS_MISSING for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason SPANS_MISSING = new CaseStatusReason("SPANS_MISSING");
+
+        /// <summary>
+        /// Constant TARGET_INVOKE_ERROR for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason TARGET_INVOKE_ERROR = new CaseStatusReason("TARGET_INVOKE_ERROR");
+
+        /// <summary>
+        /// Constant TARGET_RESPONSE_INVALID for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason TARGET_RESPONSE_INVALID = new CaseStatusReason("TARGET_RESPONSE_INVALID");
+
+        /// <summary>
+        /// Constant TURN_TIME_LIMIT for CaseStatusReason
+        /// </summary>
+        public static readonly CaseStatusReason TURN_TIME_LIMIT = new CaseStatusReason("TURN_TIME_LIMIT");
+
+        /// <summary>
+        /// Constructs a custom CaseStatusReason for a value not among the defined constants.
+        /// </summary>
+        public CaseStatusReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CaseStatusReason FindValue(string value)
+        {
+            return FindValue<CaseStatusReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CaseStatusReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type Comparator.
     /// </summary>
     public class Comparator : ConstantClass
@@ -491,6 +730,93 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator Comparator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DatasetSourceType.
+    /// </summary>
+    public class DatasetSourceType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AGENTCORE for DatasetSourceType
+        /// </summary>
+        public static readonly DatasetSourceType AGENTCORE = new DatasetSourceType("AGENTCORE");
+
+        /// <summary>
+        /// Constant FILE for DatasetSourceType
+        /// </summary>
+        public static readonly DatasetSourceType FILE = new DatasetSourceType("FILE");
+
+        /// <summary>
+        /// Constant OTHER for DatasetSourceType
+        /// </summary>
+        public static readonly DatasetSourceType OTHER = new DatasetSourceType("OTHER");
+
+        /// <summary>
+        /// Constructs a custom DatasetSourceType for a value not among the defined constants.
+        /// </summary>
+        public DatasetSourceType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DatasetSourceType FindValue(string value)
+        {
+            return FindValue<DatasetSourceType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DatasetSourceType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DeltaMode.
+    /// </summary>
+    public class DeltaMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant ABSOLUTE for DeltaMode
+        /// </summary>
+        public static readonly DeltaMode ABSOLUTE = new DeltaMode("ABSOLUTE");
+
+        /// <summary>
+        /// Constant RATIO for DeltaMode
+        /// </summary>
+        public static readonly DeltaMode RATIO = new DeltaMode("RATIO");
+
+        /// <summary>
+        /// Constructs a custom DeltaMode for a value not among the defined constants.
+        /// </summary>
+        public DeltaMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeltaMode FindValue(string value)
+        {
+            return FindValue<DeltaMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeltaMode(string value)
         {
             return FindValue(value);
         }
@@ -614,6 +940,190 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator EncryptionStrategy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ExperimentRunSource.
+    /// </summary>
+    public class ExperimentRunSource : ConstantClass
+    {
+        /// <summary>
+        /// Constant HOSTED for ExperimentRunSource
+        /// </summary>
+        public static readonly ExperimentRunSource HOSTED = new ExperimentRunSource("HOSTED");
+
+        /// <summary>
+        /// Constant REPORTED for ExperimentRunSource
+        /// </summary>
+        public static readonly ExperimentRunSource REPORTED = new ExperimentRunSource("REPORTED");
+
+        /// <summary>
+        /// Constructs a custom ExperimentRunSource for a value not among the defined constants.
+        /// </summary>
+        public ExperimentRunSource(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ExperimentRunSource FindValue(string value)
+        {
+            return FindValue<ExperimentRunSource>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ExperimentRunSource(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ExperimentRunStatus.
+    /// </summary>
+    public class ExperimentRunStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for ExperimentRunStatus
+        /// </summary>
+        public static readonly ExperimentRunStatus COMPLETED = new ExperimentRunStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant DID_NOT_FINISH for ExperimentRunStatus
+        /// </summary>
+        public static readonly ExperimentRunStatus DID_NOT_FINISH = new ExperimentRunStatus("DID_NOT_FINISH");
+
+        /// <summary>
+        /// Constant RUNNING for ExperimentRunStatus
+        /// </summary>
+        public static readonly ExperimentRunStatus RUNNING = new ExperimentRunStatus("RUNNING");
+
+        /// <summary>
+        /// Constant STOPPING for ExperimentRunStatus
+        /// </summary>
+        public static readonly ExperimentRunStatus STOPPING = new ExperimentRunStatus("STOPPING");
+
+        /// <summary>
+        /// Constructs a custom ExperimentRunStatus for a value not among the defined constants.
+        /// </summary>
+        public ExperimentRunStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ExperimentRunStatus FindValue(string value)
+        {
+            return FindValue<ExperimentRunStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ExperimentRunStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ExperimentRunStatusReason.
+    /// </summary>
+    public class ExperimentRunStatusReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant INTERNAL_ERROR for ExperimentRunStatusReason
+        /// </summary>
+        public static readonly ExperimentRunStatusReason INTERNAL_ERROR = new ExperimentRunStatusReason("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant RESULTS_WRITE_DENIED for ExperimentRunStatusReason
+        /// </summary>
+        public static readonly ExperimentRunStatusReason RESULTS_WRITE_DENIED = new ExperimentRunStatusReason("RESULTS_WRITE_DENIED");
+
+        /// <summary>
+        /// Constant RESULTS_WRITE_FAILED for ExperimentRunStatusReason
+        /// </summary>
+        public static readonly ExperimentRunStatusReason RESULTS_WRITE_FAILED = new ExperimentRunStatusReason("RESULTS_WRITE_FAILED");
+
+        /// <summary>
+        /// Constant RUNNER_FAILED for ExperimentRunStatusReason
+        /// </summary>
+        public static readonly ExperimentRunStatusReason RUNNER_FAILED = new ExperimentRunStatusReason("RUNNER_FAILED");
+
+        /// <summary>
+        /// Constant STOPPED for ExperimentRunStatusReason
+        /// </summary>
+        public static readonly ExperimentRunStatusReason STOPPED = new ExperimentRunStatusReason("STOPPED");
+
+        /// <summary>
+        /// Constructs a custom ExperimentRunStatusReason for a value not among the defined constants.
+        /// </summary>
+        public ExperimentRunStatusReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ExperimentRunStatusReason FindValue(string value)
+        {
+            return FindValue<ExperimentRunStatusReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ExperimentRunStatusReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ExperimentType.
+    /// </summary>
+    public class ExperimentType : ConstantClass
+    {
+        /// <summary>
+        /// Constant DATASET for ExperimentType
+        /// </summary>
+        public static readonly ExperimentType DATASET = new ExperimentType("DATASET");
+
+        /// <summary>
+        /// Constructs a custom ExperimentType for a value not among the defined constants.
+        /// </summary>
+        public ExperimentType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ExperimentType FindValue(string value)
+        {
+            return FindValue<ExperimentType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ExperimentType(string value)
         {
             return FindValue(value);
         }
@@ -747,6 +1257,21 @@ namespace Amazon.CloudWatchOmni
         public static readonly IntegrationType EXTERNAL_AGENT = new IntegrationType("EXTERNAL_AGENT");
 
         /// <summary>
+        /// Constant GITHUB for IntegrationType
+        /// </summary>
+        public static readonly IntegrationType GITHUB = new IntegrationType("GITHUB");
+
+        /// <summary>
+        /// Constant GITHUB_ENTERPRISE for IntegrationType
+        /// </summary>
+        public static readonly IntegrationType GITHUB_ENTERPRISE = new IntegrationType("GITHUB_ENTERPRISE");
+
+        /// <summary>
+        /// Constant PAGERDUTY for IntegrationType
+        /// </summary>
+        public static readonly IntegrationType PAGERDUTY = new IntegrationType("PAGERDUTY");
+
+        /// <summary>
         /// Constant SLACK for IntegrationType
         /// </summary>
         public static readonly IntegrationType SLACK = new IntegrationType("SLACK");
@@ -772,6 +1297,52 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator IntegrationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type IntelligenceNotificationTargetType.
+    /// </summary>
+    public class IntelligenceNotificationTargetType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Pagerduty for IntelligenceNotificationTargetType
+        /// </summary>
+        public static readonly IntelligenceNotificationTargetType Pagerduty = new IntelligenceNotificationTargetType("pagerduty");
+
+        /// <summary>
+        /// Constant Slack for IntelligenceNotificationTargetType
+        /// </summary>
+        public static readonly IntelligenceNotificationTargetType Slack = new IntelligenceNotificationTargetType("slack");
+
+        /// <summary>
+        /// Constant Sns for IntelligenceNotificationTargetType
+        /// </summary>
+        public static readonly IntelligenceNotificationTargetType Sns = new IntelligenceNotificationTargetType("sns");
+
+        /// <summary>
+        /// Constructs a custom IntelligenceNotificationTargetType for a value not among the defined constants.
+        /// </summary>
+        public IntelligenceNotificationTargetType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IntelligenceNotificationTargetType FindValue(string value)
+        {
+            return FindValue<IntelligenceNotificationTargetType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IntelligenceNotificationTargetType(string value)
         {
             return FindValue(value);
         }
@@ -1018,6 +1589,11 @@ namespace Amazon.CloudWatchOmni
     public class NotificationTargetType : ConstantClass
     {
         /// <summary>
+        /// Constant Investigation for NotificationTargetType
+        /// </summary>
+        public static readonly NotificationTargetType Investigation = new NotificationTargetType("investigation");
+
+        /// <summary>
         /// Constant Pagerduty for NotificationTargetType
         /// </summary>
         public static readonly NotificationTargetType Pagerduty = new NotificationTargetType("pagerduty");
@@ -1059,10 +1635,102 @@ namespace Amazon.CloudWatchOmni
     }
 
     /// <summary>
+    /// Constants used for properties of type ObservationSeverity.
+    /// </summary>
+    public class ObservationSeverity : ConstantClass
+    {
+        /// <summary>
+        /// Constant HIGH for ObservationSeverity
+        /// </summary>
+        public static readonly ObservationSeverity HIGH = new ObservationSeverity("HIGH");
+
+        /// <summary>
+        /// Constant LOW for ObservationSeverity
+        /// </summary>
+        public static readonly ObservationSeverity LOW = new ObservationSeverity("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for ObservationSeverity
+        /// </summary>
+        public static readonly ObservationSeverity MEDIUM = new ObservationSeverity("MEDIUM");
+
+        /// <summary>
+        /// Constructs a custom ObservationSeverity for a value not among the defined constants.
+        /// </summary>
+        public ObservationSeverity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ObservationSeverity FindValue(string value)
+        {
+            return FindValue<ObservationSeverity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ObservationSeverity(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ObservationStatus.
+    /// </summary>
+    public class ObservationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for ObservationStatus
+        /// </summary>
+        public static readonly ObservationStatus ACTIVE = new ObservationStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant INACTIVE for ObservationStatus
+        /// </summary>
+        public static readonly ObservationStatus INACTIVE = new ObservationStatus("INACTIVE");
+
+        /// <summary>
+        /// Constructs a custom ObservationStatus for a value not among the defined constants.
+        /// </summary>
+        public ObservationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ObservationStatus FindValue(string value)
+        {
+            return FindValue<ObservationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ObservationStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type OrganizationCredentialType.
     /// </summary>
     public class OrganizationCredentialType : ConstantClass
     {
+        /// <summary>
+        /// Constant PROVISIONING for OrganizationCredentialType
+        /// </summary>
+        public static readonly OrganizationCredentialType PROVISIONING = new OrganizationCredentialType("PROVISIONING");
+
         /// <summary>
         /// Constant SPACE_OPERATION for OrganizationCredentialType
         /// </summary>
@@ -1228,6 +1896,47 @@ namespace Amazon.CloudWatchOmni
     }
 
     /// <summary>
+    /// Constants used for properties of type ProducerKind.
+    /// </summary>
+    public class ProducerKind : ConstantClass
+    {
+        /// <summary>
+        /// Constant CUSTOM for ProducerKind
+        /// </summary>
+        public static readonly ProducerKind CUSTOM = new ProducerKind("CUSTOM");
+
+        /// <summary>
+        /// Constant SDK for ProducerKind
+        /// </summary>
+        public static readonly ProducerKind SDK = new ProducerKind("SDK");
+
+        /// <summary>
+        /// Constructs a custom ProducerKind for a value not among the defined constants.
+        /// </summary>
+        public ProducerKind(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ProducerKind FindValue(string value)
+        {
+            return FindValue<ProducerKind>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ProducerKind(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type QueryLanguage.
     /// </summary>
     public class QueryLanguage : ConstantClass
@@ -1320,6 +2029,88 @@ namespace Amazon.CloudWatchOmni
     }
 
     /// <summary>
+    /// Constants used for properties of type RatingScale.
+    /// </summary>
+    public class RatingScale : ConstantClass
+    {
+        /// <summary>
+        /// Constant CATEGORICAL for RatingScale
+        /// </summary>
+        public static readonly RatingScale CATEGORICAL = new RatingScale("CATEGORICAL");
+
+        /// <summary>
+        /// Constant NUMERIC for RatingScale
+        /// </summary>
+        public static readonly RatingScale NUMERIC = new RatingScale("NUMERIC");
+
+        /// <summary>
+        /// Constructs a custom RatingScale for a value not among the defined constants.
+        /// </summary>
+        public RatingScale(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RatingScale FindValue(string value)
+        {
+            return FindValue<RatingScale>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RatingScale(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RelatedChangeType.
+    /// </summary>
+    public class RelatedChangeType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONFIG_CHANGE for RelatedChangeType
+        /// </summary>
+        public static readonly RelatedChangeType CONFIG_CHANGE = new RelatedChangeType("CONFIG_CHANGE");
+
+        /// <summary>
+        /// Constant DEPLOY for RelatedChangeType
+        /// </summary>
+        public static readonly RelatedChangeType DEPLOY = new RelatedChangeType("DEPLOY");
+
+        /// <summary>
+        /// Constructs a custom RelatedChangeType for a value not among the defined constants.
+        /// </summary>
+        public RelatedChangeType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RelatedChangeType FindValue(string value)
+        {
+            return FindValue<RelatedChangeType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RelatedChangeType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RowScopeOperator.
     /// </summary>
     public class RowScopeOperator : ConstantClass
@@ -1350,6 +2141,88 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator RowScopeOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RuleSource.
+    /// </summary>
+    public class RuleSource : ConstantClass
+    {
+        /// <summary>
+        /// Constant FILE for RuleSource
+        /// </summary>
+        public static readonly RuleSource FILE = new RuleSource("FILE");
+
+        /// <summary>
+        /// Constant INLINE for RuleSource
+        /// </summary>
+        public static readonly RuleSource INLINE = new RuleSource("INLINE");
+
+        /// <summary>
+        /// Constructs a custom RuleSource for a value not among the defined constants.
+        /// </summary>
+        public RuleSource(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RuleSource FindValue(string value)
+        {
+            return FindValue<RuleSource>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RuleSource(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RunRole.
+    /// </summary>
+    public class RunRole : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONTROL for RunRole
+        /// </summary>
+        public static readonly RunRole CONTROL = new RunRole("CONTROL");
+
+        /// <summary>
+        /// Constant TARGET for RunRole
+        /// </summary>
+        public static readonly RunRole TARGET = new RunRole("TARGET");
+
+        /// <summary>
+        /// Constructs a custom RunRole for a value not among the defined constants.
+        /// </summary>
+        public RunRole(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RunRole FindValue(string value)
+        {
+            return FindValue<RunRole>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RunRole(string value)
         {
             return FindValue(value);
         }
@@ -1397,6 +2270,154 @@ namespace Amazon.CloudWatchOmni
     }
 
     /// <summary>
+    /// Constants used for properties of type ScoreDirection.
+    /// </summary>
+    public class ScoreDirection : ConstantClass
+    {
+        /// <summary>
+        /// Constant HIGHER_IS_BETTER for ScoreDirection
+        /// </summary>
+        public static readonly ScoreDirection HIGHER_IS_BETTER = new ScoreDirection("HIGHER_IS_BETTER");
+
+        /// <summary>
+        /// Constant LOWER_IS_BETTER for ScoreDirection
+        /// </summary>
+        public static readonly ScoreDirection LOWER_IS_BETTER = new ScoreDirection("LOWER_IS_BETTER");
+
+        /// <summary>
+        /// Constructs a custom ScoreDirection for a value not among the defined constants.
+        /// </summary>
+        public ScoreDirection(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoreDirection FindValue(string value)
+        {
+            return FindValue<ScoreDirection>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoreDirection(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ScoringErrorCode.
+    /// </summary>
+    public class ScoringErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant EVALUATOR_ERROR for ScoringErrorCode
+        /// </summary>
+        public static readonly ScoringErrorCode EVALUATOR_ERROR = new ScoringErrorCode("EVALUATOR_ERROR");
+
+        /// <summary>
+        /// Constant SCORING_ERROR for ScoringErrorCode
+        /// </summary>
+        public static readonly ScoringErrorCode SCORING_ERROR = new ScoringErrorCode("SCORING_ERROR");
+
+        /// <summary>
+        /// Constant SCORING_THROTTLED for ScoringErrorCode
+        /// </summary>
+        public static readonly ScoringErrorCode SCORING_THROTTLED = new ScoringErrorCode("SCORING_THROTTLED");
+
+        /// <summary>
+        /// Constant SPANS_MISSING for ScoringErrorCode
+        /// </summary>
+        public static readonly ScoringErrorCode SPANS_MISSING = new ScoringErrorCode("SPANS_MISSING");
+
+        /// <summary>
+        /// Constructs a custom ScoringErrorCode for a value not among the defined constants.
+        /// </summary>
+        public ScoringErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoringErrorCode FindValue(string value)
+        {
+            return FindValue<ScoringErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoringErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Severity.
+    /// </summary>
+    public class Severity : ConstantClass
+    {
+        /// <summary>
+        /// Constant Critical for Severity
+        /// </summary>
+        public static readonly Severity Critical = new Severity("critical");
+
+        /// <summary>
+        /// Constant High for Severity
+        /// </summary>
+        public static readonly Severity High = new Severity("high");
+
+        /// <summary>
+        /// Constant Info for Severity
+        /// </summary>
+        public static readonly Severity Info = new Severity("info");
+
+        /// <summary>
+        /// Constant Low for Severity
+        /// </summary>
+        public static readonly Severity Low = new Severity("low");
+
+        /// <summary>
+        /// Constant Medium for Severity
+        /// </summary>
+        public static readonly Severity Medium = new Severity("medium");
+
+        /// <summary>
+        /// Constructs a custom Severity for a value not among the defined constants.
+        /// </summary>
+        public Severity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Severity FindValue(string value)
+        {
+            return FindValue<Severity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Severity(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type Signal.
     /// </summary>
     public class Signal : ConstantClass
@@ -1415,6 +2436,11 @@ namespace Amazon.CloudWatchOmni
         /// Constant METRICS for Signal
         /// </summary>
         public static readonly Signal METRICS = new Signal("METRICS");
+
+        /// <summary>
+        /// Constant PROFILES for Signal
+        /// </summary>
+        public static readonly Signal PROFILES = new Signal("PROFILES");
 
         /// <summary>
         /// Constant TRACES for Signal
@@ -1488,6 +2514,323 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SignalType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloBudgetUnit.
+    /// </summary>
+    public class SloBudgetUnit : ConstantClass
+    {
+        /// <summary>
+        /// Constant EVENTS for SloBudgetUnit
+        /// </summary>
+        public static readonly SloBudgetUnit EVENTS = new SloBudgetUnit("EVENTS");
+
+        /// <summary>
+        /// Constant PERIODS for SloBudgetUnit
+        /// </summary>
+        public static readonly SloBudgetUnit PERIODS = new SloBudgetUnit("PERIODS");
+
+        /// <summary>
+        /// Constructs a custom SloBudgetUnit for a value not among the defined constants.
+        /// </summary>
+        public SloBudgetUnit(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloBudgetUnit FindValue(string value)
+        {
+            return FindValue<SloBudgetUnit>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloBudgetUnit(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloCalendarUnit.
+    /// </summary>
+    public class SloCalendarUnit : ConstantClass
+    {
+        /// <summary>
+        /// Constant MONTH for SloCalendarUnit
+        /// </summary>
+        public static readonly SloCalendarUnit MONTH = new SloCalendarUnit("MONTH");
+
+        /// <summary>
+        /// Constant WEEK for SloCalendarUnit
+        /// </summary>
+        public static readonly SloCalendarUnit WEEK = new SloCalendarUnit("WEEK");
+
+        /// <summary>
+        /// Constructs a custom SloCalendarUnit for a value not among the defined constants.
+        /// </summary>
+        public SloCalendarUnit(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloCalendarUnit FindValue(string value)
+        {
+            return FindValue<SloCalendarUnit>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloCalendarUnit(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloReportErrorCode.
+    /// </summary>
+    public class SloReportErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for SloReportErrorCode
+        /// </summary>
+        public static readonly SloReportErrorCode NOT_FOUND = new SloReportErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom SloReportErrorCode for a value not among the defined constants.
+        /// </summary>
+        public SloReportErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloReportErrorCode FindValue(string value)
+        {
+            return FindValue<SloReportErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloReportErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloSortField.
+    /// </summary>
+    public class SloSortField : ConstantClass
+    {
+        /// <summary>
+        /// Constant NAME for SloSortField
+        /// </summary>
+        public static readonly SloSortField NAME = new SloSortField("NAME");
+
+        /// <summary>
+        /// Constant STATE for SloSortField
+        /// </summary>
+        public static readonly SloSortField STATE = new SloSortField("STATE");
+
+        /// <summary>
+        /// Constructs a custom SloSortField for a value not among the defined constants.
+        /// </summary>
+        public SloSortField(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloSortField FindValue(string value)
+        {
+            return FindValue<SloSortField>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloSortField(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloSortOrder.
+    /// </summary>
+    public class SloSortOrder : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASC for SloSortOrder
+        /// </summary>
+        public static readonly SloSortOrder ASC = new SloSortOrder("ASC");
+
+        /// <summary>
+        /// Constant DESC for SloSortOrder
+        /// </summary>
+        public static readonly SloSortOrder DESC = new SloSortOrder("DESC");
+
+        /// <summary>
+        /// Constructs a custom SloSortOrder for a value not among the defined constants.
+        /// </summary>
+        public SloSortOrder(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloSortOrder FindValue(string value)
+        {
+            return FindValue<SloSortOrder>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloSortOrder(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloState.
+    /// </summary>
+    public class SloState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRITICAL for SloState
+        /// </summary>
+        public static readonly SloState CRITICAL = new SloState("CRITICAL");
+
+        /// <summary>
+        /// Constant NODATA for SloState
+        /// </summary>
+        public static readonly SloState NODATA = new SloState("NODATA");
+
+        /// <summary>
+        /// Constant OK for SloState
+        /// </summary>
+        public static readonly SloState OK = new SloState("OK");
+
+        /// <summary>
+        /// Constant WARNING for SloState
+        /// </summary>
+        public static readonly SloState WARNING = new SloState("WARNING");
+
+        /// <summary>
+        /// Constructs a custom SloState for a value not among the defined constants.
+        /// </summary>
+        public SloState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloState FindValue(string value)
+        {
+            return FindValue<SloState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SloWeekDay.
+    /// </summary>
+    public class SloWeekDay : ConstantClass
+    {
+        /// <summary>
+        /// Constant FRIDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay FRIDAY = new SloWeekDay("FRIDAY");
+
+        /// <summary>
+        /// Constant MONDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay MONDAY = new SloWeekDay("MONDAY");
+
+        /// <summary>
+        /// Constant SATURDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay SATURDAY = new SloWeekDay("SATURDAY");
+
+        /// <summary>
+        /// Constant SUNDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay SUNDAY = new SloWeekDay("SUNDAY");
+
+        /// <summary>
+        /// Constant THURSDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay THURSDAY = new SloWeekDay("THURSDAY");
+
+        /// <summary>
+        /// Constant TUESDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay TUESDAY = new SloWeekDay("TUESDAY");
+
+        /// <summary>
+        /// Constant WEDNESDAY for SloWeekDay
+        /// </summary>
+        public static readonly SloWeekDay WEDNESDAY = new SloWeekDay("WEDNESDAY");
+
+        /// <summary>
+        /// Constructs a custom SloWeekDay for a value not among the defined constants.
+        /// </summary>
+        public SloWeekDay(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SloWeekDay FindValue(string value)
+        {
+            return FindValue<SloWeekDay>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SloWeekDay(string value)
         {
             return FindValue(value);
         }
@@ -1579,6 +2922,52 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator Source(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SpaceDataAccessRoleManagedPolicy.
+    /// </summary>
+    public class SpaceDataAccessRoleManagedPolicy : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_INTEGRATION for SpaceDataAccessRoleManagedPolicy
+        /// </summary>
+        public static readonly SpaceDataAccessRoleManagedPolicy AWS_INTEGRATION = new SpaceDataAccessRoleManagedPolicy("AWS_INTEGRATION");
+
+        /// <summary>
+        /// Constant DEVOPS_AGENT for SpaceDataAccessRoleManagedPolicy
+        /// </summary>
+        public static readonly SpaceDataAccessRoleManagedPolicy DEVOPS_AGENT = new SpaceDataAccessRoleManagedPolicy("DEVOPS_AGENT");
+
+        /// <summary>
+        /// Constant MODEL_INFERENCE for SpaceDataAccessRoleManagedPolicy
+        /// </summary>
+        public static readonly SpaceDataAccessRoleManagedPolicy MODEL_INFERENCE = new SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE");
+
+        /// <summary>
+        /// Constructs a custom SpaceDataAccessRoleManagedPolicy for a value not among the defined constants.
+        /// </summary>
+        public SpaceDataAccessRoleManagedPolicy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SpaceDataAccessRoleManagedPolicy FindValue(string value)
+        {
+            return FindValue<SpaceDataAccessRoleManagedPolicy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SpaceDataAccessRoleManagedPolicy(string value)
         {
             return FindValue(value);
         }
@@ -1707,6 +3096,418 @@ namespace Amazon.CloudWatchOmni
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ThresholdMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TraceAttributeName.
+    /// </summary>
+    public class TraceAttributeName : ConstantClass
+    {
+        /// <summary>
+        /// Constant MODEL for TraceAttributeName
+        /// </summary>
+        public static readonly TraceAttributeName MODEL = new TraceAttributeName("MODEL");
+
+        /// <summary>
+        /// Constant SYSTEM_INSTRUCTIONS for TraceAttributeName
+        /// </summary>
+        public static readonly TraceAttributeName SYSTEM_INSTRUCTIONS = new TraceAttributeName("SYSTEM_INSTRUCTIONS");
+
+        /// <summary>
+        /// Constant TOOL_NAME for TraceAttributeName
+        /// </summary>
+        public static readonly TraceAttributeName TOOL_NAME = new TraceAttributeName("TOOL_NAME");
+
+        /// <summary>
+        /// Constructs a custom TraceAttributeName for a value not among the defined constants.
+        /// </summary>
+        public TraceAttributeName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TraceAttributeName FindValue(string value)
+        {
+            return FindValue<TraceAttributeName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TraceAttributeName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TraceMetricName.
+    /// </summary>
+    public class TraceMetricName : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for TraceMetricName
+        /// </summary>
+        public static readonly TraceMetricName FAILED = new TraceMetricName("FAILED");
+
+        /// <summary>
+        /// Constant INPUT_TOKENS for TraceMetricName
+        /// </summary>
+        public static readonly TraceMetricName INPUT_TOKENS = new TraceMetricName("INPUT_TOKENS");
+
+        /// <summary>
+        /// Constant MODEL_CALLS for TraceMetricName
+        /// </summary>
+        public static readonly TraceMetricName MODEL_CALLS = new TraceMetricName("MODEL_CALLS");
+
+        /// <summary>
+        /// Constant OUTPUT_TOKENS for TraceMetricName
+        /// </summary>
+        public static readonly TraceMetricName OUTPUT_TOKENS = new TraceMetricName("OUTPUT_TOKENS");
+
+        /// <summary>
+        /// Constant TOOL_CALLS for TraceMetricName
+        /// </summary>
+        public static readonly TraceMetricName TOOL_CALLS = new TraceMetricName("TOOL_CALLS");
+
+        /// <summary>
+        /// Constant TURN_LATENCY_MS for TraceMetricName
+        /// </summary>
+        public static readonly TraceMetricName TURN_LATENCY_MS = new TraceMetricName("TURN_LATENCY_MS");
+
+        /// <summary>
+        /// Constructs a custom TraceMetricName for a value not among the defined constants.
+        /// </summary>
+        public TraceMetricName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TraceMetricName FindValue(string value)
+        {
+            return FindValue<TraceMetricName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TraceMetricName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TraceStatsStatus.
+    /// </summary>
+    public class TraceStatsStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABLE for TraceStatsStatus
+        /// </summary>
+        public static readonly TraceStatsStatus AVAILABLE = new TraceStatsStatus("AVAILABLE");
+
+        /// <summary>
+        /// Constant PENDING for TraceStatsStatus
+        /// </summary>
+        public static readonly TraceStatsStatus PENDING = new TraceStatsStatus("PENDING");
+
+        /// <summary>
+        /// Constant UNAVAILABLE for TraceStatsStatus
+        /// </summary>
+        public static readonly TraceStatsStatus UNAVAILABLE = new TraceStatsStatus("UNAVAILABLE");
+
+        /// <summary>
+        /// Constructs a custom TraceStatsStatus for a value not among the defined constants.
+        /// </summary>
+        public TraceStatsStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TraceStatsStatus FindValue(string value)
+        {
+            return FindValue<TraceStatsStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TraceStatsStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TraceStatsStatusReason.
+    /// </summary>
+    public class TraceStatsStatusReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCESS_DENIED for TraceStatsStatusReason
+        /// </summary>
+        public static readonly TraceStatsStatusReason ACCESS_DENIED = new TraceStatsStatusReason("ACCESS_DENIED");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for TraceStatsStatusReason
+        /// </summary>
+        public static readonly TraceStatsStatusReason INTERNAL_ERROR = new TraceStatsStatusReason("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant NO_TRACES for TraceStatsStatusReason
+        /// </summary>
+        public static readonly TraceStatsStatusReason NO_TRACES = new TraceStatsStatusReason("NO_TRACES");
+
+        /// <summary>
+        /// Constant QUERY_FAILED for TraceStatsStatusReason
+        /// </summary>
+        public static readonly TraceStatsStatusReason QUERY_FAILED = new TraceStatsStatusReason("QUERY_FAILED");
+
+        /// <summary>
+        /// Constant SCAN_LIMIT for TraceStatsStatusReason
+        /// </summary>
+        public static readonly TraceStatsStatusReason SCAN_LIMIT = new TraceStatsStatusReason("SCAN_LIMIT");
+
+        /// <summary>
+        /// Constant SPANS_NOT_FOUND for TraceStatsStatusReason
+        /// </summary>
+        public static readonly TraceStatsStatusReason SPANS_NOT_FOUND = new TraceStatsStatusReason("SPANS_NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom TraceStatsStatusReason for a value not among the defined constants.
+        /// </summary>
+        public TraceStatsStatusReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TraceStatsStatusReason FindValue(string value)
+        {
+            return FindValue<TraceStatsStatusReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TraceStatsStatusReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TruncatedField.
+    /// </summary>
+    public class TruncatedField : ConstantClass
+    {
+        /// <summary>
+        /// Constant Input for TruncatedField
+        /// </summary>
+        public static readonly TruncatedField Input = new TruncatedField("input");
+
+        /// <summary>
+        /// Constant Output for TruncatedField
+        /// </summary>
+        public static readonly TruncatedField Output = new TruncatedField("output");
+
+        /// <summary>
+        /// Constructs a custom TruncatedField for a value not among the defined constants.
+        /// </summary>
+        public TruncatedField(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TruncatedField FindValue(string value)
+        {
+            return FindValue<TruncatedField>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TruncatedField(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Verdict.
+    /// </summary>
+    public class Verdict : ConstantClass
+    {
+        /// <summary>
+        /// Constant DID_NOT_FINISH for Verdict
+        /// </summary>
+        public static readonly Verdict DID_NOT_FINISH = new Verdict("DID_NOT_FINISH");
+
+        /// <summary>
+        /// Constant FAILED for Verdict
+        /// </summary>
+        public static readonly Verdict FAILED = new Verdict("FAILED");
+
+        /// <summary>
+        /// Constant PASSED for Verdict
+        /// </summary>
+        public static readonly Verdict PASSED = new Verdict("PASSED");
+
+        /// <summary>
+        /// Constructs a custom Verdict for a value not among the defined constants.
+        /// </summary>
+        public Verdict(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Verdict FindValue(string value)
+        {
+            return FindValue<Verdict>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Verdict(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VerdictReasonCode.
+    /// </summary>
+    public class VerdictReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVERAGE_ABOVE_MAX for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode AVERAGE_ABOVE_MAX = new VerdictReasonCode("AVERAGE_ABOVE_MAX");
+
+        /// <summary>
+        /// Constant AVERAGE_BELOW_MIN for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode AVERAGE_BELOW_MIN = new VerdictReasonCode("AVERAGE_BELOW_MIN");
+
+        /// <summary>
+        /// Constant BELOW_CONTROL for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode BELOW_CONTROL = new VerdictReasonCode("BELOW_CONTROL");
+
+        /// <summary>
+        /// Constant CONTROL_DID_NOT_FINISH for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode CONTROL_DID_NOT_FINISH = new VerdictReasonCode("CONTROL_DID_NOT_FINISH");
+
+        /// <summary>
+        /// Constant FIXED_CASES_BELOW_MIN for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode FIXED_CASES_BELOW_MIN = new VerdictReasonCode("FIXED_CASES_BELOW_MIN");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode INTERNAL_ERROR = new VerdictReasonCode("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant NOT_SCORED_RATE_ABOVE_MAX for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode NOT_SCORED_RATE_ABOVE_MAX = new VerdictReasonCode("NOT_SCORED_RATE_ABOVE_MAX");
+
+        /// <summary>
+        /// Constant PASSED for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode PASSED = new VerdictReasonCode("PASSED");
+
+        /// <summary>
+        /// Constant PASS_RATE_BELOW_MIN for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode PASS_RATE_BELOW_MIN = new VerdictReasonCode("PASS_RATE_BELOW_MIN");
+
+        /// <summary>
+        /// Constant REGRESSED_CASES_ABOVE_MAX for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode REGRESSED_CASES_ABOVE_MAX = new VerdictReasonCode("REGRESSED_CASES_ABOVE_MAX");
+
+        /// <summary>
+        /// Constant RESULTS_WRITE_DENIED for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode RESULTS_WRITE_DENIED = new VerdictReasonCode("RESULTS_WRITE_DENIED");
+
+        /// <summary>
+        /// Constant RESULTS_WRITE_FAILED for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode RESULTS_WRITE_FAILED = new VerdictReasonCode("RESULTS_WRITE_FAILED");
+
+        /// <summary>
+        /// Constant RUNNER_FAILED for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode RUNNER_FAILED = new VerdictReasonCode("RUNNER_FAILED");
+
+        /// <summary>
+        /// Constant SCORE_REGRESSED for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode SCORE_REGRESSED = new VerdictReasonCode("SCORE_REGRESSED");
+
+        /// <summary>
+        /// Constant STOPPED for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode STOPPED = new VerdictReasonCode("STOPPED");
+
+        /// <summary>
+        /// Constant UNPAIRED_CASE_RATE_ABOVE_MAX for VerdictReasonCode
+        /// </summary>
+        public static readonly VerdictReasonCode UNPAIRED_CASE_RATE_ABOVE_MAX = new VerdictReasonCode("UNPAIRED_CASE_RATE_ABOVE_MAX");
+
+        /// <summary>
+        /// Constructs a custom VerdictReasonCode for a value not among the defined constants.
+        /// </summary>
+        public VerdictReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VerdictReasonCode FindValue(string value)
+        {
+            return FindValue<VerdictReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VerdictReasonCode(string value)
         {
             return FindValue(value);
         }

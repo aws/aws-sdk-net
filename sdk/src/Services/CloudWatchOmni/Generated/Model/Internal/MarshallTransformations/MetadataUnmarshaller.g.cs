@@ -74,6 +74,12 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "profiles":
+                        context.AddPathSegment("Profiles");
+                        unmarshalledObject.Profiles = new CborListUnmarshaller<ProfileMetadata, ProfileMetadataUnmarshaller>(ProfileMetadataUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "semantics":
                         context.AddPathSegment("Semantics");
                         unmarshalledObject.Semantics = NodeSemanticsUnmarshaller.Instance.Unmarshall(context);

@@ -83,6 +83,7 @@ namespace Amazon.CloudWatchOmni.Model
         protected AccessDeniedException(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
             : base(info, context)
         {
+            this.ErrorCode = (string)info.GetValue("ErrorCode", typeof(string));
         }
 
         /// <summary>
@@ -95,6 +96,7 @@ namespace Amazon.CloudWatchOmni.Model
         public override void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
         {
             base.GetObjectData(info, context);
+            info.AddValue("ErrorCode", this.ErrorCode);
         }
 #endif
     }
