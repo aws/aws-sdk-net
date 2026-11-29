@@ -22,6 +22,149 @@ using Amazon.Runtime;
 namespace Amazon.S3Tables
 {
     /// <summary>
+    /// Constants used for properties of type ChannelErrorCode.
+    /// </summary>
+    public class ChannelErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant Kms_access_denied for ChannelErrorCode
+        /// </summary>
+        public static readonly ChannelErrorCode Kms_access_denied = new ChannelErrorCode("kms_access_denied");
+
+        /// <summary>
+        /// Constant Kms_key_disabled for ChannelErrorCode
+        /// </summary>
+        public static readonly ChannelErrorCode Kms_key_disabled = new ChannelErrorCode("kms_key_disabled");
+
+        /// <summary>
+        /// Constant Kms_key_not_found for ChannelErrorCode
+        /// </summary>
+        public static readonly ChannelErrorCode Kms_key_not_found = new ChannelErrorCode("kms_key_not_found");
+
+        /// <summary>
+        /// Constructs a custom ChannelErrorCode for a value not among the defined constants.
+        /// </summary>
+        public ChannelErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChannelErrorCode FindValue(string value)
+        {
+            return FindValue<ChannelErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChannelErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ChannelState.
+    /// </summary>
+    public class ChannelState : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for ChannelState
+        /// </summary>
+        public static readonly ChannelState Active = new ChannelState("active");
+
+        /// <summary>
+        /// Constant Failing for ChannelState
+        /// </summary>
+        public static readonly ChannelState Failing = new ChannelState("failing");
+
+        /// <summary>
+        /// Constructs a custom ChannelState for a value not among the defined constants.
+        /// </summary>
+        public ChannelState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChannelState FindValue(string value)
+        {
+            return FindValue<ChannelState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChannelState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ChecksumAlgorithm.
+    /// </summary>
+    public class ChecksumAlgorithm : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRC32 for ChecksumAlgorithm
+        /// </summary>
+        public static readonly ChecksumAlgorithm CRC32 = new ChecksumAlgorithm("CRC32");
+
+        /// <summary>
+        /// Constant CRC32C for ChecksumAlgorithm
+        /// </summary>
+        public static readonly ChecksumAlgorithm CRC32C = new ChecksumAlgorithm("CRC32C");
+
+        /// <summary>
+        /// Constant CRC64NVME for ChecksumAlgorithm
+        /// </summary>
+        public static readonly ChecksumAlgorithm CRC64NVME = new ChecksumAlgorithm("CRC64NVME");
+
+        /// <summary>
+        /// Constant SHA1 for ChecksumAlgorithm
+        /// </summary>
+        public static readonly ChecksumAlgorithm SHA1 = new ChecksumAlgorithm("SHA1");
+
+        /// <summary>
+        /// Constant SHA256 for ChecksumAlgorithm
+        /// </summary>
+        public static readonly ChecksumAlgorithm SHA256 = new ChecksumAlgorithm("SHA256");
+
+        /// <summary>
+        /// Constructs a custom ChecksumAlgorithm for a value not among the defined constants.
+        /// </summary>
+        public ChecksumAlgorithm(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChecksumAlgorithm FindValue(string value)
+        {
+            return FindValue<ChecksumAlgorithm>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChecksumAlgorithm(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type CompressionCodec.
     /// </summary>
     public class CompressionCodec : ConstantClass
@@ -778,6 +921,47 @@ namespace Amazon.S3Tables
     }
 
     /// <summary>
+    /// Constants used for properties of type PayloadFormat.
+    /// </summary>
+    public class PayloadFormat : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVRO for PayloadFormat
+        /// </summary>
+        public static readonly PayloadFormat AVRO = new PayloadFormat("AVRO");
+
+        /// <summary>
+        /// Constant JSON for PayloadFormat
+        /// </summary>
+        public static readonly PayloadFormat JSON = new PayloadFormat("JSON");
+
+        /// <summary>
+        /// Constructs a custom PayloadFormat for a value not among the defined constants.
+        /// </summary>
+        public PayloadFormat(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PayloadFormat FindValue(string value)
+        {
+            return FindValue<PayloadFormat>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PayloadFormat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ReplicationStatus.
     /// </summary>
     public class ReplicationStatus : ConstantClass
@@ -936,6 +1120,129 @@ namespace Amazon.S3Tables
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator StorageClass(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type StorageLensMetricsCategoryType.
+    /// </summary>
+    public class StorageLensMetricsCategoryType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ActivityMetrics for StorageLensMetricsCategoryType
+        /// </summary>
+        public static readonly StorageLensMetricsCategoryType ActivityMetrics = new StorageLensMetricsCategoryType("ActivityMetrics");
+
+        /// <summary>
+        /// Constant MaintenanceMetrics for StorageLensMetricsCategoryType
+        /// </summary>
+        public static readonly StorageLensMetricsCategoryType MaintenanceMetrics = new StorageLensMetricsCategoryType("MaintenanceMetrics");
+
+        /// <summary>
+        /// Constant StorageMetrics for StorageLensMetricsCategoryType
+        /// </summary>
+        public static readonly StorageLensMetricsCategoryType StorageMetrics = new StorageLensMetricsCategoryType("StorageMetrics");
+
+        /// <summary>
+        /// Constructs a custom StorageLensMetricsCategoryType for a value not among the defined constants.
+        /// </summary>
+        public StorageLensMetricsCategoryType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StorageLensMetricsCategoryType FindValue(string value)
+        {
+            return FindValue<StorageLensMetricsCategoryType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StorageLensMetricsCategoryType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type StorageLensOutputFormat.
+    /// </summary>
+    public class StorageLensOutputFormat : ConstantClass
+    {
+        /// <summary>
+        /// Constant CSV for StorageLensOutputFormat
+        /// </summary>
+        public static readonly StorageLensOutputFormat CSV = new StorageLensOutputFormat("CSV");
+
+        /// <summary>
+        /// Constant Parquet for StorageLensOutputFormat
+        /// </summary>
+        public static readonly StorageLensOutputFormat Parquet = new StorageLensOutputFormat("Parquet");
+
+        /// <summary>
+        /// Constructs a custom StorageLensOutputFormat for a value not among the defined constants.
+        /// </summary>
+        public StorageLensOutputFormat(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StorageLensOutputFormat FindValue(string value)
+        {
+            return FindValue<StorageLensOutputFormat>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StorageLensOutputFormat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type StorageLensOutputSchemaVersion.
+    /// </summary>
+    public class StorageLensOutputSchemaVersion : ConstantClass
+    {
+        /// <summary>
+        /// Constant V_1 for StorageLensOutputSchemaVersion
+        /// </summary>
+        public static readonly StorageLensOutputSchemaVersion V_1 = new StorageLensOutputSchemaVersion("V_1");
+
+        /// <summary>
+        /// Constructs a custom StorageLensOutputSchemaVersion for a value not among the defined constants.
+        /// </summary>
+        public StorageLensOutputSchemaVersion(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StorageLensOutputSchemaVersion FindValue(string value)
+        {
+            return FindValue<StorageLensOutputSchemaVersion>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StorageLensOutputSchemaVersion(string value)
         {
             return FindValue(value);
         }

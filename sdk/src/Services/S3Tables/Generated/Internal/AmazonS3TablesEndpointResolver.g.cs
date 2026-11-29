@@ -51,10 +51,10 @@ namespace Amazon.S3Tables.Internal
         {
             var config = (AmazonS3TablesConfig)requestContext.ClientConfig;
             var result = new S3TablesEndpointParameters();
-            result.Region = requestContext.Request.AlternateEndpoint?.SystemName ?? config.RegionEndpoint?.SystemName;
             result.UseDualStack = config.UseDualstackEndpoint;
             result.UseFIPS = config.UseFIPSEndpoint;
             result.Endpoint = config.ServiceURL;
+            result.Region = requestContext.Request.AlternateEndpoint?.SystemName ?? config.RegionEndpoint?.SystemName;
 
             // The region needs to be determined from the ServiceURL if not set.
             var regionEndpoint = config.RegionEndpoint;
@@ -82,6 +82,22 @@ namespace Amazon.S3Tables.Internal
             if (requestContext.Request.AlternateEndpoint != null)
             {
                 result.Region = requestContext.Request.AlternateEndpoint.SystemName;
+            }
+
+            // Assign staticContextParams and contextParam per operation
+            if (requestContext.RequestName == "GetChannelRequest")
+            {
+                result.IsPutRowsEndpoint = true;
+                var request = (GetChannelRequest)requestContext.OriginalRequest;
+                result.TableResourceArn = request.TableARN;
+                return result;
+            }
+            if (requestContext.RequestName == "PutRowsRequest")
+            {
+                result.IsPutRowsEndpoint = true;
+                var request = (PutRowsRequest)requestContext.OriginalRequest;
+                result.TableResourceArn = request.TableARN;
+                return result;
             }
 
             return result;

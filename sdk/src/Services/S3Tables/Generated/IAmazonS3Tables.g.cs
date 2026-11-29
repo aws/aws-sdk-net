@@ -73,8 +73,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -118,8 +119,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -155,8 +157,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -195,8 +198,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -257,8 +261,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -322,8 +327,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -373,8 +379,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -427,8 +434,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -463,8 +471,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -502,8 +511,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -522,6 +532,87 @@ namespace Amazon.S3Tables
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the
+        /// configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.
+        /// 
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3tables:DeleteStorageLensConfiguration</c> permission to use
+        /// this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteStorageLensConfiguration service method.</param>
+        /// <returns>The response from the DeleteStorageLensConfiguration service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DeleteStorageLensConfiguration">REST API Reference for DeleteStorageLensConfiguration Operation</seealso>
+        DeleteStorageLensConfigurationResponse DeleteStorageLensConfiguration(DeleteStorageLensConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the
+        /// configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.
+        /// 
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3tables:DeleteStorageLensConfiguration</c> permission to use
+        /// this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteStorageLensConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteStorageLensConfiguration service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DeleteStorageLensConfiguration">REST API Reference for DeleteStorageLensConfiguration Operation</seealso>
+        Task<DeleteStorageLensConfigurationResponse> DeleteStorageLensConfigurationAsync(DeleteStorageLensConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html">Deleting
         /// an Amazon S3 table</a> in the <i>Amazon Simple Storage Service User Guide</i>.
         /// 
@@ -537,8 +628,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -575,8 +667,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -611,8 +704,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -650,8 +744,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -685,8 +780,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -723,8 +819,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -758,8 +855,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -796,8 +894,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -832,8 +931,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -871,8 +971,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -911,8 +1012,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -954,8 +1056,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -990,8 +1093,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1029,8 +1133,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1068,8 +1173,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1110,8 +1216,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1171,8 +1278,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1235,8 +1343,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1252,6 +1361,121 @@ namespace Amazon.S3Tables
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DisassociateTableReplication">REST API Reference for DisassociateTableReplication Operation</seealso>
         Task<DisassociateTableReplicationResponse> DisassociateTableReplicationAsync(DisassociateTableReplicationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Gets the current state of a table's channel in Amazon S3 Tables.
+        /// 
+        ///  
+        /// <para>
+        /// The operation returns the following information about the channel:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The state of the channel
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The approximate number of rows that the channel has buffered and not yet committed
+        /// to the table
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An error code and a message that describe the error, if an error blocks commits
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The default channel is created the first time that <c>PutRows</c> writes to the table.
+        /// Until then, <c>GetChannel</c> fails with a <c>NotFoundException</c> error.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// To use this operation, you must have the <c>s3tables:GetChannel</c> permission on
+        /// the table.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetChannel service method.</param>
+        /// <returns>The response from the GetChannel service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetChannel">REST API Reference for GetChannel Operation</seealso>
+        GetChannelResponse GetChannel(GetChannelRequest request);
+#endif
+
+        /// <summary>
+        /// Gets the current state of a table's channel in Amazon S3 Tables.
+        /// 
+        ///  
+        /// <para>
+        /// The operation returns the following information about the channel:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The state of the channel
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The approximate number of rows that the channel has buffered and not yet committed
+        /// to the table
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An error code and a message that describe the error, if an error blocks commits
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The default channel is created the first time that <c>PutRows</c> writes to the table.
+        /// Until then, <c>GetChannel</c> fails with a <c>NotFoundException</c> error.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// To use this operation, you must have the <c>s3tables:GetChannel</c> permission on
+        /// the table.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetChannel service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetChannel service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetChannel">REST API Reference for GetChannel Operation</seealso>
+        Task<GetChannelResponse> GetChannelAsync(GetChannelRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -1273,8 +1497,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1314,8 +1539,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1331,6 +1557,93 @@ namespace Amazon.S3Tables
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetNamespace">REST API Reference for GetNamespace Operation</seealso>
         Task<GetNamespaceResponse> GetNamespaceAsync(GetNamespaceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's
+        /// home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete
+        /// list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon
+        /// S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service
+        /// User Guide</i>.
+        /// 
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3tables:GetStorageLensConfiguration</c> permission to use this
+        /// operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetStorageLensConfiguration service method.</param>
+        /// <returns>The response from the GetStorageLensConfiguration service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetStorageLensConfiguration">REST API Reference for GetStorageLensConfiguration Operation</seealso>
+        GetStorageLensConfigurationResponse GetStorageLensConfiguration(GetStorageLensConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's
+        /// home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete
+        /// list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon
+        /// S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service
+        /// User Guide</i>.
+        /// 
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3tables:GetStorageLensConfiguration</c> permission to use this
+        /// operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetStorageLensConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetStorageLensConfiguration service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetStorageLensConfiguration">REST API Reference for GetStorageLensConfiguration Operation</seealso>
+        Task<GetStorageLensConfigurationResponse> GetStorageLensConfigurationAsync(GetStorageLensConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -1352,8 +1665,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1393,8 +1707,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1433,8 +1748,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1476,8 +1792,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1584,8 +1901,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1624,8 +1942,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1661,8 +1980,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1701,8 +2021,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1736,8 +2057,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1774,8 +2096,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1810,8 +2133,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1849,8 +2173,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1889,8 +2214,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -1932,8 +2258,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2118,8 +2445,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2163,8 +2491,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2199,8 +2528,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2238,8 +2568,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2273,8 +2604,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2311,8 +2643,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2422,8 +2755,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2461,8 +2795,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2658,8 +2993,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2698,8 +3034,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2735,8 +3072,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2775,8 +3113,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2887,8 +3226,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2929,8 +3269,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -2946,6 +3287,97 @@ namespace Amazon.S3Tables
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListNamespaces">REST API Reference for ListNamespaces Operation</seealso>
         Task<ListNamespacesResponse> ListNamespacesAsync(ListNamespacesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the Amazon S3 Storage Lens for Tables configurations in your account whose home
+        /// Region is the Region that you send the request to. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// Results are paginated. To get the next page of results, pass the <c>nextToken</c>
+        /// from a response in your next request. Continue until a response has no <c>nextToken</c>.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3tables:ListStorageLensConfigurations</c> permission to use
+        /// this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListStorageLensConfigurations service method.</param>
+        /// <returns>The response from the ListStorageLensConfigurations service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListStorageLensConfigurations">REST API Reference for ListStorageLensConfigurations Operation</seealso>
+        ListStorageLensConfigurationsResponse ListStorageLensConfigurations(ListStorageLensConfigurationsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the Amazon S3 Storage Lens for Tables configurations in your account whose home
+        /// Region is the Region that you send the request to. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// Results are paginated. To get the next page of results, pass the <c>nextToken</c>
+        /// from a response in your next request. Continue until a response has no <c>nextToken</c>.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3tables:ListStorageLensConfigurations</c> permission to use
+        /// this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListStorageLensConfigurations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListStorageLensConfigurations service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListStorageLensConfigurations">REST API Reference for ListStorageLensConfigurations Operation</seealso>
+        Task<ListStorageLensConfigurationsResponse> ListStorageLensConfigurationsAsync(ListStorageLensConfigurationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2968,8 +3400,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3010,8 +3443,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3134,8 +3568,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3172,8 +3607,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3203,8 +3639,8 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </note> <dl> <dt>Permissions</dt> <dd> 
         /// <para>
-        /// For tables and table buckets, you must have the <c>s3tables:ListTagsForResource</c>
-        /// permission to use this operation.
+        /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+        /// have the <c>s3tables:ListTagsForResource</c> permission to use this operation.
         /// </para>
         ///  </dd> </dl>
         /// </summary>
@@ -3214,8 +3650,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3245,8 +3682,8 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </note> <dl> <dt>Permissions</dt> <dd> 
         /// <para>
-        /// For tables and table buckets, you must have the <c>s3tables:ListTagsForResource</c>
-        /// permission to use this operation.
+        /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+        /// have the <c>s3tables:ListTagsForResource</c> permission to use this operation.
         /// </para>
         ///  </dd> </dl>
         /// </summary>
@@ -3259,8 +3696,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3276,6 +3714,356 @@ namespace Amazon.S3Tables
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// The <c>PutRows</c> operation writes rows to a channel of a table in Amazon S3 Tables,
+        /// so that you can stream data into the table.
+        /// 
+        ///  
+        /// <para>
+        /// The following limits apply to each request:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the
+        /// request fails with a <c>BadRequestException</c> error.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The maximum number of rows in a payload is 500,000. If the payload contains more rows,
+        /// the request fails with a <c>BadRequestException</c> error.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Only the <c>default</c> channel is supported. If you specify any other <c>channelId</c>,
+        /// the request fails with a <c>BadRequestException</c> error.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// You can gzip-compress the request body and set <c>Content-Encoding: gzip</c>. The
+        /// 50 MiB limit applies to the request body and, if the body is compressed, also to the
+        /// decompressed body. The data decoded from the payload is also limited to 50 MiB.
+        /// </para>
+        ///  
+        /// <para>
+        /// To send Avro, set <c>payloadFormat</c> to <c>AVRO</c>. The payload of each request
+        /// must be a single Apache Avro Object Container File (OCF) with at least one row. To
+        /// write more files, send a separate request for each one. Each field of the writer schema
+        /// must match a column of the table. The row limit counts the rows in the file.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// To use this operation, you must have all of the following permissions on the table.
+        /// Amazon S3 Tables doesn't have a separate <c>s3tables:PutRows</c> permission.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>s3tables:GetTableData</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:PutTableData</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:GetTableMetadataLocation</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:UpdateTableMetadataLocation</c> 
+        /// </para>
+        ///  </li> </ul> </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutRows service method.</param>
+        /// <returns>The response from the PutRows service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ServiceUnavailableException">
+        /// The request failed because the service is temporarily unavailable. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutRows">REST API Reference for PutRows Operation</seealso>
+        PutRowsResponse PutRows(PutRowsRequest request);
+#endif
+
+        /// <summary>
+        /// The <c>PutRows</c> operation writes rows to a channel of a table in Amazon S3 Tables,
+        /// so that you can stream data into the table.
+        /// 
+        ///  
+        /// <para>
+        /// The following limits apply to each request:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the
+        /// request fails with a <c>BadRequestException</c> error.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The maximum number of rows in a payload is 500,000. If the payload contains more rows,
+        /// the request fails with a <c>BadRequestException</c> error.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Only the <c>default</c> channel is supported. If you specify any other <c>channelId</c>,
+        /// the request fails with a <c>BadRequestException</c> error.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// You can gzip-compress the request body and set <c>Content-Encoding: gzip</c>. The
+        /// 50 MiB limit applies to the request body and, if the body is compressed, also to the
+        /// decompressed body. The data decoded from the payload is also limited to 50 MiB.
+        /// </para>
+        ///  
+        /// <para>
+        /// To send Avro, set <c>payloadFormat</c> to <c>AVRO</c>. The payload of each request
+        /// must be a single Apache Avro Object Container File (OCF) with at least one row. To
+        /// write more files, send a separate request for each one. Each field of the writer schema
+        /// must match a column of the table. The row limit counts the rows in the file.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// To use this operation, you must have all of the following permissions on the table.
+        /// Amazon S3 Tables doesn't have a separate <c>s3tables:PutRows</c> permission.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>s3tables:GetTableData</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:PutTableData</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:GetTableMetadataLocation</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:UpdateTableMetadataLocation</c> 
+        /// </para>
+        ///  </li> </ul> </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutRows service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutRows service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.NotFoundException">
+        /// The request was rejected because the specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ServiceUnavailableException">
+        /// The request failed because the service is temporarily unavailable. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutRows">REST API Reference for PutRows Operation</seealso>
+        Task<PutRowsResponse> PutRowsAsync(PutRowsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an existing
+        /// configuration that has the same ID. A configuration reports daily metrics about how
+        /// the data in your table buckets is stored, accessed, and maintained. For more information,
+        /// see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete
+        /// list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon
+        /// S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service
+        /// User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// The Amazon Web Services Region that you send the request to becomes the configuration's
+        /// home Region, and you can't change it later. You can create a configuration only in
+        /// a supported home Region.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// To use this operation, you must have the following permissions:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>s3tables:PutStorageLensConfiguration</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:TagResource</c> – Required if you specify <c>tags</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:UntagResource</c> – Required if the request removes tags from an existing
+        /// configuration.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:CreateTableBucket</c> and <c>s3tables:PutTableBucketPolicy</c> – Required
+        /// if you enable <c>storageLensTableDestination</c>. S3 Storage Lens uses them to create
+        /// the Amazon Web Services managed table bucket <c>aws-s3</c> in your account.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>organizations:DescribeOrganization</c> and <c>organizations:ListAWSServiceAccessForOrganization</c>
+        /// – Required if you specify <c>awsOrg</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>organizations:ListDelegatedAdministrators</c> – Required if you specify <c>awsOrg</c>
+        /// in a delegated administrator account.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>iam:CreateServiceLinkedRole</c> – Required if you specify <c>awsOrg</c> and the
+        /// service-linked role <c>AWSServiceRoleForS3StorageLens</c> doesn't exist in your account.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutStorageLensConfiguration service method.</param>
+        /// <returns>The response from the PutStorageLensConfiguration service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ConflictException">
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutStorageLensConfiguration">REST API Reference for PutStorageLensConfiguration Operation</seealso>
+        PutStorageLensConfigurationResponse PutStorageLensConfiguration(PutStorageLensConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an existing
+        /// configuration that has the same ID. A configuration reports daily metrics about how
+        /// the data in your table buckets is stored, accessed, and maintained. For more information,
+        /// see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining
+        /// visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens
+        /// for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete
+        /// list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon
+        /// S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service
+        /// User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// The Amazon Web Services Region that you send the request to becomes the configuration's
+        /// home Region, and you can't change it later. You can create a configuration only in
+        /// a supported home Region.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// To use this operation, you must have the following permissions:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>s3tables:PutStorageLensConfiguration</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:TagResource</c> – Required if you specify <c>tags</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:UntagResource</c> – Required if the request removes tags from an existing
+        /// configuration.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3tables:CreateTableBucket</c> and <c>s3tables:PutTableBucketPolicy</c> – Required
+        /// if you enable <c>storageLensTableDestination</c>. S3 Storage Lens uses them to create
+        /// the Amazon Web Services managed table bucket <c>aws-s3</c> in your account.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>organizations:DescribeOrganization</c> and <c>organizations:ListAWSServiceAccessForOrganization</c>
+        /// – Required if you specify <c>awsOrg</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>organizations:ListDelegatedAdministrators</c> – Required if you specify <c>awsOrg</c>
+        /// in a delegated administrator account.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>iam:CreateServiceLinkedRole</c> – Required if you specify <c>awsOrg</c> and the
+        /// service-linked role <c>AWSServiceRoleForS3StorageLens</c> doesn't exist in your account.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting
+        /// Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage
+        /// Service User Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutStorageLensConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutStorageLensConfiguration service method, as returned by S3Tables.</returns>
+        /// <exception cref="Amazon.S3Tables.Model.AccessDeniedException">
+        /// The action cannot be performed because you do not have the required permission.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.BadRequestException">
+        /// The request is invalid or malformed.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ConflictException">
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
+        /// The caller isn't authorized to make the request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.InternalServerErrorException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Tables.Model.TooManyRequestsException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutStorageLensConfiguration">REST API Reference for PutStorageLensConfiguration Operation</seealso>
+        Task<PutStorageLensConfigurationResponse> PutStorageLensConfigurationAsync(PutStorageLensConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3301,8 +4089,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3346,8 +4135,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3386,8 +4176,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3429,8 +4220,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3466,8 +4258,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3506,8 +4299,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3541,8 +4335,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3579,8 +4374,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3616,8 +4412,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3656,8 +4453,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3730,8 +4528,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3807,8 +4606,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3844,8 +4644,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3884,8 +4685,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3921,8 +4723,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3961,8 +4764,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -3998,8 +4802,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4038,8 +4843,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4189,8 +4995,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4262,8 +5069,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4297,8 +5105,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4335,8 +5144,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4361,11 +5171,17 @@ namespace Amazon.S3Tables
         /// 
         ///  
         /// <para>
-        /// The namespace must already exist, and a table with the specified name must not. The
-        /// migration creates the table during planning and commits data to it as it runs. Until
-        /// you call <c>CompleteTableMigration</c>, you can read the table but you can't write
-        /// to it. If the migration fails or is cancelled, the table and the data already committed
-        /// to it remain.
+        /// The namespace must already exist. If a table with the specified name already exists,
+        /// the request fails with a <c>ConflictException</c>. The request has no client token.
+        /// If a request times out, call <c>ListTableMigrations</c> to check whether the migration
+        /// started before you retry.
+        /// </para>
+        ///  
+        /// <para>
+        /// The migration creates the table during planning and commits data to it as it runs.
+        /// Until you call <c>CompleteTableMigration</c>, you can read the table, but you can't
+        /// write to it. If the migration fails or is cancelled, the table and the data already
+        /// committed to it remain.
         /// </para>
         ///  
         /// <para>
@@ -4373,9 +5189,8 @@ namespace Amazon.S3Tables
         /// and object compatibility reports to the bucket that you specify in <c>migrationOutput</c>.
         /// If you set <c>reviewMigrationPlan</c> to <c>true</c>, the migration waits in the <c>pendingReview</c>
         /// state so that you can review the reports, and continues only when you call <c>UpdateTableMigration</c>
-        /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
-        /// migration within 30 days, the migration fails. Otherwise it continues to migrate the
-        /// data, and writes the object migration report when the migration ends. If planning
+        /// with <c>requestedState</c> set to <c>queued</c>. Otherwise, it continues to migrate
+        /// the data, and writes the object migration report when the migration ends. If planning
         /// fails, the migration writes no object migration report.
         /// </para>
         ///  <dl> <dt>Permissions</dt> <dd> <ul> <li> 
@@ -4386,7 +5201,7 @@ namespace Amazon.S3Tables
         /// <para>
         /// You must have the <c>iam:PassRole</c> permission on the role that you specify in <c>roleARN</c>,
         /// with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-        /// The associated resource is the table bucket.
+        /// Set the <c>iam:AssociatedResourceArn</c> condition key to the table bucket ARN.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -4406,8 +5221,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4432,11 +5248,17 @@ namespace Amazon.S3Tables
         /// 
         ///  
         /// <para>
-        /// The namespace must already exist, and a table with the specified name must not. The
-        /// migration creates the table during planning and commits data to it as it runs. Until
-        /// you call <c>CompleteTableMigration</c>, you can read the table but you can't write
-        /// to it. If the migration fails or is cancelled, the table and the data already committed
-        /// to it remain.
+        /// The namespace must already exist. If a table with the specified name already exists,
+        /// the request fails with a <c>ConflictException</c>. The request has no client token.
+        /// If a request times out, call <c>ListTableMigrations</c> to check whether the migration
+        /// started before you retry.
+        /// </para>
+        ///  
+        /// <para>
+        /// The migration creates the table during planning and commits data to it as it runs.
+        /// Until you call <c>CompleteTableMigration</c>, you can read the table, but you can't
+        /// write to it. If the migration fails or is cancelled, the table and the data already
+        /// committed to it remain.
         /// </para>
         ///  
         /// <para>
@@ -4444,9 +5266,8 @@ namespace Amazon.S3Tables
         /// and object compatibility reports to the bucket that you specify in <c>migrationOutput</c>.
         /// If you set <c>reviewMigrationPlan</c> to <c>true</c>, the migration waits in the <c>pendingReview</c>
         /// state so that you can review the reports, and continues only when you call <c>UpdateTableMigration</c>
-        /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
-        /// migration within 30 days, the migration fails. Otherwise it continues to migrate the
-        /// data, and writes the object migration report when the migration ends. If planning
+        /// with <c>requestedState</c> set to <c>queued</c>. Otherwise, it continues to migrate
+        /// the data, and writes the object migration report when the migration ends. If planning
         /// fails, the migration writes no object migration report.
         /// </para>
         ///  <dl> <dt>Permissions</dt> <dd> <ul> <li> 
@@ -4457,7 +5278,7 @@ namespace Amazon.S3Tables
         /// <para>
         /// You must have the <c>iam:PassRole</c> permission on the role that you specify in <c>roleARN</c>,
         /// with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-        /// The associated resource is the table bucket.
+        /// Set the <c>iam:AssociatedResourceArn</c> condition key to the table bucket ARN.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -4480,8 +5301,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4507,13 +5329,18 @@ namespace Amazon.S3Tables
         /// 
         ///  
         /// <para>
-        /// A sync uses the source, destination and data migration settings of the table's migration,
+        /// A sync uses the source, destination, and data migration settings of the table's migration,
         /// and plans the work and writes its reports in the same way as <c>StartTableMigration</c>.
-        /// You can sync after a start or sync that succeeded, failed or was cancelled, if an
+        /// You can sync after a start or sync that succeeded, failed, or was cancelled, if an
         /// earlier start or sync of the table has a valid plan (<c>hasValidPlan</c>). You can't
         /// sync a table while a start or sync is in progress for it, and you can sync a table
-        /// until you call <c>CompleteTableMigration</c> for it. If a source object that an earlier
-        /// migration migrated has since been overwritten, the sync fails.
+        /// until you call <c>CompleteTableMigration</c> for it.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you overwrite a source object after an earlier migration migrated it, the sync
+        /// fails. If no earlier start or sync of the table has a valid plan, you can't sync the
+        /// table. To migrate it again, delete the destination table and start a new migration.
         /// </para>
         ///  <dl> <dt>Permissions</dt> <dd> <ul> <li> 
         /// <para>
@@ -4523,7 +5350,7 @@ namespace Amazon.S3Tables
         /// <para>
         /// You must have the <c>iam:PassRole</c> permission on the role that you specify in <c>roleARN</c>,
         /// with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-        /// The associated resource is the table.
+        /// Set the <c>iam:AssociatedResourceArn</c> condition key to the table ARN.
         /// </para>
         ///  </li> </ul> </dd> </dl>
         /// </summary>
@@ -4536,8 +5363,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4563,13 +5391,18 @@ namespace Amazon.S3Tables
         /// 
         ///  
         /// <para>
-        /// A sync uses the source, destination and data migration settings of the table's migration,
+        /// A sync uses the source, destination, and data migration settings of the table's migration,
         /// and plans the work and writes its reports in the same way as <c>StartTableMigration</c>.
-        /// You can sync after a start or sync that succeeded, failed or was cancelled, if an
+        /// You can sync after a start or sync that succeeded, failed, or was cancelled, if an
         /// earlier start or sync of the table has a valid plan (<c>hasValidPlan</c>). You can't
         /// sync a table while a start or sync is in progress for it, and you can sync a table
-        /// until you call <c>CompleteTableMigration</c> for it. If a source object that an earlier
-        /// migration migrated has since been overwritten, the sync fails.
+        /// until you call <c>CompleteTableMigration</c> for it.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you overwrite a source object after an earlier migration migrated it, the sync
+        /// fails. If no earlier start or sync of the table has a valid plan, you can't sync the
+        /// table. To migrate it again, delete the destination table and start a new migration.
         /// </para>
         ///  <dl> <dt>Permissions</dt> <dd> <ul> <li> 
         /// <para>
@@ -4579,7 +5412,7 @@ namespace Amazon.S3Tables
         /// <para>
         /// You must have the <c>iam:PassRole</c> permission on the role that you specify in <c>roleARN</c>,
         /// with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-        /// The associated resource is the table.
+        /// Set the <c>iam:AssociatedResourceArn</c> condition key to the table ARN.
         /// </para>
         ///  </li> </ul> </dd> </dl>
         /// </summary>
@@ -4595,8 +5428,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4627,8 +5461,8 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </note> <dl> <dt>Permissions</dt> <dd> 
         /// <para>
-        /// For tables and table buckets, you must have the <c>s3tables:TagResource</c> permission
-        /// to use this operation.
+        /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+        /// have the <c>s3tables:TagResource</c> permission to use this operation.
         /// </para>
         ///  </dd> </dl>
         /// </summary>
@@ -4638,8 +5472,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4670,8 +5505,8 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </note> <dl> <dt>Permissions</dt> <dd> 
         /// <para>
-        /// For tables and table buckets, you must have the <c>s3tables:TagResource</c> permission
-        /// to use this operation.
+        /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+        /// have the <c>s3tables:TagResource</c> permission to use this operation.
         /// </para>
         ///  </dd> </dl>
         /// </summary>
@@ -4684,8 +5519,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4714,8 +5550,8 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </note> <dl> <dt>Permissions</dt> <dd> 
         /// <para>
-        /// For tables and table buckets, you must have the <c>s3tables:UntagResource</c> permission
-        /// to use this operation.
+        /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+        /// have the <c>s3tables:UntagResource</c> permission to use this operation.
         /// </para>
         ///  </dd> </dl>
         /// </summary>
@@ -4725,8 +5561,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4755,8 +5592,8 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </note> <dl> <dt>Permissions</dt> <dd> 
         /// <para>
-        /// For tables and table buckets, you must have the <c>s3tables:UntagResource</c> permission
-        /// to use this operation.
+        /// For tables, table buckets, and S3 Storage Lens for Tables configurations, you must
+        /// have the <c>s3tables:UntagResource</c> permission to use this operation.
         /// </para>
         ///  </dd> </dl>
         /// </summary>
@@ -4769,8 +5606,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4807,8 +5645,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4848,8 +5687,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4874,12 +5714,19 @@ namespace Amazon.S3Tables
         ///  
         /// <para>
         /// Set <c>requestedState</c> to <c>queued</c> to continue a migration in the <c>pendingReview</c>
-        /// state; the migration moves to <c>queued</c> or <c>migrating</c>. Set it to <c>cancelled</c>
-        /// to cancel a migration in the <c>new</c>, <c>planning</c>, <c>pendingReview</c>, <c>queued</c>
-        /// or <c>migrating</c> state; the migration moves to <c>cancelling</c>, finishes the
-        /// work in progress, and then ends in the <c>cancelled</c> state, or in the <c>failed</c>
-        /// state if any objects failed to migrate. Data that the migration already committed
-        /// stays in the destination table.
+        /// state. The migration then moves to <c>queued</c> or <c>migrating</c>. Set it to <c>cancelled</c>
+        /// to cancel a migration that's <c>new</c>, <c>planning</c>, <c>pendingReview</c>, <c>queued</c>,
+        /// or <c>migrating</c>. A migration in the <c>new</c> state moves directly to <c>cancelled</c>.
+        /// From the other states, the migration moves to <c>cancelling</c> and finishes the work
+        /// in progress. It then ends in the <c>cancelled</c> state, or in the <c>failed</c> state
+        /// if any objects failed to migrate. Data that the migration already committed stays
+        /// in the destination table.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you request <c>queued</c> for a migration that's already <c>queued</c> or <c>migrating</c>,
+        /// the request fails with a <c>ConflictException</c>. From any other state except <c>pendingReview</c>,
+        /// it fails with a <c>BadRequestException</c>.
         /// </para>
         ///  <dl> <dt>Permissions</dt> <dd> <ul> <li> 
         /// <para>
@@ -4896,8 +5743,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.
@@ -4922,12 +5770,19 @@ namespace Amazon.S3Tables
         ///  
         /// <para>
         /// Set <c>requestedState</c> to <c>queued</c> to continue a migration in the <c>pendingReview</c>
-        /// state; the migration moves to <c>queued</c> or <c>migrating</c>. Set it to <c>cancelled</c>
-        /// to cancel a migration in the <c>new</c>, <c>planning</c>, <c>pendingReview</c>, <c>queued</c>
-        /// or <c>migrating</c> state; the migration moves to <c>cancelling</c>, finishes the
-        /// work in progress, and then ends in the <c>cancelled</c> state, or in the <c>failed</c>
-        /// state if any objects failed to migrate. Data that the migration already committed
-        /// stays in the destination table.
+        /// state. The migration then moves to <c>queued</c> or <c>migrating</c>. Set it to <c>cancelled</c>
+        /// to cancel a migration that's <c>new</c>, <c>planning</c>, <c>pendingReview</c>, <c>queued</c>,
+        /// or <c>migrating</c>. A migration in the <c>new</c> state moves directly to <c>cancelled</c>.
+        /// From the other states, the migration moves to <c>cancelling</c> and finishes the work
+        /// in progress. It then ends in the <c>cancelled</c> state, or in the <c>failed</c> state
+        /// if any objects failed to migrate. Data that the migration already committed stays
+        /// in the destination table.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you request <c>queued</c> for a migration that's already <c>queued</c> or <c>migrating</c>,
+        /// the request fails with a <c>ConflictException</c>. From any other state except <c>pendingReview</c>,
+        /// it fails with a <c>BadRequestException</c>.
         /// </para>
         ///  <dl> <dt>Permissions</dt> <dd> <ul> <li> 
         /// <para>
@@ -4947,8 +5802,9 @@ namespace Amazon.S3Tables
         /// The request is invalid or malformed.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ConflictException">
-        /// The request failed because there is a conflict with a previous write. You can retry
-        /// the request.
+        /// The request conflicts with the resource's current state, such as a previous write,
+        /// an existing table, or a migration that's in progress or already in the requested state.
+        /// If the conflict is with a concurrent write, you can retry the request.
         /// </exception>
         /// <exception cref="Amazon.S3Tables.Model.ForbiddenException">
         /// The caller isn't authorized to make the request.

@@ -47,13 +47,13 @@ namespace Amazon.S3Tables.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>setNull</c> - Writes null for a value that the destination column's type can't
-        /// hold. If a column's type in a source object is incompatible with the destination column's
-        /// type, the column is null for that whole object.
+        /// hold. If a column's or nested field's type in a source object is incompatible with
+        /// the destination type, that column or field is null for that whole object.
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// A required column, or a type that migration doesn't support, fails the migration under
-        /// either value.
+        /// A value that would be written as null in a required column, or a type that migration
+        /// doesn't support, fails the migration under either value.
         /// </para>
         /// </summary>
         public IncompatibleValuesPolicy IncompatibleValuesPolicy { get; set; }
@@ -71,7 +71,9 @@ namespace Amazon.S3Tables.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>fail</c> - Fails the migration. This is the default.
+        ///  <c>fail</c> - Fails the migration. Source objects under the table location that no
+        /// Amazon Web Services Glue partition references, including objects in a subdirectory
+        /// of an unpartitioned table, also fail the migration. This is the default.
         /// </para>
         ///  </li> <li> 
         /// <para>

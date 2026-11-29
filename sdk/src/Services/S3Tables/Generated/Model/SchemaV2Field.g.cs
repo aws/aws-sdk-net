@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.S3Tables.Model
 {
     /// <summary>
-    /// Contains details about a schema field in the V2 format. This field format supports
-    /// nested and complex data types such as <c>struct</c>, <c>list</c>, and <c>map</c>,
-    /// in addition to primitive types.
+    /// Contains details about a schema field. This field format supports nested and complex
+    /// data types such as <c>struct</c>, <c>list</c>, and <c>map</c>, in addition to primitive
+    /// types.
     /// </summary>
     public partial class SchemaV2Field
     {

@@ -39,6 +39,12 @@ namespace Amazon.S3Tables.Model
         IListNamespacesPaginator ListNamespaces(ListNamespacesRequest request);
 
         /// <summary>
+        /// Paginator for ListStorageLensConfigurations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], OutputToken = ["NextToken"])]
+        IListStorageLensConfigurationsPaginator ListStorageLensConfigurations(ListStorageLensConfigurationsRequest request);
+
+        /// <summary>
         /// Paginator for ListTableBuckets operation
         /// </summary>
         [AWSPaginator(InputToken = ["ContinuationToken"], LimitKey = "MaxBuckets", OutputToken = ["ContinuationToken"])]

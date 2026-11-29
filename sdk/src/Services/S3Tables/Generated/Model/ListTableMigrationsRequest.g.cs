@@ -46,8 +46,8 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property HasValidPlan. 
         /// <para>
-        /// The <c>hasValidPlan</c> value to filter the list by. Migrations that are still planning
-        /// aren't listed, whichever value you specify.
+        /// The <c>hasValidPlan</c> value to filter the list by. Whichever value you specify,
+        /// <c>ListTableMigrations</c> lists a migration only after planning records a result.
         /// </para>
         /// </summary>
         public bool? HasValidPlan { get; set; }

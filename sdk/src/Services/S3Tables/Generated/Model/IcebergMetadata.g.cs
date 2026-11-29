@@ -87,10 +87,10 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property SchemaV2. 
         /// <para>
-        /// The schema for an Iceberg table using the V2 format. Use this property to define table
-        /// schemas that include nested or complex data types such as <c>struct</c>, <c>list</c>,
-        /// or <c>map</c>, in addition to primitive types. For schemas with only primitive types,
-        /// you can use either <c>schema</c> or <c>schemaV2</c>.
+        /// The schema for an Iceberg table. Use this property to define table schemas that include
+        /// nested or complex data types such as <c>struct</c>, <c>list</c>, or <c>map</c>, in
+        /// addition to primitive types. For schemas with only primitive types, you can use either
+        /// <c>schema</c> or <c>schemaV2</c>.
         /// </para>
         /// </summary>
         public IcebergSchemaV2 SchemaV2 { get; set; }

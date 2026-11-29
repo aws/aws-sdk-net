@@ -34,24 +34,26 @@ namespace Amazon.S3Tables.Model
     /// an Amazon Web Services Glue Data Catalog table into a new table in a table bucket.
     /// The migration runs asynchronously: this operation returns the migration ID and its
     /// initial state, and you track progress with <c>GetTableMigration</c>. <para> The namespace
-    /// must already exist, and a table with the specified name must not. The migration creates
-    /// the table during planning and commits data to it as it runs. Until you call <c>CompleteTableMigration</c>,
-    /// you can read the table but you can't write to it. If the migration fails or is cancelled,
+    /// must already exist. If a table with the specified name already exists, the request
+    /// fails with a <c>ConflictException</c>. The request has no client token. If a request
+    /// times out, call <c>ListTableMigrations</c> to check whether the migration started
+    /// before you retry. </para> <para> The migration creates the table during planning and
+    /// commits data to it as it runs. Until you call <c>CompleteTableMigration</c>, you can
+    /// read the table, but you can't write to it. If the migration fails or is cancelled,
     /// the table and the data already committed to it remain. </para> <para> The migration
     /// first checks the source and the destination, and writes the table compatibility and
     /// object compatibility reports to the bucket that you specify in <c>migrationOutput</c>.
     /// If you set <c>reviewMigrationPlan</c> to <c>true</c>, the migration waits in the <c>pendingReview</c>
     /// state so that you can review the reports, and continues only when you call <c>UpdateTableMigration</c>
-    /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
-    /// migration within 30 days, the migration fails. Otherwise it continues to migrate the
-    /// data, and writes the object migration report when the migration ends. If planning
+    /// with <c>requestedState</c> set to <c>queued</c>. Otherwise, it continues to migrate
+    /// the data, and writes the object migration report when the migration ends. If planning
     /// fails, the migration writes no object migration report. </para> <dl> <dt>Permissions</dt>
     /// <dd> <ul> <li> <para> You must have the <c>s3tables:StartTableMigration</c> permission
     /// to use this operation. </para> </li> <li> <para> You must have the <c>iam:PassRole</c>
     /// permission on the role that you specify in <c>roleARN</c>, with a condition that allows
-    /// passing it to <c>migration.s3tables.amazonaws.com</c>. The associated resource is
-    /// the table bucket. </para> </li> <li> <para> If <c>destinationTable</c> specifies SSE-KMS
-    /// encryption, you must have the <c>kms:DescribeKey</c> and <c>kms:GenerateDataKey</c>
+    /// passing it to <c>migration.s3tables.amazonaws.com</c>. Set the <c>iam:AssociatedResourceArn</c>
+    /// condition key to the table bucket ARN. </para> </li> <li> <para> If <c>destinationTable</c>
+    /// specifies SSE-KMS encryption, you must have the <c>kms:DescribeKey</c> and <c>kms:GenerateDataKey</c>
     /// permissions on the KMS key. You must also grant the S3 Tables maintenance principal
     /// access to the key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions
     /// requirements for S3 Tables SSE-KMS encryption</a>. </para> </li> </ul> </dd> </dl>
@@ -106,11 +108,19 @@ namespace Amazon.S3Tables.Model
         /// Gets and sets the property ReviewMigrationPlan. 
         /// <para>
         /// Specifies whether the migration waits in the <c>pendingReview</c> state, so that you
-        /// can review the compatibility reports before it migrates any data. If <c>true</c>,
-        /// the migration continues when you call <c>UpdateTableMigration</c> with <c>requestedState</c>
-        /// set to <c>queued</c>. If you don't continue or cancel the migration within 30 days,
-        /// the migration fails. The default is <c>false</c>.
+        /// can review the compatibility reports before it migrates any data. Valid values:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>true</c> - The migration waits in <c>pendingReview</c> until you call <c>UpdateTableMigration</c>
+        /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
+        /// migration within 30 days, the migration fails with <c>internalError</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>false</c> - The migration continues without waiting for review. This is the default.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public bool? ReviewMigrationPlan { get; set; }
 

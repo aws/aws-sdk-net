@@ -30,8 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.S3Tables.Model
 {
     /// <summary>
-    /// The request failed because there is a conflict with a previous write. You can retry
-    /// the request.
+    /// The request conflicts with the resource's current state, such as a previous write,
+    /// an existing table, or a migration that's in progress or already in the requested state.
+    /// If the conflict is with a concurrent write, you can retry the request.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

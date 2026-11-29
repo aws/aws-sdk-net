@@ -38,7 +38,9 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property Bucket. 
         /// <para>
-        /// The general purpose bucket that the migration writes every report to.
+        /// The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes
+        /// every report to, for example <c>arn:aws:s3:::amzn-s3-demo-bucket</c>. Specify the
+        /// ARN, not the bucket name.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 1024)]

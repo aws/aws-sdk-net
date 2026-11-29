@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.S3Tables.Model
 {
     /// <summary>
-    /// Contains details about the schema for an Iceberg table using the V2 format. This schema
-    /// format supports nested and complex data types such as <c>struct</c>, <c>list</c>,
-    /// and <c>map</c>, in addition to primitive types.
+    /// Contains details about the schema for an Iceberg table. This schema format supports
+    /// nested and complex data types such as <c>struct</c>, <c>list</c>, and <c>map</c>,
+    /// in addition to primitive types.
     /// </summary>
     public partial class IcebergSchemaV2
     {
@@ -60,8 +60,7 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property IdentifierFieldIds. 
         /// <para>
-        /// A list of field IDs that are used as the identifier fields for the table. Identifier
-        /// fields uniquely identify a row in the table.
+        /// The IDs of the fields that uniquely identify each row in the table.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -80,8 +79,7 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property SchemaId. 
         /// <para>
-        /// An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg
-        /// to track schema evolution.
+        /// An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.
         /// </para>
         /// </summary>
         public int? SchemaId { get; set; }

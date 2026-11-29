@@ -55,13 +55,15 @@ namespace Amazon.S3Tables.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>destinationPermissions</c> - The migration role couldn't write to the table bucket
-        /// or the report bucket. <c>detail</c> names the bucket.
+        ///  <c>destinationPermissions</c> - The migration role couldn't write to the table bucket,
+        /// the destination table or the report bucket. <c>detail</c> names the destination table
+        /// or the bucket.
         /// </para>
         ///  </li> <li> 
         /// <para>
         ///  <c>resourceNotFound</c> - A resource that you specified doesn't exist, such as the
-        /// Amazon Web Services Glue table or the source bucket. <c>detail</c> names it.
+        /// Amazon Web Services Glue table, the source bucket, or the report bucket. <c>detail</c>
+        /// names it.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -72,9 +74,9 @@ namespace Amazon.S3Tables.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>tableCompatibilityReport</c> - The migration couldn't create the destination table,
-        /// for example because a table with that name already exists or the KMS key can't be
-        /// used. For a sync, the destination table changed after the previous migration. The
-        /// table compatibility report lists the finding.
+        /// for example because a table with that name was created while the migration ran, or
+        /// the KMS key can't be used. For a sync, the destination table changed after the previous
+        /// migration. The table compatibility report lists the finding.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -95,7 +97,8 @@ namespace Amazon.S3Tables.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>internalError</c> - S3 Tables encountered an internal error. Retry the migration,
-        /// and contact Amazon Web Services Support if the error persists.
+        /// and contact Amazon Web Services Support if the error persists. A migration that waits
+        /// in the <c>pendingReview</c> state for more than 30 days also fails with this code.
         /// </para>
         ///  </li> </ul>
         /// </summary>

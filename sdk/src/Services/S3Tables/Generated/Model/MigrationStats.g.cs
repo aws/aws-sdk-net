@@ -31,9 +31,8 @@ namespace Amazon.S3Tables.Model
 {
     /// <summary>
     /// The number of source objects that migrated, failed or are pending. For a sync, the
-    /// counts cover every object of the table after the sync, including objects that earlier
-    /// migrations migrated. The counts are set when planning finishes and updated when the
-    /// migration ends.
+    /// counts can include objects that earlier migrations migrated. The counts are set when
+    /// planning finishes and updated when the migration ends.
     /// </summary>
     public partial class MigrationStats
     {

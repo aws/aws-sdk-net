@@ -41,6 +41,14 @@ namespace Amazon.S3Tables.Model
         }
 
         /// <summary>
+        /// Paginator for ListStorageLensConfigurations operation
+        /// </summary>
+        public IListStorageLensConfigurationsPaginator ListStorageLensConfigurations(ListStorageLensConfigurationsRequest request)
+        {
+            return new ListStorageLensConfigurationsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListTableBuckets operation
         /// </summary>
         public IListTableBucketsPaginator ListTableBuckets(ListTableBucketsRequest request)
