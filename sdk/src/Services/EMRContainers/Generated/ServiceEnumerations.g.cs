@@ -400,14 +400,29 @@ namespace Amazon.EMRContainers
         public static readonly VirtualClusterState ARRESTED = new VirtualClusterState("ARRESTED");
 
         /// <summary>
+        /// Constant BOOTSTRAPPING for VirtualClusterState
+        /// </summary>
+        public static readonly VirtualClusterState BOOTSTRAPPING = new VirtualClusterState("BOOTSTRAPPING");
+
+        /// <summary>
         /// Constant RUNNING for VirtualClusterState
         /// </summary>
         public static readonly VirtualClusterState RUNNING = new VirtualClusterState("RUNNING");
 
         /// <summary>
+        /// Constant SUBMITTED for VirtualClusterState
+        /// </summary>
+        public static readonly VirtualClusterState SUBMITTED = new VirtualClusterState("SUBMITTED");
+
+        /// <summary>
         /// Constant TERMINATED for VirtualClusterState
         /// </summary>
         public static readonly VirtualClusterState TERMINATED = new VirtualClusterState("TERMINATED");
+
+        /// <summary>
+        /// Constant TERMINATED_WITH_ERRORS for VirtualClusterState
+        /// </summary>
+        public static readonly VirtualClusterState TERMINATED_WITH_ERRORS = new VirtualClusterState("TERMINATED_WITH_ERRORS");
 
         /// <summary>
         /// Constant TERMINATING for VirtualClusterState

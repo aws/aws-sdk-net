@@ -80,6 +80,19 @@ namespace Amazon.EMRContainers.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
+        /// Gets and sets the property FailureReason. 
+        /// <para>
+        /// The reason for the virtual cluster to be in its current state.
+        /// </para>
+        /// </summary>
+        public FailureReason FailureReason { get; set; }
+
+        /// <summary>
+        /// Checks to see if the FailureReason property is set.
+        /// </summary>
+        internal bool IsSetFailureReason() => this.FailureReason != null;
+
+        /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
         /// The ID of the virtual cluster.
@@ -164,8 +177,43 @@ namespace Amazon.EMRContainers.Model
         /// <summary>
         /// Gets and sets the property State. 
         /// <para>
-        /// The state of the virtual cluster.
+        /// The state of the virtual cluster. Virtual clusters that are created asynchronously
+        /// start in <c>SUBMITTED</c> and move through <c>BOOTSTRAPPING</c> to <c>RUNNING</c>.
+        /// Valid values:
         /// </para>
+        ///  <ul> <li>
+        /// <para>
+        /// <c>SUBMITTED</c> - The service accepted the request to create the virtual cluster,
+        /// and creation hasn't started yet.
+        /// </para>
+        /// </li> <li>
+        /// <para>
+        /// <c>BOOTSTRAPPING</c> - The service is provisioning the virtual cluster.
+        /// </para>
+        /// </li> <li>
+        /// <para>
+        /// <c>RUNNING</c> - The virtual cluster is ready.
+        /// </para>
+        /// </li> <li>
+        /// <para>
+        /// <c>TERMINATING</c> - The virtual cluster is being deleted, or is being cleaned up
+        /// after its creation failed.
+        /// </para>
+        /// </li> <li>
+        /// <para>
+        /// <c>TERMINATED</c> - The virtual cluster is deleted. This is a terminal state.
+        /// </para>
+        /// </li> <li>
+        /// <para>
+        /// <c>TERMINATED_WITH_ERRORS</c> - The virtual cluster terminated with errors. This is
+        /// a terminal state. For the cause, see <c>stateDetails</c> and <c>failureReason</c>.
+        /// </para>
+        /// </li> <li>
+        /// <para>
+        /// <c>ARRESTED</c> - The virtual cluster can't be used, and action is required before
+        /// it can return to service.
+        /// </para>
+        /// </li> </ul>
         /// </summary>
         public VirtualClusterState State { get; set; }
 
@@ -173,6 +221,20 @@ namespace Amazon.EMRContainers.Model
         /// Checks to see if the State property is set.
         /// </summary>
         internal bool IsSetState() => this.State != null;
+
+        /// <summary>
+        /// Gets and sets the property StateDetails. 
+        /// <para>
+        /// The details about the current state of the virtual cluster.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 256)]
+        public string StateDetails { get; set; }
+
+        /// <summary>
+        /// Checks to see if the StateDetails property is set.
+        /// </summary>
+        internal bool IsSetStateDetails() => this.StateDetails != null;
 
         /// <summary>
         /// Gets and sets the property Tags. 
