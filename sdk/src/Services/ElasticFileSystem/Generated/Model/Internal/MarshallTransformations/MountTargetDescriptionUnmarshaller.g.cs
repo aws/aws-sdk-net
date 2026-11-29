@@ -116,6 +116,13 @@ namespace Amazon.ElasticFileSystem.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("StatusMessage", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.StatusMessage = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("SubnetId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

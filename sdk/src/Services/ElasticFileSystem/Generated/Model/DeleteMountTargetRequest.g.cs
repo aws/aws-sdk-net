@@ -43,10 +43,12 @@ namespace Amazon.ElasticFileSystem.Model
     /// </para> </li> </ul> <note> <para> The <c>DeleteMountTarget</c> call returns while
     /// the mount target state is still <c>deleting</c>. You can check the mount target deletion
     /// by calling the <a>DescribeMountTargets</a> operation, which returns a list of mount
-    /// target descriptions for the given file system. </para> </note> <para> The operation
-    /// also requires permissions for the following Amazon EC2 action on the mount target's
-    /// network interface: </para> <ul> <li> <para> <c>ec2:DeleteNetworkInterface</c> </para>
-    /// </li> </ul>
+    /// target descriptions for the given file system. </para> </note> <para> Unless you use
+    /// the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+    /// EFS service-linked role</a>, which performs this action on your behalf by default,
+    /// this operation also requires permissions for the following Amazon EC2 action on the
+    /// mount target's network interface: </para> <ul> <li> <para> <c>ec2:DeleteNetworkInterface</c>
+    /// </para> </li> </ul>
     /// </summary>
     public partial class DeleteMountTargetRequest : AmazonElasticFileSystemRequest
     {

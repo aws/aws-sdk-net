@@ -97,7 +97,8 @@ namespace Amazon.ElasticFileSystem.Model
         /// <summary>
         /// Gets and sets the property Encrypted. 
         /// <para>
-        /// A Boolean value that, if true, indicates that the file system is encrypted.
+        /// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS
+        /// encrypts all new file systems.
         /// </para>
         /// </summary>
         public bool? Encrypted { get; set; }

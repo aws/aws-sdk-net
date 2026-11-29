@@ -158,11 +158,11 @@ namespace Amazon.ElasticFileSystem.Model
         /// <summary>
         /// Gets and sets the property Encrypted. 
         /// <para>
-        /// A Boolean value that, if true, creates an encrypted file system. When creating an
-        /// encrypted file system, you have the option of specifying an existing Key Management
+        /// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS
+        /// encrypts all new file systems. The file system is encrypted even if you set this value
+        /// to <c>false</c>. When creating a file system, you can specify an existing Key Management
         /// Service key (KMS key). If you don't specify a KMS key, then the default KMS key for
-        /// Amazon EFS, <c>/aws/elasticfilesystem</c>, is used to protect the encrypted file system.
-        /// 
+        /// Amazon EFS, <c>/aws/elasticfilesystem</c>, protects the file system. 
         /// </para>
         /// </summary>
         public bool? Encrypted { get; set; }
@@ -196,12 +196,7 @@ namespace Amazon.ElasticFileSystem.Model
         /// <para>
         /// Key alias ARN - An ARN for a key alias, for example <c>arn:aws:kms:us-west-2:444455556666:alias/projectKey1</c>.
         /// </para>
-        ///  </li> </ul> 
-        /// <para>
-        /// If you use <c>KmsKeyId</c>, you must set the <a>CreateFileSystemRequest$Encrypted</a>
-        /// parameter to true.
-        /// </para>
-        ///  <important> 
+        ///  </li> </ul> <important> 
         /// <para>
         /// EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys with Amazon
         /// EFS file systems.

@@ -84,7 +84,7 @@ namespace Amazon.ElasticFileSystem.Model
         /// <summary>
         /// Gets and sets the property IpAddress. 
         /// <para>
-        /// Address at which the file system can be mounted by using the mount target.
+        /// The IPv4 address for the mount target.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 7, Max = 15)]
@@ -164,6 +164,21 @@ namespace Amazon.ElasticFileSystem.Model
         /// Checks to see if the OwnerId property is set.
         /// </summary>
         internal bool IsSetOwnerId() => this.OwnerId != null;
+
+        /// <summary>
+        /// Gets and sets the property StatusMessage. 
+        /// <para>
+        /// Message that provides details about the current lifecycle state of the mount target,
+        /// such as the reason a mount target is in the <c>error</c> state. This field is returned
+        /// only when a message is available.
+        /// </para>
+        /// </summary>
+        public string StatusMessage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the StatusMessage property is set.
+        /// </summary>
+        internal bool IsSetStatusMessage() => this.StatusMessage != null;
 
         /// <summary>
         /// Gets and sets the property SubnetId. 

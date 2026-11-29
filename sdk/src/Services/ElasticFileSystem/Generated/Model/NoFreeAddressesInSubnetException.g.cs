@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ElasticFileSystem.Model
 {
     /// <summary>
-    /// Returned if <c>IpAddress</c> was not specified in the request and there are no free
-    /// IP addresses in the subnet.
+    /// Returned no <c>IpAddress</c> or <c>Ipv6Address</c> was provided in the request and
+    /// there are no free IP addresses in the specified subnet.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]
