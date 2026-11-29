@@ -69,6 +69,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "ResourceType":
+                        context.AddPathSegment("ResourceType");
+                        unmarshalledObject.ResourceType = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     default:
                         reader.SkipValue();
                         break;

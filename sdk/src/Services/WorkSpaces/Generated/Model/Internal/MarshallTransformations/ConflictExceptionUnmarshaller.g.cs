@@ -55,6 +55,28 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
         {
             var unmarshalledObject = new ConflictException(errorResponse.Message, errorResponse.InnerException, errorResponse.Type, errorResponse.Code, errorResponse.RequestId, errorResponse.StatusCode);
 
+            var reader = context.Reader;
+            context.AddPathSegment("ConflictException");
+            reader.ReadStartMap();
+            while (reader.PeekState() != CborReaderState.EndMap)
+            {
+                var propertyName = reader.ReadTextString();
+                switch (propertyName)
+                {
+                    case "ResourceId":
+                        context.AddPathSegment("ResourceId");
+                        unmarshalledObject.ResourceId = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    default:
+                        reader.SkipValue();
+                        break;
+                }
+            }
+            reader.ReadEndMap();
+            context.PopPathSegment();
+
             return unmarshalledObject;
         }
 

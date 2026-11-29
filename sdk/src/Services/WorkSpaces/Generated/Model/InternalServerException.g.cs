@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.WorkSpaces.Model
 {
     /// <summary>
-    /// Unexpected server error occured.
+    /// An unexpected server error occurred. Retry your request.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

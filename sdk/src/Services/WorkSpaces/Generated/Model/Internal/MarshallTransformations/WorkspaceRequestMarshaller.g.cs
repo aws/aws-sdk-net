@@ -48,6 +48,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAgenticPersonaConfigurationId())
+            {
+                context.Writer.WriteTextString("AgenticPersonaConfigurationId");
+                context.Writer.WriteTextString(requestObject.AgenticPersonaConfigurationId);
+            }
+
             if (requestObject.IsSetBundleId())
             {
                 context.Writer.WriteTextString("BundleId");

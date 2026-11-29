@@ -329,6 +329,761 @@ namespace Amazon.WorkSpaces
     }
 
     /// <summary>
+    /// Constants used for properties of type AccountModelStatus.
+    /// </summary>
+    public class AccountModelStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASSOCIATED for AccountModelStatus
+        /// </summary>
+        public static readonly AccountModelStatus ASSOCIATED = new AccountModelStatus("ASSOCIATED");
+
+        /// <summary>
+        /// Constructs a custom AccountModelStatus for a value not among the defined constants.
+        /// </summary>
+        public AccountModelStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AccountModelStatus FindValue(string value)
+        {
+            return FindValue<AccountModelStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AccountModelStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgentEnforcedPolicyErrorCode.
+    /// </summary>
+    public class AgentEnforcedPolicyErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for AgentEnforcedPolicyErrorCode
+        /// </summary>
+        public static readonly AgentEnforcedPolicyErrorCode NOT_FOUND = new AgentEnforcedPolicyErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom AgentEnforcedPolicyErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgentEnforcedPolicyErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgentEnforcedPolicyErrorCode FindValue(string value)
+        {
+            return FindValue<AgentEnforcedPolicyErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgentEnforcedPolicyErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgentRuntimeErrorCode.
+    /// </summary>
+    public class AgentRuntimeErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for AgentRuntimeErrorCode
+        /// </summary>
+        public static readonly AgentRuntimeErrorCode NOT_FOUND = new AgentRuntimeErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom AgentRuntimeErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgentRuntimeErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgentRuntimeErrorCode FindValue(string value)
+        {
+            return FindValue<AgentRuntimeErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgentRuntimeErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticAccountSetupErrorCode.
+    /// </summary>
+    public class AgenticAccountSetupErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant GATEWAY_FAILED for AgenticAccountSetupErrorCode
+        /// </summary>
+        public static readonly AgenticAccountSetupErrorCode GATEWAY_FAILED = new AgenticAccountSetupErrorCode("GATEWAY_FAILED");
+
+        /// <summary>
+        /// Constant INFERENCE_PROVIDER_ACCESS_DENIED for AgenticAccountSetupErrorCode
+        /// </summary>
+        public static readonly AgenticAccountSetupErrorCode INFERENCE_PROVIDER_ACCESS_DENIED = new AgenticAccountSetupErrorCode("INFERENCE_PROVIDER_ACCESS_DENIED");
+
+        /// <summary>
+        /// Constant INSUFFICIENT_CAPACITY for AgenticAccountSetupErrorCode
+        /// </summary>
+        public static readonly AgenticAccountSetupErrorCode INSUFFICIENT_CAPACITY = new AgenticAccountSetupErrorCode("INSUFFICIENT_CAPACITY");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for AgenticAccountSetupErrorCode
+        /// </summary>
+        public static readonly AgenticAccountSetupErrorCode INTERNAL_ERROR = new AgenticAccountSetupErrorCode("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant ROLE_NOT_ASSUMABLE for AgenticAccountSetupErrorCode
+        /// </summary>
+        public static readonly AgenticAccountSetupErrorCode ROLE_NOT_ASSUMABLE = new AgenticAccountSetupErrorCode("ROLE_NOT_ASSUMABLE");
+
+        /// <summary>
+        /// Constant UNKNOWN for AgenticAccountSetupErrorCode
+        /// </summary>
+        public static readonly AgenticAccountSetupErrorCode UNKNOWN = new AgenticAccountSetupErrorCode("UNKNOWN");
+
+        /// <summary>
+        /// Constructs a custom AgenticAccountSetupErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgenticAccountSetupErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticAccountSetupErrorCode FindValue(string value)
+        {
+            return FindValue<AgenticAccountSetupErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticAccountSetupErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticAccountSetupStatus.
+    /// </summary>
+    public class AgenticAccountSetupStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus FAILED = new AgenticAccountSetupStatus("FAILED");
+
+        /// <summary>
+        /// Constant NOT_SET_UP for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus NOT_SET_UP = new AgenticAccountSetupStatus("NOT_SET_UP");
+
+        /// <summary>
+        /// Constant READY for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus READY = new AgenticAccountSetupStatus("READY");
+
+        /// <summary>
+        /// Constant SETTING_UP for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus SETTING_UP = new AgenticAccountSetupStatus("SETTING_UP");
+
+        /// <summary>
+        /// Constant SETUP_FAILED for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus SETUP_FAILED = new AgenticAccountSetupStatus("SETUP_FAILED");
+
+        /// <summary>
+        /// Constant UPDATE_FAILED for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus UPDATE_FAILED = new AgenticAccountSetupStatus("UPDATE_FAILED");
+
+        /// <summary>
+        /// Constant UPDATING for AgenticAccountSetupStatus
+        /// </summary>
+        public static readonly AgenticAccountSetupStatus UPDATING = new AgenticAccountSetupStatus("UPDATING");
+
+        /// <summary>
+        /// Constructs a custom AgenticAccountSetupStatus for a value not among the defined constants.
+        /// </summary>
+        public AgenticAccountSetupStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticAccountSetupStatus FindValue(string value)
+        {
+            return FindValue<AgenticAccountSetupStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticAccountSetupStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticConnectorActivationStatus.
+    /// </summary>
+    public class AgenticConnectorActivationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVATED for AgenticConnectorActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorActivationStatus ACTIVATED = new AgenticConnectorActivationStatus("ACTIVATED");
+
+        /// <summary>
+        /// Constant ACTIVATION_ERROR for AgenticConnectorActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorActivationStatus ACTIVATION_ERROR = new AgenticConnectorActivationStatus("ACTIVATION_ERROR");
+
+        /// <summary>
+        /// Constant DEACTIVATED for AgenticConnectorActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorActivationStatus DEACTIVATED = new AgenticConnectorActivationStatus("DEACTIVATED");
+
+        /// <summary>
+        /// Constant DEACTIVATION_ERROR for AgenticConnectorActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorActivationStatus DEACTIVATION_ERROR = new AgenticConnectorActivationStatus("DEACTIVATION_ERROR");
+
+        /// <summary>
+        /// Constant PENDING for AgenticConnectorActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorActivationStatus PENDING = new AgenticConnectorActivationStatus("PENDING");
+
+        /// <summary>
+        /// Constant PENDING_DELETE for AgenticConnectorActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorActivationStatus PENDING_DELETE = new AgenticConnectorActivationStatus("PENDING_DELETE");
+
+        /// <summary>
+        /// Constructs a custom AgenticConnectorActivationStatus for a value not among the defined constants.
+        /// </summary>
+        public AgenticConnectorActivationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticConnectorActivationStatus FindValue(string value)
+        {
+            return FindValue<AgenticConnectorActivationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticConnectorActivationStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticConnectorAuthType.
+    /// </summary>
+    public class AgenticConnectorAuthType : ConstantClass
+    {
+        /// <summary>
+        /// Constant API_KEY for AgenticConnectorAuthType
+        /// </summary>
+        public static readonly AgenticConnectorAuthType API_KEY = new AgenticConnectorAuthType("API_KEY");
+
+        /// <summary>
+        /// Constant NONE for AgenticConnectorAuthType
+        /// </summary>
+        public static readonly AgenticConnectorAuthType NONE = new AgenticConnectorAuthType("NONE");
+
+        /// <summary>
+        /// Constant OAUTH for AgenticConnectorAuthType
+        /// </summary>
+        public static readonly AgenticConnectorAuthType OAUTH = new AgenticConnectorAuthType("OAUTH");
+
+        /// <summary>
+        /// Constructs a custom AgenticConnectorAuthType for a value not among the defined constants.
+        /// </summary>
+        public AgenticConnectorAuthType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticConnectorAuthType FindValue(string value)
+        {
+            return FindValue<AgenticConnectorAuthType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticConnectorAuthType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticConnectorErrorCode.
+    /// </summary>
+    public class AgenticConnectorErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for AgenticConnectorErrorCode
+        /// </summary>
+        public static readonly AgenticConnectorErrorCode NOT_FOUND = new AgenticConnectorErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom AgenticConnectorErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgenticConnectorErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticConnectorErrorCode FindValue(string value)
+        {
+            return FindValue<AgenticConnectorErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticConnectorErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticConnectorServerType.
+    /// </summary>
+    public class AgenticConnectorServerType : ConstantClass
+    {
+        /// <summary>
+        /// Constant HOSTED for AgenticConnectorServerType
+        /// </summary>
+        public static readonly AgenticConnectorServerType HOSTED = new AgenticConnectorServerType("HOSTED");
+
+        /// <summary>
+        /// Constant LOCAL for AgenticConnectorServerType
+        /// </summary>
+        public static readonly AgenticConnectorServerType LOCAL = new AgenticConnectorServerType("LOCAL");
+
+        /// <summary>
+        /// Constructs a custom AgenticConnectorServerType for a value not among the defined constants.
+        /// </summary>
+        public AgenticConnectorServerType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticConnectorServerType FindValue(string value)
+        {
+            return FindValue<AgenticConnectorServerType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticConnectorServerType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticConnectorTargetActivationStatus.
+    /// </summary>
+    public class AgenticConnectorTargetActivationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVATED for AgenticConnectorTargetActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorTargetActivationStatus ACTIVATED = new AgenticConnectorTargetActivationStatus("ACTIVATED");
+
+        /// <summary>
+        /// Constant DEACTIVATED for AgenticConnectorTargetActivationStatus
+        /// </summary>
+        public static readonly AgenticConnectorTargetActivationStatus DEACTIVATED = new AgenticConnectorTargetActivationStatus("DEACTIVATED");
+
+        /// <summary>
+        /// Constructs a custom AgenticConnectorTargetActivationStatus for a value not among the defined constants.
+        /// </summary>
+        public AgenticConnectorTargetActivationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticConnectorTargetActivationStatus FindValue(string value)
+        {
+            return FindValue<AgenticConnectorTargetActivationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticConnectorTargetActivationStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticContextErrorCode.
+    /// </summary>
+    public class AgenticContextErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for AgenticContextErrorCode
+        /// </summary>
+        public static readonly AgenticContextErrorCode NOT_FOUND = new AgenticContextErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom AgenticContextErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgenticContextErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticContextErrorCode FindValue(string value)
+        {
+            return FindValue<AgenticContextErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticContextErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticContextType.
+    /// </summary>
+    public class AgenticContextType : ConstantClass
+    {
+        /// <summary>
+        /// Constant SKILL for AgenticContextType
+        /// </summary>
+        public static readonly AgenticContextType SKILL = new AgenticContextType("SKILL");
+
+        /// <summary>
+        /// Constant STEERING for AgenticContextType
+        /// </summary>
+        public static readonly AgenticContextType STEERING = new AgenticContextType("STEERING");
+
+        /// <summary>
+        /// Constant WORKFLOW for AgenticContextType
+        /// </summary>
+        public static readonly AgenticContextType WORKFLOW = new AgenticContextType("WORKFLOW");
+
+        /// <summary>
+        /// Constructs a custom AgenticContextType for a value not among the defined constants.
+        /// </summary>
+        public AgenticContextType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticContextType FindValue(string value)
+        {
+            return FindValue<AgenticContextType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticContextType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticPersonaConfigurationErrorCode.
+    /// </summary>
+    public class AgenticPersonaConfigurationErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for AgenticPersonaConfigurationErrorCode
+        /// </summary>
+        public static readonly AgenticPersonaConfigurationErrorCode NOT_FOUND = new AgenticPersonaConfigurationErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom AgenticPersonaConfigurationErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgenticPersonaConfigurationErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticPersonaConfigurationErrorCode FindValue(string value)
+        {
+            return FindValue<AgenticPersonaConfigurationErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticPersonaConfigurationErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticRuntimeErrorCode.
+    /// </summary>
+    public class AgenticRuntimeErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AGENT_UNREACHABLE for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode AGENT_UNREACHABLE = new AgenticRuntimeErrorCode("AGENT_UNREACHABLE");
+
+        /// <summary>
+        /// Constant AGENT_UPDATE_REQUIRED for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode AGENT_UPDATE_REQUIRED = new AgenticRuntimeErrorCode("AGENT_UPDATE_REQUIRED");
+
+        /// <summary>
+        /// Constant BOOT for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode BOOT = new AgenticRuntimeErrorCode("BOOT");
+
+        /// <summary>
+        /// Constant BOOT_TIMED_OUT for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode BOOT_TIMED_OUT = new AgenticRuntimeErrorCode("BOOT_TIMED_OUT");
+
+        /// <summary>
+        /// Constant CODING_AGENT_BINARY_CORRUPT for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode CODING_AGENT_BINARY_CORRUPT = new AgenticRuntimeErrorCode("CODING_AGENT_BINARY_CORRUPT");
+
+        /// <summary>
+        /// Constant CODING_AGENT_BINARY_MISSING for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode CODING_AGENT_BINARY_MISSING = new AgenticRuntimeErrorCode("CODING_AGENT_BINARY_MISSING");
+
+        /// <summary>
+        /// Constant CONFIG_APPLY_FAILED for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode CONFIG_APPLY_FAILED = new AgenticRuntimeErrorCode("CONFIG_APPLY_FAILED");
+
+        /// <summary>
+        /// Constant CREDENTIALS_EXPIRED for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode CREDENTIALS_EXPIRED = new AgenticRuntimeErrorCode("CREDENTIALS_EXPIRED");
+
+        /// <summary>
+        /// Constant CREDENTIAL_REFRESH_FAILING for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode CREDENTIAL_REFRESH_FAILING = new AgenticRuntimeErrorCode("CREDENTIAL_REFRESH_FAILING");
+
+        /// <summary>
+        /// Constant DCV_CHANNEL_UNAVAILABLE for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode DCV_CHANNEL_UNAVAILABLE = new AgenticRuntimeErrorCode("DCV_CHANNEL_UNAVAILABLE");
+
+        /// <summary>
+        /// Constant INSTALL for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode INSTALL = new AgenticRuntimeErrorCode("INSTALL");
+
+        /// <summary>
+        /// Constant PERMISSION_DENIED for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode PERMISSION_DENIED = new AgenticRuntimeErrorCode("PERMISSION_DENIED");
+
+        /// <summary>
+        /// Constant RECONCILE for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode RECONCILE = new AgenticRuntimeErrorCode("RECONCILE");
+
+        /// <summary>
+        /// Constant RECONCILE_TIMED_OUT for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode RECONCILE_TIMED_OUT = new AgenticRuntimeErrorCode("RECONCILE_TIMED_OUT");
+
+        /// <summary>
+        /// Constant ROLLBACK for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode ROLLBACK = new AgenticRuntimeErrorCode("ROLLBACK");
+
+        /// <summary>
+        /// Constant SELF_UPDATE for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode SELF_UPDATE = new AgenticRuntimeErrorCode("SELF_UPDATE");
+
+        /// <summary>
+        /// Constant SESSION_CAPACITY_EXHAUSTED for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode SESSION_CAPACITY_EXHAUSTED = new AgenticRuntimeErrorCode("SESSION_CAPACITY_EXHAUSTED");
+
+        /// <summary>
+        /// Constant WORKSPACE_NOT_RUNNING for AgenticRuntimeErrorCode
+        /// </summary>
+        public static readonly AgenticRuntimeErrorCode WORKSPACE_NOT_RUNNING = new AgenticRuntimeErrorCode("WORKSPACE_NOT_RUNNING");
+
+        /// <summary>
+        /// Constructs a custom AgenticRuntimeErrorCode for a value not among the defined constants.
+        /// </summary>
+        public AgenticRuntimeErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticRuntimeErrorCode FindValue(string value)
+        {
+            return FindValue<AgenticRuntimeErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticRuntimeErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgenticRuntimeStatus.
+    /// </summary>
+    public class AgenticRuntimeStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABLE for AgenticRuntimeStatus
+        /// </summary>
+        public static readonly AgenticRuntimeStatus AVAILABLE = new AgenticRuntimeStatus("AVAILABLE");
+
+        /// <summary>
+        /// Constant ERROR for AgenticRuntimeStatus
+        /// </summary>
+        public static readonly AgenticRuntimeStatus ERROR = new AgenticRuntimeStatus("ERROR");
+
+        /// <summary>
+        /// Constant IMPAIRED for AgenticRuntimeStatus
+        /// </summary>
+        public static readonly AgenticRuntimeStatus IMPAIRED = new AgenticRuntimeStatus("IMPAIRED");
+
+        /// <summary>
+        /// Constant PENDING for AgenticRuntimeStatus
+        /// </summary>
+        public static readonly AgenticRuntimeStatus PENDING = new AgenticRuntimeStatus("PENDING");
+
+        /// <summary>
+        /// Constant UNKNOWN for AgenticRuntimeStatus
+        /// </summary>
+        public static readonly AgenticRuntimeStatus UNKNOWN = new AgenticRuntimeStatus("UNKNOWN");
+
+        /// <summary>
+        /// Constructs a custom AgenticRuntimeStatus for a value not among the defined constants.
+        /// </summary>
+        public AgenticRuntimeStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticRuntimeStatus FindValue(string value)
+        {
+            return FindValue<AgenticRuntimeStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticRuntimeStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type Application.
     /// </summary>
     public class Application : ConstantClass
@@ -1721,6 +2476,88 @@ namespace Amazon.WorkSpaces
     }
 
     /// <summary>
+    /// Constants used for properties of type EnforcedPolicyErrorCode.
+    /// </summary>
+    public class EnforcedPolicyErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant POLICY_APPLY_FAILED for EnforcedPolicyErrorCode
+        /// </summary>
+        public static readonly EnforcedPolicyErrorCode POLICY_APPLY_FAILED = new EnforcedPolicyErrorCode("POLICY_APPLY_FAILED");
+
+        /// <summary>
+        /// Constructs a custom EnforcedPolicyErrorCode for a value not among the defined constants.
+        /// </summary>
+        public EnforcedPolicyErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EnforcedPolicyErrorCode FindValue(string value)
+        {
+            return FindValue<EnforcedPolicyErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EnforcedPolicyErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type EnforcedPolicySyncStatus.
+    /// </summary>
+    public class EnforcedPolicySyncStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for EnforcedPolicySyncStatus
+        /// </summary>
+        public static readonly EnforcedPolicySyncStatus FAILED = new EnforcedPolicySyncStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_SYNC for EnforcedPolicySyncStatus
+        /// </summary>
+        public static readonly EnforcedPolicySyncStatus IN_SYNC = new EnforcedPolicySyncStatus("IN_SYNC");
+
+        /// <summary>
+        /// Constant PENDING_UPDATE for EnforcedPolicySyncStatus
+        /// </summary>
+        public static readonly EnforcedPolicySyncStatus PENDING_UPDATE = new EnforcedPolicySyncStatus("PENDING_UPDATE");
+
+        /// <summary>
+        /// Constructs a custom EnforcedPolicySyncStatus for a value not among the defined constants.
+        /// </summary>
+        public EnforcedPolicySyncStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EnforcedPolicySyncStatus FindValue(string value)
+        {
+            return FindValue<EnforcedPolicySyncStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EnforcedPolicySyncStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ImageAssociatedResourceType.
     /// </summary>
     public class ImageAssociatedResourceType : ConstantClass
@@ -1961,6 +2798,42 @@ namespace Amazon.WorkSpaces
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator LogUploadEnum(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ModelErrorCode.
+    /// </summary>
+    public class ModelErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for ModelErrorCode
+        /// </summary>
+        public static readonly ModelErrorCode NOT_FOUND = new ModelErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom ModelErrorCode for a value not among the defined constants.
+        /// </summary>
+        public ModelErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ModelErrorCode FindValue(string value)
+        {
+            return FindValue<ModelErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ModelErrorCode(string value)
         {
             return FindValue(value);
         }
@@ -2435,6 +3308,47 @@ namespace Amazon.WorkSpaces
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ReconnectEnum(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ResourceOwnerType.
+    /// </summary>
+    public class ResourceOwnerType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AMAZON for ResourceOwnerType
+        /// </summary>
+        public static readonly ResourceOwnerType AMAZON = new ResourceOwnerType("AMAZON");
+
+        /// <summary>
+        /// Constant SELF for ResourceOwnerType
+        /// </summary>
+        public static readonly ResourceOwnerType SELF = new ResourceOwnerType("SELF");
+
+        /// <summary>
+        /// Constructs a custom ResourceOwnerType for a value not among the defined constants.
+        /// </summary>
+        public ResourceOwnerType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ResourceOwnerType FindValue(string value)
+        {
+            return FindValue<ResourceOwnerType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ResourceOwnerType(string value)
         {
             return FindValue(value);
         }
@@ -3127,6 +4041,47 @@ namespace Amazon.WorkSpaces
     }
 
     /// <summary>
+    /// Constants used for properties of type WorkspaceCategory.
+    /// </summary>
+    public class WorkspaceCategory : ConstantClass
+    {
+        /// <summary>
+        /// Constant AGENTIC for WorkspaceCategory
+        /// </summary>
+        public static readonly WorkspaceCategory AGENTIC = new WorkspaceCategory("AGENTIC");
+
+        /// <summary>
+        /// Constant PERSONAL for WorkspaceCategory
+        /// </summary>
+        public static readonly WorkspaceCategory PERSONAL = new WorkspaceCategory("PERSONAL");
+
+        /// <summary>
+        /// Constructs a custom WorkspaceCategory for a value not among the defined constants.
+        /// </summary>
+        public WorkspaceCategory(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkspaceCategory FindValue(string value)
+        {
+            return FindValue<WorkspaceCategory>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkspaceCategory(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type WorkspaceDirectoryState.
     /// </summary>
     public class WorkspaceDirectoryState : ConstantClass
@@ -3228,6 +4183,42 @@ namespace Amazon.WorkSpaces
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator WorkspaceDirectoryType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkspaceEnforcedPolicyErrorCode.
+    /// </summary>
+    public class WorkspaceEnforcedPolicyErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_FOUND for WorkspaceEnforcedPolicyErrorCode
+        /// </summary>
+        public static readonly WorkspaceEnforcedPolicyErrorCode NOT_FOUND = new WorkspaceEnforcedPolicyErrorCode("NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom WorkspaceEnforcedPolicyErrorCode for a value not among the defined constants.
+        /// </summary>
+        public WorkspaceEnforcedPolicyErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkspaceEnforcedPolicyErrorCode FindValue(string value)
+        {
+            return FindValue<WorkspaceEnforcedPolicyErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkspaceEnforcedPolicyErrorCode(string value)
         {
             return FindValue(value);
         }

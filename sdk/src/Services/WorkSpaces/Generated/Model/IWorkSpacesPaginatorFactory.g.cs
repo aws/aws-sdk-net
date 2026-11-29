@@ -67,5 +67,47 @@ namespace Amazon.WorkSpaces.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListAccountLinksPaginator ListAccountLinks(ListAccountLinksRequest request);
+
+        /// <summary>
+        /// Paginator for ListAccountModels operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAccountModelsPaginator ListAccountModels(ListAccountModelsRequest request);
+
+        /// <summary>
+        /// Paginator for ListAgentEnforcedPolicies operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAgentEnforcedPoliciesPaginator ListAgentEnforcedPolicies(ListAgentEnforcedPoliciesRequest request);
+
+        /// <summary>
+        /// Paginator for ListAgenticConnectors operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAgenticConnectorsPaginator ListAgenticConnectors(ListAgenticConnectorsRequest request);
+
+        /// <summary>
+        /// Paginator for ListAgenticContexts operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAgenticContextsPaginator ListAgenticContexts(ListAgenticContextsRequest request);
+
+        /// <summary>
+        /// Paginator for ListAgenticPersonaConfigurations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAgenticPersonaConfigurationsPaginator ListAgenticPersonaConfigurations(ListAgenticPersonaConfigurationsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSupportedModels operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSupportedModelsPaginator ListSupportedModels(ListSupportedModelsRequest request);
+
+        /// <summary>
+        /// Paginator for ListWorkspaceEnforcedPolicies operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListWorkspaceEnforcedPoliciesPaginator ListWorkspaceEnforcedPolicies(ListWorkspaceEnforcedPoliciesRequest request);
     }
 }

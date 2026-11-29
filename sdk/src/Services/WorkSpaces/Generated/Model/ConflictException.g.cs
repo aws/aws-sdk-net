@@ -30,7 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.WorkSpaces.Model
 {
     /// <summary>
-    /// The <c>TargetAccountId</c> is already linked or invited.
+    /// The request conflicts with the current state of a resource, for example because a
+    /// name is already in use or the resource is still in use. Resolve the conflict, and
+    /// then retry your request.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]
@@ -72,6 +74,20 @@ namespace Amazon.WorkSpaces.Model
         /// </summary>
         public ConflictException(string message, Amazon.Runtime.ErrorType errorType, string errorCode, string requestId, HttpStatusCode statusCode) : base(message, errorType, errorCode, requestId, statusCode) { }
 
+        /// <summary>
+        /// Gets and sets the property ResourceId. 
+        /// <para>
+        /// The identifier of the existing resource that the request conflicts with. This field
+        /// is present only when known.
+        /// </para>
+        /// </summary>
+        public string ResourceId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResourceId property is set.
+        /// </summary>
+        internal bool IsSetResourceId() => this.ResourceId != null;
+
 #if !NETSTANDARD
         /// <summary>
         /// Constructs a new instance of the ConflictException class with serialized data.
@@ -83,6 +99,7 @@ namespace Amazon.WorkSpaces.Model
         protected ConflictException(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
             : base(info, context)
         {
+            this.ResourceId = (string)info.GetValue("ResourceId", typeof(string));
         }
 
         /// <summary>
@@ -95,6 +112,7 @@ namespace Amazon.WorkSpaces.Model
         public override void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
         {
             base.GetObjectData(info, context);
+            info.AddValue("ResourceId", this.ResourceId);
         }
 #endif
     }

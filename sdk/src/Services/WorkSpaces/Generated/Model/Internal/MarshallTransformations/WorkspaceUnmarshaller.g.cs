@@ -164,6 +164,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "WorkspaceCategory":
+                        context.AddPathSegment("WorkspaceCategory");
+                        unmarshalledObject.WorkspaceCategory = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "WorkspaceId":
                         context.AddPathSegment("WorkspaceId");
                         unmarshalledObject.WorkspaceId = CborStringUnmarshaller.Instance.Unmarshall(context);

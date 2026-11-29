@@ -39,8 +39,9 @@ namespace Amazon.WorkSpaces.Model
         /// Gets and sets the property ResourceId. 
         /// <para>
         /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces,
-        /// registered directories, images, custom bundles, IP access control groups, and connection
-        /// aliases.
+        /// registered directories, images, custom bundles, IP access control groups, connection
+        /// aliases, agentic persona configurations, agentic contexts (Markdown content files
+        /// for agents), WorkSpace-enforced policies, and agent-enforced policies.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1)]
