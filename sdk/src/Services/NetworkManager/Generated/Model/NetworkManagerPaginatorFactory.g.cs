@@ -153,6 +153,14 @@ namespace Amazon.NetworkManager.Model
         }
 
         /// <summary>
+        /// Paginator for GetSseConnectRoutes operation
+        /// </summary>
+        public IGetSseConnectRoutesPaginator GetSseConnectRoutes(GetSseConnectRoutesRequest request)
+        {
+            return new GetSseConnectRoutesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for GetTransitGatewayConnectPeerAssociations operation
         /// </summary>
         public IGetTransitGatewayConnectPeerAssociationsPaginator GetTransitGatewayConnectPeerAssociations(GetTransitGatewayConnectPeerAssociationsRequest request)
@@ -270,6 +278,30 @@ namespace Amazon.NetworkManager.Model
         public IListPeeringsPaginator ListPeerings(ListPeeringsRequest request)
         {
             return new ListPeeringsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListSSERegions operation
+        /// </summary>
+        public IListSSERegionsPaginator ListSSERegions(ListSSERegionsRequest request)
+        {
+            return new ListSSERegionsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListSseConnectTransitGatewayAttachments operation
+        /// </summary>
+        public IListSseConnectTransitGatewayAttachmentsPaginator ListSseConnectTransitGatewayAttachments(ListSseConnectTransitGatewayAttachmentsRequest request)
+        {
+            return new ListSseConnectTransitGatewayAttachmentsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListSseConnects operation
+        /// </summary>
+        public IListSseConnectsPaginator ListSseConnects(ListSseConnectsRequest request)
+        {
+            return new ListSseConnectsPaginator(this.client, request);
         }
     }
 }

@@ -1934,6 +1934,332 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from
+        /// your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network
+        /// through a third-party Security Service Edge (SSE) provider for inspection, policy
+        /// enforcement, and internet egress.
+        /// 
+        ///  
+        /// <para>
+        /// You can create one SSE connect for each SSE provider in your account. The SSE provider
+        /// must be available in each Amazon Web Services Region that you specify. To find these
+        /// Regions, use <a>ListSSERegions</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnect service method.</param>
+        /// <returns>The response from the CreateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect">REST API Reference for CreateSseConnect Operation</seealso>
+        public virtual CreateSseConnectResponse CreateSseConnect(CreateSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSseConnectResponse>(request, options);
+        }
+#else
+        internal virtual CreateSseConnectResponse CreateSseConnect(CreateSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSseConnectResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from
+        /// your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network
+        /// through a third-party Security Service Edge (SSE) provider for inspection, policy
+        /// enforcement, and internet egress.
+        /// 
+        ///  
+        /// <para>
+        /// You can create one SSE connect for each SSE provider in your account. The SSE provider
+        /// must be available in each Amazon Web Services Region that you specify. To find these
+        /// Regions, use <a>ListSSERegions</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect">REST API Reference for CreateSseConnect Operation</seealso>
+        public virtual Task<CreateSseConnectResponse> CreateSseConnectAsync(CreateSseConnectRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSseConnectResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core
+        /// network uses a single attachment to an SSE connect for all Regions, so you don't specify
+        /// an edge location. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// The attachment propagates default routes (<c>0.0.0.0/0</c> and <c>::/0</c>) toward
+        /// your core network. To send traffic to the SSE provider, place the attachment in a
+        /// network function group and use a <c>send-to</c> segment action in your core network
+        /// policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectAttachment service method.</param>
+        /// <returns>The response from the CreateSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment">REST API Reference for CreateSseConnectAttachment Operation</seealso>
+        public virtual CreateSseConnectAttachmentResponse CreateSseConnectAttachment(CreateSseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSseConnectAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual CreateSseConnectAttachmentResponse CreateSseConnectAttachment(CreateSseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSseConnectAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core
+        /// network uses a single attachment to an SSE connect for all Regions, so you don't specify
+        /// an edge location. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// The attachment propagates default routes (<c>0.0.0.0/0</c> and <c>::/0</c>) toward
+        /// your core network. To send traffic to the SSE provider, place the attachment in a
+        /// network function group and use a <c>send-to</c> segment action in your core network
+        /// policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment">REST API Reference for CreateSseConnectAttachment Operation</seealso>
+        public virtual Task<CreateSseConnectAttachmentResponse> CreateSseConnectAttachmentAsync(CreateSseConnectAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSseConnectAttachmentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a transit gateway. The attachment
+        /// is in the Region of the transit gateway, which doesn't need to be one of the Regions
+        /// of the SSE connect. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// If another account owns the transit gateway, the attachment is in the <c>PENDING_ATTACHMENT_ACCEPTANCE</c>
+        /// state until the transit gateway owner accepts it. You can't change the transit gateway
+        /// of an attachment.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectTransitGatewayAttachment service method.</param>
+        /// <returns>The response from the CreateSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment">REST API Reference for CreateSseConnectTransitGatewayAttachment Operation</seealso>
+        public virtual CreateSseConnectTransitGatewayAttachmentResponse CreateSseConnectTransitGatewayAttachment(CreateSseConnectTransitGatewayAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSseConnectTransitGatewayAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual CreateSseConnectTransitGatewayAttachmentResponse CreateSseConnectTransitGatewayAttachment(CreateSseConnectTransitGatewayAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSseConnectTransitGatewayAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a transit gateway. The attachment
+        /// is in the Region of the transit gateway, which doesn't need to be one of the Regions
+        /// of the SSE connect. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// If another account owns the transit gateway, the attachment is in the <c>PENDING_ATTACHMENT_ACCEPTANCE</c>
+        /// state until the transit gateway owner accepts it. You can't change the transit gateway
+        /// of an attachment.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectTransitGatewayAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment">REST API Reference for CreateSseConnectTransitGatewayAttachment Operation</seealso>
+        public virtual Task<CreateSseConnectTransitGatewayAttachmentResponse> CreateSseConnectTransitGatewayAttachmentAsync(CreateSseConnectTransitGatewayAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSseConnectTransitGatewayAttachmentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a transit gateway peering connection.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateTransitGatewayPeering service method.</param>
@@ -3258,6 +3584,192 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = DeleteSiteResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteSiteResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an SSE connect. You must delete all attachments of the SSE connect before
+        /// you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE
+        /// provider.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnect service method.</param>
+        /// <returns>The response from the DeleteSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect">REST API Reference for DeleteSseConnect Operation</seealso>
+        public virtual DeleteSseConnectResponse DeleteSseConnect(DeleteSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSseConnectResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSseConnectResponse DeleteSseConnect(DeleteSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSseConnectResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an SSE connect. You must delete all attachments of the SSE connect before
+        /// you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE
+        /// provider.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect">REST API Reference for DeleteSseConnect Operation</seealso>
+        public virtual Task<DeleteSseConnectResponse> DeleteSseConnectAsync(DeleteSseConnectRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSseConnectResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSseConnectResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an SSE connect transit gateway attachment. Before you delete the attachment,
+        /// update the transit gateway route tables that direct traffic to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnectTransitGatewayAttachment service method.</param>
+        /// <returns>The response from the DeleteSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment">REST API Reference for DeleteSseConnectTransitGatewayAttachment Operation</seealso>
+        public virtual DeleteSseConnectTransitGatewayAttachmentResponse DeleteSseConnectTransitGatewayAttachment(DeleteSseConnectTransitGatewayAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSseConnectTransitGatewayAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSseConnectTransitGatewayAttachmentResponse DeleteSseConnectTransitGatewayAttachment(DeleteSseConnectTransitGatewayAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSseConnectTransitGatewayAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an SSE connect transit gateway attachment. Before you delete the attachment,
+        /// update the transit gateway route tables that direct traffic to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnectTransitGatewayAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment">REST API Reference for DeleteSseConnectTransitGatewayAttachment Operation</seealso>
+        public virtual Task<DeleteSseConnectTransitGatewayAttachmentResponse> DeleteSseConnectTransitGatewayAttachmentAsync(DeleteSseConnectTransitGatewayAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSseConnectTransitGatewayAttachmentResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -5812,6 +6324,312 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about an SSE connect, including its state, link status, Regions,
+        /// and peer health.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnect service method.</param>
+        /// <returns>The response from the GetSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect">REST API Reference for GetSseConnect Operation</seealso>
+        public virtual GetSseConnectResponse GetSseConnect(GetSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectResponse>(request, options);
+        }
+#else
+        internal virtual GetSseConnectResponse GetSseConnect(GetSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about an SSE connect, including its state, link status, Regions,
+        /// and peer health.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect">REST API Reference for GetSseConnect Operation</seealso>
+        public virtual Task<GetSseConnectResponse> GetSseConnectAsync(GetSseConnectRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSseConnectResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about an attachment between an SSE connect and a Cloud WAN core
+        /// network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectAttachment service method.</param>
+        /// <returns>The response from the GetSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment">REST API Reference for GetSseConnectAttachment Operation</seealso>
+        public virtual GetSseConnectAttachmentResponse GetSseConnectAttachment(GetSseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual GetSseConnectAttachmentResponse GetSseConnectAttachment(GetSseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about an attachment between an SSE connect and a Cloud WAN core
+        /// network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment">REST API Reference for GetSseConnectAttachment Operation</seealso>
+        public virtual Task<GetSseConnectAttachmentResponse> GetSseConnectAttachmentAsync(GetSseConnectAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSseConnectAttachmentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the routes of an SSE connect in a Region. You can filter the routes by destination
+        /// CIDR block or by route destination. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectRoutes service method.</param>
+        /// <returns>The response from the GetSseConnectRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes">REST API Reference for GetSseConnectRoutes Operation</seealso>
+        public virtual GetSseConnectRoutesResponse GetSseConnectRoutes(GetSseConnectRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectRoutesResponse>(request, options);
+        }
+#else
+        internal virtual GetSseConnectRoutesResponse GetSseConnectRoutes(GetSseConnectRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectRoutesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the routes of an SSE connect in a Region. You can filter the routes by destination
+        /// CIDR block or by route destination. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnectRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes">REST API Reference for GetSseConnectRoutes Operation</seealso>
+        public virtual Task<GetSseConnectRoutesResponse> GetSseConnectRoutesAsync(GetSseConnectRoutesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectRoutesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSseConnectRoutesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about an SSE connect transit gateway attachment, including the
+        /// ID of the underlying transit gateway attachment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectTransitGatewayAttachment service method.</param>
+        /// <returns>The response from the GetSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment">REST API Reference for GetSseConnectTransitGatewayAttachment Operation</seealso>
+        public virtual GetSseConnectTransitGatewayAttachmentResponse GetSseConnectTransitGatewayAttachment(GetSseConnectTransitGatewayAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectTransitGatewayAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual GetSseConnectTransitGatewayAttachmentResponse GetSseConnectTransitGatewayAttachment(GetSseConnectTransitGatewayAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<GetSseConnectTransitGatewayAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about an SSE connect transit gateway attachment, including the
+        /// ID of the underlying transit gateway attachment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectTransitGatewayAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment">REST API Reference for GetSseConnectTransitGatewayAttachment Operation</seealso>
+        public virtual Task<GetSseConnectTransitGatewayAttachmentResponse> GetSseConnectTransitGatewayAttachmentAsync(GetSseConnectTransitGatewayAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSseConnectTransitGatewayAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSseConnectTransitGatewayAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSseConnectTransitGatewayAttachmentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Gets information about one or more of your transit gateway Connect peer associations
         /// in a global network.
         /// </summary>
@@ -7184,6 +8002,226 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = ListPeeringsResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListPeeringsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the Regions where an SSE provider is available. You can specify these Regions
+        /// when you create or update an SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSSERegions service method.</param>
+        /// <returns>The response from the ListSSERegions service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions">REST API Reference for ListSSERegions Operation</seealso>
+        public virtual ListSSERegionsResponse ListSSERegions(ListSSERegionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSSERegionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSSERegionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSSERegionsResponse>(request, options);
+        }
+#else
+        internal virtual ListSSERegionsResponse ListSSERegions(ListSSERegionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSSERegionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSSERegionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSSERegionsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the Regions where an SSE provider is available. You can specify these Regions
+        /// when you create or update an SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSSERegions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSSERegions service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions">REST API Reference for ListSSERegions Operation</seealso>
+        public virtual Task<ListSSERegionsResponse> ListSSERegionsAsync(ListSSERegionsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSSERegionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSSERegionsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListSSERegionsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the SSE connect transit gateway attachments in your account. You can return
+        /// only the attachments of a specific SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnectTransitGatewayAttachments service method.</param>
+        /// <returns>The response from the ListSseConnectTransitGatewayAttachments service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments">REST API Reference for ListSseConnectTransitGatewayAttachments Operation</seealso>
+        public virtual ListSseConnectTransitGatewayAttachmentsResponse ListSseConnectTransitGatewayAttachments(ListSseConnectTransitGatewayAttachmentsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSseConnectTransitGatewayAttachmentsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSseConnectTransitGatewayAttachmentsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSseConnectTransitGatewayAttachmentsResponse>(request, options);
+        }
+#else
+        internal virtual ListSseConnectTransitGatewayAttachmentsResponse ListSseConnectTransitGatewayAttachments(ListSseConnectTransitGatewayAttachmentsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSseConnectTransitGatewayAttachmentsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSseConnectTransitGatewayAttachmentsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSseConnectTransitGatewayAttachmentsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the SSE connect transit gateway attachments in your account. You can return
+        /// only the attachments of a specific SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnectTransitGatewayAttachments service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSseConnectTransitGatewayAttachments service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments">REST API Reference for ListSseConnectTransitGatewayAttachments Operation</seealso>
+        public virtual Task<ListSseConnectTransitGatewayAttachmentsResponse> ListSseConnectTransitGatewayAttachmentsAsync(ListSseConnectTransitGatewayAttachmentsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSseConnectTransitGatewayAttachmentsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSseConnectTransitGatewayAttachmentsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListSseConnectTransitGatewayAttachmentsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the SSE connects in your account. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnects service method.</param>
+        /// <returns>The response from the ListSseConnects service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects">REST API Reference for ListSseConnects Operation</seealso>
+        public virtual ListSseConnectsResponse ListSseConnects(ListSseConnectsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSseConnectsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSseConnectsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSseConnectsResponse>(request, options);
+        }
+#else
+        internal virtual ListSseConnectsResponse ListSseConnects(ListSseConnectsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSseConnectsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSseConnectsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSseConnectsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the SSE connects in your account. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnects service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSseConnects service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects">REST API Reference for ListSseConnects Operation</seealso>
+        public virtual Task<ListSseConnectsResponse> ListSseConnectsAsync(ListSseConnectsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSseConnectsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSseConnectsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListSseConnectsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -9078,6 +10116,112 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = UpdateSiteResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateSiteResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the description or the Regions of an SSE connect. Specify at least one of
+        /// <c>Description</c> or <c>SseRegions</c>. You can't change the SSE provider. The SSE
+        /// connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// You can't remove a Region while a core network is attached to the SSE connect in that
+        /// Region. Update the core network attachment first.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSseConnect service method.</param>
+        /// <returns>The response from the UpdateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect">REST API Reference for UpdateSseConnect Operation</seealso>
+        public virtual UpdateSseConnectResponse UpdateSseConnect(UpdateSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSseConnectResponse>(request, options);
+        }
+#else
+        internal virtual UpdateSseConnectResponse UpdateSseConnect(UpdateSseConnectRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSseConnectResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSseConnectResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the description or the Regions of an SSE connect. Specify at least one of
+        /// <c>Description</c> or <c>SseRegions</c>. You can't change the SSE provider. The SSE
+        /// connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// You can't remove a Region while a core network is attached to the SSE connect in that
+        /// Region. Update the core network attachment first.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect">REST API Reference for UpdateSseConnect Operation</seealso>
+        public virtual Task<UpdateSseConnectResponse> UpdateSseConnectAsync(UpdateSseConnectRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSseConnectRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSseConnectResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateSseConnectResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

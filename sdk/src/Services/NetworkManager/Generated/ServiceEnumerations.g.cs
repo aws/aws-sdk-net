@@ -2197,6 +2197,384 @@ namespace Amazon.NetworkManager
     }
 
     /// <summary>
+    /// Constants used for properties of type SseConnectPartnerLinkStatus.
+    /// </summary>
+    public class SseConnectPartnerLinkStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant LINKED for SseConnectPartnerLinkStatus
+        /// </summary>
+        public static readonly SseConnectPartnerLinkStatus LINKED = new SseConnectPartnerLinkStatus("LINKED");
+
+        /// <summary>
+        /// Constant NOT_LINKED for SseConnectPartnerLinkStatus
+        /// </summary>
+        public static readonly SseConnectPartnerLinkStatus NOT_LINKED = new SseConnectPartnerLinkStatus("NOT_LINKED");
+
+        /// <summary>
+        /// Constant PENDING for SseConnectPartnerLinkStatus
+        /// </summary>
+        public static readonly SseConnectPartnerLinkStatus PENDING = new SseConnectPartnerLinkStatus("PENDING");
+
+        /// <summary>
+        /// Constructs a custom SseConnectPartnerLinkStatus for a value not among the defined constants.
+        /// </summary>
+        public SseConnectPartnerLinkStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseConnectPartnerLinkStatus FindValue(string value)
+        {
+            return FindValue<SseConnectPartnerLinkStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseConnectPartnerLinkStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseConnectPeerHealthStatus.
+    /// </summary>
+    public class SseConnectPeerHealthStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant HEALTHY for SseConnectPeerHealthStatus
+        /// </summary>
+        public static readonly SseConnectPeerHealthStatus HEALTHY = new SseConnectPeerHealthStatus("HEALTHY");
+
+        /// <summary>
+        /// Constant UNHEALTHY for SseConnectPeerHealthStatus
+        /// </summary>
+        public static readonly SseConnectPeerHealthStatus UNHEALTHY = new SseConnectPeerHealthStatus("UNHEALTHY");
+
+        /// <summary>
+        /// Constructs a custom SseConnectPeerHealthStatus for a value not among the defined constants.
+        /// </summary>
+        public SseConnectPeerHealthStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseConnectPeerHealthStatus FindValue(string value)
+        {
+            return FindValue<SseConnectPeerHealthStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseConnectPeerHealthStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseConnectRouteSource.
+    /// </summary>
+    public class SseConnectRouteSource : ConstantClass
+    {
+        /// <summary>
+        /// Constant ATTACHED_NETWORK for SseConnectRouteSource
+        /// </summary>
+        public static readonly SseConnectRouteSource ATTACHED_NETWORK = new SseConnectRouteSource("ATTACHED_NETWORK");
+
+        /// <summary>
+        /// Constant SSE for SseConnectRouteSource
+        /// </summary>
+        public static readonly SseConnectRouteSource SSE = new SseConnectRouteSource("SSE");
+
+        /// <summary>
+        /// Constructs a custom SseConnectRouteSource for a value not among the defined constants.
+        /// </summary>
+        public SseConnectRouteSource(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseConnectRouteSource FindValue(string value)
+        {
+            return FindValue<SseConnectRouteSource>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseConnectRouteSource(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseConnectState.
+    /// </summary>
+    public class SseConnectState : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABLE for SseConnectState
+        /// </summary>
+        public static readonly SseConnectState AVAILABLE = new SseConnectState("AVAILABLE");
+
+        /// <summary>
+        /// Constant CREATING for SseConnectState
+        /// </summary>
+        public static readonly SseConnectState CREATING = new SseConnectState("CREATING");
+
+        /// <summary>
+        /// Constant DELETED for SseConnectState
+        /// </summary>
+        public static readonly SseConnectState DELETED = new SseConnectState("DELETED");
+
+        /// <summary>
+        /// Constant DELETING for SseConnectState
+        /// </summary>
+        public static readonly SseConnectState DELETING = new SseConnectState("DELETING");
+
+        /// <summary>
+        /// Constant FAILED for SseConnectState
+        /// </summary>
+        public static readonly SseConnectState FAILED = new SseConnectState("FAILED");
+
+        /// <summary>
+        /// Constant UPDATING for SseConnectState
+        /// </summary>
+        public static readonly SseConnectState UPDATING = new SseConnectState("UPDATING");
+
+        /// <summary>
+        /// Constructs a custom SseConnectState for a value not among the defined constants.
+        /// </summary>
+        public SseConnectState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseConnectState FindValue(string value)
+        {
+            return FindValue<SseConnectState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseConnectState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseConnectTransitGatewayAttachmentState.
+    /// </summary>
+    public class SseConnectTransitGatewayAttachmentState : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABLE for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState AVAILABLE = new SseConnectTransitGatewayAttachmentState("AVAILABLE");
+
+        /// <summary>
+        /// Constant CREATING for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState CREATING = new SseConnectTransitGatewayAttachmentState("CREATING");
+
+        /// <summary>
+        /// Constant DELETED for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState DELETED = new SseConnectTransitGatewayAttachmentState("DELETED");
+
+        /// <summary>
+        /// Constant DELETING for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState DELETING = new SseConnectTransitGatewayAttachmentState("DELETING");
+
+        /// <summary>
+        /// Constant FAILED for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState FAILED = new SseConnectTransitGatewayAttachmentState("FAILED");
+
+        /// <summary>
+        /// Constant PENDING_ATTACHMENT_ACCEPTANCE for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState PENDING_ATTACHMENT_ACCEPTANCE = new SseConnectTransitGatewayAttachmentState("PENDING_ATTACHMENT_ACCEPTANCE");
+
+        /// <summary>
+        /// Constant REJECTED for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState REJECTED = new SseConnectTransitGatewayAttachmentState("REJECTED");
+
+        /// <summary>
+        /// Constant UPDATING for SseConnectTransitGatewayAttachmentState
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentState UPDATING = new SseConnectTransitGatewayAttachmentState("UPDATING");
+
+        /// <summary>
+        /// Constructs a custom SseConnectTransitGatewayAttachmentState for a value not among the defined constants.
+        /// </summary>
+        public SseConnectTransitGatewayAttachmentState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseConnectTransitGatewayAttachmentState FindValue(string value)
+        {
+            return FindValue<SseConnectTransitGatewayAttachmentState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseConnectTransitGatewayAttachmentState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseConnectTransitGatewayAttachmentStateReasonCode.
+    /// </summary>
+    public class SseConnectTransitGatewayAttachmentStateReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant TRANSIT_GATEWAY_OWNER_REJECTED for SseConnectTransitGatewayAttachmentStateReasonCode
+        /// </summary>
+        public static readonly SseConnectTransitGatewayAttachmentStateReasonCode TRANSIT_GATEWAY_OWNER_REJECTED = new SseConnectTransitGatewayAttachmentStateReasonCode("TRANSIT_GATEWAY_OWNER_REJECTED");
+
+        /// <summary>
+        /// Constructs a custom SseConnectTransitGatewayAttachmentStateReasonCode for a value not among the defined constants.
+        /// </summary>
+        public SseConnectTransitGatewayAttachmentStateReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseConnectTransitGatewayAttachmentStateReasonCode FindValue(string value)
+        {
+            return FindValue<SseConnectTransitGatewayAttachmentStateReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseConnectTransitGatewayAttachmentStateReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseLicenseModel.
+    /// </summary>
+    public class SseLicenseModel : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_MARKETPLACE for SseLicenseModel
+        /// </summary>
+        public static readonly SseLicenseModel AWS_MARKETPLACE = new SseLicenseModel("AWS_MARKETPLACE");
+
+        /// <summary>
+        /// Constant BRING_YOUR_OWN_LICENSE for SseLicenseModel
+        /// </summary>
+        public static readonly SseLicenseModel BRING_YOUR_OWN_LICENSE = new SseLicenseModel("BRING_YOUR_OWN_LICENSE");
+
+        /// <summary>
+        /// Constructs a custom SseLicenseModel for a value not among the defined constants.
+        /// </summary>
+        public SseLicenseModel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseLicenseModel FindValue(string value)
+        {
+            return FindValue<SseLicenseModel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseLicenseModel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SseRouteType.
+    /// </summary>
+    public class SseRouteType : ConstantClass
+    {
+        /// <summary>
+        /// Constant DEFAULT for SseRouteType
+        /// </summary>
+        public static readonly SseRouteType DEFAULT = new SseRouteType("DEFAULT");
+
+        /// <summary>
+        /// Constant SNAT for SseRouteType
+        /// </summary>
+        public static readonly SseRouteType SNAT = new SseRouteType("SNAT");
+
+        /// <summary>
+        /// Constructs a custom SseRouteType for a value not among the defined constants.
+        /// </summary>
+        public SseRouteType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SseRouteType FindValue(string value)
+        {
+            return FindValue<SseRouteType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SseRouteType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TransitGatewayConnectPeerAssociationState.
     /// </summary>
     public class TransitGatewayConnectPeerAssociationState : ConstantClass

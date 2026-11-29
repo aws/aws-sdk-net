@@ -123,6 +123,12 @@ namespace Amazon.NetworkManager.Model
         IGetSitesPaginator GetSites(GetSitesRequest request);
 
         /// <summary>
+        /// Paginator for GetSseConnectRoutes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IGetSseConnectRoutesPaginator GetSseConnectRoutes(GetSseConnectRoutesRequest request);
+
+        /// <summary>
         /// Paginator for GetTransitGatewayConnectPeerAssociations operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -211,5 +217,23 @@ namespace Amazon.NetworkManager.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListPeeringsPaginator ListPeerings(ListPeeringsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSSERegions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSSERegionsPaginator ListSSERegions(ListSSERegionsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSseConnectTransitGatewayAttachments operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSseConnectTransitGatewayAttachmentsPaginator ListSseConnectTransitGatewayAttachments(ListSseConnectTransitGatewayAttachmentsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSseConnects operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSseConnectsPaginator ListSseConnects(ListSseConnectsRequest request);
     }
 }
