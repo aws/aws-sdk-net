@@ -35,6 +35,24 @@ namespace Amazon.MWAAServerless.Model
     public partial class GetWorkflowRunResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property OnBehalfOf. 
+        /// <para>
+        /// Details about the identity context that the workflow run carries in addition to the
+        /// execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this
+        /// field only for runs that execute with identity context, such as scheduled runs of
+        /// a workflow that has <c>OnBehalfOf</c> set to <c>ORIGIN_IDENTITY</c>. A run that you
+        /// start with credentials that include identity context can also return this field, whatever
+        /// the <c>OnBehalfOf</c> value of the workflow is.
+        /// </para>
+        /// </summary>
+        public OnBehalfOfDetails OnBehalfOf { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OnBehalfOf property is set.
+        /// </summary>
+        internal bool IsSetOnBehalfOf() => this.OnBehalfOf != null;
+
+        /// <summary>
         /// Gets and sets the property OverrideParameters. 
         /// <para>
         /// Parameters that were overridden for this specific workflow run.

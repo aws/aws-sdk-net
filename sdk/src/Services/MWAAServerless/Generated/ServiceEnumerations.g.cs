@@ -63,6 +63,88 @@ namespace Amazon.MWAAServerless
     }
 
     /// <summary>
+    /// Constants used for properties of type IdentityContextStatusValue.
+    /// </summary>
+    public class IdentityContextStatusValue : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for IdentityContextStatusValue
+        /// </summary>
+        public static readonly IdentityContextStatusValue ACTIVE = new IdentityContextStatusValue("ACTIVE");
+
+        /// <summary>
+        /// Constant EXPIRED for IdentityContextStatusValue
+        /// </summary>
+        public static readonly IdentityContextStatusValue EXPIRED = new IdentityContextStatusValue("EXPIRED");
+
+        /// <summary>
+        /// Constructs a custom IdentityContextStatusValue for a value not among the defined constants.
+        /// </summary>
+        public IdentityContextStatusValue(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IdentityContextStatusValue FindValue(string value)
+        {
+            return FindValue<IdentityContextStatusValue>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IdentityContextStatusValue(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type OnBehalfOfIdentity.
+    /// </summary>
+    public class OnBehalfOfIdentity : ConstantClass
+    {
+        /// <summary>
+        /// Constant EXECUTION_ROLE for OnBehalfOfIdentity
+        /// </summary>
+        public static readonly OnBehalfOfIdentity EXECUTION_ROLE = new OnBehalfOfIdentity("EXECUTION_ROLE");
+
+        /// <summary>
+        /// Constant ORIGIN_IDENTITY for OnBehalfOfIdentity
+        /// </summary>
+        public static readonly OnBehalfOfIdentity ORIGIN_IDENTITY = new OnBehalfOfIdentity("ORIGIN_IDENTITY");
+
+        /// <summary>
+        /// Constructs a custom OnBehalfOfIdentity for a value not among the defined constants.
+        /// </summary>
+        public OnBehalfOfIdentity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static OnBehalfOfIdentity FindValue(string value)
+        {
+            return FindValue<OnBehalfOfIdentity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator OnBehalfOfIdentity(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RunType.
     /// </summary>
     public class RunType : ConstantClass

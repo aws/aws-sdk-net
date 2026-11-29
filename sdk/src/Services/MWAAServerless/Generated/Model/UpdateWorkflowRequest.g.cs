@@ -143,6 +143,42 @@ namespace Amazon.MWAAServerless.Model
         internal bool IsSetNetworkConfiguration() => this.NetworkConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property OnBehalfOf. 
+        /// <para>
+        /// Specifies whether scheduled runs of the new workflow version carry your identity context
+        /// in addition to the execution role. Identity context is information about your user
+        /// identity that Amazon Web Services propagates with your credentials, for example when
+        /// you sign in through IAM Identity Center. Specify one of the following values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>EXECUTION_ROLE</c> – If you specify this value, scheduled runs use only the execution
+        /// role that you specify in <c>RoleArn</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ORIGIN_IDENTITY</c> – If you specify this value, scheduled runs use the execution
+        /// role that you specify in <c>RoleArn</c>, with your identity context attached. To use
+        /// this value, the workflow definition must include a schedule. The credentials that
+        /// you sign the request with must also include identity context.
+        /// </para>
+        ///  </li> </ul> <important> 
+        /// <para>
+        /// If you don't specify this parameter, the new workflow version uses <c>EXECUTION_ROLE</c>,
+        /// and its scheduled runs no longer carry your identity context. To keep your identity
+        /// context attached to scheduled runs, specify <c>ORIGIN_IDENTITY</c> again. Scheduled
+        /// runs of the new version then carry the identity context from your update request.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        public OnBehalfOfIdentity OnBehalfOf { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OnBehalfOf property is set.
+        /// </summary>
+        internal bool IsSetOnBehalfOf() => this.OnBehalfOf != null;
+
+        /// <summary>
         /// Gets and sets the property RoleArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache

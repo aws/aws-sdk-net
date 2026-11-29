@@ -143,6 +143,21 @@ namespace Amazon.MWAAServerless.Model
         internal bool IsSetEnvironment() => this.Environment != null;
 
         /// <summary>
+        /// Gets and sets the property IdentityContextStatus. 
+        /// <para>
+        /// The status of the identity context that scheduled runs of the workflow carry. Amazon
+        /// Managed Workflows for Apache Airflow Serverless returns this field only when the workflow
+        /// has <c>OnBehalfOf</c> set to <c>ORIGIN_IDENTITY</c>.
+        /// </para>
+        /// </summary>
+        public IdentityContextStatus IdentityContextStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityContextStatus property is set.
+        /// </summary>
+        internal bool IsSetIdentityContextStatus() => this.IdentityContextStatus != null;
+
+        /// <summary>
         /// Gets and sets the property LoggingConfiguration. 
         /// <para>
         /// The logging configuration for the workflow.
@@ -194,6 +209,21 @@ namespace Amazon.MWAAServerless.Model
         /// Checks to see if the NetworkConfiguration property is set.
         /// </summary>
         internal bool IsSetNetworkConfiguration() => this.NetworkConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property OnBehalfOf. 
+        /// <para>
+        /// Details about the identity context that scheduled runs of the workflow carry in addition
+        /// to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns
+        /// this field only when the workflow has <c>OnBehalfOf</c> set to <c>ORIGIN_IDENTITY</c>.
+        /// </para>
+        /// </summary>
+        public OnBehalfOfDetails OnBehalfOf { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OnBehalfOf property is set.
+        /// </summary>
+        internal bool IsSetOnBehalfOf() => this.OnBehalfOf != null;
 
         /// <summary>
         /// Gets and sets the property RoleArn. 
