@@ -53,47 +53,63 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Filters. 
         /// <para>
-        /// The filters.
+        /// The filters. The following are the possible values:
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>ipv4-cidr-block-association.association-id</c> - The association ID for an IPv4
+        ///  <c>ipv4-cidr-block-association.association-id</c> – The association ID for an IPv4
         /// CIDR block associated with the secondary subnet.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>ipv4-cidr-block-association.cidr-block</c> - An IPv4 CIDR block associated with
+        ///  <c>ipv4-cidr-block-association.cidr-block</c> – An IPv4 CIDR block associated with
         /// the secondary subnet.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>ipv4-cidr-block-association.state</c> - The state of an IPv4 CIDR block associated
+        ///  <c>ipv4-cidr-block-association.state</c> – The state of an IPv4 CIDR block associated
         /// with the secondary subnet.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>owner-id</c> - The ID of the Amazon Web Services account that owns the secondary
+        ///  <c>ipv6-cidr-block-association.association-id</c> – The association ID for an IPv6
+        /// CIDR block associated with the secondary subnet.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ipv6-cidr-block-association.ipv6-cidr-block</c> – An IPv6 CIDR block associated
+        /// with the secondary subnet.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ipv6-cidr-block-association.state</c> – The state of an IPv6 CIDR block associated
+        /// with the secondary subnet.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>owner-id</c> – The ID of the Amazon Web Services account that owns the secondary
         /// subnet.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-network-id</c> - The ID of the secondary network.
+        ///  <c>secondary-network-id</c> – The ID of the secondary network.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-network-type</c> - The type of the secondary network (<c>rdma</c>).
+        ///  <c>secondary-network-type</c> – The type of the secondary network (<c>rdma</c> |
+        /// <c>virtual-edge</c>).
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-subnet-id</c> - The ID of the secondary subnet.
+        ///  <c>secondary-subnet-id</c> – The ID of the secondary subnet.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-subnet-arn</c> - The ARN of the secondary subnet.
+        ///  <c>secondary-subnet-arn</c> – The ARN of the secondary subnet.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>state</c> - The state of the secondary subnet (<c>create-in-progress</c> | <c>create-complete</c>
+        ///  <c>state</c> – The state of the secondary subnet (<c>create-in-progress</c> | <c>create-complete</c>
         /// | <c>create-failed</c> | <c>delete-in-progress</c> | <c>delete-complete</c> | <c>delete-failed</c>).
         /// </para>
         ///  </li> <li> 
@@ -105,7 +121,7 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
+        ///  <c>tag-key</c> – The key of a tag assigned to the resource. Use this filter to find
         /// all resources assigned a tag with a specific key, regardless of the tag value.
         /// </para>
         ///  </li> </ul>

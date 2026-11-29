@@ -93,7 +93,7 @@ namespace Amazon.EC2.Model
         /// returned <c>nextToken</c> value.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 5, Max = 1000)]
+        [AWSProperty(Min = 1, Max = 1000)]
         public int? MaxResults { get; set; }
 
         /// <summary>

@@ -33,18 +33,23 @@ namespace Amazon.EC2.Model
     /// Container for the parameters to the CreateSecondarySubnet operation. Creates a secondary
     /// subnet in a secondary network. <para> A secondary subnet CIDR block must not overlap
     /// with the CIDR block of an existing secondary subnet in the secondary network. After
-    /// you create a secondary subnet, you can't change its CIDR block. </para> <para> The
-    /// allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses)
-    /// and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses
-    /// and the last IP address in each secondary subnet for internal use. </para>
+    /// you create a secondary subnet, you can't change its CIDR block. </para> <para> For
+    /// an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an
+    /// IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon Web
+    /// Services reserves IP addresses in each secondary subnet for internal use. In an <c>rdma</c>
+    /// secondary subnet, Amazon Web Services reserves the first four IP addresses and the
+    /// last IP address. In a <c>virtual-edge</c> secondary subnet, Amazon Web Services reserves
+    /// the first five IP addresses and the last IP address. </para>
     /// </summary>
     public partial class CreateSecondarySubnetRequest : AmazonEC2Request
     {
         /// <summary>
         /// Gets and sets the property AvailabilityZone. 
         /// <para>
-        /// The Availability Zone for the secondary subnet. You cannot specify both <c>AvailabilityZone</c>
-        /// and <c>AvailabilityZoneId</c> in the same request.
+        /// The Availability Zone for the secondary subnet. You must specify either <c>AvailabilityZone</c>
+        /// or <c>AvailabilityZoneId</c>, but not both. For a secondary subnet in a <c>virtual-edge</c>
+        /// secondary network, specify the Availability Zone that you specified when you created
+        /// the secondary network.
         /// </para>
         /// </summary>
         public string AvailabilityZone { get; set; }
@@ -57,10 +62,12 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property AvailabilityZoneId. 
         /// <para>
-        /// The ID of the Availability Zone for the secondary subnet. This option is preferred
-        /// over <c>AvailabilityZone</c> as it provides a consistent identifier across Amazon
-        /// Web Services accounts. You cannot specify both <c>AvailabilityZone</c> and <c>AvailabilityZoneId</c>
-        /// in the same request.
+        /// The ID of the Availability Zone for the secondary subnet. You must specify either
+        /// <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c>, but not both. For a secondary
+        /// subnet in a <c>virtual-edge</c> secondary network, specify the Availability Zone that
+        /// you specified when you created the secondary network. This option is preferred over
+        /// <c>AvailabilityZone</c> because it provides a consistent identifier across Amazon
+        /// Web Services accounts.
         /// </para>
         /// </summary>
         public string AvailabilityZoneId { get; set; }
@@ -103,17 +110,30 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Ipv4CidrBlock. 
         /// <para>
-        /// The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between
-        /// /12 and /28.
+        /// The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block
+        /// is between /28 netmask and /12 netmask.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public string Ipv4CidrBlock { get; set; }
 
         /// <summary>
         /// Checks to see if the Ipv4CidrBlock property is set.
         /// </summary>
         internal bool IsSetIpv4CidrBlock() => this.Ipv4CidrBlock != null;
+
+        /// <summary>
+        /// Gets and sets the property Ipv6CidrBlock. 
+        /// <para>
+        /// The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between
+        /// /44 and /64. Supported only for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public string Ipv6CidrBlock { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Ipv6CidrBlock property is set.
+        /// </summary>
+        internal bool IsSetIpv6CidrBlock() => this.Ipv6CidrBlock != null;
 
         /// <summary>
         /// Gets and sets the property SecondaryNetworkId. 

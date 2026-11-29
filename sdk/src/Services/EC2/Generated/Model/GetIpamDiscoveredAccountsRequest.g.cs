@@ -106,7 +106,7 @@ namespace Amazon.EC2.Model
         /// The maximum number of discovered accounts to return in one page of results.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 5, Max = 1000)]
+        [AWSProperty(Min = 1, Max = 1000)]
         public int? MaxResults { get; set; }
 
         /// <summary>

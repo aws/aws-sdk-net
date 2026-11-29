@@ -31,8 +31,9 @@ namespace Amazon.EC2.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteSecondaryNetwork operation. Deletes a secondary
-    /// network. You must delete all secondary subnets in the secondary network before you
-    /// can delete the secondary network.
+    /// network. You must delete all secondary subnets, virtual edge network gateways, and
+    /// secondary network ACLs in the secondary network before you can delete the secondary
+    /// network.
     /// </summary>
     public partial class DeleteSecondaryNetworkRequest : AmazonEC2Request
     {

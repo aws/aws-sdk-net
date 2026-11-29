@@ -69,6 +69,17 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("ipv6AddressSet/item", targetDepth))
+                    {
+                        if (unmarshalledObject.Ipv6Addresses == null)
+                        {
+                            unmarshalledObject.Ipv6Addresses = new List<InstanceSecondaryInterfaceIpv6Address>();
+                        }
+                        var unmarshaller = InstanceSecondaryInterfaceIpv6AddressUnmarshaller.Instance;
+                        unmarshalledObject.Ipv6Addresses.Add(unmarshaller.Unmarshall(context));
+                        continue;
+                    }
+
                     if (context.TestExpression("macAddress", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
@@ -126,6 +137,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.Status = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("vlanMode", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.VlanMode = unmarshaller.Unmarshall(context);
                         continue;
                     }
                 }

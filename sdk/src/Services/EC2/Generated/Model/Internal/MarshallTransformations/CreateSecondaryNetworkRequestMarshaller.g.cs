@@ -53,6 +53,14 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             request.Parameters.Add("Action", "CreateSecondaryNetwork");
             request.Parameters.Add("Version", "2016-11-15");
 
+            if (publicRequest.IsSetAvailabilityZone())
+            {
+                request.Parameters.Add("AvailabilityZone", StringUtils.FromString(publicRequest.AvailabilityZone));
+            }
+            if (publicRequest.IsSetAvailabilityZoneId())
+            {
+                request.Parameters.Add("AvailabilityZoneId", StringUtils.FromString(publicRequest.AvailabilityZoneId));
+            }
             if (publicRequest.IsSetClientToken())
             {
                 request.Parameters.Add("ClientToken", StringUtils.FromString(publicRequest.ClientToken));
@@ -60,6 +68,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             else
             {
                 request.Parameters.Add("ClientToken", StringUtils.FromString(Guid.NewGuid().ToString()));
+            }
+            if (publicRequest.IsSetDefaultNativeVlan())
+            {
+                request.Parameters.Add("DefaultNativeVlan", StringUtils.FromInt(publicRequest.DefaultNativeVlan.Value));
             }
             if (publicRequest.IsSetDryRun())
             {
@@ -114,6 +126,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         index0++;
                     }
                 }
+            }
+            if (publicRequest.IsSetVlanMode())
+            {
+                request.Parameters.Add("VlanMode", StringUtils.FromString(publicRequest.VlanMode));
             }
 
 #if !NETFRAMEWORK

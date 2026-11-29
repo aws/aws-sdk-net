@@ -968,9 +968,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             {
                                 request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".DeviceIndex", StringUtils.FromInt(item1.DeviceIndex.Value));
                             }
+                            if (item1.IsSetEnaQueueCount())
+                            {
+                                request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".EnaQueueCount", StringUtils.FromInt(item1.EnaQueueCount.Value));
+                            }
                             if (item1.IsSetInterfaceType())
                             {
                                 request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".InterfaceType", StringUtils.FromString(item1.InterfaceType));
+                            }
+                            if (item1.IsSetIpv6AddressCount())
+                            {
+                                request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".Ipv6AddressCount", StringUtils.FromInt(item1.Ipv6AddressCount.Value));
+                            }
+                            if (item1.IsSetIpv6Addresses())
+                            {
+                                if (item1.Ipv6Addresses.Count == 0)
+                                {
+                                    request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".Ipv6Address", "");
+                                }
+                                else
+                                {
+                                    int index2 = 1;
+                                    foreach (var item2 in item1.Ipv6Addresses)
+                                    {
+                                        if (item2.IsSetIpv6Address())
+                                        {
+                                            request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".Ipv6Address" + "." + index2 + ".Ipv6Address", StringUtils.FromString(item2.Ipv6Address));
+                                        }
+                                        index2++;
+                                    }
+                                }
                             }
                             if (item1.IsSetNetworkCardIndex())
                             {
@@ -1002,6 +1029,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             if (item1.IsSetSecondarySubnetId())
                             {
                                 request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".SecondarySubnetId", StringUtils.FromString(item1.SecondarySubnetId));
+                            }
+                            if (item1.IsSetVlanMode())
+                            {
+                                request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".VlanMode", StringUtils.FromString(item1.VlanMode));
                             }
                             index1++;
                         }

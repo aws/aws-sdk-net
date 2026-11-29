@@ -603,6 +603,24 @@ namespace Amazon.EC2.Model
         IDescribeSecondaryInterfacesPaginator DescribeSecondaryInterfaces(DescribeSecondaryInterfacesRequest request);
 
         /// <summary>
+        /// Paginator for DescribeSecondaryNetworkAclAssociations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeSecondaryNetworkAclAssociationsPaginator DescribeSecondaryNetworkAclAssociations(DescribeSecondaryNetworkAclAssociationsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeSecondaryNetworkAclEntries operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeSecondaryNetworkAclEntriesPaginator DescribeSecondaryNetworkAclEntries(DescribeSecondaryNetworkAclEntriesRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeSecondaryNetworkAcls operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeSecondaryNetworkAclsPaginator DescribeSecondaryNetworkAcls(DescribeSecondaryNetworkAclsRequest request);
+
+        /// <summary>
         /// Paginator for DescribeSecondaryNetworks operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -799,6 +817,54 @@ namespace Amazon.EC2.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IDescribeVerifiedAccessTrustProvidersPaginator DescribeVerifiedAccessTrustProviders(DescribeVerifiedAccessTrustProvidersRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTableFib operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewayRouteTableFibPaginator DescribeVirtualEdgeNetworkGatewayRouteTableFib(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTableRib operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewayRouteTableRibPaginator DescribeVirtualEdgeNetworkGatewayRouteTableRib(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTables operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewayRouteTablesPaginator DescribeVirtualEdgeNetworkGatewayRouteTables(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRoutes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewayRoutesPaginator DescribeVirtualEdgeNetworkGatewayRoutes(DescribeVirtualEdgeNetworkGatewayRoutesRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGateways operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkGatewaysPaginator DescribeVirtualEdgeNetworkGateways(DescribeVirtualEdgeNetworkGatewaysRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkRouteServerPeers operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeVirtualEdgeNetworkRouteServerPeersPaginator DescribeVirtualEdgeNetworkRouteServerPeers(DescribeVirtualEdgeNetworkRouteServerPeersRequest request);
 
         /// <summary>
         /// Paginator for DescribeVolumeStatus operation

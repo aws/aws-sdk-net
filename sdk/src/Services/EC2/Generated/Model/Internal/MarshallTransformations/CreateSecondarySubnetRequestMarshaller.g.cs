@@ -77,6 +77,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("Ipv4CidrBlock", StringUtils.FromString(publicRequest.Ipv4CidrBlock));
             }
+            if (publicRequest.IsSetIpv6CidrBlock())
+            {
+                request.Parameters.Add("Ipv6CidrBlock", StringUtils.FromString(publicRequest.Ipv6CidrBlock));
+            }
             if (publicRequest.IsSetSecondaryNetworkId())
             {
                 request.Parameters.Add("SecondaryNetworkId", StringUtils.FromString(publicRequest.SecondaryNetworkId));

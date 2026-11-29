@@ -31,11 +31,42 @@ namespace Amazon.EC2.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateSecondaryNetwork operation. Creates a secondary
-    /// network. <para> The allowed size for a secondary network CIDR block is between /28
-    /// netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). </para>
+    /// network.
     /// </summary>
     public partial class CreateSecondaryNetworkRequest : AmazonEC2Request
     {
+        /// <summary>
+        /// Gets and sets the property AvailabilityZone. 
+        /// <para>
+        /// The Availability Zone or Local Zone where you run the secondary network. You must
+        /// specify either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c>, but not both.
+        /// Supported only for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZone { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZone property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZone() => this.AvailabilityZone != null;
+
+        /// <summary>
+        /// Gets and sets the property AvailabilityZoneId. 
+        /// <para>
+        /// The ID of the Availability Zone or Local Zone where you run the secondary network.
+        /// You must specify either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c>, but
+        /// not both. This option is preferred over <c>AvailabilityZone</c> because it provides
+        /// a consistent identifier across Amazon Web Services accounts. Supported only for <c>virtual-edge</c>
+        /// secondary networks.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZoneId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZoneId property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZoneId() => this.AvailabilityZoneId != null;
+
         /// <summary>
         /// Gets and sets the property ClientToken. 
         /// <para>
@@ -50,6 +81,21 @@ namespace Amazon.EC2.Model
         /// Checks to see if the ClientToken property is set.
         /// </summary>
         internal bool IsSetClientToken() => this.ClientToken != null;
+
+        /// <summary>
+        /// Gets and sets the property DefaultNativeVlan. 
+        /// <para>
+        /// The default native VLAN ID for the secondary network. Secondary subnets that you create
+        /// in the secondary network use this VLAN. Valid values are from 1 to 4094. The default
+        /// is 1. Supported only for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public int? DefaultNativeVlan { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultNativeVlan property is set.
+        /// </summary>
+        internal bool IsSetDefaultNativeVlan() => this.DefaultNativeVlan.HasValue;
 
         /// <summary>
         /// Gets and sets the property DryRun. 
@@ -69,11 +115,12 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Ipv4CidrBlock. 
         /// <para>
-        /// The IPv4 CIDR block for the secondary network. The CIDR block size must be between
-        /// /12 and /28.
+        /// The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block
+        /// is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
+        /// Required for <c>rdma</c> secondary networks, and not supported for <c>virtual-edge</c>
+        /// secondary networks.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public string Ipv4CidrBlock { get; set; }
 
         /// <summary>
@@ -84,7 +131,7 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property NetworkType. 
         /// <para>
-        /// The type of secondary network.
+        /// The type of secondary network. To create a virtual edge network, specify <c>virtual-edge</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -113,5 +160,19 @@ namespace Amazon.EC2.Model
         /// Checks to see if the TagSpecifications property is set.
         /// </summary>
         internal bool IsSetTagSpecifications() => this.TagSpecifications != null && (this.TagSpecifications.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property VlanMode. 
+        /// <para>
+        /// The VLAN mode of the secondary network. Required for <c>virtual-edge</c> secondary
+        /// networks, and not supported for <c>rdma</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public SecondaryNetworkVlanMode VlanMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VlanMode property is set.
+        /// </summary>
+        internal bool IsSetVlanMode() => this.VlanMode != null;
     }
 }

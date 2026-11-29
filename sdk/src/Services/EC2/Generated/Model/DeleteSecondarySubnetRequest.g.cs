@@ -32,6 +32,8 @@ namespace Amazon.EC2.Model
     /// <summary>
     /// Container for the parameters to the DeleteSecondarySubnet operation. Deletes a secondary
     /// subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
+    /// <para> A <c>virtual-edge</c> secondary subnet also must not have a route table association,
+    /// route server peers, or a secondary network ACL association prior to deletion. </para>
     /// </summary>
     public partial class DeleteSecondarySubnetRequest : AmazonEC2Request
     {

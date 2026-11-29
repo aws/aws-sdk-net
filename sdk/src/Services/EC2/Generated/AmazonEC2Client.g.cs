@@ -596,6 +596,66 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Accepts an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To reject the attachment,
+        /// use <a>RejectTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AcceptTransitGatewaySseConnectAttachment service method.</param>
+        /// <returns>The response from the AcceptTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachment">REST API Reference for AcceptTransitGatewaySseConnectAttachment Operation</seealso>
+        public virtual AcceptTransitGatewaySseConnectAttachmentResponse AcceptTransitGatewaySseConnectAttachment(AcceptTransitGatewaySseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AcceptTransitGatewaySseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AcceptTransitGatewaySseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<AcceptTransitGatewaySseConnectAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual AcceptTransitGatewaySseConnectAttachmentResponse AcceptTransitGatewaySseConnectAttachment(AcceptTransitGatewaySseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AcceptTransitGatewaySseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AcceptTransitGatewaySseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<AcceptTransitGatewaySseConnectAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Accepts an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To reject the attachment,
+        /// use <a>RejectTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AcceptTransitGatewaySseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AcceptTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachment">REST API Reference for AcceptTransitGatewaySseConnectAttachment Operation</seealso>
+        public virtual Task<AcceptTransitGatewaySseConnectAttachmentResponse> AcceptTransitGatewaySseConnectAttachmentAsync(AcceptTransitGatewaySseConnectAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AcceptTransitGatewaySseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AcceptTransitGatewaySseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AcceptTransitGatewaySseConnectAttachmentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Accepts a request to attach a VPC to a transit gateway.
         /// 
         ///  
@@ -9919,12 +9979,6 @@ namespace Amazon.EC2
 #if NETFRAMEWORK
         /// <summary>
         /// Creates a secondary network.
-        /// 
-        ///  
-        /// <para>
-        /// The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
-        /// addresses) and /12 netmask (1,048,576 IP addresses).
-        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetwork service method.</param>
         /// <returns>The response from the CreateSecondaryNetwork service method, as returned by EC2.</returns>
@@ -9950,12 +10004,6 @@ namespace Amazon.EC2
 
         /// <summary>
         /// Creates a secondary network.
-        /// 
-        ///  
-        /// <para>
-        /// The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
-        /// addresses) and /12 netmask (1,048,576 IP addresses).
-        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetwork service method.</param>
         /// <param name="cancellationToken">
@@ -9974,6 +10022,188 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a secondary network ACL in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary network ACL provides stateless filtering of inbound and outbound traffic
+        /// for the secondary subnets that it is associated with.
+        /// </para>
+        ///  
+        /// <para>
+        /// A secondary network ACL doesn't filter traffic between instances in the same secondary
+        /// subnet. Traffic that matches no entry is denied. This operation is supported only
+        /// for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAcl service method.</param>
+        /// <returns>The response from the CreateSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAcl">REST API Reference for CreateSecondaryNetworkAcl Operation</seealso>
+        public virtual CreateSecondaryNetworkAclResponse CreateSecondaryNetworkAcl(CreateSecondaryNetworkAclRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSecondaryNetworkAclResponse>(request, options);
+        }
+#else
+        internal virtual CreateSecondaryNetworkAclResponse CreateSecondaryNetworkAcl(CreateSecondaryNetworkAclRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSecondaryNetworkAclResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a secondary network ACL in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary network ACL provides stateless filtering of inbound and outbound traffic
+        /// for the secondary subnets that it is associated with.
+        /// </para>
+        ///  
+        /// <para>
+        /// A secondary network ACL doesn't filter traffic between instances in the same secondary
+        /// subnet. Traffic that matches no entry is denied. This operation is supported only
+        /// for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAcl service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAcl">REST API Reference for CreateSecondaryNetworkAcl Operation</seealso>
+        public virtual Task<CreateSecondaryNetworkAclResponse> CreateSecondaryNetworkAclAsync(CreateSecondaryNetworkAclRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSecondaryNetworkAclResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates a secondary network ACL with a secondary subnet. The secondary network
+        /// ACL and the secondary subnet must belong to the same secondary network. The address
+        /// family of the secondary network ACL must match the address family of the secondary
+        /// subnet's CIDR block. This operation is supported only for secondary subnets in <c>virtual-edge</c>
+        /// secondary networks.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclAssociation service method.</param>
+        /// <returns>The response from the CreateSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociation">REST API Reference for CreateSecondaryNetworkAclAssociation Operation</seealso>
+        public virtual CreateSecondaryNetworkAclAssociationResponse CreateSecondaryNetworkAclAssociation(CreateSecondaryNetworkAclAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSecondaryNetworkAclAssociationResponse>(request, options);
+        }
+#else
+        internal virtual CreateSecondaryNetworkAclAssociationResponse CreateSecondaryNetworkAclAssociation(CreateSecondaryNetworkAclAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSecondaryNetworkAclAssociationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Associates a secondary network ACL with a secondary subnet. The secondary network
+        /// ACL and the secondary subnet must belong to the same secondary network. The address
+        /// family of the secondary network ACL must match the address family of the secondary
+        /// subnet's CIDR block. This operation is supported only for secondary subnets in <c>virtual-edge</c>
+        /// secondary networks.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociation">REST API Reference for CreateSecondaryNetworkAclAssociation Operation</seealso>
+        public virtual Task<CreateSecondaryNetworkAclAssociationResponse> CreateSecondaryNetworkAclAssociationAsync(CreateSecondaryNetworkAclAssociationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclAssociationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSecondaryNetworkAclAssociationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates one or more entries in a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// Each secondary network ACL has a set of numbered ingress entries and a separate set
+        /// of numbered egress entries. When determining whether a packet is allowed in or out
+        /// of a secondary subnet that is associated with the secondary network ACL, we process
+        /// the entries in ascending order by rule number. Each entry must have a unique combination
+        /// of direction and rule number in the secondary network ACL.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclEntries service method.</param>
+        /// <returns>The response from the CreateSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntries">REST API Reference for CreateSecondaryNetworkAclEntries Operation</seealso>
+        public virtual CreateSecondaryNetworkAclEntriesResponse CreateSecondaryNetworkAclEntries(CreateSecondaryNetworkAclEntriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSecondaryNetworkAclEntriesResponse>(request, options);
+        }
+#else
+        internal virtual CreateSecondaryNetworkAclEntriesResponse CreateSecondaryNetworkAclEntries(CreateSecondaryNetworkAclEntriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSecondaryNetworkAclEntriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates one or more entries in a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// Each secondary network ACL has a set of numbered ingress entries and a separate set
+        /// of numbered egress entries. When determining whether a packet is allowed in or out
+        /// of a secondary subnet that is associated with the secondary network ACL, we process
+        /// the entries in ascending order by rule number. Each entry must have a unique combination
+        /// of direction and rule number in the secondary network ACL.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclEntries service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntries">REST API Reference for CreateSecondaryNetworkAclEntries Operation</seealso>
+        public virtual Task<CreateSecondaryNetworkAclEntriesResponse> CreateSecondaryNetworkAclEntriesAsync(CreateSecondaryNetworkAclEntriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSecondaryNetworkAclEntriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a secondary subnet in a secondary network.
         /// 
         ///  
@@ -9984,9 +10214,12 @@ namespace Amazon.EC2
         /// </para>
         ///  
         /// <para>
-        /// The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses)
-        /// and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses
-        /// and the last IP address in each secondary subnet for internal use.
+        /// For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For
+        /// an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon
+        /// Web Services reserves IP addresses in each secondary subnet for internal use. In an
+        /// <c>rdma</c> secondary subnet, Amazon Web Services reserves the first four IP addresses
+        /// and the last IP address. In a <c>virtual-edge</c> secondary subnet, Amazon Web Services
+        /// reserves the first five IP addresses and the last IP address.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondarySubnet service method.</param>
@@ -10022,9 +10255,12 @@ namespace Amazon.EC2
         /// </para>
         ///  
         /// <para>
-        /// The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses)
-        /// and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses
-        /// and the last IP address in each secondary subnet for internal use.
+        /// For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For
+        /// an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon
+        /// Web Services reserves IP addresses in each secondary subnet for internal use. In an
+        /// <c>rdma</c> secondary subnet, Amazon Web Services reserves the first four IP addresses
+        /// and the last IP address. In a <c>virtual-edge</c> secondary subnet, Amazon Web Services
+        /// reserves the first five IP addresses and the last IP address.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondarySubnet service method.</param>
@@ -12058,6 +12294,374 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = CreateVerifiedAccessTrustProviderResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateVerifiedAccessTrustProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a virtual edge network gateway in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary network must have the network type <c>virtual-edge</c>. The virtual
+        /// edge network gateway is in the same Availability Zone as the secondary network.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGateway service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGateway">REST API Reference for CreateVirtualEdgeNetworkGateway Operation</seealso>
+        public virtual CreateVirtualEdgeNetworkGatewayResponse CreateVirtualEdgeNetworkGateway(CreateVirtualEdgeNetworkGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayResponse>(request, options);
+        }
+#else
+        internal virtual CreateVirtualEdgeNetworkGatewayResponse CreateVirtualEdgeNetworkGateway(CreateVirtualEdgeNetworkGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a virtual edge network gateway in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary network must have the network type <c>virtual-edge</c>. The virtual
+        /// edge network gateway is in the same Availability Zone as the secondary network.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGateway">REST API Reference for CreateVirtualEdgeNetworkGateway Operation</seealso>
+        public virtual Task<CreateVirtualEdgeNetworkGatewayResponse> CreateVirtualEdgeNetworkGatewayAsync(CreateVirtualEdgeNetworkGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateVirtualEdgeNetworkGatewayResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an allowed advertisement for a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement specifies a CIDR block that the virtual edge network gateway
+        /// is allowed to advertise, and where the CIDR block can be advertised.
+        /// </para>
+        ///  
+        /// <para>
+        /// Specify one of the following combinations:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>IpamPoolId</c> and exactly one of <c>Ipv4CidrBlock</c> or <c>Ipv6CidrBlock</c>,
+        /// to allow a CIDR block from an IPAM pool.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Exactly one of <c>Ipv4NetmaskLength</c> or <c>Ipv6NetmaskLength</c>, without <c>IpamPoolId</c>
+        /// or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for CreateVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        public virtual CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>(request, options);
+        }
+#else
+        internal virtual CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an allowed advertisement for a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement specifies a CIDR block that the virtual edge network gateway
+        /// is allowed to advertise, and where the CIDR block can be advertised.
+        /// </para>
+        ///  
+        /// <para>
+        /// Specify one of the following combinations:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>IpamPoolId</c> and exactly one of <c>Ipv4CidrBlock</c> or <c>Ipv6CidrBlock</c>,
+        /// to allow a CIDR block from an IPAM pool.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Exactly one of <c>Ipv4NetmaskLength</c> or <c>Ipv6NetmaskLength</c>, without <c>IpamPoolId</c>
+        /// or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for CreateVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        public virtual Task<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementAsync(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a route table for a virtual edge network gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTable">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        public virtual CreateVirtualEdgeNetworkGatewayRouteTableResponse CreateVirtualEdgeNetworkGatewayRouteTable(CreateVirtualEdgeNetworkGatewayRouteTableRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRouteTableRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRouteTableResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayRouteTableResponse>(request, options);
+        }
+#else
+        internal virtual CreateVirtualEdgeNetworkGatewayRouteTableResponse CreateVirtualEdgeNetworkGatewayRouteTable(CreateVirtualEdgeNetworkGatewayRouteTableRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRouteTableRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRouteTableResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayRouteTableResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a route table for a virtual edge network gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTable">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        public virtual Task<CreateVirtualEdgeNetworkGatewayRouteTableResponse> CreateVirtualEdgeNetworkGatewayRouteTableAsync(CreateVirtualEdgeNetworkGatewayRouteTableRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRouteTableRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRouteTableResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateVirtualEdgeNetworkGatewayRouteTableResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates a virtual edge network gateway route table with a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary subnet must be in the same secondary network as the route table. The
+        /// address family of the route table must match the address family of the secondary subnet
+        /// CIDR block.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        public virtual CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse CreateVirtualEdgeNetworkGatewayRouteTableAssociation(CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse>(request, options);
+        }
+#else
+        internal virtual CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse CreateVirtualEdgeNetworkGatewayRouteTableAssociation(CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Associates a virtual edge network gateway route table with a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary subnet must be in the same secondary network as the route table. The
+        /// address family of the route table must match the address family of the secondary subnet
+        /// CIDR block.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        public virtual Task<CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse> CreateVirtualEdgeNetworkGatewayRouteTableAssociationAsync(CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates one or more static routes in a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// The request creates all of the specified routes or none of them. Each destination
+        /// CIDR block must be unique in the request and must not already exist in the route table.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutes">REST API Reference for CreateVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        public virtual CreateVirtualEdgeNetworkGatewayRoutesResponse CreateVirtualEdgeNetworkGatewayRoutes(CreateVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayRoutesResponse>(request, options);
+        }
+#else
+        internal virtual CreateVirtualEdgeNetworkGatewayRoutesResponse CreateVirtualEdgeNetworkGatewayRoutes(CreateVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkGatewayRoutesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates one or more static routes in a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// The request creates all of the specified routes or none of them. Each destination
+        /// CIDR block must be unique in the request and must not already exist in the route table.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutes">REST API Reference for CreateVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        public virtual Task<CreateVirtualEdgeNetworkGatewayRoutesResponse> CreateVirtualEdgeNetworkGatewayRoutesAsync(CreateVirtualEdgeNetworkGatewayRoutesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateVirtualEdgeNetworkGatewayRoutesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a virtual edge network route server peer in a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route
+        /// server endpoint and your instances that run a BGP daemon in the secondary subnet.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each secondary subnet has two route server endpoints, <c>endpoint-1</c> and <c>endpoint-2</c>.
+        /// Each route server peer connects to one endpoint, so for redundancy, create a route
+        /// server peer for each endpoint with the same settings.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeer">REST API Reference for CreateVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        public virtual CreateVirtualEdgeNetworkRouteServerPeerResponse CreateVirtualEdgeNetworkRouteServerPeer(CreateVirtualEdgeNetworkRouteServerPeerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkRouteServerPeerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkRouteServerPeerResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkRouteServerPeerResponse>(request, options);
+        }
+#else
+        internal virtual CreateVirtualEdgeNetworkRouteServerPeerResponse CreateVirtualEdgeNetworkRouteServerPeer(CreateVirtualEdgeNetworkRouteServerPeerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkRouteServerPeerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkRouteServerPeerResponseUnmarshaller.Instance;
+
+            return Invoke<CreateVirtualEdgeNetworkRouteServerPeerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a virtual edge network route server peer in a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route
+        /// server endpoint and your instances that run a BGP daemon in the secondary subnet.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each secondary subnet has two route server endpoints, <c>endpoint-1</c> and <c>endpoint-2</c>.
+        /// Each route server peer connects to one endpoint, so for redundancy, create a route
+        /// server peer for each endpoint with the same settings.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeer">REST API Reference for CreateVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        public virtual Task<CreateVirtualEdgeNetworkRouteServerPeerResponse> CreateVirtualEdgeNetworkRouteServerPeerAsync(CreateVirtualEdgeNetworkRouteServerPeerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateVirtualEdgeNetworkRouteServerPeerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateVirtualEdgeNetworkRouteServerPeerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateVirtualEdgeNetworkRouteServerPeerResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -15970,8 +16574,9 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes a secondary network. You must delete all secondary subnets in the secondary
-        /// network before you can delete the secondary network.
+        /// Deletes a secondary network. You must delete all secondary subnets, virtual edge network
+        /// gateways, and secondary network ACLs in the secondary network before you can delete
+        /// the secondary network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetwork service method.</param>
         /// <returns>The response from the DeleteSecondaryNetwork service method, as returned by EC2.</returns>
@@ -15996,8 +16601,9 @@ namespace Amazon.EC2
 #endif
 
         /// <summary>
-        /// Deletes a secondary network. You must delete all secondary subnets in the secondary
-        /// network before you can delete the secondary network.
+        /// Deletes a secondary network. You must delete all secondary subnets, virtual edge network
+        /// gateways, and secondary network ACLs in the secondary network before you can delete
+        /// the secondary network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetwork service method.</param>
         /// <param name="cancellationToken">
@@ -16016,8 +16622,170 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a secondary network ACL. You must delete all associations for the secondary
+        /// network ACL before you can delete it. You don't need to delete its entries first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAcl service method.</param>
+        /// <returns>The response from the DeleteSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAcl">REST API Reference for DeleteSecondaryNetworkAcl Operation</seealso>
+        public virtual DeleteSecondaryNetworkAclResponse DeleteSecondaryNetworkAcl(DeleteSecondaryNetworkAclRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSecondaryNetworkAclResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSecondaryNetworkAclResponse DeleteSecondaryNetworkAcl(DeleteSecondaryNetworkAclRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSecondaryNetworkAclResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a secondary network ACL. You must delete all associations for the secondary
+        /// network ACL before you can delete it. You don't need to delete its entries first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAcl service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAcl">REST API Reference for DeleteSecondaryNetworkAcl Operation</seealso>
+        public virtual Task<DeleteSecondaryNetworkAclResponse> DeleteSecondaryNetworkAclAsync(DeleteSecondaryNetworkAclRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSecondaryNetworkAclResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an association between a secondary network ACL and a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary subnet that isn't associated with a secondary network ACL denies all inbound
+        /// and outbound traffic.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclAssociation service method.</param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociation">REST API Reference for DeleteSecondaryNetworkAclAssociation Operation</seealso>
+        public virtual DeleteSecondaryNetworkAclAssociationResponse DeleteSecondaryNetworkAclAssociation(DeleteSecondaryNetworkAclAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSecondaryNetworkAclAssociationResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSecondaryNetworkAclAssociationResponse DeleteSecondaryNetworkAclAssociation(DeleteSecondaryNetworkAclAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSecondaryNetworkAclAssociationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an association between a secondary network ACL and a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary subnet that isn't associated with a secondary network ACL denies all inbound
+        /// and outbound traffic.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociation">REST API Reference for DeleteSecondaryNetworkAclAssociation Operation</seealso>
+        public virtual Task<DeleteSecondaryNetworkAclAssociationResponse> DeleteSecondaryNetworkAclAssociationAsync(DeleteSecondaryNetworkAclAssociationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclAssociationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSecondaryNetworkAclAssociationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes one or more entries from a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each entry by its direction and rule number.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclEntries service method.</param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntries">REST API Reference for DeleteSecondaryNetworkAclEntries Operation</seealso>
+        public virtual DeleteSecondaryNetworkAclEntriesResponse DeleteSecondaryNetworkAclEntries(DeleteSecondaryNetworkAclEntriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSecondaryNetworkAclEntriesResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSecondaryNetworkAclEntriesResponse DeleteSecondaryNetworkAclEntries(DeleteSecondaryNetworkAclEntriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSecondaryNetworkAclEntriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes one or more entries from a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each entry by its direction and rule number.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclEntries service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntries">REST API Reference for DeleteSecondaryNetworkAclEntries Operation</seealso>
+        public virtual Task<DeleteSecondaryNetworkAclEntriesResponse> DeleteSecondaryNetworkAclEntriesAsync(DeleteSecondaryNetworkAclEntriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSecondaryNetworkAclEntriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces
         /// prior to deletion.
+        /// 
+        ///  
+        /// <para>
+        /// A <c>virtual-edge</c> secondary subnet also must not have a route table association,
+        /// route server peers, or a secondary network ACL association prior to deletion.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondarySubnet service method.</param>
         /// <returns>The response from the DeleteSecondarySubnet service method, as returned by EC2.</returns>
@@ -16044,6 +16812,12 @@ namespace Amazon.EC2
         /// <summary>
         /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces
         /// prior to deletion.
+        /// 
+        ///  
+        /// <para>
+        /// A <c>virtual-edge</c> secondary subnet also must not have a route table association,
+        /// route server peers, or a secondary network ACL association prior to deletion.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondarySubnet service method.</param>
         /// <param name="cancellationToken">
@@ -17514,6 +18288,312 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = DeleteVerifiedAccessTrustProviderResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteVerifiedAccessTrustProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a virtual edge network gateway. A virtual edge network gateway must not have
+        /// any route tables or allowed advertisements prior to deletion.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGateway service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGateway">REST API Reference for DeleteVirtualEdgeNetworkGateway Operation</seealso>
+        public virtual DeleteVirtualEdgeNetworkGatewayResponse DeleteVirtualEdgeNetworkGateway(DeleteVirtualEdgeNetworkGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayResponse>(request, options);
+        }
+#else
+        internal virtual DeleteVirtualEdgeNetworkGatewayResponse DeleteVirtualEdgeNetworkGateway(DeleteVirtualEdgeNetworkGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a virtual edge network gateway. A virtual edge network gateway must not have
+        /// any route tables or allowed advertisements prior to deletion.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGateway">REST API Reference for DeleteVirtualEdgeNetworkGateway Operation</seealso>
+        public virtual Task<DeleteVirtualEdgeNetworkGatewayResponse> DeleteVirtualEdgeNetworkGatewayAsync(DeleteVirtualEdgeNetworkGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteVirtualEdgeNetworkGatewayResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an allowed advertisement from a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement is identified by the ID of the virtual edge network gateway
+        /// and its CIDR block.
+        /// </para>
+        ///  
+        /// <para>
+        /// An allowed advertisement must not be used by a secondary subnet, and must not cover
+        /// an advertised route, prior to deletion.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        public virtual DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>(request, options);
+        }
+#else
+        internal virtual DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an allowed advertisement from a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement is identified by the ID of the virtual edge network gateway
+        /// and its CIDR block.
+        /// </para>
+        ///  
+        /// <para>
+        /// An allowed advertisement must not be used by a secondary subnet, and must not cover
+        /// an advertised route, prior to deletion.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        public virtual Task<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementAsync(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a virtual edge network gateway route table. A route table must not have any
+        /// route table associations prior to deletion. You don't need to delete the routes in
+        /// the route table first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTable">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        public virtual DeleteVirtualEdgeNetworkGatewayRouteTableResponse DeleteVirtualEdgeNetworkGatewayRouteTable(DeleteVirtualEdgeNetworkGatewayRouteTableRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayRouteTableResponse>(request, options);
+        }
+#else
+        internal virtual DeleteVirtualEdgeNetworkGatewayRouteTableResponse DeleteVirtualEdgeNetworkGatewayRouteTable(DeleteVirtualEdgeNetworkGatewayRouteTableRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayRouteTableResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a virtual edge network gateway route table. A route table must not have any
+        /// route table associations prior to deletion. You don't need to delete the routes in
+        /// the route table first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTable">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        public virtual Task<DeleteVirtualEdgeNetworkGatewayRouteTableResponse> DeleteVirtualEdgeNetworkGatewayRouteTableAsync(DeleteVirtualEdgeNetworkGatewayRouteTableRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteVirtualEdgeNetworkGatewayRouteTableResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an association between a virtual edge network gateway route table and a secondary
+        /// subnet.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        public virtual DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse>(request, options);
+        }
+#else
+        internal virtual DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an association between a virtual edge network gateway route table and a secondary
+        /// subnet.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        public virtual Task<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationAsync(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes one or more static routes from a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each route by its destination CIDR block. Route deletions are atomic:
+        /// either all of the specified routes are deleted or none of them are.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutes">REST API Reference for DeleteVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        public virtual DeleteVirtualEdgeNetworkGatewayRoutesResponse DeleteVirtualEdgeNetworkGatewayRoutes(DeleteVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayRoutesResponse>(request, options);
+        }
+#else
+        internal virtual DeleteVirtualEdgeNetworkGatewayRoutesResponse DeleteVirtualEdgeNetworkGatewayRoutes(DeleteVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkGatewayRoutesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes one or more static routes from a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each route by its destination CIDR block. Route deletions are atomic:
+        /// either all of the specified routes are deleted or none of them are.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutes">REST API Reference for DeleteVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        public virtual Task<DeleteVirtualEdgeNetworkGatewayRoutesResponse> DeleteVirtualEdgeNetworkGatewayRoutesAsync(DeleteVirtualEdgeNetworkGatewayRoutesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteVirtualEdgeNetworkGatewayRoutesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a virtual edge network route server peer.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeer">REST API Reference for DeleteVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        public virtual DeleteVirtualEdgeNetworkRouteServerPeerResponse DeleteVirtualEdgeNetworkRouteServerPeer(DeleteVirtualEdgeNetworkRouteServerPeerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkRouteServerPeerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkRouteServerPeerResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkRouteServerPeerResponse>(request, options);
+        }
+#else
+        internal virtual DeleteVirtualEdgeNetworkRouteServerPeerResponse DeleteVirtualEdgeNetworkRouteServerPeer(DeleteVirtualEdgeNetworkRouteServerPeerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkRouteServerPeerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkRouteServerPeerResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteVirtualEdgeNetworkRouteServerPeerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a virtual edge network route server peer.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeer">REST API Reference for DeleteVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        public virtual Task<DeleteVirtualEdgeNetworkRouteServerPeerResponse> DeleteVirtualEdgeNetworkRouteServerPeerAsync(DeleteVirtualEdgeNetworkRouteServerPeerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteVirtualEdgeNetworkRouteServerPeerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteVirtualEdgeNetworkRouteServerPeerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteVirtualEdgeNetworkRouteServerPeerResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -27948,6 +29028,138 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Describes one or more secondary network ACL associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclAssociations service method.</param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociations">REST API Reference for DescribeSecondaryNetworkAclAssociations Operation</seealso>
+        public virtual DescribeSecondaryNetworkAclAssociationsResponse DescribeSecondaryNetworkAclAssociations(DescribeSecondaryNetworkAclAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeSecondaryNetworkAclAssociationsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeSecondaryNetworkAclAssociationsResponse DescribeSecondaryNetworkAclAssociations(DescribeSecondaryNetworkAclAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeSecondaryNetworkAclAssociationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one or more secondary network ACL associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociations">REST API Reference for DescribeSecondaryNetworkAclAssociations Operation</seealso>
+        public virtual Task<DescribeSecondaryNetworkAclAssociationsResponse> DescribeSecondaryNetworkAclAssociationsAsync(DescribeSecondaryNetworkAclAssociationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclAssociationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeSecondaryNetworkAclAssociationsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the entries in your secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclEntries service method.</param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntries">REST API Reference for DescribeSecondaryNetworkAclEntries Operation</seealso>
+        public virtual DescribeSecondaryNetworkAclEntriesResponse DescribeSecondaryNetworkAclEntries(DescribeSecondaryNetworkAclEntriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeSecondaryNetworkAclEntriesResponse>(request, options);
+        }
+#else
+        internal virtual DescribeSecondaryNetworkAclEntriesResponse DescribeSecondaryNetworkAclEntries(DescribeSecondaryNetworkAclEntriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeSecondaryNetworkAclEntriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the entries in your secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclEntries service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntries">REST API Reference for DescribeSecondaryNetworkAclEntries Operation</seealso>
+        public virtual Task<DescribeSecondaryNetworkAclEntriesResponse> DescribeSecondaryNetworkAclEntriesAsync(DescribeSecondaryNetworkAclEntriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclEntriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclEntriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeSecondaryNetworkAclEntriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAcls service method.</param>
+        /// <returns>The response from the DescribeSecondaryNetworkAcls service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAcls">REST API Reference for DescribeSecondaryNetworkAcls Operation</seealso>
+        public virtual DescribeSecondaryNetworkAclsResponse DescribeSecondaryNetworkAcls(DescribeSecondaryNetworkAclsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeSecondaryNetworkAclsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeSecondaryNetworkAclsResponse DescribeSecondaryNetworkAcls(DescribeSecondaryNetworkAclsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeSecondaryNetworkAclsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one or more secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAcls service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeSecondaryNetworkAcls service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAcls">REST API Reference for DescribeSecondaryNetworkAcls Operation</seealso>
+        public virtual Task<DescribeSecondaryNetworkAclsResponse> DescribeSecondaryNetworkAclsAsync(DescribeSecondaryNetworkAclsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeSecondaryNetworkAclsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeSecondaryNetworkAclsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeSecondaryNetworkAclsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Describes one or more secondary networks.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworks service method.</param>
@@ -30644,6 +31856,416 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = DescribeVerifiedAccessTrustProvidersResponseUnmarshaller.Instance;
 
             return InvokeAsync<DescribeVerifiedAccessTrustProvidersResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the allowed advertisements for your virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements">REST API Reference for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the allowed advertisements for your virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements">REST API Reference for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsAsync(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route table associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociations">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route table associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociations">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsAsync(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the forwarding information base (FIB) of a virtual edge network gateway
+        /// route table.
+        /// 
+        ///  
+        /// <para>
+        /// The FIB contains the routes that are applied to traffic. For more information about
+        /// viewing all candidate routes, including routes that are filtered out of the FIB, see
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableFib Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse DescribeVirtualEdgeNetworkGatewayRouteTableFib(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableFibResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse DescribeVirtualEdgeNetworkGatewayRouteTableFib(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableFibResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the forwarding information base (FIB) of a virtual edge network gateway
+        /// route table.
+        /// 
+        ///  
+        /// <para>
+        /// The FIB contains the routes that are applied to traffic. For more information about
+        /// viewing all candidate routes, including routes that are filtered out of the FIB, see
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableFib Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse> DescribeVirtualEdgeNetworkGatewayRouteTableFibAsync(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableFibRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableFibResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the routing information base (RIB) of a virtual edge network gateway route
+        /// table.
+        /// 
+        ///  
+        /// <para>
+        /// The RIB contains all candidate routes for the route table, including static routes
+        /// and routes learned from route server peers. For each route, <c>filtered</c> indicates
+        /// whether the route is filtered out of the forwarding information base (FIB), and <c>filteredReason</c>
+        /// indicates why. To view only the routes that are applied to traffic, use <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableRib Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse DescribeVirtualEdgeNetworkGatewayRouteTableRib(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableRibResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse DescribeVirtualEdgeNetworkGatewayRouteTableRib(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableRibResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the routing information base (RIB) of a virtual edge network gateway route
+        /// table.
+        /// 
+        ///  
+        /// <para>
+        /// The RIB contains all candidate routes for the route table, including static routes
+        /// and routes learned from route server peers. For each route, <c>filtered</c> indicates
+        /// whether the route is filtered out of the forwarding information base (FIB), and <c>filteredReason</c>
+        /// indicates why. To view only the routes that are applied to traffic, use <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableRib Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse> DescribeVirtualEdgeNetworkGatewayRouteTableRibAsync(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableRibRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTableRibResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// To view the routes in a route table, use <a>DescribeVirtualEdgeNetworkGatewayRoutes</a>,
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>, or <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTables service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTables service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTables">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTables Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewayRouteTablesResponse DescribeVirtualEdgeNetworkGatewayRouteTables(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTablesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTablesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTablesResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewayRouteTablesResponse DescribeVirtualEdgeNetworkGatewayRouteTables(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTablesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTablesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRouteTablesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// To view the routes in a route table, use <a>DescribeVirtualEdgeNetworkGatewayRoutes</a>,
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>, or <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTables service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTables service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTables">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTables Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewayRouteTablesResponse> DescribeVirtualEdgeNetworkGatewayRouteTablesAsync(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRouteTablesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRouteTablesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewayRouteTablesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the static routes in your virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// This operation returns only static routes. For more information about viewing all
+        /// routes in a route table, including routes learned from route server peers, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutes">REST API Reference for DescribeVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewayRoutesResponse DescribeVirtualEdgeNetworkGatewayRoutes(DescribeVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRoutesResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewayRoutesResponse DescribeVirtualEdgeNetworkGatewayRoutes(DescribeVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewayRoutesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the static routes in your virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// This operation returns only static routes. For more information about viewing all
+        /// routes in a route table, including routes learned from route server peers, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutes">REST API Reference for DescribeVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewayRoutesResponse> DescribeVirtualEdgeNetworkGatewayRoutesAsync(DescribeVirtualEdgeNetworkGatewayRoutesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewayRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewayRoutesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewayRoutesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGateways service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGateways service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGateways">REST API Reference for DescribeVirtualEdgeNetworkGateways Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkGatewaysResponse DescribeVirtualEdgeNetworkGateways(DescribeVirtualEdgeNetworkGatewaysRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewaysResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewaysResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkGatewaysResponse DescribeVirtualEdgeNetworkGateways(DescribeVirtualEdgeNetworkGatewaysRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewaysResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkGatewaysResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGateways service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGateways service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGateways">REST API Reference for DescribeVirtualEdgeNetworkGateways Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkGatewaysResponse> DescribeVirtualEdgeNetworkGatewaysAsync(DescribeVirtualEdgeNetworkGatewaysRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkGatewaysResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkGatewaysResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network route server peers.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkRouteServerPeers service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkRouteServerPeers service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeers">REST API Reference for DescribeVirtualEdgeNetworkRouteServerPeers Operation</seealso>
+        public virtual DescribeVirtualEdgeNetworkRouteServerPeersResponse DescribeVirtualEdgeNetworkRouteServerPeers(DescribeVirtualEdgeNetworkRouteServerPeersRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkRouteServerPeersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkRouteServerPeersResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkRouteServerPeersResponse>(request, options);
+        }
+#else
+        internal virtual DescribeVirtualEdgeNetworkRouteServerPeersResponse DescribeVirtualEdgeNetworkRouteServerPeers(DescribeVirtualEdgeNetworkRouteServerPeersRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkRouteServerPeersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkRouteServerPeersResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeVirtualEdgeNetworkRouteServerPeersResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network route server peers.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkRouteServerPeers service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkRouteServerPeers service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeers">REST API Reference for DescribeVirtualEdgeNetworkRouteServerPeers Operation</seealso>
+        public virtual Task<DescribeVirtualEdgeNetworkRouteServerPeersResponse> DescribeVirtualEdgeNetworkRouteServerPeersAsync(DescribeVirtualEdgeNetworkRouteServerPeersRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeVirtualEdgeNetworkRouteServerPeersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeVirtualEdgeNetworkRouteServerPeersResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeVirtualEdgeNetworkRouteServerPeersResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -49566,6 +51188,66 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = RejectTransitGatewayPeeringAttachmentResponseUnmarshaller.Instance;
 
             return InvokeAsync<RejectTransitGatewayPeeringAttachmentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Rejects an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To accept the attachment,
+        /// use <a>AcceptTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RejectTransitGatewaySseConnectAttachment service method.</param>
+        /// <returns>The response from the RejectTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachment">REST API Reference for RejectTransitGatewaySseConnectAttachment Operation</seealso>
+        public virtual RejectTransitGatewaySseConnectAttachmentResponse RejectTransitGatewaySseConnectAttachment(RejectTransitGatewaySseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RejectTransitGatewaySseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RejectTransitGatewaySseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<RejectTransitGatewaySseConnectAttachmentResponse>(request, options);
+        }
+#else
+        internal virtual RejectTransitGatewaySseConnectAttachmentResponse RejectTransitGatewaySseConnectAttachment(RejectTransitGatewaySseConnectAttachmentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RejectTransitGatewaySseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RejectTransitGatewaySseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return Invoke<RejectTransitGatewaySseConnectAttachmentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Rejects an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To accept the attachment,
+        /// use <a>AcceptTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RejectTransitGatewaySseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RejectTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachment">REST API Reference for RejectTransitGatewaySseConnectAttachment Operation</seealso>
+        public virtual Task<RejectTransitGatewaySseConnectAttachmentResponse> RejectTransitGatewaySseConnectAttachmentAsync(RejectTransitGatewaySseConnectAttachmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RejectTransitGatewaySseConnectAttachmentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RejectTransitGatewaySseConnectAttachmentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<RejectTransitGatewaySseConnectAttachmentResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

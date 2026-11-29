@@ -80,6 +80,17 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("ipv6CidrBlockAssociationSet/item", targetDepth))
+                    {
+                        if (unmarshalledObject.Ipv6CidrBlockAssociations == null)
+                        {
+                            unmarshalledObject.Ipv6CidrBlockAssociations = new List<SecondarySubnetIpv6CidrBlockAssociation>();
+                        }
+                        var unmarshaller = SecondarySubnetIpv6CidrBlockAssociationUnmarshaller.Instance;
+                        unmarshalledObject.Ipv6CidrBlockAssociations.Add(unmarshaller.Unmarshall(context));
+                        continue;
+                    }
+
                     if (context.TestExpression("ownerId", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

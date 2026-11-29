@@ -53,64 +53,74 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Filters. 
         /// <para>
-        /// The filters.
+        /// The filters. The following are the possible values:
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>attachment.attachment-id</c> - The ID of the secondary interface attachment.
+        ///  <c>attachment.attachment-id</c> – The ID of the secondary interface attachment.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>attachment.instance-id</c> - The ID of the instance to which the secondary interface
+        ///  <c>attachment.ena-queue-count</c> – The number of ENA queues for the secondary interface.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>attachment.instance-id</c> – The ID of the instance to which the secondary interface
         /// is attached.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>attachment.instance-owner-id</c> - The ID of the Amazon Web Services account that
+        ///  <c>attachment.instance-owner-id</c> – The ID of the Amazon Web Services account that
         /// owns the instance to which the secondary interface is attached.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>attachment.status</c> - The attachment status (<c>attaching</c> | <c>attached</c>
+        ///  <c>attachment.status</c> – The attachment status (<c>attaching</c> | <c>attached</c>
         /// | <c>detaching</c> | <c>detached</c>).
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>private-ipv4-addresses.private-ip-address</c> - The private IPv4 address associated
-        /// with the secondary interface.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        ///  <c>owner-id</c> - The ID of the Amazon Web Services account that owns the secondary
+        ///  <c>ipv6-addresses.ipv6-address</c> – An IPv6 address associated with the secondary
         /// interface.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-interface-arn</c> - The ARN of the secondary interface.
+        ///  <c>private-ipv4-addresses.private-ip-address</c> – The private IPv4 address associated
+        /// with the secondary interface.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-interface-id</c> - The ID of the secondary interface.
+        ///  <c>owner-id</c> – The ID of the Amazon Web Services account that owns the secondary
+        /// interface.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-interface-type</c> - The type of secondary interface (<c>secondary</c>).
+        ///  <c>secondary-interface-arn</c> – The ARN of the secondary interface.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-network-id</c> - The ID of the secondary network.
+        ///  <c>secondary-interface-id</c> – The ID of the secondary interface.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-network-type</c> - The type of the secondary network (<c>rdma</c>).
+        ///  <c>secondary-interface-type</c> – The type of secondary interface (<c>secondary</c>).
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>secondary-subnet-id</c> - The ID of the secondary subnet.
+        ///  <c>secondary-network-id</c> – The ID of the secondary network.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>status</c> - The status of the secondary interface (<c>available</c> | <c>in-use</c>).
+        ///  <c>secondary-network-type</c> – The type of the secondary network (<c>rdma</c> |
+        /// <c>virtual-edge</c>).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>secondary-subnet-id</c> – The ID of the secondary subnet.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>status</c> – The status of the secondary interface (<c>available</c> | <c>in-use</c>).
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -121,8 +131,12 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>tag-key</c> - The key of a tag assigned to the resource. Use this filter to find
+        ///  <c>tag-key</c> – The key of a tag assigned to the resource. Use this filter to find
         /// all resources assigned a tag with a specific key, regardless of the tag value.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>vlan-mode</c> – The VLAN mode of the secondary interface (<c>access</c>).
         /// </para>
         ///  </li> </ul>
         /// <para />

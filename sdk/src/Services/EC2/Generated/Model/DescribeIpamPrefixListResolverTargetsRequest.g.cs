@@ -112,7 +112,7 @@ namespace Amazon.EC2.Model
         /// see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 5, Max = 1000)]
+        [AWSProperty(Min = 1, Max = 1000)]
         public int? MaxResults { get; set; }
 
         /// <summary>

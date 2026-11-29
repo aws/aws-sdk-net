@@ -65,6 +65,23 @@ namespace Amazon.EC2.Model
         internal bool IsSetDeviceIndex() => this.DeviceIndex.HasValue;
 
         /// <summary>
+        /// Gets and sets the property EnaQueueCount. 
+        /// <para>
+        /// The number of ENA queues to create for the secondary interface. The value must be
+        /// a power of 2 and can't exceed the maximum for each interface. The total for the interfaces
+        /// on a network card can't exceed the network card's maximum. If you don't specify a
+        /// value, Amazon EC2 uses the network card's default. Supported only for <c>virtual-edge</c>
+        /// secondary networks.
+        /// </para>
+        /// </summary>
+        public int? EnaQueueCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EnaQueueCount property is set.
+        /// </summary>
+        internal bool IsSetEnaQueueCount() => this.EnaQueueCount.HasValue;
+
+        /// <summary>
         /// Gets and sets the property InterfaceType. 
         /// <para>
         /// The type of secondary interface.
@@ -76,6 +93,44 @@ namespace Amazon.EC2.Model
         /// Checks to see if the InterfaceType property is set.
         /// </summary>
         internal bool IsSetInterfaceType() => this.InterfaceType != null;
+
+        /// <summary>
+        /// Gets and sets the property Ipv6AddressCount. 
+        /// <para>
+        /// The number of IPv6 addresses to assign to the secondary interface. The value must
+        /// be greater than 0. You can specify this parameter only for a secondary interface in
+        /// an IPv6 secondary subnet. You can't specify both <c>Ipv6Addresses</c> and <c>Ipv6AddressCount</c>.
+        /// Supported only for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public int? Ipv6AddressCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Ipv6AddressCount property is set.
+        /// </summary>
+        internal bool IsSetIpv6AddressCount() => this.Ipv6AddressCount.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property Ipv6Addresses. 
+        /// <para>
+        /// The IPv6 addresses to assign to the secondary interface. You can specify this parameter
+        /// only for a secondary interface in an IPv6 secondary subnet. You can't specify both
+        /// <c>Ipv6Addresses</c> and <c>Ipv6AddressCount</c>. Supported only for <c>virtual-edge</c>
+        /// secondary networks.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<InstanceSecondaryInterfaceIpv6AddressRequest> Ipv6Addresses { get; set; } = AWSConfigs.InitializeCollections ? new List<InstanceSecondaryInterfaceIpv6AddressRequest>() : null;
+
+        /// <summary>
+        /// Checks to see if the Ipv6Addresses property is set.
+        /// </summary>
+        internal bool IsSetIpv6Addresses() => this.Ipv6Addresses != null && (this.Ipv6Addresses.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property NetworkCardIndex. 
@@ -134,5 +189,20 @@ namespace Amazon.EC2.Model
         /// Checks to see if the SecondarySubnetId property is set.
         /// </summary>
         internal bool IsSetSecondarySubnetId() => this.SecondarySubnetId != null;
+
+        /// <summary>
+        /// Gets and sets the property VlanMode. 
+        /// <para>
+        /// The VLAN mode of the secondary interface. Required for secondary interfaces in <c>virtual-edge</c>
+        /// secondary networks, and not supported for secondary interfaces in <c>rdma</c> secondary
+        /// networks.
+        /// </para>
+        /// </summary>
+        public SecondaryInterfaceVlanMode VlanMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VlanMode property is set.
+        /// </summary>
+        internal bool IsSetVlanMode() => this.VlanMode != null;
     }
 }
