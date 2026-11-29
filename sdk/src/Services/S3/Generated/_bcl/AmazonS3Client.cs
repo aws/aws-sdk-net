@@ -10463,6 +10463,127 @@ namespace Amazon.S3
 
         #endregion
         
+        #region  GetBucketDefaultStorageClass
+
+
+        /// <summary>
+        /// <note> 
+        /// <para>
+        /// This operation is not supported for directory buckets.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// Returns the default storage class of the general purpose bucket. Amazon S3 uses the
+        /// default storage class for new objects that you write to the bucket without the <c>x-amz-storage-class</c>
+        /// request header. If you haven't set a default storage class for the bucket, Amazon
+        /// S3 returns <c>STANDARD</c>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+        /// the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To use this operation, you must have the <c>s3:GetBucketDefaultStorageClass</c> permission.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following operations are related to <c>GetBucketDefaultStorageClass</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html">PutBucketDefaultStorageClass</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBucketDefaultStorageClass service method.</param>
+        /// 
+        /// <returns>The response from the GetBucketDefaultStorageClass service method, as returned by S3.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketDefaultStorageClass">REST API Reference for GetBucketDefaultStorageClass Operation</seealso>
+        public virtual GetBucketDefaultStorageClassResponse GetBucketDefaultStorageClass(GetBucketDefaultStorageClassRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetBucketDefaultStorageClassRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetBucketDefaultStorageClassResponseUnmarshaller.Instance;
+
+            return Invoke<GetBucketDefaultStorageClassResponse>(request, options);
+        }
+
+
+        /// <summary>
+        /// <note> 
+        /// <para>
+        /// This operation is not supported for directory buckets.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// Returns the default storage class of the general purpose bucket. Amazon S3 uses the
+        /// default storage class for new objects that you write to the bucket without the <c>x-amz-storage-class</c>
+        /// request header. If you haven't set a default storage class for the bucket, Amazon
+        /// S3 returns <c>STANDARD</c>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+        /// the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To use this operation, you must have the <c>s3:GetBucketDefaultStorageClass</c> permission.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following operations are related to <c>GetBucketDefaultStorageClass</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html">PutBucketDefaultStorageClass</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBucketDefaultStorageClass service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// 
+        /// <returns>The response from the GetBucketDefaultStorageClass service method, as returned by S3.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketDefaultStorageClass">REST API Reference for GetBucketDefaultStorageClass Operation</seealso>
+        public virtual Task<GetBucketDefaultStorageClassResponse> GetBucketDefaultStorageClassAsync(GetBucketDefaultStorageClassRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetBucketDefaultStorageClassRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetBucketDefaultStorageClassResponseUnmarshaller.Instance;
+            
+            return InvokeAsync<GetBucketDefaultStorageClassResponse>(request, options, cancellationToken);
+        }
+
+        #endregion
+        
         #region  GetBucketEncryption
 
 
@@ -18410,6 +18531,281 @@ namespace Amazon.S3
 
         #endregion
         
+        #region  GetPart
+
+
+        /// <summary>
+        /// Retrieves a single part of an in-progress or completed multipart upload.
+        /// 
+        ///  
+        /// <para>
+        /// Before retrieving any part corresponding to an upload ID, a multipart upload must
+        /// be initiated (see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>).
+        /// In response to the initiate request, S3 returns an upload ID, a unique identifier
+        /// that must be included in the <c>GetPart</c> request.
+        /// </para>
+        ///  
+        /// <para>
+        /// Part numbers can be any number from 1 to 10,000, inclusive. A part number uniquely
+        /// identifies a part and also defines its position within the object being created.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>GetPart</c> request must specify the full key name for the object. To retrieve
+        /// a specific range of bytes from a part, use the <c>Range</c> header to specify the
+        /// byte range (for example, <c>bytes=0-9</c>).
+        /// </para>
+        ///  
+        /// <para>
+        /// Both the virtual-hosted-style requests and the path-style requests are supported.
+        /// For a virtual hosted-style request example, the object <c>photos/2006/February/sample.jpg</c>
+        /// is specified as <c>/photos/2006/February/sample.jpg</c>. For a path-style request
+        /// example, the object <c>photos/2006/February/sample.jpg</c> in the bucket named <c>examplebucket</c>
+        /// is specified as <c>/examplebucket/photos/2006/February/sample.jpg</c>. For more information
+        /// about request types, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket">HTTP
+        /// Host Header Bucket Specification</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        ///  <b>General purpose bucket permissions</b> - The <c>s3:GetObject</c> permission is
+        /// required to use <c>GetPart</c> for unversioned objects or uploads. For versioned objects
+        /// or uploads, the <c>s3:GetObjectVersion</c> permission is required instead. For all
+        /// requests to in-progress multipart uploads, the <c>s3:GetIncompleteUpload</c> permission
+        /// is also required. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html">Specifying
+        /// permissions in a policy</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  </dd> <dt>Storage classes</dt> <dd> 
+        /// <para>
+        /// For completed multipart uploads, <c>GetPart</c> does not support retrieving a part
+        /// from an object that is stored in the S3 Glacier Flexible Retrieval storage class,
+        /// the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class.
+        /// Such requests will return an <c>InvalidObjectState</c> error. Restoring is not supported
+        /// for <c>GetPart</c>. For more information about storage classes, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
+        /// Amazon S3 storage classes</a> in the <i>Amazon S3 User Guide</i>. 
+        /// </para>
+        ///  </dd> <dt>Encryption</dt> <dd> 
+        /// <para>
+        /// Encryption request headers, like <c>x-amz-server-side-encryption</c>, should not be
+        /// sent for the <c>GetPart</c> requests, if your object uses server-side encryption with
+        /// Amazon S3 managed encryption keys (SSE-S3), server-side encryption with Key Management
+        /// Service (KMS) keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
+        /// Services KMS keys (DSSE-KMS). If you include the header in your <c>GetPart</c> requests
+        /// for the object that uses these types of keys, you’ll get an HTTP <c>400 Bad Request</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// Server-side encryption with customer-provided keys (SSE-C) is not supported for <c>GetPart</c>.
+        /// </para>
+        ///  </dd> </dl> <note> 
+        /// <para>
+        ///  <c>GetPart</c> is only supported for Amazon S3 general purpose buckets. It is not
+        /// supported for <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Amazon
+        /// S3 on Outposts</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html">S3
+        /// directory buckets</a>, and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html">S3
+        /// Access Points</a>.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>GetPart</c> is only supported for multipart uploads that were initiated after
+        /// November 29, 2026, 00:00 UTC. <c>GetPart</c> is also not supported for multipart uploads
+        /// completed with non-consecutive part numbers. Use <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html">GetObject</a>
+        /// instead.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// The following operations are related to <c>GetPart</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html">UploadPart</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html">CompleteMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html">AbortMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html">ListParts</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html">ListMultipartUploads</a>
+        /// 
+        /// </para>
+        ///  </li> </ul> <important> 
+        /// <para>
+        /// You must URL encode any signed header values that contain spaces. For example, if
+        /// your header value is <c>my file.txt</c>, containing two spaces after <c>my</c>, you
+        /// must URL encode this value to <c>my%20%20file.txt</c>.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPart service method.</param>
+        /// 
+        /// <returns>The response from the GetPart service method, as returned by S3.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetPart">REST API Reference for GetPart Operation</seealso>
+        public virtual GetPartResponse GetPart(GetPartRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPartRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPartResponseUnmarshaller.Instance;
+
+            return Invoke<GetPartResponse>(request, options);
+        }
+
+
+        /// <summary>
+        /// Retrieves a single part of an in-progress or completed multipart upload.
+        /// 
+        ///  
+        /// <para>
+        /// Before retrieving any part corresponding to an upload ID, a multipart upload must
+        /// be initiated (see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>).
+        /// In response to the initiate request, S3 returns an upload ID, a unique identifier
+        /// that must be included in the <c>GetPart</c> request.
+        /// </para>
+        ///  
+        /// <para>
+        /// Part numbers can be any number from 1 to 10,000, inclusive. A part number uniquely
+        /// identifies a part and also defines its position within the object being created.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>GetPart</c> request must specify the full key name for the object. To retrieve
+        /// a specific range of bytes from a part, use the <c>Range</c> header to specify the
+        /// byte range (for example, <c>bytes=0-9</c>).
+        /// </para>
+        ///  
+        /// <para>
+        /// Both the virtual-hosted-style requests and the path-style requests are supported.
+        /// For a virtual hosted-style request example, the object <c>photos/2006/February/sample.jpg</c>
+        /// is specified as <c>/photos/2006/February/sample.jpg</c>. For a path-style request
+        /// example, the object <c>photos/2006/February/sample.jpg</c> in the bucket named <c>examplebucket</c>
+        /// is specified as <c>/examplebucket/photos/2006/February/sample.jpg</c>. For more information
+        /// about request types, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket">HTTP
+        /// Host Header Bucket Specification</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        ///  <b>General purpose bucket permissions</b> - The <c>s3:GetObject</c> permission is
+        /// required to use <c>GetPart</c> for unversioned objects or uploads. For versioned objects
+        /// or uploads, the <c>s3:GetObjectVersion</c> permission is required instead. For all
+        /// requests to in-progress multipart uploads, the <c>s3:GetIncompleteUpload</c> permission
+        /// is also required. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html">Specifying
+        /// permissions in a policy</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  </dd> <dt>Storage classes</dt> <dd> 
+        /// <para>
+        /// For completed multipart uploads, <c>GetPart</c> does not support retrieving a part
+        /// from an object that is stored in the S3 Glacier Flexible Retrieval storage class,
+        /// the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class.
+        /// Such requests will return an <c>InvalidObjectState</c> error. Restoring is not supported
+        /// for <c>GetPart</c>. For more information about storage classes, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
+        /// Amazon S3 storage classes</a> in the <i>Amazon S3 User Guide</i>. 
+        /// </para>
+        ///  </dd> <dt>Encryption</dt> <dd> 
+        /// <para>
+        /// Encryption request headers, like <c>x-amz-server-side-encryption</c>, should not be
+        /// sent for the <c>GetPart</c> requests, if your object uses server-side encryption with
+        /// Amazon S3 managed encryption keys (SSE-S3), server-side encryption with Key Management
+        /// Service (KMS) keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
+        /// Services KMS keys (DSSE-KMS). If you include the header in your <c>GetPart</c> requests
+        /// for the object that uses these types of keys, you’ll get an HTTP <c>400 Bad Request</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// Server-side encryption with customer-provided keys (SSE-C) is not supported for <c>GetPart</c>.
+        /// </para>
+        ///  </dd> </dl> <note> 
+        /// <para>
+        ///  <c>GetPart</c> is only supported for Amazon S3 general purpose buckets. It is not
+        /// supported for <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Amazon
+        /// S3 on Outposts</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html">S3
+        /// directory buckets</a>, and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html">S3
+        /// Access Points</a>.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>GetPart</c> is only supported for multipart uploads that were initiated after
+        /// November 29, 2026, 00:00 UTC. <c>GetPart</c> is also not supported for multipart uploads
+        /// completed with non-consecutive part numbers. Use <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html">GetObject</a>
+        /// instead.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// The following operations are related to <c>GetPart</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html">UploadPart</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html">CompleteMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html">AbortMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html">ListParts</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html">ListMultipartUploads</a>
+        /// 
+        /// </para>
+        ///  </li> </ul> <important> 
+        /// <para>
+        /// You must URL encode any signed header values that contain spaces. For example, if
+        /// your header value is <c>my file.txt</c>, containing two spaces after <c>my</c>, you
+        /// must URL encode this value to <c>my%20%20file.txt</c>.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPart service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// 
+        /// <returns>The response from the GetPart service method, as returned by S3.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetPart">REST API Reference for GetPart Operation</seealso>
+        public virtual Task<GetPartResponse> GetPartAsync(GetPartRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPartRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPartResponseUnmarshaller.Instance;
+            
+            return InvokeAsync<GetPartResponse>(request, options, cancellationToken);
+        }
+
+        #endregion
+        
         #region  GetPublicAccessBlock
 
 
@@ -25409,6 +25805,141 @@ namespace Amazon.S3
             options.ResponseUnmarshaller = PutBucketAnalyticsConfigurationResponseUnmarshaller.Instance;
             
             return InvokeAsync<PutBucketAnalyticsConfigurationResponse>(request, options, cancellationToken);
+        }
+
+        #endregion
+        
+        #region  PutBucketDefaultStorageClass
+
+
+        /// <summary>
+        /// <note> 
+        /// <para>
+        /// This operation is not supported for directory buckets.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// Sets the default storage class of the general purpose bucket. Amazon S3 uses the default
+        /// storage class for new objects that you write to the bucket without the <c>x-amz-storage-class</c>
+        /// request header. A storage class that you specify on the write request takes precedence
+        /// over the bucket default. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+        /// the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changing the default storage class applies only to objects that you write after you
+        /// change it. Amazon S3 doesn't change the storage class of objects that are already
+        /// in the bucket. There is no operation to delete the default storage class. To revert
+        /// the bucket to its original default, set the storage class to <c>STANDARD</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To use this operation, you must have the <c>s3:PutBucketDefaultStorageClass</c> permission.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following operations are related to <c>PutBucketDefaultStorageClass</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html">GetBucketDefaultStorageClass</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutBucketDefaultStorageClass service method.</param>
+        /// 
+        /// <returns>The response from the PutBucketDefaultStorageClass service method, as returned by S3.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/PutBucketDefaultStorageClass">REST API Reference for PutBucketDefaultStorageClass Operation</seealso>
+        public virtual PutBucketDefaultStorageClassResponse PutBucketDefaultStorageClass(PutBucketDefaultStorageClassRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutBucketDefaultStorageClassRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutBucketDefaultStorageClassResponseUnmarshaller.Instance;
+
+            return Invoke<PutBucketDefaultStorageClassResponse>(request, options);
+        }
+
+
+        /// <summary>
+        /// <note> 
+        /// <para>
+        /// This operation is not supported for directory buckets.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// Sets the default storage class of the general purpose bucket. Amazon S3 uses the default
+        /// storage class for new objects that you write to the bucket without the <c>x-amz-storage-class</c>
+        /// request header. A storage class that you specify on the write request takes precedence
+        /// over the bucket default. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+        /// the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changing the default storage class applies only to objects that you write after you
+        /// change it. Amazon S3 doesn't change the storage class of objects that are already
+        /// in the bucket. There is no operation to delete the default storage class. To revert
+        /// the bucket to its original default, set the storage class to <c>STANDARD</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To use this operation, you must have the <c>s3:PutBucketDefaultStorageClass</c> permission.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following operations are related to <c>PutBucketDefaultStorageClass</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html">GetBucketDefaultStorageClass</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
+        /// 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
+        /// 
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutBucketDefaultStorageClass service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// 
+        /// <returns>The response from the PutBucketDefaultStorageClass service method, as returned by S3.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/PutBucketDefaultStorageClass">REST API Reference for PutBucketDefaultStorageClass Operation</seealso>
+        public virtual Task<PutBucketDefaultStorageClassResponse> PutBucketDefaultStorageClassAsync(PutBucketDefaultStorageClassRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutBucketDefaultStorageClassRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutBucketDefaultStorageClassResponseUnmarshaller.Instance;
+            
+            return InvokeAsync<PutBucketDefaultStorageClassResponse>(request, options, cancellationToken);
         }
 
         #endregion

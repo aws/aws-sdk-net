@@ -321,6 +321,56 @@ namespace Amazon.S3
 
 
     /// <summary>
+    /// Constants used for properties of type BucketDefaultStorageClass.
+    /// </summary>
+    public partial class BucketDefaultStorageClass : ConstantClass
+    {
+
+        /// <summary>
+        /// Constant INTELLIGENT_TIERING for BucketDefaultStorageClass
+        /// </summary>
+        public static readonly BucketDefaultStorageClass INTELLIGENT_TIERING = new BucketDefaultStorageClass("INTELLIGENT_TIERING");
+        /// <summary>
+        /// Constant STANDARD for BucketDefaultStorageClass
+        /// </summary>
+        public static readonly BucketDefaultStorageClass STANDARD = new BucketDefaultStorageClass("STANDARD");
+
+        /// <summary>
+        /// This constant constructor does not need to be called if the constant
+        /// you are attempting to use is already defined as a static instance of 
+        /// this class.
+        /// This constructor should be used to construct constants that are not
+        /// defined as statics, for instance if attempting to use a feature that is
+        /// newer than the current version of the SDK.
+        /// </summary>
+        public BucketDefaultStorageClass(string value)
+            : base(value)
+        {
+        }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BucketDefaultStorageClass FindValue(string value)
+        {
+            return FindValue<BucketDefaultStorageClass>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BucketDefaultStorageClass(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+
+    /// <summary>
     /// Constants used for properties of type BucketLocationConstraint.
     /// </summary>
     public partial class BucketLocationConstraint : ConstantClass
@@ -1132,6 +1182,22 @@ namespace Amazon.S3
         /// Constant S3LifecycleTransition for EventType
         /// </summary>
         public static readonly EventType S3LifecycleTransition = new EventType("s3:LifecycleTransition");
+        /// <summary>
+        /// Constant S3MultipartUpload for EventType
+        /// </summary>
+        public static readonly EventType S3MultipartUpload = new EventType("s3:MultipartUpload:*");
+        /// <summary>
+        /// Constant S3MultipartUploadAborted for EventType
+        /// </summary>
+        public static readonly EventType S3MultipartUploadAborted = new EventType("s3:MultipartUpload:Aborted");
+        /// <summary>
+        /// Constant S3MultipartUploadPartCopied for EventType
+        /// </summary>
+        public static readonly EventType S3MultipartUploadPartCopied = new EventType("s3:MultipartUpload:PartCopied");
+        /// <summary>
+        /// Constant S3MultipartUploadPartUploaded for EventType
+        /// </summary>
+        public static readonly EventType S3MultipartUploadPartUploaded = new EventType("s3:MultipartUpload:PartUploaded");
         /// <summary>
         /// Constant S3ObjectAclPut for EventType
         /// </summary>
@@ -2178,6 +2244,56 @@ namespace Amazon.S3
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator MetricsStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+
+    /// <summary>
+    /// Constants used for properties of type MultipartUploadStatus.
+    /// </summary>
+    public partial class MultipartUploadStatus : ConstantClass
+    {
+
+        /// <summary>
+        /// Constant COMPLETED for MultipartUploadStatus
+        /// </summary>
+        public static readonly MultipartUploadStatus COMPLETED = new MultipartUploadStatus("COMPLETED");
+        /// <summary>
+        /// Constant IN_PROGRESS for MultipartUploadStatus
+        /// </summary>
+        public static readonly MultipartUploadStatus IN_PROGRESS = new MultipartUploadStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// This constant constructor does not need to be called if the constant
+        /// you are attempting to use is already defined as a static instance of 
+        /// this class.
+        /// This constructor should be used to construct constants that are not
+        /// defined as statics, for instance if attempting to use a feature that is
+        /// newer than the current version of the SDK.
+        /// </summary>
+        public MultipartUploadStatus(string value)
+            : base(value)
+        {
+        }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MultipartUploadStatus FindValue(string value)
+        {
+            return FindValue<MultipartUploadStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MultipartUploadStatus(string value)
         {
             return FindValue(value);
         }

@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.S3.Model
 {
     /// <summary>
-    /// Object is archived and inaccessible until restored.
+    /// Object is archived and inaccessible until restored. Use <c>GetObject</c> to retrieve
+    /// once restored.
     /// 
     ///  
     /// <para>

@@ -226,6 +226,12 @@ namespace Amazon.S3.Model
         /// <summary>
         /// The upload id for the multipart upload for which a pre-signed url should be created.
         /// </summary>
+        /// <remarks>
+        /// Setting both UploadId and PartNumber with a <see cref="Verb"/> of GET produces a url for
+        /// the GetPart operation, which reads a part of an in-progress multipart upload. With a Verb
+        /// of PUT the same pair produces a url for UploadPart. Setting UploadId without PartNumber
+        /// produces a url for ListParts instead.
+        /// </remarks>
         public string UploadId
         {
             get { return this.uploadId; }
@@ -248,6 +254,11 @@ namespace Amazon.S3.Model
         /// <summary>
         /// The part number for the multipart upload for which a pre-signed url should be created.
         /// </summary>
+        /// <remarks>
+        /// Setting both UploadId and PartNumber with a <see cref="Verb"/> of GET produces a url for
+        /// the GetPart operation, which reads a part of an in-progress multipart upload. With a Verb
+        /// of PUT the same pair produces a url for UploadPart.
+        /// </remarks>
         public int? PartNumber
         {
             get { return this.partNumber; }

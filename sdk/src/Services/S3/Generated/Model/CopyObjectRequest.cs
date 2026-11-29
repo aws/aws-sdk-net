@@ -1614,10 +1614,14 @@ namespace Amazon.S3.Model
         /// <summary>
         /// Gets and sets the property StorageClass. 
         /// <para>
-        /// If the <c>x-amz-storage-class</c> header is not used, the copied object will be stored
-        /// in the <c>STANDARD</c> Storage Class by default. The <c>STANDARD</c> storage class
-        /// provides high durability and high availability. Depending on performance needs, you
-        /// can specify a different Storage Class. 
+        /// If you don't specify a storage class, the copied object is stored in the destination
+        /// bucket's default storage class, which is <c>STANDARD</c> unless you set a different
+        /// default. The copy uses the destination bucket's default storage class and does not
+        /// inherit the storage class of the source object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting
+        /// the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage
+        /// class that you specify on the request takes precedence over the bucket default. The
+        /// <c>STANDARD</c> storage class provides high durability and high availability. Depending
+        /// on performance needs, you can specify a different Storage Class. 
         /// </para>
         ///  <note> <ul> <li> 
         /// <para>

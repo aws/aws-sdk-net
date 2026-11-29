@@ -344,6 +344,16 @@ namespace Amazon.S3
 
             if (getPreSignedUrlRequest.IsSetVersionId())
                 request.AddSubResource("versionId", S3Transforms.ToStringValue(getPreSignedUrlRequest.VersionId));
+            // A GET that carries both UploadId and PartNumber identifies a part of an in-progress
+            // multipart upload, which S3 exposes through the GetPart operation. GetPart is routed on
+            // the valueless "part" query marker, so the marker is added here to make the url usable;
+            // without it S3 rejects the request. The same pair on other verbs belongs to UploadPart
+            // (PUT) or AbortMultipartUpload (DELETE) and must not carry the marker. Note "part" is
+            // distinct from the "partNumber" parameter added just below, despite being a prefix of it.
+            if (getPreSignedUrlRequest.Verb == HttpVerb.GET
+                && getPreSignedUrlRequest.IsSetUploadId()
+                && getPreSignedUrlRequest.IsSetPartNumber())
+                request.AddSubResource("part");
             if (getPreSignedUrlRequest.IsSetUploadId())
                 request.AddSubResource("uploadId", S3Transforms.ToStringValue(getPreSignedUrlRequest.UploadId));
             if (getPreSignedUrlRequest.IsSetPartNumber())

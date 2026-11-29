@@ -315,6 +315,12 @@ namespace Amazon.S3.Internal
                 result.Bucket = request.BucketName;
                 return result;
             }
+            if (requestContext.RequestName == "GetBucketDefaultStorageClassRequest") {
+                result.UseS3ExpressControlEndpoint = true;
+                var request = (GetBucketDefaultStorageClassRequest)requestContext.OriginalRequest;
+                result.Bucket = request.BucketName;
+                return result;
+            }
             if (requestContext.RequestName == "GetBucketEncryptionRequest") {
                 result.UseS3ExpressControlEndpoint = true;
                 var request = (GetBucketEncryptionRequest)requestContext.OriginalRequest;
@@ -483,6 +489,12 @@ namespace Amazon.S3.Internal
                 result.Bucket = request.BucketName;
                 return result;
             }
+            if (requestContext.RequestName == "GetPartRequest") {
+                var request = (GetPartRequest)requestContext.OriginalRequest;
+                result.Bucket = request.BucketName;
+                result.Key = request.Key;
+                return result;
+            }
             if (requestContext.RequestName == "GetPublicAccessBlockRequest") {
                 result.UseS3ExpressControlEndpoint = true;
                 var request = (GetPublicAccessBlockRequest)requestContext.OriginalRequest;
@@ -590,6 +602,12 @@ namespace Amazon.S3.Internal
             if (requestContext.RequestName == "PutBucketAnalyticsConfigurationRequest") {
                 result.UseS3ExpressControlEndpoint = true;
                 var request = (PutBucketAnalyticsConfigurationRequest)requestContext.OriginalRequest;
+                result.Bucket = request.BucketName;
+                return result;
+            }
+            if (requestContext.RequestName == "PutBucketDefaultStorageClassRequest") {
+                result.UseS3ExpressControlEndpoint = true;
+                var request = (PutBucketDefaultStorageClassRequest)requestContext.OriginalRequest;
                 result.Bucket = request.BucketName;
                 return result;
             }

@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.S3.Model
 {
     /// <summary>
-    /// The specified multipart upload does not exist.
+    /// The specified multipart upload does not exist. The upload ID might be invalid, or
+    /// the multipart upload might have been aborted or completed.
     /// </summary>
     #if !NETSTANDARD
     [Serializable]
