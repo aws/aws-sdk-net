@@ -51,6 +51,17 @@ namespace Amazon.QConnect.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ConnectInstanceArn);
             }
 
+            if (requestObject.IsSetContextConfiguration())
+            {
+                context.Writer.WritePropertyName("contextConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ContextConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.ContextConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetInputSchemas())
             {
                 context.Writer.WritePropertyName("inputSchemas");

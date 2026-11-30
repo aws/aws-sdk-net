@@ -772,6 +772,47 @@ namespace Amazon.QConnect
     }
 
     /// <summary>
+    /// Constants used for properties of type ContextFulfillmentTiming.
+    /// </summary>
+    public class ContextFulfillmentTiming : ConstantClass
+    {
+        /// <summary>
+        /// Constant BEFORE_EACH_TURN for ContextFulfillmentTiming
+        /// </summary>
+        public static readonly ContextFulfillmentTiming BEFORE_EACH_TURN = new ContextFulfillmentTiming("BEFORE_EACH_TURN");
+
+        /// <summary>
+        /// Constant SESSION_INITIALIZATION for ContextFulfillmentTiming
+        /// </summary>
+        public static readonly ContextFulfillmentTiming SESSION_INITIALIZATION = new ContextFulfillmentTiming("SESSION_INITIALIZATION");
+
+        /// <summary>
+        /// Constructs a custom ContextFulfillmentTiming for a value not among the defined constants.
+        /// </summary>
+        public ContextFulfillmentTiming(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContextFulfillmentTiming FindValue(string value)
+        {
+            return FindValue<ContextFulfillmentTiming>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContextFulfillmentTiming(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ConversationStatus.
     /// </summary>
     public class ConversationStatus : ConstantClass
@@ -904,6 +945,93 @@ namespace Amazon.QConnect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator CrossRegionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DataRequestType.
+    /// </summary>
+    public class DataRequestType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CASES for DataRequestType
+        /// </summary>
+        public static readonly DataRequestType CASES = new DataRequestType("CASES");
+
+        /// <summary>
+        /// Constant CUSTOMER_PROFILE for DataRequestType
+        /// </summary>
+        public static readonly DataRequestType CUSTOMER_PROFILE = new DataRequestType("CUSTOMER_PROFILE");
+
+        /// <summary>
+        /// Constant EMAIL for DataRequestType
+        /// </summary>
+        public static readonly DataRequestType EMAIL = new DataRequestType("EMAIL");
+
+        /// <summary>
+        /// Constant TASK for DataRequestType
+        /// </summary>
+        public static readonly DataRequestType TASK = new DataRequestType("TASK");
+
+        /// <summary>
+        /// Constructs a custom DataRequestType for a value not among the defined constants.
+        /// </summary>
+        public DataRequestType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DataRequestType FindValue(string value)
+        {
+            return FindValue<DataRequestType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DataRequestType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DestinationType.
+    /// </summary>
+    public class DestinationType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONTEXT_DATA for DestinationType
+        /// </summary>
+        public static readonly DestinationType CONTEXT_DATA = new DestinationType("CONTEXT_DATA");
+
+        /// <summary>
+        /// Constructs a custom DestinationType for a value not among the defined constants.
+        /// </summary>
+        public DestinationType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DestinationType FindValue(string value)
+        {
+            return FindValue<DestinationType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DestinationType(string value)
         {
             return FindValue(value);
         }

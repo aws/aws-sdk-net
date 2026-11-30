@@ -2148,6 +2148,15 @@
     <max>255</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.QConnect.Model.ContextConfiguration.MaxMergedContextCharacters</property>
+    <min>1</min>
+    <max>200000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.QConnect.Model.ContextDataDestinationConfiguration.Key</property>
+    <pattern>^[A-Za-z0-9_]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.QConnect.Model.CustomerProfileAttributes.AccountNumber</property>
     <min>1</min>
     <max>32767</max>
@@ -2431,6 +2440,11 @@
     <property>Amazon.QConnect.Model.CustomerProfileAttributes.State</property>
     <min>1</min>
     <max>32767</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.QConnect.Model.DataRequestFulfillmentConfiguration.MaxSingleContextCharacters</property>
+    <min>1</min>
+    <max>150000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.QConnect.Model.EmailGenerativeAnswerAIAgentConfiguration.EmailGenerativeAnswerAIPromptId</property>
