@@ -48,6 +48,19 @@ namespace Amazon.CloudFormation.Model
         internal bool IsSetFailureMode() => this.FailureMode != null;
 
         /// <summary>
+        /// Gets and sets the property HookCategory. 
+        /// <para>
+        /// The category of the Hook, either <c>MANAGED</c> or <c>CUSTOM</c>.
+        /// </para>
+        /// </summary>
+        public HookCategory HookCategory { get; set; }
+
+        /// <summary>
+        /// Checks to see if the HookCategory property is set.
+        /// </summary>
+        internal bool IsSetHookCategory() => this.HookCategory != null;
+
+        /// <summary>
         /// Gets and sets the property HookExecutionTarget. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control

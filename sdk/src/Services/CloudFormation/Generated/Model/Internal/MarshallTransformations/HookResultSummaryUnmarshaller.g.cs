@@ -62,6 +62,13 @@ namespace Amazon.CloudFormation.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("HookCategory", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.HookCategory = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("HookExecutionTarget", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

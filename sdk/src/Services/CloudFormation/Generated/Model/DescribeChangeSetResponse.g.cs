@@ -251,19 +251,19 @@ namespace Amazon.CloudFormation.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>DELETE</c> - Deletes the change set if the stack creation fails. This is only
-        /// valid when the <c>ChangeSetType</c> parameter is set to <c>CREATE</c>. If the deletion
-        /// of the stack fails, the status of the stack is <c>DELETE_FAILED</c>.
+        ///  <c>DELETE</c> – Deletes the stack if the stack creation fails. This is only valid
+        /// when the <c>ChangeSetType</c> parameter is set to <c>CREATE</c>. If the deletion of
+        /// the stack fails, the status of the stack is <c>DELETE_FAILED</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>DO_NOTHING</c> - if the stack creation fails, do nothing. This is equivalent to
+        ///  <c>DO_NOTHING</c> – If the stack creation fails, do nothing. This is equivalent to
         /// specifying <c>true</c> for the <c>DisableRollback</c> parameter to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a>
         /// API operation.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>ROLLBACK</c> - if the stack creation fails, roll back the stack. This is equivalent
+        ///  <c>ROLLBACK</c> – If the stack creation fails, roll back the stack. This is equivalent
         /// to specifying <c>false</c> for the <c>DisableRollback</c> parameter to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a>
         /// API operation.
         /// </para>

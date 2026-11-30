@@ -38,10 +38,39 @@ namespace Amazon.CloudFormation.Model
     /// <li> <para> <c>TypeArn</c> only: Returns summaries for a specific Hook. </para> </li>
     /// <li> <para> <c>TypeArn</c> and <c>Status</c>: Returns summaries for a specific Hook
     /// filtered by status. </para> </li> <li> <para> <c>TargetId</c> and <c>TargetType</c>:
-    /// Returns summaries for a specific Hook invocation target. </para> </li> </ul>
+    /// Returns summaries for a specific Hook invocation target. </para> </li> <li> <para>
+    /// <c>HookCategory</c> only: Returns summaries for the specified category. </para> </li>
+    /// <li> <para> <c>HookCategory</c>, <c>TargetId</c>, and <c>TargetType</c> set to <c>CHANGE_SET</c>:
+    /// Returns summaries for the specified category and change set. </para> </li> </ul> <para>
+    /// A response can contain no results and a <c>NextToken</c>. Continue calling with <c>NextToken</c>
+    /// until no token is returned. </para>
     /// </summary>
     public partial class ListHookResultsRequest : AmazonCloudFormationRequest
     {
+        /// <summary>
+        /// Gets and sets the property HookCategory. 
+        /// <para>
+        /// Filters results by Hook category. Can be used alone or with a <c>CHANGE_SET</c> target.
+        /// Can't be used with <c>TypeArn</c> or <c>Status</c>. Valid values are:
+        /// </para>
+        ///  <dl> <dt> MANAGED </dt> <dd> 
+        /// <para>
+        /// Results from Hooks managed by Amazon Web Services.
+        /// </para>
+        ///  </dd> <dt> CUSTOM </dt> <dd> 
+        /// <para>
+        /// Results from all other Hooks, including Amazon Web Services published Hooks that you
+        /// activate.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        public HookCategory HookCategory { get; set; }
+
+        /// <summary>
+        /// Checks to see if the HookCategory property is set.
+        /// </summary>
+        internal bool IsSetHookCategory() => this.HookCategory != null;
+
         /// <summary>
         /// Gets and sets the property NextToken. 
         /// <para>
