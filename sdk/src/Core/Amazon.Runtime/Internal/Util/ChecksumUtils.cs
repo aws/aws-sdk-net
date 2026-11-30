@@ -73,7 +73,9 @@ namespace Amazon.Runtime.Internal.Util
         /// <returns>Name of the HTTP header key for the given algorithm</returns>
         internal static string GetChecksumHeaderKey(CoreChecksumAlgorithm checksumAlgorithm)
         {
-            return $"{_checksumHeaderPrefix}{checksumAlgorithm.ToString().ToLower()}";
+#pragma warning disable CA1308 // Checksum header names are lowercase
+            return $"{_checksumHeaderPrefix}{checksumAlgorithm.ToString().ToLowerInvariant()}";
+#pragma warning restore CA1308
         }
 
         /// <summary>

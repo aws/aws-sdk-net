@@ -14,6 +14,7 @@
  */
 using Amazon;
 using Amazon.Runtime;
+using Amazon.Runtime.Internal.Auth;
 using Amazon.S3;
 using Amazon.S3.Model;
 using Amazon.S3.Model.Internal.MarshallTransformations;
@@ -117,6 +118,37 @@ namespace AWSSDK.UnitTests
             Assert.IsTrue(response.ChecksumData != null);
             Assert.IsFalse(response.ChecksumData.FallbackToMD5.GetValueOrDefault());
             Assert.IsTrue(response.ChecksumData.SelectedChecksum == null);
+        }
+
+        [TestMethod]
+        [TestCategory("S3")]
+        public void DeleteBucket_CustomEndpoint_SignsWithAuthenticationRegion()
+        {
+            // The region from the environment is what the SDK falls back to
+            // when it cannot be determined from a custom endpoint.
+            var originalRegion = Environment.GetEnvironmentVariable("AWS_REGION");
+            Environment.SetEnvironmentVariable("AWS_REGION", "eu-west-2");
+            FallbackRegionFactory.Reset();
+
+            try
+            {
+                var config = new AmazonS3Config
+                {
+                    ServiceURL = "http://127.0.0.1:9000",
+                    AuthenticationRegion = "eu-central-1",
+                    ForcePathStyle = true
+                };
+
+                var request = new DeleteBucketRequest { BucketName = "example-bucket" };
+                var internalRequest = S3ArnTestUtils.RunMockRequest(request, DeleteBucketRequestMarshaller.Instance, config);
+                var signingRegion = AWS4Signer.DetermineSigningRegion(config, "s3", internalRequest.AlternateEndpoint, internalRequest);
+                Assert.AreEqual("eu-central-1", signingRegion);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("AWS_REGION", originalRegion);
+                FallbackRegionFactory.Reset();
+            }
         }
     }
 }

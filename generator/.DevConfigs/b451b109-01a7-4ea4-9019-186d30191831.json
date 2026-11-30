@@ -1,0 +1,18 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Fixed service-specific endpoint settings (such as `AWS_ENDPOINT_URL_KINESIS`) not being found when the current culture is Turkish or Azerbaijani (https://github.com/aws/aws-sdk-net/issues/4607)."
+    ],
+    "type": "patch",
+    "updateMinimum": true
+  },
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "patch",
+      "changeLogMessages": [
+        "Fixed `DeleteBucket` requests not being signed with the `AuthenticationRegion` set in the client config. It now takes precedence over the client region unless `DeleteBucketRequest.BucketRegion` is set (https://github.com/aws/aws-sdk-net/issues/4608)."
+      ]
+    }
+  ]
+}
