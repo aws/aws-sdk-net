@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Optional settings for an AWS Billing payment.
+    /// Optional settings for an Amazon Web Services Billing payment.
     /// </summary>
     public partial class AwsBillingPaymentOptions
     {

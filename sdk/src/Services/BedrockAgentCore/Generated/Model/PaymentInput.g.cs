@@ -37,8 +37,9 @@ namespace Amazon.BedrockAgentCore.Model
         /// <summary>
         /// Gets and sets the property AwsBillingX402. 
         /// <para>
-        /// Input for an AWS Billing x402 payment, which pays an AWS Marketplace seller's quote
-        /// and charges it to the AWS account that owns the payment manager.
+        /// Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web Services
+        /// Marketplace seller's quote and charges it to the Amazon Web Services account that
+        /// owns the payment manager.
         /// </para>
         /// </summary>
         public AwsBillingX402PaymentInput AwsBillingX402 { get; set; }

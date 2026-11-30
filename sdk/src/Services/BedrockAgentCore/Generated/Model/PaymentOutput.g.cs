@@ -37,7 +37,7 @@ namespace Amazon.BedrockAgentCore.Model
         /// <summary>
         /// Gets and sets the property AwsBillingX402. 
         /// <para>
-        /// Output from an AWS Billing x402 payment.
+        /// Output from an Amazon Web Services Billing x402 payment.
         /// </para>
         /// </summary>
         public AwsBillingX402PaymentOutput AwsBillingX402 { get; set; }

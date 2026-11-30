@@ -30,16 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// The input for an AWS Billing x402 payment. The payment pays an AWS Marketplace seller's
-    /// x402 (HTTP 402) payment requirement and is billed to the AWS account that owns the
-    /// payment manager, through the payment manager's AWS Billing payment connector.
+    /// The input for an Amazon Web Services Billing x402 payment. The payment pays an Amazon
+    /// Web Services Marketplace seller's x402 (HTTP 402) payment requirement and is billed
+    /// to the Amazon Web Services account that owns the payment manager, through the payment
+    /// manager's Amazon Web Services Billing payment connector.
     /// </summary>
     public partial class AwsBillingX402PaymentInput
     {
         /// <summary>
         /// Gets and sets the property Options. 
         /// <para>
-        /// Optional settings for the AWS Billing payment.
+        /// Optional settings for the Amazon Web Services Billing payment.
         /// </para>
         /// </summary>
         public AwsBillingPaymentOptions Options { get; set; }
@@ -52,8 +53,8 @@ namespace Amazon.BedrockAgentCore.Model
         /// <summary>
         /// Gets and sets the property Payload. 
         /// <para>
-        /// The seller's x402 payment requirement for AWS Billing, passed unchanged as a JSON
-        /// object. The service reads the seller-signed quote token from <c>extra.quoteToken</c>
+        /// The seller's x402 payment requirement for Amazon Web Services Billing, passed unchanged
+        /// as a JSON object. The service reads the seller-signed quote token from <c>extra.quoteToken</c>
         /// and returns a <c>ValidationException</c> if it is missing or invalid. Any change to
         /// the quote token invalidates its signature.
         /// </para>

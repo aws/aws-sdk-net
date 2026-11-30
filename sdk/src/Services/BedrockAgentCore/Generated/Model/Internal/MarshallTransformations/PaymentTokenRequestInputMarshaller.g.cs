@@ -56,6 +56,17 @@ namespace Amazon.BedrockAgentCore.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetPayPalTokenRequest())
+            {
+                context.Writer.WritePropertyName("payPalTokenRequest");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PayPalTokenRequestInputMarshaller.Instance;
+                marshaller.Marshall(requestObject.PayPalTokenRequest, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetStripePrivyTokenRequest())
             {
                 context.Writer.WritePropertyName("stripePrivyTokenRequest");
@@ -63,6 +74,17 @@ namespace Amazon.BedrockAgentCore.Model.Internal.MarshallTransformations
 
                 var marshaller = StripePrivyTokenRequestInputMarshaller.Instance;
                 marshaller.Marshall(requestObject.StripePrivyTokenRequest, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetStripeTokenRequest())
+            {
+                context.Writer.WritePropertyName("stripeTokenRequest");
+                context.Writer.WriteStartObject();
+
+                var marshaller = StripeTokenRequestInputMarshaller.Instance;
+                marshaller.Marshall(requestObject.StripeTokenRequest, context);
 
                 context.Writer.WriteEndObject();
             }

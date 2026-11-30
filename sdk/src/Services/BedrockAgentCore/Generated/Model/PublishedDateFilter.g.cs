@@ -53,8 +53,8 @@ namespace Amazon.BedrockAgentCore.Model
         /// Gets and sets the property PublishedBefore. 
         /// <para>
         /// The latest publication time of the results, inclusive. A date without a time, such
-        /// as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the
-        /// last second of that day, for example <c>2026-01-31T23:59:59Z</c>.
+        /// as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole
+        /// day, use the last second of that day, for example <c>2026-01-31T23:59:59Z</c>.
         /// </para>
         /// </summary>
         public DateTime? PublishedBefore { get; set; }

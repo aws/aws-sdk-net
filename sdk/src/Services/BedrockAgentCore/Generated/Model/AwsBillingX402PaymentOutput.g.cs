@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// The output of an AWS Billing x402 payment.
+    /// The output of an Amazon Web Services Billing x402 payment.
     /// </summary>
     public partial class AwsBillingX402PaymentOutput
     {

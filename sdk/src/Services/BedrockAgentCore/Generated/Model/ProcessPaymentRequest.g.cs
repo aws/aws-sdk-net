@@ -85,7 +85,7 @@ namespace Amazon.BedrockAgentCore.Model
         /// payment types, specify the ID of a payment instrument that you created. For the <c>AWS_BILLING_X402</c>
         /// payment type, specify the service-managed instrument ID <c>aws.agentcorepayments.awsbilling.v1</c>.
         /// You don't create this instrument; it's available for any payment manager that has
-        /// an AWS Billing payment connector.
+        /// an Amazon Web Services Billing payment connector.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 34, Max = 35)]
