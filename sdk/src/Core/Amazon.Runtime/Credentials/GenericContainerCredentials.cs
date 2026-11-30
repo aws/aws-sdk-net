@@ -84,11 +84,12 @@ namespace Amazon.Runtime
 
         protected override CredentialsRefreshState GenerateNewCredentials()
         {
-            SecurityCredentials credentials;
+            SecurityCredentials credentials = null;
             JitteredDelay retry = new JitteredDelay(RetryBaseDelay, TimeSpan.FromMilliseconds(50));
 
-            // Attempt to get the credentials 4 times ignoring null return/exceptions and on the 5th try, escalate the exception if there is one.
-            for (int i = 1; ; i++)
+            // Attempt to get the credentials 4 times ignoring null return/exceptions and on the 5th try, escalate the
+            // exception if there is one, or report the empty response if there is not.
+            for (int i = 1; i <= MaxRetries; i++)
             {
                 try
                 {
@@ -116,19 +117,26 @@ namespace Amazon.Runtime
                     }
                 };
 
-                AWSSDKUtils.Sleep(retry.Next());
+                // No delay after the final attempt: the loop ends either way.
+                if (i < MaxRetries)
+                {
+                    AWSSDKUtils.Sleep(retry.Next());
+                }
             }
+
+            ThrowIfNoCredentialsInResponse(credentials);
 
             return new CredentialsRefreshState(new ImmutableCredentials(credentials.AccessKeyId, credentials.SecretAccessKey, credentials.Token, credentials.AccountId), credentials.Expiration);
         }
 
         protected override async Task<CredentialsRefreshState> GenerateNewCredentialsAsync()
         {
-            SecurityCredentials credentials;
+            SecurityCredentials credentials = null;
             JitteredDelay retry = new JitteredDelay(RetryBaseDelay, TimeSpan.FromMilliseconds(50));
 
-            // Attempt to get the credentials 4 times ignoring null return/exceptions and on the 5th try, escalate the exception if there is one.
-            for (int i = 1; ; i++)
+            // Attempt to get the credentials 4 times ignoring null return/exceptions and on the 5th try, escalate the
+            // exception if there is one, or report the empty response if there is not.
+            for (int i = 1; i <= MaxRetries; i++)
             {
                 try
                 {
@@ -156,10 +164,33 @@ namespace Amazon.Runtime
                     }
                 }
 
-                await Task.Delay(retry.Next()).ConfigureAwait(false);
+                // No delay after the final attempt: the loop ends either way.
+                if (i < MaxRetries)
+                {
+                    await Task.Delay(retry.Next()).ConfigureAwait(false);
+                }
             }
 
+            ThrowIfNoCredentialsInResponse(credentials);
+
             return new CredentialsRefreshState(new ImmutableCredentials(credentials.AccessKeyId, credentials.SecretAccessKey, credentials.Token, credentials.AccountId), credentials.Expiration);
+        }
+
+        /// <summary>
+        /// Raises an error when every attempt returned a successful response that carried no credentials, which is
+        /// what the retry loop above falls out of without having broken. A 200 response whose body is the JSON
+        /// literal <c>null</c>, or any body that deserializes to nothing, is not an exception, so the loop's catch
+        /// never sees it. Before this check the loop treated such a response as neither success nor failure and ran
+        /// forever, holding the credential refresh lock for the whole time when the refresh was a background one.
+        /// </summary>
+        private static void ThrowIfNoCredentialsInResponse(SecurityCredentials credentials)
+        {
+            if (credentials == null)
+            {
+                throw new AmazonServiceException(string.Format(CultureInfo.InvariantCulture,
+                    "Unable to retrieve credentials. The container credentials endpoint returned a successful response " +
+                    "that contained no credentials, on each of the {0} attempts.", MaxRetries));
+            }
         }
 
         /// <summary>
