@@ -4,6 +4,6 @@
       "Fix service-specific endpoint environment variable and shared config key lookups under cultures such as tr-TR and az-Latn-AZ by using culture-invariant casing. (https://github.com/aws/aws-sdk-net/issues/4607)"
     ],
     "type": "patch",
-    "updateMinimum": false
+    "updateMinimum": true
   }
 }
