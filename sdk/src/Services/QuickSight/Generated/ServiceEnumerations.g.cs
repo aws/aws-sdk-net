@@ -12943,6 +12943,11 @@ namespace Amazon.QuickSight
         public static readonly ServiceType GLUE_DATA_CATALOG = new ServiceType("GLUE_DATA_CATALOG");
 
         /// <summary>
+        /// Constant KIRO for ServiceType
+        /// </summary>
+        public static readonly ServiceType KIRO = new ServiceType("KIRO");
+
+        /// <summary>
         /// Constant QBUSINESS for ServiceType
         /// </summary>
         public static readonly ServiceType QBUSINESS = new ServiceType("QBUSINESS");
