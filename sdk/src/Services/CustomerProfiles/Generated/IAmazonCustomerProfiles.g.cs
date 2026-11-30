@@ -233,6 +233,87 @@ namespace Amazon.CustomerProfiles
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns intents for a profile. Predictive Intent analyzes the recent web clickstream
+        /// activity of the profile to generate the requested intents. The profile is identified
+        /// using a search key, which consists of a <c>KeyName</c> and a <c>KeyValues</c> list.
+        /// 
+        ///  
+        /// <para>
+        /// The search key must match exactly one profile. If no profile matches the search key,
+        /// the operation returns a <c>ResourceNotFoundException</c>. If more than one profile
+        /// matches the search key, the operation returns a <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The operation supports partial success. Intents that can't be generated, for example
+        /// because the intent type isn't enabled in the intent definition or the profile doesn't
+        /// have enough recent activity, are returned in <c>Errors</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetIntentForProfile service method.</param>
+        /// <returns>The response from the BatchGetIntentForProfile service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetIntentForProfile">REST API Reference for BatchGetIntentForProfile Operation</seealso>
+        BatchGetIntentForProfileResponse BatchGetIntentForProfile(BatchGetIntentForProfileRequest request);
+#endif
+
+        /// <summary>
+        /// Returns intents for a profile. Predictive Intent analyzes the recent web clickstream
+        /// activity of the profile to generate the requested intents. The profile is identified
+        /// using a search key, which consists of a <c>KeyName</c> and a <c>KeyValues</c> list.
+        /// 
+        ///  
+        /// <para>
+        /// The search key must match exactly one profile. If no profile matches the search key,
+        /// the operation returns a <c>ResourceNotFoundException</c>. If more than one profile
+        /// matches the search key, the operation returns a <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The operation supports partial success. Intents that can't be generated, for example
+        /// because the intent type isn't enabled in the intent definition or the profile doesn't
+        /// have enough recent activity, are returned in <c>Errors</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetIntentForProfile service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetIntentForProfile service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetIntentForProfile">REST API Reference for BatchGetIntentForProfile Operation</seealso>
+        Task<BatchGetIntentForProfileResponse> BatchGetIntentForProfileAsync(BatchGetIntentForProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Get a batch of profiles.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the BatchGetProfile service method.</param>
@@ -1592,6 +1673,57 @@ namespace Amazon.CustomerProfiles
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes the intent definition for an intent domain in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteIntentDefinition service method.</param>
+        /// <returns>The response from the DeleteIntentDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteIntentDefinition">REST API Reference for DeleteIntentDefinition Operation</seealso>
+        DeleteIntentDefinitionResponse DeleteIntentDefinition(DeleteIntentDefinitionRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes the intent definition for an intent domain in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteIntentDefinition service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteIntentDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteIntentDefinition">REST API Reference for DeleteIntentDefinition Operation</seealso>
+        Task<DeleteIntentDefinitionResponse> DeleteIntentDefinitionAsync(DeleteIntentDefinitionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes the standard customer profile and all data pertaining to the profile.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteProfile service method.</param>
@@ -2777,6 +2909,57 @@ namespace Amazon.CustomerProfiles
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntegration">REST API Reference for GetIntegration Operation</seealso>
         Task<GetIntegrationResponse> GetIntegrationAsync(GetIntegrationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the intent definition for an intent domain in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetIntentDefinition service method.</param>
+        /// <returns>The response from the GetIntentDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntentDefinition">REST API Reference for GetIntentDefinition Operation</seealso>
+        GetIntentDefinitionResponse GetIntentDefinition(GetIntentDefinitionRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the intent definition for an intent domain in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetIntentDefinition service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetIntentDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntentDefinition">REST API Reference for GetIntentDefinition Operation</seealso>
+        Task<GetIntentDefinitionResponse> GetIntentDefinitionAsync(GetIntentDefinitionRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4512,6 +4695,53 @@ namespace Amazon.CustomerProfiles
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the Predictive Intent types that you can enable in an intent definition, grouped
+        /// by intent domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListIntentTypes service method.</param>
+        /// <returns>The response from the ListIntentTypes service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntentTypes">REST API Reference for ListIntentTypes Operation</seealso>
+        ListIntentTypesResponse ListIntentTypes(ListIntentTypesRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the Predictive Intent types that you can enable in an intent definition, grouped
+        /// by intent domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListIntentTypes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListIntentTypes service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntentTypes">REST API Reference for ListIntentTypes Operation</seealso>
+        Task<ListIntentTypesResponse> ListIntentTypesAsync(ListIntentTypesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// The ListObjectTypeAttributeValues API provides access to the most recent distinct
         /// values for any specified attribute, making it valuable for real-time data validation
         /// and consistency checks within your object types. This API works across domain, supporting
@@ -5647,6 +5877,75 @@ namespace Amazon.CustomerProfiles
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntegration">REST API Reference for PutIntegration Operation</seealso>
         Task<PutIntegrationResponse> PutIntegrationAsync(PutIntegrationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates or updates the intent definition for an intent domain in a domain. The intent
+        /// definition specifies which Predictive Intent types are enabled. Each request replaces
+        /// the full set of intent configurations, so include every intent type that you want
+        /// to keep.
+        /// 
+        ///  
+        /// <para>
+        /// To add or remove tags on an existing intent definition, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html">TagResource</a>/<a
+        /// href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutIntentDefinition service method.</param>
+        /// <returns>The response from the PutIntentDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntentDefinition">REST API Reference for PutIntentDefinition Operation</seealso>
+        PutIntentDefinitionResponse PutIntentDefinition(PutIntentDefinitionRequest request);
+#endif
+
+        /// <summary>
+        /// Creates or updates the intent definition for an intent domain in a domain. The intent
+        /// definition specifies which Predictive Intent types are enabled. Each request replaces
+        /// the full set of intent configurations, so include every intent type that you want
+        /// to keep.
+        /// 
+        ///  
+        /// <para>
+        /// To add or remove tags on an existing intent definition, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html">TagResource</a>/<a
+        /// href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutIntentDefinition service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutIntentDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntentDefinition">REST API Reference for PutIntentDefinition Operation</seealso>
+        Task<PutIntentDefinitionResponse> PutIntentDefinitionAsync(PutIntentDefinitionRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

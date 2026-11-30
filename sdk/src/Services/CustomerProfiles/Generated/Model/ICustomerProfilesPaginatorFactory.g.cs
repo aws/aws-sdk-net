@@ -63,6 +63,12 @@ namespace Amazon.CustomerProfiles.Model
         IListEventTriggersPaginator ListEventTriggers(ListEventTriggersRequest request);
 
         /// <summary>
+        /// Paginator for ListIntentTypes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListIntentTypesPaginator ListIntentTypes(ListIntentTypesRequest request);
+
+        /// <summary>
         /// Paginator for ListObjectTypeAttributes operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

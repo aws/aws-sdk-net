@@ -73,6 +73,14 @@ namespace Amazon.CustomerProfiles.Model
         }
 
         /// <summary>
+        /// Paginator for ListIntentTypes operation
+        /// </summary>
+        public IListIntentTypesPaginator ListIntentTypes(ListIntentTypesRequest request)
+        {
+            return new ListIntentTypesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListObjectTypeAttributes operation
         /// </summary>
         public IListObjectTypeAttributesPaginator ListObjectTypeAttributes(ListObjectTypeAttributesRequest request)
