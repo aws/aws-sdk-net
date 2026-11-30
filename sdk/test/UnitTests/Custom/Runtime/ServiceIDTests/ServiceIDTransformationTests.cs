@@ -86,7 +86,7 @@ namespace AWSSDK.UnitTests
             }
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("tr-TR")]
         [DataRow("az-Latn-AZ")]
         public void TransformServiceIdIsCultureInvariant(string cultureName)
