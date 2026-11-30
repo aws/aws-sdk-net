@@ -85,5 +85,23 @@ namespace AWSSDK.UnitTests
                 Assert.AreEqual(expectedTransformedServiceId, actualTransformedServiceId);
             }
         }
+
+        [DataTestMethod]
+        [DataRow("tr-TR")]
+        [DataRow("az-Latn-AZ")]
+        public void TransformServiceIdIsCultureInvariant(string cultureName)
+        {
+            var originalCulture = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(cultureName);
+                Assert.AreEqual("AWS_ENDPOINT_URL_KINESIS", TransformServiceId.TransformServiceIdToEnvVariable("Kinesis"));
+                Assert.AreEqual("iot_data_plane", TransformServiceId.TransformServiceIdToConfigVariable("IoT Data Plane"));
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = originalCulture;
+            }
+        }
     }
 }
