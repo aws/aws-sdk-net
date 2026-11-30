@@ -52,6 +52,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("AccessControlConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = AccessControlConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.AccessControlConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("AccountDefaultStatus", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

@@ -153,6 +153,14 @@ namespace Amazon.SageMaker.Model
         }
 
         /// <summary>
+        /// Paginator for ListCandidates operation
+        /// </summary>
+        public IListCandidatesPaginator ListCandidates(ListCandidatesRequest request)
+        {
+            return new ListCandidatesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListCandidatesForAutoMLJob operation
         /// </summary>
         public IListCandidatesForAutoMLJobPaginator ListCandidatesForAutoMLJob(ListCandidatesForAutoMLJobRequest request)
@@ -465,6 +473,14 @@ namespace Amazon.SageMaker.Model
         }
 
         /// <summary>
+        /// Paginator for ListLeaderboards operation
+        /// </summary>
+        public IListLeaderboardsPaginator ListLeaderboards(ListLeaderboardsRequest request)
+        {
+            return new ListLeaderboardsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListLineageGroups operation
         /// </summary>
         public IListLineageGroupsPaginator ListLineageGroups(ListLineageGroupsRequest request)
@@ -534,6 +550,22 @@ namespace Amazon.SageMaker.Model
         public IListModelMetadataPaginator ListModelMetadata(ListModelMetadataRequest request)
         {
             return new ListModelMetadataPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListModelMonitorConfigs operation
+        /// </summary>
+        public IListModelMonitorConfigsPaginator ListModelMonitorConfigs(ListModelMonitorConfigsRequest request)
+        {
+            return new ListModelMonitorConfigsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListModelMonitorExecutions operation
+        /// </summary>
+        public IListModelMonitorExecutionsPaginator ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request)
+        {
+            return new ListModelMonitorExecutionsPaginator(this.client, request);
         }
 
         /// <summary>

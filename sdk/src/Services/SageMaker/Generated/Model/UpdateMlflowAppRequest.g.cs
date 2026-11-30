@@ -35,6 +35,23 @@ namespace Amazon.SageMaker.Model
     public partial class UpdateMlflowAppRequest : AmazonSageMakerRequest
     {
         /// <summary>
+        /// Gets and sets the property AccessControlConfiguration. 
+        /// <para>
+        /// Specifies the fine-grained access control (FGAC) configuration for the MLflow App.
+        /// Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable
+        /// FGAC when you need to control which IAM principals can access specific MLflow resources
+        /// in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable
+        /// FGAC, the app enforces the permissions that you configured before you disabled it.
+        /// </para>
+        /// </summary>
+        public AccessControlConfiguration AccessControlConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AccessControlConfiguration property is set.
+        /// </summary>
+        internal bool IsSetAccessControlConfiguration() => this.AccessControlConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property AccountDefaultStatus. 
         /// <para>
         /// Indicates whether this this MLflow App is the default for the account.

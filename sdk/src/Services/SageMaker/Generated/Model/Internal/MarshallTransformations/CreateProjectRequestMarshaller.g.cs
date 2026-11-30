@@ -70,6 +70,16 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetProjectConfig())
+            {
+                context.Writer.WritePropertyName("ProjectConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ProjectConfigMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ProjectConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetProjectDescription())
             {
                 context.Writer.WritePropertyName("ProjectDescription");

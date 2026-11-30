@@ -308,6 +308,19 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property TracingConfig. 
+        /// <para>
+        /// The configuration for tracing the inference requests that the endpoint receives.
+        /// </para>
+        /// </summary>
+        public TracingConfig TracingConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TracingConfig property is set.
+        /// </summary>
+        internal bool IsSetTracingConfig() => this.TracingConfig != null;
+
+        /// <summary>
         /// Gets and sets the property VpcConfig.
         /// </summary>
         public VpcConfig VpcConfig { get; set; }

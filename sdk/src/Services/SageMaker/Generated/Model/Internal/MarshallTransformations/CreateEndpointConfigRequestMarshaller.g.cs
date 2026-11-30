@@ -185,6 +185,16 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+            if (publicRequest.IsSetTracingConfig())
+            {
+                context.Writer.WritePropertyName("TracingConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = TracingConfigMarshaller.Instance;
+                marshaller.Marshall(publicRequest.TracingConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetVpcConfig())
             {
                 context.Writer.WritePropertyName("VpcConfig");

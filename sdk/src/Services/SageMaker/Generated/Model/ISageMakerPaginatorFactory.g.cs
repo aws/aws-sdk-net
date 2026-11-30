@@ -123,6 +123,12 @@ namespace Amazon.SageMaker.Model
         IListAutoMLJobsPaginator ListAutoMLJobs(ListAutoMLJobsRequest request);
 
         /// <summary>
+        /// Paginator for ListCandidates operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCandidatesPaginator ListCandidates(ListCandidatesRequest request);
+
+        /// <summary>
         /// Paginator for ListCandidatesForAutoMLJob operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -357,6 +363,12 @@ namespace Amazon.SageMaker.Model
         IListLabelingJobsForWorkteamPaginator ListLabelingJobsForWorkteam(ListLabelingJobsForWorkteamRequest request);
 
         /// <summary>
+        /// Paginator for ListLeaderboards operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListLeaderboardsPaginator ListLeaderboards(ListLeaderboardsRequest request);
+
+        /// <summary>
         /// Paginator for ListLineageGroups operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -409,6 +421,18 @@ namespace Amazon.SageMaker.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListModelMetadataPaginator ListModelMetadata(ListModelMetadataRequest request);
+
+        /// <summary>
+        /// Paginator for ListModelMonitorConfigs operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListModelMonitorConfigsPaginator ListModelMonitorConfigs(ListModelMonitorConfigsRequest request);
+
+        /// <summary>
+        /// Paginator for ListModelMonitorExecutions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListModelMonitorExecutionsPaginator ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request);
 
         /// <summary>
         /// Paginator for ListModelPackageGroups operation

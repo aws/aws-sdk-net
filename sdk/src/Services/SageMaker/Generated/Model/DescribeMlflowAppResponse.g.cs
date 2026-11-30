@@ -35,6 +35,20 @@ namespace Amazon.SageMaker.Model
     public partial class DescribeMlflowAppResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property AccessControlConfiguration. 
+        /// <para>
+        /// Contains the fine-grained access control (FGAC) configuration for the MLflow App,
+        /// including whether FGAC is enabled and the ARN of the Platform Admin.
+        /// </para>
+        /// </summary>
+        public AccessControlConfiguration AccessControlConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AccessControlConfiguration property is set.
+        /// </summary>
+        internal bool IsSetAccessControlConfiguration() => this.AccessControlConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property AccountDefaultStatus. 
         /// <para>
         /// Indicates whether this MLflow app is the default for the entire account.

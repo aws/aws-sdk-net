@@ -95,6 +95,11 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("NextToken");
                 context.Writer.WriteStringValue(publicRequest.NextToken);
             }
+            if (publicRequest.IsSetProjectType())
+            {
+                context.Writer.WritePropertyName("ProjectType");
+                context.Writer.WriteStringValue(publicRequest.ProjectType);
+            }
             if (publicRequest.IsSetSortBy())
             {
                 context.Writer.WritePropertyName("SortBy");

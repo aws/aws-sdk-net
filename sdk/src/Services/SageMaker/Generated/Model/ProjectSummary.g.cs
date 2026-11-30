@@ -117,5 +117,18 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the ProjectStatus property is set.
         /// </summary>
         internal bool IsSetProjectStatus() => this.ProjectStatus != null;
+
+        /// <summary>
+        /// Gets and sets the property ProjectType. 
+        /// <para>
+        /// The type of the project.
+        /// </para>
+        /// </summary>
+        public ProjectType ProjectType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ProjectType property is set.
+        /// </summary>
+        internal bool IsSetProjectType() => this.ProjectType != null;
     }
 }

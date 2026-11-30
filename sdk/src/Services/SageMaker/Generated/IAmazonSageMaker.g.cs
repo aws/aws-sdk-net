@@ -100,6 +100,107 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics
+        /// to an existing candidate.
+        /// 
+        ///  
+        /// <para>
+        /// The candidate configuration (<c>CandidateConfig</c>) identifies the candidate. SageMaker
+        /// derives the <c>CandidateId</c> from the configuration, so the same configuration always
+        /// produces the same <c>CandidateId</c> on a leaderboard. The display name and labels
+        /// aren't part of the identity.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a candidate with the same configuration already exists on the leaderboard, <c>AddCandidate</c>
+        /// updates it as follows:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Adds the evaluation metrics in the request to the candidate's existing metrics.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Replaces the candidate's labels if you specify <c>Labels</c>. If you don't specify
+        /// <c>Labels</c>, the existing labels are kept.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Keeps the existing display name. <c>DisplayName</c> takes effect only when the candidate
+        /// is created.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddCandidate service method.</param>
+        /// <returns>The response from the AddCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidate">REST API Reference for AddCandidate Operation</seealso>
+        AddCandidateResponse AddCandidate(AddCandidateRequest request);
+#endif
+
+        /// <summary>
+        /// Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics
+        /// to an existing candidate.
+        /// 
+        ///  
+        /// <para>
+        /// The candidate configuration (<c>CandidateConfig</c>) identifies the candidate. SageMaker
+        /// derives the <c>CandidateId</c> from the configuration, so the same configuration always
+        /// produces the same <c>CandidateId</c> on a leaderboard. The display name and labels
+        /// aren't part of the identity.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a candidate with the same configuration already exists on the leaderboard, <c>AddCandidate</c>
+        /// updates it as follows:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Adds the evaluation metrics in the request to the candidate's existing metrics.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Replaces the candidate's labels if you specify <c>Labels</c>. If you don't specify
+        /// <c>Labels</c>, the existing labels are kept.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Keeps the existing display name. <c>DisplayName</c> takes effect only when the candidate
+        /// is created.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddCandidate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AddCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidate">REST API Reference for AddCandidate Operation</seealso>
+        Task<AddCandidateResponse> AddCandidateAsync(AddCandidateRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Adds an in-cluster inference gateway to a global inference gateway. This operation
         /// is asynchronous: the in-cluster inference gateway starts in the `ADDING` status. To
         /// check its status, call `ListInferenceGateways`. If the in-cluster inference gateway
@@ -3130,6 +3231,18 @@ namespace Amazon.SageMaker
         /// <para>
         /// Transform datasets into the format you need, for example for model customization.
         /// </para>
+        ///  </dd> <dt>GapAnalysis</dt> <dd> 
+        /// <para>
+        /// Run a gap analysis job. Analyze completed model evaluation results against your evaluation
+        /// criteria to find the records that fail and categorize the failures behind model underperformance
+        /// in your domain.
+        /// </para>
+        ///  </dd> <dt>GenAIEvaluation</dt> <dd> 
+        /// <para>
+        /// Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge
+        /// evaluators, or score your own pre-generated responses. Use this category to check
+        /// response quality before you deploy.
+        /// </para>
         ///  </dd> <dt>SyntheticDataGeneration</dt> <dd> 
         /// <para>
         /// Generate synthetic training and testing datasets from your context data and specifications.
@@ -3214,6 +3327,18 @@ namespace Amazon.SageMaker
         ///  </dd> <dt>DataTransformation</dt> <dd> 
         /// <para>
         /// Transform datasets into the format you need, for example for model customization.
+        /// </para>
+        ///  </dd> <dt>GapAnalysis</dt> <dd> 
+        /// <para>
+        /// Run a gap analysis job. Analyze completed model evaluation results against your evaluation
+        /// criteria to find the records that fail and categorize the failures behind model underperformance
+        /// in your domain.
+        /// </para>
+        ///  </dd> <dt>GenAIEvaluation</dt> <dd> 
+        /// <para>
+        /// Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge
+        /// evaluators, or score your own pre-generated responses. Use this category to check
+        /// response quality before you deploy.
         /// </para>
         ///  </dd> <dt>SyntheticDataGeneration</dt> <dd> 
         /// <para>
@@ -3417,6 +3542,67 @@ namespace Amazon.SageMaker
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLabelingJob">REST API Reference for CreateLabelingJob Operation</seealso>
         Task<CreateLabelingJobResponse> CreateLabelingJobAsync(CreateLabelingJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the
+        /// evaluation metrics that you add to it with <c>AddCandidate</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The leaderboard name must be unique in your account in the current Region. If a leaderboard
+        /// with the same name already exists, <c>CreateLeaderboard</c> returns a <c>ResourceAlreadyExists</c>
+        /// error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLeaderboard service method.</param>
+        /// <returns>The response from the CreateLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceAlreadyExistsException">
+        /// The resource that you are trying to create already exists. Use a different resource
+        /// name, or delete the existing resource before retrying.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboard">REST API Reference for CreateLeaderboard Operation</seealso>
+        CreateLeaderboardResponse CreateLeaderboard(CreateLeaderboardRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the
+        /// evaluation metrics that you add to it with <c>AddCandidate</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The leaderboard name must be unique in your account in the current Region. If a leaderboard
+        /// with the same name already exists, <c>CreateLeaderboard</c> returns a <c>ResourceAlreadyExists</c>
+        /// error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLeaderboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceAlreadyExistsException">
+        /// The resource that you are trying to create already exists. Use a different resource
+        /// name, or delete the existing resource before retrying.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboard">REST API Reference for CreateLeaderboard Operation</seealso>
+        Task<CreateLeaderboardResponse> CreateLeaderboardAsync(CreateLeaderboardRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3732,6 +3918,79 @@ namespace Amazon.SageMaker
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelExplainabilityJobDefinition">REST API Reference for CreateModelExplainabilityJobDefinition Operation</seealso>
         Task<CreateModelExplainabilityJobDefinitionResponse> CreateModelExplainabilityJobDefinitionAsync(CreateModelExplainabilityJobDefinitionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a model monitor configuration.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateModelMonitorConfig service method.</param>
+        /// <returns>The response from the CreateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig">REST API Reference for CreateModelMonitorConfig Operation</seealso>
+        CreateModelMonitorConfigResponse CreateModelMonitorConfig(CreateModelMonitorConfigRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a model monitor configuration.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig">REST API Reference for CreateModelMonitorConfig Operation</seealso>
+        Task<CreateModelMonitorConfigResponse> CreateModelMonitorConfigAsync(CreateModelMonitorConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4592,8 +4851,24 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a machine learning (ML) project that can contain one or more templates that
-        /// set up an ML pipeline from training to deploying an approved model.
+        /// Creates a machine learning (ML) project. You can create the following types of projects:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>CLASSIC</c> - A project that contains one or more templates that set up an ML
+        /// pipeline from training to deploying an approved model. To create a <c>CLASSIC</c>
+        /// project, specify <c>ServiceCatalogProvisioningDetails</c> or <c>TemplateProviders</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>STANDARD</c> - A project that SageMaker sets up with an Amazon Web Services CodeCommit
+        /// repository and a leaderboard. To create a <c>STANDARD</c> project, specify <c>ProjectConfig</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>STANDARD</c> projects are available only in the US East (N. Virginia) and US West
+        /// (Oregon) Regions.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateProject service method.</param>
         /// <returns>The response from the CreateProject service method, as returned by SageMaker.</returns>
@@ -4606,8 +4881,24 @@ namespace Amazon.SageMaker
 #endif
 
         /// <summary>
-        /// Creates a machine learning (ML) project that can contain one or more templates that
-        /// set up an ML pipeline from training to deploying an approved model.
+        /// Creates a machine learning (ML) project. You can create the following types of projects:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>CLASSIC</c> - A project that contains one or more templates that set up an ML
+        /// pipeline from training to deploying an approved model. To create a <c>CLASSIC</c>
+        /// project, specify <c>ServiceCatalogProvisioningDetails</c> or <c>TemplateProviders</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>STANDARD</c> - A project that SageMaker sets up with an Amazon Web Services CodeCommit
+        /// repository and a leaderboard. To create a <c>STANDARD</c> project, specify <c>ProjectConfig</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>STANDARD</c> projects are available only in the US East (N. Virginia) and US West
+        /// (Oregon) Regions.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateProject service method.</param>
         /// <param name="cancellationToken">
@@ -5881,6 +6172,33 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a candidate and all of its evaluation metrics from a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteCandidate service method.</param>
+        /// <returns>The response from the DeleteCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidate">REST API Reference for DeleteCandidate Operation</seealso>
+        DeleteCandidateResponse DeleteCandidate(DeleteCandidateRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a candidate and all of its evaluation metrics from a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteCandidate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidate">REST API Reference for DeleteCandidate Operation</seealso>
+        Task<DeleteCandidateResponse> DeleteCandidateAsync(DeleteCandidateRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Delete a SageMaker HyperPod cluster.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteCluster service method.</param>
@@ -6997,6 +7315,55 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a leaderboard and its tags.
+        /// 
+        ///  
+        /// <para>
+        /// You can't delete a leaderboard that has candidates. Delete its candidates first with
+        /// <c>DeleteCandidate</c>. If the leaderboard still has candidates, <c>DeleteLeaderboard</c>
+        /// returns a <c>ConflictException</c> error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLeaderboard service method.</param>
+        /// <returns>The response from the DeleteLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboard">REST API Reference for DeleteLeaderboard Operation</seealso>
+        DeleteLeaderboardResponse DeleteLeaderboard(DeleteLeaderboardRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a leaderboard and its tags.
+        /// 
+        ///  
+        /// <para>
+        /// You can't delete a leaderboard that has candidates. Delete its candidates first with
+        /// <c>DeleteCandidate</c>. If the leaderboard still has candidates, <c>DeleteLeaderboard</c>
+        /// returns a <c>ConflictException</c> error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLeaderboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboard">REST API Reference for DeleteLeaderboard Operation</seealso>
+        Task<DeleteLeaderboardResponse> DeleteLeaderboardAsync(DeleteLeaderboardRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes an MLflow App.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteMlflowApp service method.</param>
@@ -7166,6 +7533,61 @@ namespace Amazon.SageMaker
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelExplainabilityJobDefinition">REST API Reference for DeleteModelExplainabilityJobDefinition Operation</seealso>
         Task<DeleteModelExplainabilityJobDefinitionResponse> DeleteModelExplainabilityJobDefinitionAsync(DeleteModelExplainabilityJobDefinitionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a model monitor configuration. You identify the configuration by its name
+        /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
+        /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
+        /// completes. The response is empty.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteModelMonitorConfig service method.</param>
+        /// <returns>The response from the DeleteModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig">REST API Reference for DeleteModelMonitorConfig Operation</seealso>
+        DeleteModelMonitorConfigResponse DeleteModelMonitorConfig(DeleteModelMonitorConfigRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a model monitor configuration. You identify the configuration by its name
+        /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
+        /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
+        /// completes. The response is empty.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig">REST API Reference for DeleteModelMonitorConfig Operation</seealso>
+        Task<DeleteModelMonitorConfigResponse> DeleteModelMonitorConfigAsync(DeleteModelMonitorConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -10688,6 +11110,35 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about a candidate on a leaderboard, including all of its evaluation
+        /// metrics.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCandidate service method.</param>
+        /// <returns>The response from the GetCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidate">REST API Reference for GetCandidate Operation</seealso>
+        GetCandidateResponse GetCandidate(GetCandidateRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about a candidate on a leaderboard, including all of its evaluation
+        /// metrics.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCandidate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidate">REST API Reference for GetCandidate Operation</seealso>
+        Task<GetCandidateResponse> GetCandidateAsync(GetCandidateRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns the number of instances in use from a SageMaker Capacity Reservation, for
         /// each account that uses them.
         /// 
@@ -10779,6 +11230,33 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLeaderboard service method.</param>
+        /// <returns>The response from the GetLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboard">REST API Reference for GetLeaderboard Operation</seealso>
+        GetLeaderboardResponse GetLeaderboard(GetLeaderboardRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLeaderboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboard">REST API Reference for GetLeaderboard Operation</seealso>
+        Task<GetLeaderboardResponse> GetLeaderboardAsync(GetLeaderboardRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// The resource policy for the lineage group.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetLineageGroupPolicy service method.</param>
@@ -10803,6 +11281,94 @@ namespace Amazon.SageMaker
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLineageGroupPolicy">REST API Reference for GetLineageGroupPolicy Operation</seealso>
         Task<GetLineageGroupPolicyResponse> GetLineageGroupPolicyAsync(GetLineageGroupPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about a model monitor configuration. You identify the configuration
+        /// by its name or Amazon Resource Name (ARN).
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorConfig service method.</param>
+        /// <returns>The response from the GetModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig">REST API Reference for GetModelMonitorConfig Operation</seealso>
+        GetModelMonitorConfigResponse GetModelMonitorConfig(GetModelMonitorConfigRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about a model monitor configuration. You identify the configuration
+        /// by its name or Amazon Resource Name (ARN).
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig">REST API Reference for GetModelMonitorConfig Operation</seealso>
+        Task<GetModelMonitorConfigResponse> GetModelMonitorConfigAsync(GetModelMonitorConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about one execution of a model monitor configuration. You identify
+        /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
+        /// time that the execution was scheduled to run.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorExecution service method.</param>
+        /// <returns>The response from the GetModelMonitorExecution service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution">REST API Reference for GetModelMonitorExecution Operation</seealso>
+        GetModelMonitorExecutionResponse GetModelMonitorExecution(GetModelMonitorExecutionRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about one execution of a model monitor configuration. You identify
+        /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
+        /// time that the execution was scheduled to run.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorExecution service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetModelMonitorExecution service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution">REST API Reference for GetModelMonitorExecution Operation</seealso>
+        Task<GetModelMonitorExecutionResponse> GetModelMonitorExecutionAsync(GetModelMonitorExecutionRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -11213,6 +11779,59 @@ namespace Amazon.SageMaker
         /// <returns>The response from the ListAutoMLJobs service method, as returned by SageMaker.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListAutoMLJobs">REST API Reference for ListAutoMLJobs Operation</seealso>
         Task<ListAutoMLJobsResponse> ListAutoMLJobsAsync(ListAutoMLJobsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the candidates on a leaderboard. You can filter the candidates by dataset or
+        /// by evaluation criteria, and sort them by creation time or by a metric.
+        /// 
+        ///  
+        /// <para>
+        /// For each evaluation criterion, <c>ListCandidates</c> returns the metrics from the
+        /// candidate's most recent evaluation run. To get all of a candidate's evaluation metrics,
+        /// use <c>GetCandidate</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changes that you make with <c>AddCandidate</c> or <c>DeleteCandidate</c> can take
+        /// a short time to appear in <c>ListCandidates</c> results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCandidates service method.</param>
+        /// <returns>The response from the ListCandidates service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidates">REST API Reference for ListCandidates Operation</seealso>
+        ListCandidatesResponse ListCandidates(ListCandidatesRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the candidates on a leaderboard. You can filter the candidates by dataset or
+        /// by evaluation criteria, and sort them by creation time or by a metric.
+        /// 
+        ///  
+        /// <para>
+        /// For each evaluation criterion, <c>ListCandidates</c> returns the metrics from the
+        /// candidate's most recent evaluation run. To get all of a candidate's evaluation metrics,
+        /// use <c>GetCandidate</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changes that you make with <c>AddCandidate</c> or <c>DeleteCandidate</c> can take
+        /// a short time to appear in <c>ListCandidates</c> results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCandidates service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCandidates service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidates">REST API Reference for ListCandidates Operation</seealso>
+        Task<ListCandidatesResponse> ListCandidatesAsync(ListCandidatesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -12324,6 +12943,27 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the leaderboards in the caller's account and Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListLeaderboards service method.</param>
+        /// <returns>The response from the ListLeaderboards service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards">REST API Reference for ListLeaderboards Operation</seealso>
+        ListLeaderboardsResponse ListLeaderboards(ListLeaderboardsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the leaderboards in the caller's account and Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListLeaderboards service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListLeaderboards service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards">REST API Reference for ListLeaderboards Operation</seealso>
+        Task<ListLeaderboardsResponse> ListLeaderboardsAsync(ListLeaderboardsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// A list of lineage groups shared with your Amazon Web Services account. For more information,
         /// see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/xaccount-lineage-tracking.html">
         /// Cross-Account Lineage Tracking </a> in the <i>Amazon SageMaker Developer Guide</i>.
@@ -12522,6 +13162,86 @@ namespace Amazon.SageMaker
         /// <returns>The response from the ListModelMetadata service method, as returned by SageMaker.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMetadata">REST API Reference for ListModelMetadata Operation</seealso>
         Task<ListModelMetadataResponse> ListModelMetadataAsync(ListModelMetadataRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the model monitor configurations that are attached to a single target, a SageMaker
+        /// AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations
+        /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
+        /// target can have more than one configuration, so the response includes every configuration
+        /// that is attached to the target that you specify.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorConfigs service method.</param>
+        /// <returns>The response from the ListModelMonitorConfigs service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs">REST API Reference for ListModelMonitorConfigs Operation</seealso>
+        ListModelMonitorConfigsResponse ListModelMonitorConfigs(ListModelMonitorConfigsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the model monitor configurations that are attached to a single target, a SageMaker
+        /// AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations
+        /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
+        /// target can have more than one configuration, so the response includes every configuration
+        /// that is attached to the target that you specify.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorConfigs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListModelMonitorConfigs service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs">REST API Reference for ListModelMonitorConfigs Operation</seealso>
+        Task<ListModelMonitorConfigsResponse> ListModelMonitorConfigsAsync(ListModelMonitorConfigsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
+        /// To get the next page, use <c>NextToken</c>.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorExecutions service method.</param>
+        /// <returns>The response from the ListModelMonitorExecutions service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions">REST API Reference for ListModelMonitorExecutions Operation</seealso>
+        ListModelMonitorExecutionsResponse ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
+        /// To get the next page, use <c>NextToken</c>.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorExecutions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListModelMonitorExecutions service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions">REST API Reference for ListModelMonitorExecutions Operation</seealso>
+        Task<ListModelMonitorExecutionsResponse> ListModelMonitorExecutionsAsync(ListModelMonitorExecutionsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -16561,6 +17281,69 @@ namespace Amazon.SageMaker
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelCard">REST API Reference for UpdateModelCard Operation</seealso>
         Task<UpdateModelCardResponse> UpdateModelCardAsync(UpdateModelCardRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates a model monitor configuration. Parameters that you don't specify keep their
+        /// current values. If another request modifies the configuration at the same time, you
+        /// get a <c>ConflictException</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateModelMonitorConfig service method.</param>
+        /// <returns>The response from the UpdateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig">REST API Reference for UpdateModelMonitorConfig Operation</seealso>
+        UpdateModelMonitorConfigResponse UpdateModelMonitorConfig(UpdateModelMonitorConfigRequest request);
+#endif
+
+        /// <summary>
+        /// Updates a model monitor configuration. Parameters that you don't specify keep their
+        /// current values. If another request modifies the configuration at the same time, you
+        /// get a <c>ConflictException</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig">REST API Reference for UpdateModelMonitorConfig Operation</seealso>
+        Task<UpdateModelMonitorConfigResponse> UpdateModelMonitorConfigAsync(UpdateModelMonitorConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

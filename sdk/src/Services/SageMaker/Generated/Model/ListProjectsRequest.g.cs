@@ -106,6 +106,20 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetNextToken() => this.NextToken != null;
 
         /// <summary>
+        /// Gets and sets the property ProjectType. 
+        /// <para>
+        /// A filter that returns only projects of the specified type. A <c>CLASSIC</c> filter
+        /// also returns projects that have no project type.
+        /// </para>
+        /// </summary>
+        public ProjectType ProjectType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ProjectType property is set.
+        /// </summary>
+        internal bool IsSetProjectType() => this.ProjectType != null;
+
+        /// <summary>
         /// Gets and sets the property SortBy. 
         /// <para>
         /// The field by which to sort results. The default is <c>CreationTime</c>.

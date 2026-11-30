@@ -43,9 +43,15 @@ namespace Amazon.SageMaker.Model
     /// <para> Evaluate the quality of a generated or bring-your-own dataset using quality
     /// metrics or your own specification. </para> </dd> <dt>DataTransformation</dt> <dd>
     /// <para> Transform datasets into the format you need, for example for model customization.
-    /// </para> </dd> <dt>SyntheticDataGeneration</dt> <dd> <para> Generate synthetic training
-    /// and testing datasets from your context data and specifications. </para> </dd> </dl>
-    /// <para> Before creating a job, call <c>ListJobSchemaVersions</c> and <c>DescribeJobSchemaVersion</c>
+    /// </para> </dd> <dt>GapAnalysis</dt> <dd> <para> Run a gap analysis job. Analyze completed
+    /// model evaluation results against your evaluation criteria to find the records that
+    /// fail and categorize the failures behind model underperformance in your domain. </para>
+    /// </dd> <dt>GenAIEvaluation</dt> <dd> <para> Evaluate models against evaluation criteria,
+    /// such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated
+    /// responses. Use this category to check response quality before you deploy. </para>
+    /// </dd> <dt>SyntheticDataGeneration</dt> <dd> <para> Generate synthetic training and
+    /// testing datasets from your context data and specifications. </para> </dd> </dl> <para>
+    /// Before creating a job, call <c>ListJobSchemaVersions</c> and <c>DescribeJobSchemaVersion</c>
     /// to retrieve the configuration schema for your job category. The <c>JobConfigDocument</c>
     /// must conform to the schema specified by <c>JobConfigSchemaVersion</c>. </para> <para>
     /// The following operations are related to <c>CreateJob</c>: </para> <ul> <li> <para>
