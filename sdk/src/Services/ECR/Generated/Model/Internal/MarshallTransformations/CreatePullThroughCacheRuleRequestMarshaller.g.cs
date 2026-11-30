@@ -105,6 +105,11 @@ namespace Amazon.ECR.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("upstreamRepositoryPrefix");
                 context.Writer.WriteStringValue(publicRequest.UpstreamRepositoryPrefix);
             }
+            if (publicRequest.IsSetUpstreamRoleArn())
+            {
+                context.Writer.WritePropertyName("upstreamRoleArn");
+                context.Writer.WriteStringValue(publicRequest.UpstreamRoleArn);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

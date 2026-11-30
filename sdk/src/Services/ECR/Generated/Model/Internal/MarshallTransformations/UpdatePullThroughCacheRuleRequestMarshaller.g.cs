@@ -90,6 +90,11 @@ namespace Amazon.ECR.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("registryId");
                 context.Writer.WriteStringValue(publicRequest.RegistryId);
             }
+            if (publicRequest.IsSetUpstreamRoleArn())
+            {
+                context.Writer.WritePropertyName("upstreamRoleArn");
+                context.Writer.WriteStringValue(publicRequest.UpstreamRoleArn);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

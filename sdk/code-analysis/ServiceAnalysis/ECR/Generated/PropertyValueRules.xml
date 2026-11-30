@@ -90,6 +90,11 @@
     <pattern>^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECR.Model.CreatePullThroughCacheRuleRequest.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECR.Model.CreatePullThroughCacheRuleResponse.CredentialArn</property>
     <min>50</min>
     <max>612</max>
@@ -115,6 +120,11 @@
     <min>2</min>
     <max>30</max>
     <pattern>^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECR.Model.CreatePullThroughCacheRuleResponse.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECR.Model.CreateRepositoryRequest.RegistryId</property>
@@ -217,6 +227,11 @@
     <min>2</min>
     <max>30</max>
     <pattern>^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECR.Model.DeletePullThroughCacheRuleResponse.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECR.Model.DeleteRegistryPolicyResponse.PolicyText</property>
@@ -888,6 +903,11 @@
     <pattern>^[0-9]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECR.Model.UpdatePullThroughCacheRuleRequest.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECR.Model.UpdatePullThroughCacheRuleResponse.CredentialArn</property>
     <min>50</min>
     <max>612</max>
@@ -913,6 +933,11 @@
     <min>2</min>
     <max>30</max>
     <pattern>^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECR.Model.UpdatePullThroughCacheRuleResponse.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECR.Model.UpdateRepositoryCreationTemplateRequest.CustomRoleArn</property>
@@ -1025,6 +1050,11 @@
     <min>2</min>
     <max>30</max>
     <pattern>^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECR.Model.ValidatePullThroughCacheRuleResponse.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECR.Model.Attribute.Key</property>
@@ -1187,6 +1217,11 @@
     <min>2</min>
     <max>30</max>
     <pattern>^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECR.Model.PullThroughCacheRule.UpstreamRoleArn</property>
+    <min>0</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECR.Model.ReplicationBackfillProgress.CompletedReplicationCount</property>
