@@ -84,8 +84,8 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// <summary>
         /// Gets and sets the property S3BucketOwner. 
         /// <para>
-        /// The AWS account ID that must own the bucket. If you omit it, the bucket must be owned
-        /// by the account that owns the AgentCore Runtime.
+        /// The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket
+        /// must be owned by the account that owns the AgentCore Runtime.
         /// </para>
         /// </summary>
         public string S3BucketOwner { get; set; }
@@ -98,8 +98,8 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// <summary>
         /// Gets and sets the property S3BucketRegion. 
         /// <para>
-        /// The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region
-        /// as the AgentCore Runtime.
+        /// The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be
+        /// in the same Region as the AgentCore Runtime.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 32)]

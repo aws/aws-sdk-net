@@ -63,9 +63,9 @@ namespace Amazon.BedrockAgentCoreControl.Model
         ///  
         /// <para>
         /// For an <c>AwsBilling</c> payment connector, omit this parameter or specify an empty
-        /// list. The service uses the AWS Marketplace service-linked role in your account, which
-        /// must exist before you create the connector, and you must have permission to call <c>iam:GetRole</c>
-        /// on it.
+        /// list. The service uses the Amazon Web Services Marketplace service-linked role in
+        /// your account, which must exist before you create the connector, and you must have
+        /// permission to call <c>iam:GetRole</c> on it.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

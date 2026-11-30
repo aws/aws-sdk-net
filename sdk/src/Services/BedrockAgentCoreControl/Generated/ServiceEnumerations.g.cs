@@ -262,6 +262,47 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type AgentRuntimeArchitecture.
+    /// </summary>
+    public class AgentRuntimeArchitecture : ConstantClass
+    {
+        /// <summary>
+        /// Constant ARM64 for AgentRuntimeArchitecture
+        /// </summary>
+        public static readonly AgentRuntimeArchitecture ARM64 = new AgentRuntimeArchitecture("ARM64");
+
+        /// <summary>
+        /// Constant X86_64 for AgentRuntimeArchitecture
+        /// </summary>
+        public static readonly AgentRuntimeArchitecture X86_64 = new AgentRuntimeArchitecture("X86_64");
+
+        /// <summary>
+        /// Constructs a custom AgentRuntimeArchitecture for a value not among the defined constants.
+        /// </summary>
+        public AgentRuntimeArchitecture(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgentRuntimeArchitecture FindValue(string value)
+        {
+            return FindValue<AgentRuntimeArchitecture>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgentRuntimeArchitecture(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AgentRuntimeEndpointStatus.
     /// </summary>
     public class AgentRuntimeEndpointStatus : ConstantClass
@@ -388,6 +429,88 @@ namespace Amazon.BedrockAgentCoreControl
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator AgentRuntimeStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AmazonPayEnvironmentType.
+    /// </summary>
+    public class AmazonPayEnvironmentType : ConstantClass
+    {
+        /// <summary>
+        /// Constant LIVE for AmazonPayEnvironmentType
+        /// </summary>
+        public static readonly AmazonPayEnvironmentType LIVE = new AmazonPayEnvironmentType("LIVE");
+
+        /// <summary>
+        /// Constant SANDBOX for AmazonPayEnvironmentType
+        /// </summary>
+        public static readonly AmazonPayEnvironmentType SANDBOX = new AmazonPayEnvironmentType("SANDBOX");
+
+        /// <summary>
+        /// Constructs a custom AmazonPayEnvironmentType for a value not among the defined constants.
+        /// </summary>
+        public AmazonPayEnvironmentType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AmazonPayEnvironmentType FindValue(string value)
+        {
+            return FindValue<AmazonPayEnvironmentType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AmazonPayEnvironmentType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AmazonPayRegionType.
+    /// </summary>
+    public class AmazonPayRegionType : ConstantClass
+    {
+        /// <summary>
+        /// Constant EU for AmazonPayRegionType
+        /// </summary>
+        public static readonly AmazonPayRegionType EU = new AmazonPayRegionType("EU");
+
+        /// <summary>
+        /// Constant NA for AmazonPayRegionType
+        /// </summary>
+        public static readonly AmazonPayRegionType NA = new AmazonPayRegionType("NA");
+
+        /// <summary>
+        /// Constructs a custom AmazonPayRegionType for a value not among the defined constants.
+        /// </summary>
+        public AmazonPayRegionType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AmazonPayRegionType FindValue(string value)
+        {
+            return FindValue<AmazonPayRegionType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AmazonPayRegionType(string value)
         {
             return FindValue(value);
         }
@@ -4134,6 +4257,47 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type PayPalEnvironmentType.
+    /// </summary>
+    public class PayPalEnvironmentType : ConstantClass
+    {
+        /// <summary>
+        /// Constant LIVE for PayPalEnvironmentType
+        /// </summary>
+        public static readonly PayPalEnvironmentType LIVE = new PayPalEnvironmentType("LIVE");
+
+        /// <summary>
+        /// Constant SANDBOX for PayPalEnvironmentType
+        /// </summary>
+        public static readonly PayPalEnvironmentType SANDBOX = new PayPalEnvironmentType("SANDBOX");
+
+        /// <summary>
+        /// Constructs a custom PayPalEnvironmentType for a value not among the defined constants.
+        /// </summary>
+        public PayPalEnvironmentType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PayPalEnvironmentType FindValue(string value)
+        {
+            return FindValue<PayPalEnvironmentType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PayPalEnvironmentType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PaymentConnectorProvisionMode.
     /// </summary>
     public class PaymentConnectorProvisionMode : ConstantClass
@@ -4271,6 +4435,11 @@ namespace Amazon.BedrockAgentCoreControl
     public class PaymentConnectorType : ConstantClass
     {
         /// <summary>
+        /// Constant AmazonPay for PaymentConnectorType
+        /// </summary>
+        public static readonly PaymentConnectorType AmazonPay = new PaymentConnectorType("AmazonPay");
+
+        /// <summary>
         /// Constant AwsBilling for PaymentConnectorType
         /// </summary>
         public static readonly PaymentConnectorType AwsBilling = new PaymentConnectorType("AwsBilling");
@@ -4279,6 +4448,16 @@ namespace Amazon.BedrockAgentCoreControl
         /// Constant CoinbaseCDP for PaymentConnectorType
         /// </summary>
         public static readonly PaymentConnectorType CoinbaseCDP = new PaymentConnectorType("CoinbaseCDP");
+
+        /// <summary>
+        /// Constant PayPal for PaymentConnectorType
+        /// </summary>
+        public static readonly PaymentConnectorType PayPal = new PaymentConnectorType("PayPal");
+
+        /// <summary>
+        /// Constant Stripe for PaymentConnectorType
+        /// </summary>
+        public static readonly PaymentConnectorType Stripe = new PaymentConnectorType("Stripe");
 
         /// <summary>
         /// Constant StripePrivy for PaymentConnectorType
@@ -4317,9 +4496,24 @@ namespace Amazon.BedrockAgentCoreControl
     public class PaymentCredentialProviderVendorType : ConstantClass
     {
         /// <summary>
+        /// Constant AmazonPay for PaymentCredentialProviderVendorType
+        /// </summary>
+        public static readonly PaymentCredentialProviderVendorType AmazonPay = new PaymentCredentialProviderVendorType("AmazonPay");
+
+        /// <summary>
         /// Constant CoinbaseCDP for PaymentCredentialProviderVendorType
         /// </summary>
         public static readonly PaymentCredentialProviderVendorType CoinbaseCDP = new PaymentCredentialProviderVendorType("CoinbaseCDP");
+
+        /// <summary>
+        /// Constant PayPal for PaymentCredentialProviderVendorType
+        /// </summary>
+        public static readonly PaymentCredentialProviderVendorType PayPal = new PaymentCredentialProviderVendorType("PayPal");
+
+        /// <summary>
+        /// Constant Stripe for PaymentCredentialProviderVendorType
+        /// </summary>
+        public static readonly PaymentCredentialProviderVendorType Stripe = new PaymentCredentialProviderVendorType("Stripe");
 
         /// <summary>
         /// Constant StripePrivy for PaymentCredentialProviderVendorType

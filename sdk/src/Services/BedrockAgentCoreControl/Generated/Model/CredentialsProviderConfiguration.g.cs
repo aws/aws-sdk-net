@@ -31,17 +31,27 @@ namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
     /// The configuration for a payment connector. Specifies the payment provider type and
-    /// either its associated credential provider or, for an AWS Billing payment connector,
-    /// its billing configuration.
+    /// either its associated credential provider or, for an Amazon Web Services Billing payment
+    /// connector, its billing configuration.
     /// </summary>
     public partial class CredentialsProviderConfiguration
     {
         /// <summary>
+        /// Gets and sets the property AmazonPay.
+        /// </summary>
+        public PaymentCredentialProviderConfiguration AmazonPay { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AmazonPay property is set.
+        /// </summary>
+        internal bool IsSetAmazonPay() => this.AmazonPay != null;
+
+        /// <summary>
         /// Gets and sets the property AwsBilling. 
         /// <para>
-        /// The configuration for an AWS Billing payment connector. The service sets this configuration
-        /// when it creates the connector and returns it in responses. Don't specify it when you
-        /// create an AWS Billing payment connector.
+        /// The configuration for an Amazon Web Services Billing payment connector. The service
+        /// sets this configuration when it creates the connector and returns it in responses.
+        /// Don't specify it when you create an Amazon Web Services Billing payment connector.
         /// </para>
         /// </summary>
         public AwsBillingConnectorConfiguration AwsBilling { get; set; }
@@ -63,6 +73,26 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the CoinbaseCDP property is set.
         /// </summary>
         internal bool IsSetCoinbaseCDP() => this.CoinbaseCDP != null;
+
+        /// <summary>
+        /// Gets and sets the property PayPal.
+        /// </summary>
+        public PaymentCredentialProviderConfiguration PayPal { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PayPal property is set.
+        /// </summary>
+        internal bool IsSetPayPal() => this.PayPal != null;
+
+        /// <summary>
+        /// Gets and sets the property Stripe.
+        /// </summary>
+        public PaymentCredentialProviderConfiguration Stripe { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Stripe property is set.
+        /// </summary>
+        internal bool IsSetStripe() => this.Stripe != null;
 
         /// <summary>
         /// Gets and sets the property StripePrivy. 

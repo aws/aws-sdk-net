@@ -30,17 +30,19 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// The configuration for an AWS Billing payment connector. Payments made through an AWS
-    /// Billing payment connector are charged to the AWS account that owns the payment manager,
-    /// and appear on that account's AWS bill as AWS Marketplace charges.
+    /// The configuration for an Amazon Web Services Billing payment connector. Payments made
+    /// through an Amazon Web Services Billing payment connector are charged to the Amazon
+    /// Web Services account that owns the payment manager, and appear on that account's Amazon
+    /// Web Services bill as Amazon Web Services Marketplace charges.
     /// </summary>
     public partial class AwsBillingConnectorConfiguration
     {
         /// <summary>
         /// Gets and sets the property IamRoleArn. 
         /// <para>
-        /// The Amazon Resource Name (ARN) of the AWS Marketplace service-linked role in the account
-        /// that owns the payment manager. The service sets this value when it creates the connector.
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked
+        /// role in the account that owns the payment manager. The service sets this value when
+        /// it creates the connector.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]

@@ -36,6 +36,17 @@ namespace Amazon.BedrockAgentCoreControl.Model
     public partial class PaymentProviderConfigurationInput
     {
         /// <summary>
+        /// Gets and sets the property AmazonPayConfiguration. Configuration for an Amazon Pay
+        /// payment credential provider.
+        /// </summary>
+        public AmazonPayConfigurationInput AmazonPayConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AmazonPayConfiguration property is set.
+        /// </summary>
+        internal bool IsSetAmazonPayConfiguration() => this.AmazonPayConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property CoinbaseCdpConfiguration. 
         /// <para>
         /// The Coinbase CDP configuration.
@@ -47,6 +58,28 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the CoinbaseCdpConfiguration property is set.
         /// </summary>
         internal bool IsSetCoinbaseCdpConfiguration() => this.CoinbaseCdpConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property PayPalConfiguration. Configuration for a PayPal payment
+        /// credential provider.
+        /// </summary>
+        public PayPalConfigurationInput PayPalConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PayPalConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPayPalConfiguration() => this.PayPalConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property StripeConfiguration. Configuration for a Stripe payment
+        /// credential provider.
+        /// </summary>
+        public StripeConfigurationInput StripeConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the StripeConfiguration property is set.
+        /// </summary>
+        internal bool IsSetStripeConfiguration() => this.StripeConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property StripePrivyConfiguration. 

@@ -129,6 +129,21 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("clientToken");
                 context.Writer.WriteStringValue(Guid.NewGuid().ToString());
             }
+            if (publicRequest.IsSetCpuConfigurations())
+            {
+                context.Writer.WritePropertyName("cpuConfigurations");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestCpuConfigurationsListValue in publicRequest.CpuConfigurations)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = CpuConfigurationMarshaller.Instance;
+                    marshaller.Marshall(publicRequestCpuConfigurationsListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
             if (publicRequest.IsSetDescription())
             {
                 context.Writer.WritePropertyName("description");

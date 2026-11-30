@@ -45,6 +45,17 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAmazonPayConfiguration())
+            {
+                context.Writer.WritePropertyName("amazonPayConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AmazonPayConfigurationInputMarshaller.Instance;
+                marshaller.Marshall(requestObject.AmazonPayConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetCoinbaseCdpConfiguration())
             {
                 context.Writer.WritePropertyName("coinbaseCdpConfiguration");
@@ -52,6 +63,28 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
 
                 var marshaller = CoinbaseCdpConfigurationInputMarshaller.Instance;
                 marshaller.Marshall(requestObject.CoinbaseCdpConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetPayPalConfiguration())
+            {
+                context.Writer.WritePropertyName("payPalConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PayPalConfigurationInputMarshaller.Instance;
+                marshaller.Marshall(requestObject.PayPalConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetStripeConfiguration())
+            {
+                context.Writer.WritePropertyName("stripeConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = StripeConfigurationInputMarshaller.Instance;
+                marshaller.Marshall(requestObject.StripeConfiguration, context);
 
                 context.Writer.WriteEndObject();
             }
