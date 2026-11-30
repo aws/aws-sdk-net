@@ -70,10 +70,20 @@ namespace Amazon.ECRPublic.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetDescription())
+            {
+                context.Writer.WritePropertyName("description");
+                context.Writer.WriteStringValue(publicRequest.Description);
+            }
             if (publicRequest.IsSetDisplayName())
             {
                 context.Writer.WritePropertyName("displayName");
                 context.Writer.WriteStringValue(publicRequest.DisplayName);
+            }
+            if (publicRequest.IsSetLogoImageBlob())
+            {
+                context.Writer.WritePropertyName("logoImageBlob");
+                StringUtils.WriteBase64StringValue(context.Writer, publicRequest.LogoImageBlob);
             }
 
             writer.WriteEndObject();

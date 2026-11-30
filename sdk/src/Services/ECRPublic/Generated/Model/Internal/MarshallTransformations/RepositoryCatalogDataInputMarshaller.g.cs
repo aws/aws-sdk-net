@@ -62,6 +62,17 @@ namespace Amazon.ECRPublic.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndArray();
             }
 
+            if (requestObject.IsSetCategories())
+            {
+                context.Writer.WritePropertyName("categories");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectCategoriesListValue in requestObject.Categories)
+                {
+                    context.Writer.WriteStringValue(requestObjectCategoriesListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetDescription())
             {
                 context.Writer.WritePropertyName("description");

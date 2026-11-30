@@ -73,6 +73,13 @@ namespace Amazon.ECRPublic.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("repositoryType", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.RepositoryType = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("uploadId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

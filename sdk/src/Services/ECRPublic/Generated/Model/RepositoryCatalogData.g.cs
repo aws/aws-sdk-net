@@ -58,7 +58,7 @@ namespace Amazon.ECRPublic.Model
         ///  <note> 
         /// <para>
         /// Only supported operating system tags appear publicly in the Amazon ECR Public Gallery.
-        /// For more information, see <a>RepositoryCatalogDataInput</a>.
+        /// For more information, see <c>RepositoryCatalogDataInput</c>.
         /// </para>
         ///  </note>
         /// <para />
@@ -75,6 +75,66 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the Architectures property is set.
         /// </summary>
         internal bool IsSetArchitectures() => this.Architectures != null && (this.Architectures.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property ArtifactTypes. 
+        /// <para>
+        /// The types of artifacts that the repository contains, such as <c>IMAGE</c> or <c>HELM</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 2)]
+        public List<string> ArtifactTypes { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the ArtifactTypes property is set.
+        /// </summary>
+        internal bool IsSetArtifactTypes() => this.ArtifactTypes != null && (this.ArtifactTypes.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property Badges. 
+        /// <para>
+        /// The badges that apply to the repository, such as <c>FIPS</c> or <c>SBOM</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 5)]
+        public List<string> Badges { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Badges property is set.
+        /// </summary>
+        internal bool IsSetBadges() => this.Badges != null && (this.Badges.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property Categories. 
+        /// <para>
+        /// The categories that the repository belongs to in the Amazon ECR Public Gallery.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 3)]
+        public List<string> Categories { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Categories property is set.
+        /// </summary>
+        internal bool IsSetCategories() => this.Categories != null && (this.Categories.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property Description. 
@@ -125,7 +185,7 @@ namespace Amazon.ECRPublic.Model
         ///  <note> 
         /// <para>
         /// Only supported operating system tags appear publicly in the Amazon ECR Public Gallery.
-        /// For more information, see <a>RepositoryCatalogDataInput</a>.
+        /// For more information, see <c>RepositoryCatalogDataInput</c>.
         /// </para>
         ///  </note>
         /// <para />

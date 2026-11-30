@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// An object that describes an image that's returned by a <a>DescribeImages</a> operation.
+    /// An object that describes an image that's returned by a <c>DescribeImages</c> operation.
     /// </summary>
     public partial class ImageDetail
     {
@@ -101,7 +101,7 @@ namespace Amazon.ECRPublic.Model
         /// Beginning with Docker version 1.9, the Docker client compresses image layers before
         /// pushing them to a V2 Docker registry. The output of the <c>docker images</c> command
         /// shows the uncompressed image size, so it might return a larger image size than the
-        /// image sizes that are returned by <a>DescribeImages</a>.
+        /// image sizes that are returned by <c>DescribeImages</c>.
         /// </para>
         ///  </note>
         /// </summary>
@@ -111,6 +111,29 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the ImageSizeInBytes property is set.
         /// </summary>
         internal bool IsSetImageSizeInBytes() => this.ImageSizeInBytes.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property ImageStatus. 
+        /// <para>
+        /// The status of the image. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>ACTIVE</c>: The image isn't scheduled for deletion.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>DEPRECATED</c>: The image is scheduled for deletion. Entitled buyers can still
+        /// pull it until it's deleted.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public ImageStatus ImageStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ImageStatus property is set.
+        /// </summary>
+        internal bool IsSetImageStatus() => this.ImageStatus != null;
 
         /// <summary>
         /// Gets and sets the property ImageTags. 
@@ -158,5 +181,47 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the RepositoryName property is set.
         /// </summary>
         internal bool IsSetRepositoryName() => this.RepositoryName != null;
+
+        /// <summary>
+        /// Gets and sets the property RepositoryType. 
+        /// <para>
+        /// The type of the repository.
+        /// </para>
+        /// </summary>
+        public RepositoryType RepositoryType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RepositoryType property is set.
+        /// </summary>
+        internal bool IsSetRepositoryType() => this.RepositoryType != null;
+
+        /// <summary>
+        /// Gets and sets the property ScheduledDeletionAt. 
+        /// <para>
+        /// The date and time that the deprecated image is scheduled for deletion. This is the
+        /// time of the <c>SetImageStatus</c> request plus the deprecation period. Amazon ECR
+        /// deletes the image within 24 hours after this time. Amazon ECR returns this value only
+        /// when the image status is <c>DEPRECATED</c>.
+        /// </para>
+        /// </summary>
+        public DateTime? ScheduledDeletionAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ScheduledDeletionAt property is set.
+        /// </summary>
+        internal bool IsSetScheduledDeletionAt() => this.ScheduledDeletionAt.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property SubjectManifestDigest. 
+        /// <para>
+        /// The digest of the manifest that this image refers to as its subject.
+        /// </para>
+        /// </summary>
+        public string SubjectManifestDigest { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubjectManifestDigest property is set.
+        /// </summary>
+        internal bool IsSetSubjectManifestDigest() => this.SubjectManifestDigest != null;
     }
 }

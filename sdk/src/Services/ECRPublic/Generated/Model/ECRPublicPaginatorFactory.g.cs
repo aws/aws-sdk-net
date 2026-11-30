@@ -33,6 +33,38 @@ namespace Amazon.ECRPublic.Model
         }
 
         /// <summary>
+        /// Paginator for DescribeEntitledImageTags operation
+        /// </summary>
+        public IDescribeEntitledImageTagsPaginator DescribeEntitledImageTags(DescribeEntitledImageTagsRequest request)
+        {
+            return new DescribeEntitledImageTagsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeEntitledImages operation
+        /// </summary>
+        public IDescribeEntitledImagesPaginator DescribeEntitledImages(DescribeEntitledImagesRequest request)
+        {
+            return new DescribeEntitledImagesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeEntitledRepositories operation
+        /// </summary>
+        public IDescribeEntitledRepositoriesPaginator DescribeEntitledRepositories(DescribeEntitledRepositoriesRequest request)
+        {
+            return new DescribeEntitledRepositoriesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeImageScanFindings operation
+        /// </summary>
+        public IDescribeImageScanFindingsPaginator DescribeImageScanFindings(DescribeImageScanFindingsRequest request)
+        {
+            return new DescribeImageScanFindingsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeImageTags operation
         /// </summary>
         public IDescribeImageTagsPaginator DescribeImageTags(DescribeImageTagsRequest request)
@@ -49,6 +81,14 @@ namespace Amazon.ECRPublic.Model
         }
 
         /// <summary>
+        /// Paginator for DescribePremiumRepositories operation
+        /// </summary>
+        public IDescribePremiumRepositoriesPaginator DescribePremiumRepositories(DescribePremiumRepositoriesRequest request)
+        {
+            return new DescribePremiumRepositoriesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeRegistries operation
         /// </summary>
         public IDescribeRegistriesPaginator DescribeRegistries(DescribeRegistriesRequest request)
@@ -62,6 +102,14 @@ namespace Amazon.ECRPublic.Model
         public IDescribeRepositoriesPaginator DescribeRepositories(DescribeRepositoriesRequest request)
         {
             return new DescribeRepositoriesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPublisherReports operation
+        /// </summary>
+        public IListPublisherReportsPaginator ListPublisherReports(ListPublisherReportsRequest request)
+        {
+            return new ListPublisherReportsPaginator(this.client, request);
         }
     }
 }

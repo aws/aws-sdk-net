@@ -102,5 +102,31 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the RepositoryName property is set.
         /// </summary>
         internal bool IsSetRepositoryName() => this.RepositoryName != null;
+
+        /// <summary>
+        /// Gets and sets the property RepositoryType. 
+        /// <para>
+        /// The type of the repository.
+        /// </para>
+        /// </summary>
+        public RepositoryType RepositoryType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RepositoryType property is set.
+        /// </summary>
+        internal bool IsSetRepositoryType() => this.RepositoryType != null;
+
+        /// <summary>
+        /// Gets and sets the property SubjectManifestDigest. 
+        /// <para>
+        /// The digest of the manifest that this image refers to as its subject.
+        /// </para>
+        /// </summary>
+        public string SubjectManifestDigest { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubjectManifestDigest property is set.
+        /// </summary>
+        internal bool IsSetSubjectManifestDigest() => this.SubjectManifestDigest != null;
     }
 }

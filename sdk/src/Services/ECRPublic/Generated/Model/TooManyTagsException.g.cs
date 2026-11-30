@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// The list of tags on the repository is over the limit. The maximum number of tags that
-    /// can be applied to a repository is 50.
+    /// The list of tags on the repository is over the limit. A repository can have up to
+    /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// The specified repository already exists in the specified registry.
+    /// The specified repository already exists in the specified registry. Choose a different
+    /// repository name, or use the existing repository.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

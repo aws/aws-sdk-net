@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// The action isn't supported in this Region.
+    /// The action isn't supported in this Region. Check that the action is available in the
+    /// Amazon Web Services Region that you're using, and try again in a supported Region.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

@@ -31,8 +31,8 @@ namespace Amazon.ECRPublic.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateRepository operation. Creates a repository
-    /// in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html">Amazon
-    /// ECR repositories</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+    /// in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public
+    /// repositories</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.
     /// </summary>
     public partial class CreateRepositoryRequest : AmazonECRPublicRequest
     {
