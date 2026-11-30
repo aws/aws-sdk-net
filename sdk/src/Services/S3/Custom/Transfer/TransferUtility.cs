@@ -395,13 +395,21 @@ namespace Amazon.S3.Transfer
 
         bool IsMultipartUpload(TransferUtilityUploadRequest request)
         {
-            //If the length is -1 that means when we tried to get the ContentLength, we caught a NotSupportedException
-            //or it means the length is unknown. In this case we do a multpartupload. If we are uploading
-            //a nonseekable stream and the ContentLength is more than zero, we also do a multipart upload.
-            if (request.ContentLength <= 0 && request.InputStream != null && !request.InputStream.CanSeek)
+            var isNonSeekableStream = request.InputStream != null && !request.InputStream.CanSeek;
+
+            // If the length is -1 that means when we tried to get the ContentLength, we caught a NotSupportedException
+            // or it means the length is unknown.
+            var isLengthUnknown = request.ContentLength <= 0;
+
+            // PutObject always uses chunked encoding for nonseekable streams. If it was disabled on the request,
+            // we need to use UploadPart instead (as each part is buffered before it is sent).
+            var isChunkEncodingDisabled = !request.UseChunkEncoding;
+
+            if (isNonSeekableStream && (isLengthUnknown || isChunkEncodingDisabled))
             {
                 return true;
             }
+
             return request.ContentLength >= this._config.MinSizeBeforePartUpload;
         }
 

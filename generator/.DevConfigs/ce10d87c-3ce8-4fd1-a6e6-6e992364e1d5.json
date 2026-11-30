@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "minor",
+      "changeLogMessages": [
+        "Add `UseChunkEncoding` property to `TransferUtilityUploadRequest` and `TransferUtilityUploadDirectoryRequest`, allowing uploads through the Transfer Utility to opt out of the `aws-chunked` content encoding while keeping payload signing and checksum validation."
+      ]
+    }
+  ]
+}

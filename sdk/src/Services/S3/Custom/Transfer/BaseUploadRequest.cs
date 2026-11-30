@@ -361,6 +361,16 @@ namespace Amazon.S3.Transfer
         }
         
         /// <summary>
+        /// <para>If this value is set to true then a chunked encoding upload will be used for the PutObject and
+        /// UploadPart requests. Default: true.</para>
+        /// <para>When false, the payload hash and checksum are calculated before each request is sent (which
+        /// requires reading its content upfront).</para>
+        /// <para>This property has no effect when <see cref="DisablePayloadSigning"/> is true. In that case, chunked
+        /// encoding is still used to send the checksum (unless <see cref="DisableDefaultChecksumValidation"/> is also true).</para>
+        /// </summary>
+        public bool UseChunkEncoding { get; set; } = true;
+
+        /// <summary>
         /// <para><b>WARNING: Setting DisableDefaultChecksumValidation to true disables the default data 
         /// integrity check on upload requests.</b></para>
         /// <para>When true, checksum verification will not be used in upload requests. This may increase upload 

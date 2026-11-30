@@ -78,6 +78,7 @@ namespace Amazon.S3.Transfer.Internal
                 TagSet = this._fileTransporterRequest.TagSet,
                 DisableDefaultChecksumValidation = this._fileTransporterRequest.DisableDefaultChecksumValidation,
                 DisablePayloadSigning = this._fileTransporterRequest.DisablePayloadSigning,
+                UseChunkEncoding = this._fileTransporterRequest.UseChunkEncoding,
                 ChecksumAlgorithm = this._fileTransporterRequest.ChecksumAlgorithm,
                 ChecksumCRC32 = this._fileTransporterRequest.ChecksumCRC32,
                 ChecksumCRC32C = this._fileTransporterRequest.ChecksumCRC32C,

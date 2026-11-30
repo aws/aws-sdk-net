@@ -120,6 +120,7 @@ namespace Amazon.S3.Transfer.Internal
                 ObjectLockLegalHoldStatus = this._request.ObjectLockLegalHoldStatus,
                 ObjectLockMode = this._request.ObjectLockMode,
                 DisablePayloadSigning = this._request.DisablePayloadSigning,
+                UseChunkEncoding = this._request.UseChunkEncoding,
                 RequestPayer = this._request.RequestPayer,
                 DisableDefaultChecksumValidation = this._request.DisableDefaultChecksumValidation,
                 ChecksumAlgorithm = this._request.ChecksumAlgorithm,

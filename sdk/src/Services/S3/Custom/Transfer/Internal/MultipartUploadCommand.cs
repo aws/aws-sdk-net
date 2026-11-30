@@ -282,6 +282,7 @@ namespace Amazon.S3.Transfer.Internal
                 ServerSideEncryptionCustomerProvidedKeyMD5 = this._fileTransporterRequest.ServerSideEncryptionCustomerProvidedKeyMD5,
                 DisableDefaultChecksumValidation = this._fileTransporterRequest.DisableDefaultChecksumValidation,
                 DisablePayloadSigning = this._fileTransporterRequest.DisablePayloadSigning,
+                UseChunkEncoding = this._fileTransporterRequest.UseChunkEncoding,
                 ChecksumAlgorithm = this._fileTransporterRequest.ChecksumAlgorithm,
                 RequestPayer = this._fileTransporterRequest.RequestPayer,
                 ExpectedBucketOwner = this._fileTransporterRequest.ExpectedBucketOwner,
