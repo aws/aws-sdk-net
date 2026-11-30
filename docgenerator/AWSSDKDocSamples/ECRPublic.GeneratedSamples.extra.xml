@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.AssociateRepositories(Amazon.ECRPublic.Model.AssociateRepositoriesRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.AssociateRepositories(Amazon.ECRPublic.Model.AssociateRepositoriesRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.AssociateRepositoriesRequest" />
+      <member name="T:Amazon.ECRPublic.Model.AssociateRepositoriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example associates the free repository my-free-repository with the premium repository my-premium-repository in your default registry.
+        </para>
+        <code title="To associate a free repository with a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="AssociateRepositories-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.CreatePremiumRepository(Amazon.ECRPublic.Model.CreatePremiumRepositoryRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.CreatePremiumRepository(Amazon.ECRPublic.Model.CreatePremiumRepositoryRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.CreatePremiumRepositoryRequest" />
+      <member name="T:Amazon.ECRPublic.Model.CreatePremiumRepositoryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates a premium repository called my-premium-repository and links it to one AWS Marketplace product. The new repository starts in the DRAFT state.
+        </para>
+        <code title="To create a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="CreatePremiumRepository-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DeletePremiumRepository(Amazon.ECRPublic.Model.DeletePremiumRepositoryRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DeletePremiumRepository(Amazon.ECRPublic.Model.DeletePremiumRepositoryRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DeletePremiumRepositoryRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DeletePremiumRepositoryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes the empty premium repository my-premium-repository in your default registry.
+        </para>
+        <code title="To delete an empty premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DeletePremiumRepository-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DeletePremiumRepositoryPolicy(Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DeletePremiumRepositoryPolicy(Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes the repository policy of the premium repository my-premium-repository. The response returns the policy that was deleted.
+        </para>
+        <code title="To delete the policy of a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DeletePremiumRepositoryPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DescribeEntitledImages(Amazon.ECRPublic.Model.DescribeEntitledImagesRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DescribeEntitledImages(Amazon.ECRPublic.Model.DescribeEntitledImagesRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeEntitledImagesRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeEntitledImagesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the images in the premium repository my-premium-repository, which you're entitled to through an AWS Marketplace purchase.
+        </para>
+        <code title="To describe the images in an entitled premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DescribeEntitledImages-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DescribeEntitledImageTags(Amazon.ECRPublic.Model.DescribeEntitledImageTagsRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DescribeEntitledImageTags(Amazon.ECRPublic.Model.DescribeEntitledImageTagsRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeEntitledImageTagsRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeEntitledImageTagsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the image tags in the premium repository my-premium-repository, which you're entitled to through an AWS Marketplace purchase.
+        </para>
+        <code title="To describe the image tags in an entitled premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DescribeEntitledImageTags-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DescribeEntitledRepositories(Amazon.ECRPublic.Model.DescribeEntitledRepositoriesRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DescribeEntitledRepositories(Amazon.ECRPublic.Model.DescribeEntitledRepositoriesRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeEntitledRepositoriesRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeEntitledRepositoriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example lists the premium repositories that you're entitled to through active AWS Marketplace purchases.
+        </para>
+        <code title="To list the premium repositories you're entitled to" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DescribeEntitledRepositories-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DescribeImageScanFindings(Amazon.ECRPublic.Model.DescribeImageScanFindingsRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DescribeImageScanFindings(Amazon.ECRPublic.Model.DescribeImageScanFindingsRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeImageScanFindingsRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DescribeImageScanFindingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the vulnerability scan findings for an image in the premium repository my-premium-repository.
+        </para>
+        <code title="To describe the scan findings for an image in a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DescribeImageScanFindings-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DescribePremiumRepositories(Amazon.ECRPublic.Model.DescribePremiumRepositoriesRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DescribePremiumRepositories(Amazon.ECRPublic.Model.DescribePremiumRepositoriesRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DescribePremiumRepositoriesRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DescribePremiumRepositoriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes all of the premium repositories in your default registry.
+        </para>
+        <code title="To describe the premium repositories in a registry" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DescribePremiumRepositories-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.DisassociateRepositories(Amazon.ECRPublic.Model.DisassociateRepositoriesRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.DisassociateRepositories(Amazon.ECRPublic.Model.DisassociateRepositoriesRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.DisassociateRepositoriesRequest" />
+      <member name="T:Amazon.ECRPublic.Model.DisassociateRepositoriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example removes the association between the premium repository my-premium-repository and the free repository my-free-repository.
+        </para>
+        <code title="To disassociate a free repository from a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="DisassociateRepositories-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.GetDownloadUrlForPublisherReport(Amazon.ECRPublic.Model.GetDownloadUrlForPublisherReportRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.GetDownloadUrlForPublisherReport(Amazon.ECRPublic.Model.GetDownloadUrlForPublisherReportRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.GetDownloadUrlForPublisherReportRequest" />
+      <member name="T:Amazon.ECRPublic.Model.GetDownloadUrlForPublisherReportResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example returns a URL that you can use to download a publisher report.
+        </para>
+        <code title="To get a download URL for a publisher report" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="GetDownloadUrlForPublisherReport-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.GetPremiumRepositoryCatalogData(Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.GetPremiumRepositoryCatalogData(Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataRequest" />
+      <member name="T:Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example gets the catalog data for the premium repository my-premium-repository.
+        </para>
+        <code title="To get the catalog data for a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="GetPremiumRepositoryCatalogData-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.GetPremiumRepositoryPolicy(Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.GetPremiumRepositoryPolicy(Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyRequest" />
+      <member name="T:Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example gets the repository policy of the premium repository my-premium-repository.
+        </para>
+        <code title="To get the policy of a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="GetPremiumRepositoryPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.ListPublisherReports(Amazon.ECRPublic.Model.ListPublisherReportsRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.ListPublisherReports(Amazon.ECRPublic.Model.ListPublisherReportsRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.ListPublisherReportsRequest" />
+      <member name="T:Amazon.ECRPublic.Model.ListPublisherReportsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example lists the monthly summary publisher reports that are available for your public registry.
+        </para>
+        <code title="To list the monthly summary reports for a registry" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="ListPublisherReports-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.PutPremiumRepositoryCatalogData(Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.PutPremiumRepositoryCatalogData(Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataRequest" />
+      <member name="T:Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example sets the catalog data for the premium repository my-premium-repository. The new catalog data replaces the existing catalog data.
+        </para>
+        <code title="To set the catalog data for a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="PutPremiumRepositoryCatalogData-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.PutPremiumRepositoryProducts(Amazon.ECRPublic.Model.PutPremiumRepositoryProductsRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.PutPremiumRepositoryProducts(Amazon.ECRPublic.Model.PutPremiumRepositoryProductsRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.PutPremiumRepositoryProductsRequest" />
+      <member name="T:Amazon.ECRPublic.Model.PutPremiumRepositoryProductsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example adds the AWS Marketplace product prod-9f2EXAMPLE108 to the premium repository my-premium-repository. You must provide the full list of products, so the request also includes the existing product prod-ad8EXAMPLE651.
+        </para>
+        <code title="To add a product to a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="PutPremiumRepositoryProducts-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.SetImageStatus(Amazon.ECRPublic.Model.SetImageStatusRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.SetImageStatus(Amazon.ECRPublic.Model.SetImageStatusRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.SetImageStatusRequest" />
+      <member name="T:Amazon.ECRPublic.Model.SetImageStatusResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deprecates an image in the premium repository my-premium-repository with a 90-day deprecation period. Amazon ECR deletes the image within 24 hours after the scheduled deletion time.
+        </para>
+        <code title="To deprecate an image in a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="SetImageStatus-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.SetPremiumRepositoryPolicy(Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.SetPremiumRepositoryPolicy(Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyRequest" />
+      <member name="T:Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example sets a repository policy on the premium repository my-premium-repository.
+        </para>
+        <code title="To set the policy of a premium repository" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="SetPremiumRepositoryPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.ECRPublic.IAmazonECRPublic.SetRepositoryState(Amazon.ECRPublic.Model.SetRepositoryStateRequest)" />
+      <member name="M:Amazon.ECRPublic.AmazonECRPublicClient.SetRepositoryState(Amazon.ECRPublic.Model.SetRepositoryStateRequest)" />
+      <member name="T:Amazon.ECRPublic.Model.SetRepositoryStateRequest" />
+      <member name="T:Amazon.ECRPublic.Model.SetRepositoryStateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example moves the premium repository my-premium-repository from the DRAFT state to the AVAILABLE state.
+        </para>
+        <code title="To make a premium repository available" source=".\AWSSDKDocSamples\ECRPublic\ECRPublic.GeneratedSamples.cs" region="SetRepositoryState-1" />
+      </example>
+    </value>
+  </doc>
+</docs>
