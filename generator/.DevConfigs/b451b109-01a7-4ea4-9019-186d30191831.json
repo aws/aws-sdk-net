@@ -1,7 +1,8 @@
 {
   "core": {
     "changeLogMessages": [
-      "Fixed service-specific endpoint settings (such as `AWS_ENDPOINT_URL_KINESIS`) not being found when the current culture is Turkish or Azerbaijani (https://github.com/aws/aws-sdk-net/issues/4607)."
+      "Fixed service-specific endpoint settings (such as `AWS_ENDPOINT_URL_KINESIS`) not being found when the current culture is Turkish or Azerbaijani (https://github.com/aws/aws-sdk-net/issues/4607).",
+      "Fixed the `DISABLED` and `REQUIRED` values of `AccountIdEndpointMode` being ignored when the current culture is Turkish or Azerbaijani."
     ],
     "type": "patch",
     "updateMinimum": true
