@@ -695,6 +695,42 @@ namespace AWSSDK.UnitTests
             return fileCache;
         }
 
+        /// <summary>
+        /// A cached Login token file whose contents are not valid JSON is a malformed cached token, which the
+        /// credential refresh specification makes non-recoverable. The file cache cannot deserialize it and reports
+        /// no token, so the token manager asks the user to reauthenticate rather than treating it as a refreshable
+        /// token or letting the deserialization error escape. The real file cache is used, because the swallowed
+        /// deserialization failure is the behavior under test.
+        /// </summary>
+        [TestMethod]
+        [DataRow("{ \"accessToken\": ")]          // truncated
+        [DataRow("not json at all")]
+        [DataRow("")]
+        public async Task LoginTokenManager_CachedTokenFileIsNotValidJson_ThrowsNonRecoverable_Async(string contents)
+        {
+            await WithSdkCacheAsync(false, async () =>
+            {
+                var fileSystem = new MockFileSystem();
+                var fileCache = new LoginTokenFileCache(CryptoUtilFactory.CryptoInstance, fileSystem, fileSystem);
+                var options = LoginOptions();
+
+                // Save a valid token so the cache file lands wherever the real path derivation puts it, then replace
+                // its contents, rather than depending on how the file name is derived from the login session.
+                fileCache.SaveLoginToken(options.LoginSession,
+                    RefreshableLoginToken(AWSSDKUtils.CorrectedUtcNow.AddHours(1)), loginCacheDirectory: null);
+                var cacheFilePath = System.Linq.Enumerable.Single(fileSystem.Files.Keys);
+                fileSystem.Files[cacheFilePath] = contents;
+
+                var signin = SigninThrowing(new InvalidOperationException("Sign-In must not be called"));
+                var manager = new LoginTokenManager(signin.Object, fileCache);
+
+                var ex = await Assert.ThrowsExactlyAsync<AmazonNonRecoverableCredentialsException>(
+                    () => manager.GetTokenAsync(options));
+                Assert.AreEqual("No valid Login Token could be found. Please reauthenticate.", ex.Message);
+                Assert.AreEqual(0, SigninCalls(signin), "a malformed cached token is detected before Sign-In is called");
+            });
+        }
+
         private static Mock<ICoreAmazonSignin> SigninThrowing(Exception error)
         {
             var signin = new Mock<ICoreAmazonSignin>();

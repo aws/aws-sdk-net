@@ -1684,7 +1684,11 @@ namespace AWSSDK.UnitTests
             private int _blockAsyncSynchronously;
             private bool _usesManagedRefreshLifecycle = true;
             private readonly ManualResetEventSlim _gate = new ManualResetEventSlim(initialState: true);
-            private const string AccessKeyId = "AKIA_KEY_1";
+            // A new access key ID per generation, as every credential source that mints a session does (STS, SSO,
+            // Sign-In, Cognito). A source that keeps returning the same key until it rotates -- IMDS, a container
+            // endpoint, the credential daemon -- is covered in CredentialRefreshSpecRevision8Tests, where returning
+            // the rejected key after an Invalidate() has to be treated as a failed refresh.
+            private static string AccessKeyIdFor(int generation) => "AKIA_KEY_" + generation;
 
             public TestRefreshingCredentials(TimeSpan lifetime, ITimeProvider timeProvider, bool pinDurations = true) : base(timeProvider)
             {
@@ -1718,7 +1722,8 @@ namespace AWSSDK.UnitTests
             public void SetUsesManagedRefreshLifecycle(bool value) => _usesManagedRefreshLifecycle = value;
             protected override bool UsesManagedRefreshLifecycle => _usesManagedRefreshLifecycle;
 
-            public string AccessKey => AccessKeyId;
+            // The access key ID of the most recently generated credentials.
+            public string AccessKey => AccessKeyIdFor(Volatile.Read(ref _tokenCounter));
             // Cached-error / success-funnel seams: all delegate to the real production methods.
             public bool HasCachedError => HasCachedErrorForTest;
             public void CacheNonRecoverableErrorPublic(Exception e) => CacheNonRecoverableErrorForTest(e);
@@ -1732,7 +1737,7 @@ namespace AWSSDK.UnitTests
             public CredentialsRefreshState BuildFreshStateForTest()
             {
                 var n = Interlocked.Increment(ref _tokenCounter);
-                var credentials = new ImmutableCredentials(AccessKeyId, "secret_access_key", "token_" + n);
+                var credentials = new ImmutableCredentials(AccessKeyIdFor(n), "secret_access_key", "token_" + n);
                 return new CredentialsRefreshState(credentials, _timeProvider.CorrectedUtcNow + _lifetime, _timeProvider);
             }
 
@@ -1748,7 +1753,7 @@ namespace AWSSDK.UnitTests
                     throw new AmazonClientException("Simulated transient refresh failure");
 
                 var n = Interlocked.Increment(ref _tokenCounter);
-                var credentials = new ImmutableCredentials(AccessKeyId, "secret_access_key", "token_" + n);
+                var credentials = new ImmutableCredentials(AccessKeyIdFor(n), "secret_access_key", "token_" + n);
                 DateTime expiration;
                 if (_returnStaleOnce)
                 {

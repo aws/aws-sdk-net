@@ -99,6 +99,17 @@ namespace Amazon.Runtime.Internal
         private const string NonRecoverableMarkerKey = "Amazon.Runtime.NonRecoverableCredentialsError";
 
         /// <summary>
+        /// Key under which <see cref="MarkNonRecoverableWithoutValidCachedCredentials"/> records, in
+        /// <see cref="Exception.Data"/>, that a failure is non-recoverable only while the provider holds no valid
+        /// cached credentials. The credential refresh specification classifies an expired SSO token that could not be
+        /// refreshed this way: while the role credentials the token minted are still valid they still authorize
+        /// requests, so the failure is recoverable and the SDK keeps using them. Only
+        /// <c>RefreshingAWSCredentials</c> holds those credentials, so only it can evaluate the condition.
+        /// </summary>
+        private const string ConditionalMarkerKey =
+            "Amazon.Runtime.NonRecoverableCredentialsErrorWithoutValidCachedCredentials";
+
+        /// <summary>
         /// Records on <paramref name="exception"/> that a provider classified it as non-recoverable, so that a
         /// provider which uses those credentials as its source reaches the same verdict. The base classifier knows
         /// only <see cref="AmazonNonRecoverableCredentialsException"/> and <see cref="NonRecoverableErrorCodes"/>, so
@@ -106,20 +117,50 @@ namespace Amazon.Runtime.Internal
         /// recoverable as soon as the provider's client wraps it. The exception's own type is left unchanged, so
         /// handlers that catch it by type keep working.
         /// </summary>
-        internal static void MarkNonRecoverable(Exception exception)
+        internal static void MarkNonRecoverable(Exception exception) => Mark(exception, NonRecoverableMarkerKey);
+
+        /// <summary>
+        /// Records on <paramref name="exception"/> that it is non-recoverable only while no valid credentials are
+        /// cached. The credential refresh specification applies this to an expired SSO token that could not be
+        /// refreshed, whether the refresh attempt failed or the token lacks the metadata needed to refresh it: it is
+        /// non-recoverable when there are no cached role credentials or they have expired, and recoverable while they
+        /// are still valid, because they still authorize requests. The exception's own type is left unchanged, so
+        /// callers of the token manager that are not on the refresh lifecycle behave exactly as before.
+        /// </summary>
+        internal static void MarkNonRecoverableWithoutValidCachedCredentials(Exception exception)
+            => Mark(exception, ConditionalMarkerKey);
+
+        /// <summary>
+        /// True when <paramref name="exception"/>, or an exception it wraps, carries the marker that
+        /// <see cref="MarkNonRecoverableWithoutValidCachedCredentials"/> records. The chain is walked for the same
+        /// reason <see cref="IsNonRecoverableError"/> walks it: the failure reaches the refresh lifecycle wrapped.
+        /// </summary>
+        internal static bool IsNonRecoverableWithoutValidCachedCredentials(Exception exception)
+        {
+            foreach (var current in EnumerateExceptions(exception))
+            {
+                if (IsMarked(current, ConditionalMarkerKey))
+                    return true;
+            }
+            return false;
+        }
+
+        private static void Mark(Exception exception, string key)
         {
             // Data is read/write on every exception the SDK raises, but a custom exception can override it to null.
             var data = exception?.Data;
             if (data == null || data.IsReadOnly)
                 return;
-            data[NonRecoverableMarkerKey] = true;
+            data[key] = true;
         }
 
-        private static bool IsMarkedNonRecoverable(Exception exception)
+        private static bool IsMarked(Exception exception, string key)
         {
             var data = exception?.Data;
-            return data != null && data.Contains(NonRecoverableMarkerKey);
+            return data != null && data.Contains(key);
         }
+
+        private static bool IsMarkedNonRecoverable(Exception exception) => IsMarked(exception, NonRecoverableMarkerKey);
 
         /// <summary>
         /// Walks <paramref name="exception"/> and the exceptions it wraps, breadth first, stopping after

@@ -146,7 +146,14 @@ namespace Amazon.Runtime
             internal bool IsExpiredWithin(TimeSpan preemptExpiryTime)
             {
                 var now = _timeProvider.CorrectedUtcNow;
-                return now > ExpirationUtc - preemptExpiryTime;
+                var expiration = ExpirationUtc;
+                // Saturate rather than let the subtraction below throw. An expiration close to DateTime.MinValue --
+                // a credential source that omitted the field, or a subclass that assigned currentState directly --
+                // would otherwise make every call throw ArgumentOutOfRangeException instead of refreshing. These
+                // credentials are expired by any reading, which is what the subtraction would have concluded.
+                if (expiration - DateTime.MinValue <= preemptExpiryTime)
+                    return true;
+                return now > expiration - preemptExpiryTime;
             }
 
             /// <summary>
@@ -280,6 +287,21 @@ namespace Amazon.Runtime
         // the refresh closes its scope when the source call ends, and such work sees false from then on. The background
         // refresh of a provider that the call reaches opens its own scope.
         private static readonly AsyncLocal<BackgroundRefreshScope> _backgroundRefreshScope = new AsyncLocal<BackgroundRefreshScope>();
+
+        // Access key IDs that Invalidate() recorded as rejected by a service (invalidated_access_key_ids in the
+        // credential refresh specification). A refresh that returns one of them did not produce new credentials --
+        // IMDS, container endpoints and the credential daemon keep serving the same credentials until they rotate --
+        // so it is a recoverable refresh failure rather than a success. Cleared by a successful refresh and by
+        // ClearCredentials. An immutable array swapped through Interlocked, because Invalidate() records a key
+        // WITHOUT the refresh lock when a refresh already holds it, while the refresh paths read it under the lock.
+        private string[] _invalidatedAccessKeyIds = EmptyAccessKeyIds;
+
+        private static readonly string[] EmptyAccessKeyIds = new string[0];
+
+        // Upper bound on the recorded keys, so a provider that is rejected repeatedly without ever refreshing
+        // successfully cannot grow this without limit. In practice it holds one key: the only way a second distinct
+        // key is cached is a successful refresh, which clears the set. Past the bound the oldest key is dropped.
+        private const int MaxInvalidatedAccessKeyIds = 8;
 
         // The cached credentials whose background refresh ended because the refresh needs the caller (see
         // CredentialRefreshDeferredException), or null. While currentState is still this state, no further background
@@ -792,6 +814,10 @@ namespace Amazon.Runtime
         {
             if (!UsesManagedRefreshLifecycle || newState?.Credentials == null || !IsExpired(newState))
                 return false;
+            // A response with no expiration at all is not an expired response: it cannot follow the refresh
+            // lifecycle. Fall through, so ValidateGeneratedCredentials raises an error that names the field.
+            if (HasMissingExpiration(newState))
+                return false;
 
             // A new state built from the reported expiration in UTC, so Expiration still reports when these
             // credentials expired and the state classifies as expired whatever DateTimeKind the source used.
@@ -823,6 +849,7 @@ namespace Amazon.Runtime
             try
             {
                 var newState = GenerateNewCredentials();
+                ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
                 return newState.Credentials;
@@ -848,6 +875,8 @@ namespace Amazon.Runtime
                 // SDK: the exception propagates, with no refresh backoff and no fallback to the cached credentials.
                 if (!UsesManagedRefreshLifecycle)
                     throw;
+                // Before the backoff is drawn, so a rejection recorded while this refresh held the lock shortens it.
+                ExpireCachedCredentialsRejectedWhileRefreshing();
                 SetRefreshBackoff(clearCount);
                 // Logged after the backoff is applied, so the message reports when the next attempt is allowed.
                 LogRefreshBackoffArmed(e);
@@ -867,6 +896,7 @@ namespace Amazon.Runtime
             try
             {
                 var newState = await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
                 return newState.Credentials;
@@ -886,6 +916,7 @@ namespace Amazon.Runtime
             {
                 if (!UsesManagedRefreshLifecycle)
                     throw;
+                ExpireCachedCredentialsRejectedWhileRefreshing();
                 SetRefreshBackoff(clearCount);
                 LogRefreshBackoffArmed(e);
                 return tempState.Credentials;
@@ -909,6 +940,7 @@ namespace Amazon.Runtime
             try
             {
                 var newState = GenerateNewCredentials();
+                ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
                 return newState.Credentials;
@@ -946,6 +978,7 @@ namespace Amazon.Runtime
             try
             {
                 var newState = await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
                 return newState.Credentials;
@@ -1125,6 +1158,7 @@ namespace Amazon.Runtime
                         return;
 
                     var newState = await GenerateNewCredentialsInBackgroundAsync().ConfigureAwait(false);
+                    ThrowIfRefreshReturnedRejectedCredentials(newState);
                     ValidateGeneratedCredentials(newState);
                     PublishRefreshSuccess(newState);
                 }
@@ -1255,6 +1289,11 @@ namespace Amazon.Runtime
 
         private void ValidateGeneratedCredentials(CredentialsRefreshState state)
         {
+            // A response with no expiration cannot follow the refresh lifecycle: the refresh windows and the refresh
+            // backoff are all computed from the expiration. Raise an error that names the field rather than caching
+            // such a state, which would otherwise reach a date subtraction on a later call.
+            ThrowIfExpirationIsMissing(state);
+
             // Check if the new credentials are already expired. Providers that do not opt in to the refresh lifecycle
             // keep the check of earlier versions of the SDK, which accepts credentials that expire exactly now.
             var alreadyExpired = UsesManagedRefreshLifecycle
@@ -1340,6 +1379,41 @@ namespace Amazon.Runtime
             return isExpired ?? true;
         }
 
+        /// <summary>
+        /// The instant at or before which an expiration means "the credential source did not report one". The
+        /// <see cref="DateTime"/> default (0001-01-01) covers a field the source omitted, and the Unix epoch covers a
+        /// source that reports a missing expiration as 0: the SSO and Cognito service models mark the field
+        /// optional, and applying the model's default yields 1970-01-01. No real credentials expire at or before the
+        /// epoch, so a value in that range is missing rather than merely expired.
+        /// </summary>
+        private static readonly DateTime MissingExpirationThreshold = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        /// <summary>
+        /// True when <paramref name="state"/> carries credentials whose expiration the source did not report. Some
+        /// in-scope sources do not guarantee one: a container endpoint can be any local process, and the SSO and
+        /// Cognito service models mark the field optional.
+        /// </summary>
+        private static bool HasMissingExpiration(CredentialsRefreshState state)
+            => state?.Credentials != null && state.ExpirationUtc <= MissingExpirationThreshold;
+
+        /// <summary>
+        /// Raises an error naming the missing field when the credential source returned credentials without an
+        /// expiration. Without this the state is cached and every later decision is made against an expiration of
+        /// 0001-01-01, which reaches a date subtraction on the minimum-lifetime overloads
+        /// (<see cref="GetCredentials(TimeSpan)"/>, used by the RDS and DSQL auth-token generators and by
+        /// presigning) and throws <see cref="ArgumentOutOfRangeException"/> permanently for that cached state.
+        /// </summary>
+        private static void ThrowIfExpirationIsMissing(CredentialsRefreshState state)
+        {
+            if (!HasMissingExpiration(state))
+                return;
+
+            throw new AmazonClientException(
+                "The credential source did not return an expiration for the credentials it returned. The SDK requires " +
+                "an expiration to refresh credentials, because the refresh windows and the refresh backoff are " +
+                "computed from it. Check that the credential source sets the Expiration field.");
+        }
+
         private void LogCredentialsExpired(CredentialsRefreshState state)
         {
             if (state == null)
@@ -1417,6 +1491,8 @@ namespace Amazon.Runtime
         // attempted once it has elapsed.
         private void HandleRecoverableFailureOfValidCredentials(Exception e, int clearCount)
         {
+            // Before the backoff is drawn, so a rejection recorded while this refresh held the lock shortens it.
+            ExpireCachedCredentialsRejectedWhileRefreshing();
             SetRefreshBackoff(clearCount);
             LogRefreshBackoffArmed(e);
         }
@@ -1523,12 +1599,40 @@ namespace Amazon.Runtime
         /// Sign-In errors <c>TOKEN_EXPIRED</c>, <c>USER_CREDENTIALS_CHANGED</c> and <c>INSUFFICIENT_PERMISSIONS</c>. The
         /// first service exception in the chain that has an error code decides. Network errors, throttling, and other
         /// service errors are recoverable.
+        /// <para />
+        /// One case is conditional: a failure to refresh an expired SSO token is non-recoverable only while this
+        /// provider holds no unexpired credentials. While the role credentials that token minted are still valid
+        /// they continue to authorize requests, so the failure is recoverable, the cached credentials keep being
+        /// used and the refresh backoff applies.
         /// </summary>
         /// <param name="exception">The exception raised while retrieving credentials.</param>
         /// <returns>True if retrying the credential refresh cannot succeed without external action.</returns>
         protected virtual bool IsNonRecoverableError(Exception exception)
         {
+            // One class of failure is non-recoverable only while nothing valid is cached: an expired SSO token that
+            // could not be refreshed, whether the refresh attempt failed or the token lacks the metadata needed to
+            // refresh it. The token and the role credentials it minted expire on different clocks, so while those
+            // credentials are still valid they still authorize requests and the failure is recoverable -- the SDK
+            // keeps using them, applies the refresh backoff and logs that the token could not be refreshed. Without
+            // this, a single throttle or 5xx from SSO OIDC raises "Please reauthenticate" over credentials that are
+            // good for another half hour. See CredentialRefreshPolicy.MarkNonRecoverableWithoutValidCachedCredentials.
+            if (HasUnexpiredCachedCredentials() &&
+                CredentialRefreshPolicy.IsNonRecoverableWithoutValidCachedCredentials(exception))
+                return false;
+
             return CredentialRefreshPolicy.IsNonRecoverableError(exception);
+        }
+
+        /// <summary>
+        /// True when credentials are cached and have not reached the expiration their provider reported. Measured
+        /// against <see cref="CredentialsRefreshState.RawExpiration"/>, not the buffered
+        /// <see cref="CredentialsRefreshState.Expiration"/>: the question is whether a service would still accept
+        /// these credentials, and it accepts them until the reported expiration.
+        /// </summary>
+        private bool HasUnexpiredCachedCredentials()
+        {
+            var state = currentState;
+            return state?.Credentials != null && _timeProvider.CorrectedUtcNow < state.RawExpiration;
         }
 
         /// <summary>
@@ -1652,12 +1756,15 @@ namespace Amazon.Runtime
         /// credentials that were used to sign the rejected request, not credentials obtained afterwards, so that
         /// credentials that have already been refreshed are not invalidated.
         /// <para />
-        /// This is best effort and does not wait. It does nothing if the refresh lock is held at that moment, for
-        /// example by a refresh in progress, which usually replaces the credentials; if no credentials are cached; if
-        /// the cached credentials have a different access key ID (they were already refreshed; only the access key ID
-        /// is compared); if the cached credentials are cleared or replaced while this call runs; or if this instance
-        /// has been disposed. It does not bypass the refresh backoff: while a backoff is in effect, the next call
-        /// returns the same cached credentials. This implementation never throws.
+        /// This is best effort and does not wait. If the refresh lock is held at that moment, for example by a
+        /// refresh in progress, it records the rejected access key ID instead of waiting, so that the refresh
+        /// holding the lock treats a response carrying that key as a failed refresh rather than a success. It does
+        /// nothing if no credentials are cached; if the cached credentials have a different access key ID (they were
+        /// already refreshed; only the access key ID is compared); if the cached credentials are cleared or replaced
+        /// while this call runs; or if this instance has been disposed. It does not clear or bypass the refresh
+        /// backoff: while a backoff is in effect, the next call returns the same cached credentials. It does shorten
+        /// a backoff that was drawn while the credentials still had lifetime left, to the 60 to 90 seconds that
+        /// expired credentials get. This implementation never throws.
         /// </summary>
         /// <param name="rejectedCredentials">The credentials that were used to sign the rejected request. A
         /// <c>null</c> value is ignored.</param>
@@ -1666,9 +1773,8 @@ namespace Amazon.Runtime
             if (rejectedCredentials == null || _disposed)
                 return;
 
-            // try_acquire only. If a refresh already holds the lock it will produce credentials newer than the
-            // rejected ones anyway, and blocking here would put credential work on an error path where the
-            // caller never asked to wait. A rejection that arrives while the lock is held is dropped.
+            // try_acquire only: blocking here would put credential work on an error path where the caller never
+            // asked to wait.
             bool acquired;
             try
             {
@@ -1679,7 +1785,25 @@ namespace Amazon.Runtime
                 return; // disposed after the check above
             }
             if (!acquired)
+            {
+                // A refresh, or another Invalidate, holds the lock. The lock holder does not necessarily produce
+                // newer credentials: a proactive refresh can hold the lock for its whole source call and then fail,
+                // or return the same credentials the service has just rejected. So record the rejected key rather
+                // than dropping the rejection -- the refresh checks the recorded keys before it publishes a result.
+                // Skip it when the cached credentials already carry a different key, which this read can tell
+                // without the lock: the rejection is then stale.
+                var inFlight = currentState?.Credentials;
+                if (inFlight == null ||
+                    string.Equals(inFlight.AccessKey, rejectedCredentials.AccessKey, StringComparison.Ordinal))
+                {
+                    RecordInvalidatedAccessKeyId(rejectedCredentials.AccessKey);
+                    _logger.InfoFormat(
+                        "Credentials with access key ending {0} were rejected by the service while a credential refresh " +
+                        "was in progress; a refresh that returns them again will be treated as a failed refresh.",
+                        Redact(rejectedCredentials.AccessKey));
+                }
                 return;
+            }
 
             try
             {
@@ -1704,6 +1828,11 @@ namespace Amazon.Runtime
                 var expired = state.WithExpiredAt(_timeProvider.CorrectedUtcNow);
                 if (!ReferenceEquals(Interlocked.CompareExchange(ref currentState, expired, state), state))
                     return;
+                // Record the rejected key here too, so that a refresh which returns these same credentials -- as
+                // IMDS, a container endpoint or the credential daemon does until they rotate -- is treated as a
+                // failed refresh instead of a success that would clear the backoff.
+                RecordInvalidatedAccessKeyId(rejectedCredentials.AccessKey);
+                ShortenRefreshBackoffAfterInvalidation();
                 _logger.InfoFormat(
                     "Credentials with access key ending {0} were rejected by the service; marking them expired so the next call refreshes.",
                     Redact(rejectedCredentials.AccessKey));
@@ -1726,6 +1855,132 @@ namespace Amazon.Runtime
             if (string.IsNullOrEmpty(accessKey) || accessKey.Length <= 4)
                 return "****";
             return "****" + accessKey.Substring(accessKey.Length - 4);
+        }
+
+        /// <summary>
+        /// Records <paramref name="accessKeyId"/> as rejected by a service, without replacing keys that other calls
+        /// recorded. A compare-and-swap loop rather than a lock: <see cref="Invalidate"/> records a key while a
+        /// refresh holds the refresh lock, so this must not take that lock.
+        /// <para />
+        /// Nothing is recorded for a provider that does not opt in to the refresh lifecycle, so that every consumer
+        /// of these keys is a no-op there. The request pipeline does not invalidate those providers' credentials
+        /// (see <see cref="SupportsInvalidationOnAuthFailure"/>), but <see cref="Invalidate"/> is public, so an
+        /// application can still call it, and their refresh behavior must stay exactly as it was.
+        /// </summary>
+        private void RecordInvalidatedAccessKeyId(string accessKeyId)
+        {
+            if (string.IsNullOrEmpty(accessKeyId) || !UsesManagedRefreshLifecycle)
+                return;
+
+            while (true)
+            {
+                var current = Volatile.Read(ref _invalidatedAccessKeyIds);
+                if (Array.IndexOf(current, accessKeyId) >= 0)
+                    return; // already recorded; string equality is ordinal
+                // Drop the oldest key when the bound is reached, so the newest rejection is always honored.
+                var keep = Math.Min(current.Length, MaxInvalidatedAccessKeyIds - 1);
+                var updated = new string[keep + 1];
+                Array.Copy(current, current.Length - keep, updated, 0, keep);
+                updated[keep] = accessKeyId;
+                if (ReferenceEquals(Interlocked.CompareExchange(ref _invalidatedAccessKeyIds, updated, current), current))
+                    return;
+            }
+        }
+
+        /// <summary>
+        /// True when <paramref name="accessKeyId"/> is one of the keys a service rejected and
+        /// <see cref="Invalidate"/> recorded.
+        /// </summary>
+        private bool IsInvalidatedAccessKeyId(string accessKeyId)
+            => !string.IsNullOrEmpty(accessKeyId)
+               && Array.IndexOf(Volatile.Read(ref _invalidatedAccessKeyIds), accessKeyId) >= 0;
+
+        // A successful refresh retires every recorded rejection: the credentials that were rejected are no longer
+        // the ones being served.
+        private void ClearInvalidatedAccessKeyIds() => Volatile.Write(ref _invalidatedAccessKeyIds, EmptyAccessKeyIds);
+
+        /// <summary>
+        /// Shortens a refresh backoff that is still running when <see cref="Invalidate"/> expires the cached
+        /// credentials. <see cref="RefreshBackoffGenerator"/> draws from the remaining lifetime at the moment it is
+        /// armed, so a backoff armed while the credentials had hours left can last up to 10 minutes; leaving it
+        /// alone would keep the SDK signing requests with rejected credentials for all of it. Called after the
+        /// expired state is published, so the redraw sees no remaining lifetime and returns 60 to 90 seconds. The
+        /// backoff is only ever shortened, never cleared or bypassed, and a backoff already inside the 90-second
+        /// bound is left as it is.
+        /// </summary>
+        private void ShortenRefreshBackoffAfterInvalidation()
+        {
+            var now = _timeProvider.CorrectedUtcNow;
+            while (true)
+            {
+                var ticks = Interlocked.Read(ref _nextRefreshAllowedAtTicks);
+                if (ticks == 0)
+                    return; // no backoff in effect
+                var allowedAt = new DateTime(ticks, DateTimeKind.Utc);
+                if (allowedAt <= now + MaxBackoffAfterInvalidation)
+                    return;
+                var shortened = now + RefreshBackoffGenerator();
+                // Never lengthen the backoff, whatever the generator returns (a test can substitute it).
+                if (shortened >= allowedAt)
+                    return;
+                if (Interlocked.CompareExchange(ref _nextRefreshAllowedAtTicks, shortened.Ticks, ticks) == ticks)
+                {
+                    _logger.InfoFormat(
+                        "The credential refresh backoff was shortened to {0} seconds because the cached credentials were rejected and are now expired.",
+                        (shortened - now).TotalSeconds.ToString("F0", CultureInfo.InvariantCulture));
+                    return;
+                }
+            }
+        }
+
+        // The longest backoff that expired credentials can draw (see CredentialRefreshPolicy.NextRefreshBackoff), and
+        // so the point above which Invalidate redraws one.
+        private static readonly TimeSpan MaxBackoffAfterInvalidation = TimeSpan.FromSeconds(90);
+
+        /// <summary>
+        /// Raises a recoverable refresh failure when <paramref name="newState"/> carries an access key ID that
+        /// <see cref="Invalidate"/> recorded as rejected. The specification requires that such a response be treated
+        /// as a failed refresh rather than a success: sources such as IMDS, container endpoints and the credential
+        /// daemon keep returning the same credentials until they rotate, and accepting them as a success would clear
+        /// the refresh backoff, so every rejected request would drive another call to the source. The exception is
+        /// neither a deferral nor non-recoverable, so the refresh paths handle it as any other recoverable failure:
+        /// the backoff is applied and the cached credentials are returned.
+        /// </summary>
+        private void ThrowIfRefreshReturnedRejectedCredentials(CredentialsRefreshState newState)
+        {
+            var accessKey = newState?.Credentials?.AccessKey;
+            if (!IsInvalidatedAccessKeyId(accessKey))
+                return;
+
+            throw new AmazonClientException(string.Format(CultureInfo.InvariantCulture,
+                "The credential refresh returned the credentials that the service rejected (access key ending {0}). " +
+                "The credential source has not rotated them yet, so the SDK treats this as a failed refresh and keeps " +
+                "using the cached credentials.",
+                Redact(accessKey)));
+        }
+
+        /// <summary>
+        /// Expires the cached credentials when a rejection recorded while this refresh held the lock applies to them.
+        /// <see cref="Invalidate"/> does not wait for the refresh lock, so it could not move <c>Expiration</c>
+        /// itself. Called on a recoverable refresh failure, before the refresh backoff is applied, so the backoff is
+        /// drawn from no remaining lifetime (60 to 90 seconds) rather than from the lifetime the credentials had
+        /// before the service rejected them. The recorded keys are kept, so the next refresh is still checked
+        /// against them.
+        /// </summary>
+        private void ExpireCachedCredentialsRejectedWhileRefreshing()
+        {
+            if (!UsesManagedRefreshLifecycle)
+                return;
+            var state = currentState;
+            if (state?.Credentials == null || !IsInvalidatedAccessKeyId(state.Credentials.AccessKey))
+                return;
+            var now = _timeProvider.CorrectedUtcNow;
+            if (state.ExpirationUtc <= now)
+                return; // already expired; nothing to move
+
+            // Swap in a new expired state rather than mutating the published one, for the reason WithExpiredAt
+            // documents: the fast path reads the DateTime fields lock-free.
+            Interlocked.CompareExchange(ref currentState, state.WithExpiredAt(now), state);
         }
 
         #endregion
@@ -1754,6 +2009,7 @@ namespace Amazon.Runtime
             currentState = newState;
             ClearRefreshBackoff();
             Volatile.Write(ref _backgroundRefreshDeferredState, null);
+            ClearInvalidatedAccessKeyIds();
         }
 
         // Test-only seams for the cached-error / success-funnel interaction. All of them invoke the real
@@ -1817,9 +2073,9 @@ namespace Amazon.Runtime
 
         /// <summary>
         /// Clears currently-stored credentials, forcing the next GetCredentials call to generate new credentials.
-        /// Also clears any cached non-recoverable error and refresh backoff, because a caller invoking this is
-        /// explicitly asking to start over. A refresh that is already running when this is called and then fails
-        /// does not cache its error or apply the refresh backoff.
+        /// Also clears any cached non-recoverable error, refresh backoff and recorded credential rejection, because
+        /// a caller invoking this is explicitly asking to start over. A refresh that is already running when this is
+        /// called and then fails does not cache its error or apply the refresh backoff.
         /// </summary>
         public virtual void ClearCredentials()
         {
@@ -1831,6 +2087,7 @@ namespace Amazon.Runtime
             Volatile.Write(ref _lastRefreshFailedNonRecoverably, false);
             ClearRefreshBackoff();
             Volatile.Write(ref _backgroundRefreshDeferredState, null);
+            ClearInvalidatedAccessKeyIds();
         }
 
         /// <summary>

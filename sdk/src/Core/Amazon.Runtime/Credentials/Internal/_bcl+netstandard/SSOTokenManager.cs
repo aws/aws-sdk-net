@@ -128,7 +128,30 @@ namespace Amazon.Runtime.Credentials.Internal
         // service unreachable, throttling, a server error) still recovers.
         private static AmazonNonRecoverableCredentialsException ExpiredTokenRefreshFailure(Exception failure)
         {
-            return new AmazonNonRecoverableCredentialsException("SSO Token has expired and failed to refresh. Please reauthenticate.", failure);
+            return ConditionalOnValidCachedCredentials(new AmazonNonRecoverableCredentialsException(
+                "SSO Token has expired and failed to refresh. Please reauthenticate.", failure));
+        }
+
+        // The error for an expired token that has no way to be refreshed: it carries no refresh token, or its client
+        // registration has expired, and the SDK may not start an interactive sign-in.
+        private static AmazonNonRecoverableCredentialsException ExpiredTokenCannotBeRefreshed()
+        {
+            return ConditionalOnValidCachedCredentials(new AmazonNonRecoverableCredentialsException(
+                "SSO Token has expired and can not be refreshed. Please reauthenticate."));
+        }
+
+        // The credential refresh specification makes an expired SSO token that could not be refreshed
+        // non-recoverable only when there are no cached role credentials or they have expired. While those
+        // credentials are still valid they still authorize requests, so the failure is recoverable: the SDK keeps
+        // using them and applies the refresh backoff. Only the caching provider holds those credentials, so the
+        // condition is carried to it as a marker on the exception and evaluated in
+        // RefreshingAWSCredentials.IsNonRecoverableError. The exception type is unchanged, so callers of the token
+        // manager that are not on the refresh lifecycle, such as the SSO bearer-token providers, behave as before.
+        private static AmazonNonRecoverableCredentialsException ConditionalOnValidCachedCredentials(
+            AmazonNonRecoverableCredentialsException error)
+        {
+            CredentialRefreshPolicy.MarkNonRecoverableWithoutValidCachedCredentials(error);
+            return error;
         }
 
         private class CacheState
@@ -261,7 +284,7 @@ namespace Amazon.Runtime.Credentials.Internal
                     }
                     else
                     {
-                        throw new AmazonNonRecoverableCredentialsException("SSO Token has expired and can not be refreshed. Please reauthenticate.");
+                        throw ExpiredTokenCannotBeRefreshed();
                     }
                 }
                 else
@@ -522,7 +545,7 @@ namespace Amazon.Runtime.Credentials.Internal
                     }
                     else
                     {
-                        throw new AmazonNonRecoverableCredentialsException("SSO Token has expired and can not be refreshed. Please reauthenticate.");
+                        throw ExpiredTokenCannotBeRefreshed();
                     }
                 }
                 else
