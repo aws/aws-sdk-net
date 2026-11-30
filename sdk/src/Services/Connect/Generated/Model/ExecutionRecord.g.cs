@@ -62,6 +62,43 @@ namespace Amazon.Connect.Model
         internal bool IsSetRecord() => this.Record != null;
 
         /// <summary>
+        /// Gets and sets the property RecordType. 
+        /// <para>
+        /// The type of the execution record. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>INITIATION</c> - The test case execution was requested. If the execution couldn't
+        /// start, the record includes an error message.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EXECUTION_START</c> - The test case execution started.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>OBSERVATION</c> - An observation in the test case was evaluated.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>MESSAGE</c> - A message was exchanged during the test, such as a turn between
+        /// the synthetic customer and your flow.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>COMPLETION</c> - The test case execution ended. This includes executions that
+        /// passed, failed, timed out, or were stopped. The record includes the final status.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public RecordType RecordType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecordType property is set.
+        /// </summary>
+        internal bool IsSetRecordType() => this.RecordType != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// The status of the action execution.

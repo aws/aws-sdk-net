@@ -124,6 +124,16 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("Status");
                 context.Writer.WriteStringValue(publicRequest.Status);
             }
+            if (publicRequest.IsSetSyntheticCustomerConfiguration())
+            {
+                context.Writer.WritePropertyName("SyntheticCustomerConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SyntheticCustomerConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.SyntheticCustomerConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("Tags");

@@ -56,7 +56,8 @@ namespace Amazon.Connect.Model
         /// <para>
         /// The visibility setting for the workspace. Valid values are: <c>ALL</c> (available
         /// to all users), <c>ASSIGNED</c> (available only to assigned users and routing profiles),
-        /// and <c>NONE</c> (not visible to any users).
+        /// <c>PUBLIC</c> (available to end customers who sign in with a customer profile), and
+        /// <c>NONE</c> (not visible to any users).
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

@@ -47,5 +47,20 @@ namespace Amazon.Connect.Model
         /// Checks to see if the EvaluationFormId property is set.
         /// </summary>
         internal bool IsSetEvaluationFormId() => this.EvaluationFormId != null;
+
+        /// <summary>
+        /// Gets and sets the property ParticipantSelection. 
+        /// <para>
+        /// The automated participants in the contact to evaluate. Amazon Connect submits one
+        /// evaluation for each selected participant. This field is required when <c>TriggerEventSource</c>
+        /// is <c>OnAIAgentLogAvailable</c>, and is not supported for any other event source.
+        /// </para>
+        /// </summary>
+        public AutoEvaluationParticipantSelection ParticipantSelection { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ParticipantSelection property is set.
+        /// </summary>
+        internal bool IsSetParticipantSelection() => this.ParticipantSelection != null;
     }
 }

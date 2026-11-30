@@ -73,6 +73,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     unmarshalledObject.SourcePhoneNumber = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("TranscriptionLanguageCodes", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);
+                    unmarshalledObject.TranscriptionLanguageCodes = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

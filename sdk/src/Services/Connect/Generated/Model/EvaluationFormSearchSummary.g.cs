@@ -76,6 +76,22 @@ namespace Amazon.Connect.Model
         internal bool IsSetAutoEvaluationEnabled() => this.AutoEvaluationEnabled.HasValue;
 
         /// <summary>
+        /// Gets and sets the property AutomatedParticipantRole. 
+        /// <para>
+        /// The role of the automated participant that this evaluation form targets. This applies
+        /// when the <c>ContactInteractionType</c> is <c>AUTOMATED</c>, and identifies which automated
+        /// participant the evaluation is for, such as an Amazon Lex bot (<c>LEX_BOT</c>), an
+        /// AI agent (<c>AI_AGENT</c>), or the system (<c>SYSTEM</c>).
+        /// </para>
+        /// </summary>
+        public EvaluationFormAutomatedParticipantRole AutomatedParticipantRole { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AutomatedParticipantRole property is set.
+        /// </summary>
+        internal bool IsSetAutomatedParticipantRole() => this.AutomatedParticipantRole != null;
+
+        /// <summary>
         /// Gets and sets the property ContactInteractionType. 
         /// <para>
         /// The contact interaction type for this evaluation form.

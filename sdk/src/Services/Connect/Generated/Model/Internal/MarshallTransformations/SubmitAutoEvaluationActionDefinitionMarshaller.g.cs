@@ -50,6 +50,17 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("EvaluationFormId");
                 context.Writer.WriteStringValue(requestObject.EvaluationFormId);
             }
+
+            if (requestObject.IsSetParticipantSelection())
+            {
+                context.Writer.WritePropertyName("ParticipantSelection");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AutoEvaluationParticipantSelectionMarshaller.Instance;
+                marshaller.Marshall(requestObject.ParticipantSelection, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

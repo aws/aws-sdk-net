@@ -158,6 +158,23 @@ namespace Amazon.Connect.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
+        /// Gets and sets the property SyntheticCustomerConfiguration. 
+        /// <para>
+        /// The configuration of an AI-driven synthetic customer that you use to simulate the
+        /// customer side of the test. If you set <c>Enabled</c> to <c>true</c> and the test case
+        /// status to <c>PUBLISHED</c>, you must provide a <c>Persona</c> with a <c>Name</c>,
+        /// and a <c>Scenario</c> with a <c>Name</c>, <c>Goal</c>, and <c>ExpectedOutcome</c>.
+        /// If the test case status is <c>SAVED</c>, you can provide a partial configuration.
+        /// </para>
+        /// </summary>
+        public SyntheticCustomerConfiguration SyntheticCustomerConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SyntheticCustomerConfiguration property is set.
+        /// </summary>
+        internal bool IsSetSyntheticCustomerConfiguration() => this.SyntheticCustomerConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
         /// The tags used to organize, track, or control access for this resource.
