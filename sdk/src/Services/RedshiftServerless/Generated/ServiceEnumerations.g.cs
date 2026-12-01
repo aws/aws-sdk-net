@@ -22,6 +22,47 @@ using Amazon.Runtime;
 namespace Amazon.RedshiftServerless
 {
     /// <summary>
+    /// Constants used for properties of type ExpressS3TableGranularity.
+    /// </summary>
+    public class ExpressS3TableGranularity : ConstantClass
+    {
+        /// <summary>
+        /// Constant Account for ExpressS3TableGranularity
+        /// </summary>
+        public static readonly ExpressS3TableGranularity Account = new ExpressS3TableGranularity("account");
+
+        /// <summary>
+        /// Constant Workgroup for ExpressS3TableGranularity
+        /// </summary>
+        public static readonly ExpressS3TableGranularity Workgroup = new ExpressS3TableGranularity("workgroup");
+
+        /// <summary>
+        /// Constructs a custom ExpressS3TableGranularity for a value not among the defined constants.
+        /// </summary>
+        public ExpressS3TableGranularity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ExpressS3TableGranularity FindValue(string value)
+        {
+            return FindValue<ExpressS3TableGranularity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ExpressS3TableGranularity(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type IdentityFederationMode.
     /// </summary>
     public class IdentityFederationMode : ConstantClass
