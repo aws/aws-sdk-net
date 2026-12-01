@@ -130,10 +130,24 @@ namespace Amazon.BedrockAgent.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("trustedIdentitySources", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<TrustedIdentitySource, TrustedIdentitySourceUnmarshaller>(TrustedIdentitySourceUnmarshaller.Instance);
+                    unmarshalledObject.TrustedIdentitySources = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("updatedAt", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;
                     unmarshalledObject.UpdatedAt = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("userContextModeForRetrieval", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.UserContextModeForRetrieval = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

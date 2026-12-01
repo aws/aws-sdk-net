@@ -3410,6 +3410,18 @@
     <pattern>^arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}(-gov)?-[a-z]+-\d{1}:\d{12}:function:[a-zA-Z0-9-_\.]+(:(\$LATEST|[a-zA-Z0-9-_]+))?$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgent.Model.TrustedIdentitySource.IdentityProviderArn</property>
+    <min>20</min>
+    <max>512</max>
+    <pattern>^arn:aws(-cn|-us-gov|-eusc|-iso(-[b-f])?)?:iam::[0-9]{12}:(saml|oidc)-provider/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgent.Model.TrustedIdentitySource.IdentityStoreArn</property>
+    <min>62</min>
+    <max>256</max>
+    <pattern>^arn:aws(-[a-z]{1,5}){0,3}:identitystore::[0-9]{12}:identitystore/(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgent.Model.UnfulfilledNodeInputFlowValidationDetails.Input</property>
     <pattern>^[a-zA-Z]([_]?[0-9a-zA-Z]){1,50}$</pattern>
   </property-value-rule>

@@ -125,6 +125,26 @@ namespace Amazon.BedrockAgent.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetTrustedIdentitySources())
+            {
+                context.Writer.WritePropertyName("trustedIdentitySources");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestTrustedIdentitySourcesListValue in publicRequest.TrustedIdentitySources)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = TrustedIdentitySourceMarshaller.Instance;
+                    marshaller.Marshall(publicRequestTrustedIdentitySourcesListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
+            if (publicRequest.IsSetUserContextModeForRetrieval())
+            {
+                context.Writer.WritePropertyName("userContextModeForRetrieval");
+                context.Writer.WriteStringValue(publicRequest.UserContextModeForRetrieval);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

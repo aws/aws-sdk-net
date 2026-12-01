@@ -170,5 +170,48 @@ namespace Amazon.BedrockAgent.Model
         /// Checks to see if the Tags property is set.
         /// </summary>
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property TrustedIdentitySources. 
+        /// <para>
+        /// Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced
+        /// sessions. An identity source is an AWS IAM Identity Center identity store or an AWS
+        /// Identity and Access Management (IAM) identity provider.
+        /// </para>
+        ///  
+        /// <para>
+        /// By default, the knowledge base trusts sessions from an identity store or identity
+        /// provider in your account. Use this list to also trust identity sources in other accounts.
+        /// The list applies only when <c>userContextModeForRetrieval</c> isn't <c>API_INPUT_ONLY</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 5)]
+        public List<TrustedIdentitySource> TrustedIdentitySources { get; set; } = AWSConfigs.InitializeCollections ? new List<TrustedIdentitySource>() : null;
+
+        /// <summary>
+        /// Checks to see if the TrustedIdentitySources property is set.
+        /// </summary>
+        internal bool IsSetTrustedIdentitySources() => this.TrustedIdentitySources != null && (this.TrustedIdentitySources.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property UserContextModeForRetrieval. 
+        /// <para>
+        /// Specifies the end-user identity that you want the knowledge base to use to filter
+        /// retrieval results by document access controls. If you don't specify a value, the knowledge
+        /// base uses <c>API_INPUT_ONLY</c>.
+        /// </para>
+        /// </summary>
+        public UserContextModeForRetrieval UserContextModeForRetrieval { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UserContextModeForRetrieval property is set.
+        /// </summary>
+        internal bool IsSetUserContextModeForRetrieval() => this.UserContextModeForRetrieval != null;
     }
 }
