@@ -56,7 +56,7 @@ namespace Amazon.EventBridgeV2.Internal
             result.UseFIPS = config.UseFIPSEndpoint;
             result.UseDualStack = config.UseDualstackEndpoint;
             result.AccountId = requestContext.Identity is AWSCredentials credentials ? credentials.GetCredentials()?.AccountId : null;
-            result.AccountIdEndpointMode = config.AccountIdEndpointMode.ToString().ToLower();
+            result.AccountIdEndpointMode = config.AccountIdEndpointMode.ToString().ToLowerInvariant();
 
             // The region needs to be determined from the ServiceURL if not set.
             var regionEndpoint = config.RegionEndpoint;
