@@ -37,8 +37,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property DimensionValues. 
         /// <para>
-        /// The filters that you used to filter your request. Some dimensions are available only
-        /// for a specific context.
+        /// The dimension values that match your request. Some dimensions are available only for
+        /// a specific context.
         /// </para>
         ///  
         /// <para>
@@ -51,8 +51,8 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are Aurora
-        /// or MySQL.
+        /// DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples
+        /// are <c>Aurora MySQL</c>, <c>Aurora PostgreSQL</c>, and <c>MySQL</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -71,7 +71,8 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.
+        /// OPERATING_SYSTEM - The operating system. Examples are <c>Linux/UNIX</c>, <c>Windows
+        /// (Amazon VPC)</c>, and <c>Red Hat Enterprise Linux</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -79,12 +80,14 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.
+        /// PLATFORM - The operating system or platform of the usage. Examples are <c>Linux/UNIX</c>,
+        /// <c>Windows (Amazon VPC)</c>, and <c>Red Hat Enterprise Linux</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
         /// PURCHASE_TYPE - The reservation type of the purchase to which this usage is related.
-        /// Examples include On-Demand Instances and Standard Reserved Instances.
+        /// Examples include <c>On Demand Instances</c>, <c>Standard Reserved Instances</c>, <c>Spot
+        /// Instances</c>, and <c>Savings Plans</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -104,13 +107,14 @@ namespace Amazon.CostExplorer.Model
         ///  </li> <li> 
         /// <para>
         /// RECORD_TYPE - The different types of charges such as RI fees, usage costs, tax refunds,
-        /// and credits.
+        /// and credits. Examples include <c>Usage</c>, <c>Credit</c>, <c>Tax</c>, <c>Recurring</c>,
+        /// <c>Upfront</c>, and <c>Support</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
         /// RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature
-        /// only available for last 14 days for EC2-Compute Service. You can opt-in by enabling
-        /// <c>Hourly</c> and <c>Resource Level Data</c> in Cost Management Console preferences.
+        /// that is available for the last 14 days. You can opt in by enabling resource-level
+        /// data for the services that you want in Cost Management Console preferences.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -123,26 +127,24 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid
-        /// values are <c>SingleAZ</c> and <c>MultiAZ</c>.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
         /// INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <c>m4.xlarge</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// LINKED_ACCOUNT - The description in the attribute map that includes the full name
-        /// of the member account. The value field contains the Amazon Web Services ID of the
-        /// member account.
+        /// INSTANCE_TYPE_FAMILY - The family of the instance type. An example is <c>m5</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.
+        /// LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <c>name</c>
+        /// attribute contains the full name of the member account.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// PLATFORM - The platform of the reservation. For Amazon EC2, examples are <c>Linux/UNIX</c>,
+        /// <c>Windows</c>, and <c>Red Hat Enterprise Linux</c>. For Amazon Relational Database
+        /// Service and Amazon ElastiCache, the value is the engine, such as <c>MySQL</c> or <c>Redis</c>.
+        /// These values can differ from the <c>COST_AND_USAGE</c> values, for example <c>Windows</c>
+        /// instead of <c>Windows (Amazon VPC)</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -150,16 +152,17 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are regional
-        /// or a single Availability Zone.
+        /// SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are <c>Region</c>
+        /// and <c>Availability Zone</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// TAG (Coverage only) - The tags that are associated with a Reserved Instance (RI).
+        /// SERVICE - The Amazon Web Services service of the reservation, such as Amazon Relational
+        /// Database Service.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// TENANCY - The tenancy of a resource. Examples are shared or dedicated.
+        /// TENANCY - The tenancy of the reservation. Values are <c>Shared</c> and <c>Dedicated</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -168,7 +171,8 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)
+        /// SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <c>ComputeSavingsPlans</c>,
+        /// <c>EC2InstanceSavingsPlans</c>, <c>SageMakerSavingsPlans</c>, and <c>DatabaseSavingsPlans</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -184,9 +188,8 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// LINKED_ACCOUNT - The description in the attribute map that includes the full name
-        /// of the member account. The value field contains the Amazon Web Services ID of the
-        /// member account.
+        /// LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <c>name</c>
+        /// attribute contains the full name of the member account.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -241,7 +244,11 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property TotalSize. 
         /// <para>
-        /// The total number of search results.
+        /// The total number of search results. When you specify <c>SortBy</c>, <c>TotalSize</c>
+        /// equals <c>ReturnSize</c>: the number of values that Cost Explorer returns after it
+        /// applies the <c>MaxResults</c> limit, not the number of values that match the request.
+        /// In the <c>COST_AND_USAGE</c> context without <c>SortBy</c>, <c>TotalSize</c> can be
+        /// greater than <c>ReturnSize</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

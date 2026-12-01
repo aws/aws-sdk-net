@@ -76,8 +76,11 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  
         /// <para>
-        ///  <c>MatchOptions</c> is only applicable for actions related to cost category and Anomaly
-        /// Subscriptions. Refer to the documentation for each specific API to see what is supported.
+        /// The supported <c>MatchOptions</c> values depend on the operation. Refer to the documentation
+        /// for each specific API to see what is supported. For example, for <c>Dimensions</c>
+        /// filters, <c>GetCostAndUsage</c> supports only <c>EQUALS</c> and <c>CASE_SENSITIVE</c>.
+        /// Other match options are supported only by specific operations, such as cost category
+        /// rules and anomaly subscriptions.
         /// </para>
         ///  
         /// <para>

@@ -77,8 +77,8 @@ namespace Amazon.CostExplorer.Model
         ///  
         /// <para>
         /// The <c>GetCostAndUsageWithResources</c> operation requires that you either group by
-        /// or filter by a <c>ResourceId</c>. It requires the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// <c>"SERVICE = Amazon Elastic Compute Cloud - Compute"</c> in the filter.
+        /// or filter by a <c>ResourceId</c>. Resource-level data is available for the services
+        /// that you opt in to in Cost Management Console preferences.
         /// </para>
         ///  
         /// <para>

@@ -142,7 +142,9 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property SupportedResourceTypes. 
         /// <para>
-        ///  The resource types supported by a specific cost category. 
+        ///  The resource types supported by a specific cost category. The valid values are <c>billing:rispgroupsharing</c>,
+        /// <c>billing:billingview</c>, <c>billing:creditsharing</c>, <c>billing:benefitlevelsharing</c>,
+        /// and <c>billing:benefitgroupsharing</c>. 
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

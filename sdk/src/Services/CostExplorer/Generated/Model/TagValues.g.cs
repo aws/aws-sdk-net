@@ -34,14 +34,26 @@ namespace Amazon.CostExplorer.Model
     /// 
     ///  
     /// <para>
-    /// If <c>Values</c> and <c>Key</c> aren't specified, the <c>ABSENT</c> <c>MatchOption</c>
-    /// is applied to all tags. That is, it's filtered on resources with no tags.
+    /// In operations that support <c>ABSENT</c>, such as <c>GetCostAndUsage</c>, you can
+    /// filter on resources with no tags. Set <c>MatchOptions</c> to <c>ABSENT</c> and omit
+    /// <c>Key</c> and <c>Values</c>. Not all operations support <c>ABSENT</c>. For example,
+    /// <c>GetReservationCoverage</c> and <c>GetSavingsPlansCoverage</c> don't.
     /// </para>
     ///  
     /// <para>
-    /// If <c>Key</c> is provided and <c>Values</c> isn't specified, the <c>ABSENT</c> <c>MatchOption</c>
-    /// is applied to the tag <c>Key</c> only. That is, it's filtered on resources without
-    /// the given tag key.
+    /// To filter on resources without a given tag key, set <c>MatchOptions</c> to <c>ABSENT</c>,
+    /// specify the <c>Key</c>, and omit <c>Values</c>.
+    /// </para>
+    ///  
+    /// <para>
+    /// A <c>Key</c> without <c>Values</c> doesn't apply <c>ABSENT</c>. In Cost Explorer operations
+    /// such as <c>GetCostAndUsage</c>, unless <c>MatchOptions</c> includes <c>ABSENT</c>,
+    /// you must specify both <c>Key</c> and <c>Values</c>, or the request fails with a <c>ValidationException</c>.
+    /// </para>
+    ///  
+    /// <para>
+    /// If <c>MatchOptions</c> includes <c>ABSENT</c> and you also specify <c>Values</c>,
+    /// the request fails with a <c>ValidationException</c>.
     /// </para>
     /// </summary>
     public partial class TagValues
@@ -50,6 +62,12 @@ namespace Amazon.CostExplorer.Model
         /// Gets and sets the property Key. 
         /// <para>
         /// The key for the tag.
+        /// </para>
+        ///  
+        /// <para>
+        /// Specify user-defined tag keys without the <c>user:</c> prefix. For example, use <c>team</c>,
+        /// not <c>user:team</c>. Tag keys that Amazon Web Services generates keep their <c>aws:</c>
+        /// prefix.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 1024)]
@@ -63,9 +81,25 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property MatchOptions. 
         /// <para>
-        /// The match options that you can use to filter your results. <c>MatchOptions</c> is
-        /// only applicable for actions related to cost category. The default values for <c>MatchOptions</c>
-        /// are <c>EQUALS</c> and <c>CASE_SENSITIVE</c>.
+        /// The match options that you can use to filter your results. The supported values depend
+        /// on the operation. Refer to the documentation for each specific API to see what is
+        /// supported. For example, <c>GetCostAndUsage</c> supports the following values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>EQUALS</c> - Matches values exactly.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ABSENT</c> - Matches costs that don't have a value for the key.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CASE_SENSITIVE</c> - Matches values with case sensitivity.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The default values for <c>MatchOptions</c> are <c>EQUALS</c> and <c>CASE_SENSITIVE</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

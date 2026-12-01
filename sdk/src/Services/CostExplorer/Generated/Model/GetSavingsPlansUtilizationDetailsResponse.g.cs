@@ -71,7 +71,11 @@ namespace Amazon.CostExplorer.Model
         internal bool IsSetSavingsPlansUtilizationDetails() => this.SavingsPlansUtilizationDetails != null && (this.SavingsPlansUtilizationDetails.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property TimePeriod.
+        /// Gets and sets the property TimePeriod. 
+        /// <para>
+        /// The time period that the response covers. <c>End</c> can be earlier than the <c>End</c>
+        /// date in the request if utilization data isn't complete for the whole period.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateInterval TimePeriod { get; set; }
@@ -84,7 +88,10 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Total. 
         /// <para>
-        /// The total Savings Plans utilization, regardless of time period.
+        /// The total Savings Plans utilization for the Savings Plans in this page of results.
+        /// <c>Total</c> covers only the current page, not the whole query. If the response includes
+        /// a <c>NextToken</c>, add <c>TotalCommitment</c> and <c>UsedCommitment</c> across all
+        /// pages, and then compute the utilization percentage from those sums.
         /// </para>
         /// </summary>
         public SavingsPlansUtilizationAggregates Total { get; set; }

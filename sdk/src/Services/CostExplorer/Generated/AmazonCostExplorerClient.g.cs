@@ -1665,10 +1665,10 @@ namespace Amazon.CostExplorer
         /// Retrieves the reservation coverage for your account, which you can use to see how
         /// much of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon
         /// ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon
-        /// OpenSearch Service usage is covered by a reservation. An organization's management
-        /// account can see the coverage of the associated member accounts. This supports dimensions,
-        /// cost categories, and nested expressions. For any time period, you can filter data
-        /// about reservation usage by the following dimensions:
+        /// OpenSearch Service usage a reservation covers. An organization's management account
+        /// can see the coverage of the associated member accounts. The filter supports dimensions,
+        /// tags, and cost categories, combined with one level of <c>And</c> or <c>Not</c>. For
+        /// any time period, you can filter data about reservation usage by the following dimensions:
         /// 
         ///  <ul> <li> 
         /// <para>
@@ -1725,8 +1725,11 @@ namespace Amazon.CostExplorer
         /// </para>
         ///  
         /// <para>
-        /// To determine valid values for a dimension, use the <c>GetDimensionValues</c> operation.
-        /// 
+        /// To determine valid values for a dimension, use the <c>GetDimensionValues</c> operation
+        /// with <c>Context</c> set to <c>COST_AND_USAGE</c>. Coverage filters apply to cost and
+        /// usage data, so <c>RESERVATIONS</c> values such as <c>Windows</c> or <c>Aurora</c>
+        /// don't match any coverage data. Use the <c>COST_AND_USAGE</c> spelling, such as <c>Windows
+        /// (Amazon VPC)</c> or <c>Aurora MySQL</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetReservationCoverage service method.</param>
@@ -1764,10 +1767,10 @@ namespace Amazon.CostExplorer
         /// Retrieves the reservation coverage for your account, which you can use to see how
         /// much of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon
         /// ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon
-        /// OpenSearch Service usage is covered by a reservation. An organization's management
-        /// account can see the coverage of the associated member accounts. This supports dimensions,
-        /// cost categories, and nested expressions. For any time period, you can filter data
-        /// about reservation usage by the following dimensions:
+        /// OpenSearch Service usage a reservation covers. An organization's management account
+        /// can see the coverage of the associated member accounts. The filter supports dimensions,
+        /// tags, and cost categories, combined with one level of <c>And</c> or <c>Not</c>. For
+        /// any time period, you can filter data about reservation usage by the following dimensions:
         /// 
         ///  <ul> <li> 
         /// <para>
@@ -1824,8 +1827,11 @@ namespace Amazon.CostExplorer
         /// </para>
         ///  
         /// <para>
-        /// To determine valid values for a dimension, use the <c>GetDimensionValues</c> operation.
-        /// 
+        /// To determine valid values for a dimension, use the <c>GetDimensionValues</c> operation
+        /// with <c>Context</c> set to <c>COST_AND_USAGE</c>. Coverage filters apply to cost and
+        /// usage data, so <c>RESERVATIONS</c> values such as <c>Windows</c> or <c>Aurora</c>
+        /// don't match any coverage data. Use the <c>COST_AND_USAGE</c> spelling, such as <c>Windows
+        /// (Amazon VPC)</c> or <c>Aurora MySQL</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetReservationCoverage service method.</param>
@@ -2166,9 +2172,10 @@ namespace Amazon.CostExplorer
         /// <summary>
         /// Retrieves the Savings Plans covered for your account. This enables you to see how
         /// much of your cost is covered by a Savings Plan. An organization’s management account
-        /// can see the coverage of the associated member accounts. This supports dimensions,
-        /// cost categories, and nested expressions. For any time period, you can filter data
-        /// for Savings Plans usage with the following dimensions:
+        /// can see the coverage of the associated member accounts. The filter supports dimensions
+        /// and cost categories, combined with one level of <c>And</c> or <c>Not</c>. For details,
+        /// see <c>Filter</c>. For any time period, you can filter data for Savings Plans usage
+        /// with the following dimensions:
         /// 
         ///  <ul> <li> 
         /// <para>
@@ -2184,7 +2191,7 @@ namespace Amazon.CostExplorer
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>INSTANCE_FAMILY</c> 
+        ///  <c>INSTANCE_TYPE_FAMILY</c> 
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2225,9 +2232,10 @@ namespace Amazon.CostExplorer
         /// <summary>
         /// Retrieves the Savings Plans covered for your account. This enables you to see how
         /// much of your cost is covered by a Savings Plan. An organization’s management account
-        /// can see the coverage of the associated member accounts. This supports dimensions,
-        /// cost categories, and nested expressions. For any time period, you can filter data
-        /// for Savings Plans usage with the following dimensions:
+        /// can see the coverage of the associated member accounts. The filter supports dimensions
+        /// and cost categories, combined with one level of <c>And</c> or <c>Not</c>. For details,
+        /// see <c>Filter</c>. For any time period, you can filter data for Savings Plans usage
+        /// with the following dimensions:
         /// 
         ///  <ul> <li> 
         /// <para>
@@ -2243,7 +2251,7 @@ namespace Amazon.CostExplorer
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>INSTANCE_FAMILY</c> 
+        ///  <c>INSTANCE_TYPE_FAMILY</c> 
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2906,8 +2914,13 @@ namespace Amazon.CostExplorer
         /// <summary>
         /// Returns resource associations of all cost categories defined in the account. You have
         /// the option to use <c>CostCategoryArn</c> to get the association for a specific cost
-        /// category. <c>ListCostCategoryResourceAssociations</c> supports pagination. The request
-        /// can have a <c>MaxResults</c> range up to 100.
+        /// category. For benefit level sharing, the resource ARN is <c>arn:aws:billing::&lt;accountId&gt;:benefitlevelsharing/<ri|sp>/&lt;benefitId&gt;/<prioritized|restricted></c>
+        /// or <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitlevelsharing/credit/&lt;creditId&gt;</c>.
+        /// For a Reserved Instance, <c>&lt;accountId&gt;</c> is the management account. For a
+        /// Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing,
+        /// the resource ARN is <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitgroupsharing/<risp|credit>/&lt;payerAccountId&gt;</c>.
+        /// <c>ListCostCategoryResourceAssociations</c> supports pagination. The request can have
+        /// a <c>MaxResults</c> range up to 100.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCostCategoryResourceAssociations service method.</param>
         /// <returns>The response from the ListCostCategoryResourceAssociations service method, as returned by CostExplorer.</returns>
@@ -2940,8 +2953,13 @@ namespace Amazon.CostExplorer
         /// <summary>
         /// Returns resource associations of all cost categories defined in the account. You have
         /// the option to use <c>CostCategoryArn</c> to get the association for a specific cost
-        /// category. <c>ListCostCategoryResourceAssociations</c> supports pagination. The request
-        /// can have a <c>MaxResults</c> range up to 100.
+        /// category. For benefit level sharing, the resource ARN is <c>arn:aws:billing::&lt;accountId&gt;:benefitlevelsharing/<ri|sp>/&lt;benefitId&gt;/<prioritized|restricted></c>
+        /// or <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitlevelsharing/credit/&lt;creditId&gt;</c>.
+        /// For a Reserved Instance, <c>&lt;accountId&gt;</c> is the management account. For a
+        /// Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing,
+        /// the resource ARN is <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitgroupsharing/<risp|credit>/&lt;payerAccountId&gt;</c>.
+        /// <c>ListCostCategoryResourceAssociations</c> supports pagination. The request can have
+        /// a <c>MaxResults</c> range up to 100.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCostCategoryResourceAssociations service method.</param>
         /// <param name="cancellationToken">

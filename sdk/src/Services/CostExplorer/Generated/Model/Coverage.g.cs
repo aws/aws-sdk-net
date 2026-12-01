@@ -37,7 +37,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property CoverageCost. 
         /// <para>
-        /// The amount of cost that the reservation covered.
+        /// The cost of the On-Demand Instance usage that reservations didn't cover, at public
+        /// On-Demand rates.
         /// </para>
         /// </summary>
         public CoverageCost CoverageCost { get; set; }

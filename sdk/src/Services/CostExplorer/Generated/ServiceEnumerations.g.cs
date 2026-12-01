@@ -789,6 +789,21 @@ namespace Amazon.CostExplorer
         public static readonly Dimension DEPLOYMENT_OPTION = new Dimension("DEPLOYMENT_OPTION");
 
         /// <summary>
+        /// Constant IAM_PRINCIPAL for Dimension
+        /// </summary>
+        public static readonly Dimension IAM_PRINCIPAL = new Dimension("IAM_PRINCIPAL");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_GROUP for Dimension
+        /// </summary>
+        public static readonly Dimension IDENTITY_CENTER_GROUP = new Dimension("IDENTITY_CENTER_GROUP");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_USER for Dimension
+        /// </summary>
+        public static readonly Dimension IDENTITY_CENTER_USER = new Dimension("IDENTITY_CENTER_USER");
+
+        /// <summary>
         /// Constant INSTANCE_TYPE for Dimension
         /// </summary>
         public static readonly Dimension INSTANCE_TYPE = new Dimension("INSTANCE_TYPE");
@@ -1400,6 +1415,11 @@ namespace Amazon.CostExplorer
         /// Constant CONTRACTED_COST for Metric
         /// </summary>
         public static readonly Metric CONTRACTED_COST = new Metric("CONTRACTED_COST");
+
+        /// <summary>
+        /// Constant ESTIMATED_CONTRACTED_COST for Metric
+        /// </summary>
+        public static readonly Metric ESTIMATED_CONTRACTED_COST = new Metric("ESTIMATED_CONTRACTED_COST");
 
         /// <summary>
         /// Constant LIST_COST for Metric

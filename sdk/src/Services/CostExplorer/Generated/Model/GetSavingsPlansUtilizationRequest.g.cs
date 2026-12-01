@@ -72,7 +72,32 @@ namespace Amazon.CostExplorer.Model
         ///  </li> </ul> 
         /// <para>
         ///  <c>GetSavingsPlansUtilization</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object as the other operations, but only <c>AND</c> is supported among each dimension.
+        /// object as the other operations. The filter must have one of the following shapes:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// A <c>Dimensions</c> expression.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// A <c>Not</c> expression that contains one <c>Dimensions</c> expression.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An <c>And</c> expression with two or more operands, where each operand has one of
+        /// the two shapes above.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>Or</c>, <c>Tags</c>, and <c>CostCategories</c> expressions aren't supported. An
+        /// <c>And</c> expression can't contain another <c>And</c>, and a <c>Not</c> expression
+        /// can't contain an <c>And</c> or another <c>Not</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each dimension can appear only once in the filter, including inside <c>Not</c>. To
+        /// filter on several values of a dimension, put all of the values in one expression.
+        /// Cost Explorer combines the values in one expression with OR.
         /// </para>
         /// </summary>
         public Expression Filter { get; set; }
@@ -85,12 +110,21 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Granularity. 
         /// <para>
-        /// The granularity of the Amazon Web Services utillization data for your Savings Plans.
+        /// The granularity of the Amazon Web Services utilization data for your Savings Plans.
         /// </para>
         ///  
         /// <para>
         /// The <c>GetSavingsPlansUtilization</c> operation supports only <c>DAILY</c> and <c>MONTHLY</c>
         /// granularities.
+        /// </para>
+        ///  
+        /// <para>
+        /// With <c>MONTHLY</c>, each result's <c>TimePeriod</c> shows a full calendar month,
+        /// but its amounts include only the days inside the requested <c>TimePeriod</c>. If <c>TimePeriod</c>
+        /// doesn't start on the first day of a month, the first result covers only part of that
+        /// month. The same applies to the last result if <c>TimePeriod</c> doesn't end on the
+        /// first day of a month. For the current month, the result's <c>End</c> is the first
+        /// day without complete data.
         /// </para>
         /// </summary>
         public Granularity Granularity { get; set; }
