@@ -104,13 +104,14 @@ namespace Amazon.SecurityToken.Model
         /// </para>
         ///  <note> 
         /// <para>
-        /// An internal conversion compresses the inline scope down policy into a packed binary
-        /// format that has a separate limit. If the packed policy exceeds this limit, the request
-        /// fails with <c>PackedPolicyTooLarge</c>.
+        /// If the session token exceeds the maximum allowed size, <c>GetScopedCredentials</c>
+        /// returns a <c>PackedPolicyTooLarge</c> error. Reduce the size of the scope down policy
+        /// and try again.
         /// </para>
         ///  
         /// <para>
-        /// If the document is not valid IAM policy JSON, the request fails with <c>MalformedPolicyDocument</c>.
+        /// If the document is not valid IAM policy JSON, <c>GetScopedCredentials</c> returns
+        /// a <c>MalformedPolicyDocument</c> error. Correct the policy document and try again.
         /// </para>
         ///  </note>
         /// </summary>

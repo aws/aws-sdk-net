@@ -108,6 +108,10 @@ namespace Amazon.SecurityToken.Model.Internal.MarshallTransformations
                     }
                 }
             }
+            if (publicRequest.IsSetTokenType())
+            {
+                request.Parameters.Add("TokenType", StringUtils.FromString(publicRequest.TokenType));
+            }
 
 #if !NETFRAMEWORK
             request.ContentStream = Amazon.Util.AWSSDKUtils.WriteParametersToPooledStream(request);

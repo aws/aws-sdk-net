@@ -121,9 +121,17 @@ namespace Amazon.SecurityToken.Model.Internal.MarshallTransformations
                     {
                         return OutboundWebIdentityFederationDisabledExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("RegionalSignerUnavailableException"))
+                    {
+                        return RegionalSignerUnavailableExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("SessionDurationEscalationException"))
                     {
                         return SessionDurationEscalationExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("SignerNotConfiguredException"))
+                    {
+                        return SignerNotConfiguredExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
                 }
             }

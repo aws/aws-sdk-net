@@ -63,6 +63,14 @@ namespace Amazon.SecurityToken.Model
         /// algorithm and can be verified using the verification keys available at the issuer's
         /// JWKS endpoint.
         /// </para>
+        ///  
+        /// <para>
+        /// If you set <c>TokenType</c> to <c>JWT_SVID</c>, the token is a SPIFFE JWT-SVID instead.
+        /// A JWT-SVID contains only the <c>sub</c> (the SPIFFE ID of the workload), <c>aud</c>,
+        /// <c>iss</c>, <c>iat</c>, <c>exp</c>, and <c>jti</c> claims. You can verify it through
+        /// OIDC discovery from its <c>iss</c> claim, or with the trust bundle that <c>GetTrustBundles</c>
+        /// returns.
+        /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true)]
         public string WebIdentityToken { get; set; }
