@@ -45,6 +45,17 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetBlockServiceActionDefinition())
+            {
+                context.Writer.WritePropertyName("BlockServiceActionDefinition");
+                context.Writer.WriteStartObject();
+
+                var marshaller = BlockServiceActionDefinitionMarshaller.Instance;
+                marshaller.Marshall(requestObject.BlockServiceActionDefinition, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetIamActionDefinition())
             {
                 context.Writer.WritePropertyName("IamActionDefinition");

@@ -63,6 +63,18 @@ namespace Amazon.Budgets.Model
         IDescribeBudgetPerformanceHistoryPaginator DescribeBudgetPerformanceHistory(DescribeBudgetPerformanceHistoryRequest request);
 
         /// <summary>
+        /// Paginator for DescribeBudgetSpend operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeBudgetSpendPaginator DescribeBudgetSpend(DescribeBudgetSpendRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeBudgetSpendForPrincipal operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeBudgetSpendForPrincipalPaginator DescribeBudgetSpendForPrincipal(DescribeBudgetSpendForPrincipalRequest request);
+
+        /// <summary>
         /// Paginator for DescribeBudgets operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

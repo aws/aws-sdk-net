@@ -159,6 +159,11 @@ namespace Amazon.Budgets
         public static readonly ActionType APPLY_SCP_POLICY = new ActionType("APPLY_SCP_POLICY");
 
         /// <summary>
+        /// Constant BLOCK_SERVICE for ActionType
+        /// </summary>
+        public static readonly ActionType BLOCK_SERVICE = new ActionType("BLOCK_SERVICE");
+
+        /// <summary>
         /// Constant RUN_SSM_DOCUMENTS for ActionType
         /// </summary>
         public static readonly ActionType RUN_SSM_DOCUMENTS = new ActionType("RUN_SSM_DOCUMENTS");
@@ -266,6 +271,78 @@ namespace Amazon.Budgets
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator AutoAdjustType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BlockedService.
+    /// </summary>
+    public class BlockedService : ConstantClass
+    {
+        /// <summary>
+        /// Constant BEDROCK for BlockedService
+        /// </summary>
+        public static readonly BlockedService BEDROCK = new BlockedService("BEDROCK");
+
+        /// <summary>
+        /// Constructs a custom BlockedService for a value not among the defined constants.
+        /// </summary>
+        public BlockedService(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BlockedService FindValue(string value)
+        {
+            return FindValue<BlockedService>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BlockedService(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BudgetLimitDimensionType.
+    /// </summary>
+    public class BudgetLimitDimensionType : ConstantClass
+    {
+        /// <summary>
+        /// Constant DIMENSION for BudgetLimitDimensionType
+        /// </summary>
+        public static readonly BudgetLimitDimensionType DIMENSION = new BudgetLimitDimensionType("DIMENSION");
+
+        /// <summary>
+        /// Constructs a custom BudgetLimitDimensionType for a value not among the defined constants.
+        /// </summary>
+        public BudgetLimitDimensionType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BudgetLimitDimensionType FindValue(string value)
+        {
+            return FindValue<BudgetLimitDimensionType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BudgetLimitDimensionType(string value)
         {
             return FindValue(value);
         }
@@ -412,6 +489,21 @@ namespace Amazon.Budgets
         /// Constant DEPLOYMENT_OPTION for Dimension
         /// </summary>
         public static readonly Dimension DEPLOYMENT_OPTION = new Dimension("DEPLOYMENT_OPTION");
+
+        /// <summary>
+        /// Constant IAM_PRINCIPAL for Dimension
+        /// </summary>
+        public static readonly Dimension IAM_PRINCIPAL = new Dimension("IAM_PRINCIPAL");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_GROUP for Dimension
+        /// </summary>
+        public static readonly Dimension IDENTITY_CENTER_GROUP = new Dimension("IDENTITY_CENTER_GROUP");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_USER for Dimension
+        /// </summary>
+        public static readonly Dimension IDENTITY_CENTER_USER = new Dimension("IDENTITY_CENTER_USER");
 
         /// <summary>
         /// Constant INSTANCE_TYPE for Dimension
@@ -702,6 +794,11 @@ namespace Amazon.Budgets
         public static readonly HealthStatusReason FILTER_INVALID = new HealthStatusReason("FILTER_INVALID");
 
         /// <summary>
+        /// Constant IDENTITY_CENTER_PREFERENCE_CHANGED for HealthStatusReason
+        /// </summary>
+        public static readonly HealthStatusReason IDENTITY_CENTER_PREFERENCE_CHANGED = new HealthStatusReason("IDENTITY_CENTER_PREFERENCE_CHANGED");
+
+        /// <summary>
         /// Constant MULTI_YEAR_HISTORICAL_DATA_DISABLED for HealthStatusReason
         /// </summary>
         public static readonly HealthStatusReason MULTI_YEAR_HISTORICAL_DATA_DISABLED = new HealthStatusReason("MULTI_YEAR_HISTORICAL_DATA_DISABLED");
@@ -768,6 +865,98 @@ namespace Amazon.Budgets
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HealthStatusValue(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type IdentityCenterAttributeName.
+    /// </summary>
+    public class IdentityCenterAttributeName : ConstantClass
+    {
+        /// <summary>
+        /// Constant CostCenter for IdentityCenterAttributeName
+        /// </summary>
+        public static readonly IdentityCenterAttributeName CostCenter = new IdentityCenterAttributeName("costCenter");
+
+        /// <summary>
+        /// Constant Department for IdentityCenterAttributeName
+        /// </summary>
+        public static readonly IdentityCenterAttributeName Department = new IdentityCenterAttributeName("department");
+
+        /// <summary>
+        /// Constant Division for IdentityCenterAttributeName
+        /// </summary>
+        public static readonly IdentityCenterAttributeName Division = new IdentityCenterAttributeName("division");
+
+        /// <summary>
+        /// Constant Organization for IdentityCenterAttributeName
+        /// </summary>
+        public static readonly IdentityCenterAttributeName Organization = new IdentityCenterAttributeName("organization");
+
+        /// <summary>
+        /// Constructs a custom IdentityCenterAttributeName for a value not among the defined constants.
+        /// </summary>
+        public IdentityCenterAttributeName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IdentityCenterAttributeName FindValue(string value)
+        {
+            return FindValue<IdentityCenterAttributeName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IdentityCenterAttributeName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LimitStatus.
+    /// </summary>
+    public class LimitStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant LIMIT_REACHED for LimitStatus
+        /// </summary>
+        public static readonly LimitStatus LIMIT_REACHED = new LimitStatus("LIMIT_REACHED");
+
+        /// <summary>
+        /// Constant WITHIN_LIMIT for LimitStatus
+        /// </summary>
+        public static readonly LimitStatus WITHIN_LIMIT = new LimitStatus("WITHIN_LIMIT");
+
+        /// <summary>
+        /// Constructs a custom LimitStatus for a value not among the defined constants.
+        /// </summary>
+        public LimitStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LimitStatus FindValue(string value)
+        {
+            return FindValue<LimitStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LimitStatus(string value)
         {
             return FindValue(value);
         }
@@ -860,6 +1049,11 @@ namespace Amazon.Budgets
         public static readonly Metric BlendedCost = new Metric("BlendedCost");
 
         /// <summary>
+        /// Constant EstimatedContractedCost for Metric
+        /// </summary>
+        public static readonly Metric EstimatedContractedCost = new Metric("EstimatedContractedCost");
+
+        /// <summary>
         /// Constant Hours for Metric
         /// </summary>
         public static readonly Metric Hours = new Metric("Hours");
@@ -878,6 +1072,11 @@ namespace Amazon.Budgets
         /// Constant NormalizedUsageAmount for Metric
         /// </summary>
         public static readonly Metric NormalizedUsageAmount = new Metric("NormalizedUsageAmount");
+
+        /// <summary>
+        /// Constant PublicOnDemandCost for Metric
+        /// </summary>
+        public static readonly Metric PublicOnDemandCost = new Metric("PublicOnDemandCost");
 
         /// <summary>
         /// Constant UnblendedCost for Metric
@@ -998,6 +1197,88 @@ namespace Amazon.Budgets
     }
 
     /// <summary>
+    /// Constants used for properties of type SpendAttribution.
+    /// </summary>
+    public class SpendAttribution : ConstantClass
+    {
+        /// <summary>
+        /// Constant IAM_PRINCIPAL for SpendAttribution
+        /// </summary>
+        public static readonly SpendAttribution IAM_PRINCIPAL = new SpendAttribution("IAM_PRINCIPAL");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_USER for SpendAttribution
+        /// </summary>
+        public static readonly SpendAttribution IDENTITY_CENTER_USER = new SpendAttribution("IDENTITY_CENTER_USER");
+
+        /// <summary>
+        /// Constructs a custom SpendAttribution for a value not among the defined constants.
+        /// </summary>
+        public SpendAttribution(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SpendAttribution FindValue(string value)
+        {
+            return FindValue<SpendAttribution>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SpendAttribution(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SpendPrincipalType.
+    /// </summary>
+    public class SpendPrincipalType : ConstantClass
+    {
+        /// <summary>
+        /// Constant IAM_PRINCIPAL for SpendPrincipalType
+        /// </summary>
+        public static readonly SpendPrincipalType IAM_PRINCIPAL = new SpendPrincipalType("IAM_PRINCIPAL");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_USER for SpendPrincipalType
+        /// </summary>
+        public static readonly SpendPrincipalType IDENTITY_CENTER_USER = new SpendPrincipalType("IDENTITY_CENTER_USER");
+
+        /// <summary>
+        /// Constructs a custom SpendPrincipalType for a value not among the defined constants.
+        /// </summary>
+        public SpendPrincipalType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SpendPrincipalType FindValue(string value)
+        {
+            return FindValue<SpendPrincipalType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SpendPrincipalType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SubscriptionType.
     /// </summary>
     public class SubscriptionType : ConstantClass
@@ -1108,6 +1389,11 @@ namespace Amazon.Budgets
         /// Constant QUARTERLY for TimeUnit
         /// </summary>
         public static readonly TimeUnit QUARTERLY = new TimeUnit("QUARTERLY");
+
+        /// <summary>
+        /// Constant WEEKLY for TimeUnit
+        /// </summary>
+        public static readonly TimeUnit WEEKLY = new TimeUnit("WEEKLY");
 
         /// <summary>
         /// Constructs a custom TimeUnit for a value not among the defined constants.

@@ -80,6 +80,19 @@ namespace Amazon.Budgets.Model
         internal bool IsSetDimensions() => this.Dimensions != null;
 
         /// <summary>
+        /// Gets and sets the property IdentityCenterAttributes. 
+        /// <para>
+        /// The filter that limits results based on the attributes of IAM Identity Center users.
+        /// </para>
+        /// </summary>
+        public IdentityCenterAttributeValues IdentityCenterAttributes { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityCenterAttributes property is set.
+        /// </summary>
+        internal bool IsSetIdentityCenterAttributes() => this.IdentityCenterAttributes != null;
+
+        /// <summary>
         /// Gets and sets the property Not. 
         /// <para>
         /// Return results that don't match a Dimension object.

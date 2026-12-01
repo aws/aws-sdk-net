@@ -73,6 +73,22 @@ namespace Amazon.Budgets.Model
         }
 
         /// <summary>
+        /// Paginator for DescribeBudgetSpend operation
+        /// </summary>
+        public IDescribeBudgetSpendPaginator DescribeBudgetSpend(DescribeBudgetSpendRequest request)
+        {
+            return new DescribeBudgetSpendPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeBudgetSpendForPrincipal operation
+        /// </summary>
+        public IDescribeBudgetSpendForPrincipalPaginator DescribeBudgetSpendForPrincipal(DescribeBudgetSpendForPrincipalRequest request)
+        {
+            return new DescribeBudgetSpendForPrincipalPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeBudgets operation
         /// </summary>
         public IDescribeBudgetsPaginator DescribeBudgets(DescribeBudgetsRequest request)

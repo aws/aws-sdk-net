@@ -53,6 +53,13 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("BlockServiceActionDefinition", targetDepth, ref reader))
+                {
+                    var unmarshaller = BlockServiceActionDefinitionUnmarshaller.Instance;
+                    unmarshalledObject.BlockServiceActionDefinition = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("IamActionDefinition", targetDepth, ref reader))
                 {
                     var unmarshaller = IamActionDefinitionUnmarshaller.Instance;

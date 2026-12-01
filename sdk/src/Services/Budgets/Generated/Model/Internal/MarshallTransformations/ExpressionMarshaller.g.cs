@@ -83,6 +83,17 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetIdentityCenterAttributes())
+            {
+                context.Writer.WritePropertyName("IdentityCenterAttributes");
+                context.Writer.WriteStartObject();
+
+                var marshaller = IdentityCenterAttributeValuesMarshaller.Instance;
+                marshaller.Marshall(requestObject.IdentityCenterAttributes, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetNot())
             {
                 context.Writer.WritePropertyName("Not");

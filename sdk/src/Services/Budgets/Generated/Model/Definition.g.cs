@@ -35,6 +35,19 @@ namespace Amazon.Budgets.Model
     public partial class Definition
     {
         /// <summary>
+        /// Gets and sets the property BlockServiceActionDefinition. 
+        /// <para>
+        /// The block service action definition details. 
+        /// </para>
+        /// </summary>
+        public BlockServiceActionDefinition BlockServiceActionDefinition { get; set; }
+
+        /// <summary>
+        /// Checks to see if the BlockServiceActionDefinition property is set.
+        /// </summary>
+        internal bool IsSetBlockServiceActionDefinition() => this.BlockServiceActionDefinition != null;
+
+        /// <summary>
         /// Gets and sets the property IamActionDefinition. 
         /// <para>
         /// The Identity and Access Management (IAM) action definition details. 
