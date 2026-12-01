@@ -106,6 +106,11 @@ namespace Amazon.WAFV2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For an Amazon Web Services Amplify Gen 3 application: <c>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i>
+        /// </c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For an Amazon Bedrock AgentCore Gateway: <c>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i>
         /// </c> 
         /// </para>

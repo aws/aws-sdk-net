@@ -3671,6 +3671,11 @@ namespace Amazon.WAFV2
         public static readonly ResourceType AMPLIFY = new ResourceType("AMPLIFY");
 
         /// <summary>
+        /// Constant AMPLIFY_GEN_3 for ResourceType
+        /// </summary>
+        public static readonly ResourceType AMPLIFY_GEN_3 = new ResourceType("AMPLIFY_GEN_3");
+
+        /// <summary>
         /// Constant API_GATEWAY for ResourceType
         /// </summary>
         public static readonly ResourceType API_GATEWAY = new ResourceType("API_GATEWAY");

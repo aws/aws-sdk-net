@@ -74,7 +74,8 @@ namespace Amazon.WAFV2.Model
         /// Gets and sets the property Scope. 
         /// <para>
         /// Specifies whether this is for a global resource type, such as a Amazon CloudFront
-        /// distribution. For an Amplify application, use <c>CLOUDFRONT</c>.
+        /// distribution. For an Amplify or Amazon Web Services Amplify Gen 3 application, use
+        /// <c>CLOUDFRONT</c>.
         /// </para>
         ///  
         /// <para>

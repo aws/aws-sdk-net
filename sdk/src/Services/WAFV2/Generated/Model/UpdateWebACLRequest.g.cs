@@ -47,21 +47,21 @@ namespace Amazon.WAFV2.Model
     /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
     /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
     /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-    /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-    /// Gateway. </para> <para> <b>Temporary inconsistencies during updates</b> </para> <para>
-    /// When you create or change a web ACL or other WAF resources, the changes take a small
-    /// amount of time to propagate to all areas where the resources are stored. The propagation
-    /// time can be from a few seconds to a number of minutes. </para> <para> The following
-    /// are examples of the temporary inconsistencies that you might notice during change
-    /// propagation: </para> <ul> <li> <para> After you create a web ACL, if you try to associate
-    /// it with a resource, you might get an exception indicating that the web ACL is unavailable.
-    /// </para> </li> <li> <para> After you add a rule group to a web ACL, the new rule group
-    /// rules might be in effect in one area where the web ACL is used and not in another.
-    /// </para> </li> <li> <para> After you change a rule action setting, you might see the
-    /// old action in some places and the new action in others. </para> </li> <li> <para>
-    /// After you add an IP address to an IP set that is in use in a blocking rule, the new
-    /// address might be blocked in one area while still allowed in another. </para> </li>
-    /// </ul>
+    /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+    /// Access instance, and Amazon Bedrock AgentCore Gateway. </para> <para> <b>Temporary
+    /// inconsistencies during updates</b> </para> <para> When you create or change a web
+    /// ACL or other WAF resources, the changes take a small amount of time to propagate to
+    /// all areas where the resources are stored. The propagation time can be from a few seconds
+    /// to a number of minutes. </para> <para> The following are examples of the temporary
+    /// inconsistencies that you might notice during change propagation: </para> <ul> <li>
+    /// <para> After you create a web ACL, if you try to associate it with a resource, you
+    /// might get an exception indicating that the web ACL is unavailable. </para> </li> <li>
+    /// <para> After you add a rule group to a web ACL, the new rule group rules might be
+    /// in effect in one area where the web ACL is used and not in another. </para> </li>
+    /// <li> <para> After you change a rule action setting, you might see the old action in
+    /// some places and the new action in others. </para> </li> <li> <para> After you add
+    /// an IP address to an IP set that is in use in a blocking rule, the new address might
+    /// be blocked in one area while still allowed in another. </para> </li> </ul>
     /// </summary>
     public partial class UpdateWebACLRequest : AmazonWAFV2Request
     {
@@ -368,7 +368,8 @@ namespace Amazon.WAFV2.Model
         /// Gets and sets the property Scope. 
         /// <para>
         /// Specifies whether this is for a global resource type, such as a Amazon CloudFront
-        /// distribution. For an Amplify application, use <c>CLOUDFRONT</c>.
+        /// distribution. For an Amplify or Amazon Web Services Amplify Gen 3 application, use
+        /// <c>CLOUDFRONT</c>.
         /// </para>
         ///  
         /// <para>

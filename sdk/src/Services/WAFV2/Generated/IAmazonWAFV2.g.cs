@@ -56,12 +56,13 @@ namespace Amazon.WAFV2
     /// that are forwarded to a protected resource. Protected resource types include Amazon
     /// CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, Elastic
     /// Load Balancing for Envoy proxy, AppSync GraphQL API, Amazon Cognito user pool, App
-    /// Runner service, Amplify application, and Amazon Web Services Verified Access instance.
-    /// WAF also lets you control access to your content, to protect the Amazon Web Services
-    /// resource that WAF is monitoring. Based on conditions that you specify, such as the
-    /// IP addresses that requests originate from or the values of query strings, the protected
-    /// resource responds to requests with either the requested content, an HTTP 403 status
-    /// code (Forbidden), or with a custom response. 
+    /// Runner service, Amplify application, Amazon Web Services Amplify Gen 3 application,
+    /// and Amazon Web Services Verified Access instance. WAF also lets you control access
+    /// to your content, to protect the Amazon Web Services resource that WAF is monitoring.
+    /// Based on conditions that you specify, such as the IP addresses that requests originate
+    /// from or the values of query strings, the protected resource responds to requests with
+    /// either the requested content, an HTTP 403 status code (Forbidden), or with a custom
+    /// response. 
     /// </para>
     ///  
     /// <para>
@@ -1097,8 +1098,8 @@ namespace Amazon.WAFV2
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
         /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
         /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-        /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-        /// Gateway. 
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateWebACL service method.</param>
@@ -1220,8 +1221,8 @@ namespace Amazon.WAFV2
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
         /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
         /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-        /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-        /// Gateway. 
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateWebACL service method.</param>
@@ -8508,8 +8509,8 @@ namespace Amazon.WAFV2
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
         /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
         /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-        /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-        /// Gateway. 
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         ///  
         /// <para>
@@ -8686,8 +8687,8 @@ namespace Amazon.WAFV2
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
         /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
         /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-        /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-        /// Gateway. 
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         ///  
         /// <para>

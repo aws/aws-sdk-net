@@ -41,7 +41,8 @@ namespace Amazon.WAFV2.Model
     /// The resource types include Amazon CloudFront distribution, Amazon API Gateway REST
     /// API, Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync GraphQL
     /// API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web
-    /// Services Verified Access instance, and Amazon Bedrock AgentCore Gateway. </para>
+    /// Services Amplify Gen 3 application, Amazon Web Services Verified Access instance,
+    /// and Amazon Bedrock AgentCore Gateway. </para>
     /// </summary>
     public partial class CreateWebACLRequest : AmazonWAFV2Request
     {
@@ -299,7 +300,8 @@ namespace Amazon.WAFV2.Model
         /// Gets and sets the property Scope. 
         /// <para>
         /// Specifies whether this is for a global resource type, such as a Amazon CloudFront
-        /// distribution. For an Amplify application, use <c>CLOUDFRONT</c>.
+        /// distribution. For an Amplify or Amazon Web Services Amplify Gen 3 application, use
+        /// <c>CLOUDFRONT</c>.
         /// </para>
         ///  
         /// <para>

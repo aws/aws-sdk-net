@@ -39,8 +39,8 @@ namespace Amazon.WAFV2.Model
     /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
     /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
     /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-    /// application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-    /// Gateway.
+    /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+    /// Access instance, and Amazon Bedrock AgentCore Gateway.
     /// </summary>
     public partial class WebACL
     {
