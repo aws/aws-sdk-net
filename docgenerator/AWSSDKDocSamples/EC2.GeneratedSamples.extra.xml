@@ -858,9 +858,41 @@
     <value>
       <example>
         <para>
+          This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports TRIM support to the operating system when it is attached to an instance.
+        </para>
+        <code title="To create a volume that reports TRIM support" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.
+        </para>
+        <code title="To create a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
           This example creates a new Provisioned IOPS (SSD) volume with 1000 provisioned IOPS from a snapshot in the Availability Zone ``us-east-1a``.
         </para>
-        <code title="To create a new Provisioned IOPS (SSD) volume from a snapshot" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-1" />
+        <code title="To create a new Provisioned IOPS (SSD) volume from a snapshot" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-3" />
       </example>
     </value>
   </doc>
@@ -876,7 +908,7 @@
         <para>
           This example creates an 80 GiB General Purpose (SSD) volume in the Availability Zone ``us-east-1a``.
         </para>
-        <code title="To create a new volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-2" />
+        <code title="To create a new volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-4" />
       </example>
     </value>
   </doc>
@@ -2461,9 +2493,41 @@
     <value>
       <example>
         <para>
+          This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.
+        </para>
+        <code title="To describe the TRIM setting and state of a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.
+        </para>
+        <code title="To describe a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
           This example describes all of your volumes in the default region.
         </para>
-        <code title="To describe all volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-1" />
+        <code title="To describe all volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-3" />
       </example>
     </value>
   </doc>
@@ -2479,7 +2543,71 @@
         <para>
           This example describes all volumes that are both attached to the instance with the ID i-1234567890abcdef0 and set to delete when the instance terminates.
         </para>
-        <code title="To describe volumes that are attached to a specific instance" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-2" />
+        <code title="To describe volumes that are attached to a specific instance" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.
+        </para>
+        <code title="To describe a modification of the TRIM setting of a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumesModifications-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+        </para>
+        <code title="To describe a modification of a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumesModifications-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.
+        </para>
+        <code title="To describe the status of a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.
+        </para>
+        <code title="To describe the status of a Multi-AZ volume that is catching up" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-2" />
       </example>
     </value>
   </doc>
@@ -2495,7 +2623,7 @@
         <para>
           This example describes the status for the volume ``vol-1234567890abcdef0``.
         </para>
-        <code title="To describe the status of a single volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-1" />
+        <code title="To describe the status of a single volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-3" />
       </example>
     </value>
   </doc>
@@ -2511,7 +2639,7 @@
         <para>
           This example describes the status for all volumes that are impaired. In this example output, there are no impaired volumes.
         </para>
-        <code title="To describe the status of impaired volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-2" />
+        <code title="To describe the status of impaired volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-4" />
       </example>
     </value>
   </doc>
@@ -3008,6 +3136,54 @@
           This example modifies the specified subnet so that all instances launched into this subnet are assigned a public IP address.
         </para>
         <code title="To change a subnet's public IP addressing behavior" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifySubnetAttribute-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting applies the next time the volume is attached to an instance.
+        </para>
+        <code title="To change the TRIM setting of a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifyVolume-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+        </para>
+        <code title="To move the standby replica of a Multi-AZ volume to a different Availability Zone" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifyVolume-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example force-detaches the volume from that instance as part of the move.
+        </para>
+        <code title="To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifyVolume-3" />
       </example>
     </value>
   </doc>

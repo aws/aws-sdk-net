@@ -1155,6 +1155,45 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             var response = client.CreateVolume(new CreateVolumeRequest
             {
                 AvailabilityZone = "us-east-1a",
+                Size = 100,
+                TrimOnAttach = "enabled",
+                VolumeType = "gp3a"
+            });
+
+
+            #endregion
+        }
+
+        public void EC2CreateVolume()
+        {
+            #region CreateVolume-2
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVolume(new CreateVolumeRequest
+            {
+                AvailabilityZone = "us-east-1a",
+                MultiAvailabilityZoneConfiguration = new MultiAvailabilityZoneVolumeConfigurationRequest {
+                    ConfigurationType = "multi-az-1",
+                    StandbyAvailabilityZones = new List<StandbyVolumeAvailabilityZoneRequest> {
+                        new StandbyVolumeAvailabilityZoneRequest { AvailabilityZone = "us-east-1b" }
+                    }
+                },
+                Size = 100,
+                VolumeType = "gp3"
+            });
+
+
+            #endregion
+        }
+
+        public void EC2CreateVolume()
+        {
+            #region CreateVolume-3
+
+            var client = new AmazonEC2Client();
+            var response = client.CreateVolume(new CreateVolumeRequest
+            {
+                AvailabilityZone = "us-east-1a",
                 Iops = 1000,
                 SnapshotId = "snap-066877671789bd71b",
                 VolumeType = "io1"
@@ -1166,7 +1205,7 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
 
         public void EC2CreateVolume()
         {
-            #region CreateVolume-2
+            #region CreateVolume-4
 
             var client = new AmazonEC2Client();
             var response = client.CreateVolume(new CreateVolumeRequest
@@ -2892,6 +2931,40 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             var client = new AmazonEC2Client();
             var response = client.DescribeVolumes(new DescribeVolumesRequest
             {
+                VolumeIds = new List<string> {
+                    "vol-1234567890abcdef0"
+                }
+            });
+
+            List<Volume> volumes = response.Volumes;
+
+            #endregion
+        }
+
+        public void EC2DescribeVolumes()
+        {
+            #region DescribeVolumes-2
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVolumes(new DescribeVolumesRequest
+            {
+                VolumeIds = new List<string> {
+                    "vol-1234567890abcdef0"
+                }
+            });
+
+            List<Volume> volumes = response.Volumes;
+
+            #endregion
+        }
+
+        public void EC2DescribeVolumes()
+        {
+            #region DescribeVolumes-3
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVolumes(new DescribeVolumesRequest
+            {
             });
 
             string nextToken = response.NextToken;
@@ -2902,7 +2975,7 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
 
         public void EC2DescribeVolumes()
         {
-            #region DescribeVolumes-2
+            #region DescribeVolumes-4
 
             var client = new AmazonEC2Client();
             var response = client.DescribeVolumes(new DescribeVolumesRequest
@@ -2928,6 +3001,40 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             #endregion
         }
 
+        public void EC2DescribeVolumesModifications()
+        {
+            #region DescribeVolumesModifications-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVolumesModifications(new DescribeVolumesModificationsRequest
+            {
+                VolumeIds = new List<string> {
+                    "vol-1234567890abcdef0"
+                }
+            });
+
+            List<VolumeModification> volumesModifications = response.VolumesModifications;
+
+            #endregion
+        }
+
+        public void EC2DescribeVolumesModifications()
+        {
+            #region DescribeVolumesModifications-2
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVolumesModifications(new DescribeVolumesModificationsRequest
+            {
+                VolumeIds = new List<string> {
+                    "vol-1234567890abcdef0"
+                }
+            });
+
+            List<VolumeModification> volumesModifications = response.VolumesModifications;
+
+            #endregion
+        }
+
         public void EC2DescribeVolumeStatus()
         {
             #region DescribeVolumeStatus-1
@@ -2948,6 +3055,40 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
         public void EC2DescribeVolumeStatus()
         {
             #region DescribeVolumeStatus-2
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVolumeStatus(new DescribeVolumeStatusRequest
+            {
+                VolumeIds = new List<string> {
+                    "vol-1234567890abcdef0"
+                }
+            });
+
+            List<VolumeStatusItem> volumeStatuses = response.VolumeStatuses;
+
+            #endregion
+        }
+
+        public void EC2DescribeVolumeStatus()
+        {
+            #region DescribeVolumeStatus-3
+
+            var client = new AmazonEC2Client();
+            var response = client.DescribeVolumeStatus(new DescribeVolumeStatusRequest
+            {
+                VolumeIds = new List<string> {
+                    "vol-1234567890abcdef0"
+                }
+            });
+
+            List<VolumeStatusItem> volumeStatuses = response.VolumeStatuses;
+
+            #endregion
+        }
+
+        public void EC2DescribeVolumeStatus()
+        {
+            #region DescribeVolumeStatus-4
 
             var client = new AmazonEC2Client();
             var response = client.DescribeVolumeStatus(new DescribeVolumeStatusRequest
@@ -3467,6 +3608,61 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
                 SubnetId = "subnet-1a2b3c4d"
             });
 
+
+            #endregion
+        }
+
+        public void EC2ModifyVolume()
+        {
+            #region ModifyVolume-1
+
+            var client = new AmazonEC2Client();
+            var response = client.ModifyVolume(new ModifyVolumeRequest
+            {
+                TrimOnAttach = "disabled",
+                VolumeId = "vol-1234567890abcdef0"
+            });
+
+            VolumeModification volumeModification = response.VolumeModification;
+
+            #endregion
+        }
+
+        public void EC2ModifyVolume()
+        {
+            #region ModifyVolume-2
+
+            var client = new AmazonEC2Client();
+            var response = client.ModifyVolume(new ModifyVolumeRequest
+            {
+                MultiAvailabilityZoneConfiguration = new MultiAvailabilityZoneVolumeConfigurationModifyRequest { StandbyAvailabilityZones = new List<StandbyVolumeAvailabilityZoneRequest> {
+                    new StandbyVolumeAvailabilityZoneRequest { AvailabilityZone = "us-east-1c" }
+                } },
+                VolumeId = "vol-1234567890abcdef0"
+            });
+
+            VolumeModification volumeModification = response.VolumeModification;
+
+            #endregion
+        }
+
+        public void EC2ModifyVolume()
+        {
+            #region ModifyVolume-3
+
+            var client = new AmazonEC2Client();
+            var response = client.ModifyVolume(new ModifyVolumeRequest
+            {
+                MultiAvailabilityZoneConfiguration = new MultiAvailabilityZoneVolumeConfigurationModifyRequest {
+                    ForceDetachStandby = true,
+                    StandbyAvailabilityZones = new List<StandbyVolumeAvailabilityZoneRequest> {
+                        new StandbyVolumeAvailabilityZoneRequest { AvailabilityZoneId = "use1-az4" }
+                    }
+                },
+                VolumeId = "vol-1234567890abcdef0"
+            });
+
+            VolumeModification volumeModification = response.VolumeModification;
 
             #endregion
         }
