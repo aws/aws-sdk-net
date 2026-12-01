@@ -160,60 +160,7 @@ namespace Amazon.Runtime.Internal
                 var authSchemes = (IList)endpoint.RawAttributesOrNull["authSchemes"];
                 if (authSchemes != null)
                 {
-                    var schemaFound = false;
-                    var hasMultipleSchemes = authSchemes.Count > 1;
-
-                    foreach (PropertyBag schema in authSchemes)
-                    {
-                        var schemaName = (string)schema["name"];
-                        if (ShouldSkipScheme(request, schemaName))
-                        {
-                            continue;
-                        }
-
-                        switch (schemaName)
-                        {
-                            case "sigv4-s3express":
-                            case "sigv4":
-                            {
-                                request.SignatureVersion = SignatureVersion.SigV4;
-
-                                var signingRegion = (string)schema["signingRegion"];
-                                if (!string.IsNullOrEmpty(signingRegion))
-                                {
-                                    request.AuthenticationRegion = signingRegion;
-                                }
-
-                                ApplyCommonSchema(request, schema);
-                                break;
-                            }
-                            case "sigv4a":
-                            {
-                                request.SignatureVersion = SignatureVersion.SigV4a;
-
-                                // The authentication region could be overriden in the auth resolver by the set in the 
-                                // client config (and that must take precedence over the endpoint rules).
-                                if (string.IsNullOrEmpty(request.AuthenticationRegion))
-                                {
-                                    var signingRegions = ((List<object>)schema["signingRegionSet"]).OfType<string>().ToArray();
-                                    var authenticationRegion = string.Join(",", signingRegions);
-                                    if (!string.IsNullOrEmpty(authenticationRegion))
-                                    {
-                                        request.AuthenticationRegion = authenticationRegion;
-                                    }
-                                }
-
-                                ApplyCommonSchema(request, schema);
-                                break;
-                            }
-                        }
-                        schemaFound = true;
-                        break;
-                    }
-                    if (!schemaFound && authSchemes.Count > 0)
-                    {
-                        throw new AmazonClientException("Cannot find supported authentication schema");
-                    }
+                    ApplyBagAuthSchemes(request, authSchemes);
                 }
             }
 
@@ -228,53 +175,82 @@ namespace Amazon.Runtime.Internal
 
         private static void ApplyTypedAuthSchemes(IRequest request, IReadOnlyList<AuthScheme> schemes)
         {
-            foreach (var scheme in schemes)
+            for (var i = 0; i < schemes.Count; i++)
             {
-                if (ShouldSkipScheme(request, scheme.Name))
+                if (!ShouldSkipScheme(request, schemes[i].Name))
                 {
-                    continue;
+                    ApplyAuthScheme(request, schemes[i]);
+                    return;
                 }
-
-                switch (scheme.Name)
-                {
-                    case "sigv4-s3express":
-                    case "sigv4":
-                        request.SignatureVersion = SignatureVersion.SigV4;
-                        if (!string.IsNullOrEmpty(scheme.SigningRegion))
-                        {
-                            request.AuthenticationRegion = scheme.SigningRegion;
-                        }
-                        break;
-                    case "sigv4a":
-                        request.SignatureVersion = SignatureVersion.SigV4a;
-                        // The authentication region could be overriden in the auth resolver by the set in the
-                        // client config which must take precedence over the endpoint rules.
-                        if (string.IsNullOrEmpty(request.AuthenticationRegion) && scheme.SigningRegionSet != null)
-                        {
-                            var authenticationRegion = string.Join(",", scheme.SigningRegionSet);
-                            if (!string.IsNullOrEmpty(authenticationRegion))
-                            {
-                                request.AuthenticationRegion = authenticationRegion;
-                            }
-                        }
-                        break;
-                }
-
-                if (!string.IsNullOrEmpty(scheme.SigningName))
-                {
-                    request.OverrideSigningServiceName = scheme.SigningName;
-                }
-                if (scheme.DisableDoubleEncoding is bool disableDoubleEncoding)
-                {
-                    request.UseDoubleEncoding = !disableDoubleEncoding;
-                }
-                return;
             }
 
             if (schemes.Count > 0)
             {
                 throw new AmazonClientException("Cannot find supported authentication schema");
             }
+        }
+
+        private static void ApplyBagAuthSchemes(IRequest request, IList authSchemes)
+        {
+            foreach (PropertyBag schema in authSchemes)
+            {
+                if (!ShouldSkipScheme(request, (string)schema["name"]))
+                {
+                    ApplyAuthScheme(request, ToAuthScheme(schema));
+                    return;
+                }
+            }
+
+            if (authSchemes.Count > 0)
+            {
+                throw new AmazonClientException("Cannot find supported authentication schema");
+            }
+        }
+
+        private static void ApplyAuthScheme(IRequest request, AuthScheme scheme)
+        {
+            if (scheme.Name == "sigv4a")
+            {
+                request.SignatureVersion = SignatureVersion.SigV4a;
+
+                // The authentication region could be overriden in the auth resolver by the set in the
+                // client config which must take precedence over the endpoint rules.
+                if (string.IsNullOrEmpty(request.AuthenticationRegion) && scheme.SigningRegionSet != null)
+                {
+                    var authenticationRegion = string.Join(",", scheme.SigningRegionSet);
+                    if (!string.IsNullOrEmpty(authenticationRegion))
+                    {
+                        request.AuthenticationRegion = authenticationRegion;
+                    }
+                }
+            }
+            else
+            {
+                request.SignatureVersion = SignatureVersion.SigV4;
+                if (!string.IsNullOrEmpty(scheme.SigningRegion))
+                {
+                    request.AuthenticationRegion = scheme.SigningRegion;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(scheme.SigningName))
+            {
+                request.OverrideSigningServiceName = scheme.SigningName;
+            }
+            if (scheme.DisableDoubleEncoding is bool disableDoubleEncoding)
+            {
+                request.UseDoubleEncoding = !disableDoubleEncoding;
+            }
+        }
+
+        private static AuthScheme ToAuthScheme(PropertyBag schema)
+        {
+            return new AuthScheme(
+                (string)schema["name"],
+                (string)schema["signingName"],
+                (string)schema["signingRegion"],
+                (schema["signingRegionSet"] as List<object>)?.OfType<string>().ToList(),
+                (bool?)schema["disableDoubleEncoding"]);
         }
 
         private static bool ShouldSkipScheme(IRequest request, string schemaName)
@@ -301,21 +277,6 @@ namespace Amazon.Runtime.Internal
             }
 
             return false;
-        }
-
-        private static void ApplyCommonSchema(IRequest request, PropertyBag schema)
-        {
-            var signingName = (string)schema["signingName"];
-            if (!string.IsNullOrEmpty(signingName))
-            {
-                request.OverrideSigningServiceName = signingName;
-            }
-
-            var disableDoubleEncoding = schema["disableDoubleEncoding"];
-            if (disableDoubleEncoding != null)
-            {
-                request.UseDoubleEncoding = !(bool)disableDoubleEncoding;
-            }
         }
 
         /// <summary>

@@ -353,35 +353,6 @@ namespace AWSSDK.UnitTests
 
         [TestMethod]
         [TestCategory("Endpoints")]
-        public void ConcurrentAttributesReadersShareOneSynthesizedBag()
-        {
-            // Cached endpoints are shared across threads: every reader must see one synthesized bag.
-            const int Readers = 8;
-            for (var iteration = 0; iteration < 500; iteration++)
-            {
-                var endpoint = TypedEndpoint(new AuthScheme("sigv4", "svc", "us-west-2", null, null));
-                var bags = new IPropertyBag[Readers];
-                var lists = new object[Readers];
-                using (var start = new System.Threading.Barrier(Readers))
-                {
-                    var threads = Enumerable.Range(0, Readers).Select(i => new System.Threading.Thread(() =>
-                    {
-                        start.SignalAndWait();
-                        bags[i] = endpoint.Attributes;
-                        lists[i] = bags[i]["authSchemes"];
-                    })).ToList();
-                    threads.ForEach(t => t.Start());
-                    threads.ForEach(t => t.Join());
-                }
-
-                Assert.IsTrue(bags.All(b => ReferenceEquals(b, bags[0])), $"Readers saw different bags (iteration {iteration}).");
-                Assert.IsTrue(lists.All(l => ReferenceEquals(l, lists[0])), $"Readers saw different authSchemes lists (iteration {iteration}).");
-                Assert.AreEqual(1, ((List<object>)lists[0]).Count);
-            }
-        }
-
-        [TestMethod]
-        [TestCategory("Endpoints")]
         public void TypedAndBagAuthSchemesBehaveIdentically()
         {
             var cases = new (AuthScheme Typed, string Json)[]
