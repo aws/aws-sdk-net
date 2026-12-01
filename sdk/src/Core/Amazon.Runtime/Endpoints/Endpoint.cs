@@ -15,7 +15,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using System.Threading;
 
 namespace Amazon.Runtime.Endpoints
 {
@@ -79,10 +78,6 @@ namespace Amazon.Runtime.Endpoints
         private IReadOnlyList<AuthScheme> _authSchemes;
         private bool _authSchemesSynthesized;
 
-        // Guards the one-time synthesis of Attributes["authSchemes"]. Created on first use so endpoints
-        // whose Attributes are never read allocate no lock.
-        private object _synthesisLock;
-
         /// <summary>
         /// Custom endpoint attributes. When typed <see cref="AuthSchemes"/> are set, reading this
         /// builds an "authSchemes" entry in the same shape the rules-based provider produces.
@@ -93,7 +88,18 @@ namespace Amazon.Runtime.Endpoints
             {
                 if (_authSchemes != null && !_authSchemesSynthesized)
                 {
-                    SynthesizeAuthSchemes();
+                    var bag = _attributes ?? new PropertyBag();
+                    if (bag["authSchemes"] == null)
+                    {
+                        var list = new List<object>(_authSchemes.Count);
+                        foreach (var scheme in _authSchemes)
+                        {
+                            list.Add(ToPropertyBag(scheme));
+                        }
+                        bag["authSchemes"] = list;
+                    }
+                    _attributes = bag;
+                    _authSchemesSynthesized = true;
                 }
                 return _attributes;
             }
@@ -124,31 +130,6 @@ namespace Amazon.Runtime.Endpoints
             {
                 _authSchemes = value;
                 _authSchemesSynthesized = false;
-            }
-        }
-
-        private void SynthesizeAuthSchemes()
-        {
-            lock (LazyInitializer.EnsureInitialized(ref _synthesisLock, () => new object()))
-            {
-                if (_authSchemesSynthesized || _authSchemes == null)
-                {
-                    return;
-                }
-
-                var bag = _attributes ?? new PropertyBag();
-                // A provider-supplied list (e.g. from attributesJson) is authoritative; don't overwrite it.
-                if (bag["authSchemes"] == null)
-                {
-                    var list = new List<object>(_authSchemes.Count);
-                    foreach (var scheme in _authSchemes)
-                    {
-                        list.Add(ToPropertyBag(scheme));
-                    }
-                    bag["authSchemes"] = list;
-                }
-                _attributes = bag;
-                _authSchemesSynthesized = true;
             }
         }
 

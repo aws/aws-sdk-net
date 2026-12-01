@@ -177,31 +177,34 @@ namespace Amazon.Runtime.Internal.Endpoints.StandardLibrary
         {
             if (hostLabel == null) return false;
 
-            var hosts = new List<string>();
+            return IsValidHostLabel(hostLabel.AsSpan(), allowSubDomains);
+        }
 
-            if (allowSubDomains)
+        /// <summary>
+        /// Same as <see cref="IsValidHostLabel(string, bool)"/>, without allocating the labels.
+        /// </summary>
+        public static bool IsValidHostLabel(ReadOnlySpan<char> hostLabel, bool allowSubDomains)
+        {
+            while (allowSubDomains)
             {
-                hosts.AddRange(hostLabel.Split('.'));
-            }
-            else
-            {
-                hosts.Add(hostLabel);
-            }
-
-            foreach (var host in hosts)
-            {
-                if (!IsVirtualHostableName(host))
+                var dot = hostLabel.IndexOf('.');
+                if (dot < 0)
+                {
+                    break;
+                }
+                if (!IsVirtualHostableName(hostLabel.Slice(0, dot)))
                 {
                     return false;
                 }
+                hostLabel = hostLabel.Slice(dot + 1);
             }
 
-            return true;
+            return IsVirtualHostableName(hostLabel);
         }
 
-        private static bool IsVirtualHostableName(string name)
+        private static bool IsVirtualHostableName(ReadOnlySpan<char> name)
         {
-            if (string.IsNullOrEmpty(name) || name.Length < 1 || name.Length > 63)
+            if (name.Length < 1 || name.Length > 63)
             {
                 return false;
             }
@@ -229,35 +232,39 @@ namespace Amazon.Runtime.Internal.Endpoints.StandardLibrary
         {
             if (hostLabel == null) return false;
 
+            return IsVirtualHostableS3Bucket(hostLabel.AsSpan(), allowSubDomains);
+        }
+
+        /// <summary>
+        /// Same as <see cref="IsVirtualHostableS3Bucket(string, bool)"/>, without allocating the labels.
+        /// </summary>
+        public static bool IsVirtualHostableS3Bucket(ReadOnlySpan<char> hostLabel, bool allowSubDomains)
+        {
             if (IsIpV4Address(hostLabel))
             {
                 return false;
             }
 
-            var hosts = new List<string>();
-            if (allowSubDomains)
+            while (allowSubDomains)
             {
-                hosts.AddRange(hostLabel.Split('.'));
-            }
-            else
-            {
-                hosts.Add(hostLabel);
-            }
-
-            foreach (var host in hosts)
-            {
-                if (!IsVirtualHostableS3Name(host))
+                var dot = hostLabel.IndexOf('.');
+                if (dot < 0)
+                {
+                    break;
+                }
+                if (!IsVirtualHostableS3Name(hostLabel.Slice(0, dot)))
                 {
                     return false;
                 }
+                hostLabel = hostLabel.Slice(dot + 1);
             }
 
-            return true;
+            return IsVirtualHostableS3Name(hostLabel);
         }
 
-        private static bool IsVirtualHostableS3Name(string name)
+        private static bool IsVirtualHostableS3Name(ReadOnlySpan<char> name)
         {
-            if (string.IsNullOrEmpty(name) || name.Length < 3 || name.Length > 63)
+            if (name.Length < 3 || name.Length > 63)
             {
                 return false;
             }
@@ -275,10 +282,25 @@ namespace Amazon.Runtime.Internal.Endpoints.StandardLibrary
             return true;
         }
 
-        private static bool IsIpV4Address(string name)
+        private static bool IsIpV4Address(ReadOnlySpan<char> name)
         {
             const byte IpV4AddressPartsCount = 4;
-            var parts = name.Split('.');
+
+            // Only a name with exactly three dots can be four parts; parse those with the existing string logic.
+            var dots = 0;
+            foreach (var c in name)
+            {
+                if (c == '.')
+                {
+                    dots++;
+                }
+            }
+            if (dots != IpV4AddressPartsCount - 1)
+            {
+                return false;
+            }
+
+            var parts = name.ToString().Split('.');
             if (parts.Length != IpV4AddressPartsCount)
             {
                 return false;

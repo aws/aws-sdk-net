@@ -311,6 +311,26 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("Endpoints")]
         [TestCategory("StandardLibrary")]
+        [DataRow("my-bucket", false, true, true)]
+        [DataRow("My-Bucket", false, true, false)]
+        [DataRow("my-bucket.example.com", true, true, true)]
+        [DataRow("my.bucket.name", false, false, false)]
+        [DataRow("192.168.5.4", true, true, false)]
+        [DataRow("ab", false, true, false)]
+        [DataRow("-bucket", false, false, false)]
+        [DataRow("bucket.", true, false, false)]
+        [DataRow("", true, false, false)]
+        public void HostLabelChecks_StringAndSpanOverloadsAgree(string label, bool allowSubDomains, bool validHostLabel, bool virtualHostableBucket)
+        {
+            Assert.AreEqual(validHostLabel, Fn.IsValidHostLabel(label, allowSubDomains));
+            Assert.AreEqual(validHostLabel, Fn.IsValidHostLabel(label.AsSpan(), allowSubDomains));
+            Assert.AreEqual(virtualHostableBucket, Fn.IsVirtualHostableS3Bucket(label, allowSubDomains));
+            Assert.AreEqual(virtualHostableBucket, Fn.IsVirtualHostableS3Bucket(label.AsSpan(), allowSubDomains));
+        }
+
+        [TestMethod]
+        [TestCategory("Endpoints")]
+        [TestCategory("StandardLibrary")]
         public void Partition_TypedPropertiesAndIndexerStayInSync()
         {
             var partition = new Partition();
