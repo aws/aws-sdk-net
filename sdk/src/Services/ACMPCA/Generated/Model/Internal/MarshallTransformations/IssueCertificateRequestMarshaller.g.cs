@@ -92,6 +92,11 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
                     context.Writer.WriteTextString("IdempotencyToken");
                     context.Writer.WriteTextString(publicRequest.IdempotencyToken);
                 }
+                if (publicRequest.IsSetReturnValues())
+                {
+                    context.Writer.WriteTextString("ReturnValues");
+                    context.Writer.WriteTextString(publicRequest.ReturnValues);
+                }
                 if (publicRequest.IsSetSigningAlgorithm())
                 {
                     context.Writer.WriteTextString("SigningAlgorithm");

@@ -102,6 +102,16 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
 
                     context.Writer.WriteEndMap();
                 }
+                if (publicRequest.IsSetServiceAffiliation())
+                {
+                    context.Writer.WriteTextString("ServiceAffiliation");
+                    context.Writer.WriteStartMap(null);
+
+                    var marshaller = ServiceAffiliationMarshaller.Instance;
+                    marshaller.Marshall(publicRequest.ServiceAffiliation, context);
+
+                    context.Writer.WriteEndMap();
+                }
                 if (publicRequest.IsSetTags())
                 {
                     context.Writer.WriteTextString("Tags");

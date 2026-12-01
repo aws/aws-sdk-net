@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-16"?>
 <property-value-rules>
   <property-value-rule>
+    <property>Amazon.ACMPCA.Model.BatchCreateCertificateAuthorityReplicaRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityRequest.IdempotencyToken</property>
     <min>1</min>
     <max>36</max>
@@ -8,6 +14,18 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityResponse.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityAssociationRequest.AssociatedResourceArn</property>
+    <min>5</min>
+    <max>256</max>
+    <pattern>^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityAssociationRequest.CertificateAuthorityArn</property>
     <min>5</min>
     <max>200</max>
     <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
@@ -33,6 +51,24 @@
     <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityAuditReportResponse.S3Key</property>
     <min>0</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityReplicaRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityReplicaRequest.IdempotencyToken</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[!-~]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.CreateCertificateAuthorityReplicaRequest.ReplicaRegion</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^([a-z]+-){2,3}\d+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ACMPCA.Model.CreatePermissionRequest.CertificateAuthorityArn</property>
@@ -62,6 +98,18 @@
     <property>Amazon.ACMPCA.Model.DeleteCertificateAuthorityRequest.PermanentDeletionTimeInDays</property>
     <min>7</min>
     <max>30</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.DeleteCertificateAuthorityAssociationRequest.AssociatedResourceArn</property>
+    <min>5</min>
+    <max>256</max>
+    <pattern>^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.DeleteCertificateAuthorityAssociationRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ACMPCA.Model.DeletePermissionRequest.CertificateAuthorityArn</property>
@@ -208,6 +256,48 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ACMPCA.Model.ListCertificateAuthoritiesResponse.NextToken</property>
+    <min>1</min>
+    <max>43739</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityAssociationsRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityAssociationsRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityAssociationsRequest.NextToken</property>
+    <min>1</min>
+    <max>43739</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityAssociationsResponse.NextToken</property>
+    <min>1</min>
+    <max>43739</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityReplicasRequest.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityReplicasRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityReplicasRequest.NextToken</property>
+    <min>1</min>
+    <max>43739</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ListCertificateAuthorityReplicasResponse.NextToken</property>
     <min>1</min>
     <max>43739</max>
   </property-value-rule>
@@ -380,6 +470,30 @@
     <pattern>^([0-2])\.([0-9]|([0-3][0-9]))((\.([0-9]+)){0,126})$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ACMPCA.Model.Association.AssociatedResourceArn</property>
+    <min>5</min>
+    <max>256</max>
+    <pattern>^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.Association.CertificateAuthorityArn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.BatchCreateCertificateAuthorityReplicaRequestEntry.IdempotencyToken</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[!-~]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.BatchCreateCertificateAuthorityReplicaRequestEntry.ReplicaRegion</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^([a-z]+-){2,3}\d+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ACMPCA.Model.CertificateAuthority.Arn</property>
     <min>5</min>
     <max>200</max>
@@ -452,6 +566,12 @@
     <min>0</min>
     <max>64</max>
     <pattern>^([0-2])\.([0-9]|([0-3][0-9]))((\.([0-9]+)){0,126})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.FailedReplica.Region</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^([a-z]+-){2,3}\d+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ACMPCA.Model.GeneralName.DnsName</property>
@@ -530,6 +650,24 @@
     <property>Amazon.ACMPCA.Model.Qualifier.CpsUri</property>
     <min>0</min>
     <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.Replica.Arn</property>
+    <min>5</min>
+    <max>200</max>
+    <pattern>^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.Replica.Region</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^([a-z]+-){2,3}\d+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ACMPCA.Model.ServiceAffiliation.ServiceAffiliationCode</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Z][A-Z0-9_]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ACMPCA.Model.Tag.Key</property>

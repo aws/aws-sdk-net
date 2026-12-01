@@ -73,9 +73,29 @@ namespace Amazon.ACMPCA
     public class ActionType : ConstantClass
     {
         /// <summary>
+        /// Constant CreateCertificateAuthorityAssociation for ActionType
+        /// </summary>
+        public static readonly ActionType CreateCertificateAuthorityAssociation = new ActionType("CreateCertificateAuthorityAssociation");
+
+        /// <summary>
+        /// Constant DeleteCertificateAuthorityAssociation for ActionType
+        /// </summary>
+        public static readonly ActionType DeleteCertificateAuthorityAssociation = new ActionType("DeleteCertificateAuthorityAssociation");
+
+        /// <summary>
+        /// Constant DescribeCertificateAuthority for ActionType
+        /// </summary>
+        public static readonly ActionType DescribeCertificateAuthority = new ActionType("DescribeCertificateAuthority");
+
+        /// <summary>
         /// Constant GetCertificate for ActionType
         /// </summary>
         public static readonly ActionType GetCertificate = new ActionType("GetCertificate");
+
+        /// <summary>
+        /// Constant GetCertificateAuthorityCertificate for ActionType
+        /// </summary>
+        public static readonly ActionType GetCertificateAuthorityCertificate = new ActionType("GetCertificateAuthorityCertificate");
 
         /// <summary>
         /// Constant IssueCertificate for ActionType
@@ -318,6 +338,11 @@ namespace Amazon.ACMPCA
         public static readonly CertificateAuthorityUsageMode GENERAL_PURPOSE = new CertificateAuthorityUsageMode("GENERAL_PURPOSE");
 
         /// <summary>
+        /// Constant SERVICE_AFFILIATED for CertificateAuthorityUsageMode
+        /// </summary>
+        public static readonly CertificateAuthorityUsageMode SERVICE_AFFILIATED = new CertificateAuthorityUsageMode("SERVICE_AFFILIATED");
+
+        /// <summary>
         /// Constant SHORT_LIVED_CERTIFICATE for CertificateAuthorityUsageMode
         /// </summary>
         public static readonly CertificateAuthorityUsageMode SHORT_LIVED_CERTIFICATE = new CertificateAuthorityUsageMode("SHORT_LIVED_CERTIFICATE");
@@ -512,6 +537,47 @@ namespace Amazon.ACMPCA
     }
 
     /// <summary>
+    /// Constants used for properties of type IssueCertificateReturnValue.
+    /// </summary>
+    public class IssueCertificateReturnValue : ConstantClass
+    {
+        /// <summary>
+        /// Constant ARN for IssueCertificateReturnValue
+        /// </summary>
+        public static readonly IssueCertificateReturnValue ARN = new IssueCertificateReturnValue("ARN");
+
+        /// <summary>
+        /// Constant CERTIFICATE for IssueCertificateReturnValue
+        /// </summary>
+        public static readonly IssueCertificateReturnValue CERTIFICATE = new IssueCertificateReturnValue("CERTIFICATE");
+
+        /// <summary>
+        /// Constructs a custom IssueCertificateReturnValue for a value not among the defined constants.
+        /// </summary>
+        public IssueCertificateReturnValue(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IssueCertificateReturnValue FindValue(string value)
+        {
+            return FindValue<IssueCertificateReturnValue>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IssueCertificateReturnValue(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type KeyAlgorithm.
     /// </summary>
     public class KeyAlgorithm : ConstantClass
@@ -639,6 +705,47 @@ namespace Amazon.ACMPCA
     }
 
     /// <summary>
+    /// Constants used for properties of type MultiRegionType.
+    /// </summary>
+    public class MultiRegionType : ConstantClass
+    {
+        /// <summary>
+        /// Constant PRIMARY for MultiRegionType
+        /// </summary>
+        public static readonly MultiRegionType PRIMARY = new MultiRegionType("PRIMARY");
+
+        /// <summary>
+        /// Constant REPLICA for MultiRegionType
+        /// </summary>
+        public static readonly MultiRegionType REPLICA = new MultiRegionType("REPLICA");
+
+        /// <summary>
+        /// Constructs a custom MultiRegionType for a value not among the defined constants.
+        /// </summary>
+        public MultiRegionType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MultiRegionType FindValue(string value)
+        {
+            return FindValue<MultiRegionType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MultiRegionType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PolicyQualifierId.
     /// </summary>
     public class PolicyQualifierId : ConstantClass
@@ -669,6 +776,67 @@ namespace Amazon.ACMPCA
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator PolicyQualifierId(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ReplicaFailureReason.
+    /// </summary>
+    public class ReplicaFailureReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONFLICT for ReplicaFailureReason
+        /// </summary>
+        public static readonly ReplicaFailureReason CONFLICT = new ReplicaFailureReason("CONFLICT");
+
+        /// <summary>
+        /// Constant INVALID_TAG for ReplicaFailureReason
+        /// </summary>
+        public static readonly ReplicaFailureReason INVALID_TAG = new ReplicaFailureReason("INVALID_TAG");
+
+        /// <summary>
+        /// Constant LIMIT_EXCEEDED for ReplicaFailureReason
+        /// </summary>
+        public static readonly ReplicaFailureReason LIMIT_EXCEEDED = new ReplicaFailureReason("LIMIT_EXCEEDED");
+
+        /// <summary>
+        /// Constant OTHER for ReplicaFailureReason
+        /// </summary>
+        public static readonly ReplicaFailureReason OTHER = new ReplicaFailureReason("OTHER");
+
+        /// <summary>
+        /// Constant REQUEST_IN_PROGRESS for ReplicaFailureReason
+        /// </summary>
+        public static readonly ReplicaFailureReason REQUEST_IN_PROGRESS = new ReplicaFailureReason("REQUEST_IN_PROGRESS");
+
+        /// <summary>
+        /// Constant REQUEST_TIMED_OUT for ReplicaFailureReason
+        /// </summary>
+        public static readonly ReplicaFailureReason REQUEST_TIMED_OUT = new ReplicaFailureReason("REQUEST_TIMED_OUT");
+
+        /// <summary>
+        /// Constructs a custom ReplicaFailureReason for a value not among the defined constants.
+        /// </summary>
+        public ReplicaFailureReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ReplicaFailureReason FindValue(string value)
+        {
+            return FindValue<ReplicaFailureReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ReplicaFailureReason(string value)
         {
             return FindValue(value);
         }

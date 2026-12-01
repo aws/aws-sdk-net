@@ -182,6 +182,21 @@ namespace Amazon.ACMPCA.Model
         internal bool IsSetRevocationConfiguration() => this.RevocationConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property ServiceAffiliation. 
+        /// <para>
+        /// Specifies the Amazon Web Services service that can issue certificates from the new
+        /// private CA. Specify this parameter when you set <c>UsageMode</c> to <c>SERVICE_AFFILIATED</c>.
+        /// You can't change the service affiliation after you create the CA.
+        /// </para>
+        /// </summary>
+        public ServiceAffiliation ServiceAffiliation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ServiceAffiliation property is set.
+        /// </summary>
+        internal bool IsSetServiceAffiliation() => this.ServiceAffiliation != null;
+
+        /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
         /// Key-value pairs that will be attached to the new private CA. You can associate up
@@ -208,9 +223,14 @@ namespace Amazon.ACMPCA.Model
         /// Gets and sets the property UsageMode. 
         /// <para>
         /// Specifies whether the CA issues general-purpose certificates that typically require
-        /// a revocation mechanism, or short-lived certificates that may optionally omit revocation
-        /// because they expire quickly. Short-lived certificate validity is limited to seven
-        /// days.
+        /// a revocation mechanism, short-lived certificates that might omit revocation because
+        /// they expire quickly, or certificates that only an affiliated Amazon Web Services service
+        /// can issue. Short-lived certificate validity is limited to seven days. For <c>SERVICE_AFFILIATED</c>,
+        /// you must also specify <c>ServiceAffiliation</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can't change the usage mode after you create the CA.
         /// </para>
         ///  
         /// <para>

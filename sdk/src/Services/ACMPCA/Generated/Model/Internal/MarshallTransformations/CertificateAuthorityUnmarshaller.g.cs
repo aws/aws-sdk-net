@@ -98,6 +98,12 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "MultiRegionConfiguration":
+                        context.AddPathSegment("MultiRegionConfiguration");
+                        unmarshalledObject.MultiRegionConfiguration = MultiRegionConfigurationUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "NotAfter":
                         context.AddPathSegment("NotAfter");
                         unmarshalledObject.NotAfter = CborNullableDateTimeUnmarshaller.Instance.Unmarshall(context);
@@ -131,6 +137,12 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
                     case "Serial":
                         context.AddPathSegment("Serial");
                         unmarshalledObject.Serial = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "ServiceAffiliation":
+                        context.AddPathSegment("ServiceAffiliation");
+                        unmarshalledObject.ServiceAffiliation = ServiceAffiliationUnmarshaller.Instance.Unmarshall(context);
                         context.PopPathSegment();
                         break;
 

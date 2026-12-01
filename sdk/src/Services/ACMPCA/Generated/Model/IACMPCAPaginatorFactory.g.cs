@@ -39,6 +39,18 @@ namespace Amazon.ACMPCA.Model
         IListCertificateAuthoritiesPaginator ListCertificateAuthorities(ListCertificateAuthoritiesRequest request);
 
         /// <summary>
+        /// Paginator for ListCertificateAuthorityAssociations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCertificateAuthorityAssociationsPaginator ListCertificateAuthorityAssociations(ListCertificateAuthorityAssociationsRequest request);
+
+        /// <summary>
+        /// Paginator for ListCertificateAuthorityReplicas operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCertificateAuthorityReplicasPaginator ListCertificateAuthorityReplicas(ListCertificateAuthorityReplicasRequest request);
+
+        /// <summary>
         /// Paginator for ListPermissions operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

@@ -141,6 +141,22 @@ namespace Amazon.ACMPCA.Model
         internal bool IsSetIdempotencyToken() => this.IdempotencyToken != null;
 
         /// <summary>
+        /// Gets and sets the property ReturnValues. 
+        /// <para>
+        /// Specifies what the response contains. With <c>ARN</c>, the default, the response contains
+        /// only the ARN of the issued certificate. With <c>CERTIFICATE</c>, the response also
+        /// contains the issued certificate and its certificate chain. To use <c>CERTIFICATE</c>,
+        /// you must have the <c>acm-pca:GetCertificate</c> permission on the private CA.
+        /// </para>
+        /// </summary>
+        public IssueCertificateReturnValue ReturnValues { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReturnValues property is set.
+        /// </summary>
+        internal bool IsSetReturnValues() => this.ReturnValues != null;
+
+        /// <summary>
         /// Gets and sets the property SigningAlgorithm. 
         /// <para>
         /// The name of the algorithm that will be used to sign the certificate to be issued.
