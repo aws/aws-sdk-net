@@ -32,7 +32,7 @@ namespace Amazon.AppMonetization
     public partial class AmazonAppMonetizationConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("AppMonetization", "4.1.0.0");
+            InternalSDKUtils.BuildUserAgentString("AppMonetization", "4.1.0.1");
 
         private static readonly AmazonAppMonetizationEndpointResolver EndpointResolver =
             new AmazonAppMonetizationEndpointResolver();

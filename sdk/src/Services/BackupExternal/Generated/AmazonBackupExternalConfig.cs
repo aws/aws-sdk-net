@@ -32,7 +32,7 @@ namespace Amazon.BackupExternal
     public partial class AmazonBackupExternalConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Backup External", "4.1.0.0");
+            InternalSDKUtils.BuildUserAgentString("Backup External", "4.1.0.1");
 
         private static readonly AmazonBackupExternalEndpointResolver EndpointResolver =
             new AmazonBackupExternalEndpointResolver();
