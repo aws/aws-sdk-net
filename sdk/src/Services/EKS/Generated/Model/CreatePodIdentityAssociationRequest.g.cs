@@ -286,5 +286,36 @@ namespace Amazon.EKS.Model
         /// Checks to see if the TargetRoleArn property is set.
         /// </summary>
         internal bool IsSetTargetRoleArn() => this.TargetRoleArn != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityConfig. 
+        /// <para>
+        /// The workload identity configuration for the association. Workload identity gives each
+        /// workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default,
+        /// the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no
+        /// additional configuration. It can also be delivered as an X.509 certificate or a JWT.
+        /// Workload identity applies only to Pods that are created after it's enabled.
+        /// </para>
+        ///  
+        /// <para>
+        /// To enable workload identity, set <c>enabled</c> to <c>true</c> and provide <c>templateArn</c>
+        /// and <c>providerArn</c>. You can't enable workload identity on an association that
+        /// also sets <c>targetRoleArn</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You create the workload identity template, its policy, and the IAM Workload Identity
+        /// Provider before you create the association. EKS Pod Identity doesn't create them for
+        /// you. The trust policy of the IAM role in <c>roleArn</c> must also allow the <c>sts:SetContext</c>
+        /// action in addition to <c>sts:AssumeRole</c>. EKS Pod Identity can't add this permission.
+        /// If it's missing, credential requests from workloads that use this association fail.
+        /// </para>
+        /// </summary>
+        public WorkloadIdentityConfigRequest WorkloadIdentityConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityConfig property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityConfig() => this.WorkloadIdentityConfig != null;
     }
 }

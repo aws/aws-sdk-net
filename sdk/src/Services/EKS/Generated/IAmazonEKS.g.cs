@@ -5238,10 +5238,11 @@ namespace Amazon.EKS
 #if NETFRAMEWORK
         /// <summary>
         /// Updates a EKS Pod Identity association. In an update, you can change the IAM role,
-        /// the target IAM role, or <c>disableSessionTags</c>. You must change at least one of
-        /// these in an update. An association can't be moved between clusters, namespaces, or
-        /// service accounts. If you need to edit the namespace or service account, you need to
-        /// delete the association and then create a new association with your desired settings.
+        /// the target IAM role, <c>disableSessionTags</c>, or <c>workloadIdentityConfig</c>.
+        /// You must change at least one of these in an update. An association can't be moved
+        /// between clusters, namespaces, or service accounts. If you need to edit the namespace
+        /// or service account, you need to delete the association and then create a new association
+        /// with your desired settings.
         /// 
         ///  
         /// <para>
@@ -5285,10 +5286,11 @@ namespace Amazon.EKS
 
         /// <summary>
         /// Updates a EKS Pod Identity association. In an update, you can change the IAM role,
-        /// the target IAM role, or <c>disableSessionTags</c>. You must change at least one of
-        /// these in an update. An association can't be moved between clusters, namespaces, or
-        /// service accounts. If you need to edit the namespace or service account, you need to
-        /// delete the association and then create a new association with your desired settings.
+        /// the target IAM role, <c>disableSessionTags</c>, or <c>workloadIdentityConfig</c>.
+        /// You must change at least one of these in an update. An association can't be moved
+        /// between clusters, namespaces, or service accounts. If you need to edit the namespace
+        /// or service account, you need to delete the association and then create a new association
+        /// with your desired settings.
         /// 
         ///  
         /// <para>

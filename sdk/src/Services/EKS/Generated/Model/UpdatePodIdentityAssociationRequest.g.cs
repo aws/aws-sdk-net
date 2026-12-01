@@ -32,22 +32,23 @@ namespace Amazon.EKS.Model
     /// <summary>
     /// Container for the parameters to the UpdatePodIdentityAssociation operation. Updates
     /// a EKS Pod Identity association. In an update, you can change the IAM role, the target
-    /// IAM role, or <c>disableSessionTags</c>. You must change at least one of these in an
-    /// update. An association can't be moved between clusters, namespaces, or service accounts.
-    /// If you need to edit the namespace or service account, you need to delete the association
-    /// and then create a new association with your desired settings. <para> Similar to Amazon
-    /// Web Services IAM behavior, EKS Pod Identity associations are eventually consistent,
-    /// and may take several seconds to be effective after the initial API call returns successfully.
-    /// You must design your applications to account for these potential delays. We recommend
-    /// that you don’t include association create/updates in the critical, high-availability
-    /// code paths of your application. Instead, make changes in a separate initialization
-    /// or setup routine that you run less frequently. </para> <para> You can set a <i>target
-    /// IAM role</i> in the same or a different account for advanced scenarios. With a target
-    /// role, EKS Pod Identity automatically performs two role assumptions in sequence: first
-    /// assuming the role in the association that is in this account, then using those credentials
-    /// to assume the target IAM role. This process provides your Pod with temporary credentials
-    /// that have the permissions defined in the target role, allowing secure access to resources
-    /// in another Amazon Web Services account. </para>
+    /// IAM role, <c>disableSessionTags</c>, or <c>workloadIdentityConfig</c>. You must change
+    /// at least one of these in an update. An association can't be moved between clusters,
+    /// namespaces, or service accounts. If you need to edit the namespace or service account,
+    /// you need to delete the association and then create a new association with your desired
+    /// settings. <para> Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations
+    /// are eventually consistent, and may take several seconds to be effective after the
+    /// initial API call returns successfully. You must design your applications to account
+    /// for these potential delays. We recommend that you don’t include association create/updates
+    /// in the critical, high-availability code paths of your application. Instead, make changes
+    /// in a separate initialization or setup routine that you run less frequently. </para>
+    /// <para> You can set a <i>target IAM role</i> in the same or a different account for
+    /// advanced scenarios. With a target role, EKS Pod Identity automatically performs two
+    /// role assumptions in sequence: first assuming the role in the association that is in
+    /// this account, then using those credentials to assume the target IAM role. This process
+    /// provides your Pod with temporary credentials that have the permissions defined in
+    /// the target role, allowing secure access to resources in another Amazon Web Services
+    /// account. </para>
     /// </summary>
     public partial class UpdatePodIdentityAssociationRequest : AmazonEKSRequest
     {
@@ -197,5 +198,53 @@ namespace Amazon.EKS.Model
         /// Checks to see if the TargetRoleArn property is set.
         /// </summary>
         internal bool IsSetTargetRoleArn() => this.TargetRoleArn != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityConfig. 
+        /// <para>
+        /// The workload identity configuration to change on the association. Omit a member to
+        /// keep its current value. To change the template or provider, provide both ARNs, even
+        /// if only one changes. Changing the ARNs doesn't change <c>enabled</c>.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>Enable:</b> Set <c>enabled</c> to <c>true</c>. Provide <c>templateArn</c> and
+        /// <c>providerArn</c> unless the association already has them. The trust policy of the
+        /// IAM role must allow <c>sts:SetContext</c>. Workload identity applies only to Pods
+        /// that are created after it's enabled. Recreate existing Pods to have them receive the
+        /// identity.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Disable:</b> Set <c>enabled</c> to <c>false</c>. The association keeps its ARNs,
+        /// so you can enable workload identity again without providing them.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Clear the ARNs:</b> Set <c>templateArn</c> and <c>providerArn</c> to an empty
+        /// string. You can do this only while workload identity is disabled, or in the same request
+        /// that disables it.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// You can't use <c>targetRoleArn</c> while workload identity is enabled. To switch to
+        /// workload identity, set <c>enabled</c> to <c>true</c> and clear <c>targetRoleArn</c>
+        /// in the same request. To switch back, set <c>enabled</c> to <c>false</c> and set <c>targetRoleArn</c>
+        /// in the same request.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changes to workload identity can take several hours to take effect. Workloads that
+        /// are already running might continue to receive new workload identities until their
+        /// current session expires, and identities that were already issued remain valid until
+        /// they expire.
+        /// </para>
+        /// </summary>
+        public WorkloadIdentityConfigRequest WorkloadIdentityConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityConfig property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityConfig() => this.WorkloadIdentityConfig != null;
     }
 }

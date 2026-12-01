@@ -299,5 +299,21 @@ namespace Amazon.EKS.Model
         /// Checks to see if the TargetRoleArn property is set.
         /// </summary>
         internal bool IsSetTargetRoleArn() => this.TargetRoleArn != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityConfig. 
+        /// <para>
+        /// The workload identity configuration of the association. This object is absent if workload
+        /// identity was never configured for the association. It shows the stored configuration.
+        /// After a change, workloads that are already running might use the previous configuration
+        /// until their current session expires.
+        /// </para>
+        /// </summary>
+        public WorkloadIdentityConfigResponse WorkloadIdentityConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityConfig property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityConfig() => this.WorkloadIdentityConfig != null;
     }
 }
