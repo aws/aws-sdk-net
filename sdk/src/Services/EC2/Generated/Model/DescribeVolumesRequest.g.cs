@@ -167,8 +167,8 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>volume-type</c> - The Amazon EBS volume type (<c>gp2</c> | <c>gp3</c> | <c>io1</c>
-        /// | <c>io2</c> | <c>st1</c> | <c>sc1</c>| <c>standard</c>)
+        ///  <c>volume-type</c> - The Amazon EBS volume type (<c>gp2</c> | <c>gp3</c> | <c>gp3a</c>
+        /// | <c>io1</c> | <c>io2</c> | <c>io2a</c> | <c>st1</c> | <c>sc1</c>| <c>standard</c>)
         /// </para>
         ///  </li> </ul>
         /// <para />

@@ -102,6 +102,20 @@ namespace Amazon.EC2.Model
         internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
 
         /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability
+        /// Zone volumes.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property SnapshotId. 
         /// <para>
         /// The ID of the snapshot.

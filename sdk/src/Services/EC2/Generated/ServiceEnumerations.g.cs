@@ -6573,6 +6573,52 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type FailoverReadiness.
+    /// </summary>
+    public class FailoverReadiness : ConstantClass
+    {
+        /// <summary>
+        /// Constant InsufficientData for FailoverReadiness
+        /// </summary>
+        public static readonly FailoverReadiness InsufficientData = new FailoverReadiness("insufficient-data");
+
+        /// <summary>
+        /// Constant NotReady for FailoverReadiness
+        /// </summary>
+        public static readonly FailoverReadiness NotReady = new FailoverReadiness("not-ready");
+
+        /// <summary>
+        /// Constant Ready for FailoverReadiness
+        /// </summary>
+        public static readonly FailoverReadiness Ready = new FailoverReadiness("ready");
+
+        /// <summary>
+        /// Constructs a custom FailoverReadiness for a value not among the defined constants.
+        /// </summary>
+        public FailoverReadiness(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FailoverReadiness FindValue(string value)
+        {
+            return FindValue<FailoverReadiness>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FailoverReadiness(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type FastLaunchResourceType.
     /// </summary>
     public class FastLaunchResourceType : ConstantClass
@@ -22205,6 +22251,42 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type MultiAzConfigurationType.
+    /// </summary>
+    public class MultiAzConfigurationType : ConstantClass
+    {
+        /// <summary>
+        /// Constant MultiAz1 for MultiAzConfigurationType
+        /// </summary>
+        public static readonly MultiAzConfigurationType MultiAz1 = new MultiAzConfigurationType("multi-az-1");
+
+        /// <summary>
+        /// Constructs a custom MultiAzConfigurationType for a value not among the defined constants.
+        /// </summary>
+        public MultiAzConfigurationType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MultiAzConfigurationType FindValue(string value)
+        {
+            return FindValue<MultiAzConfigurationType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MultiAzConfigurationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type MulticastSupportValue.
     /// </summary>
     public class MulticastSupportValue : ConstantClass
@@ -24542,6 +24624,57 @@ namespace Amazon.EC2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ReplacementStrategy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ReplicationDataState.
+    /// </summary>
+    public class ReplicationDataState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CatchingUp for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState CatchingUp = new ReplicationDataState("catching-up");
+
+        /// <summary>
+        /// Constant InSync for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState InSync = new ReplicationDataState("in-sync");
+
+        /// <summary>
+        /// Constant InsufficientData for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState InsufficientData = new ReplicationDataState("insufficient-data");
+
+        /// <summary>
+        /// Constant OutOfSync for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState OutOfSync = new ReplicationDataState("out-of-sync");
+
+        /// <summary>
+        /// Constructs a custom ReplicationDataState for a value not among the defined constants.
+        /// </summary>
+        public ReplicationDataState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ReplicationDataState FindValue(string value)
+        {
+            return FindValue<ReplicationDataState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ReplicationDataState(string value)
         {
             return FindValue(value);
         }
@@ -31258,6 +31391,88 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type TrimOnAttach.
+    /// </summary>
+    public class TrimOnAttach : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for TrimOnAttach
+        /// </summary>
+        public static readonly TrimOnAttach Disabled = new TrimOnAttach("disabled");
+
+        /// <summary>
+        /// Constant Enabled for TrimOnAttach
+        /// </summary>
+        public static readonly TrimOnAttach Enabled = new TrimOnAttach("enabled");
+
+        /// <summary>
+        /// Constructs a custom TrimOnAttach for a value not among the defined constants.
+        /// </summary>
+        public TrimOnAttach(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TrimOnAttach FindValue(string value)
+        {
+            return FindValue<TrimOnAttach>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TrimOnAttach(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TrimState.
+    /// </summary>
+    public class TrimState : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for TrimState
+        /// </summary>
+        public static readonly TrimState Disabled = new TrimState("disabled");
+
+        /// <summary>
+        /// Constant Enabled for TrimState
+        /// </summary>
+        public static readonly TrimState Enabled = new TrimState("enabled");
+
+        /// <summary>
+        /// Constructs a custom TrimState for a value not among the defined constants.
+        /// </summary>
+        public TrimState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TrimState FindValue(string value)
+        {
+            return FindValue<TrimState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TrimState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TrustProviderType.
     /// </summary>
     public class TrustProviderType : ConstantClass
@@ -33079,6 +33294,11 @@ namespace Amazon.EC2
         public static readonly VolumeType Gp3 = new VolumeType("gp3");
 
         /// <summary>
+        /// Constant Gp3a for VolumeType
+        /// </summary>
+        public static readonly VolumeType Gp3a = new VolumeType("gp3a");
+
+        /// <summary>
         /// Constant Io1 for VolumeType
         /// </summary>
         public static readonly VolumeType Io1 = new VolumeType("io1");
@@ -33087,6 +33307,11 @@ namespace Amazon.EC2
         /// Constant Io2 for VolumeType
         /// </summary>
         public static readonly VolumeType Io2 = new VolumeType("io2");
+
+        /// <summary>
+        /// Constant Io2a for VolumeType
+        /// </summary>
+        public static readonly VolumeType Io2a = new VolumeType("io2a");
 
         /// <summary>
         /// Constant Sc1 for VolumeType

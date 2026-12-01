@@ -53,8 +53,8 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Instantiates CreateVolumeRequest with the parameterized properties
         /// </summary>
-        /// <param name="availabilityZone">The ID of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.   Either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c> must be specified,   but not both.</param>
-        /// <param name="size">The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size.   If you specify a snapshot, the default is the snapshot size, and you can specify a volume size    that is equal to or larger than the snapshot size.   Valid sizes:   <ul>   <li>      gp2: <c>1 - 16,384</c> GiB   </li>   <li>      gp3: <c>1 - 65,536</c> GiB   </li>   <li>      io1: <c>4 - 16,384</c> GiB   </li>   <li>      io2: <c>4 - 65,536</c> GiB   </li>   <li>      st1 and sc1: <c>125 - 16,384</c> GiB   </li>   <li>      standard: <c>1 - 1024</c> GiB   </li>   </ul></param>
+        /// <param name="availabilityZone">The name of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.   Either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c> must be specified,   but not both.</param>
+        /// <param name="size">The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size.   If you specify a snapshot, the default is the snapshot size, and you can specify a volume size    that is equal to or larger than the snapshot size.   Valid sizes:   <ul>   <li>      gp2: <c>1 - 16,384</c> GiB   </li>   <li>      gp3: <c>1 - 65,536</c> GiB   </li>   <li>      gp3a: <c>1 - 65,536</c> GiB   </li>   <li>      io1: <c>4 - 16,384</c> GiB   </li>   <li>      io2: <c>4 - 65,536</c> GiB   </li>   <li>      io2a: <c>4 - 65,536</c> GiB   </li>   <li>      st1 and sc1: <c>125 - 16,384</c> GiB   </li>   <li>      standard: <c>1 - 1024</c> GiB   </li>   </ul></param>
         public CreateVolumeRequest(string availabilityZone, int? size)
         {
             this.AvailabilityZone = availabilityZone;
@@ -64,7 +64,7 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Instantiates CreateVolumeRequest with the parameterized properties
         /// </summary>
-        /// <param name="availabilityZone">The ID of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.   Either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c> must be specified,   but not both.</param>
+        /// <param name="availabilityZone">The name of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.   Either <c>AvailabilityZone</c> or <c>AvailabilityZoneId</c> must be specified,   but not both.</param>
         /// <param name="snapshotId">The snapshot from which to create the volume. You must specify either a snapshot ID or a volume size.</param>
         public CreateVolumeRequest(string availabilityZone, string snapshotId)
         {
@@ -75,7 +75,7 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property AvailabilityZone. 
         /// <para>
-        /// The ID of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.
+        /// The name of the Availability Zone in which to create the volume. For example, <c>us-east-1a</c>.
         /// </para>
         ///  
         /// <para>
@@ -165,8 +165,8 @@ namespace Amazon.EC2.Model
         /// Gets and sets the property Iops. 
         /// <para>
         /// The number of I/O operations per second (IOPS) to provision for the volume. Required
-        /// for <c>io1</c> and <c>io2</c> volumes. Optional for <c>gp3</c> volumes. Omit for all
-        /// other volume types. 
+        /// for <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes. Optional for <c>gp3</c> and <c>gp3a</c>
+        /// volumes. Omit for all other volume types. 
         /// </para>
         ///  
         /// <para>
@@ -178,11 +178,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// gp3a: <c>1,000 - 80,000</c> IOPS. Default: <c>3,000</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// io1: <c>100 - 64,000</c> IOPS
         /// </para>
         ///  </li> <li> 
         /// <para>
         /// io2: <c>100 - 256,000</c> IOPS
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// io2a: <c>100 - 256,000</c> IOPS
         /// </para>
         ///  </li> </ul> <note> 
         /// <para>
@@ -246,7 +254,8 @@ namespace Amazon.EC2.Model
         /// Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you
         /// can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances
         /// built on the Nitro System</a> in the same Availability Zone. This parameter is supported
-        /// with <c>io1</c> and <c>io2</c> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
+        /// with <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes only. For more information, see
+        /// <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
         /// Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.
         /// </para>
         /// </summary>
@@ -256,6 +265,20 @@ namespace Amazon.EC2.Model
         /// Checks to see if the MultiAttachEnabled property is set.
         /// </summary>
         internal bool IsSetMultiAttachEnabled() => this.MultiAttachEnabled.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration for the volume. To create a Multi-Availability
+        /// Zone volume, specify the configuration type and the standby Availability Zone.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfigurationRequest MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property Operator. 
@@ -311,11 +334,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// gp3a: <c>1 - 65,536</c> GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// io1: <c>4 - 16,384</c> GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
         /// io2: <c>4 - 65,536</c> GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// io2a: <c>4 - 65,536</c> GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -370,8 +401,8 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Throughput. 
         /// <para>
-        /// The throughput to provision for the volume, in MiB/s. Supported for <c>gp3</c> volumes
-        /// only. Omit for all other volume types.
+        /// The throughput to provision for the volume, in MiB/s. Supported for <c>gp3</c> and
+        /// <c>gp3a</c> volumes only. Omit for all other volume types.
         /// </para>
         ///  
         /// <para>
@@ -384,6 +415,45 @@ namespace Amazon.EC2.Model
         /// Checks to see if the Throughput property is set.
         /// </summary>
         internal bool IsSetThroughput() => this.Throughput.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property TrimOnAttach. 
+        /// <para>
+        /// Specifies whether the volume reports TRIM support to the operating system when the
+        /// volume is attached to an EC2 instance. Amazon EBS applies this intent only when the
+        /// volume attaches to an EC2 instance, and TRIM support on the volume stays the same
+        /// for the life of the attachment. To check whether an attached volume is reporting TRIM
+        /// support, use <c>TrimState</c> in the attachments of the volume using <c>DescribeVolumes</c>.
+        /// Volumes created from a snapshot don't inherit the source volume's setting. For more
+        /// information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon
+        /// EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you omit this parameter, the default is <c>enabled</c> for <c>gp3a</c> and <c>io2a</c>
+        /// volumes, and <c>disabled</c> for <c>gp2</c>, <c>gp3</c>, <c>io1</c>, <c>io2</c>, <c>sc1</c>,
+        /// and <c>st1</c> volumes.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>enabled</c>: The volume reports TRIM support to the operating system.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>disabled</c>: The volume does not report TRIM support to the operating system.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public TrimOnAttach TrimOnAttach { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrimOnAttach property is set.
+        /// </summary>
+        internal bool IsSetTrimOnAttach() => this.TrimOnAttach != null;
 
         /// <summary>
         /// Gets and sets the property VolumeInitializationRate. 
@@ -443,7 +513,15 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// General Purpose Adaptive SSD: <c>gp3a</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// Provisioned IOPS SSD: <c>io1</c> | <c>io2</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Provisioned IOPS Adaptive SSD: <c>io2a</c> 
         /// </para>
         ///  </li> <li> 
         /// <para>

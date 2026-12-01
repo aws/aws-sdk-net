@@ -61,6 +61,38 @@ namespace Amazon.EC2.Model
         internal bool IsSetAttachTime() => this.AttachTime.HasValue;
 
         /// <summary>
+        /// Gets and sets the property AvailabilityZone. 
+        /// <para>
+        /// The name of the Availability Zone of the attachment. For a Multi-Availability Zone
+        /// volume, compare this value with the volume's <c>AvailabilityZone</c> (the active Availability
+        /// Zone) and the standby Availability Zone in its <c>MultiAvailabilityZoneConfiguration</c>
+        /// to determine whether the instance is in the active or the standby Availability Zone.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZone { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZone property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZone() => this.AvailabilityZone != null;
+
+        /// <summary>
+        /// Gets and sets the property AvailabilityZoneId. 
+        /// <para>
+        /// The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume,
+        /// compare this value with the volume's <c>AvailabilityZoneId</c> (the active Availability
+        /// Zone) and the standby Availability Zone ID in its <c>MultiAvailabilityZoneConfiguration</c>
+        /// to determine whether the instance is in the active or the standby Availability Zone.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZoneId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZoneId property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZoneId() => this.AvailabilityZoneId != null;
+
+        /// <summary>
         /// Gets and sets the property DeleteOnTermination. 
         /// <para>
         /// Indicates whether the EBS volume is deleted on instance termination.
@@ -154,6 +186,38 @@ namespace Amazon.EC2.Model
         /// Checks to see if the State property is set.
         /// </summary>
         internal bool IsSetState() => this.State != null;
+
+        /// <summary>
+        /// Gets and sets the property TrimState. 
+        /// <para>
+        /// A read-only value that indicates whether the volume is reporting TRIM support to the
+        /// operating system for this attachment. Amazon EBS sets this value from the volume's
+        /// <c>TrimOnAttach</c> setting when the volume attaches, and the value doesn't change
+        /// for the life of the attachment. You can't set <c>TrimState</c> directly. To change
+        /// it, modify <c>TrimOnAttach</c>, then detach and reattach the volume. For volumes with
+        /// Multi-Attach enabled, each attachment has its own <c>TrimState</c>. This value isn't
+        /// returned for unattached volumes.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>enabled</c>: The volume reports TRIM support to the operating system.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>disabled</c>: The volume does not report TRIM support to the operating system.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public TrimState TrimState { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrimState property is set.
+        /// </summary>
+        internal bool IsSetTrimState() => this.TrimState != null;
 
         /// <summary>
         /// Gets and sets the property VolumeId. 

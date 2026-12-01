@@ -118,6 +118,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             {
                                 request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".KmsKeyId", StringUtils.FromString(item0.Ebs.KmsKeyId));
                             }
+                            if (item0.Ebs.IsSetMultiAvailabilityZoneConfiguration())
+                            {
+                                if (item0.Ebs.MultiAvailabilityZoneConfiguration.IsSetConfigurationType())
+                                {
+                                    request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".ConfigurationType", StringUtils.FromString(item0.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType));
+                                }
+                                if (item0.Ebs.MultiAvailabilityZoneConfiguration.IsSetStandbyAvailabilityZones())
+                                {
+                                    if (item0.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones.Count == 0)
+                                    {
+                                        request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone", "");
+                                    }
+                                    else
+                                    {
+                                        int index3 = 1;
+                                        foreach (var item3 in item0.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones)
+                                        {
+                                            if (item3.IsSetAvailabilityZone())
+                                            {
+                                                request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index3 + ".AvailabilityZone", StringUtils.FromString(item3.AvailabilityZone));
+                                            }
+                                            if (item3.IsSetAvailabilityZoneId())
+                                            {
+                                                request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index3 + ".AvailabilityZoneId", StringUtils.FromString(item3.AvailabilityZoneId));
+                                            }
+                                            index3++;
+                                        }
+                                    }
+                                }
+                            }
                             if (item0.Ebs.IsSetOutpostArn())
                             {
                                 request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".OutpostArn", StringUtils.FromString(item0.Ebs.OutpostArn));

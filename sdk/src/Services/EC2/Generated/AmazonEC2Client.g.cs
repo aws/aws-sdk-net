@@ -38774,6 +38774,118 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or
+        /// fails over all Multi-AZ volumes that are attached to an instance and have their active
+        /// replica in the instance's Availability Zone. During a failover, EBS promotes the standby
+        /// replica to the active replica. After the failover, the volume's active and standby
+        /// Availability Zones are swapped.
+        /// 
+        ///  
+        /// <para>
+        /// Specify either a <c>VolumeId</c> or an <c>InstanceId</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>VolumeId</c>: Fails over the specified volume.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>InstanceId</c>: Fails over all Multi-AZ volumes that are attached to the instance
+        /// and have their active replica in the instance's Availability Zone. The following attached
+        /// volumes are not failed over:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Volumes that are not Multi-AZ volumes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Multi-AZ volumes whose standby replica is in the instance's Availability Zone.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// When you specify <c>InstanceId</c>, all of the volumes fail over together, and the
+        /// failover is crash-consistent across all of the volumes. The failover is atomic: either
+        /// all of the volumes fail over, or none of them do.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the FailoverVolumes service method.</param>
+        /// <returns>The response from the FailoverVolumes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumes">REST API Reference for FailoverVolumes Operation</seealso>
+        public virtual FailoverVolumesResponse FailoverVolumes(FailoverVolumesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = FailoverVolumesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = FailoverVolumesResponseUnmarshaller.Instance;
+
+            return Invoke<FailoverVolumesResponse>(request, options);
+        }
+#else
+        internal virtual FailoverVolumesResponse FailoverVolumes(FailoverVolumesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = FailoverVolumesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = FailoverVolumesResponseUnmarshaller.Instance;
+
+            return Invoke<FailoverVolumesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or
+        /// fails over all Multi-AZ volumes that are attached to an instance and have their active
+        /// replica in the instance's Availability Zone. During a failover, EBS promotes the standby
+        /// replica to the active replica. After the failover, the volume's active and standby
+        /// Availability Zones are swapped.
+        /// 
+        ///  
+        /// <para>
+        /// Specify either a <c>VolumeId</c> or an <c>InstanceId</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>VolumeId</c>: Fails over the specified volume.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>InstanceId</c>: Fails over all Multi-AZ volumes that are attached to the instance
+        /// and have their active replica in the instance's Availability Zone. The following attached
+        /// volumes are not failed over:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Volumes that are not Multi-AZ volumes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Multi-AZ volumes whose standby replica is in the instance's Availability Zone.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// When you specify <c>InstanceId</c>, all of the volumes fail over together, and the
+        /// failover is crash-consistent across all of the volumes. The failover is atomic: either
+        /// all of the volumes fail over, or none of them do.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the FailoverVolumes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the FailoverVolumes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumes">REST API Reference for FailoverVolumes Operation</seealso>
+        public virtual Task<FailoverVolumesResponse> FailoverVolumesAsync(FailoverVolumesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = FailoverVolumesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = FailoverVolumesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<FailoverVolumesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns the currently negotiated security parameters for an active VPN tunnel, including
         /// IKE version, DH groups, encryption algorithms, and integrity algorithms.
         /// </summary>

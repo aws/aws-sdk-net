@@ -82,12 +82,12 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>disabling</c>: Amazon Web Services is removing the firewall from the VPC.
+        ///  <c>disabling</c>: AWS is removing the firewall from the VPC.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>pending</c>: Amazon Web Services is setting up the firewall for the VPC. The firewall
-        /// might not inspect traffic yet.
+        ///  <c>pending</c>: AWS is setting up the firewall for the VPC. The firewall might not
+        /// inspect traffic yet.
         /// </para>
         ///  </li> </ul>
         /// </summary>

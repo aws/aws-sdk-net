@@ -88,6 +88,20 @@ namespace Amazon.EC2.Model
         internal bool IsSetEbsCardIndex() => this.EbsCardIndex.HasValue;
 
         /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability
+        /// Zone volumes.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Operator. 
         /// <para>
         /// The service provider that manages the EBS volume.
@@ -112,6 +126,38 @@ namespace Amazon.EC2.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status != null;
+
+        /// <summary>
+        /// Gets and sets the property TrimState. 
+        /// <para>
+        /// A read-only value that indicates whether the volume is reporting TRIM support to the
+        /// operating system for this attachment. Amazon EBS sets this value from the volume's
+        /// <c>TrimOnAttach</c> setting when the volume attaches, and the value doesn't change
+        /// for the life of the attachment. You can't set <c>TrimState</c> directly. To change
+        /// it, modify <c>TrimOnAttach</c>, then detach and reattach the volume. For volumes with
+        /// Multi-Attach enabled, each attachment has its own <c>TrimState</c>. This value isn't
+        /// returned for unattached volumes.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>enabled</c>: The volume reports TRIM support to the operating system.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>disabled</c>: The volume does not report TRIM support to the operating system.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public TrimState TrimState { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrimState property is set.
+        /// </summary>
+        internal bool IsSetTrimState() => this.TrimState != null;
 
         /// <summary>
         /// Gets and sets the property VolumeId. 

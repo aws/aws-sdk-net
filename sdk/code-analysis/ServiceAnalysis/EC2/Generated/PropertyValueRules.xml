@@ -1713,6 +1713,11 @@
     <max>65535</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.EC2.Model.MultiAvailabilityZoneStatusDetails.CatchupProgress</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EC2.Model.NetworkInsightsAccessScope.NetworkInsightsAccessScopeArn</property>
     <min>1</min>
     <max>1283</max>

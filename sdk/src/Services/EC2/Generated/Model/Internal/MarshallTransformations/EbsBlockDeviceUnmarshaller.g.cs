@@ -104,6 +104,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("multiAvailabilityZoneConfiguration", targetDepth))
+                    {
+                        var unmarshaller = MultiAvailabilityZoneVolumeConfigurationUnmarshaller.Instance;
+                        unmarshalledObject.MultiAvailabilityZoneConfiguration = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("outpostArn", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

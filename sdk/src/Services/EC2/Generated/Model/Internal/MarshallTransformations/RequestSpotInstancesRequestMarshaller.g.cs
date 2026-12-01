@@ -132,6 +132,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                                 {
                                     request.Parameters.Add("LaunchSpecification" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".KmsKeyId", StringUtils.FromString(item1.Ebs.KmsKeyId));
                                 }
+                                if (item1.Ebs.IsSetMultiAvailabilityZoneConfiguration())
+                                {
+                                    if (item1.Ebs.MultiAvailabilityZoneConfiguration.IsSetConfigurationType())
+                                    {
+                                        request.Parameters.Add("LaunchSpecification" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".ConfigurationType", StringUtils.FromString(item1.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType));
+                                    }
+                                    if (item1.Ebs.MultiAvailabilityZoneConfiguration.IsSetStandbyAvailabilityZones())
+                                    {
+                                        if (item1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones.Count == 0)
+                                        {
+                                            request.Parameters.Add("LaunchSpecification" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone", "");
+                                        }
+                                        else
+                                        {
+                                            int index4 = 1;
+                                            foreach (var item4 in item1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones)
+                                            {
+                                                if (item4.IsSetAvailabilityZone())
+                                                {
+                                                    request.Parameters.Add("LaunchSpecification" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index4 + ".AvailabilityZone", StringUtils.FromString(item4.AvailabilityZone));
+                                                }
+                                                if (item4.IsSetAvailabilityZoneId())
+                                                {
+                                                    request.Parameters.Add("LaunchSpecification" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index4 + ".AvailabilityZoneId", StringUtils.FromString(item4.AvailabilityZoneId));
+                                                }
+                                                index4++;
+                                            }
+                                        }
+                                    }
+                                }
                                 if (item1.Ebs.IsSetOutpostArn())
                                 {
                                     request.Parameters.Add("LaunchSpecification" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".OutpostArn", StringUtils.FromString(item1.Ebs.OutpostArn));

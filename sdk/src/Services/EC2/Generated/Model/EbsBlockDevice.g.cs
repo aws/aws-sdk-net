@@ -188,10 +188,10 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Iops. 
         /// <para>
-        /// The number of I/O operations per second (IOPS). For <c>gp3</c>, <c>io1</c>, and <c>io2</c>
-        /// volumes, this represents the number of IOPS that are provisioned for the volume. For
-        /// <c>gp2</c> volumes, this represents the baseline performance of the volume and the
-        /// rate at which the volume accumulates I/O credits for bursting.
+        /// The number of I/O operations per second (IOPS). For <c>gp3</c>, <c>gp3a</c>, <c>io1</c>,
+        /// <c>io2</c>, and <c>io2a</c> volumes, this represents the number of IOPS that are provisioned
+        /// for the volume. For <c>gp2</c> volumes, this represents the baseline performance of
+        /// the volume and the rate at which the volume accumulates I/O credits for bursting.
         /// </para>
         ///  
         /// <para>
@@ -203,22 +203,30 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>gp3a</c>: 1,000 - 80,000 IOPS
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>io1</c>: 100 - 64,000 IOPS
         /// </para>
         ///  </li> <li> 
         /// <para>
         ///  <c>io2</c>: 100 - 256,000 IOPS
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>io2a</c>: 100 - 256,000 IOPS
+        /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// For <c>io2</c> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances
+        /// For <c>io2</c> and <c>io2a</c> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances
         /// built on the Nitro System</a>. On other instances, you can achieve performance up
         /// to 32,000 IOPS.
         /// </para>
         ///  
         /// <para>
-        /// This parameter is required for <c>io1</c> and <c>io2</c> volumes. The default for
-        /// <c>gp3</c> volumes is 3,000 IOPS.
+        /// This parameter is required for <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes. The
+        /// default for <c>gp3</c> and <c>gp3a</c> volumes is 3,000 IOPS.
         /// </para>
         /// </summary>
         public int? Iops { get; set; }
@@ -248,6 +256,20 @@ namespace Amazon.EC2.Model
         /// Checks to see if the KmsKeyId property is set.
         /// </summary>
         internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
+
+        /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration for the volume. To create a Multi-Availability
+        /// Zone volume, specify the configuration type and the standby Availability Zone.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property OutpostArn. 
@@ -286,7 +308,7 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  
         /// <para>
-        /// This parameter is valid only for <c>gp3</c> volumes.
+        /// This parameter is valid only for <c>gp3</c> and <c>gp3a</c> volumes.
         /// </para>
         ///  
         /// <para>
@@ -369,11 +391,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>gp3a</c>: 1 - 65,536 GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>io1</c>: 4 - 16,384 GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
         ///  <c>io2</c>: 4 - 65,536 GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>io2a</c>: 4 - 65,536 GiB
         /// </para>
         ///  </li> <li> 
         /// <para>

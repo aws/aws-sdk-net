@@ -129,10 +129,10 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Iops. 
         /// <para>
-        /// The number of I/O operations per second (IOPS). For <c>gp3</c>, <c>io1</c>, and <c>io2</c>
-        /// volumes, this represents the number of IOPS that are provisioned for the volume. For
-        /// <c>gp2</c> volumes, this represents the baseline performance of the volume and the
-        /// rate at which the volume accumulates I/O credits for bursting.
+        /// The number of I/O operations per second (IOPS). For <c>gp3</c>, <c>gp3a</c>, <c>io1</c>,
+        /// <c>io2</c>, and <c>io2a</c> volumes, this represents the number of IOPS that are provisioned
+        /// for the volume. For <c>gp2</c> volumes, this represents the baseline performance of
+        /// the volume and the rate at which the volume accumulates I/O credits for bursting.
         /// </para>
         /// </summary>
         public int? Iops { get; set; }
@@ -168,6 +168,20 @@ namespace Amazon.EC2.Model
         /// Checks to see if the MultiAttachEnabled property is set.
         /// </summary>
         internal bool IsSetMultiAttachEnabled() => this.MultiAttachEnabled.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability
+        /// Zone volumes.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property Operator. 
@@ -309,6 +323,39 @@ namespace Amazon.EC2.Model
         /// Checks to see if the Throughput property is set.
         /// </summary>
         internal bool IsSetThroughput() => this.Throughput.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property TrimOnAttach. 
+        /// <para>
+        /// Specifies whether the volume reports TRIM support to the operating system when the
+        /// volume is attached to an EC2 instance. Amazon EBS applies this intent only when the
+        /// volume attaches to an EC2 instance, and TRIM support on the volume stays the same
+        /// for the life of the attachment. To check whether an attached volume is reporting TRIM
+        /// support, use <c>TrimState</c> in the attachments of the volume. Volumes created from
+        /// a snapshot don't inherit the source volume's setting. For more information, see <a
+        /// href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a>
+        /// in the <i>Amazon EBS User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>enabled</c>: The volume reports TRIM support to the operating system.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>disabled</c>: The volume does not report TRIM support to the operating system.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public TrimOnAttach TrimOnAttach { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrimOnAttach property is set.
+        /// </summary>
+        internal bool IsSetTrimOnAttach() => this.TrimOnAttach != null;
 
         /// <summary>
         /// Gets and sets the property VolumeArn. 

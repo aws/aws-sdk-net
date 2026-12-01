@@ -142,7 +142,8 @@ namespace Amazon.EC2.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>block-device-mapping.volume-type</c> - The volume type of the Amazon EBS volume
-        /// (<c>io1</c> | <c>io2</c> | <c>gp2</c> | <c>gp3</c> | <c>sc1 </c>| <c>st1</c> | <c>standard</c>).
+        /// (<c>io1</c> | <c>io2</c> | <c>io2a</c> | <c>gp2</c> | <c>gp3</c> | <c>gp3a</c> | <c>sc1
+        /// </c>| <c>st1</c> | <c>standard</c>).
         /// </para>
         ///  </li> <li> 
         /// <para>
