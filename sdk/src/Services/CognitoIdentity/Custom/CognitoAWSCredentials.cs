@@ -843,8 +843,8 @@ namespace Amazon.CognitoIdentity
         /// <item><see cref="NotAuthorizedException"/>: Amazon Cognito rejected the identity or its logins, for example
         /// because an identity provider login token has expired or is invalid. The application must supply a new login
         /// (see <see cref="AddLogin"/>).</item>
-        /// <item><see cref="ResourceNotFoundException"/>: the identity pool or the identity does not exist, for example
-        /// because it was deleted.</item>
+        /// <item><see cref="Amazon.CognitoIdentity.Model.ResourceNotFoundException"/>: the identity pool or the
+        /// identity does not exist, for example because it was deleted.</item>
         /// <item><see cref="InvalidIdentityPoolConfigurationException"/>: the identity pool has no role configured for
         /// the request, or its role cannot be assumed.</item>
         /// </list>
@@ -855,8 +855,11 @@ namespace Amazon.CognitoIdentity
         /// <returns>True if retrying the credential refresh cannot succeed without action from the application.</returns>
         protected override bool IsNonRecoverableError(Exception exception)
         {
+            // Fully qualified: this file imports both Amazon.CognitoIdentity.Model and Amazon.SecurityToken.Model,
+            // and AWSSDK.SecurityToken also declares a ResourceNotFoundException, so the short name is ambiguous
+            // wherever this project is built against the SecurityToken package rather than its project reference.
             if (exception is NotAuthorizedException
-                || exception is ResourceNotFoundException
+                || exception is Amazon.CognitoIdentity.Model.ResourceNotFoundException
                 || exception is InvalidIdentityPoolConfigurationException)
                 return true;
 
