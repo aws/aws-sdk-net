@@ -57,7 +57,7 @@ public class EndpointResolverWriterTests
     [InlineData("UseS3GlobalEndpoint", "config.USEast1RegionalEndpointValue == S3UsEast1RegionalEndpointValue.Legacy")]
     [InlineData("UseGlobalEndpoint", "false")]
     [InlineData("AccountId", "requestContext.Identity is AWSCredentials credentials ? credentials.GetCredentials()?.AccountId : null")]
-    [InlineData("AccountIdEndpointMode", "config.AccountIdEndpointMode.ToString().ToLower()")]
+    [InlineData("AccountIdEndpointMode", "config.AccountIdEndpointMode.ToString().ToLowerInvariant()")]
     public void MapsServiceSpecificBuiltInParameters(string parameter, string source)
     {
         var output = new EndpointResolverWriter(TestModels.Context("Codegen/endpoint-context-params-model.json"), "smithy.json").Write(CancellationToken.None);
