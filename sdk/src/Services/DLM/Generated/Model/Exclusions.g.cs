@@ -30,19 +30,20 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DLM.Model
 {
     /// <summary>
-    /// <b>[Default policies only]</b> Specifies exclusion parameters for volumes or instances
-    /// for which you do not want to create snapshots or AMIs. The policy will not create
-    /// snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+    /// <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters
+    /// for volumes or instances for which you do not want to create snapshots or AMIs. The
+    /// policy will not create snapshots or AMIs for target resources that match any of the
+    /// specified exclusion parameters.
     /// </summary>
     public partial class Exclusions
     {
         /// <summary>
         /// Gets and sets the property ExcludeBootVolumes. 
         /// <para>
-        ///  <b>[Default policies for EBS snapshots only]</b> Indicates whether to exclude volumes
-        /// that are attached to instances as the boot volume. If you exclude boot volumes, only
-        /// volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude
-        /// boot volumes, specify <c>true</c>.
+        ///  <b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Indicates
+        /// whether to exclude volumes that are attached to instances as the boot volume. If you
+        /// exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed
+        /// up by the policy. To exclude boot volumes, specify <c>true</c>.
         /// </para>
         /// </summary>
         public bool? ExcludeBootVolumes { get; set; }
@@ -55,8 +56,9 @@ namespace Amazon.DLM.Model
         /// <summary>
         /// Gets and sets the property ExcludeTags. 
         /// <para>
-        ///  <b>[Default policies for EBS-backed AMIs only]</b> Specifies whether to exclude volumes
-        /// that have specific tags. 
+        ///  <b>[Default and MultiAvailabilityZone policies only]</b> Specifies the tags of the
+        /// volumes or instances to exclude. Resources that have any of the specified tags are
+        /// not targeted by the policy.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -76,8 +78,9 @@ namespace Amazon.DLM.Model
         /// <summary>
         /// Gets and sets the property ExcludeVolumeTypes. 
         /// <para>
-        ///  <b>[Default policies for EBS snapshots only]</b> Specifies the volume types to exclude.
-        /// Volumes of the specified types will not be targeted by the policy.
+        ///  <b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Specifies
+        /// the volume types to exclude. Volumes of the specified types will not be targeted by
+        /// the policy.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

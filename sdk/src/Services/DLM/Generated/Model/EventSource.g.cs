@@ -51,7 +51,8 @@ namespace Amazon.DLM.Model
         /// <summary>
         /// Gets and sets the property Type. 
         /// <para>
-        /// The source of the event. Currently only managed CloudWatch Events rules are supported.
+        /// The source of the event. Currently only managed Amazon EventBridge (formerly known
+        /// as Amazon CloudWatch) events are supported.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

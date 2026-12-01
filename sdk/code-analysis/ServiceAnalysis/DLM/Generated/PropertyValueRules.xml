@@ -14,7 +14,7 @@
     <property>Amazon.DLM.Model.CreateLifecyclePolicyRequest.ExecutionRoleArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:iam::\d+:role/.*</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:iam::\d+:role/.*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.CreateLifecyclePolicyRequest.RetainInterval</property>
@@ -42,19 +42,19 @@
     <property>Amazon.DLM.Model.ListTagsForResourceRequest.ResourceArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.TagResourceRequest.ResourceArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.UntagResourceRequest.ResourceArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.UpdateLifecyclePolicyRequest.CreateInterval</property>
@@ -70,7 +70,7 @@
     <property>Amazon.DLM.Model.UpdateLifecyclePolicyRequest.ExecutionRoleArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:iam::\d+:role/.*</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:iam::\d+:role/.*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.UpdateLifecyclePolicyRequest.PolicyId</property>
@@ -87,6 +87,10 @@
     <min>0</min>
     <max>120</max>
     <pattern>^[0-9A-Za-z _-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DLM.Model.CopyInterval.Interval</property>
+    <min>1</min>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.CreateRule.CronExpression</property>
@@ -116,7 +120,7 @@
     <property>Amazon.DLM.Model.CrossRegionCopyRule.CmkArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/.*</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/.*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.CrossRegionCopyRule.Target</property>
@@ -149,7 +153,7 @@
     <property>Amazon.DLM.Model.EncryptionConfiguration.CmkArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/.*</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\d:\d+:key/.*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.EventParameters.DescriptionRegex</property>
@@ -175,13 +179,13 @@
     <property>Amazon.DLM.Model.LifecyclePolicy.ExecutionRoleArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:iam::\d+:role/.*</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:iam::\d+:role/.*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.LifecyclePolicy.PolicyArn</property>
     <min>0</min>
     <max>2048</max>
-    <pattern>^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
+    <pattern>^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.LifecyclePolicy.PolicyId</property>
@@ -257,7 +261,7 @@
   <property-value-rule>
     <property>Amazon.DLM.Model.Script.ExecutionTimeout</property>
     <min>10</min>
-    <max>120</max>
+    <max>300</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DLM.Model.Script.MaximumRetryCount</property>

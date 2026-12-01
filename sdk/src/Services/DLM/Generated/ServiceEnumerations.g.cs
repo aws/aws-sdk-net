@@ -22,6 +22,47 @@ using Amazon.Runtime;
 namespace Amazon.DLM
 {
     /// <summary>
+    /// Constants used for properties of type CopyIntervalUnitValues.
+    /// </summary>
+    public class CopyIntervalUnitValues : ConstantClass
+    {
+        /// <summary>
+        /// Constant DAYS for CopyIntervalUnitValues
+        /// </summary>
+        public static readonly CopyIntervalUnitValues DAYS = new CopyIntervalUnitValues("DAYS");
+
+        /// <summary>
+        /// Constant HOURS for CopyIntervalUnitValues
+        /// </summary>
+        public static readonly CopyIntervalUnitValues HOURS = new CopyIntervalUnitValues("HOURS");
+
+        /// <summary>
+        /// Constructs a custom CopyIntervalUnitValues for a value not among the defined constants.
+        /// </summary>
+        public CopyIntervalUnitValues(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CopyIntervalUnitValues FindValue(string value)
+        {
+            return FindValue<CopyIntervalUnitValues>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CopyIntervalUnitValues(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DefaultPoliciesTypeValues.
     /// </summary>
     public class DefaultPoliciesTypeValues : ConstantClass
@@ -339,6 +380,42 @@ namespace Amazon.DLM
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator LocationValues(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PolicyClassValues.
+    /// </summary>
+    public class PolicyClassValues : ConstantClass
+    {
+        /// <summary>
+        /// Constant MULTI_AVAILABILITY_ZONE_POLICY for PolicyClassValues
+        /// </summary>
+        public static readonly PolicyClassValues MULTI_AVAILABILITY_ZONE_POLICY = new PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY");
+
+        /// <summary>
+        /// Constructs a custom PolicyClassValues for a value not among the defined constants.
+        /// </summary>
+        public PolicyClassValues(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PolicyClassValues FindValue(string value)
+        {
+            return FindValue<PolicyClassValues>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PolicyClassValues(string value)
         {
             return FindValue(value);
         }

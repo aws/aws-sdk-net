@@ -84,6 +84,16 @@ namespace Amazon.DLM.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("CreateInterval");
                 context.Writer.WriteNumberValue(publicRequest.CreateInterval.Value);
             }
+            if (publicRequest.IsSetCrossRegionCopyConfiguration())
+            {
+                context.Writer.WritePropertyName("CrossRegionCopyConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = CrossRegionCopyConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.CrossRegionCopyConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetCrossRegionCopyTargets())
             {
                 context.Writer.WritePropertyName("CrossRegionCopyTargets");

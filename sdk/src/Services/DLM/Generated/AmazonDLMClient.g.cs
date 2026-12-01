@@ -266,6 +266,10 @@ namespace Amazon.DLM
         /// <para>
         /// Default policy for EBS-backed AMIs
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// MultiAvailabilityZone policy for EBS snapshots
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html">
@@ -275,6 +279,11 @@ namespace Amazon.DLM
         /// <para>
         /// If you create a default policy, you can specify the request parameters either in the
         /// request body, or in the PolicyDetails request structure, but not both.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you create a MultiAvailabilityZone policy, specify the request parameters in the
+        /// request body. You can't use the PolicyDetails request structure.
         /// </para>
         ///  </important>
         /// </summary>
@@ -333,6 +342,10 @@ namespace Amazon.DLM
         /// <para>
         /// Default policy for EBS-backed AMIs
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// MultiAvailabilityZone policy for EBS snapshots
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html">
@@ -342,6 +355,11 @@ namespace Amazon.DLM
         /// <para>
         /// If you create a default policy, you can specify the request parameters either in the
         /// request body, or in the PolicyDetails request structure, but not both.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you create a MultiAvailabilityZone policy, specify the request parameters in the
+        /// request body. You can't use the PolicyDetails request structure.
         /// </para>
         ///  </important>
         /// </summary>
@@ -597,6 +615,9 @@ namespace Amazon.DLM
         /// <exception cref="Amazon.DLM.Model.InvalidRequestException">
         /// Bad request. The request is missing required parameters or has invalid parameters.
         /// </exception>
+        /// <exception cref="Amazon.DLM.Model.LimitExceededException">
+        /// The request failed because a limit was exceeded.
+        /// </exception>
         /// <exception cref="Amazon.DLM.Model.ResourceNotFoundException">
         /// A requested resource was not found.
         /// </exception>
@@ -634,6 +655,9 @@ namespace Amazon.DLM
         /// <exception cref="Amazon.DLM.Model.InvalidRequestException">
         /// Bad request. The request is missing required parameters or has invalid parameters.
         /// </exception>
+        /// <exception cref="Amazon.DLM.Model.LimitExceededException">
+        /// The request failed because a limit was exceeded.
+        /// </exception>
         /// <exception cref="Amazon.DLM.Model.ResourceNotFoundException">
         /// A requested resource was not found.
         /// </exception>
@@ -658,6 +682,9 @@ namespace Amazon.DLM
         /// </exception>
         /// <exception cref="Amazon.DLM.Model.InvalidRequestException">
         /// Bad request. The request is missing required parameters or has invalid parameters.
+        /// </exception>
+        /// <exception cref="Amazon.DLM.Model.LimitExceededException">
+        /// The request failed because a limit was exceeded.
         /// </exception>
         /// <exception cref="Amazon.DLM.Model.ResourceNotFoundException">
         /// A requested resource was not found.
@@ -696,6 +723,9 @@ namespace Amazon.DLM
         /// <exception cref="Amazon.DLM.Model.InvalidRequestException">
         /// Bad request. The request is missing required parameters or has invalid parameters.
         /// </exception>
+        /// <exception cref="Amazon.DLM.Model.LimitExceededException">
+        /// The request failed because a limit was exceeded.
+        /// </exception>
         /// <exception cref="Amazon.DLM.Model.ResourceNotFoundException">
         /// A requested resource was not found.
         /// </exception>
@@ -720,6 +750,9 @@ namespace Amazon.DLM
         /// </exception>
         /// <exception cref="Amazon.DLM.Model.InvalidRequestException">
         /// Bad request. The request is missing required parameters or has invalid parameters.
+        /// </exception>
+        /// <exception cref="Amazon.DLM.Model.LimitExceededException">
+        /// The request failed because a limit was exceeded.
         /// </exception>
         /// <exception cref="Amazon.DLM.Model.ResourceNotFoundException">
         /// A requested resource was not found.
@@ -757,6 +790,9 @@ namespace Amazon.DLM
         /// </exception>
         /// <exception cref="Amazon.DLM.Model.InvalidRequestException">
         /// Bad request. The request is missing required parameters or has invalid parameters.
+        /// </exception>
+        /// <exception cref="Amazon.DLM.Model.LimitExceededException">
+        /// The request failed because a limit was exceeded.
         /// </exception>
         /// <exception cref="Amazon.DLM.Model.ResourceNotFoundException">
         /// A requested resource was not found.

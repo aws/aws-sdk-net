@@ -35,20 +35,22 @@ namespace Amazon.DLM.Model
     /// following policy types: <ul> <li> <para> Custom EBS snapshot policy </para> </li>
     /// <li> <para> Custom EBS-backed AMI policy </para> </li> <li> <para> Cross-account copy
     /// event policy </para> </li> <li> <para> Default policy for EBS snapshots </para> </li>
-    /// <li> <para> Default policy for EBS-backed AMIs </para> </li> </ul> <para> For more
-    /// information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html">
+    /// <li> <para> Default policy for EBS-backed AMIs </para> </li> <li> <para> MultiAvailabilityZone
+    /// policy for EBS snapshots </para> </li> </ul> <para> For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html">
     /// Default policies vs custom policies</a>. </para> <important> <para> If you create
     /// a default policy, you can specify the request parameters either in the request body,
-    /// or in the PolicyDetails request structure, but not both. </para> </important>
+    /// or in the PolicyDetails request structure, but not both. </para> <para> If you create
+    /// a MultiAvailabilityZone policy, specify the request parameters in the request body.
+    /// You can't use the PolicyDetails request structure. </para> </important>
     /// </summary>
     public partial class CreateLifecyclePolicyRequest : AmazonDLMRequest
     {
         /// <summary>
         /// Gets and sets the property CopyTags. 
         /// <para>
-        ///  <b>[Default policies only]</b> Indicates whether the policy should copy tags from
-        /// the source resource to the snapshot or AMI. If you do not specify a value, the default
-        /// is <c>false</c>.
+        ///  <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy
+        /// should copy tags from the source resource to the snapshot or AMI. If you do not specify
+        /// a value, the default is <c>false</c>.
         /// </para>
         ///  
         /// <para>
@@ -83,11 +85,32 @@ namespace Amazon.DLM.Model
         internal bool IsSetCreateInterval() => this.CreateInterval.HasValue;
 
         /// <summary>
+        /// Gets and sets the property CrossRegionCopyConfiguration. 
+        /// <para>
+        ///  <b>[MultiAvailabilityZone policies only]</b> Specifies cross-Region copy settings
+        /// for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum
+        /// copy interval of 1 hour. If you do not want to create cross-Region copies, omit this
+        /// parameter.
+        /// </para>
+        /// </summary>
+        public CrossRegionCopyConfiguration CrossRegionCopyConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CrossRegionCopyConfiguration property is set.
+        /// </summary>
+        internal bool IsSetCrossRegionCopyConfiguration() => this.CrossRegionCopyConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property CrossRegionCopyTargets. 
         /// <para>
         ///  <b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI
         /// copies. You can specify up to 3 destination Regions. If you do not want to create
         /// cross-Region copies, omit this parameter.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>[MultiAvailabilityZone policies only]</b> Use <c>CrossRegionCopyConfiguration</c>
+        /// instead.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -145,9 +168,10 @@ namespace Amazon.DLM.Model
         /// <summary>
         /// Gets and sets the property Exclusions. 
         /// <para>
-        ///  <b>[Default policies only]</b> Specifies exclusion parameters for volumes or instances
-        /// for which you do not want to create snapshots or AMIs. The policy will not create
-        /// snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+        ///  <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters
+        /// for volumes or instances for which you do not want to create snapshots or AMIs. The
+        /// policy will not create snapshots or AMIs for target resources that match any of the
+        /// specified exclusion parameters.
         /// </para>
         /// </summary>
         public Exclusions Exclusions { get; set; }
@@ -219,6 +243,31 @@ namespace Amazon.DLM.Model
         internal bool IsSetExtendDeletion() => this.ExtendDeletion.HasValue;
 
         /// <summary>
+        /// Gets and sets the property PolicyClass. 
+        /// <para>
+        /// Specifies the class of the lifecycle policy. A policy's class defines its overall
+        /// behavior, including target selection, cadence, and retention. Currently, the only
+        /// supported class is:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MULTI_AVAILABILITY_ZONE_POLICY</c> - Creates a MultiAvailabilityZone policy that
+        /// takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most
+        /// recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy
+        /// creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone
+        /// policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create
+        /// one MultiAvailabilityZone policy per Region.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public PolicyClassValues PolicyClass { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PolicyClass property is set.
+        /// </summary>
+        internal bool IsSetPolicyClass() => this.PolicyClass != null;
+
+        /// <summary>
         /// Gets and sets the property PolicyDetails. 
         /// <para>
         /// The configuration details of the lifecycle policy.
@@ -227,6 +276,11 @@ namespace Amazon.DLM.Model
         /// <para>
         /// If you create a default policy, you can specify the request parameters either in the
         /// request body, or in the PolicyDetails request structure, but not both.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you create a MultiAvailabilityZone policy, specify the request parameters in the
+        /// request body. You can't use the PolicyDetails request structure.
         /// </para>
         ///  </important>
         /// </summary>
