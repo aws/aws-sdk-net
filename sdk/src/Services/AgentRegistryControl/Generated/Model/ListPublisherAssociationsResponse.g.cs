@@ -35,7 +35,10 @@ namespace Amazon.AgentRegistryControl.Model
     public partial class ListPublisherAssociationsResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Items. The publisher associations on this page of results.
+        /// Gets and sets the property Items. 
+        /// <para>
+        /// The publisher associations on this page of results.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -52,7 +55,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetItems() => this.Items != null && (this.Items.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property NextToken.
+        /// Gets and sets the property NextToken. 
+        /// <para>
+        /// The token to use to get the next page of results. Absent when there are no more results.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string NextToken { get; set; }

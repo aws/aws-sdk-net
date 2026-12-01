@@ -30,10 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// This exception is thrown on a database (or other dependency) error. Modeled as a server
-    /// error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable
-    /// because it represents a transient downstream failure that is safe to retry (matches
-    /// the forwarder's own retry-on-DependencyException behavior).
+    /// A service that the request depends on returned an error or was unavailable. Retry
+    /// the request.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

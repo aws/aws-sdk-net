@@ -31,19 +31,22 @@ namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdatePublisherAssociationApprovalStatus operation.
-    /// Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher
-    /// association. A successful call returns an empty response. Repeating the decision the
-    /// association already holds changes nothing; the same approvalStatus with a different
-    /// approvalStatusReason updates the reason. If the caller has no publisher association
-    /// for the registry record, the request fails with AccessDeniedException. A ConflictException
-    /// (HTTP 409) means the association is not in a state that accepts the decision (e.g.
-    /// not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being
-    /// applied; read it again before deciding whether to resubmit.
+    /// Records a curator's decision, <c>APPROVED</c> or <c>REJECTED</c>, on the publisher
+    /// association of a registry record. Repeating the decision that the association already
+    /// has changes nothing. The same <c>approvalStatus</c> with a different <c>approvalStatusReason</c>
+    /// updates the reason. If you have no access to a publisher association for the registry
+    /// record, the request fails with <c>AccessDeniedException</c>. The request fails with
+    /// <c>ConflictException</c> if the association isn't in a status that accepts the decision,
+    /// such as <c>SUSPENDED</c>, or if it changed while the request was being applied. Get
+    /// the association again before you decide whether to resubmit.
     /// </summary>
     public partial class UpdatePublisherAssociationApprovalStatusRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property ApprovalStatus.
+        /// Gets and sets the property ApprovalStatus. 
+        /// <para>
+        /// The decision on the association: <c>APPROVED</c> or <c>REJECTED</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public AssociationApprovalStatus ApprovalStatus { get; set; }
@@ -54,10 +57,13 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetApprovalStatus() => this.ApprovalStatus != null;
 
         /// <summary>
-        /// Gets and sets the property ApprovalStatusReason. The curator's reason for the decision;
-        /// may be empty.
+        /// Gets and sets the property ApprovalStatusReason. 
+        /// <para>
+        /// The reason for the decision. Can be an empty string, and can be up to 255 characters
+        /// long.
+        /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 0, Max = 255)]
+        [AWSProperty(Required = true, Sensitive = true, Min = 0, Max = 255)]
         public string ApprovalStatusReason { get; set; }
 
         /// <summary>
@@ -66,7 +72,11 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetApprovalStatusReason() => this.ApprovalStatusReason != null;
 
         /// <summary>
-        /// Gets and sets the property RecordArn.
+        /// Gets and sets the property RecordArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the registry record whose publisher association
+        /// you're deciding on.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string RecordArn { get; set; }

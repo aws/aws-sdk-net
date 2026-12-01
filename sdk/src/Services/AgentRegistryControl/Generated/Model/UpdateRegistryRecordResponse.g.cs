@@ -201,6 +201,61 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetProvenance() => this.Provenance != null && (this.Provenance.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property QuarantineReason. 
+        /// <para>
+        /// The reason that the account in <c>quarantinedBy</c> gave for the quarantine.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 255)]
+        public string QuarantineReason { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantineReason property is set.
+        /// </summary>
+        internal bool IsSetQuarantineReason() => this.QuarantineReason != null;
+
+        /// <summary>
+        /// Gets and sets the property QuarantineStatus. 
+        /// <para>
+        /// The quarantine status of the workload that the record describes. Absent when the workload
+        /// is not quarantined.
+        /// </para>
+        /// </summary>
+        public QuarantineStatus QuarantineStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantineStatus property is set.
+        /// </summary>
+        internal bool IsSetQuarantineStatus() => this.QuarantineStatus != null;
+
+        /// <summary>
+        /// Gets and sets the property QuarantinedAt. 
+        /// <para>
+        /// The timestamp when the workload was quarantined.
+        /// </para>
+        /// </summary>
+        public DateTime? QuarantinedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantinedAt property is set.
+        /// </summary>
+        internal bool IsSetQuarantinedAt() => this.QuarantinedAt.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property QuarantinedBy. 
+        /// <para>
+        /// The Amazon Web Services account ID that quarantined the workload.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 12, Max = 12)]
+        public string QuarantinedBy { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantinedBy property is set.
+        /// </summary>
+        internal bool IsSetQuarantinedBy() => this.QuarantinedBy != null;
+
+        /// <summary>
         /// Gets and sets the property RecordArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the registry record.

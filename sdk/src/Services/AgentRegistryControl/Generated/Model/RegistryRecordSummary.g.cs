@@ -158,6 +158,34 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetProvenanceSummaryList() => this.ProvenanceSummaryList != null && (this.ProvenanceSummaryList.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property PublisherAssociation. 
+        /// <para>
+        /// The association between the registry record and a publisher. Present only when the
+        /// registry record is associated with a publisher.
+        /// </para>
+        /// </summary>
+        public RegistryRecordPublisherAssociation PublisherAssociation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PublisherAssociation property is set.
+        /// </summary>
+        internal bool IsSetPublisherAssociation() => this.PublisherAssociation != null;
+
+        /// <summary>
+        /// Gets and sets the property QuarantineStatus. 
+        /// <para>
+        /// The quarantine status of the workload that the record describes. Absent when the workload
+        /// is not quarantined.
+        /// </para>
+        /// </summary>
+        public QuarantineStatus QuarantineStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantineStatus property is set.
+        /// </summary>
+        internal bool IsSetQuarantineStatus() => this.QuarantineStatus != null;
+
+        /// <summary>
         /// Gets and sets the property RecordArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the registry record.

@@ -138,6 +138,11 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("name");
                 context.Writer.WriteStringValue(publicRequest.Name);
             }
+            if (publicRequest.IsSetRecordVisibilityConfiguration())
+            {
+                context.Writer.WritePropertyName("recordVisibilityConfiguration");
+                context.Writer.WriteStringValue(publicRequest.RecordVisibilityConfiguration);
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("tags");

@@ -28,7 +28,7 @@
     <property>Amazon.AgentRegistryControl.Model.AssociatePublisherResponse.PublicIdentifier</property>
     <min>1</min>
     <max>512</max>
-    <pattern>^urn:air:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}(:[a-z0-9._-]+)*:[a-zA-Z0-9._/-]+([#;+$@][a-z][a-z0-9-]*)?$</pattern>
+    <pattern>^[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&amp;'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\?\+([a-zA-Z0-9._~!$&amp;'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\?=([a-zA-Z0-9._~!$&amp;'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.AssociatePublisherResponse.Publisher</property>
@@ -46,6 +46,7 @@
     <property>Amazon.AgentRegistryControl.Model.AssociatePublisherResponse.StatusReason</property>
     <min>0</min>
     <max>255</max>
+    <pattern>^[\P{C}\t\r\n]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.CreatePublisherRequest.ClientToken</property>
@@ -63,6 +64,7 @@
     <property>Amazon.AgentRegistryControl.Model.CreatePublisherResponse.StatusReason</property>
     <min>0</min>
     <max>255</max>
+    <pattern>^[\P{C}\t\r\n]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.CreateRegistryRequest.ClientToken</property>
@@ -80,6 +82,11 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.CreateRegistryRequest.RecordVisibilityConfiguration</property>
+    <min>1</min>
+    <max>20480</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.CreateRegistryResponse.RegistryArn</property>
@@ -173,6 +180,7 @@
     <property>Amazon.AgentRegistryControl.Model.GetPublisherResponse.StatusReason</property>
     <min>0</min>
     <max>255</max>
+    <pattern>^[\P{C}\t\r\n]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.GetRegistryRequest.RegistryId</property>
@@ -236,6 +244,17 @@
     <min>1</min>
     <max>255</max>
     <pattern>^[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.GetRegistryRecordResponse.QuarantineReason</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.GetRegistryRecordResponse.QuarantinedBy</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.GetRegistryRecordResponse.RecordArn</property>
@@ -347,6 +366,46 @@
     <max>1011</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadRequest.Reason</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadRequest.RecordId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/)?[a-zA-Z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadRequest.RegistryId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadResponse.Reason</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadResponse.RecordArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadResponse.RecordId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[a-zA-Z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.QuarantineRegisteredWorkloadResponse.RegistryArn</property>
+    <min>46</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.SubmitRegistryRecordForApprovalRequest.RecordId</property>
     <min>1</min>
     <max>2048</max>
@@ -382,6 +441,36 @@
     <max>1011</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UnquarantineRegisteredWorkloadRequest.RecordId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/)?[a-zA-Z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UnquarantineRegisteredWorkloadRequest.RegistryId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UnquarantineRegisteredWorkloadResponse.RecordArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UnquarantineRegisteredWorkloadResponse.RecordId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[a-zA-Z0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UnquarantineRegisteredWorkloadResponse.RegistryArn</property>
+    <min>46</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.UntagResourceRequest.ResourceArn</property>
     <min>1</min>
     <max>1011</max>
@@ -390,6 +479,7 @@
     <property>Amazon.AgentRegistryControl.Model.UpdatePublisherAssociationApprovalStatusRequest.ApprovalStatusReason</property>
     <min>0</min>
     <max>255</max>
+    <pattern>^[\P{C}\t\r\n]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.UpdatePublisherAssociationApprovalStatusRequest.RecordArn</property>
@@ -479,6 +569,17 @@
     <pattern>^[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UpdateRegistryRecordResponse.QuarantineReason</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.UpdateRegistryRecordResponse.QuarantinedBy</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.UpdateRegistryRecordResponse.RecordArn</property>
     <min>1</min>
     <max>2048</max>
@@ -553,6 +654,7 @@
     <property>Amazon.AgentRegistryControl.Model.ValidatePublisherResponse.StatusReason</property>
     <min>0</min>
     <max>255</max>
+    <pattern>^[\P{C}\t\r\n]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.A2aAgentCardDescriptor.Data</property>
@@ -563,6 +665,16 @@
     <property>Amazon.AgentRegistryControl.Model.A2aAgentCardDescriptor.DataSchemaVersion</property>
     <min>1</min>
     <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.AgentCoreGatewaySourceDetails.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.AgentCoreRuntimeSourceDetails.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.AgentSkillsDefinitionDescriptor.Data</property>
@@ -589,6 +701,17 @@
     <min>1</min>
     <max>255</max>
     <pattern>^[A-Za-z0-9_.:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.CurrentRecordVisibilityConfiguration.Document</property>
+    <min>1</min>
+    <max>20480</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.CurrentRecordVisibilityConfiguration.Revision</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([0-9]+|NO_CONFIG)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.CustomClaimValidationType.InboundTokenClaimName</property>
@@ -627,6 +750,37 @@
     <property>Amazon.AgentRegistryControl.Model.DomainChallenge.RecordValue</property>
     <min>1</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.EksDeploymentSourceDetails.ClusterArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:eks:[a-z0-9-]+:[0-9]{12}:cluster/[0-9A-Za-z][A-Za-z0-9_-]{0,99}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.EksDeploymentSourceDetails.DeploymentName</property>
+    <min>1</min>
+    <max>253</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.EksDeploymentSourceDetails.Namespace</property>
+    <min>1</min>
+    <max>63</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.EksDeploymentSourceDetails.ServiceAccountName</property>
+    <min>1</min>
+    <max>253</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.EksDeploymentSourceDetails.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.EksDeploymentSourceDetails.WorkloadType</property>
+    <min>1</min>
+    <max>63</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.EncryptionConfiguration.KmsKeyArn</property>
@@ -694,6 +848,11 @@
     <max>128</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.PendingRecordVisibilityConfiguration.Document</property>
+    <min>1</min>
+    <max>20480</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.PrivateEndpointOverride.Domain</property>
     <min>1</min>
     <max>253</max>
@@ -714,7 +873,7 @@
     <property>Amazon.AgentRegistryControl.Model.PublisherAssociation.PublicIdentifier</property>
     <min>1</min>
     <max>512</max>
-    <pattern>^urn:air:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}(:[a-z0-9._-]+)*:[a-zA-Z0-9._/-]+([#;+$@][a-z][a-z0-9-]*)?$</pattern>
+    <pattern>^[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&amp;'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\?\+([a-zA-Z0-9._~!$&amp;'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\?=([a-zA-Z0-9._~!$&amp;'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.PublisherAssociation.Publisher</property>
@@ -732,6 +891,7 @@
     <property>Amazon.AgentRegistryControl.Model.PublisherAssociation.StatusReason</property>
     <min>0</min>
     <max>255</max>
+    <pattern>^[\P{C}\t\r\n]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.PublisherSummary.AssociationCount</property>
@@ -751,6 +911,23 @@
     <property>Amazon.AgentRegistryControl.Model.RecordTypeSchemaOverride.Schema</property>
     <min>1</min>
     <max>16384</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationDelete.Revision</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([0-9]+|NO_CONFIG)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationPut.Document</property>
+    <min>1</min>
+    <max>20480</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.RecordVisibilityConfigurationPut.Revision</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([0-9]+|NO_CONFIG)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.RegistryRecordArtifactDownload.DownloadUrl</property>
@@ -798,6 +975,22 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^\w+:(\/?\/?)[^\s]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.RegistryRecordPublisherAssociation.PublicIdentifier</property>
+    <min>1</min>
+    <max>512</max>
+    <pattern>^[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&amp;'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\?\+([a-zA-Z0-9._~!$&amp;'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\?=([a-zA-Z0-9._~!$&amp;'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&amp;'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.RegistryRecordPublisherAssociation.PublisherArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[^:]+)?:[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistryControl.Model.RegistryRecordPublisherAssociation.StatusReason</property>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistryControl.Model.RegistryRecordSummary.CreatedBy</property>

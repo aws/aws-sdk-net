@@ -30,13 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Server-generated DNS-01 challenge the caller must publish to prove ownership.
+    /// The Domain Name System (DNS) TXT record that you create to prove that you control
+    /// a publisher's domain.
     /// </summary>
     public partial class DomainChallenge
     {
         /// <summary>
-        /// Gets and sets the property RecordName. The name of the DNS TXT record to create, such
-        /// as `_acme-challenge.example.com`.
+        /// Gets and sets the property RecordName. 
+        /// <para>
+        /// The name of the DNS TXT record to create, such as <c>_acme-challenge.example.com</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 512)]
         public string RecordName { get; set; }
@@ -47,9 +50,11 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetRecordName() => this.RecordName != null;
 
         /// <summary>
-        /// Gets and sets the property RecordValue. The value to publish in the DNS TXT record.
-        /// A new value is issued each time verification restarts, and earlier values no longer
-        /// verify the domain.
+        /// Gets and sets the property RecordValue. 
+        /// <para>
+        /// The value to publish in the DNS TXT record. A new value is issued each time verification
+        /// restarts, and earlier values no longer verify the domain.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string RecordValue { get; set; }

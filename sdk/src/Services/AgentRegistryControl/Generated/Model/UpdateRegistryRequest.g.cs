@@ -123,6 +123,22 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
+        /// Gets and sets the property RecordVisibilityConfiguration. 
+        /// <para>
+        /// The change to the registry's record visibility configuration. Omit this field to leave
+        /// the configuration unchanged, unless a failed update left a <c>pending</c> change.
+        /// To use this field, you must also have the <c>agent-registry:PutRecordVisibilityConfiguration</c>
+        /// permission on the registry.
+        /// </para>
+        /// </summary>
+        public RecordVisibilityConfigurationUpdate RecordVisibilityConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecordVisibilityConfiguration property is set.
+        /// </summary>
+        internal bool IsSetRecordVisibilityConfiguration() => this.RecordVisibilityConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property RegistryId. 
         /// <para>
         /// The identifier of the registry to update (ARN or ID)

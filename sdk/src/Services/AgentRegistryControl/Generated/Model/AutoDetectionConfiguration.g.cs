@@ -53,9 +53,19 @@ namespace Amazon.AgentRegistryControl.Model
         /// <summary>
         /// Gets and sets the property Scope. 
         /// <para>
-        /// The source from which resources are detected. For example, <c>ORGANIZATION</c> sources
-        /// resources from all member accounts of an Amazon Web Services organization.
+        /// The registry detects resources from this source. Valid values are:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>ORGANIZATION</c> – Sources resources from the management account and all member
+        /// accounts of an Amazon Web Services organization.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ACCOUNT</c> – Sources resources from only the Amazon Web Services account that
+        /// owns the registry, and doesn't require an organization.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public AutoDetectionScope Scope { get; set; }

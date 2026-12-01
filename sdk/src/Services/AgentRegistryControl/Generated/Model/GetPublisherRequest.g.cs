@@ -30,14 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the GetPublisher operation. Get a publisher, including
-    /// its verification status and the DNS challenge for its domain. If the publisher ARN
-    /// names your account and the publisher doesn't exist, the request fails with ResourceNotFoundException.
+    /// Container for the parameters to the GetPublisher operation. Gets a publisher, including
+    /// its domain verification status and the Domain Name System (DNS) challenge for its
+    /// domain. If the publisher ARN is in your account and the publisher doesn't exist, the
+    /// request fails with <c>ResourceNotFoundException</c>.
     /// </summary>
     public partial class GetPublisherRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property PublisherArn.
+        /// Gets and sets the property PublisherArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the publisher to get.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string PublisherArn { get; set; }

@@ -30,16 +30,20 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListPublisherAssociations operation. List the
-    /// registry record associations your account created. Pass publisherArn to list only
-    /// the associations for that publisher; omit it to list associations across all publishers.
-    /// Results are eventually consistent, so an association you just created or removed can
-    /// take a few seconds to appear in or disappear from the list.
+    /// Container for the parameters to the ListPublisherAssociations operation. Lists the
+    /// registry record associations that your account created. Specify <c>publisherArn</c>
+    /// to list only the associations for that publisher, or omit it to list associations
+    /// across all of your publishers. Results are eventually consistent, so an association
+    /// that you just created or removed can take a few seconds to appear in or disappear
+    /// from the list.
     /// </summary>
     public partial class ListPublisherAssociationsRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property MaxResults.
+        /// Gets and sets the property MaxResults. 
+        /// <para>
+        /// The maximum number of results to return in a single call.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 100)]
         public int? MaxResults { get; set; }
@@ -50,7 +54,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetMaxResults() => this.MaxResults.HasValue;
 
         /// <summary>
-        /// Gets and sets the property NextToken.
+        /// Gets and sets the property NextToken. 
+        /// <para>
+        /// The token for the next page of results. Use the value returned in the previous response.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string NextToken { get; set; }
@@ -61,7 +68,11 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetNextToken() => this.NextToken != null;
 
         /// <summary>
-        /// Gets and sets the property PublisherArn.
+        /// Gets and sets the property PublisherArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations
+        /// for this publisher are returned.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string PublisherArn { get; set; }

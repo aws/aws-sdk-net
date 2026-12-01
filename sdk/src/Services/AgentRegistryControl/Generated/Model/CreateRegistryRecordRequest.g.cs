@@ -105,7 +105,6 @@ namespace Amazon.AgentRegistryControl.Model
         /// The typed descriptor content for the registry record
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public Descriptors Descriptors { get; set; }
 
         /// <summary>

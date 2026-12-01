@@ -30,14 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports
-    /// `domain` only; other identifier types are added as new members (backward-compatible)
-    /// in a later task.
+    /// Identifies a publisher by one of the supported identifier types. A domain name is
+    /// the only supported type.
     /// </summary>
     public partial class Identifier
     {
         /// <summary>
-        /// Gets and sets the property Domain.
+        /// Gets and sets the property Domain. 
+        /// <para>
+        /// The fully qualified domain name of the publisher, such as <c>example.com</c>. The
+        /// name must have at least two labels and can be up to 253 characters long. Domain names
+        /// aren't case sensitive.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 253)]
         public string Domain { get; set; }

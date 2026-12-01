@@ -129,6 +129,16 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("name");
                 context.Writer.WriteStringValue(publicRequest.Name);
             }
+            if (publicRequest.IsSetRecordVisibilityConfiguration())
+            {
+                context.Writer.WritePropertyName("recordVisibilityConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = RecordVisibilityConfigurationUpdateMarshaller.Instance;
+                marshaller.Marshall(publicRequest.RecordVisibilityConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
 
             writer.WriteEndObject();
             writer.Flush();

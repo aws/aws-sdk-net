@@ -30,15 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the DisassociatePublisher operation. Remove a registry
-    /// record's publisher association and release its public identifier. A successful call
-    /// returns an empty response. Disassociating a registry record that has no association
-    /// succeeds. If another account created the association, the request fails with AccessDeniedException.
+    /// Container for the parameters to the DisassociatePublisher operation. Removes the publisher
+    /// association from a registry record and releases the record's public identifier. Disassociating
+    /// a registry record that has no association succeeds. If another account created the
+    /// association, the request fails with <c>AccessDeniedException</c>.
     /// </summary>
     public partial class DisassociatePublisherRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property RecordArn.
+        /// Gets and sets the property RecordArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string RecordArn { get; set; }

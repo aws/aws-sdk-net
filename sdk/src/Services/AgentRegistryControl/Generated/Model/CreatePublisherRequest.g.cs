@@ -30,25 +30,26 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the CreatePublisher operation. Create a publisher
-    /// for a domain you control. The publisher starts in ACTION_REQUIRED, and the response
-    /// includes a domainChallenge. To verify the domain, create a DNS TXT record with the
-    /// challenge's recordName and recordValue. When the registry finds the record, the publisher
-    /// becomes ACTIVE and you can associate registry records with it. Your account can have
-    /// one publisher per domain. Creating a second publisher for the same domain fails with
-    /// ConflictException unless the request repeats the original clientToken, which returns
-    /// the existing publisher. The request also fails with ConflictException when another
-    /// account has already verified the domain. If your account has reached its Publisher
-    /// quota, the request fails with ServiceQuotaExceededException (HTTP 402). Delete an
-    /// unused Publisher or request a quota increase.
+    /// Container for the parameters to the CreatePublisher operation. Creates a publisher
+    /// for a domain that you control. With a publisher, you can assign public identifiers
+    /// under your domain to registry records. The publisher starts in <c>ACTION_REQUIRED</c>
+    /// and becomes <c>ACTIVE</c> after you complete the <c>domainChallenge</c> in the response.
+    /// <para> Your account can have one publisher for each domain. Creating a second publisher
+    /// for the same domain fails with <c>ConflictException</c>, unless the request repeats
+    /// the original <c>clientToken</c>, which returns the existing publisher. The request
+    /// also fails with <c>ConflictException</c> if another account has already verified the
+    /// domain. If your account has reached its publisher quota, the request fails with <c>ServiceQuotaExceededException</c>.
+    /// You can delete an unused publisher or request a quota increase. </para>
     /// </summary>
     public partial class CreatePublisherRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property ClientToken. Optional client-provided idempotency token.
-        /// Retries of the same Create request carrying the same token return the originally-created
-        /// resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and
-        /// backward-compatible.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation
+        /// completes no more than one time. If you retry a request with the same client token,
+        /// the service returns the existing publisher instead of creating a new one.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 33, Max = 256)]
         public string ClientToken { get; set; }
@@ -59,8 +60,11 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property Tags. The tags to attach to the publisher. Each tag is
-        /// a key-value pair. You can attach up to 50 tags.
+        /// Gets and sets the property Tags. 
+        /// <para>
+        /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach
+        /// up to 50 tags.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -77,7 +81,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Value.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The domain that the publisher represents.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public Identifier Value { get; set; }

@@ -35,7 +35,10 @@ namespace Amazon.AgentRegistryControl.Model
     public partial class GetPublisherResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. The date and time that the publisher was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The date and time that the publisher was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property DomainChallenge.
+        /// Gets and sets the property DomainChallenge. 
+        /// <para>
+        /// The DNS TXT record to create to verify that you control the publisher's domain.
+        /// </para>
         /// </summary>
         public DomainChallenge DomainChallenge { get; set; }
 
@@ -56,8 +62,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetDomainChallenge() => this.DomainChallenge != null;
 
         /// <summary>
-        /// Gets and sets the property IdentifierType. The identifier type. `DOMAIN` is the only
-        /// supported value.
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// The type of the publisher's identifier. <c>DOMAIN</c> is the only supported value.
+        /// </para>
         /// </summary>
         public IdentifierType IdentifierType { get; set; }
 
@@ -67,7 +75,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetIdentifierType() => this.IdentifierType != null;
 
         /// <summary>
-        /// Gets and sets the property PublisherArn.
+        /// Gets and sets the property PublisherArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the publisher.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string PublisherArn { get; set; }
@@ -78,15 +89,39 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetPublisherArn() => this.PublisherArn != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The domain verification status of the publisher:
-        /// - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described
-        /// by `domainChallenge`. - `ACTIVE`: The domain is verified. You can associate registry
-        /// records with the publisher. - `SUSPENDED`: The domain was verified, but a later check
-        /// found the TXT record missing or changed. The publisher returns to `ACTIVE` when the
-        /// record is found again, and becomes `FAILED` if the record stays missing. - `FAILED`:
-        /// Verification didn't succeed, for example because the TXT record wasn't found in time
-        /// or another account verified the domain first. Call `ValidatePublisher` to try again.
-        /// - `DELETING`: A delete is in progress.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The domain verification status of the publisher:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>ACTION_REQUIRED</c> - The registry is waiting to find the DNS TXT record described
+        /// by <c>domainChallenge</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ACTIVE</c> - The domain is verified. You can associate registry records with the
+        /// publisher.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SUSPENDED</c> - The domain was verified, but a later check found the TXT record
+        /// missing or changed. The publisher returns to <c>ACTIVE</c> when the record is found
+        /// again, and becomes <c>FAILED</c> if the record stays missing. If you can't restore
+        /// the record, call <c>ValidatePublisher</c> to restart verification with a new challenge.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>FAILED</c> - Verification didn't succeed, for example because the TXT record wasn't
+        /// found in time or another account verified the domain first. Call <c>ValidatePublisher</c>
+        /// to try again.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>DELETING</c> - A delete is in progress. You can't associate registry records with
+        /// the publisher.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public VerificationStatus Status { get; set; }
@@ -97,10 +132,13 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property StatusReason. The reason for the publisher's current status,
-        /// such as why verification failed. Present only when a reason is available.
+        /// Gets and sets the property StatusReason. 
+        /// <para>
+        /// The reason for the publisher's current status, such as why verification failed. Present
+        /// only when a reason is available.
+        /// </para>
         /// </summary>
-        [AWSProperty(Min = 0, Max = 255)]
+        [AWSProperty(Sensitive = true, Min = 0, Max = 255)]
         public string StatusReason { get; set; }
 
         /// <summary>
@@ -109,7 +147,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetStatusReason() => this.StatusReason != null;
 
         /// <summary>
-        /// Gets and sets the property Tags. The tags attached to the publisher.
+        /// Gets and sets the property Tags. 
+        /// <para>
+        /// The tags attached to the publisher.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -126,8 +167,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. The date and time that the publisher was last
-        /// updated.
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The date and time that the publisher was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }
@@ -138,7 +181,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetUpdatedAt() => this.UpdatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Value.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The domain that the publisher represents.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public Identifier Value { get; set; }

@@ -46,16 +46,50 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Associate a registry record with a publisher and assign the record a public identifier
-        /// under the publisher's domain. The registry record must be APPROVED and the publisher
-        /// must be ACTIVE. A registry record can have only one publisher association. The new
-        /// association starts in PENDING_APPROVAL until a curator approves or rejects it. A ConflictException
-        /// (HTTP 409) means the publisher is not ACTIVE yet, the registry record already has
-        /// an association, or another registry record already holds the public identifier. To
-        /// retry safely, repeat the request with the same clientToken; a retry returns the original
-        /// association. If the publisher has reached its association quota, the request fails
-        /// with ServiceQuotaExceededException (HTTP 402). Remove an unused association or request
-        /// a quota increase.
+        /// Associates a registry record in Amazon Web Services Agent Registry with a publisher
+        /// and assigns the record a public identifier under the publisher's verified domain.
+        /// The registry record must be <c>APPROVED</c>, and the publisher must be <c>ACTIVE</c>.
+        /// A registry record supports only one publisher association. The new association starts
+        /// in <c>PENDING_APPROVAL</c>. A curator approves or rejects it by calling <c>UpdatePublisherAssociationApprovalStatus</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The request fails with <c>ConflictException</c> in these cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The publisher isn't <c>ACTIVE</c>. Call <c>GetPublisher</c> to check its status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The registry record already has an association. To change it, call <c>DisassociatePublisher</c>
+        /// first.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Another registry record already uses the same public identifier. Specify a different
+        /// <c>subdomain</c> or different <c>categories</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// To retry safely, repeat the request with the same <c>clientToken</c>. A retry returns
+        /// the original association instead of failing.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the publisher has reached its association quota, the request fails with <c>ServiceQuotaExceededException</c>.
+        /// You can remove an unused association or request a quota increase.
+        /// </para>
+        ///  
+        /// <para>
+        /// If your account doesn't own the registry record, the request fails with <c>AccessDeniedException</c>.
+        /// Call the operation from the account that owns the registry record.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a service that the request depends on is temporarily unavailable, the request fails
+        /// with <c>DependencyException</c>. Retry the request.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AssociatePublisher service method.</param>
         /// <returns>The response from the AssociatePublisher service method, as returned by AgentRegistryControl.</returns>
@@ -66,10 +100,8 @@ namespace Amazon.AgentRegistryControl
         /// The request conflicts with the current state of the resource.
         /// </exception>
         /// <exception cref="Amazon.AgentRegistryControl.Model.DependencyException">
-        /// This exception is thrown on a database (or other dependency) error. Modeled as a server
-        /// error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable
-        /// because it represents a transient downstream failure that is safe to retry (matches
-        /// the forwarder's own retry-on-DependencyException behavior).
+        /// A service that the request depends on returned an error or was unavailable. Retry
+        /// the request.
         /// </exception>
         /// <exception cref="Amazon.AgentRegistryControl.Model.InternalServerException">
         /// The request failed due to an unexpected internal error; the caller may retry.
@@ -88,16 +120,50 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Associate a registry record with a publisher and assign the record a public identifier
-        /// under the publisher's domain. The registry record must be APPROVED and the publisher
-        /// must be ACTIVE. A registry record can have only one publisher association. The new
-        /// association starts in PENDING_APPROVAL until a curator approves or rejects it. A ConflictException
-        /// (HTTP 409) means the publisher is not ACTIVE yet, the registry record already has
-        /// an association, or another registry record already holds the public identifier. To
-        /// retry safely, repeat the request with the same clientToken; a retry returns the original
-        /// association. If the publisher has reached its association quota, the request fails
-        /// with ServiceQuotaExceededException (HTTP 402). Remove an unused association or request
-        /// a quota increase.
+        /// Associates a registry record in Amazon Web Services Agent Registry with a publisher
+        /// and assigns the record a public identifier under the publisher's verified domain.
+        /// The registry record must be <c>APPROVED</c>, and the publisher must be <c>ACTIVE</c>.
+        /// A registry record supports only one publisher association. The new association starts
+        /// in <c>PENDING_APPROVAL</c>. A curator approves or rejects it by calling <c>UpdatePublisherAssociationApprovalStatus</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The request fails with <c>ConflictException</c> in these cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The publisher isn't <c>ACTIVE</c>. Call <c>GetPublisher</c> to check its status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The registry record already has an association. To change it, call <c>DisassociatePublisher</c>
+        /// first.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Another registry record already uses the same public identifier. Specify a different
+        /// <c>subdomain</c> or different <c>categories</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// To retry safely, repeat the request with the same <c>clientToken</c>. A retry returns
+        /// the original association instead of failing.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the publisher has reached its association quota, the request fails with <c>ServiceQuotaExceededException</c>.
+        /// You can remove an unused association or request a quota increase.
+        /// </para>
+        ///  
+        /// <para>
+        /// If your account doesn't own the registry record, the request fails with <c>AccessDeniedException</c>.
+        /// Call the operation from the account that owns the registry record.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a service that the request depends on is temporarily unavailable, the request fails
+        /// with <c>DependencyException</c>. Retry the request.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AssociatePublisher service method.</param>
         /// <param name="cancellationToken">
@@ -111,10 +177,8 @@ namespace Amazon.AgentRegistryControl
         /// The request conflicts with the current state of the resource.
         /// </exception>
         /// <exception cref="Amazon.AgentRegistryControl.Model.DependencyException">
-        /// This exception is thrown on a database (or other dependency) error. Modeled as a server
-        /// error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable
-        /// because it represents a transient downstream failure that is safe to retry (matches
-        /// the forwarder's own retry-on-DependencyException behavior).
+        /// A service that the request depends on returned an error or was unavailable. Retry
+        /// the request.
         /// </exception>
         /// <exception cref="Amazon.AgentRegistryControl.Model.InternalServerException">
         /// The request failed due to an unexpected internal error; the caller may retry.
@@ -133,16 +197,20 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED,
-        /// and the response includes a domainChallenge. To verify the domain, create a DNS TXT
-        /// record with the challenge's recordName and recordValue. When the registry finds the
-        /// record, the publisher becomes ACTIVE and you can associate registry records with it.
-        /// Your account can have one publisher per domain. Creating a second publisher for the
-        /// same domain fails with ConflictException unless the request repeats the original clientToken,
-        /// which returns the existing publisher. The request also fails with ConflictException
-        /// when another account has already verified the domain. If your account has reached
-        /// its Publisher quota, the request fails with ServiceQuotaExceededException (HTTP 402).
-        /// Delete an unused Publisher or request a quota increase.
+        /// Creates a publisher for a domain that you control. With a publisher, you can assign
+        /// public identifiers under your domain to registry records. The publisher starts in
+        /// <c>ACTION_REQUIRED</c> and becomes <c>ACTIVE</c> after you complete the <c>domainChallenge</c>
+        /// in the response.
+        /// 
+        ///  
+        /// <para>
+        /// Your account can have one publisher for each domain. Creating a second publisher for
+        /// the same domain fails with <c>ConflictException</c>, unless the request repeats the
+        /// original <c>clientToken</c>, which returns the existing publisher. The request also
+        /// fails with <c>ConflictException</c> if another account has already verified the domain.
+        /// If your account has reached its publisher quota, the request fails with <c>ServiceQuotaExceededException</c>.
+        /// You can delete an unused publisher or request a quota increase.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreatePublisher service method.</param>
         /// <returns>The response from the CreatePublisher service method, as returned by AgentRegistryControl.</returns>
@@ -169,16 +237,20 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED,
-        /// and the response includes a domainChallenge. To verify the domain, create a DNS TXT
-        /// record with the challenge's recordName and recordValue. When the registry finds the
-        /// record, the publisher becomes ACTIVE and you can associate registry records with it.
-        /// Your account can have one publisher per domain. Creating a second publisher for the
-        /// same domain fails with ConflictException unless the request repeats the original clientToken,
-        /// which returns the existing publisher. The request also fails with ConflictException
-        /// when another account has already verified the domain. If your account has reached
-        /// its Publisher quota, the request fails with ServiceQuotaExceededException (HTTP 402).
-        /// Delete an unused Publisher or request a quota increase.
+        /// Creates a publisher for a domain that you control. With a publisher, you can assign
+        /// public identifiers under your domain to registry records. The publisher starts in
+        /// <c>ACTION_REQUIRED</c> and becomes <c>ACTIVE</c> after you complete the <c>domainChallenge</c>
+        /// in the response.
+        /// 
+        ///  
+        /// <para>
+        /// Your account can have one publisher for each domain. Creating a second publisher for
+        /// the same domain fails with <c>ConflictException</c>, unless the request repeats the
+        /// original <c>clientToken</c>, which returns the existing publisher. The request also
+        /// fails with <c>ConflictException</c> if another account has already verified the domain.
+        /// If your account has reached its publisher quota, the request fails with <c>ServiceQuotaExceededException</c>.
+        /// You can delete an unused publisher or request a quota increase.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreatePublisher service method.</param>
         /// <param name="cancellationToken">
@@ -344,13 +416,13 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Delete a publisher. A successful call returns an empty response. You can't delete
-        /// a publisher that has registry record associations; disassociate every registry record
-        /// from it first. The request fails with ConflictException while the publisher has associations
-        /// or another delete is in progress. Association removals can take a few seconds to be
-        /// reflected, so a delete that follows a disassociation can briefly fail with ConflictException;
-        /// retry after a short wait. If the publisher ARN names your account and the publisher
-        /// doesn't exist, the request fails with ResourceNotFoundException.
+        /// Deletes a publisher. You can't delete a publisher that has registry record associations.
+        /// Call <c>DisassociatePublisher</c> for each associated registry record first. The request
+        /// fails with <c>ConflictException</c> while the publisher has associations or while
+        /// another delete of the publisher is in progress. Association removals can take a few
+        /// seconds to take effect, so a delete that follows a disassociation can briefly fail
+        /// with <c>ConflictException</c>. Retry after a short wait. If the publisher ARN is in
+        /// your account and the publisher doesn't exist, the request fails with <c>ResourceNotFoundException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeletePublisher service method.</param>
         /// <returns>The response from the DeletePublisher service method, as returned by AgentRegistryControl.</returns>
@@ -377,13 +449,13 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Delete a publisher. A successful call returns an empty response. You can't delete
-        /// a publisher that has registry record associations; disassociate every registry record
-        /// from it first. The request fails with ConflictException while the publisher has associations
-        /// or another delete is in progress. Association removals can take a few seconds to be
-        /// reflected, so a delete that follows a disassociation can briefly fail with ConflictException;
-        /// retry after a short wait. If the publisher ARN names your account and the publisher
-        /// doesn't exist, the request fails with ResourceNotFoundException.
+        /// Deletes a publisher. You can't delete a publisher that has registry record associations.
+        /// Call <c>DisassociatePublisher</c> for each associated registry record first. The request
+        /// fails with <c>ConflictException</c> while the publisher has associations or while
+        /// another delete of the publisher is in progress. Association removals can take a few
+        /// seconds to take effect, so a delete that follows a disassociation can briefly fail
+        /// with <c>ConflictException</c>. Retry after a short wait. If the publisher ARN is in
+        /// your account and the publisher doesn't exist, the request fails with <c>ResourceNotFoundException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeletePublisher service method.</param>
         /// <param name="cancellationToken">
@@ -529,10 +601,9 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Remove a registry record's publisher association and release its public identifier.
-        /// A successful call returns an empty response. Disassociating a registry record that
-        /// has no association succeeds. If another account created the association, the request
-        /// fails with AccessDeniedException.
+        /// Removes the publisher association from a registry record and releases the record's
+        /// public identifier. Disassociating a registry record that has no association succeeds.
+        /// If another account created the association, the request fails with <c>AccessDeniedException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DisassociatePublisher service method.</param>
         /// <returns>The response from the DisassociatePublisher service method, as returned by AgentRegistryControl.</returns>
@@ -553,10 +624,9 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Remove a registry record's publisher association and release its public identifier.
-        /// A successful call returns an empty response. Disassociating a registry record that
-        /// has no association succeeds. If another account created the association, the request
-        /// fails with AccessDeniedException.
+        /// Removes the publisher association from a registry record and releases the record's
+        /// public identifier. Disassociating a registry record that has no association succeeds.
+        /// If another account created the association, the request fails with <c>AccessDeniedException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DisassociatePublisher service method.</param>
         /// <param name="cancellationToken">
@@ -580,9 +650,9 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Get a publisher, including its verification status and the DNS challenge for its domain.
-        /// If the publisher ARN names your account and the publisher doesn't exist, the request
-        /// fails with ResourceNotFoundException.
+        /// Gets a publisher, including its domain verification status and the Domain Name System
+        /// (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher
+        /// doesn't exist, the request fails with <c>ResourceNotFoundException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPublisher service method.</param>
         /// <returns>The response from the GetPublisher service method, as returned by AgentRegistryControl.</returns>
@@ -606,9 +676,9 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Get a publisher, including its verification status and the DNS challenge for its domain.
-        /// If the publisher ARN names your account and the publisher doesn't exist, the request
-        /// fails with ResourceNotFoundException.
+        /// Gets a publisher, including its domain verification status and the Domain Name System
+        /// (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher
+        /// doesn't exist, the request fails with <c>ResourceNotFoundException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPublisher service method.</param>
         /// <param name="cancellationToken">
@@ -749,10 +819,11 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// List the registry record associations your account created. Pass publisherArn to list
-        /// only the associations for that publisher; omit it to list associations across all
-        /// publishers. Results are eventually consistent, so an association you just created
-        /// or removed can take a few seconds to appear in or disappear from the list.
+        /// Lists the registry record associations that your account created. Specify <c>publisherArn</c>
+        /// to list only the associations for that publisher, or omit it to list associations
+        /// across all of your publishers. Results are eventually consistent, so an association
+        /// that you just created or removed can take a few seconds to appear in or disappear
+        /// from the list.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListPublisherAssociations service method.</param>
         /// <returns>The response from the ListPublisherAssociations service method, as returned by AgentRegistryControl.</returns>
@@ -773,10 +844,11 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// List the registry record associations your account created. Pass publisherArn to list
-        /// only the associations for that publisher; omit it to list associations across all
-        /// publishers. Results are eventually consistent, so an association you just created
-        /// or removed can take a few seconds to appear in or disappear from the list.
+        /// Lists the registry record associations that your account created. Specify <c>publisherArn</c>
+        /// to list only the associations for that publisher, or omit it to list associations
+        /// across all of your publishers. Results are eventually consistent, so an association
+        /// that you just created or removed can take a few seconds to appear in or disappear
+        /// from the list.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListPublisherAssociations service method.</param>
         /// <param name="cancellationToken">
@@ -800,8 +872,8 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// List the publishers your account owns, followed by the ACTIVE publishers shared with
-        /// your account.
+        /// Lists the publishers that your account owns, followed by the <c>ACTIVE</c> publishers
+        /// that are shared with your account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListPublishers service method.</param>
         /// <returns>The response from the ListPublishers service method, as returned by AgentRegistryControl.</returns>
@@ -822,8 +894,8 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// List the publishers your account owns, followed by the ACTIVE publishers shared with
-        /// your account.
+        /// Lists the publishers that your account owns, followed by the <c>ACTIVE</c> publishers
+        /// that are shared with your account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListPublishers service method.</param>
         /// <param name="cancellationToken">
@@ -1006,6 +1078,67 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Quarantines the workload that a registry record describes. The service denies invocations
+        /// of the workload and stops its active sessions. The operation is asynchronous, so call
+        /// <c>GetRegistryRecord</c> to check the quarantine status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the QuarantineRegisteredWorkload service method.</param>
+        /// <returns>The response from the QuarantineRegisteredWorkload service method, as returned by AgentRegistryControl.</returns>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.AccessDeniedException">
+        /// The caller is not authorized to perform the requested action.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.InternalServerException">
+        /// The request failed due to an unexpected internal error; the caller may retry.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ResourceNotFoundException">
+        /// The requested resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ThrottlingException">
+        /// The request was denied due to request throttling; the caller may retry after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ValidationException">
+        /// The request failed validation of one or more input fields.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkload">REST API Reference for QuarantineRegisteredWorkload Operation</seealso>
+        QuarantineRegisteredWorkloadResponse QuarantineRegisteredWorkload(QuarantineRegisteredWorkloadRequest request);
+#endif
+
+        /// <summary>
+        /// Quarantines the workload that a registry record describes. The service denies invocations
+        /// of the workload and stops its active sessions. The operation is asynchronous, so call
+        /// <c>GetRegistryRecord</c> to check the quarantine status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the QuarantineRegisteredWorkload service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the QuarantineRegisteredWorkload service method, as returned by AgentRegistryControl.</returns>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.AccessDeniedException">
+        /// The caller is not authorized to perform the requested action.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.InternalServerException">
+        /// The request failed due to an unexpected internal error; the caller may retry.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ResourceNotFoundException">
+        /// The requested resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ThrottlingException">
+        /// The request was denied due to request throttling; the caller may retry after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ValidationException">
+        /// The request failed validation of one or more input fields.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkload">REST API Reference for QuarantineRegisteredWorkload Operation</seealso>
+        Task<QuarantineRegisteredWorkloadResponse> QuarantineRegisteredWorkloadAsync(QuarantineRegisteredWorkloadRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Submits a DRAFT registry record for approval, moving it into the registry's approval
         /// workflow. Depending on the registry's approval configuration, the record is either
         /// auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.
@@ -1130,6 +1263,69 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lifts the quarantine on the workload that a registry record describes. You can call
+        /// this operation from any registry that has auto-detection enabled and whose auto-detected
+        /// record comes from the quarantined workload. This operation is asynchronous. Call <c>GetRegistryRecord</c>
+        /// to confirm that the record no longer has a quarantine status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UnquarantineRegisteredWorkload service method.</param>
+        /// <returns>The response from the UnquarantineRegisteredWorkload service method, as returned by AgentRegistryControl.</returns>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.AccessDeniedException">
+        /// The caller is not authorized to perform the requested action.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.InternalServerException">
+        /// The request failed due to an unexpected internal error; the caller may retry.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ResourceNotFoundException">
+        /// The requested resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ThrottlingException">
+        /// The request was denied due to request throttling; the caller may retry after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ValidationException">
+        /// The request failed validation of one or more input fields.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkload">REST API Reference for UnquarantineRegisteredWorkload Operation</seealso>
+        UnquarantineRegisteredWorkloadResponse UnquarantineRegisteredWorkload(UnquarantineRegisteredWorkloadRequest request);
+#endif
+
+        /// <summary>
+        /// Lifts the quarantine on the workload that a registry record describes. You can call
+        /// this operation from any registry that has auto-detection enabled and whose auto-detected
+        /// record comes from the quarantined workload. This operation is asynchronous. Call <c>GetRegistryRecord</c>
+        /// to confirm that the record no longer has a quarantine status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UnquarantineRegisteredWorkload service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UnquarantineRegisteredWorkload service method, as returned by AgentRegistryControl.</returns>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.AccessDeniedException">
+        /// The caller is not authorized to perform the requested action.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.InternalServerException">
+        /// The request failed due to an unexpected internal error; the caller may retry.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ResourceNotFoundException">
+        /// The requested resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ThrottlingException">
+        /// The request was denied due to request throttling; the caller may retry after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.AgentRegistryControl.Model.ValidationException">
+        /// The request failed validation of one or more input fields.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkload">REST API Reference for UnquarantineRegisteredWorkload Operation</seealso>
+        Task<UnquarantineRegisteredWorkloadResponse> UnquarantineRegisteredWorkloadAsync(UnquarantineRegisteredWorkloadRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Removes one or more tags from the specified Amazon Web Services Agent Registry resource.
         /// The operation removes only the tags whose keys you supply; other tags on the resource
         /// remain unchanged.
@@ -1185,14 +1381,14 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher
-        /// association. A successful call returns an empty response. Repeating the decision the
-        /// association already holds changes nothing; the same approvalStatus with a different
-        /// approvalStatusReason updates the reason. If the caller has no publisher association
-        /// for the registry record, the request fails with AccessDeniedException. A ConflictException
-        /// (HTTP 409) means the association is not in a state that accepts the decision (e.g.
-        /// not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being
-        /// applied; read it again before deciding whether to resubmit.
+        /// Records a curator's decision, <c>APPROVED</c> or <c>REJECTED</c>, on the publisher
+        /// association of a registry record. Repeating the decision that the association already
+        /// has changes nothing. The same <c>approvalStatus</c> with a different <c>approvalStatusReason</c>
+        /// updates the reason. If you have no access to a publisher association for the registry
+        /// record, the request fails with <c>AccessDeniedException</c>. The request fails with
+        /// <c>ConflictException</c> if the association isn't in a status that accepts the decision,
+        /// such as <c>SUSPENDED</c>, or if it changed while the request was being applied. Get
+        /// the association again before you decide whether to resubmit.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdatePublisherAssociationApprovalStatus service method.</param>
         /// <returns>The response from the UpdatePublisherAssociationApprovalStatus service method, as returned by AgentRegistryControl.</returns>
@@ -1216,14 +1412,14 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher
-        /// association. A successful call returns an empty response. Repeating the decision the
-        /// association already holds changes nothing; the same approvalStatus with a different
-        /// approvalStatusReason updates the reason. If the caller has no publisher association
-        /// for the registry record, the request fails with AccessDeniedException. A ConflictException
-        /// (HTTP 409) means the association is not in a state that accepts the decision (e.g.
-        /// not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being
-        /// applied; read it again before deciding whether to resubmit.
+        /// Records a curator's decision, <c>APPROVED</c> or <c>REJECTED</c>, on the publisher
+        /// association of a registry record. Repeating the decision that the association already
+        /// has changes nothing. The same <c>approvalStatus</c> with a different <c>approvalStatusReason</c>
+        /// updates the reason. If you have no access to a publisher association for the registry
+        /// record, the request fails with <c>AccessDeniedException</c>. The request fails with
+        /// <c>ConflictException</c> if the association isn't in a status that accepts the decision,
+        /// such as <c>SUSPENDED</c>, or if it changed while the request was being applied. Get
+        /// the association again before you decide whether to resubmit.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdatePublisherAssociationApprovalStatus service method.</param>
         /// <param name="cancellationToken">
@@ -1445,11 +1641,12 @@ namespace Amazon.AgentRegistryControl
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher
-        /// returns to ACTION_REQUIRED with a new domainChallenge, which the response includes.
-        /// Update the DNS TXT record with the new recordValue; the previous value no longer verifies
-        /// the domain. The request fails with ConflictException when the publisher is ACTIVE,
-        /// verification is already in progress (ACTION_REQUIRED), or the publisher is being deleted.
+        /// Restarts domain verification for a publisher that is <c>FAILED</c> or <c>SUSPENDED</c>.
+        /// The publisher returns to <c>ACTION_REQUIRED</c> with a new <c>domainChallenge</c>,
+        /// which the response includes. Update the Domain Name System (DNS) TXT record with the
+        /// new <c>recordValue</c>. The previous value no longer verifies the domain. The request
+        /// fails with <c>ConflictException</c> if the publisher is <c>ACTIVE</c>, verification
+        /// is already in progress (<c>ACTION_REQUIRED</c>), or the publisher is being deleted.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ValidatePublisher service method.</param>
         /// <returns>The response from the ValidatePublisher service method, as returned by AgentRegistryControl.</returns>
@@ -1473,11 +1670,12 @@ namespace Amazon.AgentRegistryControl
 #endif
 
         /// <summary>
-        /// Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher
-        /// returns to ACTION_REQUIRED with a new domainChallenge, which the response includes.
-        /// Update the DNS TXT record with the new recordValue; the previous value no longer verifies
-        /// the domain. The request fails with ConflictException when the publisher is ACTIVE,
-        /// verification is already in progress (ACTION_REQUIRED), or the publisher is being deleted.
+        /// Restarts domain verification for a publisher that is <c>FAILED</c> or <c>SUSPENDED</c>.
+        /// The publisher returns to <c>ACTION_REQUIRED</c> with a new <c>domainChallenge</c>,
+        /// which the response includes. Update the Domain Name System (DNS) TXT record with the
+        /// new <c>recordValue</c>. The previous value no longer verifies the domain. The request
+        /// fails with <c>ConflictException</c> if the publisher is <c>ACTIVE</c>, verification
+        /// is already in progress (<c>ACTION_REQUIRED</c>), or the publisher is being deleted.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ValidatePublisher service method.</param>
         /// <param name="cancellationToken">

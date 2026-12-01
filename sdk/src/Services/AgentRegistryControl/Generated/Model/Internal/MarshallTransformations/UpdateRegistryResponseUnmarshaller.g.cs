@@ -108,6 +108,13 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("recordVisibilityConfigurationState", targetDepth, ref reader))
+                {
+                    var unmarshaller = RecordVisibilityConfigurationStateUnmarshaller.Instance;
+                    unmarshalledObject.RecordVisibilityConfigurationState = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("registryArn", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

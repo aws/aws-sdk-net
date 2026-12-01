@@ -278,6 +278,11 @@ namespace Amazon.AgentRegistryControl
     public class AutoDetectionScope : ConstantClass
     {
         /// <summary>
+        /// Constant ACCOUNT for AutoDetectionScope
+        /// </summary>
+        public static readonly AutoDetectionScope ACCOUNT = new AutoDetectionScope("ACCOUNT");
+
+        /// <summary>
         /// Constant ORGANIZATION for AutoDetectionScope
         /// </summary>
         public static readonly AutoDetectionScope ORGANIZATION = new AutoDetectionScope("ORGANIZATION");
@@ -712,6 +717,52 @@ namespace Amazon.AgentRegistryControl
     }
 
     /// <summary>
+    /// Constants used for properties of type QuarantineStatus.
+    /// </summary>
+    public class QuarantineStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant QUARANTINED for QuarantineStatus
+        /// </summary>
+        public static readonly QuarantineStatus QUARANTINED = new QuarantineStatus("QUARANTINED");
+
+        /// <summary>
+        /// Constant QUARANTINING for QuarantineStatus
+        /// </summary>
+        public static readonly QuarantineStatus QUARANTINING = new QuarantineStatus("QUARANTINING");
+
+        /// <summary>
+        /// Constant UNQUARANTINING for QuarantineStatus
+        /// </summary>
+        public static readonly QuarantineStatus UNQUARANTINING = new QuarantineStatus("UNQUARANTINING");
+
+        /// <summary>
+        /// Constructs a custom QuarantineStatus for a value not among the defined constants.
+        /// </summary>
+        public QuarantineStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static QuarantineStatus FindValue(string value)
+        {
+            return FindValue<QuarantineStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator QuarantineStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RecordType.
     /// </summary>
     public class RecordType : ConstantClass
@@ -767,6 +818,47 @@ namespace Amazon.AgentRegistryControl
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator RecordType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RecordVisibilityConfigurationChange.
+    /// </summary>
+    public class RecordVisibilityConfigurationChange : ConstantClass
+    {
+        /// <summary>
+        /// Constant DELETE for RecordVisibilityConfigurationChange
+        /// </summary>
+        public static readonly RecordVisibilityConfigurationChange DELETE = new RecordVisibilityConfigurationChange("DELETE");
+
+        /// <summary>
+        /// Constant PUT for RecordVisibilityConfigurationChange
+        /// </summary>
+        public static readonly RecordVisibilityConfigurationChange PUT = new RecordVisibilityConfigurationChange("PUT");
+
+        /// <summary>
+        /// Constructs a custom RecordVisibilityConfigurationChange for a value not among the defined constants.
+        /// </summary>
+        public RecordVisibilityConfigurationChange(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecordVisibilityConfigurationChange FindValue(string value)
+        {
+            return FindValue<RecordVisibilityConfigurationChange>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecordVisibilityConfigurationChange(string value)
         {
             return FindValue(value);
         }
@@ -1148,6 +1240,21 @@ namespace Amazon.AgentRegistryControl
         /// Constant AWSBedrockAgentCoreRuntime for SourceType
         /// </summary>
         public static readonly SourceType AWSBedrockAgentCoreRuntime = new SourceType("AWS::BedrockAgentCore::Runtime");
+
+        /// <summary>
+        /// Constant AWSDevOpsAgentAgentSpace for SourceType
+        /// </summary>
+        public static readonly SourceType AWSDevOpsAgentAgentSpace = new SourceType("AWS::DevOpsAgent::AgentSpace");
+
+        /// <summary>
+        /// Constant AWSEKSDeployment for SourceType
+        /// </summary>
+        public static readonly SourceType AWSEKSDeployment = new SourceType("AWS::EKS::Deployment");
+
+        /// <summary>
+        /// Constant AWSQuickSightAgent for SourceType
+        /// </summary>
+        public static readonly SourceType AWSQuickSightAgent = new SourceType("AWS::QuickSight::Agent");
 
         /// <summary>
         /// Constructs a custom SourceType for a value not among the defined constants.

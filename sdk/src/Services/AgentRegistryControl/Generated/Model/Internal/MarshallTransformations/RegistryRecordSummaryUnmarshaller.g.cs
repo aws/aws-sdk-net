@@ -109,6 +109,20 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("publisherAssociation", targetDepth, ref reader))
+                {
+                    var unmarshaller = RegistryRecordPublisherAssociationUnmarshaller.Instance;
+                    unmarshalledObject.PublisherAssociation = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quarantineStatus", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.QuarantineStatus = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("recordArn", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

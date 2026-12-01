@@ -30,17 +30,21 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the ValidatePublisher operation. Restart domain verification
-    /// for a publisher in FAILED or SUSPENDED. The publisher returns to ACTION_REQUIRED with
-    /// a new domainChallenge, which the response includes. Update the DNS TXT record with
-    /// the new recordValue; the previous value no longer verifies the domain. The request
-    /// fails with ConflictException when the publisher is ACTIVE, verification is already
-    /// in progress (ACTION_REQUIRED), or the publisher is being deleted.
+    /// Container for the parameters to the ValidatePublisher operation. Restarts domain verification
+    /// for a publisher that is <c>FAILED</c> or <c>SUSPENDED</c>. The publisher returns to
+    /// <c>ACTION_REQUIRED</c> with a new <c>domainChallenge</c>, which the response includes.
+    /// Update the Domain Name System (DNS) TXT record with the new <c>recordValue</c>. The
+    /// previous value no longer verifies the domain. The request fails with <c>ConflictException</c>
+    /// if the publisher is <c>ACTIVE</c>, verification is already in progress (<c>ACTION_REQUIRED</c>),
+    /// or the publisher is being deleted.
     /// </summary>
     public partial class ValidatePublisherRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property PublisherArn.
+        /// Gets and sets the property PublisherArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the publisher to verify again.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string PublisherArn { get; set; }

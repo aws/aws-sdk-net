@@ -30,13 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Lightweight projection for list results.
+    /// Summary information about a publisher.
     /// </summary>
     public partial class PublisherSummary
     {
         /// <summary>
-        /// Gets and sets the property AssociationCount. The number of registry records associated
-        /// with the publisher, in any association status. Omitted when the count isn't available.
+        /// Gets and sets the property AssociationCount. 
+        /// <para>
+        /// The number of registry records associated with the publisher, in any association status.
+        /// Absent when the count isn't available.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0)]
         public int? AssociationCount { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetAssociationCount() => this.AssociationCount.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The date and time that the publisher was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The date and time that the publisher was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -58,8 +64,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property IdentifierType. The identifier type. `DOMAIN` is the only
-        /// supported value.
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// The type of the publisher's identifier. <c>DOMAIN</c> is the only supported value.
+        /// </para>
         /// </summary>
         public IdentifierType IdentifierType { get; set; }
 
@@ -69,8 +77,11 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetIdentifierType() => this.IdentifierType != null;
 
         /// <summary>
-        /// Gets and sets the property PendingAssociationApprovalCount. The number of the publisher's
-        /// associations that are in PENDING_APPROVAL. Omitted when the count isn't available.
+        /// Gets and sets the property PendingAssociationApprovalCount. 
+        /// <para>
+        /// The number of the publisher's associations that are <c>PENDING_APPROVAL</c>. Absent
+        /// when the count isn't available.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0)]
         public int? PendingAssociationApprovalCount { get; set; }
@@ -81,7 +92,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetPendingAssociationApprovalCount() => this.PendingAssociationApprovalCount.HasValue;
 
         /// <summary>
-        /// Gets and sets the property PublisherArn.
+        /// Gets and sets the property PublisherArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the publisher.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string PublisherArn { get; set; }
@@ -92,9 +106,41 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetPublisherArn() => this.PublisherArn != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The domain verification status of the publisher:
-        /// `ACTION_REQUIRED`, `ACTIVE`, `SUSPENDED`, `FAILED`, or `DELETING`. Only an `ACTIVE`
-        /// publisher accepts new registry record associations.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The domain verification status of the publisher. Only an <c>ACTIVE</c> publisher accepts
+        /// new registry record associations. The status is one of the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>ACTION_REQUIRED</c> - The registry is waiting to find the Domain Name System (DNS)
+        /// TXT record described by the publisher's <c>domainChallenge</c>, which <c>GetPublisher</c>
+        /// returns.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ACTIVE</c> - The domain is verified. You can associate registry records with the
+        /// publisher.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SUSPENDED</c> - The domain was verified, but a later check found the TXT record
+        /// missing or changed. The publisher returns to <c>ACTIVE</c> when the record is found
+        /// again, and becomes <c>FAILED</c> if the record stays missing. If you can't restore
+        /// the record, call <c>ValidatePublisher</c> to restart verification with a new challenge.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>FAILED</c> - Verification didn't succeed, for example because the TXT record wasn't
+        /// found in time or another account verified the domain first. Call <c>ValidatePublisher</c>
+        /// to try again.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>DELETING</c> - A delete is in progress. You can't associate registry records with
+        /// the publisher.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public VerificationStatus Status { get; set; }
@@ -105,7 +151,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property Value.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The domain that the publisher represents.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public Identifier Value { get; set; }

@@ -66,6 +66,27 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
                     unmarshalledObject.AgentcoreRuntime = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("devopsAgentAgentSpace", targetDepth, ref reader))
+                {
+                    var unmarshaller = DevOpsAgentAgentSpaceSourceDetailsUnmarshaller.Instance;
+                    unmarshalledObject.DevopsAgentAgentSpace = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("eksDeployment", targetDepth, ref reader))
+                {
+                    var unmarshaller = EksDeploymentSourceDetailsUnmarshaller.Instance;
+                    unmarshalledObject.EksDeployment = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quickAgent", targetDepth, ref reader))
+                {
+                    var unmarshaller = QuickAgentSourceDetailsUnmarshaller.Instance;
+                    unmarshalledObject.QuickAgent = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

@@ -30,13 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListPublishers operation. List the publishers
-    /// your account owns, followed by the ACTIVE publishers shared with your account.
+    /// Container for the parameters to the ListPublishers operation. Lists the publishers
+    /// that your account owns, followed by the <c>ACTIVE</c> publishers that are shared with
+    /// your account.
     /// </summary>
     public partial class ListPublishersRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property MaxResults.
+        /// Gets and sets the property MaxResults. 
+        /// <para>
+        /// The maximum number of results to return in a single call.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 100)]
         public int? MaxResults { get; set; }
@@ -47,7 +51,10 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetMaxResults() => this.MaxResults.HasValue;
 
         /// <summary>
-        /// Gets and sets the property NextToken.
+        /// Gets and sets the property NextToken. 
+        /// <para>
+        /// The token for the next page of results. Use the value returned in the previous response.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string NextToken { get; set; }

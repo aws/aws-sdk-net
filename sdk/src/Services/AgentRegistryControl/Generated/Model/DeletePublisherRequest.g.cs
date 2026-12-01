@@ -30,19 +30,22 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AgentRegistryControl.Model
 {
     /// <summary>
-    /// Container for the parameters to the DeletePublisher operation. Delete a publisher.
-    /// A successful call returns an empty response. You can't delete a publisher that has
-    /// registry record associations; disassociate every registry record from it first. The
-    /// request fails with ConflictException while the publisher has associations or another
-    /// delete is in progress. Association removals can take a few seconds to be reflected,
-    /// so a delete that follows a disassociation can briefly fail with ConflictException;
-    /// retry after a short wait. If the publisher ARN names your account and the publisher
-    /// doesn't exist, the request fails with ResourceNotFoundException.
+    /// Container for the parameters to the DeletePublisher operation. Deletes a publisher.
+    /// You can't delete a publisher that has registry record associations. Call <c>DisassociatePublisher</c>
+    /// for each associated registry record first. The request fails with <c>ConflictException</c>
+    /// while the publisher has associations or while another delete of the publisher is in
+    /// progress. Association removals can take a few seconds to take effect, so a delete
+    /// that follows a disassociation can briefly fail with <c>ConflictException</c>. Retry
+    /// after a short wait. If the publisher ARN is in your account and the publisher doesn't
+    /// exist, the request fails with <c>ResourceNotFoundException</c>.
     /// </summary>
     public partial class DeletePublisherRequest : AmazonAgentRegistryControlRequest
     {
         /// <summary>
-        /// Gets and sets the property PublisherArn.
+        /// Gets and sets the property PublisherArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the publisher to delete.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string PublisherArn { get; set; }
