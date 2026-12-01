@@ -372,6 +372,144 @@
     <pattern>^[\w+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderRequest.Description</property>
+    <min>0</min>
+    <max>255</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderRequest.ProviderName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_.-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderRequest.WorkloadIdentityDomain</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderResponse.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderResponse.Description</property>
+    <min>0</min>
+    <max>255</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderResponse.ProviderId</property>
+    <min>16</min>
+    <max>128</max>
+    <pattern>^[\w]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderResponse.ProviderName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_.-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderResponse.WorkloadIdentityDomain</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderOutboundSignerRequest.SigningDelayInHours</property>
+    <min>1</min>
+    <max>48</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityProviderOutboundSignerRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateRequest.AttestationPolicy</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateRequest.Description</property>
+    <min>0</min>
+    <max>1000</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateRequest.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateRequest.PathPattern</property>
+    <min>3</min>
+    <max>16384</max>
+    <pattern>^(?=.*\{)(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateRequest.PathPrefix</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.AttestationPolicy</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.Description</property>
+    <min>0</min>
+    <max>1000</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.PathPattern</property>
+    <min>3</min>
+    <max>16384</max>
+    <pattern>^(?=.*\{)(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.PathPrefix</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.TemplateId</property>
+    <min>16</min>
+    <max>128</max>
+    <pattern>^[\w]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.CreateWorkloadIdentityTemplateResponse.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IdentityManagement.Model.DeactivateMFADeviceRequest.SerialNumber</property>
     <min>9</min>
     <max>256</max>
@@ -563,6 +701,46 @@
     <pattern>^[\w+=/:,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityProviderRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityProviderResponse.DeletionTaskId</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityProviderOutboundSignerRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityProviderOutboundSignerResponse.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityProviderResourcePolicyRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityTemplateRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityTemplateResponse.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DeleteWorkloadIdentityTemplateAttestationPolicyRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IdentityManagement.Model.DetachGroupPolicyRequest.GroupName</property>
     <min>1</min>
     <max>128</max>
@@ -596,6 +774,12 @@
     <pattern>^[\w+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DisableOrganizationLevelResourcesResponse.OrganizationId</property>
+    <min>0</min>
+    <max>34</max>
+    <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IdentityManagement.Model.DisableOrganizationsRootCredentialsManagementResponse.OrganizationId</property>
     <min>0</min>
     <max>34</max>
@@ -606,6 +790,11 @@
     <min>0</min>
     <max>34</max>
     <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.DisableWorkloadIdentityProviderOutboundSignerRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IdentityManagement.Model.EnableMFADeviceRequest.AuthenticationCode1</property>
@@ -632,6 +821,12 @@
     <pattern>^[\w+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.EnableOrganizationLevelResourcesResponse.OrganizationId</property>
+    <min>0</min>
+    <max>34</max>
+    <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IdentityManagement.Model.EnableOrganizationsRootCredentialsManagementResponse.OrganizationId</property>
     <min>0</min>
     <max>34</max>
@@ -642,6 +837,16 @@
     <min>0</min>
     <max>34</max>
     <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.EnableWorkloadIdentityProviderOutboundSignerRequest.SigningDelayInHours</property>
+    <min>1</min>
+    <max>48</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.EnableWorkloadIdentityProviderOutboundSignerRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IdentityManagement.Model.GenerateOrganizationsAccessReportRequest.EntityPath</property>
@@ -1024,6 +1229,127 @@
     <min>1</min>
     <max>128</max>
     <pattern>^[\w+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResponse.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResponse.Description</property>
+    <min>0</min>
+    <max>255</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResponse.ProviderId</property>
+    <min>16</min>
+    <max>128</max>
+    <pattern>^[\w]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResponse.ProviderName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_.-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResponse.WorkloadIdentityDomain</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderDeletionStatusRequest.DeletionTaskId</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderDeletionStatusResponse.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResourcePolicyRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResourcePolicyResponse.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityProviderResourcePolicyResponse.PolicyDocument</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.Description</property>
+    <min>0</min>
+    <max>1000</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.PathPattern</property>
+    <min>3</min>
+    <max>16384</max>
+    <pattern>^(?=.*\{)(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.PathPrefix</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.TemplateId</property>
+    <min>16</min>
+    <max>128</max>
+    <pattern>^[\w]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateResponse.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateAttestationPolicyRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateAttestationPolicyResponse.AttestationPolicy</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.GetWorkloadIdentityTemplateAttestationPolicyResponse.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IdentityManagement.Model.ListAccessKeysRequest.Marker</property>
@@ -1600,6 +1926,86 @@
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProviderOutboundSignersRequest.Marker</property>
+    <min>1</min>
+    <max>320</max>
+    <pattern>^[\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProviderOutboundSignersRequest.MaxItems</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProviderOutboundSignersRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProviderTagsRequest.Marker</property>
+    <min>1</min>
+    <max>320</max>
+    <pattern>^[\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProviderTagsRequest.MaxItems</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProviderTagsRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProvidersRequest.Marker</property>
+    <min>1</min>
+    <max>320</max>
+    <pattern>^[\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityProvidersRequest.MaxItems</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplateTagsRequest.Marker</property>
+    <min>1</min>
+    <max>320</max>
+    <pattern>^[\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplateTagsRequest.MaxItems</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplateTagsRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplatesRequest.Filter</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplatesRequest.Marker</property>
+    <min>1</min>
+    <max>320</max>
+    <pattern>^[\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplatesRequest.MaxItems</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.ListWorkloadIdentityTemplatesRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IdentityManagement.Model.PutGroupPolicyRequest.GroupName</property>
     <min>1</min>
     <max>128</max>
@@ -1674,6 +2080,28 @@
     <min>1</min>
     <max>128</max>
     <pattern>^[\w+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.PutWorkloadIdentityProviderResourcePolicyRequest.PolicyDocument</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.PutWorkloadIdentityProviderResourcePolicyRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.PutWorkloadIdentityTemplateAttestationPolicyRequest.AttestationPolicy</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u00FF]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.PutWorkloadIdentityTemplateAttestationPolicyRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IdentityManagement.Model.RejectDelegationRequestRequest.DelegationRequestId</property>
@@ -1887,6 +2315,16 @@
     <pattern>^[\w+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.TagWorkloadIdentityProviderRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.TagWorkloadIdentityTemplateRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IdentityManagement.Model.UntagInstanceProfileRequest.InstanceProfileName</property>
     <min>1</min>
     <max>128</max>
@@ -1930,6 +2368,16 @@
     <min>1</min>
     <max>128</max>
     <pattern>^[\w+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.UntagWorkloadIdentityProviderRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.UntagWorkloadIdentityTemplateRequest.WorkloadIdentityTemplateArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IdentityManagement.Model.UpdateAccessKeyRequest.AccessKeyId</property>
@@ -2169,6 +2617,16 @@
     <min>1</min>
     <max>128</max>
     <pattern>^[\w+=,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.UpdateWorkloadIdentityProviderOutboundSignerRequest.SigningDelayInHours</property>
+    <min>1</min>
+    <max>48</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.UpdateWorkloadIdentityProviderOutboundSignerRequest.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IdentityManagement.Model.UploadSSHPublicKeyRequest.SSHPublicKeyBody</property>
@@ -3120,5 +3578,111 @@
     <min>9</min>
     <max>256</max>
     <pattern>^[\w+=/:,.@-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityJwtOutboundSignerDetail.SigningAlgorithm</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z0-9_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityJwtSignerConfiguration.KeyAlgorithm</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z0-9_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityOutboundSignerSummary.SigningAlgorithm</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Z0-9_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityOutboundSigners.BundleEndpointUrl</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityOutboundSigners.OidcIssuerUri</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityPrivateCa.AccountId</property>
+    <pattern>^\d{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityPrivateCa.CertificateAuthorityId</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityProviderListEntry.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityProviderListEntry.Description</property>
+    <min>0</min>
+    <max>255</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityProviderListEntry.ProviderId</property>
+    <min>16</min>
+    <max>128</max>
+    <pattern>^[\w]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityProviderListEntry.ProviderName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_.-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityProviderListEntry.WorkloadIdentityDomain</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateDefinitionType.TemplateDefinitionArn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateSummary.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateSummary.Description</property>
+    <min>0</min>
+    <max>1000</max>
+    <pattern>^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateSummary.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateSummary.PathPattern</property>
+    <min>3</min>
+    <max>16384</max>
+    <pattern>^(?=.*\{)(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\{[A-Za-z0-9:/._-]+\}|(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateSummary.PathPrefix</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IdentityManagement.Model.WorkloadIdentityTemplateSummary.WorkloadIdentityProviderArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
 </property-value-rules>

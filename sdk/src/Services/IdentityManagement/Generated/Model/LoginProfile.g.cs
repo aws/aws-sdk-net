@@ -74,13 +74,18 @@ namespace Amazon.IdentityManagement.Model
         /// <summary>
         /// Gets and sets the property MaxSigninSessionDuration. 
         /// <para>
-        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the
-        /// user.
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses
+        /// this login profile (the user name and password).
         /// </para>
         ///  
         /// <para>
-        /// This member is omitted when the setting is unset. In that case, no default value is
-        /// returned and the existing sign-in session behavior applies.
+        /// This setting applies only to sessions created through OAuth-based flows (<c>signin:CreateOAuth2Token</c>).
+        /// It does not affect Amazon Web Services Management Console browser sessions or traditional
+        /// STS sessions.
+        /// </para>
+        ///  
+        /// <para>
+        /// If no value is configured, the existing sign-in session behavior applies.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 3600, Max = 7776000)]

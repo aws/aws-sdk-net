@@ -87,10 +87,14 @@ namespace Amazon.IdentityManagement.Model
         /// <summary>
         /// Gets and sets the property MaxSigninSessionDuration. 
         /// <para>
-        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users
-        /// who sign in with the specified role. This setting can have a value from 1 hour (3600
-        /// seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently
-        /// configured for the role. This setting is independent of <c>MaxSessionDuration</c>.
+        /// The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate
+        /// with the specified role through OAuth-based flows (<c>signin:CreateOAuth2Token</c>),
+        /// such as the AWS CLI (<c>aws login</c>), Amazon Web Services SDKs, and MCP clients.
+        /// This setting does not affect Amazon Web Services Management Console browser sessions
+        /// or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds)
+        /// to 90 days (7776000 seconds), inclusive, and overrides any value currently configured
+        /// for the role. This setting is independent of <c>MaxSessionDuration</c>. If this parameter
+        /// is not set, the default session duration equals the role's <c>MaxSessionDuration</c>.
         /// </para>
         ///  
         /// <para>
@@ -122,8 +126,7 @@ namespace Amazon.IdentityManagement.Model
         /// <para>
         /// Specifies whether to clear the role's maximum sign-in session duration. Set this value
         /// to <c>true</c> to return the setting to its unset state, so that the existing sign-in
-        /// session behavior applies. When the setting is unset, the role's <c>MaxSigninSessionDuration</c>
-        /// is omitted from responses.
+        /// session behavior applies.
         /// </para>
         ///  
         /// <para>

@@ -3358,6 +3358,552 @@ namespace Amazon.IdentityManagement
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a workload identity provider in your account or in your organization, according
+        /// to <c>ResourceScope</c>. A provider is the issuer and the trust boundary for every
+        /// workload identifier minted under it.
+        /// 
+        ///  
+        /// <para>
+        /// The provider's name must be unique within the collection it is created in. A name
+        /// conflict returns <c>EntityAlreadyExistsException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm
+        /// along with the provider.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkloadIdentityProvider service method.</param>
+        /// <returns>The response from the CreateWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.EntityAlreadyExistsException">
+        /// The request was rejected because it attempted to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProvider">REST API Reference for CreateWorkloadIdentityProvider Operation</seealso>
+        public virtual CreateWorkloadIdentityProviderResponse CreateWorkloadIdentityProvider(CreateWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<CreateWorkloadIdentityProviderResponse>(request, options);
+        }
+#else
+        internal virtual CreateWorkloadIdentityProviderResponse CreateWorkloadIdentityProvider(CreateWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<CreateWorkloadIdentityProviderResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a workload identity provider in your account or in your organization, according
+        /// to <c>ResourceScope</c>. A provider is the issuer and the trust boundary for every
+        /// workload identifier minted under it.
+        /// 
+        ///  
+        /// <para>
+        /// The provider's name must be unique within the collection it is created in. A name
+        /// conflict returns <c>EntityAlreadyExistsException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm
+        /// along with the provider.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkloadIdentityProvider service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.EntityAlreadyExistsException">
+        /// The request was rejected because it attempted to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProvider">REST API Reference for CreateWorkloadIdentityProvider Operation</seealso>
+        public virtual Task<CreateWorkloadIdentityProviderResponse> CreateWorkloadIdentityProviderAsync(CreateWorkloadIdentityProviderRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateWorkloadIdentityProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Attaches an Amazon Web Services Private CA certificate authority to a workload identity
+        /// provider as an X.509 outbound signer, in a slot that is empty. An outbound signer
+        /// is the signing authority a provider uses to issue credentials of one format. It belongs
+        /// to its provider and has no ARN of its own. IAM groups X.509 signers into slots by
+        /// key algorithm.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The new signer starts in <c>IN_TRANSITION</c> and begins signing after <c>SigningDelayInHours</c>.
+        /// Until then, the provider issues no X.509 credentials from it. To see the new signer
+        /// and its <c>StartSigningTime</c>, call <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a>
+        /// or <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html">ListWorkloadIdentityProviderOutboundSigners</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the slot for the certificate authority's key algorithm already holds any signer,
+        /// the request fails with <c>EntityAlreadyExistsException</c>. That includes a signer
+        /// that is disabled, <c>VALIDATING</c> or <c>INACTIVE</c>. To replace the authority in
+        /// a slot, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html">UpdateWorkloadIdentityProviderOutboundSigner</a>.
+        /// To free the slot, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The certificate authority must meet all of the following requirements, and a certificate
+        /// authority that fails any of them returns <c>InvalidInputException</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// It is in the US East (N. Virginia) Amazon Web Services Region, <c>us-east-1</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Its status is <c>ACTIVE</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Its type is <c>ROOT</c> or <c>SUBORDINATE</c>. A subordinate certificate authority
+        /// must chain up to a root certificate authority, which is the certificate IAM publishes
+        /// as the trust anchor.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Its key algorithm is one of <c>EC_prime256v1</c>, <c>EC_secp384r1</c>, <c>EC_secp521r1</c>,
+        /// <c>RSA_2048</c>, <c>RSA_3072</c> or <c>RSA_4096</c>. ML-DSA and SM2 keys are not supported.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// It is a service-affiliated certificate authority created for use with IAM Workload
+        /// Identity, with a <c>UsageMode</c> of <c>SERVICE_AFFILIATED</c> and a service affiliation
+        /// code of <c>IAM_WORKLOAD_IDENTITY</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// IAM chooses the signature algorithm from the certificate authority's key algorithm
+        /// rather than from the certificate authority's configured signing algorithm:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>EC_prime256v1</c> signs with <c>ECDSA_SHA_256</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EC_secp384r1</c> signs with <c>ECDSA_SHA_384</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EC_secp521r1</c> signs with <c>ECDSA_SHA_512</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>RSA_2048</c> signs with <c>RSASSA_PKCS1_V1_5_SHA_256</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>RSA_3072</c> and <c>RSA_4096</c> sign with <c>RSASSA_PKCS1_V1_5_SHA_384</c>.
+        /// </para>
+        ///  </li> </ul> <note> 
+        /// <para>
+        /// IAM calls Amazon Web Services Private CA with your credentials, so you need the <c>acm-pca</c>
+        /// permissions on the certificate authority. If the certificate authority is in another
+        /// account, that certificate authority's resource policy must grant them too.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <returns>The response from the CreateWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.EntityAlreadyExistsException">
+        /// The request was rejected because it attempted to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderOutboundSigner">REST API Reference for CreateWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual CreateWorkloadIdentityProviderOutboundSignerResponse CreateWorkloadIdentityProviderOutboundSigner(CreateWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<CreateWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#else
+        internal virtual CreateWorkloadIdentityProviderOutboundSignerResponse CreateWorkloadIdentityProviderOutboundSigner(CreateWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<CreateWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Attaches an Amazon Web Services Private CA certificate authority to a workload identity
+        /// provider as an X.509 outbound signer, in a slot that is empty. An outbound signer
+        /// is the signing authority a provider uses to issue credentials of one format. It belongs
+        /// to its provider and has no ARN of its own. IAM groups X.509 signers into slots by
+        /// key algorithm.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The new signer starts in <c>IN_TRANSITION</c> and begins signing after <c>SigningDelayInHours</c>.
+        /// Until then, the provider issues no X.509 credentials from it. To see the new signer
+        /// and its <c>StartSigningTime</c>, call <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a>
+        /// or <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html">ListWorkloadIdentityProviderOutboundSigners</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the slot for the certificate authority's key algorithm already holds any signer,
+        /// the request fails with <c>EntityAlreadyExistsException</c>. That includes a signer
+        /// that is disabled, <c>VALIDATING</c> or <c>INACTIVE</c>. To replace the authority in
+        /// a slot, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html">UpdateWorkloadIdentityProviderOutboundSigner</a>.
+        /// To free the slot, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The certificate authority must meet all of the following requirements, and a certificate
+        /// authority that fails any of them returns <c>InvalidInputException</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// It is in the US East (N. Virginia) Amazon Web Services Region, <c>us-east-1</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Its status is <c>ACTIVE</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Its type is <c>ROOT</c> or <c>SUBORDINATE</c>. A subordinate certificate authority
+        /// must chain up to a root certificate authority, which is the certificate IAM publishes
+        /// as the trust anchor.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Its key algorithm is one of <c>EC_prime256v1</c>, <c>EC_secp384r1</c>, <c>EC_secp521r1</c>,
+        /// <c>RSA_2048</c>, <c>RSA_3072</c> or <c>RSA_4096</c>. ML-DSA and SM2 keys are not supported.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// It is a service-affiliated certificate authority created for use with IAM Workload
+        /// Identity, with a <c>UsageMode</c> of <c>SERVICE_AFFILIATED</c> and a service affiliation
+        /// code of <c>IAM_WORKLOAD_IDENTITY</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// IAM chooses the signature algorithm from the certificate authority's key algorithm
+        /// rather than from the certificate authority's configured signing algorithm:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>EC_prime256v1</c> signs with <c>ECDSA_SHA_256</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EC_secp384r1</c> signs with <c>ECDSA_SHA_384</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EC_secp521r1</c> signs with <c>ECDSA_SHA_512</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>RSA_2048</c> signs with <c>RSASSA_PKCS1_V1_5_SHA_256</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>RSA_3072</c> and <c>RSA_4096</c> sign with <c>RSASSA_PKCS1_V1_5_SHA_384</c>.
+        /// </para>
+        ///  </li> </ul> <note> 
+        /// <para>
+        /// IAM calls Amazon Web Services Private CA with your credentials, so you need the <c>acm-pca</c>
+        /// permissions on the certificate authority. If the certificate authority is in another
+        /// account, that certificate authority's resource policy must grant them too.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.EntityAlreadyExistsException">
+        /// The request was rejected because it attempted to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderOutboundSigner">REST API Reference for CreateWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual Task<CreateWorkloadIdentityProviderOutboundSignerResponse> CreateWorkloadIdentityProviderOutboundSignerAsync(CreateWorkloadIdentityProviderOutboundSignerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateWorkloadIdentityProviderOutboundSignerResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a workload identity template under a workload identity provider.
+        /// 
+        ///  
+        /// <para>
+        /// The operation accepts two mutually exclusive modes, and the member you supply decides
+        /// which one you are in. <c>TemplateDefinition</c> puts the request in template definition
+        /// mode, and <c>PathPattern</c> puts it in direct authoring mode.
+        /// </para>
+        ///  
+        /// <para>
+        /// Use template definition mode when a service-owned definition already covers the workload
+        /// you are onboarding. IAM then renders the pattern and the attestation policy for you,
+        /// so there is less to get wrong. Use direct authoring mode when no definition covers
+        /// your case, or when you need a pattern or an attestation policy that the available
+        /// definitions do not offer.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>Template definition mode</b> – You name a service-owned definition through <c>TemplateDefinition</c>
+        /// and supply only the values that definition leaves open. <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html">WorkloadIdentityTemplateDefinitionType</a>
+        /// carries which values a given definition leaves open and the name it gives each one.
+        /// IAM renders <c>PathPattern</c> and <c>AttestationPolicy</c> from the definition, so
+        /// you author neither. In this mode, <c>Tags</c> is the only other request parameter
+        /// you can supply.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Direct authoring mode</b> – You must supply <c>Name</c>, <c>WorkloadIdentityProviderArn</c>
+        /// and <c>PathPattern</c> yourself, and you can supply <c>Description</c>, <c>PathPrefix</c>,
+        /// <c>AttestationPolicy</c> and <c>Tags</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Because the two modes make different members mandatory, no member of this request
+        /// is unconditionally required, and every parameter below therefore reads <c>Required:
+        /// No</c>. The per-mode rules are what govern. <c>TemplateDefinition</c> is required
+        /// in template definition mode and forbidden in direct authoring mode. <c>Name</c>, <c>WorkloadIdentityProviderArn</c>
+        /// and <c>PathPattern</c> are required in direct authoring mode and forbidden in template
+        /// definition mode, where IAM renders all three from the definition.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>AttestationPolicy</c> is optional on this operation. A policy supplied here is
+        /// equivalent to one supplied later by <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html">PutWorkloadIdentityTemplateAttestationPolicy</a>,
+        /// and a template created without one admits nothing until a policy is set.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkloadIdentityTemplate service method.</param>
+        /// <returns>The response from the CreateWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.EntityAlreadyExistsException">
+        /// The request was rejected because it attempted to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityTemplate">REST API Reference for CreateWorkloadIdentityTemplate Operation</seealso>
+        public virtual CreateWorkloadIdentityTemplateResponse CreateWorkloadIdentityTemplate(CreateWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<CreateWorkloadIdentityTemplateResponse>(request, options);
+        }
+#else
+        internal virtual CreateWorkloadIdentityTemplateResponse CreateWorkloadIdentityTemplate(CreateWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<CreateWorkloadIdentityTemplateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a workload identity template under a workload identity provider.
+        /// 
+        ///  
+        /// <para>
+        /// The operation accepts two mutually exclusive modes, and the member you supply decides
+        /// which one you are in. <c>TemplateDefinition</c> puts the request in template definition
+        /// mode, and <c>PathPattern</c> puts it in direct authoring mode.
+        /// </para>
+        ///  
+        /// <para>
+        /// Use template definition mode when a service-owned definition already covers the workload
+        /// you are onboarding. IAM then renders the pattern and the attestation policy for you,
+        /// so there is less to get wrong. Use direct authoring mode when no definition covers
+        /// your case, or when you need a pattern or an attestation policy that the available
+        /// definitions do not offer.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>Template definition mode</b> – You name a service-owned definition through <c>TemplateDefinition</c>
+        /// and supply only the values that definition leaves open. <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html">WorkloadIdentityTemplateDefinitionType</a>
+        /// carries which values a given definition leaves open and the name it gives each one.
+        /// IAM renders <c>PathPattern</c> and <c>AttestationPolicy</c> from the definition, so
+        /// you author neither. In this mode, <c>Tags</c> is the only other request parameter
+        /// you can supply.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Direct authoring mode</b> – You must supply <c>Name</c>, <c>WorkloadIdentityProviderArn</c>
+        /// and <c>PathPattern</c> yourself, and you can supply <c>Description</c>, <c>PathPrefix</c>,
+        /// <c>AttestationPolicy</c> and <c>Tags</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Because the two modes make different members mandatory, no member of this request
+        /// is unconditionally required, and every parameter below therefore reads <c>Required:
+        /// No</c>. The per-mode rules are what govern. <c>TemplateDefinition</c> is required
+        /// in template definition mode and forbidden in direct authoring mode. <c>Name</c>, <c>WorkloadIdentityProviderArn</c>
+        /// and <c>PathPattern</c> are required in direct authoring mode and forbidden in template
+        /// definition mode, where IAM renders all three from the definition.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>AttestationPolicy</c> is optional on this operation. A policy supplied here is
+        /// equivalent to one supplied later by <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html">PutWorkloadIdentityTemplateAttestationPolicy</a>,
+        /// and a template created without one admits nothing until a policy is set.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkloadIdentityTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.EntityAlreadyExistsException">
+        /// The request was rejected because it attempted to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityTemplate">REST API Reference for CreateWorkloadIdentityTemplate Operation</seealso>
+        public virtual Task<CreateWorkloadIdentityTemplateResponse> CreateWorkloadIdentityTemplateAsync(CreateWorkloadIdentityTemplateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateWorkloadIdentityTemplateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deactivates the specified MFA device and removes it from association with the user
         /// name for which it was originally enabled.
         /// 
@@ -5770,6 +6316,528 @@ namespace Amazon.IdentityManagement
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a workload identity provider.
+        /// 
+        ///  
+        /// <para>
+        /// The provider must be empty first. A workload identity template that still references
+        /// it causes <c>DeleteConflictException</c>. Delete every X.509 outbound signer on the
+        /// provider before you delete the provider itself. A provider that does not exist returns
+        /// <c>NoSuchEntityException</c> rather than success, so a mis-addressed ARN cannot read
+        /// as a completed delete.
+        /// </para>
+        ///  
+        /// <para>
+        /// The response carries a <c>DeletionTaskId</c>, a unique token that expires 24 hours
+        /// after the call. Pass it to <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html">GetWorkloadIdentityProviderDeletionStatus</a>
+        /// to read the status of the deletion.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityProvider service method.</param>
+        /// <returns>The response from the DeleteWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.DeleteConflictException">
+        /// The request was rejected because it attempted to delete a resource that has attached
+        /// subordinate entities. The error message describes these entities.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProvider">REST API Reference for DeleteWorkloadIdentityProvider Operation</seealso>
+        public virtual DeleteWorkloadIdentityProviderResponse DeleteWorkloadIdentityProvider(DeleteWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityProviderResponse>(request, options);
+        }
+#else
+        internal virtual DeleteWorkloadIdentityProviderResponse DeleteWorkloadIdentityProvider(DeleteWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityProviderResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a workload identity provider.
+        /// 
+        ///  
+        /// <para>
+        /// The provider must be empty first. A workload identity template that still references
+        /// it causes <c>DeleteConflictException</c>. Delete every X.509 outbound signer on the
+        /// provider before you delete the provider itself. A provider that does not exist returns
+        /// <c>NoSuchEntityException</c> rather than success, so a mis-addressed ARN cannot read
+        /// as a completed delete.
+        /// </para>
+        ///  
+        /// <para>
+        /// The response carries a <c>DeletionTaskId</c>, a unique token that expires 24 hours
+        /// after the call. Pass it to <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html">GetWorkloadIdentityProviderDeletionStatus</a>
+        /// to read the status of the deletion.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityProvider service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.DeleteConflictException">
+        /// The request was rejected because it attempted to delete a resource that has attached
+        /// subordinate entities. The error message describes these entities.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProvider">REST API Reference for DeleteWorkloadIdentityProvider Operation</seealso>
+        public virtual Task<DeleteWorkloadIdentityProviderResponse> DeleteWorkloadIdentityProviderAsync(DeleteWorkloadIdentityProviderRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteWorkloadIdentityProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Permanently removes one X.509 outbound signer entry from a workload identity provider.
+        /// The provider stops signing with that entry's certificate authority, and IAM stops
+        /// publishing the entry's trust material. The certificate authority itself is not deleted.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// Credentials issued by a deleted signer can no longer be verified. To stop signing
+        /// while keeping existing credentials verifiable, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>
+        /// and wait until the signer is <c>INACTIVE</c> before you delete it.
+        /// </para>
+        ///  </important> 
+        /// <para>
+        /// You can delete a <c>VALIDATING</c> or an <c>INACTIVE</c> entry. IAM rejects an <c>ACTIVE</c>
+        /// or an <c>IN_TRANSITION</c> entry with <c>InvalidInputException</c>, so disable the
+        /// signer first.
+        /// </para>
+        ///  
+        /// <para>
+        /// You identify the entry by its certificate authority, through the identifier and the
+        /// account. IAM removes only that entry, even if the slot holds others. After you delete
+        /// the last entry in a slot, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>
+        /// can fill the slot again.
+        /// </para>
+        ///  
+        /// <para>
+        /// IAM releases the association in Amazon Web Services Private CA using your credentials.
+        /// If Amazon Web Services Private CA refuses to release the association, IAM removes
+        /// nothing. If Amazon Web Services Private CA reports that the association is already
+        /// gone, the deletion goes ahead. In neither case is the certificate authority or its
+        /// certificate deleted. The certificate authority remains in Amazon Web Services Private
+        /// CA in your account, and deleting it there is a separate action that you take yourself.
+        /// </para>
+        ///  
+        /// <para>
+        /// Delete every X.509 outbound signer on a provider before you delete the provider itself.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <returns>The response from the DeleteWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderOutboundSigner">REST API Reference for DeleteWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual DeleteWorkloadIdentityProviderOutboundSignerResponse DeleteWorkloadIdentityProviderOutboundSigner(DeleteWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#else
+        internal virtual DeleteWorkloadIdentityProviderOutboundSignerResponse DeleteWorkloadIdentityProviderOutboundSigner(DeleteWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Permanently removes one X.509 outbound signer entry from a workload identity provider.
+        /// The provider stops signing with that entry's certificate authority, and IAM stops
+        /// publishing the entry's trust material. The certificate authority itself is not deleted.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// Credentials issued by a deleted signer can no longer be verified. To stop signing
+        /// while keeping existing credentials verifiable, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>
+        /// and wait until the signer is <c>INACTIVE</c> before you delete it.
+        /// </para>
+        ///  </important> 
+        /// <para>
+        /// You can delete a <c>VALIDATING</c> or an <c>INACTIVE</c> entry. IAM rejects an <c>ACTIVE</c>
+        /// or an <c>IN_TRANSITION</c> entry with <c>InvalidInputException</c>, so disable the
+        /// signer first.
+        /// </para>
+        ///  
+        /// <para>
+        /// You identify the entry by its certificate authority, through the identifier and the
+        /// account. IAM removes only that entry, even if the slot holds others. After you delete
+        /// the last entry in a slot, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>
+        /// can fill the slot again.
+        /// </para>
+        ///  
+        /// <para>
+        /// IAM releases the association in Amazon Web Services Private CA using your credentials.
+        /// If Amazon Web Services Private CA refuses to release the association, IAM removes
+        /// nothing. If Amazon Web Services Private CA reports that the association is already
+        /// gone, the deletion goes ahead. In neither case is the certificate authority or its
+        /// certificate deleted. The certificate authority remains in Amazon Web Services Private
+        /// CA in your account, and deleting it there is a separate action that you take yourself.
+        /// </para>
+        ///  
+        /// <para>
+        /// Delete every X.509 outbound signer on a provider before you delete the provider itself.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderOutboundSigner">REST API Reference for DeleteWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual Task<DeleteWorkloadIdentityProviderOutboundSignerResponse> DeleteWorkloadIdentityProviderOutboundSignerAsync(DeleteWorkloadIdentityProviderOutboundSignerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteWorkloadIdentityProviderOutboundSignerResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the resource policy from a workload identity provider and leaves the provider
+        /// in place.
+        /// 
+        ///  <important> 
+        /// <para>
+        /// Removing the policy while member accounts hold records bound to this provider leaves
+        /// those members unable to delete their own records, because <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>
+        /// requires <c>iam:DisassociateWorkloadIdentityTemplate</c> permission on the provider.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityProviderResourcePolicy service method.</param>
+        /// <returns>The response from the DeleteWorkloadIdentityProviderResourcePolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderResourcePolicy">REST API Reference for DeleteWorkloadIdentityProviderResourcePolicy Operation</seealso>
+        public virtual DeleteWorkloadIdentityProviderResourcePolicyResponse DeleteWorkloadIdentityProviderResourcePolicy(DeleteWorkloadIdentityProviderResourcePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityProviderResourcePolicyResponse>(request, options);
+        }
+#else
+        internal virtual DeleteWorkloadIdentityProviderResourcePolicyResponse DeleteWorkloadIdentityProviderResourcePolicy(DeleteWorkloadIdentityProviderResourcePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityProviderResourcePolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the resource policy from a workload identity provider and leaves the provider
+        /// in place.
+        /// 
+        ///  <important> 
+        /// <para>
+        /// Removing the policy while member accounts hold records bound to this provider leaves
+        /// those members unable to delete their own records, because <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>
+        /// requires <c>iam:DisassociateWorkloadIdentityTemplate</c> permission on the provider.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityProviderResourcePolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWorkloadIdentityProviderResourcePolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderResourcePolicy">REST API Reference for DeleteWorkloadIdentityProviderResourcePolicy Operation</seealso>
+        public virtual Task<DeleteWorkloadIdentityProviderResourcePolicyResponse> DeleteWorkloadIdentityProviderResourcePolicyAsync(DeleteWorkloadIdentityProviderResourcePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteWorkloadIdentityProviderResourcePolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a workload identity template, addressed by its own ARN. A template that does
+        /// not exist returns <c>NoSuchEntityException</c> rather than success, so a mis-addressed
+        /// ARN cannot read as a completed delete.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityTemplate service method.</param>
+        /// <returns>The response from the DeleteWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplate">REST API Reference for DeleteWorkloadIdentityTemplate Operation</seealso>
+        public virtual DeleteWorkloadIdentityTemplateResponse DeleteWorkloadIdentityTemplate(DeleteWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityTemplateResponse>(request, options);
+        }
+#else
+        internal virtual DeleteWorkloadIdentityTemplateResponse DeleteWorkloadIdentityTemplate(DeleteWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityTemplateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a workload identity template, addressed by its own ARN. A template that does
+        /// not exist returns <c>NoSuchEntityException</c> rather than success, so a mis-addressed
+        /// ARN cannot read as a completed delete.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplate">REST API Reference for DeleteWorkloadIdentityTemplate Operation</seealso>
+        public virtual Task<DeleteWorkloadIdentityTemplateResponse> DeleteWorkloadIdentityTemplateAsync(DeleteWorkloadIdentityTemplateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteWorkloadIdentityTemplateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes a workload identity template's attestation policy and leaves the template
+        /// itself in place. The template admits nothing until a policy is set again.
+        /// 
+        ///  
+        /// <para>
+        /// A template that holds no policy returns <c>NoSuchEntityException</c> rather than success.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityTemplateAttestationPolicy service method.</param>
+        /// <returns>The response from the DeleteWorkloadIdentityTemplateAttestationPolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateAttestationPolicy">REST API Reference for DeleteWorkloadIdentityTemplateAttestationPolicy Operation</seealso>
+        public virtual DeleteWorkloadIdentityTemplateAttestationPolicyResponse DeleteWorkloadIdentityTemplateAttestationPolicy(DeleteWorkloadIdentityTemplateAttestationPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityTemplateAttestationPolicyResponse>(request, options);
+        }
+#else
+        internal virtual DeleteWorkloadIdentityTemplateAttestationPolicyResponse DeleteWorkloadIdentityTemplateAttestationPolicy(DeleteWorkloadIdentityTemplateAttestationPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteWorkloadIdentityTemplateAttestationPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes a workload identity template's attestation policy and leaves the template
+        /// itself in place. The template admits nothing until a policy is set again.
+        /// 
+        ///  
+        /// <para>
+        /// A template that holds no policy returns <c>NoSuchEntityException</c> rather than success.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkloadIdentityTemplateAttestationPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWorkloadIdentityTemplateAttestationPolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateAttestationPolicy">REST API Reference for DeleteWorkloadIdentityTemplateAttestationPolicy Operation</seealso>
+        public virtual Task<DeleteWorkloadIdentityTemplateAttestationPolicyResponse> DeleteWorkloadIdentityTemplateAttestationPolicyAsync(DeleteWorkloadIdentityTemplateAttestationPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteWorkloadIdentityTemplateAttestationPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Removes the specified managed policy from the specified IAM group.
         /// 
         ///  
@@ -6054,6 +7122,146 @@ namespace Amazon.IdentityManagement
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Disables your organization's ability to create organization-level resources. An organization-level
+        /// resource is an IAM resource that your organization owns instead of an individual Amazon
+        /// Web Services account owning it. After you disable this capability, your organization
+        /// returns to its default state and cannot create organization-level resources until
+        /// the management account enables the capability again.
+        /// 
+        ///  
+        /// <para>
+        /// The organization-level resources that this capability governs include workload identity
+        /// providers and workload identity templates that you create with a <c>ResourceScope</c>
+        /// of <c>ORGANIZATION</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Delete your organization's organization-level resources before you call this operation.
+        /// If any organization-level resource still exists, IAM rejects the request with <c>OrganizationLevelResourcesExistException</c>.
+        /// To delete an organization-scoped workload identity provider or workload identity template,
+        /// see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>
+        /// and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This operation acts on the organization that the calling account belongs to. Only
+        /// the management account of that organization can call this operation. A delegated administrator
+        /// for IAM cannot call it.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableOrganizationLevelResources service method.</param>
+        /// <returns>The response from the DisableOrganizationLevelResources service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.CallerIsNotManagementAccountException">
+        /// The request was rejected because the account making the request is not the management
+        /// account for the organization.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationLevelResourcesExistException">
+        /// The request was rejected because your organization still has organization-level resources.
+        /// Delete them before you disable organization-level resources for your organization.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotFoundException">
+        /// The request was rejected because no organization is associated with your account.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotInAllFeaturesModeException">
+        /// The request was rejected because your organization does not have All features enabled.
+        /// For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+        /// feature sets</a> in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceAccessNotEnabledException">
+        /// The request was rejected because trusted access is not enabled for IAM in Organizations.
+        /// For details, see IAM and Organizations in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableOrganizationLevelResources">REST API Reference for DisableOrganizationLevelResources Operation</seealso>
+        public virtual DisableOrganizationLevelResourcesResponse DisableOrganizationLevelResources(DisableOrganizationLevelResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableOrganizationLevelResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableOrganizationLevelResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<DisableOrganizationLevelResourcesResponse>(request, options);
+        }
+#else
+        internal virtual DisableOrganizationLevelResourcesResponse DisableOrganizationLevelResources(DisableOrganizationLevelResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableOrganizationLevelResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableOrganizationLevelResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<DisableOrganizationLevelResourcesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Disables your organization's ability to create organization-level resources. An organization-level
+        /// resource is an IAM resource that your organization owns instead of an individual Amazon
+        /// Web Services account owning it. After you disable this capability, your organization
+        /// returns to its default state and cannot create organization-level resources until
+        /// the management account enables the capability again.
+        /// 
+        ///  
+        /// <para>
+        /// The organization-level resources that this capability governs include workload identity
+        /// providers and workload identity templates that you create with a <c>ResourceScope</c>
+        /// of <c>ORGANIZATION</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Delete your organization's organization-level resources before you call this operation.
+        /// If any organization-level resource still exists, IAM rejects the request with <c>OrganizationLevelResourcesExistException</c>.
+        /// To delete an organization-scoped workload identity provider or workload identity template,
+        /// see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>
+        /// and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This operation acts on the organization that the calling account belongs to. Only
+        /// the management account of that organization can call this operation. A delegated administrator
+        /// for IAM cannot call it.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableOrganizationLevelResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisableOrganizationLevelResources service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.CallerIsNotManagementAccountException">
+        /// The request was rejected because the account making the request is not the management
+        /// account for the organization.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationLevelResourcesExistException">
+        /// The request was rejected because your organization still has organization-level resources.
+        /// Delete them before you disable organization-level resources for your organization.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotFoundException">
+        /// The request was rejected because no organization is associated with your account.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotInAllFeaturesModeException">
+        /// The request was rejected because your organization does not have All features enabled.
+        /// For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+        /// feature sets</a> in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceAccessNotEnabledException">
+        /// The request was rejected because trusted access is not enabled for IAM in Organizations.
+        /// For details, see IAM and Organizations in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableOrganizationLevelResources">REST API Reference for DisableOrganizationLevelResources Operation</seealso>
+        public virtual Task<DisableOrganizationLevelResourcesResponse> DisableOrganizationLevelResourcesAsync(DisableOrganizationLevelResourcesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableOrganizationLevelResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableOrganizationLevelResourcesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisableOrganizationLevelResourcesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Disables the management of privileged root user credentials across member accounts
         /// in your organization. When you disable this feature, the management account and the
         /// delegated administrator for IAM can no longer manage root user credentials for member
@@ -6278,6 +7486,142 @@ namespace Amazon.IdentityManagement
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Immediately stops a workload identity provider from issuing X.509 credentials.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>It stops every X.509 signer that is signing or waiting to sign</b> – That includes
+        /// both halves of a rotation in progress, across all slots. A signing entry gets an <c>EndSigningTime</c>
+        /// of now, and an entry still in <c>IN_TRANSITION</c> stops before it ever signs.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>It keeps trust material published for 12 hours</b> – Every stopped entry gets
+        /// a <c>DiscoveryExpirationTime</c> of now plus 12 hours, so credentials it already issued
+        /// keep verifying. Stopped entries become <c>VALIDATING</c>, then <c>INACTIVE</c> after
+        /// 12 hours.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>It removes nothing</b> – IAM keeps the certificate authority associations and
+        /// the signer configuration, so <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html">EnableWorkloadIdentityProviderOutboundSigner</a>
+        /// can resume signing.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>It is idempotent</b> – Calling it again while a signer is still <c>VALIDATING</c>
+        /// succeeds and changes nothing.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <returns>The response from the DisableWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableWorkloadIdentityProviderOutboundSigner">REST API Reference for DisableWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual DisableWorkloadIdentityProviderOutboundSignerResponse DisableWorkloadIdentityProviderOutboundSigner(DisableWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<DisableWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#else
+        internal virtual DisableWorkloadIdentityProviderOutboundSignerResponse DisableWorkloadIdentityProviderOutboundSigner(DisableWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<DisableWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Immediately stops a workload identity provider from issuing X.509 credentials.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>It stops every X.509 signer that is signing or waiting to sign</b> – That includes
+        /// both halves of a rotation in progress, across all slots. A signing entry gets an <c>EndSigningTime</c>
+        /// of now, and an entry still in <c>IN_TRANSITION</c> stops before it ever signs.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>It keeps trust material published for 12 hours</b> – Every stopped entry gets
+        /// a <c>DiscoveryExpirationTime</c> of now plus 12 hours, so credentials it already issued
+        /// keep verifying. Stopped entries become <c>VALIDATING</c>, then <c>INACTIVE</c> after
+        /// 12 hours.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>It removes nothing</b> – IAM keeps the certificate authority associations and
+        /// the signer configuration, so <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html">EnableWorkloadIdentityProviderOutboundSigner</a>
+        /// can resume signing.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>It is idempotent</b> – Calling it again while a signer is still <c>VALIDATING</c>
+        /// succeeds and changes nothing.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisableWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableWorkloadIdentityProviderOutboundSigner">REST API Reference for DisableWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual Task<DisableWorkloadIdentityProviderOutboundSignerResponse> DisableWorkloadIdentityProviderOutboundSignerAsync(DisableWorkloadIdentityProviderOutboundSignerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisableWorkloadIdentityProviderOutboundSignerResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Enables the specified MFA device and associates it with the specified IAM user. When
         /// enabled, the MFA device is required for every subsequent login by the IAM user associated
         /// with the device.
@@ -6378,6 +7722,174 @@ namespace Amazon.IdentityManagement
             options.ResponseUnmarshaller = EnableMFADeviceResponseUnmarshaller.Instance;
 
             return InvokeAsync<EnableMFADeviceResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Enables your organization to create organization-level resources. An organization-level
+        /// resource is an IAM resource that your organization owns instead of an individual Amazon
+        /// Web Services account owning it.
+        /// 
+        ///  
+        /// <para>
+        /// Creating organization-level resources is an opt-in capability. Your organization cannot
+        /// create organization-level resources until the management account enables the capability
+        /// by calling this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The organization-level resources that this capability governs include workload identity
+        /// providers and workload identity templates that you create with a <c>ResourceScope</c>
+        /// of <c>ORGANIZATION</c>. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html">CreateWorkloadIdentityProvider</a>
+        /// and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html">CreateWorkloadIdentityTemplate</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This operation acts on the organization that the calling account belongs to. Only
+        /// the management account of that organization can call this operation. A delegated administrator
+        /// for IAM cannot call it.
+        /// </para>
+        ///  
+        /// <para>
+        /// Before you call this operation, your organization must be configured with the following
+        /// settings:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You must manage your Amazon Web Services accounts in <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html">Organizations</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your organization must have All features enabled. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+        /// feature sets</a> in the <i>Organizations User Guide</i>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Enable trusted access for Identity and Access Management in Organizations. For details,
+        /// see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html">IAM
+        /// and Organizations</a> in the <i>Organizations User Guide</i>.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableOrganizationLevelResources service method.</param>
+        /// <returns>The response from the EnableOrganizationLevelResources service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.CallerIsNotManagementAccountException">
+        /// The request was rejected because the account making the request is not the management
+        /// account for the organization.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotFoundException">
+        /// The request was rejected because no organization is associated with your account.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotInAllFeaturesModeException">
+        /// The request was rejected because your organization does not have All features enabled.
+        /// For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+        /// feature sets</a> in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceAccessNotEnabledException">
+        /// The request was rejected because trusted access is not enabled for IAM in Organizations.
+        /// For details, see IAM and Organizations in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableOrganizationLevelResources">REST API Reference for EnableOrganizationLevelResources Operation</seealso>
+        public virtual EnableOrganizationLevelResourcesResponse EnableOrganizationLevelResources(EnableOrganizationLevelResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableOrganizationLevelResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableOrganizationLevelResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<EnableOrganizationLevelResourcesResponse>(request, options);
+        }
+#else
+        internal virtual EnableOrganizationLevelResourcesResponse EnableOrganizationLevelResources(EnableOrganizationLevelResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableOrganizationLevelResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableOrganizationLevelResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<EnableOrganizationLevelResourcesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Enables your organization to create organization-level resources. An organization-level
+        /// resource is an IAM resource that your organization owns instead of an individual Amazon
+        /// Web Services account owning it.
+        /// 
+        ///  
+        /// <para>
+        /// Creating organization-level resources is an opt-in capability. Your organization cannot
+        /// create organization-level resources until the management account enables the capability
+        /// by calling this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The organization-level resources that this capability governs include workload identity
+        /// providers and workload identity templates that you create with a <c>ResourceScope</c>
+        /// of <c>ORGANIZATION</c>. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html">CreateWorkloadIdentityProvider</a>
+        /// and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html">CreateWorkloadIdentityTemplate</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This operation acts on the organization that the calling account belongs to. Only
+        /// the management account of that organization can call this operation. A delegated administrator
+        /// for IAM cannot call it.
+        /// </para>
+        ///  
+        /// <para>
+        /// Before you call this operation, your organization must be configured with the following
+        /// settings:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You must manage your Amazon Web Services accounts in <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html">Organizations</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your organization must have All features enabled. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+        /// feature sets</a> in the <i>Organizations User Guide</i>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Enable trusted access for Identity and Access Management in Organizations. For details,
+        /// see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html">IAM
+        /// and Organizations</a> in the <i>Organizations User Guide</i>.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableOrganizationLevelResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the EnableOrganizationLevelResources service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.CallerIsNotManagementAccountException">
+        /// The request was rejected because the account making the request is not the management
+        /// account for the organization.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotFoundException">
+        /// The request was rejected because no organization is associated with your account.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.OrganizationNotInAllFeaturesModeException">
+        /// The request was rejected because your organization does not have All features enabled.
+        /// For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available
+        /// feature sets</a> in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceAccessNotEnabledException">
+        /// The request was rejected because trusted access is not enabled for IAM in Organizations.
+        /// For details, see IAM and Organizations in the <i>Organizations User Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableOrganizationLevelResources">REST API Reference for EnableOrganizationLevelResources Operation</seealso>
+        public virtual Task<EnableOrganizationLevelResourcesResponse> EnableOrganizationLevelResourcesAsync(EnableOrganizationLevelResourcesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableOrganizationLevelResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableOrganizationLevelResourcesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<EnableOrganizationLevelResourcesResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -6692,6 +8204,134 @@ namespace Amazon.IdentityManagement
             options.ResponseUnmarshaller = EnableOutboundWebIdentityFederationResponseUnmarshaller.Instance;
 
             return InvokeAsync<EnableOutboundWebIdentityFederationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Resumes X.509 signing that was stopped with <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// In each slot, IAM resumes the entry that stopped signing most recently, even if that
+        /// entry has already become <c>INACTIVE</c>. Each resumed entry returns to <c>IN_TRANSITION</c>
+        /// and IAM clears its end and expiration times. The entry starts signing after <c>SigningDelayInHours</c>,
+        /// so its trust material reaches verifiers again first. Other entries keep retiring on
+        /// their own schedule.
+        /// </para>
+        ///  
+        /// <para>
+        /// Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled
+        /// rotation stopped before it ever signed, and it does resume an entry that you disabled
+        /// during its <c>IN_TRANSITION</c> period.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// IAM does not recheck the certificate authority when it resumes a signer. Confirm that
+        /// the certificate authority is still active in Amazon Web Services Private CA before
+        /// you enable the signer. Otherwise, credentials issued after signing resumes fail.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <returns>The response from the EnableWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableWorkloadIdentityProviderOutboundSigner">REST API Reference for EnableWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual EnableWorkloadIdentityProviderOutboundSignerResponse EnableWorkloadIdentityProviderOutboundSigner(EnableWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<EnableWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#else
+        internal virtual EnableWorkloadIdentityProviderOutboundSignerResponse EnableWorkloadIdentityProviderOutboundSigner(EnableWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<EnableWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Resumes X.509 signing that was stopped with <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// In each slot, IAM resumes the entry that stopped signing most recently, even if that
+        /// entry has already become <c>INACTIVE</c>. Each resumed entry returns to <c>IN_TRANSITION</c>
+        /// and IAM clears its end and expiration times. The entry starts signing after <c>SigningDelayInHours</c>,
+        /// so its trust material reaches verifiers again first. Other entries keep retiring on
+        /// their own schedule.
+        /// </para>
+        ///  
+        /// <para>
+        /// Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled
+        /// rotation stopped before it ever signed, and it does resume an entry that you disabled
+        /// during its <c>IN_TRANSITION</c> period.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// IAM does not recheck the certificate authority when it resumes a signer. Confirm that
+        /// the certificate authority is still active in Amazon Web Services Private CA before
+        /// you enable the signer. Otherwise, credentials issued after signing resumes fail.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the EnableWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableWorkloadIdentityProviderOutboundSigner">REST API Reference for EnableWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual Task<EnableWorkloadIdentityProviderOutboundSignerResponse> EnableWorkloadIdentityProviderOutboundSignerAsync(EnableWorkloadIdentityProviderOutboundSignerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<EnableWorkloadIdentityProviderOutboundSignerResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -10529,6 +12169,382 @@ namespace Amazon.IdentityManagement
             options.ResponseUnmarshaller = GetUserPolicyResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetUserPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a workload identity provider by ARN, including its tags and its outbound
+        /// signers.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityProvider service method.</param>
+        /// <returns>The response from the GetWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProvider">REST API Reference for GetWorkloadIdentityProvider Operation</seealso>
+        public virtual GetWorkloadIdentityProviderResponse GetWorkloadIdentityProvider(GetWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityProviderResponse>(request, options);
+        }
+#else
+        internal virtual GetWorkloadIdentityProviderResponse GetWorkloadIdentityProvider(GetWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityProviderResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves a workload identity provider by ARN, including its tags and its outbound
+        /// signers.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityProvider service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProvider">REST API Reference for GetWorkloadIdentityProvider Operation</seealso>
+        public virtual Task<GetWorkloadIdentityProviderResponse> GetWorkloadIdentityProviderAsync(GetWorkloadIdentityProviderRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetWorkloadIdentityProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Reads the status of the deletion whose identifier <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>
+        /// returned. Only the account that sent the delete can read it, and only until the identifier
+        /// expires.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityProviderDeletionStatus service method.</param>
+        /// <returns>The response from the GetWorkloadIdentityProviderDeletionStatus service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderDeletionStatus">REST API Reference for GetWorkloadIdentityProviderDeletionStatus Operation</seealso>
+        public virtual GetWorkloadIdentityProviderDeletionStatusResponse GetWorkloadIdentityProviderDeletionStatus(GetWorkloadIdentityProviderDeletionStatusRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderDeletionStatusRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderDeletionStatusResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityProviderDeletionStatusResponse>(request, options);
+        }
+#else
+        internal virtual GetWorkloadIdentityProviderDeletionStatusResponse GetWorkloadIdentityProviderDeletionStatus(GetWorkloadIdentityProviderDeletionStatusRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderDeletionStatusRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderDeletionStatusResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityProviderDeletionStatusResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Reads the status of the deletion whose identifier <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>
+        /// returned. Only the account that sent the delete can read it, and only until the identifier
+        /// expires.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityProviderDeletionStatus service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetWorkloadIdentityProviderDeletionStatus service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderDeletionStatus">REST API Reference for GetWorkloadIdentityProviderDeletionStatus Operation</seealso>
+        public virtual Task<GetWorkloadIdentityProviderDeletionStatusResponse> GetWorkloadIdentityProviderDeletionStatusAsync(GetWorkloadIdentityProviderDeletionStatusRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderDeletionStatusRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderDeletionStatusResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetWorkloadIdentityProviderDeletionStatusResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Reads the resource policy on a workload identity provider.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>NoSuchEntityException</c> covers both a provider that does not exist and a provider
+        /// that has no resource policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityProviderResourcePolicy service method.</param>
+        /// <returns>The response from the GetWorkloadIdentityProviderResourcePolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderResourcePolicy">REST API Reference for GetWorkloadIdentityProviderResourcePolicy Operation</seealso>
+        public virtual GetWorkloadIdentityProviderResourcePolicyResponse GetWorkloadIdentityProviderResourcePolicy(GetWorkloadIdentityProviderResourcePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityProviderResourcePolicyResponse>(request, options);
+        }
+#else
+        internal virtual GetWorkloadIdentityProviderResourcePolicyResponse GetWorkloadIdentityProviderResourcePolicy(GetWorkloadIdentityProviderResourcePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityProviderResourcePolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Reads the resource policy on a workload identity provider.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>NoSuchEntityException</c> covers both a provider that does not exist and a provider
+        /// that has no resource policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityProviderResourcePolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetWorkloadIdentityProviderResourcePolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderResourcePolicy">REST API Reference for GetWorkloadIdentityProviderResourcePolicy Operation</seealso>
+        public virtual Task<GetWorkloadIdentityProviderResourcePolicyResponse> GetWorkloadIdentityProviderResourcePolicyAsync(GetWorkloadIdentityProviderResourcePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetWorkloadIdentityProviderResourcePolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a workload identity template, including its tags, addressed by its own ARN
+        /// rather than by any name.
+        /// 
+        ///  
+        /// <para>
+        /// The attestation policy is deliberately not returned here. It is read through <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html">GetWorkloadIdentityTemplateAttestationPolicy</a>,
+        /// so a principal that is granted the template read does not thereby learn what the template
+        /// will attest.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityTemplate service method.</param>
+        /// <returns>The response from the GetWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplate">REST API Reference for GetWorkloadIdentityTemplate Operation</seealso>
+        public virtual GetWorkloadIdentityTemplateResponse GetWorkloadIdentityTemplate(GetWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityTemplateResponse>(request, options);
+        }
+#else
+        internal virtual GetWorkloadIdentityTemplateResponse GetWorkloadIdentityTemplate(GetWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityTemplateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves a workload identity template, including its tags, addressed by its own ARN
+        /// rather than by any name.
+        /// 
+        ///  
+        /// <para>
+        /// The attestation policy is deliberately not returned here. It is read through <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html">GetWorkloadIdentityTemplateAttestationPolicy</a>,
+        /// so a principal that is granted the template read does not thereby learn what the template
+        /// will attest.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplate">REST API Reference for GetWorkloadIdentityTemplate Operation</seealso>
+        public virtual Task<GetWorkloadIdentityTemplateResponse> GetWorkloadIdentityTemplateAsync(GetWorkloadIdentityTemplateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetWorkloadIdentityTemplateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a workload identity template's attestation policy.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>NoSuchEntityException</c> covers both a template that does not exist and a template
+        /// that holds no policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityTemplateAttestationPolicy service method.</param>
+        /// <returns>The response from the GetWorkloadIdentityTemplateAttestationPolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateAttestationPolicy">REST API Reference for GetWorkloadIdentityTemplateAttestationPolicy Operation</seealso>
+        public virtual GetWorkloadIdentityTemplateAttestationPolicyResponse GetWorkloadIdentityTemplateAttestationPolicy(GetWorkloadIdentityTemplateAttestationPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityTemplateAttestationPolicyResponse>(request, options);
+        }
+#else
+        internal virtual GetWorkloadIdentityTemplateAttestationPolicyResponse GetWorkloadIdentityTemplateAttestationPolicy(GetWorkloadIdentityTemplateAttestationPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetWorkloadIdentityTemplateAttestationPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves a workload identity template's attestation policy.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>NoSuchEntityException</c> covers both a template that does not exist and a template
+        /// that holds no policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetWorkloadIdentityTemplateAttestationPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetWorkloadIdentityTemplateAttestationPolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateAttestationPolicy">REST API Reference for GetWorkloadIdentityTemplateAttestationPolicy Operation</seealso>
+        public virtual Task<GetWorkloadIdentityTemplateAttestationPolicyResponse> GetWorkloadIdentityTemplateAttestationPolicyAsync(GetWorkloadIdentityTemplateAttestationPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetWorkloadIdentityTemplateAttestationPolicyResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -14427,6 +16443,488 @@ namespace Amazon.IdentityManagement
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists every outbound signer of a workload identity provider: X.509 and JWT, in every
+        /// status, including retired (<c>INACTIVE</c>) entries.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, any account in the organization can call this
+        /// operation.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a>
+        /// also returns the provider's signers, but at most ten per credential format and without
+        /// retired entries. Use this operation to see every entry, for example to find retired
+        /// entries to delete.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>One flat list</b> – <c>SignerType</c> on each entry tells you its format and which
+        /// member of <c>Configuration</c> is set.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Consistent order, not chronological</b> – Signers are returned in the same order
+        /// on every call, but that order is not by signing time, so a signer recorded later can
+        /// appear before one recorded earlier. Sort on <c>StartSigningTime</c> if you need time
+        /// order.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Consistent paging</b> – Signers created or deleted between calls do not shift
+        /// the page boundary, so each entry appears at most once.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Markers are tied to the request</b> – A marker only works with the same provider
+        /// ARN, spelled exactly as in the request that returned it.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A provider with no signers returns an empty list with <c>IsTruncated</c> set to <c>false</c>.
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// If <c>IsTruncated</c> is <c>true</c>, pass the returned <c>Marker</c> in the next
+        /// request to retrieve the next page, and repeat until <c>IsTruncated</c> is <c>false</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityProviderOutboundSigners service method.</param>
+        /// <returns>The response from the ListWorkloadIdentityProviderOutboundSigners service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderOutboundSigners">REST API Reference for ListWorkloadIdentityProviderOutboundSigners Operation</seealso>
+        public virtual ListWorkloadIdentityProviderOutboundSignersResponse ListWorkloadIdentityProviderOutboundSigners(ListWorkloadIdentityProviderOutboundSignersRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProviderOutboundSignersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProviderOutboundSignersResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityProviderOutboundSignersResponse>(request, options);
+        }
+#else
+        internal virtual ListWorkloadIdentityProviderOutboundSignersResponse ListWorkloadIdentityProviderOutboundSigners(ListWorkloadIdentityProviderOutboundSignersRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProviderOutboundSignersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProviderOutboundSignersResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityProviderOutboundSignersResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists every outbound signer of a workload identity provider: X.509 and JWT, in every
+        /// status, including retired (<c>INACTIVE</c>) entries.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, any account in the organization can call this
+        /// operation.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a>
+        /// also returns the provider's signers, but at most ten per credential format and without
+        /// retired entries. Use this operation to see every entry, for example to find retired
+        /// entries to delete.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>One flat list</b> – <c>SignerType</c> on each entry tells you its format and which
+        /// member of <c>Configuration</c> is set.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Consistent order, not chronological</b> – Signers are returned in the same order
+        /// on every call, but that order is not by signing time, so a signer recorded later can
+        /// appear before one recorded earlier. Sort on <c>StartSigningTime</c> if you need time
+        /// order.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Consistent paging</b> – Signers created or deleted between calls do not shift
+        /// the page boundary, so each entry appears at most once.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Markers are tied to the request</b> – A marker only works with the same provider
+        /// ARN, spelled exactly as in the request that returned it.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A provider with no signers returns an empty list with <c>IsTruncated</c> set to <c>false</c>.
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// If <c>IsTruncated</c> is <c>true</c>, pass the returned <c>Marker</c> in the next
+        /// request to retrieve the next page, and repeat until <c>IsTruncated</c> is <c>false</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityProviderOutboundSigners service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWorkloadIdentityProviderOutboundSigners service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderOutboundSigners">REST API Reference for ListWorkloadIdentityProviderOutboundSigners Operation</seealso>
+        public virtual Task<ListWorkloadIdentityProviderOutboundSignersResponse> ListWorkloadIdentityProviderOutboundSignersAsync(ListWorkloadIdentityProviderOutboundSignersRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProviderOutboundSignersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProviderOutboundSignersResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListWorkloadIdentityProviderOutboundSignersResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the tags that are attached to the specified workload identity provider. If no
+        /// tags are attached to the specified resource, the response contains an empty list.
+        /// For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// If <c>IsTruncated</c> is <c>true</c>, pass the returned <c>Marker</c> in the next
+        /// request to retrieve the next page.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityProviderTags service method.</param>
+        /// <returns>The response from the ListWorkloadIdentityProviderTags service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderTags">REST API Reference for ListWorkloadIdentityProviderTags Operation</seealso>
+        public virtual ListWorkloadIdentityProviderTagsResponse ListWorkloadIdentityProviderTags(ListWorkloadIdentityProviderTagsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProviderTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProviderTagsResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityProviderTagsResponse>(request, options);
+        }
+#else
+        internal virtual ListWorkloadIdentityProviderTagsResponse ListWorkloadIdentityProviderTags(ListWorkloadIdentityProviderTagsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProviderTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProviderTagsResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityProviderTagsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the tags that are attached to the specified workload identity provider. If no
+        /// tags are attached to the specified resource, the response contains an empty list.
+        /// For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// If <c>IsTruncated</c> is <c>true</c>, pass the returned <c>Marker</c> in the next
+        /// request to retrieve the next page.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityProviderTags service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWorkloadIdentityProviderTags service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderTags">REST API Reference for ListWorkloadIdentityProviderTags Operation</seealso>
+        public virtual Task<ListWorkloadIdentityProviderTagsResponse> ListWorkloadIdentityProviderTagsAsync(ListWorkloadIdentityProviderTagsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProviderTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProviderTagsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListWorkloadIdentityProviderTagsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the workload identity providers in one collection. If there are none, the operation
+        /// returns an empty list.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>ResourceScope</c> selects the collection and defaults to <c>ACCOUNT</c>, matching
+        /// the create default, so you list an organization's providers by passing <c>ORGANIZATION</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityProviders service method.</param>
+        /// <returns>The response from the ListWorkloadIdentityProviders service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviders">REST API Reference for ListWorkloadIdentityProviders Operation</seealso>
+        public virtual ListWorkloadIdentityProvidersResponse ListWorkloadIdentityProviders(ListWorkloadIdentityProvidersRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProvidersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProvidersResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityProvidersResponse>(request, options);
+        }
+#else
+        internal virtual ListWorkloadIdentityProvidersResponse ListWorkloadIdentityProviders(ListWorkloadIdentityProvidersRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProvidersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProvidersResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityProvidersResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the workload identity providers in one collection. If there are none, the operation
+        /// returns an empty list.
+        /// 
+        ///  
+        /// <para>
+        ///  <c>ResourceScope</c> selects the collection and defaults to <c>ACCOUNT</c>, matching
+        /// the create default, so you list an organization's providers by passing <c>ORGANIZATION</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityProviders service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWorkloadIdentityProviders service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviders">REST API Reference for ListWorkloadIdentityProviders Operation</seealso>
+        public virtual Task<ListWorkloadIdentityProvidersResponse> ListWorkloadIdentityProvidersAsync(ListWorkloadIdentityProvidersRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityProvidersRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityProvidersResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListWorkloadIdentityProvidersResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the tags that are attached to the specified workload identity template. If no
+        /// tags are attached to the specified resource, the response contains an empty list.
+        /// For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// If <c>IsTruncated</c> is <c>true</c>, pass the returned <c>Marker</c> in the next
+        /// request to retrieve the next page.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityTemplateTags service method.</param>
+        /// <returns>The response from the ListWorkloadIdentityTemplateTags service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplateTags">REST API Reference for ListWorkloadIdentityTemplateTags Operation</seealso>
+        public virtual ListWorkloadIdentityTemplateTagsResponse ListWorkloadIdentityTemplateTags(ListWorkloadIdentityTemplateTagsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityTemplateTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityTemplateTagsResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityTemplateTagsResponse>(request, options);
+        }
+#else
+        internal virtual ListWorkloadIdentityTemplateTagsResponse ListWorkloadIdentityTemplateTags(ListWorkloadIdentityTemplateTagsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityTemplateTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityTemplateTagsResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityTemplateTagsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the tags that are attached to the specified workload identity template. If no
+        /// tags are attached to the specified resource, the response contains an empty list.
+        /// For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// If <c>IsTruncated</c> is <c>true</c>, pass the returned <c>Marker</c> in the next
+        /// request to retrieve the next page.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityTemplateTags service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWorkloadIdentityTemplateTags service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplateTags">REST API Reference for ListWorkloadIdentityTemplateTags Operation</seealso>
+        public virtual Task<ListWorkloadIdentityTemplateTagsResponse> ListWorkloadIdentityTemplateTagsAsync(ListWorkloadIdentityTemplateTagsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityTemplateTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityTemplateTagsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListWorkloadIdentityTemplateTagsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the workload identity templates under a workload identity provider. If there
+        /// are none, the operation returns an empty list.
+        /// 
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityTemplates service method.</param>
+        /// <returns>The response from the ListWorkloadIdentityTemplates service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplates">REST API Reference for ListWorkloadIdentityTemplates Operation</seealso>
+        public virtual ListWorkloadIdentityTemplatesResponse ListWorkloadIdentityTemplates(ListWorkloadIdentityTemplatesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityTemplatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityTemplatesResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityTemplatesResponse>(request, options);
+        }
+#else
+        internal virtual ListWorkloadIdentityTemplatesResponse ListWorkloadIdentityTemplates(ListWorkloadIdentityTemplatesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityTemplatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityTemplatesResponseUnmarshaller.Instance;
+
+            return Invoke<ListWorkloadIdentityTemplatesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the workload identity templates under a workload identity provider. If there
+        /// are none, the operation returns an empty list.
+        /// 
+        ///  
+        /// <para>
+        /// You can paginate the results using the <c>MaxItems</c> and <c>Marker</c> parameters.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkloadIdentityTemplates service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWorkloadIdentityTemplates service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplates">REST API Reference for ListWorkloadIdentityTemplates Operation</seealso>
+        public virtual Task<ListWorkloadIdentityTemplatesResponse> ListWorkloadIdentityTemplatesAsync(ListWorkloadIdentityTemplatesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListWorkloadIdentityTemplatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListWorkloadIdentityTemplatesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListWorkloadIdentityTemplatesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Sets account-level properties for the caller's Amazon Web Services account. Account
         /// properties are configuration settings that control account-wide IAM features such
         /// as Role Manager.
@@ -15121,6 +17619,206 @@ namespace Amazon.IdentityManagement
             options.ResponseUnmarshaller = PutUserPolicyResponseUnmarshaller.Instance;
 
             return InvokeAsync<PutUserPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Attaches a resource policy to a workload identity provider, or replaces the one attached.
+        /// A provider carries at most one resource policy, and the policy is a property of the
+        /// provider rather than a resource of its own.
+        /// 
+        ///  
+        /// <para>
+        /// A member account binding to an organization-scoped provider needs a matching <c>Allow</c>
+        /// here for <c>iam:AssociateWorkloadIdentityTemplate</c> or <c>iam:DisassociateWorkloadIdentityTemplate</c>,
+        /// in addition to its own identity policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutWorkloadIdentityProviderResourcePolicy service method.</param>
+        /// <returns>The response from the PutWorkloadIdentityProviderResourcePolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityProviderResourcePolicy">REST API Reference for PutWorkloadIdentityProviderResourcePolicy Operation</seealso>
+        public virtual PutWorkloadIdentityProviderResourcePolicyResponse PutWorkloadIdentityProviderResourcePolicy(PutWorkloadIdentityProviderResourcePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<PutWorkloadIdentityProviderResourcePolicyResponse>(request, options);
+        }
+#else
+        internal virtual PutWorkloadIdentityProviderResourcePolicyResponse PutWorkloadIdentityProviderResourcePolicy(PutWorkloadIdentityProviderResourcePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<PutWorkloadIdentityProviderResourcePolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Attaches a resource policy to a workload identity provider, or replaces the one attached.
+        /// A provider carries at most one resource policy, and the policy is a property of the
+        /// provider rather than a resource of its own.
+        /// 
+        ///  
+        /// <para>
+        /// A member account binding to an organization-scoped provider needs a matching <c>Allow</c>
+        /// here for <c>iam:AssociateWorkloadIdentityTemplate</c> or <c>iam:DisassociateWorkloadIdentityTemplate</c>,
+        /// in addition to its own identity policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutWorkloadIdentityProviderResourcePolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutWorkloadIdentityProviderResourcePolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityProviderResourcePolicy">REST API Reference for PutWorkloadIdentityProviderResourcePolicy Operation</seealso>
+        public virtual Task<PutWorkloadIdentityProviderResourcePolicyResponse> PutWorkloadIdentityProviderResourcePolicyAsync(PutWorkloadIdentityProviderResourcePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutWorkloadIdentityProviderResourcePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutWorkloadIdentityProviderResourcePolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutWorkloadIdentityProviderResourcePolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets a workload identity template's attestation policy. The operation is an upsert,
+        /// so any previous policy is superseded.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutWorkloadIdentityTemplateAttestationPolicy service method.</param>
+        /// <returns>The response from the PutWorkloadIdentityTemplateAttestationPolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityTemplateAttestationPolicy">REST API Reference for PutWorkloadIdentityTemplateAttestationPolicy Operation</seealso>
+        public virtual PutWorkloadIdentityTemplateAttestationPolicyResponse PutWorkloadIdentityTemplateAttestationPolicy(PutWorkloadIdentityTemplateAttestationPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<PutWorkloadIdentityTemplateAttestationPolicyResponse>(request, options);
+        }
+#else
+        internal virtual PutWorkloadIdentityTemplateAttestationPolicyResponse PutWorkloadIdentityTemplateAttestationPolicy(PutWorkloadIdentityTemplateAttestationPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<PutWorkloadIdentityTemplateAttestationPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Sets a workload identity template's attestation policy. The operation is an upsert,
+        /// so any previous policy is superseded.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutWorkloadIdentityTemplateAttestationPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutWorkloadIdentityTemplateAttestationPolicy service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityTemplateAttestationPolicy">REST API Reference for PutWorkloadIdentityTemplateAttestationPolicy Operation</seealso>
+        public virtual Task<PutWorkloadIdentityTemplateAttestationPolicyResponse> PutWorkloadIdentityTemplateAttestationPolicyAsync(PutWorkloadIdentityTemplateAttestationPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutWorkloadIdentityTemplateAttestationPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutWorkloadIdentityTemplateAttestationPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutWorkloadIdentityTemplateAttestationPolicyResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -17597,6 +20295,194 @@ namespace Amazon.IdentityManagement
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Adds tags to the specified workload identity provider. A supplied key replaces the
+        /// value of an existing tag with that key, and tags with other keys are unchanged. Tag
+        /// keys are case sensitive. A request that would leave the provider with two tag keys
+        /// that differ only in case is rejected with <c>InvalidInputException</c>, whether both
+        /// keys are in the request or one is already attached. For more information about tagging,
+        /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagWorkloadIdentityProvider service method.</param>
+        /// <returns>The response from the TagWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityProvider">REST API Reference for TagWorkloadIdentityProvider Operation</seealso>
+        public virtual TagWorkloadIdentityProviderResponse TagWorkloadIdentityProvider(TagWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<TagWorkloadIdentityProviderResponse>(request, options);
+        }
+#else
+        internal virtual TagWorkloadIdentityProviderResponse TagWorkloadIdentityProvider(TagWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<TagWorkloadIdentityProviderResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Adds tags to the specified workload identity provider. A supplied key replaces the
+        /// value of an existing tag with that key, and tags with other keys are unchanged. Tag
+        /// keys are case sensitive. A request that would leave the provider with two tag keys
+        /// that differ only in case is rejected with <c>InvalidInputException</c>, whether both
+        /// keys are in the request or one is already attached. For more information about tagging,
+        /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagWorkloadIdentityProvider service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the TagWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityProvider">REST API Reference for TagWorkloadIdentityProvider Operation</seealso>
+        public virtual Task<TagWorkloadIdentityProviderResponse> TagWorkloadIdentityProviderAsync(TagWorkloadIdentityProviderRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return InvokeAsync<TagWorkloadIdentityProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Adds tags to the specified workload identity template. A supplied key replaces the
+        /// value of an existing tag with that key, and tags with other keys are unchanged. Tag
+        /// keys are case sensitive. A request that would leave the template with two tag keys
+        /// that differ only in case is rejected with <c>InvalidInputException</c>, whether both
+        /// keys are in the request or one is already attached. For more information about tagging,
+        /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagWorkloadIdentityTemplate service method.</param>
+        /// <returns>The response from the TagWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityTemplate">REST API Reference for TagWorkloadIdentityTemplate Operation</seealso>
+        public virtual TagWorkloadIdentityTemplateResponse TagWorkloadIdentityTemplate(TagWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<TagWorkloadIdentityTemplateResponse>(request, options);
+        }
+#else
+        internal virtual TagWorkloadIdentityTemplateResponse TagWorkloadIdentityTemplate(TagWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<TagWorkloadIdentityTemplateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Adds tags to the specified workload identity template. A supplied key replaces the
+        /// value of an existing tag with that key, and tags with other keys are unchanged. Tag
+        /// keys are case sensitive. A request that would leave the template with two tag keys
+        /// that differ only in case is rejected with <c>InvalidInputException</c>, whether both
+        /// keys are in the request or one is already attached. For more information about tagging,
+        /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagWorkloadIdentityTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the TagWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityTemplate">REST API Reference for TagWorkloadIdentityTemplate Operation</seealso>
+        public virtual Task<TagWorkloadIdentityTemplateResponse> TagWorkloadIdentityTemplateAsync(TagWorkloadIdentityTemplateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<TagWorkloadIdentityTemplateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Removes the specified tags from the IAM instance profile. For more information about
         /// tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
         /// IAM resources</a> in the <i>IAM User Guide</i>.
@@ -18225,6 +21111,166 @@ namespace Amazon.IdentityManagement
             options.ResponseUnmarshaller = UntagUserResponseUnmarshaller.Instance;
 
             return InvokeAsync<UntagUserResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the specified tag keys from the workload identity provider. In a valid request,
+        /// IAM ignores keys that are not attached to the resource. For more information about
+        /// tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagWorkloadIdentityProvider service method.</param>
+        /// <returns>The response from the UntagWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityProvider">REST API Reference for UntagWorkloadIdentityProvider Operation</seealso>
+        public virtual UntagWorkloadIdentityProviderResponse UntagWorkloadIdentityProvider(UntagWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<UntagWorkloadIdentityProviderResponse>(request, options);
+        }
+#else
+        internal virtual UntagWorkloadIdentityProviderResponse UntagWorkloadIdentityProvider(UntagWorkloadIdentityProviderRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return Invoke<UntagWorkloadIdentityProviderResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the specified tag keys from the workload identity provider. In a valid request,
+        /// IAM ignores keys that are not attached to the resource. For more information about
+        /// tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagWorkloadIdentityProvider service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UntagWorkloadIdentityProvider service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityProvider">REST API Reference for UntagWorkloadIdentityProvider Operation</seealso>
+        public virtual Task<UntagWorkloadIdentityProviderResponse> UntagWorkloadIdentityProviderAsync(UntagWorkloadIdentityProviderRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagWorkloadIdentityProviderRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagWorkloadIdentityProviderResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UntagWorkloadIdentityProviderResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the specified tag keys from the workload identity template. In a valid request,
+        /// IAM ignores keys that are not attached to the resource. For more information about
+        /// tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagWorkloadIdentityTemplate service method.</param>
+        /// <returns>The response from the UntagWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityTemplate">REST API Reference for UntagWorkloadIdentityTemplate Operation</seealso>
+        public virtual UntagWorkloadIdentityTemplateResponse UntagWorkloadIdentityTemplate(UntagWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<UntagWorkloadIdentityTemplateResponse>(request, options);
+        }
+#else
+        internal virtual UntagWorkloadIdentityTemplateResponse UntagWorkloadIdentityTemplate(UntagWorkloadIdentityTemplateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return Invoke<UntagWorkloadIdentityTemplateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the specified tag keys from the workload identity template. In a valid request,
+        /// IAM ignores keys that are not attached to the resource. For more information about
+        /// tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging
+        /// IAM resources</a> in the <i>IAM User Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagWorkloadIdentityTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UntagWorkloadIdentityTemplate service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityTemplate">REST API Reference for UntagWorkloadIdentityTemplate Operation</seealso>
+        public virtual Task<UntagWorkloadIdentityTemplateResponse> UntagWorkloadIdentityTemplateAsync(UntagWorkloadIdentityTemplateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagWorkloadIdentityTemplateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagWorkloadIdentityTemplateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UntagWorkloadIdentityTemplateResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -20009,6 +23055,194 @@ namespace Amazon.IdentityManagement
             options.ResponseUnmarshaller = UpdateUserResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateUserResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private
+        /// CA certificate authority with the same key algorithm. You can also use it to cancel
+        /// or re-time a rotation that is already in progress.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The certificate authority you specify determines what happens:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>A new authority</b> – IAM adds a new entry that starts signing after <c>SigningDelayInHours</c>.
+        /// The current signer keeps signing until that moment and then stops, so there is no
+        /// gap and no overlap in signing. The current signer stays <c>VALIDATING</c> for 12 hours
+        /// after it stops, then becomes <c>INACTIVE</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>The authority that is currently signing</b> – If a rotation is pending, IAM cancels
+        /// it and signing continues without interruption. If no rotation is pending, the request
+        /// makes no change.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>The authority that is being rotated in</b> – This changes the rotation's timing.
+        /// Its start time moves to now plus <c>SigningDelayInHours</c>, and the current signer
+        /// stops at that same moment. IAM adds no entry. You can shorten the delay, and IAM does
+        /// not check that the delay leaves verifiers enough time to obtain the new trust material.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>An authority whose entry in the slot has stopped signing</b> – An entry that is
+        /// disabled, <c>VALIDATING</c> or <c>INACTIVE</c> attaches again as the incoming signer,
+        /// following the rotation process above.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A slot holds at most five entries. When a rotation would exceed that, IAM first deletes
+        /// the oldest <c>INACTIVE</c> entries in the slot, calling <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>
+        /// on your behalf. Those deletions are permanent even if the rotation then fails. If
+        /// there are not enough <c>INACTIVE</c> entries, the request fails with <c>LimitExceededException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This operation only rotates within a slot. The certificate authority must therefore
+        /// use the same key algorithm as the slot's signer, and it must meet the certificate
+        /// authority requirements listed under <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>.
+        /// To start using a different key algorithm, use <c>CreateWorkloadIdentityProviderOutboundSigner</c>
+        /// to fill that slot.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <returns>The response from the UpdateWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateWorkloadIdentityProviderOutboundSigner">REST API Reference for UpdateWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual UpdateWorkloadIdentityProviderOutboundSignerResponse UpdateWorkloadIdentityProviderOutboundSigner(UpdateWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#else
+        internal virtual UpdateWorkloadIdentityProviderOutboundSignerResponse UpdateWorkloadIdentityProviderOutboundSigner(UpdateWorkloadIdentityProviderOutboundSignerRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateWorkloadIdentityProviderOutboundSignerResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private
+        /// CA certificate authority with the same key algorithm. You can also use it to cancel
+        /// or re-time a rotation that is already in progress.
+        /// 
+        ///  
+        /// <para>
+        /// For an organization-scoped provider, only the organization's management account or
+        /// a delegated administrator can call this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The certificate authority you specify determines what happens:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>A new authority</b> – IAM adds a new entry that starts signing after <c>SigningDelayInHours</c>.
+        /// The current signer keeps signing until that moment and then stops, so there is no
+        /// gap and no overlap in signing. The current signer stays <c>VALIDATING</c> for 12 hours
+        /// after it stops, then becomes <c>INACTIVE</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>The authority that is currently signing</b> – If a rotation is pending, IAM cancels
+        /// it and signing continues without interruption. If no rotation is pending, the request
+        /// makes no change.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>The authority that is being rotated in</b> – This changes the rotation's timing.
+        /// Its start time moves to now plus <c>SigningDelayInHours</c>, and the current signer
+        /// stops at that same moment. IAM adds no entry. You can shorten the delay, and IAM does
+        /// not check that the delay leaves verifiers enough time to obtain the new trust material.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>An authority whose entry in the slot has stopped signing</b> – An entry that is
+        /// disabled, <c>VALIDATING</c> or <c>INACTIVE</c> attaches again as the incoming signer,
+        /// following the rotation process above.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A slot holds at most five entries. When a rotation would exceed that, IAM first deletes
+        /// the oldest <c>INACTIVE</c> entries in the slot, calling <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>
+        /// on your behalf. Those deletions are permanent even if the rotation then fails. If
+        /// there are not enough <c>INACTIVE</c> entries, the request fails with <c>LimitExceededException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This operation only rotates within a slot. The certificate authority must therefore
+        /// use the same key algorithm as the slot's signer, and it must meet the certificate
+        /// authority requirements listed under <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>.
+        /// To start using a different key algorithm, use <c>CreateWorkloadIdentityProviderOutboundSigner</c>
+        /// to fill that slot.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateWorkloadIdentityProviderOutboundSigner service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateWorkloadIdentityProviderOutboundSigner service method, as returned by IdentityManagementService.</returns>
+        /// <exception cref="Amazon.IdentityManagement.Model.ConcurrentModificationException">
+        /// The request was rejected because multiple requests to change this object were submitted
+        /// simultaneously. Wait a few minutes and submit your request again.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.InvalidInputException">
+        /// The request was rejected because an invalid or out-of-range value was supplied for
+        /// an input parameter.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.LimitExceededException">
+        /// The request was rejected because it attempted to create resources beyond the current
+        /// Amazon Web Services account limits. The error message describes the limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.NoSuchEntityException">
+        /// The request was rejected because it referenced a resource entity that does not exist.
+        /// The error message describes the resource.
+        /// </exception>
+        /// <exception cref="Amazon.IdentityManagement.Model.ServiceFailureException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateWorkloadIdentityProviderOutboundSigner">REST API Reference for UpdateWorkloadIdentityProviderOutboundSigner Operation</seealso>
+        public virtual Task<UpdateWorkloadIdentityProviderOutboundSignerResponse> UpdateWorkloadIdentityProviderOutboundSignerAsync(UpdateWorkloadIdentityProviderOutboundSignerRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateWorkloadIdentityProviderOutboundSignerRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateWorkloadIdentityProviderOutboundSignerResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateWorkloadIdentityProviderOutboundSignerResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

@@ -225,6 +225,36 @@ namespace Amazon.IdentityManagement.Model
         IListVirtualMFADevicesPaginator ListVirtualMFADevices(ListVirtualMFADevicesRequest request);
 
         /// <summary>
+        /// Paginator for ListWorkloadIdentityProviderOutboundSigners operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["Marker"])]
+        IListWorkloadIdentityProviderOutboundSignersPaginator ListWorkloadIdentityProviderOutboundSigners(ListWorkloadIdentityProviderOutboundSignersRequest request);
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityProviderTags operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["Marker"])]
+        IListWorkloadIdentityProviderTagsPaginator ListWorkloadIdentityProviderTags(ListWorkloadIdentityProviderTagsRequest request);
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityProviders operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["Marker"])]
+        IListWorkloadIdentityProvidersPaginator ListWorkloadIdentityProviders(ListWorkloadIdentityProvidersRequest request);
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityTemplateTags operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["Marker"])]
+        IListWorkloadIdentityTemplateTagsPaginator ListWorkloadIdentityTemplateTags(ListWorkloadIdentityTemplateTagsRequest request);
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityTemplates operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["Marker"])]
+        IListWorkloadIdentityTemplatesPaginator ListWorkloadIdentityTemplates(ListWorkloadIdentityTemplatesRequest request);
+
+        /// <summary>
         /// Paginator for SimulateCustomPolicy operation
         /// </summary>
         [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["Marker"])]
