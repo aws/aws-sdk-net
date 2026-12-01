@@ -30,11 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
+    /// A field that failed validation.
     /// </summary>
     public partial class ValidationExceptionField
     {
         /// <summary>
-        /// Gets and sets the property Message.
+        /// Gets and sets the property Message. 
+        /// <para>
+        /// Why the field failed validation.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public string Message { get; set; }
@@ -45,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMessage() => this.Message != null;
 
         /// <summary>
-        /// Gets and sets the property Path.
+        /// Gets and sets the property Path. 
+        /// <para>
+        /// The path to the field that failed validation.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public string Path { get; set; }

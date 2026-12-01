@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Provider-specific configuration for creating an integration. Only one member may be
-    /// specified.
+    /// Provider-specific configuration for a Continuum integration. Exactly one member is
+    /// set.
     /// </summary>
     public partial class ProviderConfiguration
     {

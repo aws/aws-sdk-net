@@ -35,7 +35,7 @@ namespace Amazon.Continuum.Model
     public partial class StartIntegrationAuthorizationResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CodeChallenge. The PKCE code challenge to send as the OAuth
+        /// Gets and sets the property CodeChallenge. PKCE code challenge to send as the OAuth
         /// `code_challenge` parameter.
         /// </summary>
         [AWSProperty(Required = true, Min = 43, Max = 128)]
@@ -47,8 +47,8 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCodeChallenge() => this.CodeChallenge != null;
 
         /// <summary>
-        /// Gets and sets the property CodeChallengeMethod. The PKCE challenge method to send
-        /// as the OAuth `code_challenge_method` parameter.
+        /// Gets and sets the property CodeChallengeMethod. PKCE challenge method to send as the
+        /// OAuth `code_challenge_method` parameter.
         /// </summary>
         [AWSProperty(Required = true)]
         public OAuthCodeChallengeMethod CodeChallengeMethod { get; set; }
@@ -59,8 +59,9 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCodeChallengeMethod() => this.CodeChallengeMethod != null;
 
         /// <summary>
-        /// Gets and sets the property ExpiresAt. The time after which CreateIntegration no longer
-        /// accepts this authorization.
+        /// Gets and sets the property ExpiresAt. Time after which CreateIntegration no longer
+        /// accepts this authorization. Uses the same date-time wire format as every other Continuum
+        /// integration timestamp.
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? ExpiresAt { get; set; }
@@ -71,8 +72,8 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExpiresAt() => this.ExpiresAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property State. An opaque value to send as the OAuth `state` parameter.
-        /// Pass the value the provider returns in its callback to CreateIntegration as `authorization.state`.
+        /// Gets and sets the property State. Opaque value to send as the OAuth `state` parameter.
+        /// Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 1024)]
         public string State { get; set; }

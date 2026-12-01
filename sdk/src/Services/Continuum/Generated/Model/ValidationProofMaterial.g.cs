@@ -36,7 +36,8 @@ namespace Amazon.Continuum.Model
     public partial class ValidationProofMaterial
     {
         /// <summary>
-        /// Gets and sets the property Content. The file's non-blank text, exactly as retained.
+        /// Gets and sets the property Content. Pre-gate file text, including whitespace-only
+        /// files, or the actual command for command-only.
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 131072)]
         public string Content { get; set; }
@@ -45,5 +46,18 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the Content property is set.
         /// </summary>
         internal bool IsSetContent() => this.Content != null;
+
+        /// <summary>
+        /// Gets and sets the property Path. Where the file lived, relative to the validation
+        /// workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries
+        /// or when not recorded.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1024)]
+        public string Path { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Path property is set.
+        /// </summary>
+        internal bool IsSetPath() => this.Path != null;
     }
 }

@@ -30,8 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The request couldn't be processed because of an internal server issue. Try again later.
-    /// If the problem persists, contact AWS Support.
+    /// An unexpected error occurred on the server. Try the request again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

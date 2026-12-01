@@ -32,8 +32,8 @@ namespace Amazon.Continuum.Model
     /// <summary>
     /// Container for the parameters to the UpdateEnvironment operation. Updates the customer-controlled
     /// mutable properties of an environment. Only the name, the environment's S3 integration
-    /// source and repository selections, its scan frequency, its network policy, and its
-    /// patch creation policy can be changed.
+    /// source and repository selections, its scan frequency, its network policy, its patch
+    /// creation policy, its focus mode, and its pentest configuration can be changed.
     /// </summary>
     public partial class UpdateEnvironmentRequest : AmazonContinuumRequest
     {

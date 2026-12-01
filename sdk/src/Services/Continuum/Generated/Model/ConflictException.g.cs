@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The request could not be completed due to a conflict with the current state of the
-    /// resource.
+    /// The request conflicts with the current state of the resource. Check the state of the
+    /// resource and try again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

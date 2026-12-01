@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GitHubDetails
     {
         /// <summary>
-        /// Gets and sets the property OrganizationName. The name of the GitHub organization associated
-        /// with the integration.
+        /// Gets and sets the property OrganizationName. 
+        /// <para>
+        /// The name of the GitHub organization associated with the integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 39)]
         public string OrganizationName { get; set; }

@@ -81,6 +81,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("kmsKeyId", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.KmsKeyId = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("name", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

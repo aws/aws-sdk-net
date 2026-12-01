@@ -69,6 +69,12 @@ namespace Amazon.Continuum.Model
         IListCodeScansPaginator ListCodeScans(ListCodeScansRequest request);
 
         /// <summary>
+        /// Paginator for ListDecisionEvidence operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListDecisionEvidencePaginator ListDecisionEvidence(ListDecisionEvidenceRequest request);
+
+        /// <summary>
         /// Paginator for ListEnvironments operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -79,5 +85,23 @@ namespace Amazon.Continuum.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListIntegrationsPaginator ListIntegrations(ListIntegrationsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPackageDecisions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPackageDecisionsPaginator ListPackageDecisions(ListPackageDecisionsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSupplyChainPolicies operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSupplyChainPoliciesPaginator ListSupplyChainPolicies(ListSupplyChainPoliciesRequest request);
+
+        /// <summary>
+        /// Paginator for ListSupplyChainPolicyExceptions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSupplyChainPolicyExceptionsPaginator ListSupplyChainPolicyExceptions(ListSupplyChainPolicyExceptionsRequest request);
     }
 }

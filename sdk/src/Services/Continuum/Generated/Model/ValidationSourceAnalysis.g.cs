@@ -37,6 +37,18 @@ namespace Amazon.Continuum.Model
     public partial class ValidationSourceAnalysis
     {
         /// <summary>
+        /// Gets and sets the property Diagram. Mermaid flowchart of the entry-to-sink path. Absent:
+        /// none produced.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 16384)]
+        public string Diagram { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Diagram property is set.
+        /// </summary>
+        internal bool IsSetDiagram() => this.Diagram != null;
+
+        /// <summary>
         /// Gets and sets the property InferredEffect. Effect the agent concluded WOULD occur.
         /// Deliberately not `effect`: nothing was executed, so this is reasoned from the source
         /// and must not be read as an observation. See `ValidationExecutedProof.observedEffect`.
@@ -47,6 +59,24 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the InferredEffect property is set.
         /// </summary>
         internal bool IsSetInferredEffect() => this.InferredEffect != null;
+
+        /// <summary>
+        /// Gets and sets the property References. Exact source lines cited by diagram nodes.
+        /// Absent: none retained.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 64)]
+        public List<ValidationSourceReference> References { get; set; } = AWSConfigs.InitializeCollections ? new List<ValidationSourceReference>() : null;
+
+        /// <summary>
+        /// Checks to see if the References property is set.
+        /// </summary>
+        internal bool IsSetReferences() => this.References != null && (this.References.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property Summary. The non-blank analysis as Markdown: the annotated

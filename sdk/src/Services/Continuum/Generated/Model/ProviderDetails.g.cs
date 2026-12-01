@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Provider-specific details for an integration. Only one member will be present.
+    /// Provider-specific details for an integration. Exactly one member is present.
     /// </summary>
     public partial class ProviderDetails
     {
         /// <summary>
-        /// Gets and sets the property Github. Details for a GitHub.com integration.
+        /// Gets and sets the property Github. 
+        /// <para>
+        /// Details for a GitHub.com integration.
+        /// </para>
         /// </summary>
         public GitHubDetails Github { get; set; }
 
@@ -45,7 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGithub() => this.Github != null;
 
         /// <summary>
-        /// Gets and sets the property Gitlab. Details for a GitLab integration.
+        /// Gets and sets the property Gitlab. 
+        /// <para>
+        /// Details for a GitLab integration.
+        /// </para>
         /// </summary>
         public GitLabDetails Gitlab { get; set; }
 
@@ -55,7 +61,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGitlab() => this.Gitlab != null;
 
         /// <summary>
-        /// Gets and sets the property S3. Public details for a customer-managed S3 integration.
+        /// Gets and sets the property S3. 
+        /// <para>
+        /// Public details for a customer-managed S3 integration.
+        /// </para>
         /// </summary>
         public S3Details S3 { get; set; }
 

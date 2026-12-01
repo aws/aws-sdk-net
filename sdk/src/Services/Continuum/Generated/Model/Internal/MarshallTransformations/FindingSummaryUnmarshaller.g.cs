@@ -130,6 +130,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("notPursuedReason", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.NotPursuedReason = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("reportedAt", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;

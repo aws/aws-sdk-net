@@ -30,8 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The specified resource was not found. Verify that the resource identifier is correct
-    /// and that the resource exists.
+    /// The resource you requested doesn't exist. Check the identifier and try again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

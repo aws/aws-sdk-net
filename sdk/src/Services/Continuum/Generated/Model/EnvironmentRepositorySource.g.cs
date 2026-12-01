@@ -58,10 +58,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationId() => this.IntegrationId != null;
 
         /// <summary>
-        /// Gets and sets the property Repository. Repository selected from that integration in
-        /// owner/repository form.
+        /// Gets and sets the property Repository. Repository selected from that integration:
+        /// owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 255)]
+        [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Repository { get; set; }
 
         /// <summary>

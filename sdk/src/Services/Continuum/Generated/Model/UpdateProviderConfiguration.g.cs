@@ -30,8 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Provider-specific changes for updating an integration. Only S3 integrations can be
-    /// updated, so S3 is the only member.
+    /// Provider-specific changes for updating a Continuum integration. Only S3 is supported.
     /// </summary>
     public partial class UpdateProviderConfiguration
     {

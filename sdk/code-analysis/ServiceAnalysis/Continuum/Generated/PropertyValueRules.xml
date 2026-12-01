@@ -120,6 +120,11 @@
     <pattern>^[!-~]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateIntegrationRequest.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.CreateIntegrationRequest.Name</property>
     <min>1</min>
     <max>255</max>
@@ -128,10 +133,75 @@
     <property>Amazon.Continuum.Model.CreateIntegrationResponse.IntegrationArn</property>
     <min>1</min>
     <max>1011</max>
-    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+$</pattern>
+    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.CreateIntegrationResponse.IntegrationId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateIntegrationResponse.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePackageDecisionRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[!-~]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePackageDecisionRequest.Purl</property>
+    <min>7</min>
+    <max>4096</max>
+    <pattern>^pkg:[a-z][a-z0-9-\.]+/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePackageDecisionResponse.CanonicalPurl</property>
+    <min>7</min>
+    <max>4096</max>
+    <pattern>^pkg:[a-z][a-z0-9-\.]+/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePackageDecisionResponse.DecisionId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateSupplyChainPolicyRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[!-~]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateSupplyChainPolicyResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateSupplyChainPolicyResponse.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateSupplyChainPolicyExceptionRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[!-~]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateSupplyChainPolicyExceptionResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy-exception/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreateSupplyChainPolicyExceptionResponse.Id</property>
     <min>1</min>
     <max>64</max>
     <pattern>^[a-z0-9]+$</pattern>
@@ -150,6 +220,18 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.DeleteIntegrationRequest.IntegrationId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.DeleteSupplyChainPolicyRequest.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.DeleteSupplyChainPolicyExceptionRequest.Id</property>
     <min>1</min>
     <max>64</max>
     <pattern>^[a-z0-9]+$</pattern>
@@ -485,24 +567,47 @@
     <property>Amazon.Continuum.Model.GetIntegrationRequest.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.GetIntegrationResponse.IntegrationArn</property>
     <min>1</min>
     <max>1011</max>
-    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+$</pattern>
+    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.GetIntegrationResponse.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetIntegrationResponse.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.GetIntegrationResponse.Name</property>
     <min>1</min>
     <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetPackageDecisionRequest.DecisionId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetPackageDecisionResponse.CanonicalPurl</property>
+    <min>7</min>
+    <max>4096</max>
+    <pattern>^pkg:[a-z][a-z0-9-\.]+/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetPackageDecisionResponse.DecisionId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.GetResourcePolicyRequest.Arn</property>
@@ -525,6 +630,81 @@
     <property>Amazon.Continuum.Model.GetResourcePolicyResponse.RevisionId</property>
     <min>1</min>
     <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainManagedPolicyRequest.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainManagedPolicyResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-managed-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainManagedPolicyResponse.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainManagedPolicyResponse.ManagedBy</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9-]+(\.[a-z0-9-]+)*\.amazonaws\.com$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainPolicyRequest.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainPolicyResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainPolicyResponse.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainPolicyExceptionRequest.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainPolicyExceptionResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy-exception/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetSupplyChainPolicyExceptionResponse.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetVulnerabilityRequest.VulnerabilityId</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetVulnerabilityResponse.Description</property>
+    <min>1</min>
+    <max>10000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GetVulnerabilityResponse.Id</property>
+    <min>1</min>
+    <max>128</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.ListAssociatedCollectorsRequest.EnvironmentId</property>
@@ -659,6 +839,27 @@
     <max>2048</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.ListDecisionEvidenceRequest.DecisionId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListDecisionEvidenceRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListDecisionEvidenceRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListDecisionEvidenceResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.ListEnvironmentsRequest.MaxResults</property>
     <min>1</min>
     <max>100</max>
@@ -687,6 +888,57 @@
     <property>Amazon.Continuum.Model.ListIntegrationsResponse.NextToken</property>
     <min>1</min>
     <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPackageDecisionsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPackageDecisionsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPackageDecisionsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListSupplyChainPoliciesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListSupplyChainPoliciesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListSupplyChainPoliciesResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListSupplyChainPolicyExceptionsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListSupplyChainPolicyExceptionsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListSupplyChainPolicyExceptionsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListTagsForResourceRequest.ResourceArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[a-z]+)*:continuum:[a-z0-9-]+:[0-9]{12}:[a-z][a-z-]*/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.PutResourcePolicyRequest.Arn</property>
@@ -735,6 +987,18 @@
     <property>Amazon.Continuum.Model.StartIntegrationAuthorizationResponse.State</property>
     <min>1</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.TagResourceRequest.ResourceArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[a-z]+)*:continuum:[a-z0-9-]+:[0-9]{12}:[a-z][a-z-]*/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UntagResourceRequest.ResourceArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws(-[a-z]+)*:continuum:[a-z0-9-]+:[0-9]{12}:[a-z][a-z-]*/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.UpdateCollectorRequest.CollectorId</property>
@@ -810,24 +1074,60 @@
     <property>Amazon.Continuum.Model.UpdateIntegrationRequest.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.UpdateIntegrationResponse.IntegrationArn</property>
     <min>1</min>
     <max>1011</max>
-    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+$</pattern>
+    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.UpdateIntegrationResponse.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.UpdateIntegrationResponse.Name</property>
     <min>1</min>
     <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyRequest.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyResponse.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyExceptionRequest.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyExceptionResponse.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy-exception/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyExceptionResponse.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.AffectedPackage.FixedInVersion</property>
@@ -920,6 +1220,11 @@
     <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.ConditionValue.StringValue</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.EnvironmentConfiguration.ScanFrequency</property>
     <min>3</min>
     <max>64</max>
@@ -952,13 +1257,13 @@
     <property>Amazon.Continuum.Model.EnvironmentRepositorySource.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.EnvironmentRepositorySource.Repository</property>
     <min>1</min>
-    <max>255</max>
-    <pattern>^[a-zA-Z0-9_\-\.]+/[a-zA-Z0-9_\-\.]+$</pattern>
+    <max>1024</max>
+    <pattern>^[a-zA-Z0-9_\-\.]+(/[a-zA-Z0-9_\-\.]+)+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.EnvironmentS3IntegrationSource.CodePrefix</property>
@@ -976,7 +1281,7 @@
     <property>Amazon.Continuum.Model.EnvironmentS3IntegrationSource.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.FindingComplianceCheck.Description</property>
@@ -1198,7 +1503,7 @@
     <property>Amazon.Continuum.Model.GitHubAuthorizationConfiguration.RedirectUrl</property>
     <min>9</min>
     <max>2083</max>
-    <pattern>^https://.*</pattern>
+    <pattern>^https://(.*)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.GitHubAuthorizationConfiguration.State</property>
@@ -1267,16 +1572,43 @@
     <pattern>^[A-Za-z0-9][A-Za-z0-9._\-]*(/[A-Za-z0-9][A-Za-z0-9._\-]*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.GitLabTarget.HeadSha</property>
+    <min>40</min>
+    <max>40</max>
+    <pattern>^[a-fA-F0-9]{40}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GitLabTarget.MergeRequestNumber</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GitLabTarget.MergeRequestUri</property>
+    <min>1</min>
+    <max>8192</max>
+    <pattern>^https://[^\s]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.GitLabTarget.ProjectPath</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9._\-]*(/[A-Za-z0-9][A-Za-z0-9._\-]*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.IntegrationSummary.IntegrationArn</property>
     <min>1</min>
     <max>1011</max>
-    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+$</pattern>
+    <pattern>^arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.IntegrationSummary.IntegrationId</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z0-9]+$</pattern>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.IntegrationSummary.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.IntegrationSummary.Name</property>
@@ -1304,6 +1636,11 @@
     <min>1</min>
     <max>128</max>
     <pattern>^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.IssueBudget.MaxIssuesPerScan</property>
+    <min>0</min>
+    <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.IssuePatchDelivery.FailedCount</property>
@@ -1357,6 +1694,69 @@
     <pattern>^arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.ManagedPolicySummary.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-managed-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ManagedPolicySummary.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ManagedPolicySummary.ManagedBy</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9-]+(\.[a-z0-9-]+)*\.amazonaws\.com$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ManagedPolicySummary.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-zA-Z0-9][a-zA-Z0-9_.-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.MandatoryBaselineEvidence.BaselineArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-managed-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PackageDecisionSummary.CanonicalPurl</property>
+    <min>7</min>
+    <max>4096</max>
+    <pattern>^pkg:[a-z][a-z0-9-\.]+/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PackageDecisionSummary.DecisionId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PackageIdentity.Ecosystem</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PackageIdentity.Name</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PackageIdentity.Version</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PackageIdentity.VersionRange</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.PatchBody.Patch</property>
     <min>1</min>
     <max>5242880</max>
@@ -1378,6 +1778,71 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyExceptionEvidence.ExceptionArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy-exception/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyExceptionEvidence.PolicyArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:(supply-chain-policy|supply-chain-managed-policy)/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyExceptionSummary.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy-exception/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyExceptionSummary.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyExceptionSummary.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-zA-Z0-9][a-zA-Z0-9_.-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyExceptionSummary.PolicyArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:(supply-chain-policy|supply-chain-managed-policy)/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyRuleMatchEvidence.PolicyArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicyRuleMatchEvidence.RuleId</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicySummary.Arn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicySummary.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PolicySummary.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-zA-Z0-9][a-zA-Z0-9_.-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.PrevalidationSignal.Conclusion</property>
@@ -1431,6 +1896,11 @@
     <min>64</min>
     <max>64</max>
     <pattern>^[0-9a-f]{64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.Rule.RuleId</property>
+    <min>1</min>
+    <max>128</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.S3Configuration.Bucket</property>
@@ -1540,6 +2010,33 @@
     <max>8192</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.SupplyChainPolicy.Description</property>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.SupplyChainPolicy.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-zA-Z0-9][a-zA-Z0-9_.-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.SupplyChainPolicyException.Justification</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.SupplyChainPolicyException.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-zA-Z0-9][a-zA-Z0-9_.-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.SupplyChainPolicyException.PolicyArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:(supply-chain-policy|supply-chain-managed-policy)/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.UpdateS3Configuration.ExternalId</property>
     <min>2</min>
     <max>1224</max>
@@ -1567,9 +2064,25 @@
     <max>1024</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofCode.Command</property>
+    <min>1</min>
+    <max>131072</max>
+    <pattern>^[\s\S]*\S[\s\S]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofCode.WorkingDirectory</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.ValidationProofMaterial.Content</property>
     <min>1</min>
     <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofMaterial.Path</property>
+    <min>1</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.ValidationProofOutput.ConsoleOutput</property>
@@ -1577,8 +2090,58 @@
     <max>131072</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofResultMaterial.After</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofResultMaterial.Before</property>
+    <min>0</min>
+    <max>131072</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofResultMaterial.Path</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationProofSetting.TestBoundary</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^[\s\S]*\S[\s\S]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationSourceAnalysis.Diagram</property>
+    <min>1</min>
+    <max>16384</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.ValidationSourceAnalysis.Summary</property>
     <min>1</min>
     <max>16384</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationSourceReference.EndLine</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationSourceReference.Excerpt</property>
+    <min>1</min>
+    <max>16384</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationSourceReference.NodeId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z][A-Za-z0-9_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationSourceReference.Path</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ValidationSourceReference.StartLine</property>
+    <min>1</min>
   </property-value-rule>
 </property-value-rules>

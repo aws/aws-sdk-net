@@ -60,6 +60,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("gitlab", targetDepth, ref reader))
+                {
+                    var unmarshaller = GitLabTargetUnmarshaller.Instance;
+                    unmarshalledObject.Gitlab = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("s3", targetDepth, ref reader))
                 {
                     var unmarshaller = S3TargetUnmarshaller.Instance;

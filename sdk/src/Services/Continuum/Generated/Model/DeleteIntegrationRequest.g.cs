@@ -30,18 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Container for the parameters to the DeleteIntegration operation. Deletes an integration
-    /// and releases its name and account quota. Its retained CreateIntegration token receipt
-    /// can still replay the original result without recreating the integration. Shared provider
-    /// registrations are retained: deleting one integration does not remove provider access
-    /// used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh
-    /// OAuth authorization code and a new clientToken.
+    /// Container for the parameters to the DeleteIntegration operation. Deletes a Continuum
+    /// integration owned by the forwarded customer account.
     /// </summary>
     public partial class DeleteIntegrationRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property IntegrationId. The unique identifier of the integration
-        /// to delete.
+        /// Gets and sets the property IntegrationId. 
+        /// <para>
+        /// The unique identifier of the integration to delete.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IntegrationId { get; set; }

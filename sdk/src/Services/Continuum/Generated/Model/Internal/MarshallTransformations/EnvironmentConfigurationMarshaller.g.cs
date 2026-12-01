@@ -45,6 +45,23 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetFocusMode())
+            {
+                context.Writer.WritePropertyName("focusMode");
+                context.Writer.WriteStringValue(requestObject.FocusMode);
+            }
+
+            if (requestObject.IsSetIssueBudget())
+            {
+                context.Writer.WritePropertyName("issueBudget");
+                context.Writer.WriteStartObject();
+
+                var marshaller = IssueBudgetMarshaller.Instance;
+                marshaller.Marshall(requestObject.IssueBudget, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetNetwork())
             {
                 context.Writer.WritePropertyName("network");

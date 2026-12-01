@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The request would exceed a service quota. Review your quota and request an increase
-    /// if needed.
+    /// The request would exceed a service quota. Request a quota increase or reduce your
+    /// usage, then try again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]
@@ -74,7 +74,10 @@ namespace Amazon.Continuum.Model
         public ServiceQuotaExceededException(string message, Amazon.Runtime.ErrorType errorType, string errorCode, string requestId, HttpStatusCode statusCode) : base(message, errorType, errorCode, requestId, statusCode) { }
 
         /// <summary>
-        /// Gets and sets the property QuotaCode. The quota code for the exceeded limit.
+        /// Gets and sets the property QuotaCode. 
+        /// <para>
+        /// Code identifying the quota that would be exceeded.
+        /// </para>
         /// </summary>
         public string QuotaCode { get; set; }
 
@@ -84,7 +87,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetQuotaCode() => this.QuotaCode != null;
 
         /// <summary>
-        /// Gets and sets the property ServiceCode. The service code for the exceeded limit.
+        /// Gets and sets the property ServiceCode. 
+        /// <para>
+        /// Code identifying the service that owns the quota.
+        /// </para>
         /// </summary>
         public string ServiceCode { get; set; }
 

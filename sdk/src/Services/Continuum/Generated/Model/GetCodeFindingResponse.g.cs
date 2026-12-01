@@ -312,6 +312,18 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMitreTechniques() => this.MitreTechniques != null && (this.MitreTechniques.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property NotPursuedReason. May be present when status is NOT_PURSUED:
+        /// why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are
+        /// returned when not pursued, so in practice FOCUS_MODE.
+        /// </summary>
+        public NotPursuedReason NotPursuedReason { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NotPursuedReason property is set.
+        /// </summary>
+        internal bool IsSetNotPursuedReason() => this.NotPursuedReason != null;
+
+        /// <summary>
         /// Gets and sets the property OcsfClass. The OCSF class the document declared. Determines
         /// whether `posture` is populated.
         /// </summary>
