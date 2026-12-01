@@ -97,6 +97,23 @@ namespace Amazon.Athena.Model
         internal bool IsSetEngineConfiguration() => this.EngineConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property EngineVersion. 
+        /// <para>
+        /// The engine version to run this query on, overriding the engine version of the workgroup
+        /// for this query only. Possible values are determined by the output of <c>ListEngineVersions</c>.
+        /// <c>AUTO</c> is not supported. If not specified, the query runs on the engine version
+        /// of the workgroup.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 128)]
+        public string EngineVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EngineVersion property is set.
+        /// </summary>
+        internal bool IsSetEngineVersion() => this.EngineVersion != null;
+
+        /// <summary>
         /// Gets and sets the property ExecutionParameters. 
         /// <para>
         /// A list of values for the parameters in a query. The values are applied sequentially

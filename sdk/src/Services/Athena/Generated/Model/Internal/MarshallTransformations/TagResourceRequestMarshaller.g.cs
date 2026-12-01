@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(TagResourceRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.TagResource";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
             request.HttpMethod = "POST";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetResourceARN())
+            {
+                throw new AmazonAthenaException("Request object does not have required field ResourceARN set");
+            }
+            request.AddPathResource("{ResourceARN}", StringUtils.FromString(publicRequest.ResourceARN));
+
+            request.ResourcePath = "/tags/{ResourceARN}";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -70,11 +74,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
-            if (publicRequest.IsSetResourceARN())
-            {
-                context.Writer.WritePropertyName("ResourceARN");
-                context.Writer.WriteStringValue(publicRequest.ResourceARN);
-            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("Tags");

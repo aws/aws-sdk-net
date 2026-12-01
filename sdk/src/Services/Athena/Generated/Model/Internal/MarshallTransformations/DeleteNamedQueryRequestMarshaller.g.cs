@@ -54,38 +54,16 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(DeleteNamedQueryRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.DeleteNamedQuery";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "DELETE";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
-            if (publicRequest.IsSetNamedQueryId())
+            if (!publicRequest.IsSetNamedQueryId())
             {
-                context.Writer.WritePropertyName("NamedQueryId");
-                context.Writer.WriteStringValue(publicRequest.NamedQueryId);
+                throw new AmazonAthenaException("Request object does not have required field NamedQueryId set");
             }
-            else
-            {
-                context.Writer.WritePropertyName("NamedQueryId");
-                context.Writer.WriteStringValue(Guid.NewGuid().ToString());
-            }
+            request.AddPathResource("{NamedQueryId}", StringUtils.FromString(publicRequest.NamedQueryId));
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            request.ResourcePath = "/named-queries/{NamedQueryId}";
 
             return request;
         }

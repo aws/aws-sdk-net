@@ -54,38 +54,23 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(DeleteWorkGroupRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.DeleteWorkGroup";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "DELETE";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
             if (publicRequest.IsSetRecursiveDeleteOption())
             {
-                context.Writer.WritePropertyName("RecursiveDeleteOption");
-                context.Writer.WriteBooleanValue(publicRequest.RecursiveDeleteOption.Value);
-            }
-            if (publicRequest.IsSetWorkGroup())
-            {
-                context.Writer.WritePropertyName("WorkGroup");
-                context.Writer.WriteStringValue(publicRequest.WorkGroup);
+                request.Parameters.Add("RecursiveDeleteOption", StringUtils.FromBool(publicRequest.RecursiveDeleteOption.Value));
             }
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            if (!publicRequest.IsSetWorkGroup())
+            {
+                throw new AmazonAthenaException("Request object does not have required field WorkGroup set");
+            }
+            request.AddPathResource("{WorkGroup}", StringUtils.FromString(publicRequest.WorkGroup));
+
+            request.ResourcePath = "/workgroups/{WorkGroup}";
+
+            request.UseQueryString = true;
 
             return request;
         }

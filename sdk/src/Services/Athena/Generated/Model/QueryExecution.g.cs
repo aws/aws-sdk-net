@@ -35,6 +35,48 @@ namespace Amazon.Athena.Model
     public partial class QueryExecution
     {
         /// <summary>
+        /// Gets and sets the property CompatibilityContext. 
+        /// <para>
+        /// For a query that ran on DuckDB as part of a compatibility validation, identifies the
+        /// original query that it was translated from.
+        /// </para>
+        /// </summary>
+        public CompatibilityContext CompatibilityContext { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CompatibilityContext property is set.
+        /// </summary>
+        internal bool IsSetCompatibilityContext() => this.CompatibilityContext != null;
+
+        /// <summary>
+        /// Gets and sets the property CompatibilityResult. 
+        /// <para>
+        /// The result of translating this query to DuckDB, and of validating the translated query,
+        /// if performed. Returned only for queries in the <c>SUCCEEDED</c> state.
+        /// </para>
+        /// </summary>
+        public CompatibilityResult CompatibilityResult { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CompatibilityResult property is set.
+        /// </summary>
+        internal bool IsSetCompatibilityResult() => this.CompatibilityResult != null;
+
+        /// <summary>
+        /// Gets and sets the property EngineConfiguration. 
+        /// <para>
+        /// The effective engine configuration that was applied to the query, such as the minimum
+        /// and maximum number of DPUs used when the query runs in a capacity reservation.
+        /// </para>
+        /// </summary>
+        public EngineConfiguration EngineConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EngineConfiguration property is set.
+        /// </summary>
+        internal bool IsSetEngineConfiguration() => this.EngineConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property EngineVersion. 
         /// <para>
         /// The engine version that executed the query.

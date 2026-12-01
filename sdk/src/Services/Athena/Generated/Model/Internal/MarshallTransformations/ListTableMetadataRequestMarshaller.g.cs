@@ -54,68 +54,49 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(ListTableMetadataRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.ListTableMetadata";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "GET";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
             if (publicRequest.IsSetAttributesToGet())
             {
-                context.Writer.WritePropertyName("AttributesToGet");
-                context.Writer.WriteStartArray();
-                foreach (var publicRequestAttributesToGetListValue in publicRequest.AttributesToGet)
-                {
-                    context.Writer.WriteStringValue(publicRequestAttributesToGetListValue);
-                }
-                context.Writer.WriteEndArray();
-            }
-            if (publicRequest.IsSetCatalogName())
-            {
-                context.Writer.WritePropertyName("CatalogName");
-                context.Writer.WriteStringValue(publicRequest.CatalogName);
-            }
-            if (publicRequest.IsSetDatabaseName())
-            {
-                context.Writer.WritePropertyName("DatabaseName");
-                context.Writer.WriteStringValue(publicRequest.DatabaseName);
-            }
-            if (publicRequest.IsSetExpression())
-            {
-                context.Writer.WritePropertyName("Expression");
-                context.Writer.WriteStringValue(publicRequest.Expression);
-            }
-            if (publicRequest.IsSetMaxResults())
-            {
-                context.Writer.WritePropertyName("MaxResults");
-                context.Writer.WriteNumberValue(publicRequest.MaxResults.Value);
-            }
-            if (publicRequest.IsSetNextToken())
-            {
-                context.Writer.WritePropertyName("NextToken");
-                context.Writer.WriteStringValue(publicRequest.NextToken);
-            }
-            if (publicRequest.IsSetWorkGroup())
-            {
-                context.Writer.WritePropertyName("WorkGroup");
-                context.Writer.WriteStringValue(publicRequest.WorkGroup);
+                request.ParameterCollection.Add("AttributesToGet", publicRequest.AttributesToGet);
             }
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            if (publicRequest.IsSetExpression())
+            {
+                request.Parameters.Add("Expression", StringUtils.FromString(publicRequest.Expression));
+            }
+
+            if (publicRequest.IsSetMaxResults())
+            {
+                request.Parameters.Add("MaxResults", StringUtils.FromInt(publicRequest.MaxResults.Value));
+            }
+
+            if (publicRequest.IsSetNextToken())
+            {
+                request.Parameters.Add("NextToken", StringUtils.FromString(publicRequest.NextToken));
+            }
+
+            if (publicRequest.IsSetWorkGroup())
+            {
+                request.Parameters.Add("WorkGroup", StringUtils.FromString(publicRequest.WorkGroup));
+            }
+
+            if (!publicRequest.IsSetCatalogName())
+            {
+                throw new AmazonAthenaException("Request object does not have required field CatalogName set");
+            }
+            request.AddPathResource("{CatalogName}", StringUtils.FromString(publicRequest.CatalogName));
+
+            if (!publicRequest.IsSetDatabaseName())
+            {
+                throw new AmazonAthenaException("Request object does not have required field DatabaseName set");
+            }
+            request.AddPathResource("{DatabaseName}", StringUtils.FromString(publicRequest.DatabaseName));
+
+            request.ResourcePath = "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables";
+
+            request.UseQueryString = true;
 
             return request;
         }

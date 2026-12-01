@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(StartCalculationExecutionRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.StartCalculationExecution";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
             request.HttpMethod = "POST";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetSessionId())
+            {
+                throw new AmazonAthenaException("Request object does not have required field SessionId set");
+            }
+            request.AddPathResource("{SessionId}", StringUtils.FromString(publicRequest.SessionId));
+
+            request.ResourcePath = "/sessions/{SessionId}/calculations";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -94,11 +98,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("Description");
                 context.Writer.WriteStringValue(publicRequest.Description);
-            }
-            if (publicRequest.IsSetSessionId())
-            {
-                context.Writer.WritePropertyName("SessionId");
-                context.Writer.WriteStringValue(publicRequest.SessionId);
             }
 
             writer.WriteEndObject();

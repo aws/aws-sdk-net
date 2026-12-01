@@ -54,48 +54,33 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(ListSessionsRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.ListSessions";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "GET";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
             if (publicRequest.IsSetMaxResults())
             {
-                context.Writer.WritePropertyName("MaxResults");
-                context.Writer.WriteNumberValue(publicRequest.MaxResults.Value);
-            }
-            if (publicRequest.IsSetNextToken())
-            {
-                context.Writer.WritePropertyName("NextToken");
-                context.Writer.WriteStringValue(publicRequest.NextToken);
-            }
-            if (publicRequest.IsSetStateFilter())
-            {
-                context.Writer.WritePropertyName("StateFilter");
-                context.Writer.WriteStringValue(publicRequest.StateFilter);
-            }
-            if (publicRequest.IsSetWorkGroup())
-            {
-                context.Writer.WritePropertyName("WorkGroup");
-                context.Writer.WriteStringValue(publicRequest.WorkGroup);
+                request.Parameters.Add("MaxResults", StringUtils.FromInt(publicRequest.MaxResults.Value));
             }
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            if (publicRequest.IsSetNextToken())
+            {
+                request.Parameters.Add("NextToken", StringUtils.FromString(publicRequest.NextToken));
+            }
+
+            if (publicRequest.IsSetStateFilter())
+            {
+                request.Parameters.Add("StateFilter", StringUtils.FromString(publicRequest.StateFilter));
+            }
+
+            if (!publicRequest.IsSetWorkGroup())
+            {
+                throw new AmazonAthenaException("Request object does not have required field WorkGroup set");
+            }
+            request.AddPathResource("{WorkGroup}", StringUtils.FromString(publicRequest.WorkGroup));
+
+            request.ResourcePath = "/workgroups/{WorkGroup}/sessions";
+
+            request.UseQueryString = true;
 
             return request;
         }

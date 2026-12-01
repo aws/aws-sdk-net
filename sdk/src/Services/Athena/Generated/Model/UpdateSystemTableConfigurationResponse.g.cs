@@ -50,8 +50,8 @@ namespace Amazon.Athena.Model
         /// <summary>
         /// Gets and sets the property KmsKeyArn. 
         /// <para>
-        /// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used
-        /// for encrypting the system table data.
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting
+        /// the system table data.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 20, Max = 2048)]

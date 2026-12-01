@@ -54,33 +54,16 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(DeleteNotebookRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.DeleteNotebook";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "DELETE";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
-            if (publicRequest.IsSetNotebookId())
+            if (!publicRequest.IsSetNotebookId())
             {
-                context.Writer.WritePropertyName("NotebookId");
-                context.Writer.WriteStringValue(publicRequest.NotebookId);
+                throw new AmazonAthenaException("Request object does not have required field NotebookId set");
             }
+            request.AddPathResource("{NotebookId}", StringUtils.FromString(publicRequest.NotebookId));
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            request.ResourcePath = "/notebooks/{NotebookId}";
 
             return request;
         }
