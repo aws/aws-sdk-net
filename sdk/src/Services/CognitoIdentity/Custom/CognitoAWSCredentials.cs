@@ -420,7 +420,7 @@ namespace Amazon.CognitoIdentity
         {
             if ((_identityState.LoginSpecified) &&
                     ((e is NotAuthorizedException && e.Message.StartsWith("Access to Identity", StringComparison.OrdinalIgnoreCase)) ||
-                      e is ResourceNotFoundException)
+                      e is Amazon.CognitoIdentity.Model.ResourceNotFoundException)
                )
             {
                 this.identityId = null;
