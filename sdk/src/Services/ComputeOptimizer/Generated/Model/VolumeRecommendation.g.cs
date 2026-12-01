@@ -99,8 +99,10 @@ namespace Amazon.ComputeOptimizer.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <b> <c>NotOptimized</c> </b>—A volume is considered not optimized when Compute Optimizer
-        /// identifies a recommendation that can provide better performance for your workload.
+        ///  <c>NotOptimized</c> - A volume is considered not optimized when Compute Optimizer
+        /// identifies a recommendation that can provide better performance or cost for your workload.
+        /// If the top recommendation for a volume is <c>gp3a</c> or <c>io2a</c>, the finding
+        /// is <c>NotOptimized</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>

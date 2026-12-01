@@ -106,6 +106,15 @@ namespace Amazon.ComputeOptimizer.Model
         /// <para>
         /// Unit: None
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>VolumeConsumedBytes</c> - The peak bytes consumed on the volume in a specified
+        /// period of time.
+        /// </para>
+        ///  
+        /// <para>
+        /// Unit: Bytes
+        /// </para>
         ///  </li> </ul>
         /// </summary>
         public EBSMetricName Name { get; set; }
