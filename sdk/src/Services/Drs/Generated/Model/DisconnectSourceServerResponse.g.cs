@@ -101,6 +101,19 @@ namespace Amazon.Drs.Model
         internal bool IsSetLifeCycle() => this.LifeCycle != null;
 
         /// <summary>
+        /// Gets and sets the property MultiAzEnabledType. 
+        /// <para>
+        /// Specifies whether Multi-AZ is enabled for the source server.
+        /// </para>
+        /// </summary>
+        public MultiAzEnabledType MultiAzEnabledType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAzEnabledType property is set.
+        /// </summary>
+        internal bool IsSetMultiAzEnabledType() => this.MultiAzEnabledType != null;
+
+        /// <summary>
         /// Gets and sets the property RecoveryInstanceId. 
         /// <para>
         /// The ID of the Recovery Instance associated with this Source Server.
