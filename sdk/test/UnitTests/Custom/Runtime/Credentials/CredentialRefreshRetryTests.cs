@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -213,7 +213,7 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [DataRow(false)]
         [DataRow(true)]
-        public async Task RefreshBackoffActive_RetrySentWithSameCachedCredentials(bool useAsync)
+        public async Task RefreshBackoffActive_RejectionNotRetried(bool useAsync)
         {
             var clock = new TestClock();
             var creds = new RetryTestCredentials(clock);
@@ -227,14 +227,45 @@ namespace AWSSDK.UnitTests
             var sourceCalls = creds.SourceCallCount;
 
             var scenario = BuildScenario(creds, attempt => Rejection("ExpiredToken"));
+            var before = scenario.Capacity.AvailableCapacity;
             var thrown = await InvokeAsync(scenario, useAsync);
 
-            Assert.AreEqual(MaxRetries + 1, scenario.Transport.Attempts, "the rejected request is still retried");
-            CollectionAssert.AreEqual(Enumerable.Repeat("AKIA_RETRY_1", MaxRetries + 1).ToList(), scenario.Transport.SentAccessKeys,
-                "while the refresh backoff is active every retry is signed with the same cached credentials");
+            // The backoff means the credentials cannot be refreshed, so a retry would be signed with the same
+            // credentials the service just rejected and is certain to fail. It is not attempted.
+            Assert.AreEqual(1, scenario.Transport.Attempts,
+                "a rejection is not retried while the credentials cannot be refreshed");
+            CollectionAssert.AreEqual(new[] { "AKIA_RETRY_1" }, scenario.Transport.SentAccessKeys);
             Assert.AreEqual(sourceCalls, creds.SourceCallCount, "invalidation must not bypass the refresh backoff");
-            Assert.AreSame(scenario.Transport.LastThrown, thrown);
+            Assert.AreSame(scenario.Transport.LastThrown, thrown, "the caller sees the service exception unchanged");
+
+            // The endpoint's retry quota is shared with every other operation on it, and a futile retry would take
+            // tokens that nothing returns, because nothing succeeds.
+            Assert.AreEqual(before, scenario.Capacity.AvailableCapacity,
+                "retries that cannot succeed must not consume the endpoint's retry quota");
         }
+
+        /// <summary>
+        /// Control for the test above: with no refresh backoff in effect, the rejection is retried as before, with
+        /// credentials resolved again, and those retries consume retry quota like any other retryable error.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task NoRefreshBackoff_RejectionStillRetriedAndStillConsumesQuota(bool useAsync)
+        {
+            var creds = new RetryTestCredentials(new TestClock());
+            var scenario = BuildScenario(creds, attempt => Rejection("ExpiredToken"));
+            var before = scenario.Capacity.AvailableCapacity;
+
+            await InvokeAsync(scenario, useAsync);
+
+            Assert.AreEqual(MaxRetries + 1, scenario.Transport.Attempts);
+            CollectionAssert.AreEqual(new[] { "AKIA_RETRY_1", "AKIA_RETRY_2", "AKIA_RETRY_3" }, scenario.Transport.SentAccessKeys,
+                "each retry is signed with credentials resolved again");
+            Assert.IsTrue(scenario.Capacity.AvailableCapacity < before,
+                "retries that can succeed consume retry quota, as they did before");
+        }
+
 
         [TestMethod]
         [DataRow(false)]

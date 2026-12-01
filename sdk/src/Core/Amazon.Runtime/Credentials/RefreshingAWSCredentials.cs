@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -287,6 +287,22 @@ namespace Amazon.Runtime
         // the refresh closes its scope when the source call ends, and such work sees false from then on. The background
         // refresh of a provider that the call reaches opens its own scope.
         private static readonly AsyncLocal<BackgroundRefreshScope> _backgroundRefreshScope = new AsyncLocal<BackgroundRefreshScope>();
+
+        // Advances every time the cached credentials are reset from OUTSIDE a fetch of this provider: an application
+        // calling ClearCredentials, including through CognitoAWSCredentials.Clear or RemoveLogin. A generation rather
+        // than a flag, because a flag has to be cleared by somebody: clearing it when a fetch starts races a reset
+        // arriving in that window, and clearing it when a fetch ends collapses two overlapping resets into one. A
+        // fetch records the value it started with and compares it when it finishes, so nothing has to be cleared.
+        // currentState's object identity already serves this purpose for the cached credentials themselves (see
+        // CachedStateSurvivedTheBackgroundRefresh); this exists for state a provider keeps outside currentState,
+        // which has no such token. Accessed through Interlocked and Volatile.
+        private int _resetGeneration;
+
+        // The reset generation a fetch of THIS provider started from, while that fetch runs in this execution flow;
+        // null outside a fetch. Scoped to the flow, which is what distinguishes a reset arriving from another thread
+        // (outside the fetch) from a clear the fetch makes itself (CognitoAWSCredentials clears when the identity
+        // changes). See GenerateNewCredentialsInFetchScope and WasResetDuringFetch.
+        private readonly AsyncLocal<int?> _fetchResetGeneration = new AsyncLocal<int?>();
 
         // Access key IDs that Invalidate() recorded as rejected by a service (invalidated_access_key_ids in the
         // credential refresh specification). A refresh that returns one of them did not produce new credentials --
@@ -742,7 +758,7 @@ namespace Amazon.Runtime
             var clearCount = Volatile.Read(ref _clearCount);
             try
             {
-                var newState = GenerateNewCredentials();
+                var newState = GenerateNewCredentialsInFetchScope();
                 if (TryPublishExpiredInitialCredentials(newState))
                     return newState.Credentials;
                 ValidateGeneratedCredentials(newState);
@@ -780,7 +796,7 @@ namespace Amazon.Runtime
             var clearCount = Volatile.Read(ref _clearCount);
             try
             {
-                var newState = await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
                 if (TryPublishExpiredInitialCredentials(newState))
                     return newState.Credentials;
                 ValidateGeneratedCredentials(newState);
@@ -848,7 +864,7 @@ namespace Amazon.Runtime
             var clearCount = Volatile.Read(ref _clearCount);
             try
             {
-                var newState = GenerateNewCredentials();
+                var newState = GenerateNewCredentialsInFetchScope();
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
@@ -895,7 +911,7 @@ namespace Amazon.Runtime
             var clearCount = Volatile.Read(ref _clearCount);
             try
             {
-                var newState = await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
@@ -939,7 +955,7 @@ namespace Amazon.Runtime
             var clearCount = Volatile.Read(ref _clearCount);
             try
             {
-                var newState = GenerateNewCredentials();
+                var newState = GenerateNewCredentialsInFetchScope();
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
@@ -977,7 +993,7 @@ namespace Amazon.Runtime
             var clearCount = Volatile.Read(ref _clearCount);
             try
             {
-                var newState = await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 PublishRefreshSuccess(newState);
@@ -1160,6 +1176,8 @@ namespace Amazon.Runtime
                     var newState = await GenerateNewCredentialsInBackgroundAsync().ConfigureAwait(false);
                     ThrowIfRefreshReturnedRejectedCredentials(newState);
                     ValidateGeneratedCredentials(newState);
+                    if (!CachedStateSurvivedTheBackgroundRefresh(state))
+                        return;
                     PublishRefreshSuccess(newState);
                 }
                 catch (Exception e) when (FindRefreshDeferral(e) != null)
@@ -1220,6 +1238,43 @@ namespace Amazon.Runtime
         }
 
         /// <summary>
+        /// True when the cached credentials a background refresh started from are still the cached credentials, so
+        /// its result may be published. The background refresh rechecks the cache before it calls the credential
+        /// source, not after, and the source call is the longest part of it: the whole call runs while the refresh
+        /// lock is held, but <see cref="ClearCredentials"/> and a subclass that assigns
+        /// <see cref="currentState"/> write the field without that lock.
+        /// <para />
+        /// The case this exists for is an application discarding the cached credentials during the call --
+        /// <see cref="ClearCredentials"/>, or Cognito's <c>Clear</c> or <c>RemoveLogin</c> logging the user out.
+        /// Publishing afterwards would serve the credentials of the identity the application just discarded, and for
+        /// Cognito would re-cache that identity's ID as well. The result is dropped instead, and the next request for
+        /// credentials fetches again. A refresh that published newer credentials while this one was running is the
+        /// same situation: this result is the older of the two, so it must not overwrite it.
+        /// <para />
+        /// Only for providers that opt in to the refresh lifecycle. The others keep the background refresh of
+        /// earlier versions of the SDK, which published its result whatever happened to the cache meanwhile.
+        /// </summary>
+        private bool CachedStateSurvivedTheBackgroundRefresh(CredentialsRefreshState state)
+        {
+            if (!UsesManagedRefreshLifecycle || ReferenceEquals(currentState, state))
+                return true;
+
+            _logger.InfoFormat(
+                "The cached credentials were cleared or replaced while the background refresh was contacting the " +
+                "credential source, so its result was discarded. The next request for credentials will refresh them.");
+            return false;
+        }
+
+        /// <summary>
+        /// True while a recoverable refresh failure has this provider in refresh backoff, so no refresh will be
+        /// attempted and resolving credentials again returns the same cached credentials. Read by the request
+        /// pipeline, which must not retry a request the service rejected while that is true: the retry would be
+        /// signed with the same rejected credentials and is certain to fail, while still consuming the endpoint's
+        /// retry quota. Self-healing, like the gate it reads: once the backoff elapses this returns false.
+        /// </summary>
+        internal bool IsRefreshBackoffActive => UsesManagedRefreshLifecycle && IsRefreshRateLimited();
+
+        /// <summary>
         /// True while <see cref="GenerateNewCredentialsAsync"/> runs as the background refresh of any provider, and in
         /// every call it makes, including calls to other providers that it uses as its credential source, such as the
         /// source credentials of <see cref="AssumeRoleAWSCredentials"/>; false on every other path, including a refresh
@@ -1242,11 +1297,70 @@ namespace Amazon.Runtime
             _backgroundRefreshScope.Value = scope;
             try
             {
-                return await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                return await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
             }
             finally
             {
                 scope.Active = false;
+            }
+        }
+
+        /// <summary>
+        /// Calls the credential source with the reset generation this call started from recorded for its flow, so
+        /// that a reset arriving from outside the call can be told from one the call makes itself. See
+        /// <see cref="WasResetDuringFetch"/>. Every path that calls the source goes through this or its
+        /// asynchronous twin.
+        /// </summary>
+        private CredentialsRefreshState GenerateNewCredentialsInFetchScope()
+        {
+            var enclosing = _fetchResetGeneration.Value;
+            _fetchResetGeneration.Value = Volatile.Read(ref _resetGeneration);
+            try
+            {
+                return GenerateNewCredentials();
+            }
+            finally
+            {
+                _fetchResetGeneration.Value = enclosing;
+            }
+        }
+
+        /// <inheritdoc cref="GenerateNewCredentialsInFetchScope"/>
+        private async Task<CredentialsRefreshState> GenerateNewCredentialsInFetchScopeAsync()
+        {
+            // Set inside this async method, so the value flows into the awaited source call and not back to the
+            // method's caller. Restoring the enclosing value keeps a nested fetch -- a provider that resolves
+            // another provider as its credential source -- from losing its own.
+            var enclosing = _fetchResetGeneration.Value;
+            _fetchResetGeneration.Value = Volatile.Read(ref _resetGeneration);
+            try
+            {
+                return await GenerateNewCredentialsAsync().ConfigureAwait(false);
+            }
+            finally
+            {
+                _fetchResetGeneration.Value = enclosing;
+            }
+        }
+
+        /// <summary>
+        /// True when the cached credentials were reset from outside this fetch while it was running: an application
+        /// calling <see cref="ClearCredentials"/>, including through <c>CognitoAWSCredentials.Clear</c> or
+        /// <c>RemoveLogin</c> logging a user out. A provider whose fetch resolves state of its own that lives
+        /// outside <see cref="currentState"/> -- Cognito's identity ID and its identity cache -- <b>must</b> check
+        /// this before writing that state back, because the fetch resolved it for a session the application has
+        /// since discarded. Writing it back would restore the discarded session, and the logout would not take
+        /// effect.
+        /// <para />
+        /// False outside a fetch, and false for a clear the fetch itself performs, so a provider that clears the
+        /// cache from inside its own fetch when its identity changes still applies its own write-backs.
+        /// </summary>
+        protected bool WasResetDuringFetch
+        {
+            get
+            {
+                var startedAt = _fetchResetGeneration.Value;
+                return startedAt.HasValue && startedAt.Value != Volatile.Read(ref _resetGeneration);
             }
         }
 
@@ -2082,6 +2196,13 @@ namespace Amazon.Runtime
             // Counted before anything is cleared: a refresh attempt that fails after this point either sees the new
             // count and records nothing, or recorded its failure before the fields below are cleared.
             Interlocked.Increment(ref _clearCount);
+            // The reset generation advances only for a reset from outside a fetch of this provider. A provider that
+            // clears the cache from inside its own fetch, as CognitoAWSCredentials does when the identity changes,
+            // is not discarding the session the fetch is for, so its own write-backs must still apply.
+            if (_fetchResetGeneration.Value == null)
+            {
+                Interlocked.Increment(ref _resetGeneration);
+            }
             currentState = null;
             Volatile.Write(ref _cachedError, null);
             Volatile.Write(ref _lastRefreshFailedNonRecoverably, false);
@@ -2134,7 +2255,7 @@ namespace Amazon.Runtime
                 if (tempState != null && !tempState.IsExpiredWithin(minimumLifetime))
                     return tempState.Credentials;
 
-                var newState = GenerateNewCredentials();
+                var newState = GenerateNewCredentialsInFetchScope();
                 ValidateGeneratedCredentials(newState);
                 LogCredentialsBelowMinimumLifetime(newState, minimumLifetime);
 
@@ -2186,7 +2307,7 @@ namespace Amazon.Runtime
                 if (tempState != null && !tempState.IsExpiredWithin(minimumLifetime))
                     return tempState.Credentials;
 
-                var newState = await GenerateNewCredentialsAsync().ConfigureAwait(false);
+                var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
                 ValidateGeneratedCredentials(newState);
                 LogCredentialsBelowMinimumLifetime(newState, minimumLifetime);
 

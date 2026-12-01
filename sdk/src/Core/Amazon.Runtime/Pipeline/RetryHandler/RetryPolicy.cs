@@ -537,11 +537,23 @@ namespace Amazon.Runtime
         /// invalidation. <see cref="RetryHandler"/> has already invalidated the credentials that signed the request,
         /// so the request is marked unsigned and the retry resolves credentials again, obtaining the refreshed ones.
         /// These retries consume retry quota and count toward the maximum attempts like other retryable errors.
+        /// <para />
+        /// Not retryable while the credential provider is in refresh backoff. The backoff means no refresh will be
+        /// attempted, so resolving credentials again returns the same ones the service just rejected and every retry
+        /// is certain to fail. Each would still take retry tokens from the quota shared by every operation on the
+        /// endpoint, and none is returned because none succeeds, so retries of genuine transient errors there would
+        /// be refused long after the credential source recovered. The rejection is surfaced to the caller instead.
         /// </summary>
         private static bool IsRetryableInvalidCredentialError(IExecutionContext executionContext, Exception exception)
         {
             if (!CredentialsInvalidation.IsInvalidCredentialError(executionContext, exception))
                 return false;
+
+            if (executionContext.RequestContext.Identity is RefreshingAWSCredentials credentials
+                && credentials.IsRefreshBackoffActive)
+            {
+                return false;
+            }
 
             executionContext.RequestContext.IsSigned = false;
             return true;

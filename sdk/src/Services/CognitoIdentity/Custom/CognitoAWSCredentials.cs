@@ -55,6 +55,14 @@ namespace Amazon.CognitoIdentity
         // Updates IdentityId to new value and fires IdentityChangedEvent
         private void UpdateIdentity(string newIdentityId)
         {
+            // The identity this resolution was for has been discarded while it was running: Clear() or
+            // RemoveLogin() logged the user out, on another thread, after the request was sent. Writing the identity
+            // back here would restore it and its cache entry, so the logged-out identity would be used for the next
+            // resolution and the logout would never take effect. The resolved credentials are discarded with it;
+            // the caching provider drops them because the cache no longer holds the state the refresh began from.
+            if (WasResetDuringFetch)
+                return;
+
             // No-op if new IdentityId is same as old
             if (string.Equals(identityId, newIdentityId, StringComparison.Ordinal))
                 return;
@@ -327,7 +335,9 @@ namespace Amazon.CognitoIdentity
                 {
                     _identityState = RefreshIdentity();
 
-                    if (!string.IsNullOrEmpty(_identityState.LoginProvider))
+                    // Not when the user was logged out while this ran: see UpdateIdentity. Restoring the
+                    // login would leave the discarded session's token in Logins for the next resolution.
+                    if (!string.IsNullOrEmpty(_identityState.LoginProvider) && !WasResetDuringFetch)
                     {
                         Logins[_identityState.LoginProvider] = _identityState.LoginToken;
                     }
@@ -384,7 +394,9 @@ namespace Amazon.CognitoIdentity
             if (!IsIdentitySet || options == RefreshIdentityOptions.Refresh)
             {
                 _identityState = await RefreshIdentityAsync().ConfigureAwait(false);
-                if (!string.IsNullOrEmpty(_identityState.LoginProvider))
+                // Not when the user was logged out while this ran: see UpdateIdentity. Restoring the
+                // login would leave the discarded session's token in Logins for the next resolution.
+                if (!string.IsNullOrEmpty(_identityState.LoginProvider) && !WasResetDuringFetch)
                 {
                     Logins[_identityState.LoginProvider] = _identityState.LoginToken;
                 }
