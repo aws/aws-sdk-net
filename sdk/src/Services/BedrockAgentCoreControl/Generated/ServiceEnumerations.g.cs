@@ -369,6 +369,52 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type AgentRuntimeQuarantineStatus.
+    /// </summary>
+    public class AgentRuntimeQuarantineStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant QUARANTINED for AgentRuntimeQuarantineStatus
+        /// </summary>
+        public static readonly AgentRuntimeQuarantineStatus QUARANTINED = new AgentRuntimeQuarantineStatus("QUARANTINED");
+
+        /// <summary>
+        /// Constant QUARANTINING for AgentRuntimeQuarantineStatus
+        /// </summary>
+        public static readonly AgentRuntimeQuarantineStatus QUARANTINING = new AgentRuntimeQuarantineStatus("QUARANTINING");
+
+        /// <summary>
+        /// Constant UNQUARANTINING for AgentRuntimeQuarantineStatus
+        /// </summary>
+        public static readonly AgentRuntimeQuarantineStatus UNQUARANTINING = new AgentRuntimeQuarantineStatus("UNQUARANTINING");
+
+        /// <summary>
+        /// Constructs a custom AgentRuntimeQuarantineStatus for a value not among the defined constants.
+        /// </summary>
+        public AgentRuntimeQuarantineStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgentRuntimeQuarantineStatus FindValue(string value)
+        {
+            return FindValue<AgentRuntimeQuarantineStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgentRuntimeQuarantineStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AgentRuntimeStatus.
     /// </summary>
     public class AgentRuntimeStatus : ConstantClass
@@ -1561,6 +1607,11 @@ namespace Amazon.BedrockAgentCoreControl
         /// Constant JWT_PASSTHROUGH for CredentialProviderType
         /// </summary>
         public static readonly CredentialProviderType JWT_PASSTHROUGH = new CredentialProviderType("JWT_PASSTHROUGH");
+
+        /// <summary>
+        /// Constant JWT_SVID for CredentialProviderType
+        /// </summary>
+        public static readonly CredentialProviderType JWT_SVID = new CredentialProviderType("JWT_SVID");
 
         /// <summary>
         /// Constant OAUTH for CredentialProviderType
@@ -4812,6 +4863,72 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type PolicyInformationProviderParameterTypeName.
+    /// </summary>
+    public class PolicyInformationProviderParameterTypeName : ConstantClass
+    {
+        /// <summary>
+        /// Constant Bool for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName Bool = new PolicyInformationProviderParameterTypeName("bool");
+
+        /// <summary>
+        /// Constant Decimal for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName Decimal = new PolicyInformationProviderParameterTypeName("decimal");
+
+        /// <summary>
+        /// Constant Integer for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName Integer = new PolicyInformationProviderParameterTypeName("integer");
+
+        /// <summary>
+        /// Constant Long for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName Long = new PolicyInformationProviderParameterTypeName("long");
+
+        /// <summary>
+        /// Constant Record for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName Record = new PolicyInformationProviderParameterTypeName("record");
+
+        /// <summary>
+        /// Constant Set for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName Set = new PolicyInformationProviderParameterTypeName("set");
+
+        /// <summary>
+        /// Constant String for PolicyInformationProviderParameterTypeName
+        /// </summary>
+        public static readonly PolicyInformationProviderParameterTypeName String = new PolicyInformationProviderParameterTypeName("string");
+
+        /// <summary>
+        /// Constructs a custom PolicyInformationProviderParameterTypeName for a value not among the defined constants.
+        /// </summary>
+        public PolicyInformationProviderParameterTypeName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PolicyInformationProviderParameterTypeName FindValue(string value)
+        {
+            return FindValue<PolicyInformationProviderParameterTypeName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PolicyInformationProviderParameterTypeName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PolicyStatus.
     /// </summary>
     public class PolicyStatus : ConstantClass
@@ -5873,6 +5990,47 @@ namespace Amazon.BedrockAgentCoreControl
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator Status(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SvidSigningAlgorithm.
+    /// </summary>
+    public class SvidSigningAlgorithm : ConstantClass
+    {
+        /// <summary>
+        /// Constant ES384 for SvidSigningAlgorithm
+        /// </summary>
+        public static readonly SvidSigningAlgorithm ES384 = new SvidSigningAlgorithm("ES384");
+
+        /// <summary>
+        /// Constant RS256 for SvidSigningAlgorithm
+        /// </summary>
+        public static readonly SvidSigningAlgorithm RS256 = new SvidSigningAlgorithm("RS256");
+
+        /// <summary>
+        /// Constructs a custom SvidSigningAlgorithm for a value not among the defined constants.
+        /// </summary>
+        public SvidSigningAlgorithm(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SvidSigningAlgorithm FindValue(string value)
+        {
+            return FindValue<SvidSigningAlgorithm>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SvidSigningAlgorithm(string value)
         {
             return FindValue(value);
         }

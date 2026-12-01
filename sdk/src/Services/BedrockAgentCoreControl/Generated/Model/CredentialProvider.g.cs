@@ -76,5 +76,19 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the OauthCredentialProvider property is set.
         /// </summary>
         internal bool IsSetOauthCredentialProvider() => this.OauthCredentialProvider != null;
+
+        /// <summary>
+        /// Gets and sets the property SvidCredentialProvider. 
+        /// <para>
+        /// The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID
+        /// to authenticate with the target endpoint.
+        /// </para>
+        /// </summary>
+        public SvidCredentialProvider SvidCredentialProvider { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SvidCredentialProvider property is set.
+        /// </summary>
+        internal bool IsSetSvidCredentialProvider() => this.SvidCredentialProvider != null;
     }
 }

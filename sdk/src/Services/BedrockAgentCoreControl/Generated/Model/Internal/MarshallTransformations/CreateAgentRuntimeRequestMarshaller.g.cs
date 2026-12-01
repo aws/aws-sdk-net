@@ -262,6 +262,11 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetWorkloadIdentityTemplateArn())
+            {
+                context.Writer.WritePropertyName("workloadIdentityTemplateArn");
+                context.Writer.WriteStringValue(publicRequest.WorkloadIdentityTemplateArn);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

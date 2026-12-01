@@ -342,5 +342,23 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the Tags property is set.
         /// </summary>
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore
+        /// Runtime an identity, so that the agent's AWS calls carry that identity. The template
+        /// must be in your own account or owned by your organization, and you need the <c>iam:PassWorkloadIdentityTemplate</c>
+        /// permission to pass it. Supported only on a runtime that uses platform version V2 or
+        /// the Instances compute type. Agent and workload identity is in preview.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

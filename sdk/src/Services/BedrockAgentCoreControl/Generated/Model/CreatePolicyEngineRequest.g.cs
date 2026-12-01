@@ -106,6 +106,55 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
+        /// Gets and sets the property PolicyInformationProviderConfiguration. 
+        /// <para>
+        /// The third-party guardrail providers to register on the policy engine, keyed by provider
+        /// ID. After you register a provider, the policies in the policy engine can call its
+        /// checks in a guardrails condition block (<c>when guardrails</c> or <c>unless guardrails</c>).
+        /// Valid provider IDs:
+        /// </para>
+        ///  <dl> <dt>CheckPoint</dt> <dd> 
+        /// <para>
+        /// Check Point AI Guardrails
+        /// </para>
+        ///  </dd> <dt>Netskope</dt> <dd> 
+        /// <para>
+        /// Netskope AI Guardrails
+        /// </para>
+        ///  </dd> <dt>PromptSecurity</dt> <dd> 
+        /// <para>
+        /// Prompt Security
+        /// </para>
+        ///  </dd> <dt>Rubrik</dt> <dd> 
+        /// <para>
+        /// Rubrik Agent Cloud
+        /// </para>
+        ///  </dd> <dt>Zscaler</dt> <dd> 
+        /// <para>
+        /// Zscaler AI Guard
+        /// </para>
+        ///  </dd> </dl> 
+        /// <para>
+        /// For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported
+        /// providers</a>. Amazon Bedrock Guardrails (<c>BedrockGuardrails</c>) is a built-in
+        /// provider on every policy engine. You can't include it in this map.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 7)]
+        public Dictionary<string, CreatePolicyInformationProviderConfiguration> PolicyInformationProviderConfiguration { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, CreatePolicyInformationProviderConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the PolicyInformationProviderConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPolicyInformationProviderConfiguration() => this.PolicyInformationProviderConfiguration != null && (this.PolicyInformationProviderConfiguration.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
         /// A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to

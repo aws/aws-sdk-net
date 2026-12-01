@@ -160,6 +160,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
+        /// Gets and sets the property QuarantineStatus. 
+        /// <para>
+        /// The quarantine status of the AgentCore Runtime endpoint. This field is present only
+        /// when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime
+        /// for the runtime's quarantine status.
+        /// </para>
+        /// </summary>
+        public AgentRuntimeQuarantineStatus QuarantineStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantineStatus property is set.
+        /// </summary>
+        internal bool IsSetQuarantineStatus() => this.QuarantineStatus != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// The current status of the AgentCore Runtime endpoint.

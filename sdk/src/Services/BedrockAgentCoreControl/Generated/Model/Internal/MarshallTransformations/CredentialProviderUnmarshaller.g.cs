@@ -73,6 +73,13 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                     unmarshalledObject.OauthCredentialProvider = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("svidCredentialProvider", targetDepth, ref reader))
+                {
+                    var unmarshaller = SvidCredentialProviderUnmarshaller.Instance;
+                    unmarshalledObject.SvidCredentialProvider = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

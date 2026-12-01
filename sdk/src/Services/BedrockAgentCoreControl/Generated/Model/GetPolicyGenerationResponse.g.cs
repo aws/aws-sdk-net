@@ -100,7 +100,7 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// can be used for tracking, auditing, and cross-service references.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 103, Max = 210)]
+        [AWSProperty(Required = true, Min = 106, Max = 213)]
         public string PolicyGenerationArn { get; set; }
 
         /// <summary>

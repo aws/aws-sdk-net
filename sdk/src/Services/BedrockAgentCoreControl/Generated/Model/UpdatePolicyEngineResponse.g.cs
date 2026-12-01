@@ -96,7 +96,7 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// The ARN of the updated policy engine.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 76, Max = 136)]
+        [AWSProperty(Required = true, Min = 75, Max = 135)]
         public string PolicyEngineArn { get; set; }
 
         /// <summary>
@@ -117,6 +117,27 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the PolicyEngineId property is set.
         /// </summary>
         internal bool IsSetPolicyEngineId() => this.PolicyEngineId != null;
+
+        /// <summary>
+        /// Gets and sets the property PolicyInformationProviderConfiguration. 
+        /// <para>
+        /// The guardrail providers registered on the policy engine after the update, keyed by
+        /// provider ID, including the built-in <c>BedrockGuardrails</c> provider.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 7)]
+        public Dictionary<string, PolicyInformationProviderConfiguration> PolicyInformationProviderConfiguration { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, PolicyInformationProviderConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the PolicyInformationProviderConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPolicyInformationProviderConfiguration() => this.PolicyInformationProviderConfiguration != null && (this.PolicyInformationProviderConfiguration.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property Status. 

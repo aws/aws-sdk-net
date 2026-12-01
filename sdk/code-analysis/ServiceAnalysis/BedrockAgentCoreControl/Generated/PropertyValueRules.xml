@@ -56,6 +56,12 @@
     <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeRequest.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse.AgentRuntimeArn</property>
     <pattern>^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10}$</pattern>
   </property-value-rule>
@@ -68,6 +74,12 @@
     <min>1</min>
     <max>5</max>
     <pattern>^([1-9][0-9]{0,4})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeResponse.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CreateAgentRuntimeEndpointRequest.AgentRuntimeId</property>
@@ -455,6 +467,12 @@
     <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.CreateGatewayRequest.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CreateGatewayResponse.Description</property>
     <min>1</min>
     <max>200</max>
@@ -493,6 +511,12 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.CreateGatewayResponse.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CreateGatewayRateLimitRequest.ClientToken</property>
@@ -884,8 +908,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CreatePolicyResponse.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -942,8 +966,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CreatePolicyEngineResponse.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -1398,8 +1422,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.DeletePolicyResponse.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -1439,8 +1463,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.DeletePolicyEngineResponse.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -1543,6 +1567,12 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.GetAgentRuntimeResponse.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetAgentRuntimeEndpointRequest.AgentRuntimeId</property>
@@ -1934,6 +1964,12 @@
     <pattern>^arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.GetGatewayResponse.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetGatewayRateLimitRequest.GatewayIdentifier</property>
     <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
@@ -2204,8 +2240,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetPolicyResponse.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -2245,8 +2281,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetPolicyEngineResponse.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -2275,8 +2311,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetPolicyEngineSummaryResponse.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -2311,8 +2347,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetPolicyGenerationResponse.PolicyGenerationArn</property>
-    <min>103</min>
-    <max>210</max>
+    <min>106</min>
+    <max>213</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -2347,8 +2383,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetPolicyGenerationSummaryResponse.PolicyGenerationArn</property>
-    <min>103</min>
-    <max>210</max>
+    <min>106</min>
+    <max>213</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -2377,8 +2413,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GetPolicySummaryResponse.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -3263,8 +3299,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.StartPolicyGenerationResponse.PolicyGenerationArn</property>
-    <min>103</min>
-    <max>210</max>
+    <min>106</min>
+    <max>213</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -3372,6 +3408,12 @@
     <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.UpdateAgentRuntimeRequest.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UpdateAgentRuntimeResponse.AgentRuntimeArn</property>
     <pattern>^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10}$</pattern>
   </property-value-rule>
@@ -3384,6 +3426,12 @@
     <min>1</min>
     <max>5</max>
     <pattern>^([1-9][0-9]{0,4})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.UpdateAgentRuntimeResponse.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UpdateAgentRuntimeEndpointRequest.AgentRuntimeId</property>
@@ -3675,6 +3723,12 @@
     <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.UpdateGatewayRequest.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UpdateGatewayResponse.Description</property>
     <min>1</min>
     <max>200</max>
@@ -3713,6 +3767,12 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.UpdateGatewayResponse.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UpdateGatewayRateLimitRequest.Description</property>
@@ -4082,8 +4142,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UpdatePolicyResponse.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -4123,8 +4183,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UpdatePolicyEngineResponse.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -4707,6 +4767,12 @@
     <max>2000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.CreatePolicyInformationProviderConfiguration.Url</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https://(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]+)?(?:[/?#]\S*)?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.CustomClaimValidationType.InboundTokenClaimName</property>
     <min>1</min>
     <max>255</max>
@@ -5072,6 +5138,12 @@
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GatewaySummary.Name</property>
     <pattern>^([0-9a-zA-Z][-]?){1,48}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.GatewaySummary.WorkloadIdentityTemplateArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.GatewayTarget.Description</property>
@@ -5987,8 +6059,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.Policy.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -6022,8 +6094,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.PolicyEngine.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -6046,8 +6118,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.PolicyEngineSummary.PolicyEngineArn</property>
-    <min>76</min>
-    <max>136</max>
+    <min>75</min>
+    <max>135</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -6070,8 +6142,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.PolicyGeneration.PolicyGenerationArn</property>
-    <min>103</min>
-    <max>210</max>
+    <min>106</min>
+    <max>213</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -6117,8 +6189,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.PolicyGenerationSummary.PolicyGenerationArn</property>
-    <min>103</min>
-    <max>210</max>
+    <min>106</min>
+    <max>213</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -6126,6 +6198,16 @@
     <min>12</min>
     <max>59</max>
     <pattern>^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.PolicyInformationProviderApiKeyCredentialProvider.Arn</property>
+    <pattern>^arn:([^:]*):([^:]*):([^:]*):([0-9]{12})?:(.+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.PolicyInformationProviderConfiguration.Url</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https://(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]+)?(?:[/?#]\S*)?$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.PolicyStatement.Statement</property>
@@ -6140,8 +6222,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.PolicySummary.PolicyArn</property>
-    <min>96</min>
-    <max>203</max>
+    <min>95</min>
+    <max>202</max>
     <pattern>^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -6749,6 +6831,12 @@
     <property>Amazon.BedrockAgentCoreControl.Model.UpdatedDescription.OptionalValue</property>
     <min>1</min>
     <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCoreControl.Model.UpdatedPolicyInformationProviderUrl.OptionalValue</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https://(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]+)?(?:[/?#]\S*)?$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCoreControl.Model.UserPreferenceConsolidationOverride.AppendToPrompt</property>

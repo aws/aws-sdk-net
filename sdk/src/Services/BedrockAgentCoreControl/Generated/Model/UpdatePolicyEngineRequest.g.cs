@@ -64,5 +64,43 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the PolicyEngineId property is set.
         /// </summary>
         internal bool IsSetPolicyEngineId() => this.PolicyEngineId != null;
+
+        /// <summary>
+        /// Gets and sets the property PolicyInformationProviderConfiguration. 
+        /// <para>
+        /// Specifies the changes to make to the third-party guardrail providers registered on
+        /// the policy engine, keyed by provider ID. Only the providers and fields that you include
+        /// change. For each provider ID, do one of the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// To register the provider or change its configuration, set the <c>providerConfiguration</c>
+        /// field of the entry.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// To remove the provider from the policy engine, send an empty object as the entry.
+        /// You can't remove a provider while a policy in the policy engine depends on it.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Valid provider IDs are <c>CheckPoint</c>, <c>Netskope</c>, <c>PromptSecurity</c>,
+        /// <c>Rubrik</c>, and <c>Zscaler</c>. You can't include the built-in <c>BedrockGuardrails</c>
+        /// provider in this map.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 7)]
+        public Dictionary<string, UpdatedPolicyInformationProviderConfiguration> PolicyInformationProviderConfiguration { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, UpdatedPolicyInformationProviderConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the PolicyInformationProviderConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPolicyInformationProviderConfiguration() => this.PolicyInformationProviderConfiguration != null && (this.PolicyInformationProviderConfiguration.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

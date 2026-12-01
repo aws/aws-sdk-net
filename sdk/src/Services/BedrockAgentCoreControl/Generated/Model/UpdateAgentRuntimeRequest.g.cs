@@ -330,5 +330,24 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the RoleArn property is set.
         /// </summary>
         internal bool IsSetRoleArn() => this.RoleArn != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's
+        /// current template. You can change the template only on a runtime that was created with
+        /// one; a runtime created without a template can't have one added. Omit this field to
+        /// keep the runtime's current template. The new template must be in your own account
+        /// or owned by your organization, and you need the <c>iam:PassWorkloadIdentityTemplate</c>
+        /// permission to pass it.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }
