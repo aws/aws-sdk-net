@@ -21,6 +21,7 @@
     "AgentRegistryControl",
     "Amplify",
     "AmplifyBackend",
+    "AmplifyGen3",
     "AmplifyUIBuilder",
     "ApiGatewayManagementApi",
     "ApiGatewayV2",
