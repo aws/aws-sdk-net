@@ -132,6 +132,17 @@ namespace Amazon.LakeFormation.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndArray();
             }
 
+            if (requestObject.IsSetIdpSettings())
+            {
+                context.Writer.WritePropertyName("IdpSettings");
+                context.Writer.WriteStartObject();
+
+                var marshaller = IdpSettingsMarshaller.Instance;
+                marshaller.Marshall(requestObject.IdpSettings, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetParameters())
             {
                 context.Writer.WritePropertyName("Parameters");

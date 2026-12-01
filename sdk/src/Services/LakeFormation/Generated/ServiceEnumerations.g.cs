@@ -27,6 +27,11 @@ namespace Amazon.LakeFormation
     public class AnyResourceSupportedTypes : ConstantClass
     {
         /// <summary>
+        /// Constant ALL for AnyResourceSupportedTypes
+        /// </summary>
+        public static readonly AnyResourceSupportedTypes ALL = new AnyResourceSupportedTypes("ALL");
+
+        /// <summary>
         /// Constant TABLE for AnyResourceSupportedTypes
         /// </summary>
         public static readonly AnyResourceSupportedTypes TABLE = new AnyResourceSupportedTypes("TABLE");
@@ -179,6 +184,47 @@ namespace Amazon.LakeFormation
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ComparisonOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContextAttributeProviderType.
+    /// </summary>
+    public class ContextAttributeProviderType : ConstantClass
+    {
+        /// <summary>
+        /// Constant IAM for ContextAttributeProviderType
+        /// </summary>
+        public static readonly ContextAttributeProviderType IAM = new ContextAttributeProviderType("IAM");
+
+        /// <summary>
+        /// Constant IDP for ContextAttributeProviderType
+        /// </summary>
+        public static readonly ContextAttributeProviderType IDP = new ContextAttributeProviderType("IDP");
+
+        /// <summary>
+        /// Constructs a custom ContextAttributeProviderType for a value not among the defined constants.
+        /// </summary>
+        public ContextAttributeProviderType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContextAttributeProviderType FindValue(string value)
+        {
+            return FindValue<ContextAttributeProviderType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContextAttributeProviderType(string value)
         {
             return FindValue(value);
         }
@@ -347,6 +393,72 @@ namespace Amazon.LakeFormation
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator EnableStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type FederationSourceErrorCode.
+    /// </summary>
+    public class FederationSourceErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AccessDeniedException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode AccessDeniedException = new FederationSourceErrorCode("AccessDeniedException");
+
+        /// <summary>
+        /// Constant EntityNotFoundException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode EntityNotFoundException = new FederationSourceErrorCode("EntityNotFoundException");
+
+        /// <summary>
+        /// Constant InternalServiceException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode InternalServiceException = new FederationSourceErrorCode("InternalServiceException");
+
+        /// <summary>
+        /// Constant InvalidInputException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode InvalidInputException = new FederationSourceErrorCode("InvalidInputException");
+
+        /// <summary>
+        /// Constant InvalidResponseException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode InvalidResponseException = new FederationSourceErrorCode("InvalidResponseException");
+
+        /// <summary>
+        /// Constant OperationNotSupportedException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode OperationNotSupportedException = new FederationSourceErrorCode("OperationNotSupportedException");
+
+        /// <summary>
+        /// Constant ThrottlingException for FederationSourceErrorCode
+        /// </summary>
+        public static readonly FederationSourceErrorCode ThrottlingException = new FederationSourceErrorCode("ThrottlingException");
+
+        /// <summary>
+        /// Constructs a custom FederationSourceErrorCode for a value not among the defined constants.
+        /// </summary>
+        public FederationSourceErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FederationSourceErrorCode FindValue(string value)
+        {
+            return FindValue<FederationSourceErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FederationSourceErrorCode(string value)
         {
             return FindValue(value);
         }

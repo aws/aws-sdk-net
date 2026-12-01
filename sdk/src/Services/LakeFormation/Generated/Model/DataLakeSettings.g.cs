@@ -217,6 +217,25 @@ namespace Amazon.LakeFormation.Model
         internal bool IsSetExternalDataFilteringAllowList() => this.ExternalDataFilteringAllowList != null && (this.ExternalDataFilteringAllowList.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property IdpSettings. 
+        /// <para>
+        /// Use these settings to control access for a session with a propagated identity from
+        /// an external identity provider (IdP).
+        /// </para>
+        ///  
+        /// <para>
+        /// If you omit <c>IdpSettings</c> from a <c>PutDataLakeSettings</c> request, Lake Formation
+        /// preserves your stored IdP settings.
+        /// </para>
+        /// </summary>
+        public IdpSettings IdpSettings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdpSettings property is set.
+        /// </summary>
+        internal bool IsSetIdpSettings() => this.IdpSettings != null;
+
+        /// <summary>
         /// Gets and sets the property Parameters. 
         /// <para>
         /// A key-value map that provides an additional configuration on your data lake. The following
