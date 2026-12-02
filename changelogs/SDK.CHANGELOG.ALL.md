@@ -1,3 +1,11 @@
+### 4.1.17.0 (2026-12-02 16:26 UTC)
+* DevOpsAgent (4.1.4.0)
+	* AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.
+* NetworkManager (4.1.4.0)
+	* Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.
+* RDS (4.1.3.0)
+	* Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.
+
 ### 4.1.16.0 (2026-12-01 16:07 UTC)
 * ACMPCA (4.1.1.0)
 	* AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas.
