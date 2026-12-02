@@ -36,6 +36,20 @@ namespace Amazon.DevOpsAgent.Model
     public partial class ServiceConfiguration
     {
         /// <summary>
+        /// Gets and sets the property Agentspace. 
+        /// <para>
+        /// The configuration for a service of type AgentSpace. Specify this configuration when
+        /// associating or registering another AgentSpace as a service.
+        /// </para>
+        /// </summary>
+        public AgentSpaceConfiguration Agentspace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Agentspace property is set.
+        /// </summary>
+        internal bool IsSetAgentspace() => this.Agentspace != null;
+
+        /// <summary>
         /// Gets and sets the property Aws. 
         /// <para>
         /// AWS monitor account configuration.

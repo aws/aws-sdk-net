@@ -58,6 +58,57 @@ namespace Amazon.DevOpsAgent
     }
 
     /// <summary>
+    /// Constants used for properties of type AgentSpaceRelationshipType.
+    /// </summary>
+    public class AgentSpaceRelationshipType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Consumer for AgentSpaceRelationshipType
+        /// </summary>
+        public static readonly AgentSpaceRelationshipType Consumer = new AgentSpaceRelationshipType("consumer");
+
+        /// <summary>
+        /// Constant Dependency for AgentSpaceRelationshipType
+        /// </summary>
+        public static readonly AgentSpaceRelationshipType Dependency = new AgentSpaceRelationshipType("dependency");
+
+        /// <summary>
+        /// Constant Lead for AgentSpaceRelationshipType
+        /// </summary>
+        public static readonly AgentSpaceRelationshipType Lead = new AgentSpaceRelationshipType("lead");
+
+        /// <summary>
+        /// Constant Member for AgentSpaceRelationshipType
+        /// </summary>
+        public static readonly AgentSpaceRelationshipType Member = new AgentSpaceRelationshipType("member");
+
+        /// <summary>
+        /// Constructs a custom AgentSpaceRelationshipType for a value not among the defined constants.
+        /// </summary>
+        public AgentSpaceRelationshipType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgentSpaceRelationshipType FindValue(string value)
+        {
+            return FindValue<AgentSpaceRelationshipType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgentSpaceRelationshipType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ApprovalActionType.
     /// </summary>
     public class ApprovalActionType : ConstantClass
@@ -1039,6 +1090,11 @@ namespace Amazon.DevOpsAgent
     public class PostRegisterServiceSupportedService : ConstantClass
     {
         /// <summary>
+        /// Constant Agentspace for PostRegisterServiceSupportedService
+        /// </summary>
+        public static readonly PostRegisterServiceSupportedService Agentspace = new PostRegisterServiceSupportedService("agentspace");
+
+        /// <summary>
         /// Constant Azureidentity for PostRegisterServiceSupportedService
         /// </summary>
         public static readonly PostRegisterServiceSupportedService Azureidentity = new PostRegisterServiceSupportedService("azureidentity");
@@ -1527,6 +1583,11 @@ namespace Amazon.DevOpsAgent
     /// </summary>
     public class Service : ConstantClass
     {
+        /// <summary>
+        /// Constant Agentspace for Service
+        /// </summary>
+        public static readonly Service Agentspace = new Service("agentspace");
+
         /// <summary>
         /// Constant Azure for Service
         /// </summary>

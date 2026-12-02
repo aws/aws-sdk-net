@@ -53,6 +53,13 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("agentspace", targetDepth, ref reader))
+                {
+                    var unmarshaller = RegisteredAgentSpaceServiceDetailsUnmarshaller.Instance;
+                    unmarshalledObject.Agentspace = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("azuredevops", targetDepth, ref reader))
                 {
                     var unmarshaller = RegisteredAzureDevOpsServiceDetailsUnmarshaller.Instance;

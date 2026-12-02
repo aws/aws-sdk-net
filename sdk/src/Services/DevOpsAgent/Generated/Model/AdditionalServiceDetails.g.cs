@@ -35,6 +35,20 @@ namespace Amazon.DevOpsAgent.Model
     public partial class AdditionalServiceDetails
     {
         /// <summary>
+        /// Gets and sets the property Agentspace. 
+        /// <para>
+        /// The registered AgentSpace service details. This member is present when the associated
+        /// or registered service is of type AgentSpace.
+        /// </para>
+        /// </summary>
+        public RegisteredAgentSpaceServiceDetails Agentspace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Agentspace property is set.
+        /// </summary>
+        internal bool IsSetAgentspace() => this.Agentspace != null;
+
+        /// <summary>
         /// Gets and sets the property Azuredevops. 
         /// <para>
         /// Azure DevOps specific service details.
