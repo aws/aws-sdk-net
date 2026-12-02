@@ -12,6 +12,46 @@ namespace AWSSDKDocSamples.Amazon.NetworkManager.Generated
 {
     class NetworkManagerSamples : ISample
     {
+        public void NetworkManagerAssociateNetworkScopePrincipal()
+        {
+            #region AssociateNetworkScopePrincipal-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.AssociateNetworkScopePrincipal(new AssociateNetworkScopePrincipalRequest
+            {
+                NetworkScopeId = "network-scope-0123456789abcdef0",
+                Principal = "444455556666"
+            });
+
+            string networkScopeId = response.NetworkScopeId;
+            string principal = response.Principal;
+            List<string> principalRegions = response.PrincipalRegions;
+            NetworkScopePrincipalState state = response.State;
+
+            #endregion
+        }
+
+        public void NetworkManagerCreateNetworkScope()
+        {
+            #region CreateNetworkScope-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.CreateNetworkScope(new CreateNetworkScopeRequest
+            {
+                AccessMode = "ACCOUNTS",
+                ClientToken = "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                Name = "production-network",
+                NetworkScopeRegions = new List<string> {
+                    "us-east-1",
+                    "us-west-2"
+                }
+            });
+
+            NetworkScope networkScope = response.NetworkScope;
+
+            #endregion
+        }
+
         public void NetworkManagerCreateSseConnect()
         {
             #region CreateSseConnect-1
@@ -71,6 +111,21 @@ namespace AWSSDKDocSamples.Amazon.NetworkManager.Generated
             #endregion
         }
 
+        public void NetworkManagerDeleteNetworkScope()
+        {
+            #region DeleteNetworkScope-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.DeleteNetworkScope(new DeleteNetworkScopeRequest
+            {
+                NetworkScopeId = "network-scope-0123456789abcdef0"
+            });
+
+            NetworkScope networkScope = response.NetworkScope;
+
+            #endregion
+        }
+
         public void NetworkManagerDeleteSseConnect()
         {
             #region DeleteSseConnect-1
@@ -97,6 +152,39 @@ namespace AWSSDKDocSamples.Amazon.NetworkManager.Generated
             });
 
             SseConnectTransitGatewayAttachment sseConnectTransitGatewayAttachment = response.SseConnectTransitGatewayAttachment;
+
+            #endregion
+        }
+
+        public void NetworkManagerDisassociateNetworkScopePrincipal()
+        {
+            #region DisassociateNetworkScopePrincipal-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.DisassociateNetworkScopePrincipal(new DisassociateNetworkScopePrincipalRequest
+            {
+                NetworkScopeId = "network-scope-0123456789abcdef0",
+                Principal = "444455556666"
+            });
+
+            string networkScopeId = response.NetworkScopeId;
+            string principal = response.Principal;
+            NetworkScopePrincipalState state = response.State;
+
+            #endregion
+        }
+
+        public void NetworkManagerGetNetworkScope()
+        {
+            #region GetNetworkScope-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.GetNetworkScope(new GetNetworkScopeRequest
+            {
+                NetworkScopeId = "network-scope-0123456789abcdef0"
+            });
+
+            NetworkScope networkScope = response.NetworkScope;
 
             #endregion
         }
@@ -162,6 +250,59 @@ namespace AWSSDKDocSamples.Amazon.NetworkManager.Generated
             #endregion
         }
 
+        public void NetworkManagerListCoreNetworkDryRunRoutes()
+        {
+            #region ListCoreNetworkDryRunRoutes-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.ListCoreNetworkDryRunRoutes(new ListCoreNetworkDryRunRoutesRequest
+            {
+                CoreNetworkId = "core-network-0123456789abcdef0",
+                DryRunChangeStates = new List<string> {
+                    "ADDED"
+                },
+                EdgeLocation = "aa-example-1",
+                MaxResults = 10,
+                PolicyVersionId = 2,
+                SegmentName = "prod"
+            });
+
+            List<NetworkRoute> networkRoutes = response.NetworkRoutes;
+
+            #endregion
+        }
+
+        public void NetworkManagerListNetworkScopePrincipals()
+        {
+            #region ListNetworkScopePrincipals-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.ListNetworkScopePrincipals(new ListNetworkScopePrincipalsRequest
+            {
+                MaxResults = 10,
+                NetworkScopeId = "network-scope-0123456789abcdef0"
+            });
+
+            List<NetworkScopePrincipal> networkScopePrincipals = response.NetworkScopePrincipals;
+
+            #endregion
+        }
+
+        public void NetworkManagerListNetworkScopes()
+        {
+            #region ListNetworkScopes-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.ListNetworkScopes(new ListNetworkScopesRequest
+            {
+                MaxResults = 10
+            });
+
+            List<NetworkScopeSummary> networkScopes = response.NetworkScopes;
+
+            #endregion
+        }
+
         public void NetworkManagerListSseConnects()
         {
             #region ListSseConnects-1
@@ -202,6 +343,45 @@ namespace AWSSDKDocSamples.Amazon.NetworkManager.Generated
             });
 
             List<string> regions = response.Regions;
+
+            #endregion
+        }
+
+        public void NetworkManagerStartCoreNetworkPolicyDryRun()
+        {
+            #region StartCoreNetworkPolicyDryRun-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.StartCoreNetworkPolicyDryRun(new StartCoreNetworkPolicyDryRunRequest
+            {
+                ClientToken = "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                CoreNetworkId = "core-network-0123456789abcdef0",
+                PolicyVersionId = 2
+            });
+
+            string coreNetworkId = response.CoreNetworkId;
+            DryRunState dryRunState = response.DryRunState;
+            int? policyVersionId = response.PolicyVersionId;
+
+            #endregion
+        }
+
+        public void NetworkManagerUpdateNetworkScope()
+        {
+            #region UpdateNetworkScope-1
+
+            var client = new AmazonNetworkManagerClient();
+            var response = client.UpdateNetworkScope(new UpdateNetworkScopeRequest
+            {
+                NetworkScopeId = "network-scope-0123456789abcdef0",
+                NetworkScopeRegions = new List<string> {
+                    "us-east-1",
+                    "us-west-2",
+                    "eu-west-1"
+                }
+            });
+
+            NetworkScope networkScope = response.NetworkScope;
 
             #endregion
         }

@@ -12,6 +12,22 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
 {
     class RDSSamples : ISample
     {
+        public void RDSAddDBClusterToDBClusterGroup()
+        {
+            #region AddDBClusterToDBClusterGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.AddDBClusterToDBClusterGroup(new AddDBClusterToDBClusterGroupRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                DBClusterGroupUpgradeWave = 2,
+                DBClusterIdentifier = "mydbcluster3"
+            });
+
+
+            #endregion
+        }
+
         public void RDSAddRoleToDBCluster()
         {
             #region AddRoleToDBCluster-1
@@ -272,6 +288,29 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSCreateBranch()
+        {
+            #region CreateBranch-1
+
+            var client = new AmazonRDSClient();
+            var response = client.CreateBranch(new CreateBranchRequest
+            {
+                BranchName = "my-branch",
+                SourceDBClusterIdentifier = "my-cluster",
+                Tags = new List<Tag> {
+                    new Tag {
+                        Key = "team",
+                        Value = "dev"
+                    }
+                },
+                TtlSeconds = 86400
+            });
+
+            Branch branch = response.Branch;
+
+            #endregion
+        }
+
         public void RDSCreateDBCapacityReservation()
         {
             #region CreateDBCapacityReservation-1
@@ -469,6 +508,52 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             List<string> excludedMembers = response.ExcludedMembers;
             List<string> staticMembers = response.StaticMembers;
             string status = response.Status;
+
+            #endregion
+        }
+
+        public void RDSCreateDBClusterGroup()
+        {
+            #region CreateDBClusterGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.CreateDBClusterGroup(new CreateDBClusterGroupRequest
+            {
+                AdminUserPassword = "choose-a-strong-password",
+                AdminUsername = "admin",
+                BackupRetentionPeriod = 7,
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                EnableRouting = true,
+                Engine = "aurora-mysql",
+                RoutingEndpointConfiguration = new RoutingEndpointConfiguration {
+                    VpcSecurityGroupIds = new List<string> {
+                        "sg-0123456789abcdef0"
+                    },
+                    VpcSubnetIds = new List<string> {
+                        "subnet-0123456789abcdef0",
+                        "subnet-0123456789abcdef1",
+                        "subnet-0123456789abcdef2"
+                    }
+                }
+            });
+
+            DBClusterGroup dbClusterGroup = response.DBClusterGroup;
+
+            #endregion
+        }
+
+        public void RDSCreateDBClusterGroupSnapshot()
+        {
+            #region CreateDBClusterGroupSnapshot-1
+
+            var client = new AmazonRDSClient();
+            var response = client.CreateDBClusterGroupSnapshot(new CreateDBClusterGroupSnapshotRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                DBClusterGroupSnapshotIdentifier = "mydbclustergroup-snapshot"
+            });
+
+            DBClusterGroupSnapshot dbClusterGroupSnapshot = response.DBClusterGroupSnapshot;
 
             #endregion
         }
@@ -723,6 +808,22 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSDeleteBranch()
+        {
+            #region DeleteBranch-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DeleteBranch(new DeleteBranchRequest
+            {
+                BranchName = "my-branch",
+                DBClusterIdentifier = "my-cluster"
+            });
+
+            Branch branch = response.Branch;
+
+            #endregion
+        }
+
         public void RDSDeleteDBCluster()
         {
             #region DeleteDBCluster-1
@@ -777,6 +878,52 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             List<string> excludedMembers = response.ExcludedMembers;
             List<string> staticMembers = response.StaticMembers;
             string status = response.Status;
+
+            #endregion
+        }
+
+        public void RDSDeleteDBClusterGroup()
+        {
+            #region DeleteDBClusterGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DeleteDBClusterGroup(new DeleteDBClusterGroupRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                DeleteAutomatedBackups = false
+            });
+
+            DBClusterGroup dbClusterGroup = response.DBClusterGroup;
+
+            #endregion
+        }
+
+        public void RDSDeleteDBClusterGroupAutomatedBackup()
+        {
+            #region DeleteDBClusterGroupAutomatedBackup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DeleteDBClusterGroupAutomatedBackup(new DeleteDBClusterGroupAutomatedBackupRequest
+            {
+                DBClusterGroupResourceId = "clustergroup-0123456789abcdef0123456789abcdef"
+            });
+
+            DBClusterGroupAutomatedBackup dbClusterGroupAutomatedBackup = response.DBClusterGroupAutomatedBackup;
+
+            #endregion
+        }
+
+        public void RDSDeleteDBClusterGroupSnapshot()
+        {
+            #region DeleteDBClusterGroupSnapshot-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DeleteDBClusterGroupSnapshot(new DeleteDBClusterGroupSnapshotRequest
+            {
+                DBClusterGroupSnapshotIdentifier = "mydbclustergroup-snapshot"
+            });
+
+            DBClusterGroupSnapshot dbClusterGroupSnapshot = response.DBClusterGroupSnapshot;
 
             #endregion
         }
@@ -1024,6 +1171,22 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSDescribeBranches()
+        {
+            #region DescribeBranches-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeBranches(new DescribeBranchesRequest
+            {
+                BranchName = "my-branch",
+                DBClusterIdentifier = "my-cluster"
+            });
+
+            List<Branch> branches = response.Branches;
+
+            #endregion
+        }
+
         public void RDSDescribeCertificates()
         {
             #region DescribeCertificates-1
@@ -1118,6 +1281,68 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             });
 
             List<DBClusterEndpoint> dbClusterEndpoints = response.DBClusterEndpoints;
+
+            #endregion
+        }
+
+        public void RDSDescribeDBClusterGroupAutomatedBackupMembers()
+        {
+            #region DescribeDBClusterGroupAutomatedBackupMembers-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDBClusterGroupAutomatedBackupMembers(new DescribeDBClusterGroupAutomatedBackupMembersRequest
+            {
+                DBClusterGroupResourceId = "clustergroup-0123456789abcdef0123456789abcdef",
+                RestoreToTime = new DateTime(2026, 12, 1, 9, 0, 0, DateTimeKind.Utc)
+            });
+
+            List<DBClusterGroupAutomatedBackupMember> dbClusterGroupAutomatedBackupMembers = response.DBClusterGroupAutomatedBackupMembers;
+
+            #endregion
+        }
+
+        public void RDSDescribeDBClusterGroupAutomatedBackups()
+        {
+            #region DescribeDBClusterGroupAutomatedBackups-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDBClusterGroupAutomatedBackups(new DescribeDBClusterGroupAutomatedBackupsRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup"
+            });
+
+            List<DBClusterGroupAutomatedBackup> dbClusterGroupAutomatedBackups = response.DBClusterGroupAutomatedBackups;
+
+            #endregion
+        }
+
+        public void RDSDescribeDBClusterGroups()
+        {
+            #region DescribeDBClusterGroups-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDBClusterGroups(new DescribeDBClusterGroupsRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup"
+            });
+
+            List<DBClusterGroup> dbClusterGroups = response.DBClusterGroups;
+
+            #endregion
+        }
+
+        public void RDSDescribeDBClusterGroupSnapshots()
+        {
+            #region DescribeDBClusterGroupSnapshots-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDBClusterGroupSnapshots(new DescribeDBClusterGroupSnapshotsRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                SnapshotType = "manual"
+            });
+
+            List<DBClusterGroupSnapshot> dbClusterGroupSnapshots = response.DBClusterGroupSnapshots;
 
             #endregion
         }
@@ -1821,6 +2046,23 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSModifyDBClusterGroup()
+        {
+            #region ModifyDBClusterGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.ModifyDBClusterGroup(new ModifyDBClusterGroupRequest
+            {
+                BackupRetentionPeriod = 14,
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                PreferredBackupWindow = "04:00-04:30"
+            });
+
+            DBClusterGroup dbClusterGroup = response.DBClusterGroup;
+
+            #endregion
+        }
+
         public void RDSModifyDBClusterParameterGroup()
         {
             #region ModifyDBClusterParameterGroup-1
@@ -2110,6 +2352,21 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSRemoveDBClusterFromDBClusterGroup()
+        {
+            #region RemoveDBClusterFromDBClusterGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.RemoveDBClusterFromDBClusterGroup(new RemoveDBClusterFromDBClusterGroupRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup",
+                DBClusterIdentifier = "mydbcluster3"
+            });
+
+
+            #endregion
+        }
+
         public void RDSRemoveFromGlobalCluster()
         {
             #region RemoveFromGlobalCluster-1
@@ -2291,6 +2548,43 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSRestoreDBClusterGroupFromSnapshot()
+        {
+            #region RestoreDBClusterGroupFromSnapshot-1
+
+            var client = new AmazonRDSClient();
+            var response = client.RestoreDBClusterGroupFromSnapshot(new RestoreDBClusterGroupFromSnapshotRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup-restored",
+                DBClusterGroupSnapshotIdentifier = "mydbclustergroup-snapshot",
+                MemberClusterProvisioningConfiguration = new MemberClusterProvisioningConfiguration {
+                    DBSubnetGroupName = "mydbsubnetgroup",
+                    DeletionProtection = true
+                }
+            });
+
+            DBClusterGroup dbClusterGroup = response.DBClusterGroup;
+
+            #endregion
+        }
+
+        public void RDSRestoreDBClusterGroupToPointInTime()
+        {
+            #region RestoreDBClusterGroupToPointInTime-1
+
+            var client = new AmazonRDSClient();
+            var response = client.RestoreDBClusterGroupToPointInTime(new RestoreDBClusterGroupToPointInTimeRequest
+            {
+                DBClusterGroupIdentifier = "mydbclustergroup-pitr",
+                SourceDBClusterGroupIdentifier = "mydbclustergroup",
+                UseLatestRestorableTime = true
+            });
+
+            DBClusterGroup dbClusterGroup = response.DBClusterGroup;
+
+            #endregion
+        }
+
         public void RDSRestoreDBClusterToPointInTime()
         {
             #region RestoreDBClusterToPointInTime-1
@@ -2360,6 +2654,32 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             });
 
             DBInstance dbInstance = response.DBInstance;
+
+            #endregion
+        }
+
+        public void RDSResyncIntegration()
+        {
+            #region ResyncIntegration-1
+
+            var client = new AmazonRDSClient();
+            var response = client.ResyncIntegration(new ResyncIntegrationRequest
+            {
+                IntegrationIdentifier = "5b9f3d79-7392-4a3e-EXAMPLE-58eaa1b53231",
+                Tables = new List<string> {
+                    "mydb.public.orders",
+                    "mydb.public.customers"
+                }
+            });
+
+            DateTime? createTime = response.CreateTime;
+            string integrationArn = response.IntegrationArn;
+            DateTime? integrationCreateTime = response.IntegrationCreateTime;
+            string integrationName = response.IntegrationName;
+            string kmsKeyId = response.KMSKeyId;
+            string sourceArn = response.SourceArn;
+            IntegrationStatus status = response.Status;
+            string targetArn = response.TargetArn;
 
             #endregion
         }

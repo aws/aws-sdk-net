@@ -2,6 +2,38 @@
 <docs>
   <doc>
     <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.AssociateNetworkScopePrincipal(Amazon.NetworkManager.Model.AssociateNetworkScopePrincipalRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.AssociateNetworkScopePrincipal(Amazon.NetworkManager.Model.AssociateNetworkScopePrincipalRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.AssociateNetworkScopePrincipalRequest" />
+      <member name="T:Amazon.NetworkManager.Model.AssociateNetworkScopePrincipalResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Associating an account with a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="AssociateNetworkScopePrincipal-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.CreateNetworkScope(Amazon.NetworkManager.Model.CreateNetworkScopeRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.CreateNetworkScope(Amazon.NetworkManager.Model.CreateNetworkScopeRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.CreateNetworkScopeRequest" />
+      <member name="T:Amazon.NetworkManager.Model.CreateNetworkScopeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Creating a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="CreateNetworkScope-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.CreateSseConnect(Amazon.NetworkManager.Model.CreateSseConnectRequest)" />
       <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.CreateSseConnect(Amazon.NetworkManager.Model.CreateSseConnectRequest)" />
       <member name="T:Amazon.NetworkManager.Model.CreateSseConnectRequest" />
@@ -50,6 +82,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.DeleteNetworkScope(Amazon.NetworkManager.Model.DeleteNetworkScopeRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.DeleteNetworkScope(Amazon.NetworkManager.Model.DeleteNetworkScopeRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.DeleteNetworkScopeRequest" />
+      <member name="T:Amazon.NetworkManager.Model.DeleteNetworkScopeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Deleting a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="DeleteNetworkScope-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.DeleteSseConnect(Amazon.NetworkManager.Model.DeleteSseConnectRequest)" />
       <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.DeleteSseConnect(Amazon.NetworkManager.Model.DeleteSseConnectRequest)" />
       <member name="T:Amazon.NetworkManager.Model.DeleteSseConnectRequest" />
@@ -77,6 +125,38 @@
           The following example deletes an SSE connect transit gateway attachment.
         </para>
         <code title="To delete an SSE connect transit gateway attachment" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="DeleteSseConnectTransitGatewayAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.DisassociateNetworkScopePrincipal(Amazon.NetworkManager.Model.DisassociateNetworkScopePrincipalRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.DisassociateNetworkScopePrincipal(Amazon.NetworkManager.Model.DisassociateNetworkScopePrincipalRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.DisassociateNetworkScopePrincipalRequest" />
+      <member name="T:Amazon.NetworkManager.Model.DisassociateNetworkScopePrincipalResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Disassociating an account from a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="DisassociateNetworkScopePrincipal-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.GetNetworkScope(Amazon.NetworkManager.Model.GetNetworkScopeRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.GetNetworkScope(Amazon.NetworkManager.Model.GetNetworkScopeRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.GetNetworkScopeRequest" />
+      <member name="T:Amazon.NetworkManager.Model.GetNetworkScopeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Getting a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="GetNetworkScope-1" />
       </example>
     </value>
   </doc>
@@ -146,6 +226,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListCoreNetworkDryRunRoutes(Amazon.NetworkManager.Model.ListCoreNetworkDryRunRoutesRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListCoreNetworkDryRunRoutes(Amazon.NetworkManager.Model.ListCoreNetworkDryRunRoutesRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.ListCoreNetworkDryRunRoutesRequest" />
+      <member name="T:Amazon.NetworkManager.Model.ListCoreNetworkDryRunRoutesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Listing the routes that a dry run adds to a segment" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListCoreNetworkDryRunRoutes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListNetworkScopePrincipals(Amazon.NetworkManager.Model.ListNetworkScopePrincipalsRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListNetworkScopePrincipals(Amazon.NetworkManager.Model.ListNetworkScopePrincipalsRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.ListNetworkScopePrincipalsRequest" />
+      <member name="T:Amazon.NetworkManager.Model.ListNetworkScopePrincipalsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Listing the principals of a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListNetworkScopePrincipals-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListNetworkScopes(Amazon.NetworkManager.Model.ListNetworkScopesRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListNetworkScopes(Amazon.NetworkManager.Model.ListNetworkScopesRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.ListNetworkScopesRequest" />
+      <member name="T:Amazon.NetworkManager.Model.ListNetworkScopesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Listing network scopes" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListNetworkScopes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.ListSseConnects(Amazon.NetworkManager.Model.ListSseConnectsRequest)" />
       <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.ListSseConnects(Amazon.NetworkManager.Model.ListSseConnectsRequest)" />
       <member name="T:Amazon.NetworkManager.Model.ListSseConnectsRequest" />
@@ -189,6 +317,38 @@
           The following example lists where an SSE provider is available.
         </para>
         <code title="To list the Regions where an SSE provider is available" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="ListSSERegions-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.StartCoreNetworkPolicyDryRun(Amazon.NetworkManager.Model.StartCoreNetworkPolicyDryRunRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.StartCoreNetworkPolicyDryRun(Amazon.NetworkManager.Model.StartCoreNetworkPolicyDryRunRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.StartCoreNetworkPolicyDryRunRequest" />
+      <member name="T:Amazon.NetworkManager.Model.StartCoreNetworkPolicyDryRunResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Starting a dry run of a core network policy version" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="StartCoreNetworkPolicyDryRun-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.NetworkManager.IAmazonNetworkManager.UpdateNetworkScope(Amazon.NetworkManager.Model.UpdateNetworkScopeRequest)" />
+      <member name="M:Amazon.NetworkManager.AmazonNetworkManagerClient.UpdateNetworkScope(Amazon.NetworkManager.Model.UpdateNetworkScopeRequest)" />
+      <member name="T:Amazon.NetworkManager.Model.UpdateNetworkScopeRequest" />
+      <member name="T:Amazon.NetworkManager.Model.UpdateNetworkScopeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Example – Adding a Region to a network scope" source=".\AWSSDKDocSamples\NetworkManager\NetworkManager.GeneratedSamples.cs" region="UpdateNetworkScope-1" />
       </example>
     </value>
   </doc>
