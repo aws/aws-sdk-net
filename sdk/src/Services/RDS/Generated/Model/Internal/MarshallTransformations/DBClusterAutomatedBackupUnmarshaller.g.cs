@@ -94,6 +94,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("CustomDataGroupPresent", targetDepth))
+                    {
+                        var unmarshaller = NullableBoolUnmarshaller.Instance;
+                        unmarshalledObject.CustomDataGroupPresent = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("DBClusterArn", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

@@ -139,6 +139,19 @@ namespace Amazon.RDS.Model
         internal bool IsSetSupportsBabelfish() => this.SupportsBabelfish.HasValue;
 
         /// <summary>
+        /// Gets and sets the property SupportsDataGroups. 
+        /// <para>
+        /// Specifies whether the target engine version supports data groups.
+        /// </para>
+        /// </summary>
+        public bool? SupportsDataGroups { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SupportsDataGroups property is set.
+        /// </summary>
+        internal bool IsSetSupportsDataGroups() => this.SupportsDataGroups.HasValue;
+
+        /// <summary>
         /// Gets and sets the property SupportsGlobalDatabases. 
         /// <para>
         /// Indicates whether you can use Aurora global databases with the target engine version.

@@ -113,6 +113,19 @@ namespace Amazon.RDS.Model
         internal bool IsSetClusterCreateTime() => this.ClusterCreateTime.HasValue;
 
         /// <summary>
+        /// Gets and sets the property CustomDataGroupPresent. 
+        /// <para>
+        /// Specifies whether the automated backup contains data groups that you created.
+        /// </para>
+        /// </summary>
+        public bool? CustomDataGroupPresent { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CustomDataGroupPresent property is set.
+        /// </summary>
+        internal bool IsSetCustomDataGroupPresent() => this.CustomDataGroupPresent.HasValue;
+
+        /// <summary>
         /// Gets and sets the property DBClusterArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) for the source DB cluster.

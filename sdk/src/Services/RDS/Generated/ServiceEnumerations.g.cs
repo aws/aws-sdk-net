@@ -324,6 +324,67 @@ namespace Amazon.RDS
     }
 
     /// <summary>
+    /// Constants used for properties of type BranchStatus.
+    /// </summary>
+    public class BranchStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Available for BranchStatus
+        /// </summary>
+        public static readonly BranchStatus Available = new BranchStatus("available");
+
+        /// <summary>
+        /// Constant Creating for BranchStatus
+        /// </summary>
+        public static readonly BranchStatus Creating = new BranchStatus("creating");
+
+        /// <summary>
+        /// Constant Deleting for BranchStatus
+        /// </summary>
+        public static readonly BranchStatus Deleting = new BranchStatus("deleting");
+
+        /// <summary>
+        /// Constant Failed for BranchStatus
+        /// </summary>
+        public static readonly BranchStatus Failed = new BranchStatus("failed");
+
+        /// <summary>
+        /// Constant IncompatibleNetwork for BranchStatus
+        /// </summary>
+        public static readonly BranchStatus IncompatibleNetwork = new BranchStatus("incompatible-network");
+
+        /// <summary>
+        /// Constant InsufficientCapacity for BranchStatus
+        /// </summary>
+        public static readonly BranchStatus InsufficientCapacity = new BranchStatus("insufficient-capacity");
+
+        /// <summary>
+        /// Constructs a custom BranchStatus for a value not among the defined constants.
+        /// </summary>
+        public BranchStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BranchStatus FindValue(string value)
+        {
+            return FindValue<BranchStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BranchStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ClientPasswordAuthType.
     /// </summary>
     public class ClientPasswordAuthType : ConstantClass
@@ -543,6 +604,251 @@ namespace Amazon.RDS
     }
 
     /// <summary>
+    /// Constants used for properties of type DBClusterGroupAutomatedBackupStatus.
+    /// </summary>
+    public class DBClusterGroupAutomatedBackupStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for DBClusterGroupAutomatedBackupStatus
+        /// </summary>
+        public static readonly DBClusterGroupAutomatedBackupStatus Active = new DBClusterGroupAutomatedBackupStatus("active");
+
+        /// <summary>
+        /// Constant Creating for DBClusterGroupAutomatedBackupStatus
+        /// </summary>
+        public static readonly DBClusterGroupAutomatedBackupStatus Creating = new DBClusterGroupAutomatedBackupStatus("creating");
+
+        /// <summary>
+        /// Constant Deleting for DBClusterGroupAutomatedBackupStatus
+        /// </summary>
+        public static readonly DBClusterGroupAutomatedBackupStatus Deleting = new DBClusterGroupAutomatedBackupStatus("deleting");
+
+        /// <summary>
+        /// Constant Retained for DBClusterGroupAutomatedBackupStatus
+        /// </summary>
+        public static readonly DBClusterGroupAutomatedBackupStatus Retained = new DBClusterGroupAutomatedBackupStatus("retained");
+
+        /// <summary>
+        /// Constructs a custom DBClusterGroupAutomatedBackupStatus for a value not among the defined constants.
+        /// </summary>
+        public DBClusterGroupAutomatedBackupStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DBClusterGroupAutomatedBackupStatus FindValue(string value)
+        {
+            return FindValue<DBClusterGroupAutomatedBackupStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DBClusterGroupAutomatedBackupStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DBClusterGroupEngine.
+    /// </summary>
+    public class DBClusterGroupEngine : ConstantClass
+    {
+        /// <summary>
+        /// Constant AuroraMysql for DBClusterGroupEngine
+        /// </summary>
+        public static readonly DBClusterGroupEngine AuroraMysql = new DBClusterGroupEngine("aurora-mysql");
+
+        /// <summary>
+        /// Constant AuroraPostgresql for DBClusterGroupEngine
+        /// </summary>
+        public static readonly DBClusterGroupEngine AuroraPostgresql = new DBClusterGroupEngine("aurora-postgresql");
+
+        /// <summary>
+        /// Constructs a custom DBClusterGroupEngine for a value not among the defined constants.
+        /// </summary>
+        public DBClusterGroupEngine(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DBClusterGroupEngine FindValue(string value)
+        {
+            return FindValue<DBClusterGroupEngine>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DBClusterGroupEngine(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DBClusterGroupSnapshotStatus.
+    /// </summary>
+    public class DBClusterGroupSnapshotStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Available for DBClusterGroupSnapshotStatus
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotStatus Available = new DBClusterGroupSnapshotStatus("available");
+
+        /// <summary>
+        /// Constant Creating for DBClusterGroupSnapshotStatus
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotStatus Creating = new DBClusterGroupSnapshotStatus("creating");
+
+        /// <summary>
+        /// Constant Deleting for DBClusterGroupSnapshotStatus
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotStatus Deleting = new DBClusterGroupSnapshotStatus("deleting");
+
+        /// <summary>
+        /// Constant Failed for DBClusterGroupSnapshotStatus
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotStatus Failed = new DBClusterGroupSnapshotStatus("failed");
+
+        /// <summary>
+        /// Constructs a custom DBClusterGroupSnapshotStatus for a value not among the defined constants.
+        /// </summary>
+        public DBClusterGroupSnapshotStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DBClusterGroupSnapshotStatus FindValue(string value)
+        {
+            return FindValue<DBClusterGroupSnapshotStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DBClusterGroupSnapshotStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DBClusterGroupSnapshotType.
+    /// </summary>
+    public class DBClusterGroupSnapshotType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Automated for DBClusterGroupSnapshotType
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotType Automated = new DBClusterGroupSnapshotType("automated");
+
+        /// <summary>
+        /// Constant Awsbackup for DBClusterGroupSnapshotType
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotType Awsbackup = new DBClusterGroupSnapshotType("awsbackup");
+
+        /// <summary>
+        /// Constant Manual for DBClusterGroupSnapshotType
+        /// </summary>
+        public static readonly DBClusterGroupSnapshotType Manual = new DBClusterGroupSnapshotType("manual");
+
+        /// <summary>
+        /// Constructs a custom DBClusterGroupSnapshotType for a value not among the defined constants.
+        /// </summary>
+        public DBClusterGroupSnapshotType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DBClusterGroupSnapshotType FindValue(string value)
+        {
+            return FindValue<DBClusterGroupSnapshotType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DBClusterGroupSnapshotType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DBClusterGroupStatus.
+    /// </summary>
+    public class DBClusterGroupStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Available for DBClusterGroupStatus
+        /// </summary>
+        public static readonly DBClusterGroupStatus Available = new DBClusterGroupStatus("available");
+
+        /// <summary>
+        /// Constant Creating for DBClusterGroupStatus
+        /// </summary>
+        public static readonly DBClusterGroupStatus Creating = new DBClusterGroupStatus("creating");
+
+        /// <summary>
+        /// Constant Deleting for DBClusterGroupStatus
+        /// </summary>
+        public static readonly DBClusterGroupStatus Deleting = new DBClusterGroupStatus("deleting");
+
+        /// <summary>
+        /// Constant IncompatibleRestore for DBClusterGroupStatus
+        /// </summary>
+        public static readonly DBClusterGroupStatus IncompatibleRestore = new DBClusterGroupStatus("incompatible-restore");
+
+        /// <summary>
+        /// Constant Modifying for DBClusterGroupStatus
+        /// </summary>
+        public static readonly DBClusterGroupStatus Modifying = new DBClusterGroupStatus("modifying");
+
+        /// <summary>
+        /// Constructs a custom DBClusterGroupStatus for a value not among the defined constants.
+        /// </summary>
+        public DBClusterGroupStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DBClusterGroupStatus FindValue(string value)
+        {
+            return FindValue<DBClusterGroupStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DBClusterGroupStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DBProxyEndpointStatus.
     /// </summary>
     public class DBProxyEndpointStatus : ConstantClass
@@ -715,6 +1021,92 @@ namespace Amazon.RDS
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator DBProxyStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DataGroupStatus.
+    /// </summary>
+    public class DataGroupStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus Active = new DataGroupStatus("active");
+
+        /// <summary>
+        /// Constant CancellingMove for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus CancellingMove = new DataGroupStatus("cancelling-move");
+
+        /// <summary>
+        /// Constant CreateFailed for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus CreateFailed = new DataGroupStatus("create-failed");
+
+        /// <summary>
+        /// Constant Creating for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus Creating = new DataGroupStatus("creating");
+
+        /// <summary>
+        /// Constant Deleting for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus Deleting = new DataGroupStatus("deleting");
+
+        /// <summary>
+        /// Constant InaccessibleEncryptionCredentials for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus InaccessibleEncryptionCredentials = new DataGroupStatus("inaccessible-encryption-credentials");
+
+        /// <summary>
+        /// Constant Modifying for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus Modifying = new DataGroupStatus("modifying");
+
+        /// <summary>
+        /// Constant MoveInProgress for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus MoveInProgress = new DataGroupStatus("move-in-progress");
+
+        /// <summary>
+        /// Constant PreparingForMove for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus PreparingForMove = new DataGroupStatus("preparing-for-move");
+
+        /// <summary>
+        /// Constant ReadyToMove for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus ReadyToMove = new DataGroupStatus("ready-to-move");
+
+        /// <summary>
+        /// Constant Restoring for DataGroupStatus
+        /// </summary>
+        public static readonly DataGroupStatus Restoring = new DataGroupStatus("restoring");
+
+        /// <summary>
+        /// Constructs a custom DataGroupStatus for a value not among the defined constants.
+        /// </summary>
+        public DataGroupStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DataGroupStatus FindValue(string value)
+        {
+            return FindValue<DataGroupStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DataGroupStatus(string value)
         {
             return FindValue(value);
         }
@@ -1385,6 +1777,52 @@ namespace Amazon.RDS
     }
 
     /// <summary>
+    /// Constants used for properties of type MoveDataGroupOperation.
+    /// </summary>
+    public class MoveDataGroupOperation : ConstantClass
+    {
+        /// <summary>
+        /// Constant CancelMove for MoveDataGroupOperation
+        /// </summary>
+        public static readonly MoveDataGroupOperation CancelMove = new MoveDataGroupOperation("cancel-move");
+
+        /// <summary>
+        /// Constant ExecuteMove for MoveDataGroupOperation
+        /// </summary>
+        public static readonly MoveDataGroupOperation ExecuteMove = new MoveDataGroupOperation("execute-move");
+
+        /// <summary>
+        /// Constant PrepareMove for MoveDataGroupOperation
+        /// </summary>
+        public static readonly MoveDataGroupOperation PrepareMove = new MoveDataGroupOperation("prepare-move");
+
+        /// <summary>
+        /// Constructs a custom MoveDataGroupOperation for a value not among the defined constants.
+        /// </summary>
+        public MoveDataGroupOperation(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MoveDataGroupOperation FindValue(string value)
+        {
+            return FindValue<MoveDataGroupOperation>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MoveDataGroupOperation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ReplicaMode.
     /// </summary>
     public class ReplicaMode : ConstantClass
@@ -1426,6 +1864,67 @@ namespace Amazon.RDS
     }
 
     /// <summary>
+    /// Constants used for properties of type RoutingEndpointStatus.
+    /// </summary>
+    public class RoutingEndpointStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Available for RoutingEndpointStatus
+        /// </summary>
+        public static readonly RoutingEndpointStatus Available = new RoutingEndpointStatus("available");
+
+        /// <summary>
+        /// Constant Creating for RoutingEndpointStatus
+        /// </summary>
+        public static readonly RoutingEndpointStatus Creating = new RoutingEndpointStatus("creating");
+
+        /// <summary>
+        /// Constant Deleting for RoutingEndpointStatus
+        /// </summary>
+        public static readonly RoutingEndpointStatus Deleting = new RoutingEndpointStatus("deleting");
+
+        /// <summary>
+        /// Constant IncompatibleNetwork for RoutingEndpointStatus
+        /// </summary>
+        public static readonly RoutingEndpointStatus IncompatibleNetwork = new RoutingEndpointStatus("incompatible-network");
+
+        /// <summary>
+        /// Constant InsufficientResourceLimits for RoutingEndpointStatus
+        /// </summary>
+        public static readonly RoutingEndpointStatus InsufficientResourceLimits = new RoutingEndpointStatus("insufficient-resource-limits");
+
+        /// <summary>
+        /// Constant Modifying for RoutingEndpointStatus
+        /// </summary>
+        public static readonly RoutingEndpointStatus Modifying = new RoutingEndpointStatus("modifying");
+
+        /// <summary>
+        /// Constructs a custom RoutingEndpointStatus for a value not among the defined constants.
+        /// </summary>
+        public RoutingEndpointStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RoutingEndpointStatus FindValue(string value)
+        {
+            return FindValue<RoutingEndpointStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RoutingEndpointStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SourceType.
     /// </summary>
     public class SourceType : ConstantClass
@@ -1441,9 +1940,24 @@ namespace Amazon.RDS
         public static readonly SourceType CustomEngineVersion = new SourceType("custom-engine-version");
 
         /// <summary>
+        /// Constant DataGroup for SourceType
+        /// </summary>
+        public static readonly SourceType DataGroup = new SourceType("data-group");
+
+        /// <summary>
         /// Constant DbCluster for SourceType
         /// </summary>
         public static readonly SourceType DbCluster = new SourceType("db-cluster");
+
+        /// <summary>
+        /// Constant DbClusterGroup for SourceType
+        /// </summary>
+        public static readonly SourceType DbClusterGroup = new SourceType("db-cluster-group");
+
+        /// <summary>
+        /// Constant DbClusterGroupSnapshot for SourceType
+        /// </summary>
+        public static readonly SourceType DbClusterGroupSnapshot = new SourceType("db-cluster-group-snapshot");
 
         /// <summary>
         /// Constant DbClusterSnapshot for SourceType
@@ -1479,6 +1993,11 @@ namespace Amazon.RDS
         /// Constant DbSnapshot for SourceType
         /// </summary>
         public static readonly SourceType DbSnapshot = new SourceType("db-snapshot");
+
+        /// <summary>
+        /// Constant IntegrationS3tables for SourceType
+        /// </summary>
+        public static readonly SourceType IntegrationS3tables = new SourceType("integration-s3tables");
 
         /// <summary>
         /// Constant ZeroEtl for SourceType

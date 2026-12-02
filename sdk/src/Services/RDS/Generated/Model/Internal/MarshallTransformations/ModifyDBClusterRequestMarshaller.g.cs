@@ -128,6 +128,10 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("CopyTagsToSnapshot", StringUtils.FromBool(publicRequest.CopyTagsToSnapshot.Value));
             }
+            if (publicRequest.IsSetDBClusterGroupUpgradeWave())
+            {
+                request.Parameters.Add("DBClusterGroupUpgradeWave", StringUtils.FromInt(publicRequest.DBClusterGroupUpgradeWave.Value));
+            }
             if (publicRequest.IsSetDBClusterIdentifier())
             {
                 request.Parameters.Add("DBClusterIdentifier", StringUtils.FromString(publicRequest.DBClusterIdentifier));

@@ -335,6 +335,30 @@ namespace Amazon.RDS.Model
         internal bool IsSetCopyTagsToSnapshot() => this.CopyTagsToSnapshot.HasValue;
 
         /// <summary>
+        /// Gets and sets the property DBClusterGroupUpgradeWave. 
+        /// <para>
+        /// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group
+        /// is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order
+        /// of wave number.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can set this only for a DB cluster that belongs to a DB cluster group.
+        /// </para>
+        ///  
+        /// <para>
+        /// Constraints: Must be a value from 1 to 10.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 10)]
+        public int? DBClusterGroupUpgradeWave { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DBClusterGroupUpgradeWave property is set.
+        /// </summary>
+        internal bool IsSetDBClusterGroupUpgradeWave() => this.DBClusterGroupUpgradeWave.HasValue;
+
+        /// <summary>
         /// Gets and sets the property DBClusterIdentifier. 
         /// <para>
         /// The DB cluster identifier for the cluster being modified. This parameter isn't case-sensitive.

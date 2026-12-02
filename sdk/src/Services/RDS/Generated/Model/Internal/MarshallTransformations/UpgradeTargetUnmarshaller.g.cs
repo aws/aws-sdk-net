@@ -108,6 +108,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("SupportsDataGroups", targetDepth))
+                    {
+                        var unmarshaller = NullableBoolUnmarshaller.Instance;
+                        unmarshalledObject.SupportsDataGroups = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("SupportsGlobalDatabases", targetDepth))
                     {
                         var unmarshaller = NullableBoolUnmarshaller.Instance;

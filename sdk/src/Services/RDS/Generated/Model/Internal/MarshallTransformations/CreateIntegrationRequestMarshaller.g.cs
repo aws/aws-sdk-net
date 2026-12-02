@@ -67,6 +67,10 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("DataFilter", StringUtils.FromString(publicRequest.DataFilter));
             }
+            if (publicRequest.IsSetDataRules())
+            {
+                request.Parameters.Add("DataRules", StringUtils.FromString(publicRequest.DataRules));
+            }
             if (publicRequest.IsSetDescription())
             {
                 request.Parameters.Add("Description", StringUtils.FromString(publicRequest.Description));

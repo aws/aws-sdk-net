@@ -120,6 +120,39 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("DBSubnetGroupName", StringUtils.FromString(publicRequest.DBSubnetGroupName));
             }
+            if (publicRequest.IsSetDataGroupRestoreConfigurations())
+            {
+                if (publicRequest.DataGroupRestoreConfigurations.Count == 0)
+                {
+                    request.Parameters.Add("DataGroupRestoreConfigurations", "");
+                }
+                else
+                {
+                    int index0 = 1;
+                    foreach (var item0 in publicRequest.DataGroupRestoreConfigurations)
+                    {
+                        if (item0.IsSetAdditionalEncryptionContext())
+                        {
+                            int index1 = 1;
+                            foreach (var kvp1 in item0.AdditionalEncryptionContext)
+                            {
+                                request.Parameters.Add("DataGroupRestoreConfigurations" + ".DataGroupRestoreConfiguration" + "." + index0 + ".AdditionalEncryptionContext" + ".entry" + "." + index1 + ".key", StringUtils.FromString(kvp1.Key));
+                                request.Parameters.Add("DataGroupRestoreConfigurations" + ".DataGroupRestoreConfiguration" + "." + index0 + ".AdditionalEncryptionContext" + ".entry" + "." + index1 + ".value", StringUtils.FromString(kvp1.Value));
+                                index1++;
+                            }
+                        }
+                        if (item0.IsSetDataGroupIdentifier())
+                        {
+                            request.Parameters.Add("DataGroupRestoreConfigurations" + ".DataGroupRestoreConfiguration" + "." + index0 + ".DataGroupIdentifier", StringUtils.FromString(item0.DataGroupIdentifier));
+                        }
+                        if (item0.IsSetKmsKeyId())
+                        {
+                            request.Parameters.Add("DataGroupRestoreConfigurations" + ".DataGroupRestoreConfiguration" + "." + index0 + ".KmsKeyId", StringUtils.FromString(item0.KmsKeyId));
+                        }
+                        index0++;
+                    }
+                }
+            }
             if (publicRequest.IsSetDatabaseName())
             {
                 request.Parameters.Add("DatabaseName", StringUtils.FromString(publicRequest.DatabaseName));

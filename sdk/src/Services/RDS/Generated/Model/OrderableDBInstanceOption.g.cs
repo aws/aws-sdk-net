@@ -451,6 +451,20 @@ namespace Amazon.RDS.Model
         internal bool IsSetSupportsClusters() => this.SupportsClusters.HasValue;
 
         /// <summary>
+        /// Gets and sets the property SupportsDBClusterGroup. 
+        /// <para>
+        /// Indicates whether you can use this DB instance class with this DB engine version in
+        /// a DB cluster that belongs to a DB cluster group.
+        /// </para>
+        /// </summary>
+        public bool? SupportsDBClusterGroup { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SupportsDBClusterGroup property is set.
+        /// </summary>
+        internal bool IsSetSupportsDBClusterGroup() => this.SupportsDBClusterGroup.HasValue;
+
+        /// <summary>
         /// Gets and sets the property SupportsDedicatedLogVolume. 
         /// <para>
         /// Indicates whether a DB instance supports using a dedicated log volume (DLV).

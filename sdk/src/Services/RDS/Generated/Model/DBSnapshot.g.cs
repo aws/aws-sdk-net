@@ -534,8 +534,47 @@ namespace Amazon.RDS.Model
         /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// Specifies the status of this DB snapshot.
+        /// The status of this DB snapshot. Valid statuses are the following:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>available</c> - The DB snapshot is complete. You can restore from it, copy it,
+        /// or share it.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>creating</c> - Amazon RDS is creating the DB snapshot or copying data into it.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>pending</c> - A cross-Region copy of the DB snapshot is scheduled but hasn't started
+        /// yet.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>upgrading</c> - Amazon RDS is upgrading the engine version of the DB snapshot.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>sharing</c> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot
+        /// is shared with.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>deleted</c> - Amazon RDS is deleting the DB snapshot. The <c>DeleteDBSnapshot</c>
+        /// operation returns this status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>failed</c> - The DB snapshot couldn't be created, copied, or upgraded. You can
+        /// delete the DB snapshot.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>unavailable</c> - The DB snapshot can't be used, for example because the snapshot
+        /// is corrupted. You can't recover the DB snapshot from this state.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public string Status { get; set; }
 

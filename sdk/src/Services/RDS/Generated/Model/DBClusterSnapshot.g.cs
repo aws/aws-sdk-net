@@ -100,6 +100,19 @@ namespace Amazon.RDS.Model
         internal bool IsSetClusterCreateTime() => this.ClusterCreateTime.HasValue;
 
         /// <summary>
+        /// Gets and sets the property CustomDataGroupPresent. 
+        /// <para>
+        /// Specifies whether the DB cluster snapshot contains data groups that you created.
+        /// </para>
+        /// </summary>
+        public bool? CustomDataGroupPresent { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CustomDataGroupPresent property is set.
+        /// </summary>
+        internal bool IsSetCustomDataGroupPresent() => this.CustomDataGroupPresent.HasValue;
+
+        /// <summary>
         /// Gets and sets the property DBClusterIdentifier. 
         /// <para>
         /// The DB cluster identifier of the DB cluster that this DB cluster snapshot was created
@@ -359,6 +372,14 @@ namespace Amazon.RDS.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>creating</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>deleted</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>failed</c> 
         /// </para>
         ///  </li> </ul>
         /// </summary>
