@@ -189,6 +189,12 @@ namespace Amazon.NetworkManager.Model
         IListContextsPaginator ListContexts(ListContextsRequest request);
 
         /// <summary>
+        /// Paginator for ListCoreNetworkDryRunRoutes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCoreNetworkDryRunRoutesPaginator ListCoreNetworkDryRunRoutes(ListCoreNetworkDryRunRoutesRequest request);
+
+        /// <summary>
         /// Paginator for ListCoreNetworkPolicyVersions operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -211,6 +217,18 @@ namespace Amazon.NetworkManager.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListCoreNetworksPaginator ListCoreNetworks(ListCoreNetworksRequest request);
+
+        /// <summary>
+        /// Paginator for ListNetworkScopePrincipals operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListNetworkScopePrincipalsPaginator ListNetworkScopePrincipals(ListNetworkScopePrincipalsRequest request);
+
+        /// <summary>
+        /// Paginator for ListNetworkScopes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListNetworkScopesPaginator ListNetworkScopes(ListNetworkScopesRequest request);
 
         /// <summary>
         /// Paginator for ListPeerings operation

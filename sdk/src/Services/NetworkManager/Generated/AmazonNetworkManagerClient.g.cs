@@ -756,6 +756,106 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates an AWS account with a network scope as a principal. The network scope must
+        /// be in the <c>AVAILABLE</c> state, and the account can't already be a principal of
+        /// the network scope in any state. To associate a principal again, disassociate it and
+        /// wait until <c>ListNetworkScopePrincipals</c> no longer returns it. The principal is
+        /// returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateNetworkScopePrincipal service method.</param>
+        /// <returns>The response from the AssociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal">REST API Reference for AssociateNetworkScopePrincipal Operation</seealso>
+        public virtual AssociateNetworkScopePrincipalResponse AssociateNetworkScopePrincipal(AssociateNetworkScopePrincipalRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateNetworkScopePrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateNetworkScopePrincipalResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateNetworkScopePrincipalResponse>(request, options);
+        }
+#else
+        internal virtual AssociateNetworkScopePrincipalResponse AssociateNetworkScopePrincipal(AssociateNetworkScopePrincipalRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateNetworkScopePrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateNetworkScopePrincipalResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateNetworkScopePrincipalResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Associates an AWS account with a network scope as a principal. The network scope must
+        /// be in the <c>AVAILABLE</c> state, and the account can't already be a principal of
+        /// the network scope in any state. To associate a principal again, disassociate it and
+        /// wait until <c>ListNetworkScopePrincipals</c> no longer returns it. The principal is
+        /// returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateNetworkScopePrincipal service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal">REST API Reference for AssociateNetworkScopePrincipal Operation</seealso>
+        public virtual Task<AssociateNetworkScopePrincipalResponse> AssociateNetworkScopePrincipalAsync(AssociateNetworkScopePrincipalRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateNetworkScopePrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateNetworkScopePrincipalResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AssociateNetworkScopePrincipalResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Associates a transit gateway Connect peer with a device, and optionally, with a link.
         /// If you specify a link, it must be associated with the specified device. 
         /// 
@@ -1758,6 +1858,104 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = CreateLinkResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateLinkResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a network scope for AWS Ops Agent for networking. A network scope defines
+        /// the AWS accounts and Regions that AWS Ops Agent for networking analyzes.
+        /// 
+        ///  
+        /// <para>
+        /// The network scope starts in the <c>PENDING</c> state and moves to <c>AVAILABLE</c>
+        /// when it's ready, or to <c>FAILED</c> if a prerequisite is missing. To associate accounts
+        /// with it, call <c>AssociateNetworkScopePrincipal</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateNetworkScope service method.</param>
+        /// <returns>The response from the CreateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope">REST API Reference for CreateNetworkScope Operation</seealso>
+        public virtual CreateNetworkScopeResponse CreateNetworkScope(CreateNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<CreateNetworkScopeResponse>(request, options);
+        }
+#else
+        internal virtual CreateNetworkScopeResponse CreateNetworkScope(CreateNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<CreateNetworkScopeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a network scope for AWS Ops Agent for networking. A network scope defines
+        /// the AWS accounts and Regions that AWS Ops Agent for networking analyzes.
+        /// 
+        ///  
+        /// <para>
+        /// The network scope starts in the <c>PENDING</c> state and moves to <c>AVAILABLE</c>
+        /// when it's ready, or to <c>FAILED</c> if a prerequisite is missing. To associate accounts
+        /// with it, call <c>AssociateNetworkScopePrincipal</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope">REST API Reference for CreateNetworkScope Operation</seealso>
+        public virtual Task<CreateNetworkScopeResponse> CreateNetworkScopeAsync(CreateNetworkScopeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateNetworkScopeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateNetworkScopeResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3346,6 +3544,100 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a network scope. You can delete a network scope that is in the <c>AVAILABLE</c>,
+        /// <c>UPDATING</c>, or <c>FAILED</c> state. The response returns the network scope in
+        /// the <c>DELETING</c> state. <c>GetNetworkScope</c> and <c>ListNetworkScopes</c> return
+        /// the network scope while it's being deleted and for 2 hours after it's deleted. This
+        /// operation is idempotent: if the network scope is already <c>DELETING</c>, or it became
+        /// <c>DELETED</c> less than 2 hours ago, the operation returns it unchanged. After that,
+        /// the operation returns <c>ResourceNotFoundException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteNetworkScope service method.</param>
+        /// <returns>The response from the DeleteNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope">REST API Reference for DeleteNetworkScope Operation</seealso>
+        public virtual DeleteNetworkScopeResponse DeleteNetworkScope(DeleteNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteNetworkScopeResponse>(request, options);
+        }
+#else
+        internal virtual DeleteNetworkScopeResponse DeleteNetworkScope(DeleteNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteNetworkScopeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a network scope. You can delete a network scope that is in the <c>AVAILABLE</c>,
+        /// <c>UPDATING</c>, or <c>FAILED</c> state. The response returns the network scope in
+        /// the <c>DELETING</c> state. <c>GetNetworkScope</c> and <c>ListNetworkScopes</c> return
+        /// the network scope while it's being deleted and for 2 hours after it's deleted. This
+        /// operation is idempotent: if the network scope is already <c>DELETING</c>, or it became
+        /// <c>DELETED</c> less than 2 hours ago, the operation returns it unchanged. After that,
+        /// the operation returns <c>ResourceNotFoundException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope">REST API Reference for DeleteNetworkScope Operation</seealso>
+        public virtual Task<DeleteNetworkScopeResponse> DeleteNetworkScopeAsync(DeleteNetworkScopeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteNetworkScopeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteNetworkScopeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes an existing peering connection.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeletePeering service method.</param>
@@ -4268,6 +4560,100 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = DisassociateLinkResponseUnmarshaller.Instance;
 
             return InvokeAsync<DisassociateLinkResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Disassociates a principal from a network scope. The network scope must be in the <c>AVAILABLE</c>
+        /// state. This operation is idempotent: if the principal is already <c>DISASSOCIATING</c>,
+        /// the operation returns it unchanged. When the removal is complete, the principal is
+        /// deleted, and later requests return <c>ResourceNotFoundException</c>. The principal
+        /// is returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateNetworkScopePrincipal service method.</param>
+        /// <returns>The response from the DisassociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal">REST API Reference for DisassociateNetworkScopePrincipal Operation</seealso>
+        public virtual DisassociateNetworkScopePrincipalResponse DisassociateNetworkScopePrincipal(DisassociateNetworkScopePrincipalRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateNetworkScopePrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateNetworkScopePrincipalResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateNetworkScopePrincipalResponse>(request, options);
+        }
+#else
+        internal virtual DisassociateNetworkScopePrincipalResponse DisassociateNetworkScopePrincipal(DisassociateNetworkScopePrincipalRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateNetworkScopePrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateNetworkScopePrincipalResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateNetworkScopePrincipalResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Disassociates a principal from a network scope. The network scope must be in the <c>AVAILABLE</c>
+        /// state. This operation is idempotent: if the principal is already <c>DISASSOCIATING</c>,
+        /// the operation returns it unchanged. When the removal is complete, the principal is
+        /// deleted, and later requests return <c>ResourceNotFoundException</c>. The principal
+        /// is returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateNetworkScopePrincipal service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal">REST API Reference for DisassociateNetworkScopePrincipal Operation</seealso>
+        public virtual Task<DisassociateNetworkScopePrincipalResponse> DisassociateNetworkScopePrincipalAsync(DisassociateNetworkScopePrincipalRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateNetworkScopePrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateNetworkScopePrincipalResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisassociateNetworkScopePrincipalResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -5960,6 +6346,80 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about a network scope.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetNetworkScope service method.</param>
+        /// <returns>The response from the GetNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope">REST API Reference for GetNetworkScope Operation</seealso>
+        public virtual GetNetworkScopeResponse GetNetworkScope(GetNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<GetNetworkScopeResponse>(request, options);
+        }
+#else
+        internal virtual GetNetworkScopeResponse GetNetworkScope(GetNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<GetNetworkScopeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about a network scope.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope">REST API Reference for GetNetworkScope Operation</seealso>
+        public virtual Task<GetNetworkScopeResponse> GetNetworkScopeAsync(GetNetworkScopeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetNetworkScopeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetNetworkScopeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Gets the network telemetry of the specified global network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetNetworkTelemetry service method.</param>
@@ -7602,6 +8062,98 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the routes that a core network policy version produces in a segment or network
+        /// function group at an edge location. Each route shows how it changes compared to the
+        /// current routes of the core network.
+        /// 
+        ///  
+        /// <para>
+        /// Before you call this operation, use <c>StartCoreNetworkPolicyDryRun</c> to start a
+        /// dry run of the policy version, and wait for the dry run to reach the <c>AVAILABLE</c>
+        /// state.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCoreNetworkDryRunRoutes service method.</param>
+        /// <returns>The response from the ListCoreNetworkDryRunRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes">REST API Reference for ListCoreNetworkDryRunRoutes Operation</seealso>
+        public virtual ListCoreNetworkDryRunRoutesResponse ListCoreNetworkDryRunRoutes(ListCoreNetworkDryRunRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCoreNetworkDryRunRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCoreNetworkDryRunRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<ListCoreNetworkDryRunRoutesResponse>(request, options);
+        }
+#else
+        internal virtual ListCoreNetworkDryRunRoutesResponse ListCoreNetworkDryRunRoutes(ListCoreNetworkDryRunRoutesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCoreNetworkDryRunRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCoreNetworkDryRunRoutesResponseUnmarshaller.Instance;
+
+            return Invoke<ListCoreNetworkDryRunRoutesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the routes that a core network policy version produces in a segment or network
+        /// function group at an edge location. Each route shows how it changes compared to the
+        /// current routes of the core network.
+        /// 
+        ///  
+        /// <para>
+        /// Before you call this operation, use <c>StartCoreNetworkPolicyDryRun</c> to start a
+        /// dry run of the policy version, and wait for the dry run to reach the <c>AVAILABLE</c>
+        /// state.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCoreNetworkDryRunRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCoreNetworkDryRunRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes">REST API Reference for ListCoreNetworkDryRunRoutes Operation</seealso>
+        public virtual Task<ListCoreNetworkDryRunRoutesResponse> ListCoreNetworkDryRunRoutesAsync(ListCoreNetworkDryRunRoutesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCoreNetworkDryRunRoutesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCoreNetworkDryRunRoutesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListCoreNetworkDryRunRoutesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of core network policy versions.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCoreNetworkPolicyVersions service method.</param>
@@ -7888,6 +8440,152 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = ListCoreNetworksResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListCoreNetworksResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the principals associated with a network scope. Results are paginated. To get
+        /// the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopePrincipals service method.</param>
+        /// <returns>The response from the ListNetworkScopePrincipals service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals">REST API Reference for ListNetworkScopePrincipals Operation</seealso>
+        public virtual ListNetworkScopePrincipalsResponse ListNetworkScopePrincipals(ListNetworkScopePrincipalsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListNetworkScopePrincipalsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListNetworkScopePrincipalsResponseUnmarshaller.Instance;
+
+            return Invoke<ListNetworkScopePrincipalsResponse>(request, options);
+        }
+#else
+        internal virtual ListNetworkScopePrincipalsResponse ListNetworkScopePrincipals(ListNetworkScopePrincipalsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListNetworkScopePrincipalsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListNetworkScopePrincipalsResponseUnmarshaller.Instance;
+
+            return Invoke<ListNetworkScopePrincipalsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the principals associated with a network scope. Results are paginated. To get
+        /// the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopePrincipals service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListNetworkScopePrincipals service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals">REST API Reference for ListNetworkScopePrincipals Operation</seealso>
+        public virtual Task<ListNetworkScopePrincipalsResponse> ListNetworkScopePrincipalsAsync(ListNetworkScopePrincipalsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListNetworkScopePrincipalsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListNetworkScopePrincipalsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListNetworkScopePrincipalsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the network scopes owned by your AWS account in the current Region. Results
+        /// are paginated. To get the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopes service method.</param>
+        /// <returns>The response from the ListNetworkScopes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes">REST API Reference for ListNetworkScopes Operation</seealso>
+        public virtual ListNetworkScopesResponse ListNetworkScopes(ListNetworkScopesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListNetworkScopesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListNetworkScopesResponseUnmarshaller.Instance;
+
+            return Invoke<ListNetworkScopesResponse>(request, options);
+        }
+#else
+        internal virtual ListNetworkScopesResponse ListNetworkScopes(ListNetworkScopesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListNetworkScopesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListNetworkScopesResponseUnmarshaller.Instance;
+
+            return Invoke<ListNetworkScopesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the network scopes owned by your AWS account in the current Region. Results
+        /// are paginated. To get the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListNetworkScopes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes">REST API Reference for ListNetworkScopes Operation</seealso>
+        public virtual Task<ListNetworkScopesResponse> ListNetworkScopesAsync(ListNetworkScopesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListNetworkScopesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListNetworkScopesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListNetworkScopesResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -8904,6 +9602,108 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = RestoreCoreNetworkPolicyVersionResponseUnmarshaller.Instance;
 
             return InvokeAsync<RestoreCoreNetworkPolicyVersionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a dry run of a core network policy version. A dry run calculates the routes
+        /// that the policy version produces, without applying the policy version to your core
+        /// network. Use <c>ListCoreNetworkDryRunRoutes</c> to compare these routes to the current
+        /// routes of your core network.
+        /// 
+        ///  
+        /// <para>
+        /// The dry run is in the <c>PENDING</c> state when it starts, and changes to <c>AVAILABLE</c>
+        /// when its results are ready. To check the state of a dry run, call <c>GetCoreNetworkPolicy</c>
+        /// and check the <c>DryRunState</c> of the policy version.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartCoreNetworkPolicyDryRun service method.</param>
+        /// <returns>The response from the StartCoreNetworkPolicyDryRun service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun">REST API Reference for StartCoreNetworkPolicyDryRun Operation</seealso>
+        public virtual StartCoreNetworkPolicyDryRunResponse StartCoreNetworkPolicyDryRun(StartCoreNetworkPolicyDryRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartCoreNetworkPolicyDryRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartCoreNetworkPolicyDryRunResponseUnmarshaller.Instance;
+
+            return Invoke<StartCoreNetworkPolicyDryRunResponse>(request, options);
+        }
+#else
+        internal virtual StartCoreNetworkPolicyDryRunResponse StartCoreNetworkPolicyDryRun(StartCoreNetworkPolicyDryRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartCoreNetworkPolicyDryRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartCoreNetworkPolicyDryRunResponseUnmarshaller.Instance;
+
+            return Invoke<StartCoreNetworkPolicyDryRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Starts a dry run of a core network policy version. A dry run calculates the routes
+        /// that the policy version produces, without applying the policy version to your core
+        /// network. Use <c>ListCoreNetworkDryRunRoutes</c> to compare these routes to the current
+        /// routes of your core network.
+        /// 
+        ///  
+        /// <para>
+        /// The dry run is in the <c>PENDING</c> state when it starts, and changes to <c>AVAILABLE</c>
+        /// when its results are ready. To check the state of a dry run, call <c>GetCoreNetworkPolicy</c>
+        /// and check the <c>DryRunState</c> of the policy version.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartCoreNetworkPolicyDryRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartCoreNetworkPolicyDryRun service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun">REST API Reference for StartCoreNetworkPolicyDryRun Operation</seealso>
+        public virtual Task<StartCoreNetworkPolicyDryRunResponse> StartCoreNetworkPolicyDryRunAsync(StartCoreNetworkPolicyDryRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartCoreNetworkPolicyDryRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartCoreNetworkPolicyDryRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StartCoreNetworkPolicyDryRunResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -10032,6 +10832,106 @@ namespace Amazon.NetworkManager
             options.ResponseUnmarshaller = UpdateNetworkResourceMetadataResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateNetworkResourceMetadataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the name or the Regions of a network scope. You must specify at least one
+        /// of <c>Name</c> or <c>NetworkScopeRegions</c>. The network scope must be in the <c>AVAILABLE</c>
+        /// state. You can't change the access mode of a network scope.
+        /// 
+        ///  
+        /// <para>
+        /// A change to the Regions takes effect asynchronously, and the network scope is in the
+        /// <c>UPDATING</c> state until the change is complete. A change to the name only takes
+        /// effect immediately.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateNetworkScope service method.</param>
+        /// <returns>The response from the UpdateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope">REST API Reference for UpdateNetworkScope Operation</seealso>
+        public virtual UpdateNetworkScopeResponse UpdateNetworkScope(UpdateNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateNetworkScopeResponse>(request, options);
+        }
+#else
+        internal virtual UpdateNetworkScopeResponse UpdateNetworkScope(UpdateNetworkScopeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateNetworkScopeResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateNetworkScopeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the name or the Regions of a network scope. You must specify at least one
+        /// of <c>Name</c> or <c>NetworkScopeRegions</c>. The network scope must be in the <c>AVAILABLE</c>
+        /// state. You can't change the access mode of a network scope.
+        /// 
+        ///  
+        /// <para>
+        /// A change to the Regions takes effect asynchronously, and the network scope is in the
+        /// <c>UPDATING</c> state until the change is complete. A change to the name only takes
+        /// effect immediately.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope">REST API Reference for UpdateNetworkScope Operation</seealso>
+        public virtual Task<UpdateNetworkScopeResponse> UpdateNetworkScopeAsync(UpdateNetworkScopeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateNetworkScopeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateNetworkScopeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateNetworkScopeResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

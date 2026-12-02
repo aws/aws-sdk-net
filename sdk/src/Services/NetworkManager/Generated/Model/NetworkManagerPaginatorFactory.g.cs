@@ -241,6 +241,14 @@ namespace Amazon.NetworkManager.Model
         }
 
         /// <summary>
+        /// Paginator for ListCoreNetworkDryRunRoutes operation
+        /// </summary>
+        public IListCoreNetworkDryRunRoutesPaginator ListCoreNetworkDryRunRoutes(ListCoreNetworkDryRunRoutesRequest request)
+        {
+            return new ListCoreNetworkDryRunRoutesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListCoreNetworkPolicyVersions operation
         /// </summary>
         public IListCoreNetworkPolicyVersionsPaginator ListCoreNetworkPolicyVersions(ListCoreNetworkPolicyVersionsRequest request)
@@ -270,6 +278,22 @@ namespace Amazon.NetworkManager.Model
         public IListCoreNetworksPaginator ListCoreNetworks(ListCoreNetworksRequest request)
         {
             return new ListCoreNetworksPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListNetworkScopePrincipals operation
+        /// </summary>
+        public IListNetworkScopePrincipalsPaginator ListNetworkScopePrincipals(ListNetworkScopePrincipalsRequest request)
+        {
+            return new ListNetworkScopePrincipalsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListNetworkScopes operation
+        /// </summary>
+        public IListNetworkScopesPaginator ListNetworkScopes(ListNetworkScopesRequest request)
+        {
+            return new ListNetworkScopesPaginator(this.client, request);
         }
 
         /// <summary>

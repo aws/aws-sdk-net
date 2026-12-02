@@ -104,6 +104,23 @@ namespace Amazon.NetworkManager.Model
         /// </summary>
         internal bool IsSetReason() => this.Reason != null;
 
+        /// <summary>
+        /// Gets and sets the property ReasonCode. 
+        /// <para>
+        /// A prerequisite that you must complete before you retry the request. Only the network
+        /// scope operations return this value. Branch on this value rather than on <c>Message</c>.
+        /// These are the same codes that a network scope and a network scope principal carry
+        /// in <c>StateReason</c>, so a prerequisite that is missing when you make the request
+        /// and one that is found to be missing later are reported the same way.
+        /// </para>
+        /// </summary>
+        public ErrorReasonCode ReasonCode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReasonCode property is set.
+        /// </summary>
+        internal bool IsSetReasonCode() => this.ReasonCode != null;
+
 #if !NETSTANDARD
         /// <summary>
         /// Constructs a new instance of the ValidationException class with serialized data.
@@ -117,6 +134,7 @@ namespace Amazon.NetworkManager.Model
         {
             this.Fields = (List<ValidationExceptionField>)info.GetValue("Fields", typeof(List<ValidationExceptionField>));
             this.Reason = (ValidationExceptionReason)info.GetValue("Reason", typeof(ValidationExceptionReason));
+            this.ReasonCode = (ErrorReasonCode)info.GetValue("ReasonCode", typeof(ErrorReasonCode));
         }
 
         /// <summary>
@@ -131,6 +149,7 @@ namespace Amazon.NetworkManager.Model
             base.GetObjectData(info, context);
             info.AddValue("Fields", this.Fields);
             info.AddValue("Reason", this.Reason);
+            info.AddValue("ReasonCode", this.ReasonCode);
         }
 #endif
     }

@@ -68,6 +68,55 @@ namespace Amazon.NetworkManager.Model
         internal bool IsSetDestinations() => this.Destinations != null && (this.Destinations.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property DryRunChangeState. 
+        /// <para>
+        /// How the route changes when the policy version is applied, compared to the current
+        /// routes of the core network. Only <c>ListCoreNetworkDryRunRoutes</c> returns this value.
+        /// </para>
+        ///  
+        /// <para>
+        /// Possible values:
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>ADDED</c> - The policy version adds the route.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>REMOVED</c> - The policy version removes the route.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>UPDATED</c> - The policy version changes the route.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>NO_CHANGES</c> - The policy version doesn't change the route.
+        /// </para>
+        /// </summary>
+        public DryRunChangeState DryRunChangeState { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DryRunChangeState property is set.
+        /// </summary>
+        internal bool IsSetDryRunChangeState() => this.DryRunChangeState != null;
+
+        /// <summary>
+        /// Gets and sets the property IsOverlappingRoute. 
+        /// <para>
+        /// Indicates whether the route overlaps with another route, so that the route used to
+        /// forward traffic can't be determined. Only <c>ListCoreNetworkDryRunRoutes</c> returns
+        /// this value.
+        /// </para>
+        /// </summary>
+        public bool? IsOverlappingRoute { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IsOverlappingRoute property is set.
+        /// </summary>
+        internal bool IsSetIsOverlappingRoute() => this.IsOverlappingRoute.HasValue;
+
+        /// <summary>
         /// Gets and sets the property PrefixListId. 
         /// <para>
         /// The ID of the prefix list.
@@ -84,7 +133,14 @@ namespace Amazon.NetworkManager.Model
         /// <summary>
         /// Gets and sets the property State. 
         /// <para>
-        /// The route state. The possible values are <c>active</c> and <c>blackhole</c>.
+        /// The route state. The possible values are <c>ACTIVE</c>, <c>BLACKHOLE</c>, and <c>PENDING_DEPLOYMENT</c>.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>PENDING_DEPLOYMENT</c> - The route might not be installed, because routing policies
+        /// or service insertion act on an overlapping CIDR block. The route is resolved only
+        /// after the policy version is deployed. Only <c>ListCoreNetworkDryRunRoutes</c> returns
+        /// this value.
         /// </para>
         /// </summary>
         public RouteState State { get; set; }

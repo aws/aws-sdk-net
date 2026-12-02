@@ -51,10 +51,10 @@ namespace Amazon.NetworkManager.Internal
         {
             var config = (AmazonNetworkManagerConfig)requestContext.ClientConfig;
             var result = new NetworkManagerEndpointParameters();
+            result.Region = requestContext.Request.AlternateEndpoint?.SystemName ?? config.RegionEndpoint?.SystemName;
             result.UseDualStack = config.UseDualstackEndpoint;
             result.UseFIPS = config.UseFIPSEndpoint;
             result.Endpoint = config.ServiceURL;
-            result.Region = requestContext.Request.AlternateEndpoint?.SystemName ?? config.RegionEndpoint?.SystemName;
 
             // The region needs to be determined from the ServiceURL if not set.
             var regionEndpoint = config.RegionEndpoint;
@@ -82,6 +82,69 @@ namespace Amazon.NetworkManager.Internal
             if (requestContext.Request.AlternateEndpoint != null)
             {
                 result.Region = requestContext.Request.AlternateEndpoint.SystemName;
+            }
+
+            // Assign staticContextParams and contextParam per operation
+            if (requestContext.RequestName == "AssociateNetworkScopePrincipalRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "CreateNetworkScopeRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "DeleteNetworkScopeRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "DisassociateNetworkScopePrincipalRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "GetNetworkScopeRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "ListNetworkScopePrincipalsRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "ListNetworkScopesRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
+            }
+            if (requestContext.RequestName == "ListTagsForResourceRequest")
+            {
+                result.OperationType = "TAGGING";
+                var request = (ListTagsForResourceRequest)requestContext.OriginalRequest;
+                result.ResourceARN = request.ResourceArn;
+                return result;
+            }
+            if (requestContext.RequestName == "TagResourceRequest")
+            {
+                result.OperationType = "TAGGING";
+                var request = (TagResourceRequest)requestContext.OriginalRequest;
+                result.ResourceARN = request.ResourceArn;
+                return result;
+            }
+            if (requestContext.RequestName == "UntagResourceRequest")
+            {
+                result.OperationType = "TAGGING";
+                var request = (UntagResourceRequest)requestContext.OriginalRequest;
+                result.ResourceARN = request.ResourceArn;
+                return result;
+            }
+            if (requestContext.RequestName == "UpdateNetworkScopeRequest")
+            {
+                result.NetworkAgentRegional = true;
+                return result;
             }
 
             return result;

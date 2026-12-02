@@ -72,6 +72,23 @@ namespace Amazon.NetworkManager.Model
         /// </summary>
         public AccessDeniedException(string message, Amazon.Runtime.ErrorType errorType, string errorCode, string requestId, HttpStatusCode statusCode) : base(message, errorType, errorCode, requestId, statusCode) { }
 
+        /// <summary>
+        /// Gets and sets the property ReasonCode. 
+        /// <para>
+        /// A prerequisite that you must complete before you retry the request. Only the network
+        /// scope operations return this value. Branch on this value rather than on <c>Message</c>.
+        /// These are the same codes that a network scope and a network scope principal carry
+        /// in <c>StateReason</c>, so a prerequisite that is missing when you make the request
+        /// and one that is found to be missing later are reported the same way.
+        /// </para>
+        /// </summary>
+        public ErrorReasonCode ReasonCode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReasonCode property is set.
+        /// </summary>
+        internal bool IsSetReasonCode() => this.ReasonCode != null;
+
 #if !NETSTANDARD
         /// <summary>
         /// Constructs a new instance of the AccessDeniedException class with serialized data.
@@ -83,6 +100,7 @@ namespace Amazon.NetworkManager.Model
         protected AccessDeniedException(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
             : base(info, context)
         {
+            this.ReasonCode = (ErrorReasonCode)info.GetValue("ReasonCode", typeof(ErrorReasonCode));
         }
 
         /// <summary>
@@ -95,6 +113,7 @@ namespace Amazon.NetworkManager.Model
         public override void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
         {
             base.GetObjectData(info, context);
+            info.AddValue("ReasonCode", this.ReasonCode);
         }
 #endif
     }
