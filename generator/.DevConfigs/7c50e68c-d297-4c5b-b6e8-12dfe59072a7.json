@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Added the schema types and the shape writer and reader contract in Amazon.Runtime.Serde, the basis of schema-based serialization. Nothing uses them yet."
+    ],
+    "type": "minor",
+    "updateMinimum": false
+  }
+}
