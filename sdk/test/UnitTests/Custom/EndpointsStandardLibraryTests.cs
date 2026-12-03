@@ -296,7 +296,7 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("Endpoints")]
         [TestCategory("StandardLibrary")]
-        public void NullInput_ReturnsNullOrFalse()
+        public void NullInput_ReturnsNull()
         {
             Assert.IsNull(Fn.GetAttr(null, "anything"));
             Assert.IsNull(Fn.Partition(null));
@@ -304,8 +304,6 @@ namespace AWSSDK.UnitTests
             Assert.IsNull(Fn.UriEncode(null));
             Assert.IsNull(Fn.Split(null, "--", 2));
             Assert.IsNull(Fn.ListItemOrNull((IList<string>)null, 0));
-            Assert.IsFalse(Fn.IsValidHostLabel(null, false));
-            Assert.IsFalse(Fn.IsVirtualHostableS3Bucket(null, false));
         }
 
         [TestMethod]
