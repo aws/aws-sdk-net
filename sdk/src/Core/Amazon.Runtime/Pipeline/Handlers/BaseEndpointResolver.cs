@@ -31,6 +31,22 @@ namespace Amazon.Runtime.Internal
     /// </summary>
     public class BaseEndpointResolver : PipelineHandler
     {
+        private sealed class ParsedEndpointUrl
+        {
+            public ParsedEndpointUrl(string url, Uri uri)
+            {
+                Url = url;
+                Uri = uri;
+            }
+
+            public string Url { get; }
+            public Uri Uri { get; }
+        }
+
+        // The last URL parsed by this resolver. A client resolves the same URL for most requests, so the
+        // Uri is reused instead of parsed again. Published as one reference so concurrent requests see a matching pair.
+        private ParsedEndpointUrl _lastParsedUrl;
+
         public override void InvokeSync(IExecutionContext executionContext)
         {
             PreInvoke(executionContext);
@@ -58,7 +74,7 @@ namespace Amazon.Runtime.Internal
             var config = requestContext.ClientConfig;
 
             var endpoint = GetEndpoint(executionContext, parameters);
-            requestContext.Request.Endpoint = new Uri(endpoint.URL);
+            requestContext.Request.Endpoint = ParseEndpointUrl(endpoint.URL);
             requestContext.Request.EndpointAttributes = endpoint.RawAttributesOrNull;
             requestContext.Request.EndpointAuthSchemes = endpoint.AuthSchemes;
 
@@ -89,6 +105,19 @@ namespace Amazon.Runtime.Internal
             {
                 requestContext.Request.AuthenticationRegion = config.AuthenticationRegion;
             }
+        }
+
+        private Uri ParseEndpointUrl(string url)
+        {
+            var last = _lastParsedUrl;
+            if (last != null && string.Equals(last.Url, url, StringComparison.Ordinal))
+            {
+                return last.Uri;
+            }
+
+            var uri = new Uri(url);
+            _lastParsedUrl = new ParsedEndpointUrl(url, uri);
+            return uri;
         }
 
         public virtual Endpoint GetEndpoint(IExecutionContext executionContext)
