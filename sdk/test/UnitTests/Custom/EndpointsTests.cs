@@ -196,6 +196,33 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
+        /// Requests that resolve to the same URL share one parsed Uri and a different URL is parsed again.
+        /// </summary>
+        [TestMethod]
+        [TestCategory("Endpoints")]
+        public void EndpointResolverReusesTheParsedUriForTheSameUrl()
+        {
+            var provider = new CountingEndpointProvider();
+            var resolver = new ParameterizedEndpointResolver();
+
+            Uri Resolve()
+            {
+                var executionContext = CreateExecutionContext(provider);
+                resolver.ProcessRequestHandlers(executionContext);
+                return executionContext.RequestContext.Request.Endpoint;
+            }
+
+            var first = Resolve();
+            var second = Resolve();
+            resolver.Region = "eu-west-1";
+            var other = Resolve();
+
+            Assert.AreSame(first, second);
+            Assert.AreEqual("https://us-east-1.localhost:7777/", first.ToString());
+            Assert.AreEqual("https://eu-west-1.localhost:7777/", other.ToString());
+        }
+
+        /// <summary>
         /// Resolvers that do not map parameters (the base implementation returns null) resolve on every call without failing.
         /// </summary>
         [TestMethod]
