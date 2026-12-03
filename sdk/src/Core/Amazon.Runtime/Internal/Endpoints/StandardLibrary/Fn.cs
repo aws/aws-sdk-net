@@ -183,7 +183,7 @@ namespace Amazon.Runtime.Internal.Endpoints.StandardLibrary
         /// <summary>
         /// Same as <see cref="IsValidHostLabel(string, bool)"/>, without allocating the labels.
         /// </summary>
-        public static bool IsValidHostLabel(ReadOnlySpan<char> hostLabel, bool allowSubDomains)
+        internal static bool IsValidHostLabel(ReadOnlySpan<char> hostLabel, bool allowSubDomains)
         {
             while (allowSubDomains)
             {
@@ -238,7 +238,7 @@ namespace Amazon.Runtime.Internal.Endpoints.StandardLibrary
         /// <summary>
         /// Same as <see cref="IsVirtualHostableS3Bucket(string, bool)"/>, without allocating the labels.
         /// </summary>
-        public static bool IsVirtualHostableS3Bucket(ReadOnlySpan<char> hostLabel, bool allowSubDomains)
+        internal static bool IsVirtualHostableS3Bucket(ReadOnlySpan<char> hostLabel, bool allowSubDomains)
         {
             if (IsIpV4Address(hostLabel))
             {
