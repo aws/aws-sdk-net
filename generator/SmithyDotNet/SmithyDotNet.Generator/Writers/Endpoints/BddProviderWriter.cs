@@ -16,6 +16,10 @@ public sealed class BddProviderWriter(GenerationContext context, string modelFil
     private IReadOnlyDictionary<string, string> _fieldByAssign = new Dictionary<string, string>();
     private HashSet<string> _paramNames = [];
 
+    // The authSchemes arrays whose values are all literals, in the order they are first used. Each one is emitted
+    // once as a static readonly field (AuthSchemes1, AuthSchemes2, ...) instead of being rebuilt on every resolve.
+    private List<string> _constantAuthSchemes = [];
+
     /// <summary>
     /// Emits the BDD endpoint provider source. The BDD is required; callers gate on
     /// <see cref="GenerationContext.HasEndpointBdd"/>.
@@ -28,6 +32,7 @@ public sealed class BddProviderWriter(GenerationContext context, string modelFil
         var assignFields = CollectAssignFields(bdd);
         _fieldByAssign = assignFields.ToDictionary(f => f.RawName, f => f.FieldName);
         _paramNames = [.. bdd.Parameters.Keys];
+        _constantAuthSchemes = CollectConstantAuthSchemes(bdd);
 
         var writer = new CodeWriter();
         FileHeader.WriteLicense(writer, modelFileName);
@@ -55,6 +60,10 @@ public sealed class BddProviderWriter(GenerationContext context, string modelFil
                 writer.WriteLine();
                 writer.WriteLine($"private static readonly int[] Nodes = BddNodeDecoder.Decode({CodeWriter.Literal(bdd.Nodes)});");
                 writer.WriteLine($"private const int Root = {bdd.Root};");
+                for (var i = 0; i < _constantAuthSchemes.Count; i++)
+                {
+                    writer.WriteLine($"private static readonly AuthScheme[] AuthSchemes{i + 1} = {_constantAuthSchemes[i]};");
+                }
                 writer.WriteLine();
                 writer.WriteLine("/// <summary>");
                 writer.WriteLine($"/// Resolves the endpoint for {parametersName}.");
@@ -412,8 +421,9 @@ public sealed class BddProviderWriter(GenerationContext context, string modelFil
             {
                 throw new GeneratorException("BDD endpoint property 'authSchemes' must be an array.");
             }
-            var items = schemes.EnumerateArray().Select(BuildAuthScheme);
-            members.Add($"AuthSchemes = new AuthScheme[] {{ {string.Join(", ", items)} }},");
+            var expression = BuildAuthSchemes(schemes);
+            var constantIndex = _constantAuthSchemes.IndexOf(expression);
+            members.Add(constantIndex >= 0 ? $"AuthSchemes = AuthSchemes{constantIndex + 1}," : $"AuthSchemes = {expression},");
         }
 
         if (otherProperties.Count > 0)
@@ -442,6 +452,43 @@ public sealed class BddProviderWriter(GenerationContext context, string modelFil
             }
         });
     }
+
+    private string BuildAuthSchemes(JsonElement schemes) =>
+        $"new AuthScheme[] {{ {string.Join(", ", schemes.EnumerateArray().Select(BuildAuthScheme))} }}";
+
+    // The distinct authSchemes arrays across the results that contain no template, so every resolve that reaches
+    // them can share one array instead of allocating it.
+    private List<string> CollectConstantAuthSchemes(EndpointBdd bdd)
+    {
+        var constants = new List<string>();
+        foreach (var rule in bdd.Results)
+        {
+            if (rule.Type == "endpoint"
+                && rule.Endpoint?.Properties is { ValueKind: JsonValueKind.Object } properties
+                && properties.TryGetProperty("authSchemes", out var schemes)
+                && schemes.ValueKind == JsonValueKind.Array
+                && schemes.EnumerateArray().All(IsConstantAuthScheme))
+            {
+                var expression = BuildAuthSchemes(schemes);
+                if (!constants.Contains(expression))
+                {
+                    constants.Add(expression);
+                }
+            }
+        }
+        return constants;
+    }
+
+    private static bool IsConstantAuthScheme(JsonElement scheme) =>
+        scheme.ValueKind == JsonValueKind.Object && scheme.EnumerateObject().All(field => IsConstantValue(field.Value));
+
+    private static bool IsConstantValue(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.String => !(value.GetString() ?? string.Empty).Contains('{'),
+        JsonValueKind.True or JsonValueKind.False => true,
+        JsonValueKind.Array => value.EnumerateArray().All(IsConstantValue),
+        _ => false,
+    };
 
     // One authSchemes entry -> new AuthScheme(name, signingName, signingRegion, signingRegionSet,
     // disableDoubleEncoding). Absent fields are null so Endpoint.Attributes omits them, matching the

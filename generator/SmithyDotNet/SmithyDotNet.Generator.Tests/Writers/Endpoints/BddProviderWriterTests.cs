@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Model;
 using SmithyDotNet.Generator.Writers.Endpoints;
@@ -94,6 +95,29 @@ public class BddProviderWriterTests
         Assert.Contains(
             """AuthSchemes = new AuthScheme[] { new AuthScheme($"{context.AuthName}", "example", $"{context.Parameters.Region}", null, true), new AuthScheme("sigv4a", "example", null, new List<string> { "*" }, null) },""",
             _output);
+    }
+
+    [Fact]
+    public void ConstantAuthSchemesAreSharedStaticFields()
+    {
+        const string SigV4 = """{ "type": "endpoint", "conditions": [], "endpoint": { "url": "https://a.example.com", "properties": { "authSchemes": [{ "name": "sigv4", "signingName": "example", "signingRegion": "us-east-1" }] } } }""";
+        const string SigV4a = """{ "type": "endpoint", "conditions": [], "endpoint": { "url": "https://b.example.com", "properties": { "authSchemes": [{ "name": "sigv4a", "signingName": "example", "signingRegionSet": ["*"], "disableDoubleEncoding": true }] } } }""";
+        var context = ContextWith(bdd =>
+        {
+            var results = bdd["results"]!.AsArray();
+            results.Add(JsonNode.Parse(SigV4));
+            results.Add(JsonNode.Parse(SigV4a));
+            results.Add(JsonNode.Parse(SigV4));
+        });
+
+        var output = new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken);
+
+        Assert.Contains("""private static readonly AuthScheme[] AuthSchemes1 = new AuthScheme[] { new AuthScheme("sigv4", "example", "us-east-1", null, null) };""", output);
+        Assert.Contains("""private static readonly AuthScheme[] AuthSchemes2 = new AuthScheme[] { new AuthScheme("sigv4a", "example", null, new List<string> { "*" }, true) };""", output);
+        Assert.DoesNotContain("AuthSchemes3", output);
+        Assert.Equal(2, Regex.Count(output, "AuthSchemes = AuthSchemes1,"));
+        Assert.Equal(1, Regex.Count(output, "AuthSchemes = AuthSchemes2,"));
+        Assert.Contains("""AuthSchemes = new AuthScheme[] { new AuthScheme($"{context.AuthName}",""", output);
     }
 
     [Fact]
