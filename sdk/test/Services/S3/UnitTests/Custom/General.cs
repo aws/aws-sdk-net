@@ -150,5 +150,16 @@ namespace AWSSDK.UnitTests
                 FallbackRegionFactory.Reset();
             }
         }
+
+        // The SDK has always required a checksum on PutBucketNotification, though S3's model no longer marks it.
+        [TestMethod]
+        [TestCategory("S3")]
+        public void PutBucketNotification_RequiresAChecksum()
+        {
+            using var request = PutBucketNotificationRequestMarshaller.Instance.Marshall(new PutBucketNotificationRequest { BucketName = "test" });
+
+            Assert.IsTrue(request.ChecksumData.IsRequestChecksumRequired);
+            Assert.AreEqual("x-amz-sdk-checksum-algorithm", request.ChecksumData.HeaderName);
+        }
     }
 }

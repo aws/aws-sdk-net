@@ -37,8 +37,8 @@ namespace Amazon.S3.Model
         /// <param name="value"></param>
         public FilterRule(string name, string value)
         {
-            this._name = name;
-            this._value = value;
+            this.Name = name;
+            this.Value = value;
         }
     }
 }

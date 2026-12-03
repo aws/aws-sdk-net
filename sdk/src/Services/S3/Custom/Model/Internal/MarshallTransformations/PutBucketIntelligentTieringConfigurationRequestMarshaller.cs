@@ -30,18 +30,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
 	/// </summary>   
 	public partial class PutBucketIntelligentTieringConfigurationRequestMarshaller : IMarshaller<IRequest, PutBucketIntelligentTieringConfigurationRequest>, IMarshaller<IRequest, Amazon.Runtime.AmazonWebServiceRequest>
 	{
-        void IntelligentTieringFilterCustomMarshall(PutBucketIntelligentTieringConfigurationRequest publicRequest, XmlWriter xmlWriter)
-		{
-            if (publicRequest.IntelligentTieringConfiguration.IsSetIntelligentTieringFilter())
-            {
-                xmlWriter.WriteStartElement("Filter");
-                var filterPredicate = publicRequest.IntelligentTieringConfiguration.IntelligentTieringFilter.IntelligentTieringFilterPredicate;
-                filterPredicate.Accept(new IntelligentTieringPredicateVisitor(xmlWriter));
-
-                xmlWriter.WriteEndElement();
-            }
-        }
-
         partial void PostMarshallCustomization(DefaultRequest defaultRequest, PutBucketIntelligentTieringConfigurationRequest publicRequest)
         {
 			ChecksumUtils.SetChecksumData(defaultRequest);

@@ -22,38 +22,6 @@ public static class CustomizationTransform
     {
         // First, so a member-keyed copy exists for the hooks below. Every hook keys a shape by its modeled name,
         // unlike C2J, which keys a renamed structure by its new name.
-        // TODO: change S3's customizations files when S3 moves off C2J (C2J still reads the current format):
-        // - rekey its renamed structures' entries by modeled name (BucketLifecycleConfiguration, keyed today as
-        //   LifecycleConfiguration);
-        // - C2J's injectXmlPropertyGetter/Setter, renamed injectPropertyGetter/Setter here. On a renamed member C2J reads
-        //   them by the new name, so S3 puts them in a second entry (CopyObjectRequest's ModifiedSinceDate beside
-        //   CopySourceIfModifiedSince's emitPropertyName). They belong in the modeled member's entry; the new-name entry
-        //   otherwise fails as an unknown member.
-        // - C2J's injectXmlMarshallCode(InPayload), renamed injectMarshallCode(InPayload) here; RestoreRequest's lines
-        //   move to RestoreObjectRequest, which takes the flattened member.
-        // - C2J's injectXmlUnmarshallCode, injectXmlUnmarshallResultCode and injectXmlPrivateMemberAssignment lose the "Xml";
-        //   skipContextTestExpressionUnmarshallingLogic goes, and predicateListUnmarshallers become injectUnmarshallCode lines.
-        //   A response's lines name the response "unmarshalledObject", not "response".
-        // - C2J's injectXmlIsSet, renamed injectIsSet here. Like the accessors, C2J reads it (and skipSetter,
-        //   skipPrivateMember) by a renamed member's new name; move it to the modeled member's entry (CopyObjectRequest's
-        //   DestinationBucket lines go under Bucket).
-        // - additionalDocumentation, too: PutObjectRequest's InputStream entry goes under Body.
-        // - dataTypeSwap's isFlattened and one-segment alternateLocationName are not ported (the loader rejects isFlattened);
-        //   delete them from the three Events entries. The model has @xmlFlattened and @xmlName("Event") on those members.
-        // - dataTypeSwap of a streaming payload to Stream (PutObjectRequest and UploadPartRequest's InputStream,
-        //   WriteGetObjectResponseRequest's Body) is the modeled type; delete the three entries.
-        // - the enums file's Permission exclude of RESTORE (not in the model) and BucketLocationConstraint's inject of
-        //   ca-west-1 (already modeled): delete both.
-        // - a shape modified from two files (C2J merges the entries, the loader throws): keep each shape in one file.
-        // - inheritAlternateBaseClass: "PutObjectRequest": { "alternateBaseClass": "PutWithACLRequest" } becomes
-        //   "PutObjectRequest": "PutWithACLRequest".
-        // - mergedEnums: "ObjectStorageClass": { "mergeInto": "StorageClass" } becomes "ObjectStorageClass": "StorageClass".
-        //   MFADelete and MFADeleteStatus merge into VersionStatus, which is only BucketVersioningStatus's renameShape
-        //   name: a no-op in C2J, a throw here. Move both to excludeShapes; rekeying them would add a
-        //   VersionStatus.Disabled the shipped SDK doesn't have.
-        // - ListVersions' excludeResultKey is not ported; delete it. The paginators entry for ListObjectVersions leaves
-        //   DeleteMarkers out of its items.
-        // - suppressSimpleMethodExceptionDocs is not ported; delete it.
         ShapeSubstitutions.Apply(model, customizations);
 
         // Before shapeModifiers, which address a flattened member on its new parent, as C2J does (S3's RestoreObjectRequest.Tier).

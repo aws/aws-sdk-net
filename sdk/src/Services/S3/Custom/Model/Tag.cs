@@ -29,11 +29,11 @@ namespace Amazon.S3.Model
             {
                 if (IsSetKey())
                 {
-                    xmlWriter.WriteElementString("Key", S3Transforms.ToXmlStringValue(_key));
+                    xmlWriter.WriteElementString("Key", S3Transforms.ToXmlStringValue(Key));
                 }
                 if (IsSetValue())
                 {
-                    xmlWriter.WriteElementString("Value", S3Transforms.ToXmlStringValue(_value));
+                    xmlWriter.WriteElementString("Value", S3Transforms.ToXmlStringValue(Value));
                 }
             }
             xmlWriter.WriteEndElement();

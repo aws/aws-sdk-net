@@ -274,8 +274,8 @@ internal static class ShapeSubstitutions
         }
     }
 
-    // TODO: C2J merges shapes renamed to one name (S3's Grant and TargetGrant both become S3Grant). This also
-    // scans unreachable shapes: S3 renames Rule, used only by operations it excludes, to its existing LifecycleRule.
+    // TODO: C2J merges shapes renamed to one name; this throws instead. No service needs the merge (S3 uses emitAsShape
+    // for TargetGrant). This also scans unreachable shapes.
     // Exceptions share the model namespace, so compare the generated type names (error Foo emits FooException).
     // Service, resource and operation shapes emit no type of their own (an operation emits FooRequest and
     // FooResponse), so a rename may take their name, as C2J's models do (Pinpoint's CreateRecommenderConfiguration).

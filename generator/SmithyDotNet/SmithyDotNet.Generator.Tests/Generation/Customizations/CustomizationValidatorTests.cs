@@ -62,6 +62,9 @@ public class CustomizationValidatorTests
     [InlineData("Bucket", "name", "string", "Title", "one-segment 'alternateLocationName'")]
     [InlineData("PutBucketRequest", "id", "int?", null, "whose binding can't take a swapped type")]
     [InlineData("PutBucketRequest", "config", "Stream", null, "whose binding can't take a swapped type")]
+    [InlineData("PutBucketRequest", "config", "MemoryStream", null, "whose binding can't take a swapped type")]
+    [InlineData("UploadBlobRequest", "body", "Stream", null, "whose binding can't take a swapped type")]
+    [InlineData("UploadBlobResponse", "body", "MemoryStream", null, "whose binding can't take a swapped type")]
     public void DataTypeSwap_Invalid_Throws(string shape, string member, string type, string? alternateLocationName, string expectedInMessage)
     {
         var swaps = new Dictionary<string, DataTypeSwap>();
@@ -70,6 +73,18 @@ public class CustomizationValidatorTests
         customizations.DataTypeSwaps[shape] = swaps;
         var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
         Assert.Contains(expectedInMessage, ex.Message);
+    }
+
+    // The writers assign a request's streaming payload to ContentStream, which a MemoryStream still is.
+    [Fact]
+    public void DataTypeSwap_RequestStreamingPayloadToMemoryStream_IsAccepted()
+    {
+        var swaps = new Dictionary<string, DataTypeSwap>();
+        swaps["body"] = new DataTypeSwap { Type = "MemoryStream" };
+        var customizations = new CustomizationsModel();
+        customizations.DataTypeSwaps["UploadBlobRequest"] = swaps;
+
+        ApplyAndValidate(customizations);
     }
 
     // convenience hooks (noArgOverloads / simpleMethods / simpleConstructors)

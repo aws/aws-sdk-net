@@ -60,16 +60,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
             // https://github.com/aws/aws-sdk-net/blob/9ee87d97cfa1150403e84432d79e41d23abbadb7/sdk/src/Services/S3/Custom/Model/Internal/MarshallTransformations/WriteGetObjectResponseRequestMarshaller.cs#L182
             if (!publicRequest.IsSetContentType())
                 defaultRequest.Headers["x-amz-fwd-header-Content-Type"] = "binary/octet-stream";
-
-            var hostPrefixLabels = new
-            {
-                RequestRoute = StringUtils.FromString(publicRequest.RequestRoute)
-            };
-
-            if (!HostPrefixUtils.IsValidLabelValue(hostPrefixLabels.RequestRoute))
-                throw new AmazonS3Exception("RequestRoute can only contain alphanumeric characters and dashes and must be between 1 and 63 characters long.");
-
-            defaultRequest.HostPrefix = $"{hostPrefixLabels.RequestRoute}.";
         }
     }
 }

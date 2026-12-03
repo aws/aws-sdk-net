@@ -573,13 +573,13 @@ namespace Amazon.S3
         #endregion
         internal void ConfigureProxy(HttpWebRequest httpRequest)
         {
-#if BCL
+#if NETFRAMEWORK
             if (!string.IsNullOrEmpty(Config.ProxyHost) && Config.ProxyPort != -1)
             {
                 WebProxy proxy = new WebProxy(Config.ProxyHost, Config.ProxyPort);
                 httpRequest.Proxy = proxy;
             }
-#elif NETSTANDARD
+#else
             httpRequest.Proxy = Config.GetWebProxy();
 #endif
             if (httpRequest.Proxy != null && Config.ProxyCredentials != null)

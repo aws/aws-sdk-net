@@ -45,8 +45,8 @@ namespace Amazon.S3.Model
         /// <param name="eTag">the associated ETag for the part number.</param>
         public PartETag(int partNumber, string eTag)
         {
-            this._partNumber = partNumber;
-            this._eTag = eTag;
+            this.PartNumber = partNumber;
+            this.ETag = eTag;
         }
 
         /// <summary>
@@ -62,8 +62,8 @@ namespace Amazon.S3.Model
         /// <param name="copyChecksums">Whether to copy the checksums from the UploadPart response into the PartETag instance</param>
         public PartETag(UploadPartResponse uploadPartResponse, bool copyChecksums)
         {
-            _partNumber = uploadPartResponse.PartNumber;
-            _eTag = uploadPartResponse.ETag;
+            PartNumber = uploadPartResponse.PartNumber;
+            ETag = uploadPartResponse.ETag;
 
             if (copyChecksums)
             {
@@ -88,8 +88,8 @@ namespace Amazon.S3.Model
         /// <param name="copyChecksums">Whether to copy the checksums from the CopyPart response into the PartETag instance</param>
         public PartETag(CopyPartResponse copyPartResponse, bool copyChecksums)
         {
-            _partNumber = copyPartResponse.PartNumber;
-            _eTag = copyPartResponse.ETag;
+            PartNumber = copyPartResponse.PartNumber;
+            ETag = copyPartResponse.ETag;
 
             if (copyChecksums)
             {

@@ -49,7 +49,7 @@ namespace Amazon.S3
 
         internal static GetHeadResponse GetHead(IAmazonS3 s3Client, IClientConfig config, string url, string header)
         {
-#if NETSTANDARD
+#if !NETFRAMEWORK
             return GetHeadAsync(s3Client, config, url, header).GetAwaiter().GetResult();
 #else
             HttpWebRequest httpRequest = GetHeadHttpRequest(config, url);

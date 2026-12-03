@@ -79,6 +79,16 @@ public class UnitTestProjectFileWriterTests
         Assert.DoesNotContain($"'$(TargetFramework)' != '{tfm}'", _project);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void EmbedsTheCustomResourcesOnlyWhenAsked(bool embedsResources)
+    {
+        var project = new UnitTestProjectFileWriter(_fixture.Context).Write(embedsResources);
+
+        Assert.Equal(embedsResources, project.Contains("""<EmbeddedResource Include="Custom/EmbeddedResource/*"/>"""));
+    }
+
     // A service that opts out of NetStandard gets a net472-only test project.
     [Fact]
     public void TargetsFrameworkOnlyWhenNetStandardUnsupported()

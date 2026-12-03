@@ -386,6 +386,7 @@
     "Route53Resolver",
     "RpcV2CBORCorpusProtocolTests",
     "RpcV2Protocol",
+    "S3",
     "S3Control",
     "S3Files",
     "S3Outposts",

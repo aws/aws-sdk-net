@@ -195,7 +195,8 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
         if (testsOutputPath is not null)
         {
             var unitTestProjectFileWriter = new UnitTestProjectFileWriter(context);
-            EmitUnder(testsOutputPath, writtenTests, Path.Combine("UnitTests", $"AWSSDK.UnitTests.{context.ServiceName}.csproj"), unitTestProjectFileWriter.Write());
+            var embedsResources = Directory.Exists(Path.Combine(testsOutputPath, "UnitTests", "Custom", "EmbeddedResource"));
+            EmitUnder(testsOutputPath, writtenTests, Path.Combine("UnitTests", $"AWSSDK.UnitTests.{context.ServiceName}.csproj"), unitTestProjectFileWriter.Write(embedsResources));
         }
 
         var exceptionWriter = new ExceptionWriter(context, modelFileName);

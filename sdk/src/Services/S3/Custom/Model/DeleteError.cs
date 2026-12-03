@@ -28,7 +28,7 @@ namespace Amazon.S3.Model
     /// attribute which is not generated in the auto-generated version but is required for backwards 
     /// compatibility with .NET Framework serialization scenarios.
     /// </remarks>
-#if !NETSTANDARD
+#if NETFRAMEWORK
     [Serializable]
 #endif
     public partial class DeleteError

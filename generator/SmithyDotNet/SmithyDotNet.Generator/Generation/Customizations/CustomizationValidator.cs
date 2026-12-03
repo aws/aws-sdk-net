@@ -52,7 +52,7 @@ public static class CustomizationValidator
                     ?? throw new GeneratorException($"dataTypeSwap['{shapeName}'] swaps member '{memberName}', which the shape does not have.");
 
                 // These bindings write the modeled type (a label's StringUtils.FromString, a payload's stream), so a swap wouldn't compile.
-                if (member.IsHttpLabel() || member.IsHostLabel() || member.IsHttpPayload() || member.IsHttpQueryParams())
+                if (member.IsHttpLabel() || member.IsHostLabel() || (member.IsHttpPayload() && !IsRequestStreamAsMemoryStream(model, structure, member, swap)) || member.IsHttpQueryParams())
                 {
                     throw new GeneratorException($"dataTypeSwap['{shapeName}'] swaps member '{memberName}', whose binding can't take a swapped type.");
                 }
@@ -463,6 +463,13 @@ public static class CustomizationValidator
             throw new GeneratorException($"dataTypeSwap['{shapeName}'] swaps member '{memberName}' with a one-segment 'alternateLocationName', which is not supported: the model's @xmlName says it.");
         }
     }
+
+    // A request's streaming payload is assigned to ContentStream, which a MemoryStream still is. S3's PutObjectAnnotationRequest
+    // ships AnnotationPayload as one: C2J's model doesn't mark the blob @streaming.
+    private static bool IsRequestStreamAsMemoryStream(SmithyModel model, StructureShape structure, MemberShape member, DataTypeSwap swap) =>
+        swap.Type == "MemoryStream"
+        && model.Shapes.GetValueOrDefault(member.Target.AbsoluteName) is BlobShape blob && blob.IsStreaming()
+        && model.Shapes.Values.OfType<OperationShape>().Any(operation => operation.Input == structure.Id);
 
     private static MemberShape? FindByEmittedName(StructureShape structure, string shapeName, string emittedName, CustomizationsModel customizations) =>
         structure.Members.FirstOrDefault(entry => customizations.EmittedName(shapeName, entry.Key) == emittedName).Value;

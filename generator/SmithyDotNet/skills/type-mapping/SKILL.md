@@ -57,7 +57,7 @@ A member renamed by `emitPropertyName` is named by its new name, as in C2J. Noth
 `MarshallerOverride` / `UnmarshallerOverride` carry the conversion (see marshalling → Data Type Swaps).
 `Target` stays the modeled shape.
 
-`CustomizationValidator` rejects a swap that names no structure member, has no `Type`, or sits on a label, host label, payload or `@httpQueryParams` member (those write the modeled type, so the swap would not compile).
+`CustomizationValidator` rejects a swap that names no structure member, has no `Type`, or sits on a label, host label, payload or `@httpQueryParams` member (those write the modeled type, so the swap would not compile). The one exception is a request's `@streaming` blob payload swapped to `MemoryStream`, which still assigns to `ContentStream` (S3's `AnnotationPayload` ships as one).
 
 - A list or structure swap, and a path-shaped `alternateLocationName`, are restXml only (see marshalling → Data Type Swaps).
 - A member swapped to a collection gets the `InitializeCollections` default and a count-based `IsSet`. That covers a swapped list or map, and a scalar swapped to `List<>`/`Dictionary<>`, as in C2J.

@@ -257,13 +257,11 @@ namespace Amazon.S3
         protected override void Initialize()
         {
             this.AllowAutoRedirect = false;
-#if BCL || NETSTANDARD
             // Set Timeout and ReadWriteTimeout for S3 to max timeout as per-request
             // timeouts are not supported.
             this.Timeout = ClientConfig.MaxTimeout;
 #if NETFRAMEWORK
             this.ReadWriteTimeout = ClientConfig.MaxTimeout;
-#endif
 #endif
         }
 

@@ -172,6 +172,15 @@ public class DocumentationFormatterTests
     }
 
     [Fact]
+    public void CleanupEscapesXmlExampleWithPrefixedAttributesInCode()
+    {
+        // S3's PutBucketAcl docs: balanced, so only the prefixed attributes mark it as an example.
+        Assert.Equal(
+            "By URI: <c>&lt;Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"Group\"&gt;&lt;URI&gt;uri&lt;/URI&gt;&lt;/Grantee&gt;</c>",
+            DocumentationFormatter.Cleanup("<p>By URI: <code><Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"Group\"><URI>uri</URI></Grantee></code></p>"));
+    }
+
+    [Fact]
     public void CleanupEscapesBareAmpersand()
     {
         // A bare '&' (not part of &amp;/&lt;/&gt;) is unescaped text, same defect as an unescaped tag.

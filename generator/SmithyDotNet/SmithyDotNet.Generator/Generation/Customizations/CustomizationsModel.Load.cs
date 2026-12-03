@@ -61,7 +61,7 @@ public sealed partial record CustomizationsModel
 
             foreach (var (shapeName, modifier) in file.ShapeModifiers)
             {
-                // C2J merges the two entries instead; see the TODO in CustomizationTransform.Apply.
+                // C2J merges the two entries instead; keep each shape in one file.
                 if (!shapeModifiers.TryAdd(shapeName, modifier))
                 {
                     throw new GeneratorException($"'{path}': shapeModifiers['{shapeName}'] appears in more than one customizations file; merging is not supported yet.");

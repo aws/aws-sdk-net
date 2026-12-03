@@ -220,6 +220,23 @@
       "type": "operation",
       "input": { "target": "com.example#PutBucketRequest" }
     },
+    "com.example#UploadBlob": {
+      "type": "operation",
+      "input": { "target": "com.example#UploadBlobRequest" },
+      "output": { "target": "com.example#UploadBlobResponse" }
+    },
+    "com.example#UploadBlobRequest": {
+      "type": "structure",
+      "members": { "body": { "target": "com.example#StreamingBlob", "traits": { "smithy.api#httpPayload": {} } } }
+    },
+    "com.example#UploadBlobResponse": {
+      "type": "structure",
+      "members": { "body": { "target": "com.example#StreamingBlob", "traits": { "smithy.api#httpPayload": {} } } }
+    },
+    "com.example#StreamingBlob": {
+      "type": "blob",
+      "traits": { "smithy.api#streaming": {} }
+    },
     "com.example#PutBucketRequest": {
       "type": "structure",
       "members": {

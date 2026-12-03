@@ -23,7 +23,7 @@ namespace Amazon.S3.Model
     /// <summary>
     /// Returns information about the  DeleteObjects response and response metadata.
     /// </summary>
-#if !NETSTANDARD
+#if NETFRAMEWORK
     [Serializable]
     public partial class DeleteObjectsResponse : AmazonWebServiceResponse, System.Runtime.Serialization.ISerializable
 #else
@@ -40,7 +40,7 @@ namespace Amazon.S3.Model
 
 
 
-#if !NETSTANDARD
+#if NETFRAMEWORK
         /// <summary>
         /// Sets the <see cref="T:System.Runtime.Serialization.SerializationInfo" /> with information about DeleteObjectsResponse
         /// </summary>
@@ -50,9 +50,9 @@ namespace Amazon.S3.Model
         {
             if (info != null)
             {
-                this._deletedObjects = (List<DeletedObject>)info.GetValue("deleted", typeof(List<DeletedObject>));
-                this._deleteErrors = (List<DeleteError>)info.GetValue("errors", typeof(List<DeleteError>));
-                this._requestCharged = RequestCharged.FindValue((string) info.GetValue("requestCharged", typeof(string)));
+                this.DeletedObjects = (List<DeletedObject>)info.GetValue("deleted", typeof(List<DeletedObject>));
+                this.DeleteErrors = (List<DeleteError>)info.GetValue("errors", typeof(List<DeleteError>));
+                this.RequestCharged = RequestCharged.FindValue((string) info.GetValue("requestCharged", typeof(string)));
             }
         }
 
@@ -68,9 +68,9 @@ namespace Amazon.S3.Model
         {
             if (info != null)
             {
-                info.AddValue("deleted", _deletedObjects);
-                info.AddValue("errors", _deleteErrors);
-                info.AddValue("requestCharged", (string) _requestCharged);
+                info.AddValue("deleted", DeletedObjects);
+                info.AddValue("errors", DeleteErrors);
+                info.AddValue("requestCharged", (string) RequestCharged);
             }
         }
 #endif

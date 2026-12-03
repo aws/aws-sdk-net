@@ -41,6 +41,12 @@ public static partial class DocumentationFormatter
             .Replace("<code>", "<c>")
             .Replace("</code>", "</c>");
 
+        // An XML example in a <code> span (S3's <Grantee xmlns:xsi="..." xsi:type="...">) is text, as C2J's docs.json
+        // had it: SDKDocGenerator fails on a prefixed attribute name.
+        documentation = CodeSpanRegex().Replace(documentation, span => PrefixedAttributeRegex().IsMatch(span.Value)
+            ? $"<c>{span.Groups["body"].Value.Replace("<", "&lt;").Replace(">", "&gt;")}</c>"
+            : span.Value);
+
         documentation = documentation
             .Replace("<br>", "")
             .Replace("<p>", "\n<para>\n")
@@ -371,6 +377,13 @@ public static partial class DocumentationFormatter
     // example in the prose and still gets counted, so it ends up escaped and reads as text.
     [GeneratedRegex(@"</?(?<name>[A-Za-z][\w-]*)(?=[\s/>])(?!\s*/>)[^>]*>")]
     private static partial Regex TagRegex();
+
+    [GeneratedRegex("<c>(?<body>.*?)</c>")]
+    private static partial Regex CodeSpanRegex();
+
+    // A tag with a namespace-prefixed attribute, e.g. xmlns:xsi="..." or xsi:type="...".
+    [GeneratedRegex(@"<[A-Za-z][^>]*\s[\w-]+:[\w-]+\s*=")]
+    private static partial Regex PrefixedAttributeRegex();
 
     // An '&' not followed by an entity reference like "amp;" or "#150;".
     [GeneratedRegex(@"&(?![#\w]+;)")]

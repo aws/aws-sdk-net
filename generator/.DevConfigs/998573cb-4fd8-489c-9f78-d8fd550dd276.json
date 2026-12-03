@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "minor",
+      "changeLogMessages": [
+        "S3 is now generated from its Smithy model."
+      ]
+    }
+  ]
+}

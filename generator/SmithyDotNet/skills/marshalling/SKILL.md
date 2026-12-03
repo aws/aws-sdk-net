@@ -521,7 +521,9 @@ Writers and their output are pinned by `RestXmlCodegenTests` and the restXml pro
   load): `responseUnmarshallerBaseClass` (which handles unmodeled errors, so only an operation with modeled errors
   overrides `UnmarshallException`), `errorResponseType` (parsed by `{type}Unmarshaller`; exception unmarshallers
   pass its `Id2`/`AmzCfId`) and `exceptionFactory` (the base's fallback for an unmatched code). Setting it also
-  skips the generated service exception, since the hand-written one takes those ids.
+  skips the generated service exception, since the hand-written one takes those ids. Modeled errors are dispatched
+  only when the body is non-empty: S3's error response falls back to the status text for `Code`, so a body-less
+  HEAD 404 would match HeadObject/HeadBucket's `NotFound` and fail reading XML; C2J returned the factory's exception.
 - **S3 customizations** — `CustomizationTransform` folds these `inject` keys into the model, so the writers
   above handle them:
   - `inject.location` (only `header`) binds the member to `@httpHeader(locationName ?? member)`, or a map to

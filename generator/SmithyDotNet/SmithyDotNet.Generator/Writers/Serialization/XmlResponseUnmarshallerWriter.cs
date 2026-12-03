@@ -228,23 +228,38 @@ public sealed class XmlResponseUnmarshallerWriter(GenerationContext context, str
             writer.WriteLine("");
             writer.WriteLine("var responseBodyBytes = context.GetResponseBodyBytes();");
             writer.WriteLine("");
-            writer.OpenBlock("using (var streamCopy = new MemoryStream(responseBodyBytes))", "}", () =>
+            if (errorHandling is null)
             {
-                writer.OpenBlock("using (var contextCopy = new XmlUnmarshallerContext(streamCopy, false, context.ResponseData))", "}", () =>
-                {
-                    foreach (var error in operation.Errors)
-                    {
-                        var exceptionClassName = ExceptionWriter.ToExceptionName(context.ToDotNetName(error.Id));
-                        writer.OpenBlock($"""if (errorResponse.Code != null && errorResponse.Code.Equals("{error.Id.Name}"))""", () =>
-                        {
-                            writer.WriteLine($"return {exceptionClassName}Unmarshaller.Instance.Unmarshall(contextCopy, errorResponse);");
-                        });
-                    }
-                });
-            });
+                WriteErrorDispatch(writer, operation);
+            }
+            else
+            {
+                // S3's error response takes its Code from the status when there is no body, so a HEAD 404 is
+                // "NotFound" and would match HeadObject's modeled NotFound, whose unmarshaller then fails reading
+                // XML from the empty body. C2J's model never matched it and returned the factory's exception.
+                writer.OpenBlock("if (responseBodyBytes.Length > 0)", () => WriteErrorDispatch(writer, operation));
+            }
             writer.WriteLine(errorHandling is null
                 ? $"return new Amazon{context.BaseName}Exception(errorResponse.Message, innerException, errorResponse.Type, errorResponse.Code, errorResponse.RequestId, statusCode);"
                 : $"return base.{errorHandling.ExceptionFactory}(context, errorResponse, innerException, statusCode);");
+        });
+    }
+
+    private void WriteErrorDispatch(CodeWriter writer, Operation operation)
+    {
+        writer.OpenBlock("using (var streamCopy = new MemoryStream(responseBodyBytes))", "}", () =>
+        {
+            writer.OpenBlock("using (var contextCopy = new XmlUnmarshallerContext(streamCopy, false, context.ResponseData))", "}", () =>
+            {
+                foreach (var error in operation.Errors)
+                {
+                    var exceptionClassName = ExceptionWriter.ToExceptionName(context.ToDotNetName(error.Id));
+                    writer.OpenBlock($"""if (errorResponse.Code != null && errorResponse.Code.Equals("{error.Id.Name}"))""", () =>
+                    {
+                        writer.WriteLine($"return {exceptionClassName}Unmarshaller.Instance.Unmarshall(contextCopy, errorResponse);");
+                    });
+                }
+            });
         });
     }
 

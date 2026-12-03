@@ -320,11 +320,7 @@ namespace Amazon.S3.Transfer
         /// by the TransferUtilityConfig.ConcurrencyLevel property.
         /// The default value is <c>false</c>.
         /// </summary>
-#if BCL || NETSTANDARD
         public
-#else
-        internal
-#endif
         bool DownloadFilesConcurrently
         {
             get { return this.downloadFilesConcurrently; }
@@ -641,7 +637,7 @@ namespace Amazon.S3.Transfer
         public long TransferredBytes { get; set; }
 
 
-#if BCL
+#if NETFRAMEWORK
         /// <summary>
         /// Gets or sets the current file being downloaded.
         /// </summary>
@@ -659,7 +655,7 @@ namespace Amazon.S3.Transfer
 #endif
         public string CurrentFile { get; set; }
 
-#if BCL
+#if NETFRAMEWORK
         /// <summary>
         /// Gets or sets the transferred bytes for the current file.
         /// </summary>
@@ -677,7 +673,7 @@ namespace Amazon.S3.Transfer
 #endif
         public long TransferredBytesForCurrentFile { get; set; }
 
-#if BCL
+#if NETFRAMEWORK
         /// <summary>
         /// Gets or sets the total number of bytes for the current file.
         /// </summary>

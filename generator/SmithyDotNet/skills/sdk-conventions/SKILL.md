@@ -300,8 +300,8 @@ collections have `SetIsSet` overloads; any other listed member throws. Doc text 
 The lines replace that accessor verbatim, and the member gets a backing field the injected code reads; the other accessor is
 `get { return this._field; }`/`set { this._field = value; }`. `IsSet{Property}()` checks the field, since an
 injected getter can hide a null (`?? new LifecycleConfiguration()`). Both keys sit in the modeled member's
-entry like every other `modify` key. C2J reads them by the emitted name instead, so S3's renamed members keep
-them in a second entry (`ModifiedSinceDate` beside `CopySourceIfModifiedSince`) that must be rekeyed on migration.
+entry like every other `modify` key. C2J reads them by the emitted name instead, so S3's renamed members kept
+them in a second entry (`ModifiedSinceDate` beside `CopySourceIfModifiedSince`), merged into the modeled member's entry when S3 migrated.
 
 An injected-accessor backing field is named as C2J names it, `_` + the camel-cased property name
 (`_modifiedSinceDate`), because the injected lines are C2J's and refer to it.
@@ -348,7 +348,7 @@ hook key fails deserialization (fail-closed) rather than silently diverging from
 
 `shapeSubstitutions.renameShape` is applied first, as an entry in the service's `rename` map (the shape ID
 is unchanged, so targets still resolve). Every hook keys a renamed shape by its modeled name. C2J keys a renamed
-structure by its new name, so S3's entries for its renamed structures must be rekeyed on migration. Wire error codes
+structure by its new name; S3's entries were rekeyed by modeled name when it migrated. Wire error codes
 keep the modeled name. A model that already renames the shape fails; so does a name another shape already emits, except
 service, resource and operation shapes, which emit no type.
 A Smithy-only `"Structure$member"` key instead copies that member's target under the new name (QApps: one
@@ -470,7 +470,9 @@ generator's `CleanupDocumentation` (`ServiceClientGeneratorLib/Generators/BaseGe
 The transform, in order:
 - Collapse runs of whitespace (the source doc's newlines + indentation) to single spaces. The
   meaningful `<para>` line breaks are inserted afterward.
-- `<code>...</code>` → `<c>...</c>`
+- `<code>...</code>` → `<c>...</c>`; a span holding an XML example with prefixed attributes (S3's
+  `<Grantee xmlns:xsi=... xsi:type=...>`) is escaped to text, as C2J's docs.json had it — SDKDocGenerator fails
+  on a prefixed attribute name, which compiles fine, so only the doc build catches it
 - `<p>...</p>` → `<para>...</para>` (including `<p>` tags carrying attributes)
 - Strip `<br>`, `<fullname>`, `<function>`, `<p/>` (bare and attribute-carrying forms)
 - `<i>...</i>` → keep as-is

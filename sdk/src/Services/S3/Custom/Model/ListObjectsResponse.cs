@@ -30,7 +30,7 @@ namespace Amazon.S3.Model
             // has not been populated with a value, use the
             // last returned Key as the default value.
             if (String.IsNullOrEmpty(_nextMarker) &&
-                _isTruncated.GetValueOrDefault() &&
+                IsTruncated.GetValueOrDefault() &&
                 (this.S3Objects?.Count > 0))
             {
                 int lastObjIdx = this.S3Objects.Count - 1;

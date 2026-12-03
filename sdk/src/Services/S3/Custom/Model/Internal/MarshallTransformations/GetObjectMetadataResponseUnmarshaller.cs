@@ -31,14 +31,14 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
     /// </summary>
     public partial class GetObjectMetadataResponseUnmarshaller : S3ReponseUnmarshaller
     {
-        partial void PostUnmarshallCustomization(XmlUnmarshallerContext context, GetObjectMetadataResponse response)
+        partial void PostUnmarshallCustomization(XmlUnmarshallerContext context, GetObjectMetadataResponse unmarshalledObject)
         {
             var responseData = context.ResponseData;
             foreach (var name in responseData.GetHeaderNames())
             {
                 if (name.StartsWith("x-amz-meta-", StringComparison.OrdinalIgnoreCase))
                 {
-                    response.Metadata[name] = AWSConfigsS3.EnableUnicodeEncodingForObjectMetadata
+                    unmarshalledObject.Metadata[name] = AWSConfigsS3.EnableUnicodeEncodingForObjectMetadata
                         ? Uri.UnescapeDataString(responseData.GetHeaderValue(name)) : responseData.GetHeaderValue(name);
                 }
             }
@@ -48,31 +48,31 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
                 DateTime? restoreExpiration;
                 AmazonS3Util.ParseAmzRestoreHeader(responseData.GetHeaderValue("x-amz-restore"), out restoreInProgress, out restoreExpiration);
 
-                response.RestoreInProgress = restoreInProgress;
-                response.RestoreExpiration = restoreExpiration;
+                unmarshalledObject.RestoreInProgress = restoreInProgress;
+                unmarshalledObject.RestoreExpiration = restoreExpiration;
             }
             if (responseData.IsHeaderPresent("x-amz-expiration"))
-                response.Expiration = new Expiration(responseData.GetHeaderValue("x-amz-expiration"));
+                unmarshalledObject.Expiration = new Expiration(responseData.GetHeaderValue("x-amz-expiration"));
             if (responseData.IsHeaderPresent("x-amz-delete-marker"))
-                response.DeleteMarker = S3Transforms.ToString(responseData.GetHeaderValue("x-amz-delete-marker"));
+                unmarshalledObject.DeleteMarker = S3Transforms.ToString(responseData.GetHeaderValue("x-amz-delete-marker"));
             if (responseData.IsHeaderPresent("Cache-Control"))
-                response.Headers.CacheControl = S3Transforms.ToString(responseData.GetHeaderValue("Cache-Control"));
+                unmarshalledObject.Headers.CacheControl = S3Transforms.ToString(responseData.GetHeaderValue("Cache-Control"));
             if (responseData.IsHeaderPresent("Content-Disposition"))
-                response.Headers.ContentDisposition = S3Transforms.ToString(responseData.GetHeaderValue("Content-Disposition"));
+                unmarshalledObject.Headers.ContentDisposition = S3Transforms.ToString(responseData.GetHeaderValue("Content-Disposition"));
             if (responseData.IsHeaderPresent("Content-Encoding"))
-                response.Headers.ContentEncoding = S3Transforms.ToString(responseData.GetHeaderValue("Content-Encoding"));
+                unmarshalledObject.Headers.ContentEncoding = S3Transforms.ToString(responseData.GetHeaderValue("Content-Encoding"));
             if (responseData.IsHeaderPresent("Content-Language"))
-                response.Headers.ContentLanguage = S3Transforms.ToString(responseData.GetHeaderValue("Content-Language"));
+                unmarshalledObject.Headers.ContentLanguage = S3Transforms.ToString(responseData.GetHeaderValue("Content-Language"));
             if (responseData.IsHeaderPresent("Content-Length"))
-                response.Headers.ContentLength = long.Parse(responseData.GetHeaderValue("Content-Length"), CultureInfo.InvariantCulture);
+                unmarshalledObject.Headers.ContentLength = long.Parse(responseData.GetHeaderValue("Content-Length"), CultureInfo.InvariantCulture);
             if (responseData.IsHeaderPresent("Content-Type"))
-                response.Headers.ContentType = S3Transforms.ToString(responseData.GetHeaderValue("Content-Type"));
+                unmarshalledObject.Headers.ContentType = S3Transforms.ToString(responseData.GetHeaderValue("Content-Type"));
             if (responseData.IsHeaderPresent("Expires"))
-                response.ExpiresString = S3Transforms.ToString(responseData.GetHeaderValue("Expires"));
+                unmarshalledObject.ExpiresString = S3Transforms.ToString(responseData.GetHeaderValue("Expires"));
             if (responseData.IsHeaderPresent("x-amz-server-side-encryption-customer-algorithm"))
-                response.ServerSideEncryptionCustomerMethod = ServerSideEncryptionCustomerMethod.FindValue(responseData.GetHeaderValue("x-amz-server-side-encryption-customer-algorithm"));
+                unmarshalledObject.ServerSideEncryptionCustomerMethod = ServerSideEncryptionCustomerMethod.FindValue(responseData.GetHeaderValue("x-amz-server-side-encryption-customer-algorithm"));
             if (responseData.IsHeaderPresent("x-amz-server-side-encryption"))
-                response.ServerSideEncryptionMethod = S3Transforms.ToString(responseData.GetHeaderValue("x-amz-server-side-encryption"));
+                unmarshalledObject.ServerSideEncryptionMethod = S3Transforms.ToString(responseData.GetHeaderValue("x-amz-server-side-encryption"));
         }
     }
 }

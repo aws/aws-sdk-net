@@ -35,7 +35,7 @@ namespace Amazon.S3.Model
 
             if (IsSetJsonType())
             {
-                xmlWriter.WriteElementString("Type", S3Transforms.ToXmlStringValue(_jsonType));
+                xmlWriter.WriteElementString("Type", S3Transforms.ToXmlStringValue(JsonType));
             }
 
             xmlWriter.WriteEndElement();

@@ -17,7 +17,7 @@ using System.IO;
 using System.Xml;
 using System.Xml.Linq;
 
-#if BCL
+#if NETFRAMEWORK
 using System.Configuration;
 #endif
 

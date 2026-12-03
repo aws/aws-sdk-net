@@ -660,6 +660,17 @@ public class RestXmlCodegenTests
     }
 
     [Fact]
+    public void Response_WithCustomErrorHandling_DispatchesModeledErrorsOnlyWithABody()
+    {
+        var custom = ResponseUnmarshaller(ServiceContext(TestCustomizations.ErrorHandling()), "PutThing");
+        var standard = ResponseUnmarshaller(Context, "PutThing");
+
+        Assert.Contains("if (responseBodyBytes.Length > 0)", custom);
+        Assert.Contains("errorResponse.Code.Equals(", standard);
+        Assert.DoesNotContain("if (responseBodyBytes.Length > 0)", standard);
+    }
+
+    [Fact]
     public void Response_WithCustomErrorHandling_FallsBackToExceptionFactory()
     {
         var source = ResponseUnmarshaller(ServiceContext(TestCustomizations.ErrorHandling()), "PutThing");

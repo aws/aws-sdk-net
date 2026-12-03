@@ -36,6 +36,16 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
         {
             if (publicRequest.IsSetChecksumAlgorithm())
                 defaultRequest.Headers[S3Constants.AmzHeaderSdkChecksumAlgorithm] = S3Transforms.ToStringValue(publicRequest.ChecksumAlgorithm);
+
+            // The SDK has always sent a checksum here (C2J read the deprecated PutBucketNotification's required httpChecksum),
+            // but the Smithy model gives PutBucketNotificationConfiguration none.
+            ChecksumUtils.SetChecksumData(
+                defaultRequest,
+                publicRequest.ChecksumAlgorithm,
+                fallbackToMD5: false,
+                isRequestChecksumRequired: true,
+                headerName: "x-amz-sdk-checksum-algorithm"
+            );
         }
     }
 }

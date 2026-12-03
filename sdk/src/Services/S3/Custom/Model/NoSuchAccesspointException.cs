@@ -27,7 +27,7 @@ namespace Amazon.S3.Model
     /// <summary>
     /// 
     /// </summary>
-#if !NETSTANDARD
+#if NETFRAMEWORK
     [Serializable]
 #endif
     public partial class NoSuchAccesspointException : AmazonS3Exception
@@ -82,7 +82,7 @@ namespace Amazon.S3.Model
             : base(message, errorType, errorCode, requestId, statusCode) { }
 
 
-#if !NETSTANDARD
+#if NETFRAMEWORK
         /// <summary>
         /// Constructs a new instance of the NoSuchAccesspointException class with serialized data.
         /// </summary>
