@@ -1266,15 +1266,6 @@ namespace Amazon.Runtime
         }
 
         /// <summary>
-        /// True while a recoverable refresh failure has this provider in refresh backoff, so no refresh will be
-        /// attempted and resolving credentials again returns the same cached credentials. Read by the request
-        /// pipeline, which must not retry a request the service rejected while that is true: the retry would be
-        /// signed with the same rejected credentials and is certain to fail, while still consuming the endpoint's
-        /// retry quota. Self-healing, like the gate it reads: once the backoff elapses this returns false.
-        /// </summary>
-        internal bool IsRefreshBackoffActive => UsesManagedRefreshLifecycle && IsRefreshRateLimited();
-
-        /// <summary>
         /// True while <see cref="GenerateNewCredentialsAsync"/> runs as the background refresh of any provider, and in
         /// every call it makes, including calls to other providers that it uses as its credential source, such as the
         /// source credentials of <see cref="AssumeRoleAWSCredentials"/>; false on every other path, including a refresh
