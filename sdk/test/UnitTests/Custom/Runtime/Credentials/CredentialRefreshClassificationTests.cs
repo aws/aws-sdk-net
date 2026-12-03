@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -696,6 +696,41 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
+        /// The Login Provider SEP's <i>Providing the Access Token</i>: "the SDK <b>MUST</b> validate that the
+        /// <c>accessToken</c> (and its keys) <c>clientId</c>, <c>refreshToken</c>, <c>dpopKey</c> … are present. If
+        /// any are missing, they <b>MUST</b> raise an exception." A token missing one of those three cannot be
+        /// refreshed, so using it until it expires only delays a failure the customer has to resolve by
+        /// reauthenticating, and the credential refresh SEP's Login list covers it as "present but missing required
+        /// fields".
+        /// </summary>
+        [TestMethod]
+        [DataRow("clientId")]
+        [DataRow("refreshToken")]
+        [DataRow("dpopKey")]
+        public async Task LoginTokenManager_CachedTokenMissingARequiredField_ThrowsNonRecoverable_Async(string missing)
+        {
+            await WithSdkCacheAsync(false, async () =>
+            {
+                var token = RefreshableLoginToken(AWSSDKUtils.CorrectedUtcNow.AddHours(1));
+                switch (missing)
+                {
+                    case "clientId": token.ClientId = null; break;
+                    case "refreshToken": token.RefreshToken = null; break;
+                    case "dpopKey": token.DPoPKey = null; break;
+                }
+
+                var signin = SigninThrowing(new InvalidOperationException("Sign-In must not be called"));
+                var manager = new LoginTokenManager(signin.Object, LoginFileCacheReturning(token).Object);
+
+                var ex = await Assert.ThrowsExactlyAsync<AmazonNonRecoverableCredentialsException>(
+                    () => manager.GetTokenAsync(LoginOptions()));
+                StringAssert.Contains(ex.Message, "missing required fields");
+                Assert.AreEqual(0, SigninCalls(signin),
+                    "the missing field is detected client-side, before the Sign-In service is called");
+            });
+        }
+
+        /// <summary>
         /// A cached Login token file whose contents are not valid JSON is a malformed cached token, which the
         /// credential refresh specification makes non-recoverable. The file cache cannot deserialize it and reports
         /// no token, so the token manager asks the user to reauthenticate rather than treating it as a refreshable
@@ -812,7 +847,9 @@ namespace AWSSDK.UnitTests
 
                 var ex = await Assert.ThrowsExactlyAsync<AmazonNonRecoverableCredentialsException>(() => manager.GetTokenAsync(LoginOptions()));
 
-                Assert.AreEqual(LoginRemediationMessage, ex.Message);
+                // The DPoP key is a required field, so this is now detected when the token is loaded, before the
+                // expiry check and before any Sign-In call, as the Login Provider SEP requires.
+                StringAssert.Contains(ex.Message, "missing required fields");
                 Assert.AreEqual(0, SigninCalls(signin));
             });
         }
@@ -880,7 +917,9 @@ namespace AWSSDK.UnitTests
 
                 var ex = Assert.ThrowsExactly<AmazonNonRecoverableCredentialsException>(() => manager.GetToken(LoginOptions()));
 
-                Assert.AreEqual(LoginRemediationMessage, ex.Message);
+                // The DPoP key is a required field, so this is now detected when the token is loaded, before the
+                // expiry check and before any Sign-In call, as the Login Provider SEP requires.
+                StringAssert.Contains(ex.Message, "missing required fields");
                 Assert.AreEqual(0, SigninCalls(signin));
             });
         }

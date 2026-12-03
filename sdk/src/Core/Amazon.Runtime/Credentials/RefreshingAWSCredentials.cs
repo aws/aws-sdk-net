@@ -2203,6 +2203,23 @@ namespace Amazon.Runtime
             {
                 Interlocked.Increment(ref _resetGeneration);
             }
+            DiscardCachedState();
+        }
+
+        /// <summary>
+        /// Discards the cached credentials and every piece of state derived from them, for a provider whose own
+        /// identity changed while it was resolving credentials. Use this rather than <see cref="ClearCredentials"/>
+        /// from inside a fetch: <see cref="ClearCredentials"/> records an application reset, which tells an attempt
+        /// already in flight that its outcome belongs to state the application discarded. That is right for an
+        /// application calling it and wrong here, because the attempt is resolving the <i>new</i> identity, so its
+        /// result is current — including a non-recoverable error, which the credential refresh specification
+        /// requires be cached and re-raised for 1 to 5 seconds rather than sending the next caller back to the
+        /// credential source.
+        /// </summary>
+        protected void DiscardCachedStateForIdentityChange() => DiscardCachedState();
+
+        private void DiscardCachedState()
+        {
             currentState = null;
             Volatile.Write(ref _cachedError, null);
             Volatile.Write(ref _lastRefreshFailedNonRecoverably, false);

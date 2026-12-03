@@ -1,4 +1,4 @@
-using Amazon.Runtime;
+﻿using Amazon.Runtime;
 using Amazon.Runtime.Credentials.Internal;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
@@ -250,7 +250,12 @@ namespace AWSSDK.UnitTests
         {
             var token = new LoginToken
             {
-                AccessToken = new LoginImmutableCredentials("key", "secret", "token", DateTime.UtcNow.AddHours(1), "123456789012")
+                AccessToken = new LoginImmutableCredentials("key", "secret", "token", DateTime.UtcNow.AddHours(1), "123456789012"),
+                // A well-formed token carries these three as well: the Login Provider SEP requires them at
+                // load time, because a token without them can never be refreshed.
+                ClientId = "arn:aws:signin:::devtools/same-device",
+                RefreshToken = "refresh-token",
+                DPoPKey = "dpop-key"
             };
 
             token.EnsureUsable(); // no throw

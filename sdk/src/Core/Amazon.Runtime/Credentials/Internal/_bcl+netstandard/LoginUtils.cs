@@ -85,12 +85,19 @@ namespace Amazon.Runtime.Credentials.Internal
             if (token == null)
                 throw new AmazonNonRecoverableCredentialsException("Cached Login Token is missing. Please reauthenticate.");
 
+            // ClientId, RefreshToken and DPoPKey are validated here, not only where a refresh reads them. The Login
+            // Provider SEP requires all three at load time, and a token missing any of them can never be refreshed:
+            // serving it until it expires only defers the reauthentication the customer has to do anyway, and hides
+            // the cause behind a later, unrelated-looking failure.
             var accessToken = token.AccessToken;
             if (accessToken == null
                 || string.IsNullOrEmpty(accessToken.AccessKey)
                 || string.IsNullOrEmpty(accessToken.SecretKey)
                 || string.IsNullOrEmpty(accessToken.Token)
-                || !accessToken.ExpiresAt.HasValue)
+                || !accessToken.ExpiresAt.HasValue
+                || string.IsNullOrEmpty(token.ClientId)
+                || string.IsNullOrEmpty(token.RefreshToken)
+                || string.IsNullOrEmpty(token.DPoPKey))
             {
                 throw new AmazonNonRecoverableCredentialsException(
                     "Cached Login Token is missing required fields. Please reauthenticate.");

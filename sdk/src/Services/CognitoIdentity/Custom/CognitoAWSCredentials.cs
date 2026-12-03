@@ -69,7 +69,11 @@ namespace Amazon.CognitoIdentity
 
             //save the new identity id and destroy the credentials associated with the old id.
             CacheIdentityId(newIdentityId);
-            ClearCredentials();
+            // Not ClearCredentials(): this runs from inside our own fetch, which is resolving the new identity, so
+            // the attempt's outcome is current and must still be recorded. ClearCredentials() would mark it as
+            // belonging to discarded state, which threw away the first non-recoverable error and sent the next
+            // caller back to Cognito instead of raising it from the error cache.
+            DiscardCachedStateForIdentityChange();
 
             // Swap in new identity
             string oldIdentityId = identityId;
