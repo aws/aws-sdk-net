@@ -18,6 +18,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Amazon.Runtime.EventStreams;
 using Amazon.Runtime.Internal.Transform;
+using Amazon.Runtime.Serde.Protocols;
 using Amazon.Runtime.Telemetry;
 using Amazon.Runtime.Telemetry.Metrics;
 using Amazon.Util;
@@ -229,7 +230,10 @@ namespace Amazon.Runtime.Internal
                 using (requestContext.Metrics.StartEvent(Metric.ResponseUnmarshallTime))
                 using (MetricsUtilities.MeasureDuration(requestContext, TelemetryConstants.DeserializationDurationMetricName))
                 {
-                    response = unmarshaller.UnmarshallResponse(context);
+                    if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
+                        response = protocol.UnmarshallResponse(operation, context);
+                    else
+                        response = unmarshaller.UnmarshallResponse(context);
                     InitializeEventInputStream(response, requestContext);
                 }
 

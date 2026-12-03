@@ -19,6 +19,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using Amazon.Runtime.Internal.UserAgent;
+using Amazon.Runtime.Serde.Protocols;
 using Amazon.Runtime.Telemetry;
 using Amazon.Runtime.Telemetry.Metrics;
 using Amazon.Runtime.Telemetry.Metrics.NoOp;
@@ -116,7 +117,10 @@ namespace Amazon.Runtime.Internal
                         break;
                 }
 
-                requestContext.Request = requestContext.Marshaller.Marshall(requestContext.OriginalRequest);
+                if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
+                    requestContext.Request = protocol.Marshall(operation, requestContext.OriginalRequest);
+                else
+                    requestContext.Request = requestContext.Marshaller.Marshall(requestContext.OriginalRequest);
                 requestContext.Request.AuthenticationRegion = requestContext.ClientConfig.AuthenticationRegion;
 
                 // If the request has a body and its request-specific marshaller didn't already

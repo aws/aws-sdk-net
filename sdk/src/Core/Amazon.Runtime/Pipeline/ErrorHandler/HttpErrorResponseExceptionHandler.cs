@@ -15,6 +15,7 @@
 
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Runtime.Internal.Util;
+using Amazon.Runtime.Serde.Protocols;
 using Amazon.Util;
 using System;
 using System.Diagnostics;
@@ -137,8 +138,11 @@ namespace Amazon.Runtime.Internal
 
                 try
                 {
-                    errorResponseException = unmarshaller.UnmarshallException(errorContext,
-                        exception, httpErrorResponse.StatusCode);
+                    if (ClientProtocol.TryGet(requestContext, out var protocol, out var operation))
+                        errorResponseException = protocol.UnmarshallException(operation, errorContext, exception, httpErrorResponse.StatusCode);
+                    else
+                        errorResponseException = unmarshaller.UnmarshallException(errorContext,
+                            exception, httpErrorResponse.StatusCode);
                 }
                 catch (Exception e)
                 {
@@ -195,6 +199,8 @@ namespace Amazon.Runtime.Internal
 
             // If the error is a 404 and the request is configured to supress it,
             // then unmarshall as much as we can.
+            // TODO: S3 is the only service that suppresses 404s. Read this response through ClientConfig.Protocol
+            // when S3 moves to schema serde.
             if (httpErrorResponse != null &&
                 httpErrorResponse.StatusCode == HttpStatusCode.NotFound &&
                 requestContext.Request.Suppress404Exceptions)

@@ -651,6 +651,12 @@ namespace Amazon.Runtime
             set { this.bufferSize = value; }
         }
 
+        /// <summary>
+        /// The wire protocol used for operations that carry a schema (see <see cref="Internal.InvokeOptionsBase.OperationSchema"/>).
+        /// Null, the default, means the generated request marshallers and response unmarshallers are used.
+        /// </summary>
+        public Amazon.Runtime.Serde.Protocols.ClientProtocol Protocol { get; set; }
+
         private int jsonMaxDepth = JsonConstants.JsonMaxDepth;
 
         /// <summary>

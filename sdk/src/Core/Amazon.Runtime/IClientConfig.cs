@@ -249,6 +249,12 @@ namespace Amazon.Runtime
         int JsonMaxDepth { get; }
 
         /// <summary>
+        /// The wire protocol used for operations that carry a schema (see <see cref="Internal.InvokeOptionsBase.OperationSchema"/>).
+        /// Null means the generated request marshallers and response unmarshallers are used.
+        /// </summary>
+        Amazon.Runtime.Serde.Protocols.ClientProtocol Protocol { get; }
+
+        /// <summary>
         /// Returns the flag indicating how many retry HTTP requests an SDK should
         /// make for a single SDK operation invocation before giving up. For
         /// RetryMode values of "Standard" or "Adaptive" this flag will return 2.

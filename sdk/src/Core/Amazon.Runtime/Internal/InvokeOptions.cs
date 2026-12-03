@@ -41,6 +41,12 @@ namespace Amazon.Runtime.Internal
 
         #region Standard Marshaller/Unmarshaller
 
+        /// <summary>
+        /// The schema of the operation being invoked. With a <see cref="ClientConfig.Protocol"/>, the pipeline uses the
+        /// protocol instead of <see cref="RequestMarshaller"/> and <see cref="ResponseUnmarshaller"/>.
+        /// </summary>
+        public virtual Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema { get; set; }
+
         public virtual IMarshaller<IRequest, AmazonWebServiceRequest> RequestMarshaller
         {
             get
