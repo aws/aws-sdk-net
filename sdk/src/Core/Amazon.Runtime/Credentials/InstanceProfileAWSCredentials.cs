@@ -338,7 +338,7 @@ namespace Amazon.Runtime
                         credentials.AccessKeyId, 
                         credentials.SecretAccessKey, 
                         credentials.Token), 
-                    credentials.Expiration);
+                    ExpirationForImdsResponse(credentials.Expiration, _timeProvider));
 
             return refreshState;
         }
@@ -361,7 +361,7 @@ namespace Amazon.Runtime
                         credentials.AccessKeyId,
                         credentials.SecretAccessKey,
                         credentials.Token),
-                    credentials.Expiration);
+                    ExpirationForImdsResponse(credentials.Expiration, _timeProvider));
 
             return refreshState;
         }

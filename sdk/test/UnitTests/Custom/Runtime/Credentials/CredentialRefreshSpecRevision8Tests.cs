@@ -417,6 +417,47 @@ namespace AWSSDK.UnitTests
             Assert.IsNotNull(resolved);
         }
 
+        /// <summary>
+        /// Revision 8 keeps each provider's existing behavior for an initial fetch without an expiration. For the EC2
+        /// instance metadata providers that behavior was to return the credentials with a short lifetime, not to fail,
+        /// so they substitute one rather than letting the lifecycle raise the missing-field error.
+        /// </summary>
+        [TestMethod]
+        [DataRow(ExpirationShape.Omitted)]
+        [DataRow(ExpirationShape.UnixEpoch)]
+        public void ImdsResponseWithoutAnExpiration_GetsAShortSubstitutedLifetime(ExpirationShape shape)
+        {
+            var clock = new TestClock(T0);
+            var reported = shape == ExpirationShape.Omitted
+                ? default(DateTime)
+                : new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+            var substituted = RefreshingAWSCredentials.ExpirationForImdsResponse(reported, clock);
+
+            var lifetime = substituted - clock.CorrectedUtcNow;
+            Assert.IsTrue(lifetime >= TimeSpan.FromMinutes(5) && lifetime <= TimeSpan.FromMinutes(10),
+                $"expected a 5 to 10 minute substituted lifetime, got {lifetime}");
+        }
+
+        /// <summary>
+        /// Control, and the guarantee that matters most here: a reported expiration is passed through untouched,
+        /// including one already in the past. This change set deliberately stopped extending a reported expiry, and
+        /// substituting a lifetime for a missing one must not reinstate that.
+        /// </summary>
+        [TestMethod]
+        [DataRow(60)]
+        [DataRow(1)]
+        [DataRow(-5)]
+        [DataRow(-600)]
+        public void ImdsResponseWithAnExpiration_IsPassedThroughUnchanged(int minutesFromNow)
+        {
+            var clock = new TestClock(T0);
+            var reported = clock.CorrectedUtcNow + TimeSpan.FromMinutes(minutesFromNow);
+
+            Assert.AreEqual(reported, RefreshingAWSCredentials.ExpirationForImdsResponse(reported, clock),
+                "a reported expiration must never be moved, even when it has already passed");
+        }
+
         // --------------------------------------------- SSO fixtures
 
         private const string SsoStartUrl = "https://d-abc123.awsapps.com/start";

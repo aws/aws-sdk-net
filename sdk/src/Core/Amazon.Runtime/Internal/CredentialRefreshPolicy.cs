@@ -293,6 +293,16 @@ namespace Amazon.Runtime.Internal
         internal static TimeSpan NextNonRecoverableErrorCacheDuration()
             => TimeSpan.FromSeconds(1.0 + _random.Value.NextDouble() * 4.0);
 
+        /// <summary>
+        /// Uniform random lifetime in [5 min, 10 min] for an EC2 instance metadata response that carries no
+        /// expiration. The credential refresh specification keeps each provider's existing behavior for such a
+        /// response on the initial fetch, and this is the window the EC2 instance metadata providers used before
+        /// that lifecycle existed: the credentials are returned and refreshed again shortly after. Jittered so that
+        /// instances that start together do not all re-fetch at the same moment.
+        /// </summary>
+        internal static TimeSpan NextMissingExpirationWindow()
+            => TimeSpan.FromMinutes(5.0 + _random.Value.NextDouble() * 5.0);
+
         #endregion
     }
 }

@@ -160,7 +160,7 @@ namespace Amazon.Runtime
 
                 return new RefreshingAWSCredentials.CredentialsRefreshState(
                     new ImmutableCredentials(metadata.AccessKeyId, metadata.SecretAccessKey, metadata.Token),
-                    metadata.Expiration);
+                    RefreshingAWSCredentials.ExpirationForImdsResponse(metadata.Expiration, null));
             }
 
             public async Task<RefreshingAWSCredentials.CredentialsRefreshState> FetchCredentialsAsync()
@@ -173,7 +173,7 @@ namespace Amazon.Runtime
 
                 return new RefreshingAWSCredentials.CredentialsRefreshState(
                     new ImmutableCredentials(metadata.AccessKeyId, metadata.SecretAccessKey, metadata.Token),
-                    metadata.Expiration);
+                    RefreshingAWSCredentials.ExpirationForImdsResponse(metadata.Expiration, null));
             }
 
             private IAMSecurityCredentialMetadata GetMetadataFromSecurityCredentials(System.Collections.Generic.IDictionary<string, IAMSecurityCredentialMetadata> securityCredentials)

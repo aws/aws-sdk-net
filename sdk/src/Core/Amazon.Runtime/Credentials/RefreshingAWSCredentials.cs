@@ -1511,6 +1511,40 @@ namespace Amazon.Runtime
             => state?.Credentials != null && state.ExpirationUtc <= MissingExpirationThreshold;
 
         /// <summary>
+        /// True when <paramref name="expiration"/> is no expiration at all rather than a past one, by the same rule
+        /// <see cref="HasMissingExpiration"/> applies. Internal so a provider that keeps its own behavior for such a
+        /// response -- the EC2 instance metadata providers substitute a short lifetime, as they did before this
+        /// lifecycle existed -- tests for it exactly as the lifecycle does.
+        /// </summary>
+        internal static bool IsMissingExpiration(DateTime expiration)
+            => expiration.ToUniversalTime() <= MissingExpirationThreshold;
+
+        /// <summary>
+        /// The expiration to cache for an EC2 instance metadata response, substituting a short jittered lifetime
+        /// when IMDS reported no expiration at all. The credential refresh specification keeps each provider's
+        /// existing behavior for a response without an expiration on the initial fetch, and these providers returned
+        /// such credentials with a 5 to 10 minute lifetime before this lifecycle existed. Without this the lifecycle
+        /// raises an error naming the missing field, which is right for the providers whose previous behavior was to
+        /// fail the fetch and wrong here.
+        /// <para />
+        /// A reported expiration is passed through untouched, including one already in the past. This does not
+        /// reinstate extending a reported expiry, which this change set deliberately stopped doing.
+        /// </summary>
+        internal static DateTime ExpirationForImdsResponse(DateTime reported, ITimeProvider timeProvider)
+        {
+            if (!IsMissingExpiration(reported))
+                return reported;
+
+            var substituted = (timeProvider ?? DefaultTimeProvider.Instance).CorrectedUtcNow
+                              + CredentialRefreshPolicy.NextMissingExpirationWindow();
+            Logger.GetLogger(typeof(RefreshingAWSCredentials)).InfoFormat(
+                "The EC2 instance metadata service returned credentials without an expiration. The SDK will use them " +
+                "and refresh them at {0}.",
+                substituted.ToString("yyyy-MM-ddTHH:mm:ss.fffffffK", CultureInfo.InvariantCulture));
+            return substituted;
+        }
+
+        /// <summary>
         /// Raises an error naming the missing field when the credential source returned credentials without an
         /// expiration. Without this the state is cached and every later decision is made against an expiration of
         /// 0001-01-01, which reaches a date subtraction on the minimum-lifetime overloads
