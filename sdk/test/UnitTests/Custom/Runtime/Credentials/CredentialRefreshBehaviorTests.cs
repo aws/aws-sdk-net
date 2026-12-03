@@ -874,6 +874,102 @@ namespace AWSSDK.UnitTests
             StringAssert.Contains(msg, "seconds");
         }
 
+        /// <summary>
+        /// The credential refresh specification requires the failed-refresh message to include the error from the
+        /// credential source. A provider that calls a service through an SDK client can wrap that error: the STS
+        /// client of <see cref="AssumeRoleAWSCredentials"/> raises "Error calling AssumeRole for role ..." and
+        /// carries STS's own error only as an inner exception, so a message built from the outer exception named the
+        /// call and never the failure. The exception is also passed to the logger, but the System.Diagnostics sink
+        /// does not record it, so the message itself has to carry the error.
+        /// </summary>
+        [TestMethod]
+        public void RefreshFailureMessage_WrappedSourceError_IncludesTheSourceErrorCodeAndMessage()
+        {
+            var stsError = new AmazonServiceException("stub-sts-outage") { ErrorCode = "InternalFailure" };
+            var wrapped = new AmazonClientException(
+                "Error calling AssumeRole for role arn:aws:iam::123456789012:role/r", stsError);
+
+            var msg = RefreshingAWSCredentials.FormatRefreshFailureMessage(wrapped, 63);
+
+            StringAssert.Contains(msg, "InternalFailure", "the source's error code must reach the log text");
+            StringAssert.Contains(msg, "stub-sts-outage", "the source's message must reach the log text");
+            StringAssert.Contains(msg, "Error calling AssumeRole for role arn:aws:iam::123456789012:role/r",
+                "the wrapper's context -- which role -- is kept");
+            StringAssert.Contains(msg, "63");
+        }
+
+        /// <summary>
+        /// The source's error is the first service exception in the walk, not the transport failure underneath it:
+        /// that exception is the credential source's own answer.
+        /// </summary>
+        [TestMethod]
+        public void RefreshFailureMessage_ServiceErrorOverATransportFailure_ReportsTheServiceError()
+        {
+            var inner = new AmazonServiceException(
+                "The security token included in the request is expired",
+                new InvalidOperationException("socket closed"))
+            { ErrorCode = "ExpiredToken" };
+            var wrapped = new AmazonClientException("Error calling AssumeRole for role r", inner);
+
+            var msg = RefreshingAWSCredentials.FormatRefreshFailureMessage(wrapped, 90);
+
+            StringAssert.Contains(msg, "ExpiredToken");
+            StringAssert.Contains(msg, "The security token included in the request is expired");
+            Assert.IsFalse(msg.Contains("socket closed"),
+                "the transport detail under the service's answer is not the credential source's error");
+        }
+
+        /// <summary>
+        /// When the source failed before it got an answer there is no service exception, and the innermost
+        /// exception is the failure.
+        /// </summary>
+        [TestMethod]
+        public void RefreshFailureMessage_WrappedTransportFailure_IncludesTheInnermostError()
+        {
+            var wrapped = new AmazonClientException(
+                "Error calling AssumeRole for role r",
+                new WebException("No such host is known"));
+
+            var msg = RefreshingAWSCredentials.FormatRefreshFailureMessage(wrapped, 75);
+
+            StringAssert.Contains(msg, "No such host is known");
+            StringAssert.Contains(msg, "Error calling AssumeRole for role r");
+        }
+
+        /// <summary>
+        /// Control: a provider whose exception text already is the source's error -- the container endpoint's HTTP
+        /// status, for one -- is reported exactly as before, with nothing appended and nothing repeated.
+        /// </summary>
+        [TestMethod]
+        public void RefreshFailureMessage_ErrorThatIsItselfTheSourceError_IsUnchanged()
+        {
+            var direct = new AmazonServiceException("The request failed with status code InternalServerError");
+            Assert.AreEqual(
+                "Credential refresh failed: The request failed with status code InternalServerError. " +
+                "The SDK will continue using cached credentials. " +
+                "A refresh of these credentials will be attempted again after 450 seconds.",
+                RefreshingAWSCredentials.FormatRefreshFailureMessage(direct, 450));
+
+            // And a wrapper that already quotes the inner error does not say it twice.
+            var quoted = new AmazonClientException(
+                "Login Token has expired and failed to refresh. Sign-In unavailable",
+                new AmazonServiceException("Sign-In unavailable"));
+            var msg = RefreshingAWSCredentials.FormatRefreshFailureMessage(quoted, 450);
+            Assert.AreEqual(1, CountOccurrences(msg, "Sign-In unavailable"),
+                "the source's message is not repeated when the wrapper already carries it");
+        }
+
+        private static int CountOccurrences(string haystack, string needle)
+        {
+            var count = 0;
+            for (var i = haystack.IndexOf(needle, StringComparison.Ordinal); i >= 0;
+                 i = haystack.IndexOf(needle, i + needle.Length, StringComparison.Ordinal))
+            {
+                count++;
+            }
+            return count;
+        }
+
         #endregion
 
         #region Background refresh dispatch and failure publication

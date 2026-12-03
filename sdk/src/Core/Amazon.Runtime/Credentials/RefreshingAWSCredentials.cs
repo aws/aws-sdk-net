@@ -1679,7 +1679,63 @@ namespace Amazon.Runtime
             return string.Format(CultureInfo.InvariantCulture,
                 "Credential refresh failed: {0}. The SDK will continue using cached credentials. " +
                 "A refresh of these credentials will be attempted again after {1:F0} seconds.",
-                error?.Message, secondsUntilRetry);
+                DescribeRefreshFailure(error), secondsUntilRetry);
+        }
+
+        /// <summary>
+        /// The text of the credential source's error for the failed-refresh log line, which the credential refresh
+        /// specification requires to include it.
+        /// <para />
+        /// <paramref name="error"/> on its own is not always that text. A provider that calls a service through an
+        /// SDK client can wrap the service's error: the STS client of <see cref="AssumeRoleAWSCredentials"/> raises
+        /// "Error calling AssumeRole for role &lt;arn&gt;" and carries the error STS returned only as an inner
+        /// exception, so a log line built from the outer message alone names the call and not the failure. The
+        /// exception object is also passed to the logger, but not every log sink records it -- the
+        /// <c>System.Diagnostics</c> sink, which <c>Add-AWSLoggingListener</c> turns on for AWS Tools for
+        /// PowerShell, does not -- so the message itself has to carry the error.
+        /// <para />
+        /// The source's error is the first <see cref="AmazonServiceException"/> in the walk, as in
+        /// <see cref="CredentialRefreshPolicy.IsNonRecoverableError"/>: that exception is the credential source's own
+        /// answer, and its inner exceptions only describe the transport. When the source failed before it got an
+        /// answer there is no service exception, and the innermost exception is the failure. Either way it is
+        /// appended rather than substituted, so the wrapper's context -- which role, which profile -- is kept.
+        /// </summary>
+        internal static string DescribeRefreshFailure(Exception error)
+        {
+            if (error == null)
+                return null;
+
+            var source = FindCredentialSourceError(error);
+            if (source == null || ReferenceEquals(source, error))
+                return error.Message;
+
+            var code = (source as AmazonServiceException)?.ErrorCode;
+            var detail = string.IsNullOrEmpty(code)
+                ? source.Message
+                : code + ": " + source.Message;
+
+            if (string.IsNullOrEmpty(detail))
+                return error.Message;
+            // Nothing to add when the wrapper already quotes the error, as the providers that raise the source's
+            // message themselves do.
+            if (error.Message != null && error.Message.IndexOf(detail, StringComparison.Ordinal) >= 0)
+                return error.Message;
+
+            return error.Message + " (" + detail + ")";
+        }
+
+        // The exception in error's chain that carries the credential source's answer: the first service exception,
+        // otherwise the innermost exception. Null when error is the only exception in the chain.
+        private static Exception FindCredentialSourceError(Exception error)
+        {
+            Exception innermost = null;
+            foreach (var current in CredentialRefreshPolicy.EnumerateExceptions(error))
+            {
+                if (current is AmazonServiceException)
+                    return current;
+                innermost = current;
+            }
+            return innermost;
         }
 
         #region Refresh backoff
