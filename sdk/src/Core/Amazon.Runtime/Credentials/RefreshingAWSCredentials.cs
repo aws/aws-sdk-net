@@ -498,6 +498,20 @@ namespace Amazon.Runtime
         protected virtual bool UsesManagedRefreshLifecycle => false;
 
         /// <summary>
+        /// When true, a credential source response that carries no expiration keeps this provider's own behavior
+        /// instead of raising an error that names the missing field. The credential refresh specification keeps each
+        /// provider's existing behavior for such a response, for the whole lifetime of those credentials, and the EC2
+        /// instance metadata providers returned them before this lifecycle existed: the state is cached as it arrived,
+        /// which reads as expired, so the next request for credentials fetches from IMDS again.
+        /// <para />
+        /// Only the two EC2 instance metadata providers override this. For every other provider the previous behavior
+        /// was an unhandled runtime error on a later call, which the specification requires be replaced by an error
+        /// naming the field. Once credentials that do have an expiration are cached, a response without one is a
+        /// failed refresh for every provider, including these two.
+        /// </summary>
+        protected virtual bool AcceptsCredentialsWithoutExpiration => false;
+
+        /// <summary>
         /// Test-only seam producing the refresh backoff duration. Defaults to
         /// <see cref="CredentialRefreshPolicy.NextRefreshBackoff(TimeSpan)"/> for the remaining lifetime of the cached
         /// credentials. Overridden in unit tests to make backoff deterministic.
@@ -1394,6 +1408,11 @@ namespace Amazon.Runtime
 
         private void ValidateGeneratedCredentials(CredentialsRefreshState state)
         {
+            // The providers whose source does not guarantee an expiration keep their own behavior for a response that
+            // carries none. Accepted as it arrived, so it is not also rejected by the already-expired check below.
+            if (TryFinalizeCredentialsWithoutExpiration(state))
+                return;
+
             // A response with no expiration cannot follow the refresh lifecycle: the refresh windows and the refresh
             // backoff are all computed from the expiration. Raise an error that names the field rather than caching
             // such a state, which would otherwise reach a date subtraction on a later call.
@@ -1429,6 +1448,40 @@ namespace Amazon.Runtime
             var advisoryWindow = ResolveAdvisoryWindow(state);
             state.ApplyExpirationBuffer(ExpirationBuffer);
             state.FinalizeWindows(advisoryWindow, _timeProvider);
+        }
+
+        /// <summary>
+        /// Accepts a response that carries no expiration, for the providers that keep their own behavior for one
+        /// (<see cref="AcceptsCredentialsWithoutExpiration"/>). Returns true when <paramref name="state"/> was
+        /// accepted, and false in every other case, including a refresh of credentials that do have an expiration:
+        /// the specification makes that a failed refresh, which the caller's error path produces.
+        /// <para />
+        /// The expiration is left exactly as it arrived, so the state reads as expired and the next request for
+        /// credentials fetches again -- the behavior these providers had before this lifecycle existed, kept for the
+        /// whole lifetime of these credentials. <see cref="ExpirationBuffer"/> is not subtracted, because an
+        /// expiration at <see cref="DateTime.MinValue"/> cannot absorb it, and the advisory window is zero, which
+        /// leaves the state with no background refresh to schedule.
+        /// </summary>
+        private bool TryFinalizeCredentialsWithoutExpiration(CredentialsRefreshState state)
+        {
+            if (!AcceptsCredentialsWithoutExpiration || !HasMissingExpiration(state))
+                return false;
+
+            // "A refresh response without an expiration is a failed refresh only when the cached credentials have
+            // one." Credentials cached without an expiration are replaced, which is what keeps the pre-existing
+            // fetch-on-every-call behavior going rather than freezing the first such response in the cache.
+            var cached = currentState;
+            if (cached?.Credentials != null && !HasMissingExpiration(cached))
+                return false;
+
+            state.CaptureRawExpiration();
+            state.FinalizeWindows(TimeSpan.Zero, _timeProvider);
+
+            _logger.InfoFormat(
+                "The credential source returned credentials without an expiration. The SDK will use them and resolve " +
+                "credentials again on the next request for credentials, as it did before the credential refresh " +
+                "lifecycle owned this provider.");
+            return true;
         }
 
         /// <summary>
@@ -1500,40 +1553,6 @@ namespace Amazon.Runtime
         /// </summary>
         private static bool HasMissingExpiration(CredentialsRefreshState state)
             => state?.Credentials != null && state.ExpirationUtc <= MissingExpirationThreshold;
-
-        /// <summary>
-        /// True when <paramref name="expiration"/> is no expiration at all rather than a past one, by the same rule
-        /// <see cref="HasMissingExpiration"/> applies. Internal so a provider that keeps its own behavior for such a
-        /// response -- the EC2 instance metadata providers substitute a short lifetime, as they did before this
-        /// lifecycle existed -- tests for it exactly as the lifecycle does.
-        /// </summary>
-        internal static bool IsMissingExpiration(DateTime expiration)
-            => expiration.ToUniversalTime() <= MissingExpirationThreshold;
-
-        /// <summary>
-        /// The expiration to cache for an EC2 instance metadata response, substituting a short jittered lifetime
-        /// when IMDS reported no expiration at all. The credential refresh specification keeps each provider's
-        /// existing behavior for a response without an expiration on the initial fetch, and these providers returned
-        /// such credentials with a 5 to 10 minute lifetime before this lifecycle existed. Without this the lifecycle
-        /// raises an error naming the missing field, which is right for the providers whose previous behavior was to
-        /// fail the fetch and wrong here.
-        /// <para />
-        /// A reported expiration is passed through untouched, including one already in the past. This does not
-        /// reinstate extending a reported expiry, which this change set deliberately stopped doing.
-        /// </summary>
-        internal static DateTime ExpirationForImdsResponse(DateTime reported, ITimeProvider timeProvider)
-        {
-            if (!IsMissingExpiration(reported))
-                return reported;
-
-            var substituted = (timeProvider ?? DefaultTimeProvider.Instance).CorrectedUtcNow
-                              + CredentialRefreshPolicy.NextMissingExpirationWindow();
-            Logger.GetLogger(typeof(RefreshingAWSCredentials)).InfoFormat(
-                "The EC2 instance metadata service returned credentials without an expiration. The SDK will use them " +
-                "and refresh them at {0}.",
-                substituted.ToString("yyyy-MM-ddTHH:mm:ss.fffffffK", CultureInfo.InvariantCulture));
-            return substituted;
-        }
 
         /// <summary>
         /// Raises an error naming the missing field when the credential source returned credentials without an

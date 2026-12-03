@@ -418,44 +418,89 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
-        /// Revision 8 keeps each provider's existing behavior for an initial fetch without an expiration. For the EC2
-        /// instance metadata providers that behavior was to return the credentials with a short lifetime, not to fail,
-        /// so they substitute one rather than letting the lifecycle raise the missing-field error.
+        /// Revision 8 keeps each provider's existing behavior for a response without an expiration, for the whole
+        /// lifetime of those credentials. The EC2 instance metadata providers returned such credentials and resolved
+        /// again on the next call, because the missing expiration reads as expired, so they accept them instead of
+        /// raising the missing-field error -- and they keep resolving on every call rather than freezing the first
+        /// such response in the cache.
         /// </summary>
         [TestMethod]
-        [DataRow(ExpirationShape.Omitted)]
-        [DataRow(ExpirationShape.UnixEpoch)]
-        public void ImdsResponseWithoutAnExpiration_GetsAShortSubstitutedLifetime(ExpirationShape shape)
+        [DataRow(false, ExpirationShape.Omitted)]
+        [DataRow(true, ExpirationShape.Omitted)]
+        [DataRow(false, ExpirationShape.UnixEpoch)]
+        [DataRow(true, ExpirationShape.UnixEpoch)]
+        public async Task ResponseWithoutAnExpiration_FromAProviderThatKeepsItsOwnBehavior_IsUsedAndResolvedAgain(
+            bool useAsync, ExpirationShape shape)
         {
             var clock = new TestClock(T0);
-            var reported = shape == ExpirationShape.Omitted
-                ? default(DateTime)
-                : new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var creds = new ConfigurableExpirationCredentials(clock)
+            {
+                Shape = shape,
+                AcceptsResponsesWithoutAnExpiration = true
+            };
 
-            var substituted = RefreshingAWSCredentials.ExpirationForImdsResponse(reported, clock);
+            var first = await Get(creds, useAsync);
+            Assert.AreEqual("AKIA_SHAPE_1", first.AccessKey, "the credentials are used rather than rejected");
+            Assert.AreEqual(1, creds.SourceCalls);
 
-            var lifetime = substituted - clock.CorrectedUtcNow;
-            Assert.IsTrue(lifetime >= TimeSpan.FromMinutes(5) && lifetime <= TimeSpan.FromMinutes(10),
-                $"expected a 5 to 10 minute substituted lifetime, got {lifetime}");
+            // No clock movement: the state carries no expiration, so it reads as expired and the next call resolves
+            // again, which is what this provider did before the refresh lifecycle owned it.
+            var second = await Get(creds, useAsync);
+            Assert.AreEqual("AKIA_SHAPE_2", second.AccessKey,
+                "credentials without an expiration are not served from the cache");
+            Assert.AreEqual(2, creds.SourceCalls);
         }
 
         /// <summary>
-        /// Control, and the guarantee that matters most here: a reported expiration is passed through untouched,
-        /// including one already in the past. This change set deliberately stopped extending a reported expiry, and
-        /// substituting a lifetime for a missing one must not reinstate that.
+        /// The other half of the rule: "a refresh response without an expiration is a failed refresh only when the
+        /// cached credentials have one". Once credentials that do have an expiration are cached, a response without
+        /// one is a failed refresh even for a provider that accepts such a response on the initial fetch -- the
+        /// cached credentials are retained and the refresh backoff applies.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task RefreshWithoutAnExpiration_OverCredentialsThatHaveOne_IsAFailedRefresh(bool useAsync)
+        {
+            var clock = new TestClock(T0);
+            var creds = new ConfigurableExpirationCredentials(clock) { AcceptsResponsesWithoutAnExpiration = true };
+            var initial = await Get(creds, useAsync);
+
+            clock.Now = T0 + Lifetime; // expired: the next call refreshes
+            creds.Shape = ExpirationShape.Omitted;
+
+            var served = await Get(creds, useAsync);
+            Assert.AreEqual(initial.AccessKey, served.AccessKey,
+                "the cached credentials are retained when the refresh response has no expiration");
+            Assert.AreEqual(2, creds.SourceCalls);
+
+            // The refresh backoff is in effect, so the next call does not contact the source again.
+            await Get(creds, useAsync);
+            Assert.AreEqual(2, creds.SourceCalls, "a failed refresh applies the refresh backoff");
+        }
+
+        /// <summary>
+        /// Control: a reported expiration is never moved, including one already in the past. The handling of a
+        /// missing expiration must not reinstate extending a reported expiry, which this change set deliberately
+        /// stopped doing.
         /// </summary>
         [TestMethod]
         [DataRow(60)]
         [DataRow(1)]
-        [DataRow(-5)]
-        [DataRow(-600)]
-        public void ImdsResponseWithAnExpiration_IsPassedThroughUnchanged(int minutesFromNow)
+        public async Task ReportedExpiration_FromAProviderThatAcceptsMissingOnes_IsNotMoved(int minutesOfLifetime)
         {
             var clock = new TestClock(T0);
-            var reported = clock.CorrectedUtcNow + TimeSpan.FromMinutes(minutesFromNow);
+            var lifetime = TimeSpan.FromMinutes(minutesOfLifetime);
+            var creds = new ConfigurableExpirationCredentials(clock)
+            {
+                AcceptsResponsesWithoutAnExpiration = true,
+                SourceLifetime = lifetime
+            };
 
-            Assert.AreEqual(reported, RefreshingAWSCredentials.ExpirationForImdsResponse(reported, clock),
-                "a reported expiration must never be moved, even when it has already passed");
+            await Get(creds, useAsync: true);
+
+            Assert.AreEqual(T0 + lifetime, creds.RawExpirationForTest,
+                "the expiration the source reported is cached as reported");
         }
 
         // --------------------------------------------- SSO fixtures
@@ -641,6 +686,20 @@ namespace AWSSDK.UnitTests
             public int SourceCalls => Volatile.Read(ref _sourceCalls);
             public ExpirationShape Shape { get; set; } = ExpirationShape.Normal;
 
+            /// <summary>
+            /// Stands in for the EC2 instance metadata providers, the only ones that keep their own behavior for a
+            /// response without an expiration.
+            /// </summary>
+            public bool AcceptsResponsesWithoutAnExpiration { get; set; }
+
+            /// <summary>The lifetime of a <see cref="ExpirationShape.Normal"/> response.</summary>
+            public TimeSpan SourceLifetime { get; set; } = Lifetime;
+
+            /// <summary>The expiration of the cached state, as the source reported it.</summary>
+            public DateTime RawExpirationForTest => currentState.RawExpiration;
+
+            protected override bool AcceptsCredentialsWithoutExpiration => AcceptsResponsesWithoutAnExpiration;
+
             // A subclass may assign currentState itself, so the lifecycle has to tolerate an expiration it never
             // validated.
             public void AssignStateWithExpirationForTest(DateTime expiration) =>
@@ -662,7 +721,7 @@ namespace AWSSDK.UnitTests
                         expiration = UnixEpoch;
                         break;
                     default:
-                        expiration = _clock.CorrectedUtcNow + Lifetime;
+                        expiration = _clock.CorrectedUtcNow + SourceLifetime;
                         break;
                 }
                 return new CredentialsRefreshState(

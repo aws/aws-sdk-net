@@ -91,6 +91,14 @@ namespace Amazon.Runtime
         /// <inheritdoc/>
         protected sealed override bool UsesManagedRefreshLifecycle => true;
 
+        /// <summary>
+        /// IMDS does not guarantee an expiration. Before this lifecycle owned this provider, a response without one
+        /// left the expiration at its <see cref="DateTime"/> default, which reads as expired, so the provider fetched
+        /// from IMDS again on every call. The credential refresh specification keeps that behavior for the whole
+        /// lifetime of such credentials, so this provider accepts them instead of raising an error naming the field.
+        /// </summary>
+        protected sealed override bool AcceptsCredentialsWithoutExpiration => true;
+
 
         /// <summary>
         /// IMDS returns the same credentials until it rotates them, so it cannot supply longer-lived credentials on
@@ -160,7 +168,7 @@ namespace Amazon.Runtime
 
                 return new RefreshingAWSCredentials.CredentialsRefreshState(
                     new ImmutableCredentials(metadata.AccessKeyId, metadata.SecretAccessKey, metadata.Token),
-                    RefreshingAWSCredentials.ExpirationForImdsResponse(metadata.Expiration, null));
+                    metadata.Expiration);
             }
 
             public async Task<RefreshingAWSCredentials.CredentialsRefreshState> FetchCredentialsAsync()
@@ -173,7 +181,7 @@ namespace Amazon.Runtime
 
                 return new RefreshingAWSCredentials.CredentialsRefreshState(
                     new ImmutableCredentials(metadata.AccessKeyId, metadata.SecretAccessKey, metadata.Token),
-                    RefreshingAWSCredentials.ExpirationForImdsResponse(metadata.Expiration, null));
+                    metadata.Expiration);
             }
 
             private IAMSecurityCredentialMetadata GetMetadataFromSecurityCredentials(System.Collections.Generic.IDictionary<string, IAMSecurityCredentialMetadata> securityCredentials)
