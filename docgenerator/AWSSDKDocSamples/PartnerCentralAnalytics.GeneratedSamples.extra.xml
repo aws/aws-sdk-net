@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.CreateDataSubscription(Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.CreateDataSubscription(Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a subscription that delivers the ACE Opportunity Pipeline dataset to an S3 bucket in the calling account, encrypted with a KMS key the account owns.
+        </para>
+        <code title="Creating a data subscription" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="CreateDataSubscription-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.CreateDataSubscription(Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.CreateDataSubscription(Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.CreateDataSubscriptionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example subscribes to the ACE Leads dataset, applies tags at creation, and supplies a client token so the request can be retried safely for 24 hours.
+        </para>
+        <code title="Creating a data subscription with tags and an idempotency token" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="CreateDataSubscription-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.DeleteDataSubscription(Amazon.PartnerCentralAnalytics.Model.DeleteDataSubscriptionRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.DeleteDataSubscription(Amazon.PartnerCentralAnalytics.Model.DeleteDataSubscriptionRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.DeleteDataSubscriptionRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.DeleteDataSubscriptionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a data subscription. Delivery stops immediately; objects already delivered remain in the bucket.
+        </para>
+        <code title="Deleting a data subscription" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="DeleteDataSubscription-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.GetDataSubscription(Amazon.PartnerCentralAnalytics.Model.GetDataSubscriptionRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.GetDataSubscription(Amazon.PartnerCentralAnalytics.Model.GetDataSubscriptionRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.GetDataSubscriptionRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.GetDataSubscriptionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns a data subscription whose delivery is active, including the extract date through which data has been delivered and when the most recent delivery cycle finished.
+        </para>
+        <code title="Getting a data subscription" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="GetDataSubscription-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.ListDataSubscriptions(Amazon.PartnerCentralAnalytics.Model.ListDataSubscriptionsRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.ListDataSubscriptions(Amazon.PartnerCentralAnalytics.Model.ListDataSubscriptionsRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.ListDataSubscriptionsRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.ListDataSubscriptionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the data subscriptions owned by the calling account in the AWS catalog, up to ten per page. One subscription is active and the other is still receiving its initial delivery. The response carries no nextToken, so there are no further pages.
+        </para>
+        <code title="Listing data subscriptions" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="ListDataSubscriptions-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.ListTagsForResource(Amazon.PartnerCentralAnalytics.Model.ListTagsForResourceRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.ListTagsForResource(Amazon.PartnerCentralAnalytics.Model.ListTagsForResourceRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.ListTagsForResourceRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.ListTagsForResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the tags on a data subscription.
+        </para>
+        <code title="Listing the tags on a data subscription" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="ListTagsForResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.TagResource(Amazon.PartnerCentralAnalytics.Model.TagResourceRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.TagResource(Amazon.PartnerCentralAnalytics.Model.TagResourceRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.TagResourceRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.TagResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds two tags to a data subscription.
+        </para>
+        <code title="Adding tags to a data subscription" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="TagResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAnalytics.IAmazonPartnerCentralAnalytics.UntagResource(Amazon.PartnerCentralAnalytics.Model.UntagResourceRequest)" />
+      <member name="M:Amazon.PartnerCentralAnalytics.AmazonPartnerCentralAnalyticsClient.UntagResource(Amazon.PartnerCentralAnalytics.Model.UntagResourceRequest)" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.UntagResourceRequest" />
+      <member name="T:Amazon.PartnerCentralAnalytics.Model.UntagResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes the environment tag from a data subscription.
+        </para>
+        <code title="Removing tags from a data subscription" source=".\AWSSDKDocSamples\PartnerCentralAnalytics\PartnerCentralAnalytics.GeneratedSamples.cs" region="UntagResource-1" />
+      </example>
+    </value>
+  </doc>
+</docs>
