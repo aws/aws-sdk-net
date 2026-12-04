@@ -81,7 +81,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property SupplierIdentifier. 
         /// <para>
-        /// The unique identifier of the supplier within the procurement portal.
+        /// The allowlisted supplier identifier in the procurement portal. Use this exact value
+        /// as the <c>SupplierIdentifier</c> when you create the procurement portal preference.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1)]

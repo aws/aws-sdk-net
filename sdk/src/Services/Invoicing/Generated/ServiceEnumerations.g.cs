@@ -385,6 +385,16 @@ namespace Amazon.Invoicing
         public static readonly InvoiceType PAYMENT_RECEIPT = new InvoiceType("PAYMENT_RECEIPT");
 
         /// <summary>
+        /// Constant SETTLEMENT_STATEMENT for InvoiceType
+        /// </summary>
+        public static readonly InvoiceType SETTLEMENT_STATEMENT = new InvoiceType("SETTLEMENT_STATEMENT");
+
+        /// <summary>
+        /// Constant SETTLEMENT_STATEMENT_CREDIT for InvoiceType
+        /// </summary>
+        public static readonly InvoiceType SETTLEMENT_STATEMENT_CREDIT = new InvoiceType("SETTLEMENT_STATEMENT_CREDIT");
+
+        /// <summary>
         /// Constructs a custom InvoiceType for a value not among the defined constants.
         /// </summary>
         public InvoiceType(string value) : base(value) { }
@@ -508,6 +518,11 @@ namespace Amazon.Invoicing
         public static readonly ProcurementPortalName SAP_BUSINESS_NETWORK = new ProcurementPortalName("SAP_BUSINESS_NETWORK");
 
         /// <summary>
+        /// Constant ZIP for ProcurementPortalName
+        /// </summary>
+        public static readonly ProcurementPortalName ZIP = new ProcurementPortalName("ZIP");
+
+        /// <summary>
         /// Constructs a custom ProcurementPortalName for a value not among the defined constants.
         /// </summary>
         public ProcurementPortalName(string value) : base(value) { }
@@ -608,6 +623,11 @@ namespace Amazon.Invoicing
         /// Constant CXML for Protocol
         /// </summary>
         public static readonly Protocol CXML = new Protocol("CXML");
+
+        /// <summary>
+        /// Constant UBL for Protocol
+        /// </summary>
+        public static readonly Protocol UBL = new Protocol("UBL");
 
         /// <summary>
         /// Constructs a custom Protocol for a value not among the defined constants.

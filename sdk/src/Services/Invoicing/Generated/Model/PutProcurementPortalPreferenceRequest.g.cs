@@ -104,8 +104,11 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetEinvoiceDeliveryPreference() => this.EinvoiceDeliveryPreference != null;
 
         /// <summary>
-        /// Gets and sets the property MarketplacePunchOutEnabled. Whether Marketplace PunchOut
-        /// is enabled for this connection. Defaults to false if not provided.
+        /// Gets and sets the property MarketplacePunchOutEnabled. 
+        /// <para>
+        /// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection.
+        /// The default value is false.
+        /// </para>
         /// </summary>
         public bool? MarketplacePunchOutEnabled { get; set; }
 
@@ -115,8 +118,11 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetMarketplacePunchOutEnabled() => this.MarketplacePunchOutEnabled.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MarketplacePunchOutPreference. Configuration for Marketplace
-        /// PunchOut. Required when MarketplacePunchOutEnabled is true.
+        /// Gets and sets the property MarketplacePunchOutPreference. 
+        /// <para>
+        /// The configuration for Amazon Web Services Marketplace PunchOut. This member is required
+        /// for Coupa when <c>MarketplacePunchOutEnabled</c> is <c>true</c>.
+        /// </para>
         /// </summary>
         public MarketplacePunchOutPreference MarketplacePunchOutPreference { get; set; }
 

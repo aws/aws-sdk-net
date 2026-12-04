@@ -67,6 +67,13 @@ namespace Amazon.Invoicing.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("EinvoiceDeliveryEmail", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.EinvoiceDeliveryEmail = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("ProcurementPortalInstanceEndpoint", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
