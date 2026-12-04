@@ -1,4 +1,4 @@
-using Amazon.Runtime;
+﻿using Amazon.Runtime;
 using Amazon.Runtime.Credentials.Internal;
 using Amazon.Runtime.SharedInterfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -29,7 +29,11 @@ namespace AWSSDK.UnitTests
         {
             var loginToken = new LoginToken
             {
-                AccessToken = new LoginImmutableCredentials("key", "secret", "token", DateTime.UtcNow.AddHours(1), "123456789012")
+                AccessToken = new LoginImmutableCredentials("key", "secret", "token", DateTime.UtcNow.AddHours(1), "123456789012"),
+                // Required by the Login Provider SEP and validated when the token is loaded.
+                ClientId = "arn:aws:signin:::devtools/same-device",
+                RefreshToken = "refresh-token",
+                DPoPKey = "dpop-key"
             };
             var options = new LoginTokenManagerGetTokenOptions { LoginSession = "test-session" };
 
@@ -50,11 +54,17 @@ namespace AWSSDK.UnitTests
         {
             var loginToken1 = new LoginToken
             {
-                AccessToken = new LoginImmutableCredentials("key1", "secret1", "token1", DateTime.UtcNow.AddHours(1), "123456789012")
+                AccessToken = new LoginImmutableCredentials("key1", "secret1", "token1", DateTime.UtcNow.AddHours(1), "123456789012"),
+                ClientId = "arn:aws:signin:::devtools/same-device",
+                RefreshToken = "refresh-token",
+                DPoPKey = "dpop-key"
             };
             var loginToken2 = new LoginToken
             {
-                AccessToken = new LoginImmutableCredentials("key2", "secret2", "token2", DateTime.UtcNow.AddHours(1), "123456789012")
+                AccessToken = new LoginImmutableCredentials("key2", "secret2", "token2", DateTime.UtcNow.AddHours(1), "123456789012"),
+                ClientId = "arn:aws:signin:::devtools/same-device",
+                RefreshToken = "refresh-token",
+                DPoPKey = "dpop-key"
             };
 
             var options1 = new LoginTokenManagerGetTokenOptions { LoginSession = "test-session-1" };

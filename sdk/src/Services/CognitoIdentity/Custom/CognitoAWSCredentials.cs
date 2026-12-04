@@ -30,6 +30,9 @@ namespace Amazon.CognitoIdentity
     /// </summary>
     public partial class CognitoAWSCredentials : RefreshingAWSCredentials
     {
+        /// <inheritdoc/>
+        protected sealed override bool UsesManagedRefreshLifecycle => true;
+
         #region Private members
         private static object refreshIdLock = new object();
         private readonly object identityChangeEventLock = new object();
@@ -52,13 +55,25 @@ namespace Amazon.CognitoIdentity
         // Updates IdentityId to new value and fires IdentityChangedEvent
         private void UpdateIdentity(string newIdentityId)
         {
+            // The identity this resolution was for has been discarded while it was running: Clear() or
+            // RemoveLogin() logged the user out, on another thread, after the request was sent. Writing the identity
+            // back here would restore it and its cache entry, so the logged-out identity would be used for the next
+            // resolution and the logout would never take effect. The resolved credentials are discarded with it;
+            // the caching provider drops them because the cache no longer holds the state the refresh began from.
+            if (WasResetDuringFetch)
+                return;
+
             // No-op if new IdentityId is same as old
             if (string.Equals(identityId, newIdentityId, StringComparison.Ordinal))
                 return;
 
             //save the new identity id and destroy the credentials associated with the old id.
             CacheIdentityId(newIdentityId);
-            ClearCredentials();
+            // Not ClearCredentials(): this runs from inside our own fetch, which is resolving the new identity, so
+            // the attempt's outcome is current and must still be recorded. ClearCredentials() would mark it as
+            // belonging to discarded state, which threw away the first non-recoverable error and sent the next
+            // caller back to Cognito instead of raising it from the error cache.
+            DiscardCachedStateForIdentityChange();
 
             // Swap in new identity
             string oldIdentityId = identityId;
@@ -324,7 +339,9 @@ namespace Amazon.CognitoIdentity
                 {
                     _identityState = RefreshIdentity();
 
-                    if (!string.IsNullOrEmpty(_identityState.LoginProvider))
+                    // Not when the user was logged out while this ran: see UpdateIdentity. Restoring the
+                    // login would leave the discarded session's token in Logins for the next resolution.
+                    if (!string.IsNullOrEmpty(_identityState.LoginProvider) && !WasResetDuringFetch)
                     {
                         Logins[_identityState.LoginProvider] = _identityState.LoginToken;
                     }
@@ -337,6 +354,11 @@ namespace Amazon.CognitoIdentity
         /// <summary>
         /// Provides a way to override fetching the identity in case of developer authenticated identities.
         /// The default behaviour will be using Cognito to retrieve the identity id.
+        /// <para />
+        /// If a derived class overrides this method but not <see cref="RefreshIdentityAsync"/>, the default
+        /// <see cref="RefreshIdentityAsync"/> calls this method on a thread-pool thread, so the asynchronous methods and
+        /// the background refresh, which runs before the credentials expire, use the same identity. Override
+        /// <see cref="RefreshIdentityAsync"/> as well to fetch the identity asynchronously.
         /// </summary>
         /// <returns>returns a <see cref="IdentityState"/></returns>
         protected virtual IdentityState RefreshIdentity()
@@ -376,7 +398,9 @@ namespace Amazon.CognitoIdentity
             if (!IsIdentitySet || options == RefreshIdentityOptions.Refresh)
             {
                 _identityState = await RefreshIdentityAsync().ConfigureAwait(false);
-                if (!string.IsNullOrEmpty(_identityState.LoginProvider))
+                // Not when the user was logged out while this ran: see UpdateIdentity. Restoring the
+                // login would leave the discarded session's token in Logins for the next resolution.
+                if (!string.IsNullOrEmpty(_identityState.LoginProvider) && !WasResetDuringFetch)
                 {
                     Logins[_identityState.LoginProvider] = _identityState.LoginToken;
                 }
@@ -388,11 +412,28 @@ namespace Amazon.CognitoIdentity
 
         /// <summary>
         /// Provides a way to override fetching the identity in case of developer authenticated identities.
-        /// The default behaviour will be using Cognito to retrieve the identity id.
+        /// The default behaviour will be using Cognito to retrieve the identity id. If a derived class overrides
+        /// <see cref="RefreshIdentity"/> but not this method, the default implementation calls
+        /// <see cref="RefreshIdentity"/> on a thread-pool thread instead.
         /// </summary>
         /// <returns>returns a <see cref="IdentityState"/></returns>
         public virtual async System.Threading.Tasks.Task<IdentityState> RefreshIdentityAsync()
         {
+            // The credentials refresh in the background before they expire, and that refresh is asynchronous. A derived
+            // class that implements developer authenticated identities by overriding only the synchronous
+            // RefreshIdentity must still supply its identity and login token there. The override is called under the
+            // same lock as on the synchronous path (see GetIdentityId), so calls to it stay serialized.
+            if (OverridesOnlySynchronousRefreshIdentity)
+            {
+                return await System.Threading.Tasks.Task.Run(() =>
+                {
+                    lock (refreshIdLock)
+                    {
+                        return RefreshIdentity();
+                    }
+                }).ConfigureAwait(false);
+            }
+
             bool isCached = true;
             if (!IsIdentitySet)
             {
@@ -407,6 +448,32 @@ namespace Amazon.CognitoIdentity
                 UpdateIdentity(response.IdentityId);
             }
             return new IdentityState(identityId, isCached);
+        }
+
+        // 0 until OverridesOnlySynchronousRefreshIdentity has been determined, then 1 when it is true and 2 when it is false.
+        // Accessed through Volatile.
+        private int _refreshIdentityOverride;
+
+        /// <summary>
+        /// True when the class of this instance overrides <see cref="RefreshIdentity"/> but not
+        /// <see cref="RefreshIdentityAsync"/>. Determined once, from the methods that delegates to the two virtual
+        /// methods bind to.
+        /// </summary>
+        private bool OverridesOnlySynchronousRefreshIdentity
+        {
+            get
+            {
+                var value = System.Threading.Volatile.Read(ref _refreshIdentityOverride);
+                if (value == 0)
+                {
+                    Func<IdentityState> refreshIdentity = RefreshIdentity;
+                    Func<System.Threading.Tasks.Task<IdentityState>> refreshIdentityAsync = RefreshIdentityAsync;
+                    value = refreshIdentity.Method.DeclaringType != typeof(CognitoAWSCredentials)
+                        && refreshIdentityAsync.Method.DeclaringType == typeof(CognitoAWSCredentials) ? 1 : 2;
+                    System.Threading.Volatile.Write(ref _refreshIdentityOverride, value);
+                }
+                return value == 1;
+            }
         }
 
         /// <summary>
@@ -770,6 +837,37 @@ namespace Amazon.CognitoIdentity
 
             credentialsState = new CredentialsRefreshState(credentials.GetCredentials(), credentials.Expiration.GetValueOrDefault());
             return credentialsState;
+        }
+
+        /// <summary>
+        /// In addition to the errors that <see cref="RefreshingAWSCredentials"/> treats as non-recoverable, these errors
+        /// from Amazon Cognito Identity are non-recoverable, because retrying cannot succeed until the application or
+        /// the identity pool's configuration changes:
+        /// <list type="bullet">
+        /// <item><see cref="NotAuthorizedException"/>: Amazon Cognito rejected the identity or its logins, for example
+        /// because an identity provider login token has expired or is invalid. The application must supply a new login
+        /// (see <see cref="AddLogin"/>).</item>
+        /// <item><see cref="Amazon.CognitoIdentity.Model.ResourceNotFoundException"/>: the identity pool or the
+        /// identity does not exist, for example because it was deleted.</item>
+        /// <item><see cref="InvalidIdentityPoolConfigurationException"/>: the identity pool has no role configured for
+        /// the request, or its role cannot be assumed.</item>
+        /// </list>
+        /// These exceptions are therefore raised to the caller immediately instead of the cached credentials being served
+        /// while refresh attempts back off.
+        /// </summary>
+        /// <param name="exception">The exception raised while retrieving credentials.</param>
+        /// <returns>True if retrying the credential refresh cannot succeed without action from the application.</returns>
+        protected override bool IsNonRecoverableError(Exception exception)
+        {
+            // Fully qualified: this file imports both Amazon.CognitoIdentity.Model and Amazon.SecurityToken.Model,
+            // and AWSSDK.SecurityToken also declares a ResourceNotFoundException, so the short name is ambiguous
+            // wherever this project is built against the SecurityToken package rather than its project reference.
+            if (exception is NotAuthorizedException
+                || exception is Amazon.CognitoIdentity.Model.ResourceNotFoundException
+                || exception is InvalidIdentityPoolConfigurationException)
+                return true;
+
+            return base.IsNonRecoverableError(exception);
         }
 
         #endregion
