@@ -119,6 +119,18 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetProfile() => this.Profile != null;
 
         /// <summary>
+        /// Gets and sets the property VmaskProfile. The vendor-provided visibility mask profile
+        /// values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding
+        /// that masks out frame areas where the watermark may become visible.
+        /// </summary>
+        public AbWatermarkingVmaskProfile VmaskProfile { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VmaskProfile property is set.
+        /// </summary>
+        internal bool IsSetVmaskProfile() => this.VmaskProfile != null;
+
+        /// <summary>
         /// Gets and sets the property WatermarkIdLength. The number of bits that compose the
         /// watermarking identifier to be embedded.
         /// </summary>

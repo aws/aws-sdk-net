@@ -55,6 +55,16 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetDolbyVision81Settings() => this.DolbyVision81Settings != null;
 
         /// <summary>
+        /// Gets and sets the property DolbyVision84Settings.
+        /// </summary>
+        public DolbyVision84Settings DolbyVision84Settings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DolbyVision84Settings property is set.
+        /// </summary>
+        internal bool IsSetDolbyVision84Settings() => this.DolbyVision84Settings != null;
+
+        /// <summary>
         /// Gets and sets the property Hdr10Settings.
         /// </summary>
         public Hdr10Settings Hdr10Settings { get; set; }

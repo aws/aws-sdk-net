@@ -380,6 +380,57 @@ namespace Amazon.MediaLive
     }
 
     /// <summary>
+    /// Constants used for properties of type AbWatermarkingFrequencyMode.
+    /// </summary>
+    public class AbWatermarkingFrequencyMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant FRAMES for AbWatermarkingFrequencyMode
+        /// </summary>
+        public static readonly AbWatermarkingFrequencyMode FRAMES = new AbWatermarkingFrequencyMode("FRAMES");
+
+        /// <summary>
+        /// Constant MILLISECONDS for AbWatermarkingFrequencyMode
+        /// </summary>
+        public static readonly AbWatermarkingFrequencyMode MILLISECONDS = new AbWatermarkingFrequencyMode("MILLISECONDS");
+
+        /// <summary>
+        /// Constant NONE for AbWatermarkingFrequencyMode
+        /// </summary>
+        public static readonly AbWatermarkingFrequencyMode NONE = new AbWatermarkingFrequencyMode("NONE");
+
+        /// <summary>
+        /// Constant PERIODICAL for AbWatermarkingFrequencyMode
+        /// </summary>
+        public static readonly AbWatermarkingFrequencyMode PERIODICAL = new AbWatermarkingFrequencyMode("PERIODICAL");
+
+        /// <summary>
+        /// Constructs a custom AbWatermarkingFrequencyMode for a value not among the defined constants.
+        /// </summary>
+        public AbWatermarkingFrequencyMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AbWatermarkingFrequencyMode FindValue(string value)
+        {
+            return FindValue<AbWatermarkingFrequencyMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AbWatermarkingFrequencyMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AbWatermarkingProfile.
     /// </summary>
     public class AbWatermarkingProfile : ConstantClass
@@ -415,6 +466,11 @@ namespace Amazon.MediaLive
         public static readonly AbWatermarkingProfile ROBUST = new AbWatermarkingProfile("ROBUST");
 
         /// <summary>
+        /// Constant VMASK for AbWatermarkingProfile
+        /// </summary>
+        public static readonly AbWatermarkingProfile VMASK = new AbWatermarkingProfile("VMASK");
+
+        /// <summary>
         /// Constructs a custom AbWatermarkingProfile for a value not among the defined constants.
         /// </summary>
         public AbWatermarkingProfile(string value) : base(value) { }
@@ -435,6 +491,57 @@ namespace Amazon.MediaLive
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator AbWatermarkingProfile(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AbWatermarkingVmaskPreset.
+    /// </summary>
+    public class AbWatermarkingVmaskPreset : ConstantClass
+    {
+        /// <summary>
+        /// Constant CUSTOM for AbWatermarkingVmaskPreset
+        /// </summary>
+        public static readonly AbWatermarkingVmaskPreset CUSTOM = new AbWatermarkingVmaskPreset("CUSTOM");
+
+        /// <summary>
+        /// Constant LIGHT for AbWatermarkingVmaskPreset
+        /// </summary>
+        public static readonly AbWatermarkingVmaskPreset LIGHT = new AbWatermarkingVmaskPreset("LIGHT");
+
+        /// <summary>
+        /// Constant MEDIUM for AbWatermarkingVmaskPreset
+        /// </summary>
+        public static readonly AbWatermarkingVmaskPreset MEDIUM = new AbWatermarkingVmaskPreset("MEDIUM");
+
+        /// <summary>
+        /// Constant STRONG for AbWatermarkingVmaskPreset
+        /// </summary>
+        public static readonly AbWatermarkingVmaskPreset STRONG = new AbWatermarkingVmaskPreset("STRONG");
+
+        /// <summary>
+        /// Constructs a custom AbWatermarkingVmaskPreset for a value not among the defined constants.
+        /// </summary>
+        public AbWatermarkingVmaskPreset(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AbWatermarkingVmaskPreset FindValue(string value)
+        {
+            return FindValue<AbWatermarkingVmaskPreset>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AbWatermarkingVmaskPreset(string value)
         {
             return FindValue(value);
         }

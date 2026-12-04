@@ -58,6 +58,18 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                 }
             }
 
+            if (requestObject.IsSetFrequencyMode())
+            {
+                context.Writer.WritePropertyName("frequencyMode");
+                context.Writer.WriteStringValue(requestObject.FrequencyMode);
+            }
+
+            if (requestObject.IsSetInitialOffset())
+            {
+                context.Writer.WritePropertyName("initialOffset");
+                context.Writer.WriteNumberValue(requestObject.InitialOffset.Value);
+            }
+
             if (requestObject.IsSetSceneCut())
             {
                 context.Writer.WritePropertyName("sceneCut");

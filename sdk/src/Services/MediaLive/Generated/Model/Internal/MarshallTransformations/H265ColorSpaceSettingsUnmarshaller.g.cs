@@ -67,6 +67,13 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("dolbyVision84Settings", targetDepth, ref reader))
+                {
+                    var unmarshaller = DolbyVision84SettingsUnmarshaller.Instance;
+                    unmarshalledObject.DolbyVision84Settings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("hdr10Settings", targetDepth, ref reader))
                 {
                     var unmarshaller = Hdr10SettingsUnmarshaller.Instance;

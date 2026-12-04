@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.MediaLive.Model
 {
     /// <summary>
-    /// Specification of the JPEG XS input for this channel. Use instead of inputSpecification
-    /// when the input codec is JPEG XS.
+    /// Specification of the JPEG XS (TR-07) input for a channel. Use this specification instead
+    /// of InputSpecification for a channel that ingests JPEG XS video in an MPEG-2 transport
+    /// stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All three fields are required,
+    /// and each field has one valid value.
     /// </summary>
     public partial class JpegXsInputSpecification
     {
         /// <summary>
-        /// Gets and sets the property Codec. Input codec. Must be JPEGXS.
+        /// Gets and sets the property Codec. The input codec. The only valid value is JPEGXS.
         /// </summary>
         public InputCodec Codec { get; set; }
 
@@ -46,7 +48,8 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetCodec() => this.Codec != null;
 
         /// <summary>
-        /// Gets and sets the property MaximumBitrate. Maximum JPEG XS input bitrate
+        /// Gets and sets the property MaximumBitrate. The maximum input bitrate. The only valid
+        /// value is MAX_500_MBPS.
         /// </summary>
         public JpegXsInputMaximumBitrate MaximumBitrate { get; set; }
 
@@ -56,7 +59,8 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetMaximumBitrate() => this.MaximumBitrate != null;
 
         /// <summary>
-        /// Gets and sets the property Resolution. Maximum JPEG XS input resolution
+        /// Gets and sets the property Resolution. The maximum input resolution. The only valid
+        /// value is HD.
         /// </summary>
         public JpegXsInputResolution Resolution { get; set; }
 
