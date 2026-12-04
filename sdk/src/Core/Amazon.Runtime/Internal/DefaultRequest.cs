@@ -623,7 +623,7 @@ namespace Amazon.Runtime.Internal
         /// Typed endpoint auth schemes, set when the resolved endpoint carries them.
         /// Preferred over EndpointAttributes["authSchemes"].
         /// </summary>
-        public IReadOnlyList<AuthScheme> EndpointAuthSchemes { get; set; }
+        public IReadOnlyList<EndpointAuthScheme> EndpointAuthSchemes { get; set; }
 
         /// <summary>
         /// The version of the HTTP protocol to use. The default is HTTP 1.1.

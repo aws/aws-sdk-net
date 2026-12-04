@@ -75,7 +75,7 @@ namespace Amazon.Runtime.Endpoints
         public string URL { get; set; }
 
         private IPropertyBag _attributes;
-        private IReadOnlyList<AuthScheme> _authSchemes;
+        private IReadOnlyList<EndpointAuthScheme> _authSchemes;
         private bool _authSchemesSynthesized;
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Amazon.Runtime.Endpoints
         /// <summary>
         /// Typed auth schemes resolved by BDD providers. Preferred over Attributes["authSchemes"].
         /// </summary>
-        public IReadOnlyList<AuthScheme> AuthSchemes
+        public IReadOnlyList<EndpointAuthScheme> AuthSchemes
         {
             get => _authSchemes;
             set
@@ -133,7 +133,7 @@ namespace Amazon.Runtime.Endpoints
             }
         }
 
-        private static PropertyBag ToPropertyBag(AuthScheme scheme)
+        private static PropertyBag ToPropertyBag(EndpointAuthScheme scheme)
         {
             var bag = new PropertyBag();
             bag["name"] = scheme.Name;

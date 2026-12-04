@@ -202,7 +202,7 @@ namespace Amazon.Runtime.Internal
             }
         }
 
-        private static void ApplyTypedAuthSchemes(IRequest request, IReadOnlyList<AuthScheme> schemes)
+        private static void ApplyTypedAuthSchemes(IRequest request, IReadOnlyList<EndpointAuthScheme> schemes)
         {
             for (var i = 0; i < schemes.Count; i++)
             {
@@ -236,7 +236,7 @@ namespace Amazon.Runtime.Internal
             }
         }
 
-        private static void ApplyAuthScheme(IRequest request, AuthScheme scheme)
+        private static void ApplyAuthScheme(IRequest request, EndpointAuthScheme scheme)
         {
             if (scheme.Name == "sigv4a")
             {
@@ -272,9 +272,9 @@ namespace Amazon.Runtime.Internal
             }
         }
 
-        private static AuthScheme ToAuthScheme(PropertyBag schema)
+        private static EndpointAuthScheme ToAuthScheme(PropertyBag schema)
         {
-            return new AuthScheme(
+            return new EndpointAuthScheme(
                 (string)schema["name"],
                 (string)schema["signingName"],
                 (string)schema["signingRegion"],

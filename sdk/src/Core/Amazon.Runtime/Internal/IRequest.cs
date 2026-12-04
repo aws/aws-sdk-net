@@ -416,7 +416,7 @@ namespace Amazon.Runtime.Internal
         /// Typed endpoint auth schemes, set when the resolved endpoint carries them.
         /// Preferred over EndpointAttributes["authSchemes"].
         /// </summary>
-        IReadOnlyList<AuthScheme> EndpointAuthSchemes { get; set; }
+        IReadOnlyList<EndpointAuthScheme> EndpointAuthSchemes { get; set; }
 
         /// <summary>
         /// The selected compression algorithm to be used to compress the payload of the request.

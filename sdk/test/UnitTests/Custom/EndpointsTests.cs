@@ -325,7 +325,7 @@ namespace AWSSDK.UnitTests
         }
 
         // A BDD provider's shape: typed auth schemes, no attributes bag.
-        private static Endpoint TypedEndpoint(params AuthScheme[] schemes) => new Endpoint(AuthUrl) { AuthSchemes = schemes };
+        private static Endpoint TypedEndpoint(params EndpointAuthScheme[] schemes) => new Endpoint(AuthUrl) { AuthSchemes = schemes };
 
         // The tree provider's shape: attributesJson parsed by PropertyBag.FromJsonElement.
         private static Endpoint BagEndpoint(string authSchemesJson) => new Endpoint(AuthUrl, "{\"authSchemes\":" + authSchemesJson + "}", null);
@@ -343,8 +343,8 @@ namespace AWSSDK.UnitTests
         public void AttributesSynthesizeTreeShapedAuthSchemesFromTypedSchemes()
         {
             var endpoint = TypedEndpoint(
-                new AuthScheme("sigv4a", "svc", null, new List<string> { "*" }, true),
-                new AuthScheme("sigv4", null, null, null, null));
+                new EndpointAuthScheme("sigv4a", "svc", null, new List<string> { "*" }, true),
+                new EndpointAuthScheme("sigv4", null, null, null, null));
 
             ApplyAuth(endpoint);
             Assert.IsNull(endpoint.RawAttributesOrNull);
@@ -360,20 +360,20 @@ namespace AWSSDK.UnitTests
 
             var withOtherAttribute = new Endpoint(AuthUrl, "{\"backend\":\"S3Express\"}", null)
             {
-                AuthSchemes = new[] { new AuthScheme("sigv4-s3express", "s3express", "us-west-2", null, true) }
+                AuthSchemes = new[] { new EndpointAuthScheme("sigv4-s3express", "s3express", "us-west-2", null, true) }
             };
             Assert.AreEqual("S3Express", withOtherAttribute.Attributes["backend"]);
             Assert.IsNotNull(withOtherAttribute.Attributes["authSchemes"]);
 
             var withAuthSchemes = BagEndpoint("[{\"name\":\"sigv4\",\"signingName\":\"original\"}]");
-            withAuthSchemes.AuthSchemes = new[] { new AuthScheme("sigv4", "typed", null, null, null) };
+            withAuthSchemes.AuthSchemes = new[] { new EndpointAuthScheme("sigv4", "typed", null, null, null) };
             var provided = (PropertyBag)((List<object>)withAuthSchemes.Attributes["authSchemes"]).Single();
             Assert.AreEqual("original", provided["signingName"]);
 
-            var reset = TypedEndpoint(new AuthScheme("sigv4", "first", null, null, null));
+            var reset = TypedEndpoint(new EndpointAuthScheme("sigv4", "first", null, null, null));
             Assert.IsNotNull(reset.Attributes);
             reset.Attributes = null;
-            reset.AuthSchemes = new[] { new AuthScheme("sigv4", "second", null, null, null) };
+            reset.AuthSchemes = new[] { new EndpointAuthScheme("sigv4", "second", null, null, null) };
             var rebuilt = (PropertyBag)((List<object>)reset.Attributes["authSchemes"]).Single();
             Assert.AreEqual("second", rebuilt["signingName"]);
         }
@@ -382,15 +382,15 @@ namespace AWSSDK.UnitTests
         [TestCategory("Endpoints")]
         public void TypedAndBagAuthSchemesBehaveIdentically()
         {
-            var cases = new (AuthScheme Typed, string Json)[]
+            var cases = new (EndpointAuthScheme Typed, string Json)[]
             {
-                (new AuthScheme("sigv4", "svc", "us-west-2", null, null),
+                (new EndpointAuthScheme("sigv4", "svc", "us-west-2", null, null),
                     "{\"name\":\"sigv4\",\"signingName\":\"svc\",\"signingRegion\":\"us-west-2\"}"),
-                (new AuthScheme("sigv4a", "svc", null, new List<string> { "us-west-2", "us-east-1" }, null),
+                (new EndpointAuthScheme("sigv4a", "svc", null, new List<string> { "us-west-2", "us-east-1" }, null),
                     "{\"name\":\"sigv4a\",\"signingName\":\"svc\",\"signingRegionSet\":[\"us-west-2\",\"us-east-1\"]}"),
-                (new AuthScheme("sigv4-s3express", "s3express", "us-west-2", null, true),
+                (new EndpointAuthScheme("sigv4-s3express", "s3express", "us-west-2", null, true),
                     "{\"name\":\"sigv4-s3express\",\"signingName\":\"s3express\",\"signingRegion\":\"us-west-2\",\"disableDoubleEncoding\":true}"),
-                (new AuthScheme("sigv4", null, null, null, false), "{\"name\":\"sigv4\",\"disableDoubleEncoding\":false}"),
+                (new EndpointAuthScheme("sigv4", null, null, null, false), "{\"name\":\"sigv4\",\"disableDoubleEncoding\":false}"),
             };
 
             foreach (var (typed, json) in cases)
@@ -409,7 +409,7 @@ namespace AWSSDK.UnitTests
                 }
             }
 
-            Assert.ThrowsExactly<AmazonClientException>(() => ApplyAuth(TypedEndpoint(new AuthScheme("bearer", null, null, null, null))));
+            Assert.ThrowsExactly<AmazonClientException>(() => ApplyAuth(TypedEndpoint(new EndpointAuthScheme("bearer", null, null, null, null))));
             Assert.ThrowsExactly<AmazonClientException>(() => ApplyAuth(BagEndpoint("[{\"name\":\"bearer\"}]")));
         }
 
@@ -418,8 +418,8 @@ namespace AWSSDK.UnitTests
         public void AuthResolverReadsTypedSchemesWithoutSynthesizingAttributes()
         {
             var typedEndpoint = TypedEndpoint(
-                new AuthScheme("sigv4a", null, null, new List<string> { "*" }, null),
-                new AuthScheme("sigv4", null, null, null, null));
+                new EndpointAuthScheme("sigv4a", null, null, new List<string> { "*" }, null),
+                new EndpointAuthScheme("sigv4", null, null, null, null));
             var bagEndpoint = BagEndpoint("[{\"name\":\"sigv4a\",\"signingRegionSet\":[\"*\"]},{\"name\":\"sigv4\"}]");
 
             var typed = AuthResolverProbe.Retrieve(typedEndpoint);
@@ -434,12 +434,12 @@ namespace AWSSDK.UnitTests
         public void UseS3ExpressSessionAuthReadsTypedSchemesThenFallsBackToTheBag()
         {
             var typedExpress = new DefaultRequest(new GetObjectRequest(), "S3");
-            typedExpress.EndpointAuthSchemes = new List<AuthScheme> { new AuthScheme("sigv4-s3express", "s3", "us-east-1", null, null) };
+            typedExpress.EndpointAuthSchemes = new List<EndpointAuthScheme> { new EndpointAuthScheme("sigv4-s3express", "s3", "us-east-1", null, null) };
             Assert.IsNull(typedExpress.EndpointAttributes);
             Assert.IsTrue(typedExpress.UseS3ExpressSessionAuth());
 
             var typedPlain = new DefaultRequest(new GetObjectRequest(), "S3");
-            typedPlain.EndpointAuthSchemes = new List<AuthScheme> { new AuthScheme("sigv4", "s3", "us-east-1", null, null) };
+            typedPlain.EndpointAuthSchemes = new List<EndpointAuthScheme> { new EndpointAuthScheme("sigv4", "s3", "us-east-1", null, null) };
             Assert.IsFalse(typedPlain.UseS3ExpressSessionAuth());
 
             var scheme = new PropertyBag();

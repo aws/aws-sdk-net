@@ -19,9 +19,9 @@ namespace Amazon.Runtime.Endpoints
     /// <summary>
     /// Typed representation of a resolved endpoint auth scheme.
     /// </summary>
-    public class AuthScheme
+    public class EndpointAuthScheme
     {
-        public AuthScheme(
+        public EndpointAuthScheme(
             string name,
             string signingName,
             string signingRegion,
