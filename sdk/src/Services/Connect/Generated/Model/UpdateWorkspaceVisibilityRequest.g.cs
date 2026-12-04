@@ -31,8 +31,9 @@ namespace Amazon.Connect.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateWorkspaceVisibility operation. Updates the
-    /// visibility setting of a workspace, controlling whether it is available to all users,
-    /// assigned users only, or none.
+    /// visibility setting of a workspace. The setting controls whether the workspace is available
+    /// to all users, only to assigned users and routing profiles, to end customers who sign
+    /// in with a customer profile, or to no one.
     /// </summary>
     public partial class UpdateWorkspaceVisibilityRequest : AmazonConnectRequest
     {
