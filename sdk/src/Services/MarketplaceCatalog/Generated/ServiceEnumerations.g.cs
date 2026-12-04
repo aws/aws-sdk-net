@@ -1190,6 +1190,11 @@ namespace Amazon.MarketplaceCatalog
     public class OfferTargetAgreementIntentString : ConstantClass
     {
         /// <summary>
+        /// Constant Amend for OfferTargetAgreementIntentString
+        /// </summary>
+        public static readonly OfferTargetAgreementIntentString Amend = new OfferTargetAgreementIntentString("Amend");
+
+        /// <summary>
         /// Constant Renew for OfferTargetAgreementIntentString
         /// </summary>
         public static readonly OfferTargetAgreementIntentString Renew = new OfferTargetAgreementIntentString("Renew");
