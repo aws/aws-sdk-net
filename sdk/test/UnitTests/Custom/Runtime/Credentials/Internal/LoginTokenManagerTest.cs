@@ -1,4 +1,4 @@
-using Amazon;
+﻿using Amazon;
 using Amazon.Runtime;
 using Amazon.Runtime.Credentials.Internal;
 using Amazon.Runtime.SharedInterfaces;
@@ -87,25 +87,44 @@ namespace AWSSDK.UnitTests
                 false, It.IsAny<CancellationToken>()), Times.Once);
         }
 
+        /// <summary>
+        /// A failed Sign-In call is reported even while the cached token has not expired. The credential refresh
+        /// specification requires a token-backed provider to report a failed source call to the caching resolver
+        /// rather than return the credentials of the token it still holds: returning them reads as a successful
+        /// refresh, so no refresh backoff is applied and every later request calls Sign-In again. The caching
+        /// resolver keeps serving the cached credentials, so the application still receives credentials.
+        /// <para />
+        /// Revision 9 of the specification made this explicit for every refresh. Revision 8 required it only for a
+        /// refresh that followed an invalidation, and the Login Provider SEP's "continue to use the existing token"
+        /// is now replaced by it.
+        /// </summary>
         [TestMethod]
-        public async Task GetTokenAsync_RefreshFailsBeforeExpiry_KeepsTokenAndRetriesAfterCooldown()
+        public async Task GetTokenAsync_RefreshFailsBeforeExpiry_ReportsTheFailure()
         {
             var expiringToken = CreateToken(TimeSpan.FromMinutes(2));
             var refreshedToken = CreateToken(TimeSpan.FromHours(1));
             SetupDiskToken(expiringToken);
             SetupRefreshWrites(refreshedToken);
             var factoryCalls = 0;
+            var refreshError = new AmazonClientException("No region");
             var tokenManager = new LoginTokenManager(
-                _ => ++factoryCalls == 1 ? throw new AmazonClientException("No region") : _mockSigninClient.Object,
+                _ => ++factoryCalls == 1 ? throw refreshError : _mockSigninClient.Object,
                 _mockFileCache.Object);
             var options = NewOptions();
             var savedClockCorrection = AWSConfigs.ManualClockCorrection;
             try
             {
-                Assert.AreEqual(expiringToken, await tokenManager.GetTokenAsync(options));
-                Assert.AreEqual(expiringToken, await tokenManager.GetTokenAsync(options));
+                // Reported as recoverable, so the caching resolver keeps its cached credentials and applies the
+                // refresh backoff rather than treating this as a successful refresh.
+                var raised = await Assert.ThrowsExactlyAsync<AmazonClientException>(() => tokenManager.GetTokenAsync(options));
+                Assert.AreSame(refreshError, raised.InnerException);
+                StringAssert.Contains(raised.Message, "failed to refresh");
+                Assert.IsFalse(raised is AmazonNonRecoverableCredentialsException,
+                    "a transient Sign-In failure stays recoverable");
                 Assert.AreEqual(1, factoryCalls);
 
+                // Past the provider's own cooldown the refresh is attempted again and succeeds. In the SDK this call
+                // arrives only after the caching resolver's refresh backoff, which is longer than the cooldown.
                 AWSConfigs.ManualClockCorrection = TimeSpan.FromSeconds(31);
                 Assert.AreEqual(refreshedToken, await tokenManager.GetTokenAsync(options));
                 Assert.AreEqual(2, factoryCalls);

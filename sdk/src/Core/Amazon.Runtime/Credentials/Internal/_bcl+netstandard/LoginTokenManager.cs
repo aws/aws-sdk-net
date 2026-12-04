@@ -326,11 +326,15 @@ namespace Amazon.Runtime.Credentials.Internal
         }
 
         // Records a failed Sign-In refresh of loginToken, which starts the 30-second refresh cooldown, and returns the
-        // exception to raise, or null when loginToken can still be returned. A failure that retrying cannot resolve is
-        // raised even while the token has not expired, so the caller sees "Please reauthenticate." at once. After a
-        // transient failure the token is returned while it is valid and its credentials were not rejected; otherwise
-        // the failure is raised as recoverable, so the credential provider keeps its cached credentials and refreshes
-        // again after its refresh backoff.
+        // exception to raise. Every failed call to Sign-In is reported, whether or not the cached token has expired:
+        // the credential refresh specification requires a token-backed provider to report a failed source call to the
+        // caching resolver rather than return the credentials of the token it still holds. Returning them would be
+        // read as a successful refresh, so no refresh backoff would be applied and every later request would call
+        // Sign-In again. The caching resolver keeps serving the cached credentials, so a caller still receives
+        // credentials; only the timing of the next Sign-In attempt changes.
+        // <para />
+        // A failure that retrying cannot resolve is reported as non-recoverable, so the caller sees
+        // "Please reauthenticate." at once rather than after the refresh backoff.
         private Exception RefreshFailureToRaise(LoginToken loginToken, LoginTokenManagerGetTokenOptions options, Exception ex)
         {
             var nonRecoverable = CredentialRefreshPolicy.IsNonRecoverableSigninRefreshError(ex);
@@ -353,11 +357,6 @@ namespace Amazon.Runtime.Credentials.Internal
                 return new AmazonNonRecoverableCredentialsException(expired
                     ? "Login Token has expired and failed to refresh. Please reauthenticate."
                     : "Login Token failed to refresh. Please reauthenticate.", ex);
-            }
-
-            if (!expired && !IsRejected(loginToken, options))
-            {
-                return null;
             }
 
             return new AmazonClientException(expired
@@ -502,12 +501,7 @@ namespace Amazon.Runtime.Credentials.Internal
                     {
                         _logger.Error(ex, "Refreshing Login Token for login session [{0}] failed: {1}", options.LoginSession, ex.Message);
 
-                        var failure = RefreshFailureToRaise(loginToken, options, ex);
-                        if (failure == null)
-                        {
-                            return loginToken;
-                        }
-                        throw failure;
+                        throw RefreshFailureToRaise(loginToken, options, ex);
                     }
                 }
                 else if (loginToken.IsExpired())
@@ -739,12 +733,7 @@ namespace Amazon.Runtime.Credentials.Internal
                     {
                         _logger.Error(ex, "Refreshing Login Token for login session [{0}] failed: {1}", options.LoginSession, ex.Message);
 
-                        var failure = RefreshFailureToRaise(loginToken, options, ex);
-                        if (failure == null)
-                        {
-                            return loginToken;
-                        }
-                        throw failure;
+                        throw RefreshFailureToRaise(loginToken, options, ex);
                     }
                 }
                 else if (loginToken.IsExpired())

@@ -676,6 +676,7 @@ namespace AWSSDK.UnitTests
         #region Login token manager
 
         private const string RecoverableLoginMessage = "Login Token has expired and failed to refresh.";
+        private const string UnexpiredRecoverableLoginMessage = "Login Token failed to refresh.";
 
         private static LoginToken RefreshableLoginToken(DateTime expiresAt) => new LoginToken
         {
@@ -868,8 +869,12 @@ namespace AWSSDK.UnitTests
                     var manager = new LoginTokenManager(signin.Object, LoginFileCacheReturning(token).Object);
                     var options = LoginOptions();
 
-                    // The refresh fails while the token is still valid: the valid token is returned.
-                    Assert.AreSame(token, await manager.GetTokenAsync(options));
+                    // The refresh fails while the token is still valid. Revision 9 of the credential refresh
+                    // specification requires the provider to report that to the caching resolver instead of
+                    // returning the existing token, so the resolver keeps its cached credentials and applies the
+                    // refresh backoff rather than reading the failure as a success.
+                    var stillValid = await Assert.ThrowsExactlyAsync<AmazonClientException>(() => manager.GetTokenAsync(options));
+                    Assert.AreEqual(UnexpiredRecoverableLoginMessage + " " + stillValid.InnerException?.Message, stillValid.Message);
                     Assert.AreEqual(1, SigninCalls(signin));
 
                     // Once the token has expired, the refresh is attempted again, and the transient failure stays
@@ -938,7 +943,9 @@ namespace AWSSDK.UnitTests
                     var manager = new LoginTokenManager(signin.Object, LoginFileCacheReturning(token).Object);
                     var options = LoginOptions();
 
-                    Assert.AreSame(token, manager.GetToken(options));
+                    // As in the asynchronous copy: the failure is reported, not hidden behind the existing token.
+                    var stillValid = Assert.ThrowsExactly<AmazonClientException>(() => manager.GetToken(options));
+                    Assert.AreEqual(UnexpiredRecoverableLoginMessage + " " + stillValid.InnerException?.Message, stillValid.Message);
                     Assert.AreEqual(1, SigninCalls(signin));
 
                     now = t0.AddMinutes(4);
