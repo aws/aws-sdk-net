@@ -1097,6 +1097,128 @@ namespace Amazon.CustomerProfiles
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a replica definition for a domain. The replica definition enables replication
+        /// of the domain's Customer Profiles configuration to the specified replica Region.
+        /// 
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        ///  
+        /// <para>
+        /// A domain can have only one replica definition. Replication is supported between US
+        /// East (N. Virginia) and US West (Oregon), so the replica Region is the other Region
+        /// of this pair. You can create a replica definition only for a domain that contains
+        /// no profiles, and you cannot create one for a domain that was itself created by replication.
+        /// After you create a replica definition, you cannot change its <c>KmsKey</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the domain is associated with an Amazon Connect instance, it must be an Amazon
+        /// Connect Customer instance, and the caller must have permission to call <c>connect:DescribeInstanceAttribute</c>
+        /// on it.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDomainReplicaDefinition service method.</param>
+        /// <returns>The response from the CreateDomainReplicaDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinition">REST API Reference for CreateDomainReplicaDefinition Operation</seealso>
+        public virtual CreateDomainReplicaDefinitionResponse CreateDomainReplicaDefinition(CreateDomainReplicaDefinitionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return Invoke<CreateDomainReplicaDefinitionResponse>(request, options);
+        }
+#else
+        internal virtual CreateDomainReplicaDefinitionResponse CreateDomainReplicaDefinition(CreateDomainReplicaDefinitionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return Invoke<CreateDomainReplicaDefinitionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a replica definition for a domain. The replica definition enables replication
+        /// of the domain's Customer Profiles configuration to the specified replica Region.
+        /// 
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        ///  
+        /// <para>
+        /// A domain can have only one replica definition. Replication is supported between US
+        /// East (N. Virginia) and US West (Oregon), so the replica Region is the other Region
+        /// of this pair. You can create a replica definition only for a domain that contains
+        /// no profiles, and you cannot create one for a domain that was itself created by replication.
+        /// After you create a replica definition, you cannot change its <c>KmsKey</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the domain is associated with an Amazon Connect instance, it must be an Amazon
+        /// Connect Customer instance, and the caller must have permission to call <c>connect:DescribeInstanceAttribute</c>
+        /// on it.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDomainReplicaDefinition service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateDomainReplicaDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinition">REST API Reference for CreateDomainReplicaDefinition Operation</seealso>
+        public virtual Task<CreateDomainReplicaDefinitionResponse> CreateDomainReplicaDefinitionAsync(CreateDomainReplicaDefinitionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateDomainReplicaDefinitionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates an event stream, which is a subscription to real-time events, such as when
         /// profiles are created and updated through Connect Customer Customer Profiles.
         /// 
@@ -3959,6 +4081,92 @@ namespace Amazon.CustomerProfiles
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the replica definition of a domain for the specified replica Region.
+        /// 
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDomainReplicaDefinition service method.</param>
+        /// <returns>The response from the GetDomainReplicaDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinition">REST API Reference for GetDomainReplicaDefinition Operation</seealso>
+        public virtual GetDomainReplicaDefinitionResponse GetDomainReplicaDefinition(GetDomainReplicaDefinitionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return Invoke<GetDomainReplicaDefinitionResponse>(request, options);
+        }
+#else
+        internal virtual GetDomainReplicaDefinitionResponse GetDomainReplicaDefinition(GetDomainReplicaDefinitionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return Invoke<GetDomainReplicaDefinitionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the replica definition of a domain for the specified replica Region.
+        /// 
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDomainReplicaDefinition service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetDomainReplicaDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinition">REST API Reference for GetDomainReplicaDefinition Operation</seealso>
+        public virtual Task<GetDomainReplicaDefinitionResponse> GetDomainReplicaDefinitionAsync(GetDomainReplicaDefinitionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetDomainReplicaDefinitionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns information about the specified event stream in a specific domain.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetEventStream service method.</param>
@@ -6389,6 +6597,92 @@ namespace Amazon.CustomerProfiles
             options.ResponseUnmarshaller = ListDomainObjectTypesResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListDomainObjectTypesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the replica definitions of a domain.
+        /// 
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDomainReplicaDefinitions service method.</param>
+        /// <returns>The response from the ListDomainReplicaDefinitions service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitions">REST API Reference for ListDomainReplicaDefinitions Operation</seealso>
+        public virtual ListDomainReplicaDefinitionsResponse ListDomainReplicaDefinitions(ListDomainReplicaDefinitionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListDomainReplicaDefinitionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListDomainReplicaDefinitionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListDomainReplicaDefinitionsResponse>(request, options);
+        }
+#else
+        internal virtual ListDomainReplicaDefinitionsResponse ListDomainReplicaDefinitions(ListDomainReplicaDefinitionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListDomainReplicaDefinitionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListDomainReplicaDefinitionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListDomainReplicaDefinitionsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the replica definitions of a domain.
+        /// 
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDomainReplicaDefinitions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListDomainReplicaDefinitions service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitions">REST API Reference for ListDomainReplicaDefinitions Operation</seealso>
+        public virtual Task<ListDomainReplicaDefinitionsResponse> ListDomainReplicaDefinitionsAsync(ListDomainReplicaDefinitionsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListDomainReplicaDefinitionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListDomainReplicaDefinitionsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListDomainReplicaDefinitionsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -9757,6 +10051,108 @@ namespace Amazon.CustomerProfiles
             options.ResponseUnmarshaller = UpdateDomainLayoutResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateDomainLayoutResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the replica definition of a domain for the specified replica Region. Only
+        /// <c>DeadLetterQueueUrl</c> can be updated. <c>Region</c> and <c>KmsKey</c> cannot be
+        /// changed.
+        /// 
+        ///  
+        /// <para>
+        /// If the domain is associated with an Amazon Connect instance, it must be an Amazon
+        /// Connect Customer instance, and the caller must have permission to call <c>connect:DescribeInstanceAttribute</c>
+        /// on it.
+        /// </para>
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateDomainReplicaDefinition service method.</param>
+        /// <returns>The response from the UpdateDomainReplicaDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinition">REST API Reference for UpdateDomainReplicaDefinition Operation</seealso>
+        public virtual UpdateDomainReplicaDefinitionResponse UpdateDomainReplicaDefinition(UpdateDomainReplicaDefinitionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateDomainReplicaDefinitionResponse>(request, options);
+        }
+#else
+        internal virtual UpdateDomainReplicaDefinitionResponse UpdateDomainReplicaDefinition(UpdateDomainReplicaDefinitionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateDomainReplicaDefinitionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the replica definition of a domain for the specified replica Region. Only
+        /// <c>DeadLetterQueueUrl</c> can be updated. <c>Region</c> and <c>KmsKey</c> cannot be
+        /// changed.
+        /// 
+        ///  
+        /// <para>
+        /// If the domain is associated with an Amazon Connect instance, it must be an Amazon
+        /// Connect Customer instance, and the caller must have permission to call <c>connect:DescribeInstanceAttribute</c>
+        /// on it.
+        /// </para>
+        ///  
+        /// <para>
+        /// This API is available only to Amazon Connect Global Resiliency customers. To onboard
+        /// Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateDomainReplicaDefinition service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateDomainReplicaDefinition service method, as returned by CustomerProfiles.</returns>
+        /// <exception cref="Amazon.CustomerProfiles.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.InternalServerException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ResourceNotFoundException">
+        /// The requested resource does not exist, or access was denied.
+        /// </exception>
+        /// <exception cref="Amazon.CustomerProfiles.Model.ThrottlingException">
+        /// You exceeded the maximum number of requests.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinition">REST API Reference for UpdateDomainReplicaDefinition Operation</seealso>
+        public virtual Task<UpdateDomainReplicaDefinitionResponse> UpdateDomainReplicaDefinitionAsync(UpdateDomainReplicaDefinitionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateDomainReplicaDefinitionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateDomainReplicaDefinitionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateDomainReplicaDefinitionResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

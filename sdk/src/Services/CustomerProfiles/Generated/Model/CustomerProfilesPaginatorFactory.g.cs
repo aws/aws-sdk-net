@@ -57,6 +57,14 @@ namespace Amazon.CustomerProfiles.Model
         }
 
         /// <summary>
+        /// Paginator for ListDomainReplicaDefinitions operation
+        /// </summary>
+        public IListDomainReplicaDefinitionsPaginator ListDomainReplicaDefinitions(ListDomainReplicaDefinitionsRequest request)
+        {
+            return new ListDomainReplicaDefinitionsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListEventStreams operation
         /// </summary>
         public IListEventStreamsPaginator ListEventStreams(ListEventStreamsRequest request)

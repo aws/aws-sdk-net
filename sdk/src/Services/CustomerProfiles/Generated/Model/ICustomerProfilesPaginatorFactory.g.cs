@@ -51,6 +51,12 @@ namespace Amazon.CustomerProfiles.Model
         IListDomainObjectTypesPaginator ListDomainObjectTypes(ListDomainObjectTypesRequest request);
 
         /// <summary>
+        /// Paginator for ListDomainReplicaDefinitions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListDomainReplicaDefinitionsPaginator ListDomainReplicaDefinitions(ListDomainReplicaDefinitionsRequest request);
+
+        /// <summary>
         /// Paginator for ListEventStreams operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
