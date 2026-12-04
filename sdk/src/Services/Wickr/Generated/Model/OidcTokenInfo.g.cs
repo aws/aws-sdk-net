@@ -30,16 +30,20 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Wickr.Model
 {
     /// <summary>
-    /// Contains OAuth token information returned from the identity provider, including access
-    /// tokens, ID tokens, and PKCE parameters used for secure authentication.
+    /// Deprecated. This shape is retained only for backward compatibility. Do not use <c>GetOidcInfo</c>
+    /// for OIDC token exchange. Contains OAuth token information returned from the identity
+    /// provider, including access tokens, ID tokens, and PKCE parameters used for secure
+    /// authentication.
     /// </summary>
+    [Obsolete("Do not use GetOidcInfo for OIDC token exchange. This shape is retained only for backward compatibility.")]
     public partial class OidcTokenInfo
     {
         /// <summary>
         /// Gets and sets the property AccessToken. 
         /// <para>
-        /// The OAuth access token that can be used to access protected resources on behalf of
-        /// the authenticated user.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The OAuth access token that
+        /// can be used to access protected resources on behalf of the authenticated user.
         /// </para>
         /// </summary>
         public string AccessToken { get; set; }
@@ -52,8 +56,10 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property CodeChallenge. 
         /// <para>
-        /// The PKCE code challenge, a transformed version of the code verifier sent during the
-        /// authorization request for verification.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The PKCE code challenge, a
+        /// transformed version of the code verifier sent during the authorization request for
+        /// verification.
         /// </para>
         /// </summary>
         public string CodeChallenge { get; set; }
@@ -66,8 +72,10 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property CodeVerifier. 
         /// <para>
-        /// The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string
-        /// used to enhance security in the OAuth flow.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The PKCE (Proof Key for Code
+        /// Exchange) code verifier, a cryptographically random string used to enhance security
+        /// in the OAuth flow.
         /// </para>
         /// </summary>
         public string CodeVerifier { get; set; }
@@ -80,8 +88,9 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property ExpiresIn. 
         /// <para>
-        /// The lifetime of the access token in seconds, indicating when the token will expire
-        /// and need to be refreshed.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The lifetime of the access
+        /// token in seconds, indicating when the token will expire and need to be refreshed.
         /// </para>
         /// </summary>
         public long? ExpiresIn { get; set; }
@@ -94,8 +103,9 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property IdToken. 
         /// <para>
-        /// The OpenID Connect ID token containing user identity information and authentication
-        /// context as a signed JWT.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The OpenID Connect ID token
+        /// containing user identity information and authentication context as a signed JWT.
         /// </para>
         /// </summary>
         public string IdToken { get; set; }
@@ -108,8 +118,9 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property RefreshToken. 
         /// <para>
-        /// The OAuth refresh token that can be used to obtain new access tokens without requiring
-        /// the user to re-authenticate.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The OAuth refresh token that
+        /// can be used to obtain new access tokens without requiring the user to re-authenticate.
         /// </para>
         /// </summary>
         public string RefreshToken { get; set; }
@@ -122,8 +133,9 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property TokenType. 
         /// <para>
-        /// The type of access token issued, typically 'Bearer', which indicates how the token
-        /// should be used in API requests.
+        /// Deprecated as part of <c>OidcTokenInfo</c>, which is retained only for backward compatibility.
+        /// Do not use <c>GetOidcInfo</c> for OIDC token exchange. The type of access token issued,
+        /// typically 'Bearer', which indicates how the token should be used in API requests.
         /// </para>
         /// </summary>
         public string TokenType { get; set; }

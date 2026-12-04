@@ -2119,7 +2119,7 @@ namespace Amazon.Wickr
 #if NETFRAMEWORK
         /// <summary>
         /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO
-        /// settings and optional token information if access token parameters are provided.
+        /// settings.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetOidcInfo service method.</param>
         /// <returns>The response from the GetOidcInfo service method, as returned by Wickr.</returns>
@@ -2164,7 +2164,7 @@ namespace Amazon.Wickr
 
         /// <summary>
         /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO
-        /// settings and optional token information if access token parameters are provided.
+        /// settings.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetOidcInfo service method.</param>
         /// <param name="cancellationToken">
@@ -2392,6 +2392,99 @@ namespace Amazon.Wickr
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetSecurityGroup">REST API Reference for GetSecurityGroup Operation</seealso>
         Task<GetSecurityGroupResponse> GetSecurityGroupAsync(GetSecurityGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the serverless data retention resources configured for a Wickr network,
+        /// including the Amazon S3 bucket and Amazon Web Services KMS keys.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetServerlessDataRetentionResources service method.</param>
+        /// <returns>The response from the GetServerlessDataRetentionResources service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetServerlessDataRetentionResources">REST API Reference for GetServerlessDataRetentionResources Operation</seealso>
+        GetServerlessDataRetentionResourcesResponse GetServerlessDataRetentionResources(GetServerlessDataRetentionResourcesRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the serverless data retention resources configured for a Wickr network,
+        /// including the Amazon S3 bucket and Amazon Web Services KMS keys.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetServerlessDataRetentionResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetServerlessDataRetentionResources service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetServerlessDataRetentionResources">REST API Reference for GetServerlessDataRetentionResources Operation</seealso>
+        Task<GetServerlessDataRetentionResourcesResponse> GetServerlessDataRetentionResourcesAsync(GetServerlessDataRetentionResourcesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3226,6 +3319,97 @@ namespace Amazon.Wickr
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the tags associated with a specified Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
+        /// <returns>The response from the ListTagsForResource service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
+        ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the tags associated with a specified Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListTagsForResource service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
+        Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves a paginated list of users in a specified Wickr network. You can filter and
         /// sort the results based on various criteria such as name, status, or security group
         /// membership.
@@ -3318,6 +3502,99 @@ namespace Amazon.Wickr
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListUsers">REST API Reference for ListUsers Operation</seealso>
         Task<ListUsersResponse> ListUsersAsync(ListUsersRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Configures the serverless data retention resources for a Wickr network, including
+        /// the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutServerlessDataRetentionResources service method.</param>
+        /// <returns>The response from the PutServerlessDataRetentionResources service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/PutServerlessDataRetentionResources">REST API Reference for PutServerlessDataRetentionResources Operation</seealso>
+        PutServerlessDataRetentionResourcesResponse PutServerlessDataRetentionResources(PutServerlessDataRetentionResourcesRequest request);
+#endif
+
+        /// <summary>
+        /// Configures the serverless data retention resources for a Wickr network, including
+        /// the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutServerlessDataRetentionResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutServerlessDataRetentionResources service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/PutServerlessDataRetentionResources">REST API Reference for PutServerlessDataRetentionResources Operation</seealso>
+        Task<PutServerlessDataRetentionResourcesResponse> PutServerlessDataRetentionResourcesAsync(PutServerlessDataRetentionResourcesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3597,6 +3874,465 @@ namespace Amazon.Wickr
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterOpentdfConfig">REST API Reference for RegisterOpentdfConfig Operation</seealso>
         Task<RegisterOpentdfConfigResponse> RegisterOpentdfConfigAsync(RegisterOpentdfConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Registers a Wickr network for serverless data retention by associating the network
+        /// with a Service Catalog portfolio, and returns the portfolio identifier.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RegisterServerlessDataRetentionPortfolio service method.</param>
+        /// <returns>The response from the RegisterServerlessDataRetentionPortfolio service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterServerlessDataRetentionPortfolio">REST API Reference for RegisterServerlessDataRetentionPortfolio Operation</seealso>
+        RegisterServerlessDataRetentionPortfolioResponse RegisterServerlessDataRetentionPortfolio(RegisterServerlessDataRetentionPortfolioRequest request);
+#endif
+
+        /// <summary>
+        /// Registers a Wickr network for serverless data retention by associating the network
+        /// with a Service Catalog portfolio, and returns the portfolio identifier.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RegisterServerlessDataRetentionPortfolio service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RegisterServerlessDataRetentionPortfolio service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterServerlessDataRetentionPortfolio">REST API Reference for RegisterServerlessDataRetentionPortfolio Operation</seealso>
+        Task<RegisterServerlessDataRetentionPortfolioResponse> RegisterServerlessDataRetentionPortfolioAsync(RegisterServerlessDataRetentionPortfolioRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts the serverless data retention bot device for a Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartServerlessDataRetentionBotDevice service method.</param>
+        /// <returns>The response from the StartServerlessDataRetentionBotDevice service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StartServerlessDataRetentionBotDevice">REST API Reference for StartServerlessDataRetentionBotDevice Operation</seealso>
+        StartServerlessDataRetentionBotDeviceResponse StartServerlessDataRetentionBotDevice(StartServerlessDataRetentionBotDeviceRequest request);
+#endif
+
+        /// <summary>
+        /// Starts the serverless data retention bot device for a Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartServerlessDataRetentionBotDevice service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartServerlessDataRetentionBotDevice service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StartServerlessDataRetentionBotDevice">REST API Reference for StartServerlessDataRetentionBotDevice Operation</seealso>
+        Task<StartServerlessDataRetentionBotDeviceResponse> StartServerlessDataRetentionBotDeviceAsync(StartServerlessDataRetentionBotDeviceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Stops the data retention bot device for a Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopDataRetentionBotDevice service method.</param>
+        /// <returns>The response from the StopDataRetentionBotDevice service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StopDataRetentionBotDevice">REST API Reference for StopDataRetentionBotDevice Operation</seealso>
+        StopDataRetentionBotDeviceResponse StopDataRetentionBotDevice(StopDataRetentionBotDeviceRequest request);
+#endif
+
+        /// <summary>
+        /// Stops the data retention bot device for a Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopDataRetentionBotDevice service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StopDataRetentionBotDevice service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StopDataRetentionBotDevice">REST API Reference for StopDataRetentionBotDevice Operation</seealso>
+        Task<StopDataRetentionBotDeviceResponse> StopDataRetentionBotDeviceAsync(StopDataRetentionBotDeviceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Adds or updates tags for a specified Wickr network. If a tag key is already associated
+        /// with the network, this operation replaces its value.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
+        /// <returns>The response from the TagResource service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/TagResource">REST API Reference for TagResource Operation</seealso>
+        TagResourceResponse TagResource(TagResourceRequest request);
+#endif
+
+        /// <summary>
+        /// Adds or updates tags for a specified Wickr network. If a tag key is already associated
+        /// with the network, this operation replaces its value.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the TagResource service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/TagResource">REST API Reference for TagResource Operation</seealso>
+        Task<TagResourceResponse> TagResourceAsync(TagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the specified tag keys from a Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
+        /// <returns>The response from the UntagResource service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/UntagResource">REST API Reference for UntagResource Operation</seealso>
+        UntagResourceResponse UntagResource(UntagResourceRequest request);
+#endif
+
+        /// <summary>
+        /// Removes the specified tag keys from a Wickr network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UntagResource service method, as returned by Wickr.</returns>
+        /// <exception cref="Amazon.Wickr.Model.BadRequestErrorException">
+        /// The request was invalid or malformed. This error occurs when the request parameters
+        /// do not meet the API requirements, such as invalid field values, missing required parameters,
+        /// or improperly formatted data.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ForbiddenErrorException">
+        /// Access to the requested resource is forbidden. This error occurs when the authenticated
+        /// user does not have the necessary permissions to perform the requested operation, even
+        /// though they are authenticated.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.InternalServerErrorException">
+        /// An unexpected error occurred on the server while processing the request. This indicates
+        /// a problem with the Wickr service itself rather than with the request. If this error
+        /// persists, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.RateLimitErrorException">
+        /// The request was throttled because too many requests were sent in a short period of
+        /// time. Wait a moment and retry the request. Consider implementing exponential backoff
+        /// in your application.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ResourceNotFoundErrorException">
+        /// The requested resource could not be found. This error occurs when you try to access
+        /// or modify a network, user, bot, security group, or other resource that doesn't exist
+        /// or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.UnauthorizedErrorException">
+        /// The request was not authenticated or the authentication credentials were invalid.
+        /// This error occurs when the request lacks valid authentication credentials or the credentials
+        /// have expired.
+        /// </exception>
+        /// <exception cref="Amazon.Wickr.Model.ValidationErrorException">
+        /// One or more fields in the request failed validation. This error provides detailed
+        /// information about which fields were invalid and why, allowing you to correct the request
+        /// and retry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/UntagResource">REST API Reference for UntagResource Operation</seealso>
+        Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
