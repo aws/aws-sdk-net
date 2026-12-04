@@ -37,7 +37,7 @@ namespace Amazon.AppFabric.Model
         /// <summary>
         /// Gets and sets the property FirehoseStream. 
         /// <para>
-        /// Contains information about an Amazon Kinesis Data Firehose delivery stream.
+        /// Contains information about an Amazon Data Firehose delivery stream.
         /// </para>
         /// </summary>
         public FirehoseStream FirehoseStream { get; set; }
