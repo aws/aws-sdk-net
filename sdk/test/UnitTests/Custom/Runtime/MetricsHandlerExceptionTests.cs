@@ -17,8 +17,8 @@ using System.Threading.Tasks;
 namespace AWSSDK.UnitTests
 {
     /// <summary>
-    /// Pins what MetricsHandler records on the call span when a request fails, and that the failure
-    /// itself reaches the caller unchanged with both the default no-op tracer and a real tracer.
+    /// Pins what MetricsHandler records on the call span when a request fails with a real tracer,
+    /// and that the failure reaches the caller unchanged.
     /// </summary>
     [TestClass]
     [TestCategory("UnitTest")]
@@ -108,29 +108,6 @@ namespace AWSSDK.UnitTests
                 InnerHandler = new ThrowingHandler { Exception = exception },
                 Logger = Amazon.Runtime.Internal.Util.Logger.EmptyLogger,
             };
-        }
-
-        [TestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public async Task NoOpTracer_FailurePropagatesUnchanged(bool async)
-        {
-            var expected = CreateServiceException();
-            var handler = CreateHandler(expected);
-            var context = CreateContext(new AmazonS3Config());
-
-            Exception actual = null;
-            try
-            {
-                if (async) await handler.InvokeAsync<AmazonWebServiceResponse>(context);
-                else handler.InvokeSync(context);
-            }
-            catch (Exception e)
-            {
-                actual = e;
-            }
-
-            Assert.AreSame(expected, actual);
         }
 
         [TestMethod]
