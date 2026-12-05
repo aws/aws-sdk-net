@@ -235,6 +235,54 @@ namespace AWSSDK.UnitTests
             }
         }
 
+        // Pins what MetricsHandler records on the call span when a request fails with a real tracer,
+        // and that the failure reaches the caller unchanged.
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MetricsHandler_RecordingTracer_CallSpanGetsExceptionDetails(bool async)
+        {
+            var tracerProvider = new RecordingTracerProvider();
+            var config = new AmazonS3Config { TelemetryProvider = new DefaultTelemetryProvider() };
+            config.TelemetryProvider.RegisterTracerProvider(tracerProvider);
+            var expected = new AmazonServiceException("The conditional request failed", ErrorType.Sender, "ConditionalCheckFailedException", "REQ123", HttpStatusCode.BadRequest);
+            try
+            {
+                throw expected;
+            }
+            catch (AmazonServiceException)
+            {
+                // Thrown once so StackTrace is populated, as it is for a real failure.
+            }
+            var handler = new MetricsHandler
+            {
+                InnerHandler = new ThrowingHandler { Exception = expected },
+                Logger = Amazon.Runtime.Internal.Util.Logger.EmptyLogger,
+            };
+            var executionContext = CreateExecutionContextForListBuckets(config);
+
+            Exception actual = null;
+            try
+            {
+                if (async) await handler.InvokeAsync<AmazonWebServiceResponse>(executionContext);
+                else handler.InvokeSync(executionContext);
+            }
+            catch (Exception e)
+            {
+                actual = e;
+            }
+
+            Assert.AreSame(expected, actual);
+            var span = tracerProvider.Spans.Single();
+            CollectionAssert.AreEqual(new Exception[] { expected }, span.RecordedExceptions);
+            Assert.AreEqual(typeof(AmazonServiceException).ToString(), span.Attributes[TelemetryConstants.ExceptionTypeAttributeKey]);
+            Assert.AreEqual(expected.Message, span.Attributes[TelemetryConstants.ExceptionMessageAttributeKey]);
+            Assert.IsFalse(string.IsNullOrEmpty((string)span.Attributes[TelemetryConstants.ExceptionStackTraceAttributeKey]));
+            Assert.AreEqual("ConditionalCheckFailedException", span.Attributes[TelemetryConstants.AWSErrorCodeAttributeKey]);
+            Assert.AreEqual(400, span.Attributes[TelemetryConstants.HTTPStatusCodeAttributeKey]);
+            Assert.AreEqual("REQ123", span.Attributes[TelemetryConstants.RequestIdAttributeKey]);
+        }
+
 #if !NETFRAMEWORK
         [TestMethod]
         public void HttpClientResponseData_CopiesFirstValueOfEachHeader()
@@ -329,6 +377,19 @@ namespace AWSSDK.UnitTests
             };
         }
 
+        private class ThrowingHandler : PipelineHandler
+        {
+            public Exception Exception { get; set; }
+
+            public override void InvokeSync(IExecutionContext executionContext) => throw Exception;
+
+            public override async Task<T> InvokeAsync<T>(IExecutionContext executionContext)
+            {
+                await Task.Yield();
+                throw Exception;
+            }
+        }
+
         private class RecordingMeterProvider : MeterProvider
         {
             public List<long> BytesReceived { get; } = new List<long>();
@@ -375,7 +436,8 @@ namespace AWSSDK.UnitTests
             public override void SetAttribute(string key, object value) => Attributes[key] = value;
             public override void EmitEvent(string name, Attributes attributes = null) { }
             public override void SetStatus(SpanStatus status) { }
-            public override void RecordException(Exception exception, Attributes attributes = null) { }
+            public List<Exception> RecordedExceptions { get; } = new List<Exception>();
+            public override void RecordException(Exception exception, Attributes attributes = null) => RecordedExceptions.Add(exception);
             public override void End() { }
         }
 
