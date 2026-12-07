@@ -80,18 +80,15 @@
     <!-- ============================================================
          CODE GENERATOR
          ============================================================ -->
+    <Target Name="build-generator">
+        <Message Text="Build and test code generator"/>
+        <Exec Command="dotnet build -c $(Configuration) --no-incremental SmithyDotNet.Generator.sln" WorkingDirectory="../generator/SmithyDotNet"/>
+        <Exec Command="dotnet test -c $(Configuration) --no-build SmithyDotNet.Generator.sln" WorkingDirectory="../generator/SmithyDotNet"/>
+    </Target>
+
     <Target Name="run-generator">
-        <CallTarget Targets="clean-old-models" Condition="Exists('$(InternalBuildTools)/references.targets')" />
-
-        <Message Text="Build and run Smithy code generator (migrated services)"/>
-        <Exec Command="dotnet build -c $(Configuration) --no-incremental SmithyDotNet.Generator/SmithyDotNet.Generator.csproj" WorkingDirectory="../generator/SmithyDotNet"/>
+        <Message Text="Run code generator"/>
         <Exec Command="dotnet run -c $(Configuration) --no-build --project SmithyDotNet.Generator/SmithyDotNet.Generator.csproj -- --repo-root &quot;$(MSBuildProjectDirectory)/..&quot;" WorkingDirectory="../generator/SmithyDotNet"/>
-
-        <Message Text="Build and run code generator"/>
-        <Exec Command="dotnet restore -f  AWSSDKGenerator.sln" WorkingDirectory="../generator" />
-        <Exec Command="dotnet clean -c $(Configuration) AWSSDKGenerator.sln" WorkingDirectory="../generator"/>
-        <Exec Command="dotnet build -c $(Configuration) --no-incremental /p:RunAnalyzersDuringBuild=$(RunAnalyzersDuringBuild) AWSSDKGenerator.sln" WorkingDirectory="../generator"/>
-        <Exec Command="dotnet run -c $(Configuration) --project ../../ServiceClientGenerator.csproj -- $(GeneratorPartialBuildArgument)" WorkingDirectory="../generator/ServiceClientGenerator/bin/$(Configuration)"/>
     </Target>
 
     <!-- ============================================================
@@ -436,7 +433,7 @@
         <Exec Command="dotnet restore AWSSDK.Core.NetStandard.csproj" WorkingDirectory="..\sdk\src\Core"/>
         <Exec Command="dotnet build -c $(Configuration) AWSSDK.Core.NetStandard.csproj /p:AWSKeyFile=$(CustomSnkFileLocation) /p:SignAssembly=true" WorkingDirectory="..\sdk\src\Core"/>
     </Target>
-    <Target Name="local-check-compatibility" Condition="Exists('$(InternalBuildTools)')" DependsOnTargets="run-generator;local-build-core">
+    <Target Name="local-check-compatibility" Condition="Exists('$(InternalBuildTools)')" DependsOnTargets="build-generator;run-generator;local-build-core">
         <Exec Command="dotnet build -c $(Configuration) --no-incremental AssemblyComparer.sln" WorkingDirectory="$(InternalBuildTools)\AssemblyComparer"/>
         <Exec Command='dotnet run -c $(Configuration) --project $(InternalBuildTools)\AssemblyComparer\AssemblyComparer\AssemblyComparer.csproj -- package-comparer --package-name AWSSDK.Core --download-folder ..\NuGetDownloads\ --nuspec ..\sdk\src\Core\AWSSDK.Core.nuspec -cf BinaryIncompatibility,SourceIncompatibility,Warning -ig "$(BackwardIncompatibilitiesToIgnore)"'/>
     </Target>

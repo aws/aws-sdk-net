@@ -1,7 +1,6 @@
 using System.Collections.Concurrent;
 using System.Runtime.ExceptionServices;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using SmithyDotNet.Generator.Generation.Customizations;
 using SmithyDotNet.Generator.Generation.Manifests;
 using SmithyDotNet.Generator.Generation.ProjectFiles;
@@ -16,19 +15,8 @@ using SmithyDotNet.Generator.Writers.ProjectFiles;
 namespace SmithyDotNet.Generator.Generation;
 
 /// <summary>
-/// The deserialized <c>_smithy-migrated-services.json</c> control file: the SDK service names
-/// (ServiceFolderName, e.g. <c>CloudTrailData</c>) the Smithy generator owns. The C2J generator
-/// reads the same file to skip them.
-/// </summary>
-public sealed record MigratedServicesFile
-{
-    [JsonPropertyName("services")]
-    public IReadOnlyList<string> Services { get; init; } = [];
-}
-
-/// <summary>
-/// Generates every service listed in <c>generator/ServiceModels/_smithy-migrated-services.json</c>
-/// into the real SDK tree, then removes whatever else was left in each service's generated trees so
+/// Generates every service that has a Smithy model under <c>generator/ServiceModels</c> or
+/// <c>generator/TestServiceModels</c> into the real SDK tree, then removes whatever else was left in each service's generated trees so
 /// leftover C2J output (plain <c>.cs</c> names, <c>_bcl/</c>/<c>_netstandard/</c>) can't collide with
 /// the <c>.g.cs</c> output as duplicate types.
 /// </summary>
@@ -50,9 +38,9 @@ public sealed class BatchGenerator(string repoRoot)
     private readonly StringComparer _pathComparer = Directory.Exists(SdkTreeLayout.SdkRoot(repoRoot).ToUpperInvariant()) ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
 
     /// <summary>
-    /// Runs the batch generation: Core's and the extensions' files, the listed services, then the solutions and legacy
-    /// unit-test projects that span them. Returns the generated ServiceFolderNames (empty when the control file is
-    /// missing or lists no services). Throws <see cref="GeneratorException"/> on configuration errors.
+    /// Runs the batch generation: Core's and the extensions' files, every service with a Smithy model, then the
+    /// solutions and legacy unit-test projects that span them. Returns the generated ServiceFolderNames (empty when
+    /// no model directory has a Smithy model). Throws <see cref="GeneratorException"/> on configuration errors.
     /// </summary>
     public IReadOnlyList<string> Run(CancellationToken ct = default)
     {
@@ -65,22 +53,16 @@ public sealed class BatchGenerator(string repoRoot)
         GenerateCoreFiles(versionManifest, defaultConfigurationModes, ct);
         ExtensionVersionUpdater.Update(SdkTreeLayout.ExtensionsRoot(repoRoot), versionManifest);
 
-        var controlFilePath = Path.Combine(_modelsRoot, SdkTreeLayout.MigratedServicesFileName);
-        var migrated = LoadControlFile(controlFilePath);
-        if (migrated.Count == 0)
-        {
-            Log.Info($"No services listed in '{controlFilePath}'; no services to generate.");
-            GenerateRepoFiles(unitTestProject, ct);
-            return [];
-        }
-
         var discovered = DiscoverModels(ct);
-        var matched = MatchListedServices(migrated, discovered);
+        if (discovered.Count == 0)
+        {
+            Log.Info($"No Smithy models found under '{Relative(_modelsRoot)}'; no services to generate.");
+        }
 
         // Each service writes to its own roots (and its own files in the shared doc-samples tree) and
         // ServiceGenerator's trackers are concurrent, so no shared state needs guarding.
         var generated = new ConcurrentBag<string>();
-        ForEachParallel(matched, ct, service =>
+        ForEachParallel(discovered.Values, ct, service =>
         {
             GenerateService(service, versionManifest, defaultConfigurationModes, unitTestProject, ct);
             generated.Add(service.Name);
@@ -91,7 +73,7 @@ public sealed class BatchGenerator(string repoRoot)
     }
 
     // Core's files come from partitions.json, _sdk-versions.json and sdk-default-configuration.json rather than a
-    // service model, so they're written even when no service is listed. C2J still writes them too, and the release
+    // service model, so they're written even when there is no service to generate. C2J still writes them too, and the release
     // runs C2J alone for its partitions and endpoints merges, so the two outputs must stay byte-identical (the
     // git-ignored nuspec aside). They're written unformatted, as C2J's templates produce them.
     private void GenerateCoreFiles(SdkVersionManifest versionManifest, IReadOnlyList<ResolvedDefaultConfigurationMode> defaultConfigurationModes, CancellationToken ct)
@@ -151,19 +133,6 @@ public sealed class BatchGenerator(string repoRoot)
         }
     }
 
-    private static IReadOnlyList<string> LoadControlFile(string path)
-    {
-        if (!File.Exists(path))
-        {
-            Log.Info($"Control file '{path}' not found; no services to generate.");
-            return [];
-        }
-
-        using var stream = File.OpenRead(path);
-        var file = JsonSerializer.Deserialize<MigratedServicesFile>(stream) ?? throw new GeneratorException($"'{path}' deserialized to null.");
-        return file.Services;
-    }
-
     private sealed record DiscoveredModel(string Name, string ModelPath, SmithyModel Model, ServiceMetadata Metadata)
     {
         /// <summary>Test services (metadata.json <c>test-service</c>) generate into sdk/test/Services/{Name} and skip the shipping artifacts.</summary>
@@ -171,12 +140,11 @@ public sealed class BatchGenerator(string repoRoot)
     }
 
     // Scans generator/ServiceModels/*/ and generator/TestServiceModels/*/ for the single
-    // all-inclusive Smithy model each migrated service carries at a fixed name, smithy.json (unlike
-    // C2J's versioned api/docs/endpoints split). A model has to be parsed to learn its name, so a
-    // model this generator can't yet handle is skipped here rather than aborting the batch;
-    // MatchListedServices below still fails loudly if that model belongs to a service actually
-    // listed in the control file. The models are parsed in parallel: there are more of them than
-    // listed services, and sequentially they took ~4 s before the first service could start.
+    // all-inclusive Smithy model each service carries at a fixed name, smithy.json (unlike C2J's
+    // versioned api/docs/endpoints split). Every model found is generated, so one that fails to
+    // load fails the batch: skipping it would silently drop that service from the SDK. A model has
+    // to be parsed to learn its name, and they're parsed in parallel: sequentially they took ~4 s
+    // before the first service could start.
     private IReadOnlyDictionary<string, DiscoveredModel> DiscoverModels(CancellationToken ct)
     {
         if (!Directory.Exists(_modelsRoot))
@@ -204,14 +172,13 @@ public sealed class BatchGenerator(string repoRoot)
             {
                 model = LoadModel(modelPath);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            catch (Exception ex) when (ex is JsonException or GeneratorException)
             {
-                Log.Warn($"Skipping '{modelPath}': failed to load ({ex.Message}).");
-                return;
+                // Models load in parallel, so the message has to name the one that failed.
+                throw new GeneratorException($"'{modelPath}' failed to load: {ex.Message}", ex);
             }
 
-            // Past parsing, a failure is a repo error, not a model this generator can't handle
-            // yet — fail the batch, don't demote to a skip. Validate guaranteed one service shape.
+            // Validate guaranteed one service shape.
             var service = model.Shapes.Values.OfType<ServiceShape>().Single();
             var serviceTrait = service.GetAWSService() ?? throw new GeneratorException($"'{modelPath}': service shape is missing the aws.api#service trait.");
 
@@ -243,26 +210,6 @@ public sealed class BatchGenerator(string repoRoot)
         ModelValidator.Validate(model);
 
         return model;
-    }
-
-    // Every listed service must resolve to exactly one discovered model (mirroring the C2J
-    // generator's typo guard). A discovered model that isn't listed is informational only — C2J
-    // still owns that service.
-    private static List<DiscoveredModel> MatchListedServices(IReadOnlyList<string> listed, IReadOnlyDictionary<string, DiscoveredModel> discovered)
-    {
-        var unmatched = listed.Where(name => !discovered.ContainsKey(name)).ToList();
-        if (unmatched.Count > 0)
-        {
-            throw new GeneratorException(
-                $"No Smithy model found for listed service(s): {string.Join(", ", unmatched)}. " +
-                $"Check {SdkTreeLayout.MigratedServicesFileName} for typos (names are SDK ServiceFolderNames, e.g. 'CloudTrailData')."
-            );
-        }
-
-        // Deduplicate: a repeated or case-variant entry resolves to the same model, which would
-        // otherwise generate that service twice against the same output dirs concurrently.
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        return listed.Where(name => seen.Add(name)).Select(name => discovered[name]).ToList();
     }
 
     private void GenerateService(DiscoveredModel service, SdkVersionManifest versionManifest, IReadOnlyList<ResolvedDefaultConfigurationMode> defaultConfigurationModes, UnitTestProjectManifest unitTestProject, CancellationToken ct)
@@ -359,8 +306,7 @@ public sealed class BatchGenerator(string repoRoot)
         }
 
         // The solution writer emits {Name}.slnx, which never overwrites the differently-named C2J
-        // {Name}.sln — and C2J's orphan cleanup skips migrated services, so without this the folder
-        // keeps both files forever.
+        // {Name}.sln, so without this the folder keeps both files forever.
         var staleSolution = Path.Combine(sourceRoot, $"{serviceName}.sln");
         if (File.Exists(staleSolution))
         {

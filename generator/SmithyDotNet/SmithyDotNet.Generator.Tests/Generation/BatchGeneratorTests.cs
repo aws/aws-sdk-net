@@ -23,11 +23,11 @@ public class BatchGeneratorTests : IDisposable
         }
     }
 
-    // The seeded CloudTrailData model is unlisted, so it is skipped; Core's files and the solutions are written regardless.
+    // With no Smithy model to generate, Core's files and the solutions are written regardless.
     [Fact]
-    public void EmptyServiceListWritesOnlyRepoLevelFiles()
+    public void NoModelsWritesOnlyRepoLevelFiles()
     {
-        WriteControlFile();
+        RemoveSeededModel();
 
         var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
         Assert.Empty(generated);
@@ -41,17 +41,8 @@ public class BatchGeneratorTests : IDisposable
     }
 
     [Fact]
-    public void MissingControlFileGeneratesNoServices()
+    public void GeneratesServiceIntoRealSdkPaths()
     {
-        var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
-        Assert.Empty(generated);
-    }
-
-    [Fact]
-    public void GeneratesListedServiceIntoRealSdkPaths()
-    {
-        WriteControlFile("CloudTrailData");
-
         var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
         Assert.Equal(["CloudTrailData"], generated);
         Assert.True(File.Exists(Path.Combine(_repoRoot, "sdk", "src", "Services", "CloudTrailData", "Generated", "IAmazonCloudTrailData.g.cs")));
@@ -63,8 +54,6 @@ public class BatchGeneratorTests : IDisposable
     [Fact]
     public void WritesDocSamplesIntoTheDocgeneratorTree()
     {
-        WriteControlFile("CloudTrailData");
-
         new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
 
         var samplesRoot = Path.Combine(_repoRoot, "docgenerator", "AWSSDKDocSamples");
@@ -77,6 +66,7 @@ public class BatchGeneratorTests : IDisposable
     [Fact]
     public void InvalidExampleFailsBeforeTheWipe()
     {
+        RemoveSeededModel();
         var modelDir = Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "invalid-examples");
         Directory.CreateDirectory(modelDir);
         File.Copy("TestData/Codegen/invalid-examples-model.json", Path.Combine(modelDir, SdkTreeLayout.SmithyModelFileName));
@@ -84,7 +74,6 @@ public class BatchGeneratorTests : IDisposable
         SeedFile(SdkTreeLayout.VersionManifestPath(_repoRoot), JsonSerializer.Serialize(TestManifests.Example()));
         var stale = Path.Combine(_repoRoot, "sdk", "src", "Services", "Example", "Generated", "Stale.cs");
         SeedFile(stale, "// stale");
-        WriteControlFile("Example");
 
         var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
 
@@ -97,8 +86,6 @@ public class BatchGeneratorTests : IDisposable
     public void TestServiceWritesNoDocSamples()
     {
         ConvertModelToTestService();
-        WriteControlFile("CloudTrailData");
-
         new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
 
         Assert.False(Directory.Exists(Path.Combine(_repoRoot, "docgenerator")));
@@ -107,8 +94,6 @@ public class BatchGeneratorTests : IDisposable
     [Fact]
     public void WipesStaleGeneratedTreesButKeepsCustom()
     {
-        WriteControlFile("CloudTrailData");
-
         var sourceRoot = Path.Combine(_repoRoot, "sdk", "src", "Services", "CloudTrailData");
         var codeAnalysisRoot = Path.Combine(_repoRoot, "sdk", "code-analysis", "ServiceAnalysis", "CloudTrailData");
         var testsRoot = Path.Combine(_repoRoot, "sdk", "test", "Services", "CloudTrailData");
@@ -136,8 +121,6 @@ public class BatchGeneratorTests : IDisposable
     {
         File.WriteAllText(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data", "metadata.json"), """{ "namespace": "Amazon.S3" }""");
         SeedFile(SdkTreeLayout.VersionManifestPath(_repoRoot), JsonSerializer.Serialize(TestManifests.CloudTrailData("S3")));
-        WriteControlFile("S3");
-
         var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
 
         Assert.Equal(["S3"], generated);
@@ -148,8 +131,6 @@ public class BatchGeneratorTests : IDisposable
     public void GeneratesTestServiceIntoTestTree()
     {
         ConvertModelToTestService();
-        WriteControlFile("CloudTrailData");
-
         var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
         Assert.Equal(["CloudTrailData"], generated);
 
@@ -168,8 +149,6 @@ public class BatchGeneratorTests : IDisposable
     public void TestServiceWipesOnlyItsGeneratedTrees()
     {
         ConvertModelToTestService();
-        WriteControlFile("CloudTrailData");
-
         var testsRoot = Path.Combine(_repoRoot, "sdk", "test", "Services", "CloudTrailData");
         SeedFile(Path.Combine(testsRoot, "Generated", "Stale.cs"), "// stale");
         SeedFile(Path.Combine(testsRoot, "UnitTests", "Generated", "Stale.cs"), "// stale");
@@ -182,18 +161,8 @@ public class BatchGeneratorTests : IDisposable
     }
 
     [Fact]
-    public void UnmatchedListedServiceThrows()
-    {
-        WriteControlFile("NoSuchService");
-
-        var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
-        Assert.Contains("NoSuchService", ex.Message);
-    }
-
-    [Fact]
     public void BadCustomizationsFileFailsTheBatch()
     {
-        WriteControlFile("CloudTrailData");
         SeedFile(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data", "cloudtrail-data.customizations.json"), """{ "unsupportedHook": {} }""");
 
         var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
@@ -203,7 +172,6 @@ public class BatchGeneratorTests : IDisposable
     [Fact]
     public void MalformedMetadataFailsTheBatch()
     {
-        WriteControlFile("CloudTrailData");
         SeedFile(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data", "metadata.json"), "{ not json");
 
         var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
@@ -213,22 +181,10 @@ public class BatchGeneratorTests : IDisposable
     [Fact]
     public void MissingMetadataFailsTheBatch()
     {
-        WriteControlFile("CloudTrailData");
         File.Delete(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data", "metadata.json"));
 
         var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
         Assert.Contains("metadata.json", ex.Message);
-    }
-
-    // A repeated or case-variant entry must not schedule the same service twice (it would race on
-    // the same output dirs); it resolves to a single generation.
-    [Fact]
-    public void DuplicateOrCaseVariantEntriesGenerateOnce()
-    {
-        WriteControlFile("CloudTrailData", "cloudtraildata");
-
-        var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
-        Assert.Equal(["CloudTrailData"], generated);
     }
 
     // Builds the minimal repo layout BatchGenerator expects, reusing the TestData fixtures: the
@@ -266,11 +222,7 @@ public class BatchGeneratorTests : IDisposable
         File.WriteAllText(Path.Combine(modelDir, "metadata.json"), """{ "test-service": true }""");
     }
 
-    private void WriteControlFile(params string[] services)
-    {
-        var json = JsonSerializer.Serialize(new MigratedServicesFile { Services = services });
-        SeedFile(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), SdkTreeLayout.MigratedServicesFileName), json);
-    }
+    private void RemoveSeededModel() => Directory.Delete(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data"), recursive: true);
 
     private static void SeedFile(string path, string contents)
     {
