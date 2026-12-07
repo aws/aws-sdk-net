@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -501,6 +501,46 @@ namespace AWSSDK.UnitTests
 
             Assert.AreEqual(T0 + lifetime, creds.RawExpirationForTest,
                 "the expiration the source reported is cached as reported");
+        }
+
+        /// <summary>
+        /// Revision 9: an SDK that keeps credentials without an expiration after a failed refresh and applies the
+        /// refresh backoff treats their remaining lifetime as unlimited, so the backoff is drawn from 60 to 600 seconds.
+        /// Measured as a remaining lifetime of zero, which is what a missing expiration reads as, it was 60 to 90.
+        /// </summary>
+        [TestMethod]
+        public async Task Backoff_ForCredentialsWithoutAnExpiration_IsDrawnFrom60To600Seconds()
+        {
+            var clock = new TestClock(T0);
+            var creds = new ConfigurableExpirationCredentials(clock)
+            {
+                Shape = ExpirationShape.Omitted,
+                AcceptsResponsesWithoutAnExpiration = true
+            };
+            await Get(creds, useAsync: true); // cached without an expiration
+
+            var draws = Enumerable.Range(0, 200).Select(_ => creds.RefreshBackoffGenerator()).ToList();
+
+            Assert.IsTrue(draws.All(d => d >= TimeSpan.FromSeconds(60) && d <= TimeSpan.FromSeconds(600)),
+                "every draw lies in 60-600 s");
+            Assert.IsTrue(draws.Any(d => d > TimeSpan.FromSeconds(90)),
+                "draws are not capped at the 90 s bound for credentials with no remaining lifetime");
+        }
+
+        /// <summary>
+        /// Control: credentials that have an expiration and have reached it keep the 60 to 90 second backoff.
+        /// </summary>
+        [TestMethod]
+        public async Task Backoff_ForExpiredCredentialsWithAnExpiration_StaysAt60To90Seconds()
+        {
+            var clock = new TestClock(T0);
+            var creds = new ConfigurableExpirationCredentials(clock) { AcceptsResponsesWithoutAnExpiration = true };
+            await Get(creds, useAsync: true);
+            clock.Now = T0 + Lifetime; // expired
+
+            var draws = Enumerable.Range(0, 200).Select(_ => creds.RefreshBackoffGenerator()).ToList();
+
+            Assert.IsTrue(draws.All(d => d >= TimeSpan.FromSeconds(60) && d <= TimeSpan.FromSeconds(90)));
         }
 
         // --------------------------------------------- SSO fixtures

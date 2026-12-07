@@ -506,11 +506,19 @@ namespace Amazon.Runtime
 
         // Time left until the cached credentials reach the expiration the credential source reported, or zero when
         // nothing is cached or they have expired. The refresh backoff scales with it.
+        // <para />
+        // Credentials cached without an expiration (only the EC2 instance metadata providers accept them) have no
+        // remaining lifetime to measure. The credential refresh specification treats it as unlimited when the SDK
+        // keeps such credentials after a failed refresh and applies the backoff, which draws it from 60 to 600
+        // seconds -- the longest backoff and the fewest calls to a source that is down. A service that rejects them
+        // still caps it at 60 to 90 seconds: invalidation sets their expiration to now, so they no longer qualify.
         private TimeSpan RemainingLifetime()
         {
             var state = currentState;
             if (state == null)
                 return TimeSpan.Zero;
+            if (HasMissingExpiration(state))
+                return TimeSpan.MaxValue;
             var remaining = state.RawExpiration - _timeProvider.CorrectedUtcNow;
             return remaining > TimeSpan.Zero ? remaining : TimeSpan.Zero;
         }
@@ -1674,10 +1682,11 @@ namespace Amazon.Runtime
         /// <c>System.Diagnostics</c> sink, which <c>Add-AWSLoggingListener</c> turns on for AWS Tools for
         /// PowerShell, does not -- so the message itself has to carry the error.
         /// <para />
-        /// The source's error is the first <see cref="AmazonServiceException"/> in the walk, as in
-        /// <see cref="CredentialRefreshPolicy.IsNonRecoverableError"/>: that exception is the credential source's own
-        /// answer, and its inner exceptions only describe the transport. When the source failed before it got an
-        /// answer there is no service exception, and the innermost exception is the failure. Either way it is
+        /// The source's error is the first <see cref="AmazonServiceException"/> in the walk that carries an error
+        /// code, as in <see cref="CredentialRefreshPolicy.IsNonRecoverableError"/>: that exception is the credential
+        /// source's own answer, and its inner exceptions only describe the transport. Otherwise the innermost exception
+        /// is the failure -- the source failed before it got an answer, or the SDK wrapped the answer in a service
+        /// exception of its own without a code. Either way it is
         /// appended rather than substituted, so the wrapper's context -- which role, which profile -- is kept.
         /// </summary>
         internal static string DescribeRefreshFailure(Exception error)
@@ -1711,7 +1720,10 @@ namespace Amazon.Runtime
             Exception innermost = null;
             foreach (var current in CredentialRefreshPolicy.EnumerateExceptions(error))
             {
-                if (current is AmazonServiceException)
+                // Only a service exception that carries an error code is the source's answer. One without a code is
+                // the SDK's own wrapper -- the instance metadata providers raise "Unable to reach credentials
+                // server" around an HTTP 503 that IMDS did answer -- so the walk goes on to what it wraps.
+                if (current is AmazonServiceException service && !string.IsNullOrEmpty(service.ErrorCode))
                     return current;
                 innermost = current;
             }

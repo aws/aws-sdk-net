@@ -937,6 +937,25 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
+        /// The EC2 instance metadata providers wrap every failed request in
+        /// <c>AmazonServiceException("Unable to reach credentials server", e)</c>, a service exception with no error
+        /// code. It is the SDK's own wrapper, not the source's answer, so the log must carry what it wraps: here the
+        /// HTTP 503 that IMDS did answer. Stopping at the first service exception reported only that the server could
+        /// not be reached.
+        /// </summary>
+        [TestMethod]
+        public void RefreshFailureMessage_ServiceExceptionWithoutAnErrorCode_ReportsWhatItWraps()
+        {
+            var wrapped = new AmazonServiceException("Unable to reach credentials server",
+                new WebException("Response status code does not indicate success: 503 (Service Unavailable)."));
+
+            var msg = RefreshingAWSCredentials.FormatRefreshFailureMessage(wrapped, 68);
+
+            StringAssert.Contains(msg, "503 (Service Unavailable)", "the status IMDS answered must reach the log text");
+            StringAssert.Contains(msg, "Unable to reach credentials server");
+        }
+
+        /// <summary>
         /// Control: a provider whose exception text already is the source's error -- the container endpoint's HTTP
         /// status, for one -- is reported exactly as before, with nothing appended and nothing repeated.
         /// </summary>
