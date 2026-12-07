@@ -100,8 +100,10 @@ public class ScalarMemberCodegenTests
     [Fact]
     public void ResponseUnmarshaller_NumericTypeHeaders_ParseWithInvariantCulture()
     {
+        // A fixed-width type parses directly; the arbitrary-precision types go through StringUtils so the
+        // client's conversion digit limit applies.
         Assert.Contains("""unmarshalledObject.HeaderByte = sbyte.Parse(context.ResponseData.GetHeaderValue("x-byte"), CultureInfo.InvariantCulture);""", _responseUnmarshaller);
-        Assert.Contains("""unmarshalledObject.HeaderBigDecimal = Amazon.Extensions.Numerics.BigDecimal.Parse(context.ResponseData.GetHeaderValue("x-big-decimal"), CultureInfo.InvariantCulture);""", _responseUnmarshaller);
+        Assert.Contains("""unmarshalledObject.HeaderBigDecimal = StringUtils.ParseBigDecimal(context.ResponseData.GetHeaderValue("x-big-decimal"), context.MaxNumericConversionDigits);""", _responseUnmarshaller);
     }
 
     [Fact]
