@@ -174,6 +174,12 @@ namespace Amazon.Organizations.Model
     /// </para>
     ///  </li> <li> 
     /// <para>
+    /// INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request. For
+    /// example, you can't request a one-time passcode for a handshake that isn't in the OPEN
+    /// state.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
     /// MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in this organization,
     /// you first must migrate the organization's management account to the marketplace that
     /// corresponds to the management account's address. All accounts in an organization must
@@ -232,6 +238,36 @@ namespace Amazon.Organizations.Model
     /// MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy from an
     /// entity that would cause the entity to have fewer than the minimum number of policies
     /// of a certain type required.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode attempts.
+    /// Request a new passcode with <c>ResendOneTimePasscode</c>, and then try again.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid for
+    /// 15 minutes. Request a new passcode with <c>ResendOneTimePasscode</c>, and then try
+    /// again.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the passcode
+    /// in the most recent email, and then try again.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this resource.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In the <c>OneTimePasscode</c>
+    /// parameter, specify the passcode that we sent to the primary email address of the account.
+    /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of new one-time
+    /// passcodes for this resource. For next steps, see the <i>Organizations User Guide</i>.
     /// </para>
     ///  </li> <li> 
     /// <para>

@@ -84,6 +84,12 @@ namespace Amazon.Organizations.Model
         /// <para>
         ///  <b>NOTES</b>: Additional text included by the sender for the recipient.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>VERIFICATION_METHOD</b>: Verification required to accept the handshake. The value
+        /// <c>ONE_TIME_PASSCODE</c> means the recipient must specify a one-time passcode in the
+        /// <c>OneTimePasscode</c> parameter of <c>AcceptHandshake</c>.
+        /// </para>
         ///  </li> </ul>
         /// </summary>
         public HandshakeResourceType Type { get; set; }

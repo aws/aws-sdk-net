@@ -7,6 +7,12 @@
     <pattern>^h-[0-9a-z]{8,32}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Organizations.Model.AcceptHandshakeRequest.OneTimePasscode</property>
+    <min>0</min>
+    <max>20</max>
+    <pattern>^[a-zA-Z0-9]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Organizations.Model.AttachPolicyRequest.PolicyId</property>
     <min>0</min>
     <max>130</max>
@@ -669,6 +675,12 @@
     <min>0</min>
     <max>12</max>
     <pattern>^\d{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Organizations.Model.ResendOneTimePasscodeRequest.ResourceId</property>
+    <min>0</min>
+    <max>34</max>
+    <pattern>^(h-[0-9a-z]{8,32})$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Organizations.Model.TagResourceRequest.ResourceId</property>

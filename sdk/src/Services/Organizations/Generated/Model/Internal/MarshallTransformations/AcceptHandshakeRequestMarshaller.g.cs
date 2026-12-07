@@ -75,6 +75,11 @@ namespace Amazon.Organizations.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("HandshakeId");
                 context.Writer.WriteStringValue(publicRequest.HandshakeId);
             }
+            if (publicRequest.IsSetOneTimePasscode())
+            {
+                context.Writer.WritePropertyName("OneTimePasscode");
+                context.Writer.WriteStringValue(publicRequest.OneTimePasscode);
+            }
 
             writer.WriteEndObject();
             writer.Flush();
