@@ -21390,6 +21390,57 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type ResourceAssociationStatus.
+    /// </summary>
+    public class ResourceAssociationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Active = new ResourceAssociationStatus("Active");
+
+        /// <summary>
+        /// Constant Deleting for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Deleting = new ResourceAssociationStatus("Deleting");
+
+        /// <summary>
+        /// Constant Failed for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Failed = new ResourceAssociationStatus("Failed");
+
+        /// <summary>
+        /// Constant Pending for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Pending = new ResourceAssociationStatus("Pending");
+
+        /// <summary>
+        /// Constructs a custom ResourceAssociationStatus for a value not among the defined constants.
+        /// </summary>
+        public ResourceAssociationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ResourceAssociationStatus FindValue(string value)
+        {
+            return FindValue<ResourceAssociationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ResourceAssociationStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ResourceCatalogSortBy.
     /// </summary>
     public class ResourceCatalogSortBy : ConstantClass

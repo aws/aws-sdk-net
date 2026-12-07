@@ -153,6 +153,29 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetReservedCapacitySummaries() => this.ReservedCapacitySummaries != null && (this.ReservedCapacitySummaries.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property ResourceAssociations. 
+        /// <para>
+        /// The target resources that the training plan is associated with by using <c> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>
+        /// </c>, and the status of each association. The target resource that the plan was bought
+        /// for isn't included. A target resource that can use the plan's capacity without an
+        /// association appears only in <c>TargetResources</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0)]
+        public List<ResourceAssociation> ResourceAssociations { get; set; } = AWSConfigs.InitializeCollections ? new List<ResourceAssociation>() : null;
+
+        /// <summary>
+        /// Checks to see if the ResourceAssociations property is set.
+        /// </summary>
+        internal bool IsSetResourceAssociations() => this.ResourceAssociations != null && (this.ResourceAssociations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property StartTime. 
         /// <para>
         /// The start time of the training plan.
@@ -205,29 +228,31 @@ namespace Amazon.SageMaker.Model
         /// </para>
         ///  
         /// <para>
-        /// Training plans are specific to their target resource.
+        /// You buy a training plan for one target resource. After you buy it, you can associate
+        /// the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// A training plan designed for SageMaker training jobs can only be used to schedule
-        /// and run training jobs.
+        /// SageMaker training jobs use the capacity to schedule and run training jobs.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// A training plan for HyperPod clusters can be used exclusively to provide compute resources
-        /// to a cluster's instance group.
+        /// HyperPod clusters use the capacity to provide compute resources to a cluster's instance
+        /// group.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// A training plan for SageMaker endpoints can be used exclusively to provide compute
-        /// resources to SageMaker endpoints for model deployment.
+        /// SageMaker endpoints use the capacity to provide compute resources for model deployment.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps
-        /// on reserved training plan capacity.
+        /// Studio apps use the capacity to launch JupyterLab and Code Editor apps.
         /// </para>
-        ///  </li> </ul>
+        ///  </li> </ul> 
+        /// <para>
+        /// The first value is the target resource that the plan was bought for. The other values
+        /// are the other target resources that can use the plan's capacity.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

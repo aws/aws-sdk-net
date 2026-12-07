@@ -5121,6 +5121,10 @@
     <pattern>^[a-z]+\-[0-9a-z\-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.DescribeReservedCapacityResponse.AvailabilityZoneId</property>
+    <pattern>^[a-z]{3}\d-az\d$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.DescribeReservedCapacityResponse.AvailableInstanceCount</property>
     <min>0</min>
   </property-value-rule>
@@ -10048,6 +10052,18 @@
     <min>0</min>
     <max>256</max>
     <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.UpdateTrainingPlanRequest.TrainingPlanArn</property>
+    <min>50</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-plan/.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.UpdateTrainingPlanResponse.TrainingPlanArn</property>
+    <min>50</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-plan/.*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.UpdateTrialRequest.DisplayName</property>
@@ -15014,7 +15030,7 @@
   <property-value-rule>
     <property>Amazon.SageMaker.Model.ModelMonitorSampling.MaxRecords</property>
     <min>1</min>
-    <max>5000</max>
+    <max>10000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.ModelMonitorSampling.SamplingPercentage</property>
@@ -16826,6 +16842,10 @@
     <min>1</min>
     <max>32</max>
     <pattern>^[a-z]+\-[0-9a-z\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.ReservedCapacityOffering.AvailabilityZoneId</property>
+    <pattern>^[a-z]{3}\d-az\d$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.ReservedCapacityOffering.DurationHours</property>

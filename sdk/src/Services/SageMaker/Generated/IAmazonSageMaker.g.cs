@@ -5218,6 +5218,12 @@ namespace Amazon.SageMaker
         /// </para>
         ///  
         /// <para>
+        /// After you create a plan, you can associate it with more target resources by using
+        /// <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>,
+        /// so that several types of workloads can use one plan's capacity.
+        /// </para>
+        ///  
+        /// <para>
         ///  <b>Plan creation workflow</b> 
         /// </para>
         ///  <ul> <li> 
@@ -5307,6 +5313,12 @@ namespace Amazon.SageMaker
         /// Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker
         /// HyperPod clusters, automatically provisioning resources, setting up infrastructure,
         /// executing workloads, and handling infrastructure failures.
+        /// </para>
+        ///  
+        /// <para>
+        /// After you create a plan, you can associate it with more target resources by using
+        /// <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>,
+        /// so that several types of workloads can use one plan's capacity.
         /// </para>
         ///  
         /// <para>
@@ -17824,6 +17836,113 @@ namespace Amazon.SageMaker
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingJob">REST API Reference for UpdateTrainingJob Operation</seealso>
         Task<UpdateTrainingJobResponse> UpdateTrainingJobAsync(UpdateTrainingJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Use this operation to update a training plan. You can update the target resources
+        /// that the plan is associated with: add a target resource so that more than one type
+        /// of workload can use the plan's capacity, or remove one. Specify the complete list
+        /// of target resources that you want the plan to have. Your list must differ from the
+        /// plan's current list by exactly one target resource.
+        /// 
+        ///  
+        /// <para>
+        /// When you add a target resource, the status of its association is <c>Pending</c> until
+        /// the target resource can use the plan's capacity, and then <c>Active</c>. If the association
+        /// fails, its status is <c>Failed</c>. To try again, call UpdateTrainingPlan with the
+        /// same list. To check the status, call <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html">DescribeTrainingPlan</a>
+        /// and look at <c>ResourceAssociations</c>. To find which target resources a training
+        /// plan offering supports, see <c>EligibleResources</c> in the response of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following rules apply:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Only the account that owns the training plan can update it.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The plan's status must be <c>Scheduled</c> (bought, and waiting for its start time)
+        /// or <c>Active</c> (its capacity is available now).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You can't remove the target resource that the plan was bought for.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You can't change the target resources of an UltraServer plan.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateTrainingPlan service method.</param>
+        /// <returns>The response from the UpdateTrainingPlan service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlan">REST API Reference for UpdateTrainingPlan Operation</seealso>
+        UpdateTrainingPlanResponse UpdateTrainingPlan(UpdateTrainingPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Use this operation to update a training plan. You can update the target resources
+        /// that the plan is associated with: add a target resource so that more than one type
+        /// of workload can use the plan's capacity, or remove one. Specify the complete list
+        /// of target resources that you want the plan to have. Your list must differ from the
+        /// plan's current list by exactly one target resource.
+        /// 
+        ///  
+        /// <para>
+        /// When you add a target resource, the status of its association is <c>Pending</c> until
+        /// the target resource can use the plan's capacity, and then <c>Active</c>. If the association
+        /// fails, its status is <c>Failed</c>. To try again, call UpdateTrainingPlan with the
+        /// same list. To check the status, call <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html">DescribeTrainingPlan</a>
+        /// and look at <c>ResourceAssociations</c>. To find which target resources a training
+        /// plan offering supports, see <c>EligibleResources</c> in the response of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following rules apply:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Only the account that owns the training plan can update it.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The plan's status must be <c>Scheduled</c> (bought, and waiting for its start time)
+        /// or <c>Active</c> (its capacity is available now).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You can't remove the target resource that the plan was bought for.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You can't change the target resources of an UltraServer plan.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateTrainingPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateTrainingPlan service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlan">REST API Reference for UpdateTrainingPlan Operation</seealso>
+        Task<UpdateTrainingPlanResponse> UpdateTrainingPlanAsync(UpdateTrainingPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

@@ -108,6 +108,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("ResourceAssociations", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<ResourceAssociation, ResourceAssociationUnmarshaller>(ResourceAssociationUnmarshaller.Instance);
+                    unmarshalledObject.ResourceAssociations = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("StartTime", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;

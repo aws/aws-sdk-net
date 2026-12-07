@@ -40,7 +40,7 @@ namespace Amazon.SageMaker.Model
         /// The maximum number of records to sample. Valid values are from 1 to 5000.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 5000)]
+        [AWSProperty(Min = 1, Max = 10000)]
         public int? MaxRecords { get; set; }
 
         /// <summary>

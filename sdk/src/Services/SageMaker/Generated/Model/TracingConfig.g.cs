@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SageMaker.Model
 {
     /// <summary>
-    /// The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces include
-    /// the request and response payloads, and SageMaker sends them to the Amazon CloudWatch
-    /// Logs log group <c>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</c>.
+    /// The tracing configuration of a SageMaker endpoint. Traces include the request and
+    /// response payloads, and SageMaker sends them to the Amazon CloudWatch Logs log group
+    /// <c>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</c>.
     /// 
     ///  
     /// <para>
