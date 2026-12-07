@@ -249,6 +249,13 @@ namespace Amazon.Runtime
         int JsonMaxDepth { get; }
 
         /// <summary>
+        /// Gets the maximum number of decimal digits the SDK will convert when reading or writing a modeled
+        /// <c>bigInteger</c> or the coefficient of a <c>bigDecimal</c>. The default is 4,300. Raise this value
+        /// to read or send larger numbers.
+        /// </summary>
+        int MaxNumericConversionDigits { get; }
+
+        /// <summary>
         /// Returns the flag indicating how many retry HTTP requests an SDK should
         /// make for a single SDK operation invocation before giving up. For
         /// RetryMode values of "Standard" or "Adaptive" this flag will return 2.

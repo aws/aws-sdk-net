@@ -63,7 +63,7 @@ namespace AWSSDK.ProtocolTests.NumericTypes
             Assert.AreEqual(BigIntegerText, Child(root, "BigIntegerValue").Value);
             Assert.AreEqual(BigDecimalText, Child(root, "BigDecimalValue").Value);
             CollectionAssert.AreEqual(new[] { "-128", "127" }, Child(root, "ByteList").Elements().Select(e => e.Value).ToArray());
-            Assert.AreEqual("1000", Child(root, "BigDecimalMap").Descendants().Single(e => e.Name.LocalName == "value").Value);
+            Assert.AreEqual("1E+3", Child(root, "BigDecimalMap").Descendants().Single(e => e.Name.LocalName == "value").Value);
             Assert.AreEqual(NestedBigDecimalText, Child(Child(root, "Nested"), "BigDecimalValue").Value);
         }
 
@@ -156,7 +156,7 @@ namespace AWSSDK.ProtocolTests.NumericTypes
                 CollectionAssert.Contains(query, "ShortList=1");
                 CollectionAssert.Contains(query, "ShortList=-2");
                 Assert.AreEqual(BigIntegerInMapText, marshalled.Headers["X-BigInteger"]);
-                Assert.AreEqual("1.50,1000", marshalled.Headers["X-BigDecimalList"]);
+                Assert.AreEqual("1.50,1E+3", marshalled.Headers["X-BigDecimalList"]);
                 Assert.AreEqual("-1,2", marshalled.Headers["X-ShortList"]);
             });
         }

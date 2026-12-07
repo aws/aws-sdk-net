@@ -1,0 +1,27 @@
+{
+  "core": {
+    "updateMinimum": true,
+    "type": "minor",
+    "changeLogMessages": [
+      "Align the bigInteger and bigDecimal wire format with the Full Numeric Type Support specification. A bigDecimal is now written in scientific notation when its scale is negative or the value is very small, so a value such as 1E+12 keeps its scale through a round trip instead of being flattened to 1000, and a large scale no longer materializes one padding zero per decimal place.",
+      "A bigInteger read from a response now accepts text that describes a whole integer using exponent notation, such as 12E2 for 1200, while still rejecting a value with a fractional part such as 12E-1.",
+      "Add the MaxNumericConversionDigits client configuration option, which limits how many decimal digits the SDK will convert for a bigInteger or a bigDecimal coefficient. The default is 4300, the minimum the specification requires every SDK to support. A value needing more digits fails rather than being expanded; raise the option to read or send larger numbers."
+    ]
+  },
+  "extensions": [
+    {
+      "extensionName": "Extensions.CborProtocol",
+      "type": "patch",
+      "changeLogMessages": [
+        "A CBOR decimal fraction whose exponent produces a bigDecimal scale outside the signed 32-bit range now reports a CborContentException rather than an arithmetic overflow, and a bignum is checked against the client's MaxNumericConversionDigits before its magnitude can reach a decimal conversion."
+      ]
+    },
+    {
+      "extensionName": "Extensions.NETCore.Setup",
+      "type": "patch",
+      "changeLogMessages": [
+        "Add MaxNumericConversionDigits to DefaultClientConfig to mirror ClientConfig in Core."
+      ]
+    }
+  ]
+}
