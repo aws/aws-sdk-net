@@ -96,7 +96,7 @@ namespace Amazon.IdentityManagement.Model
         /// the SAML provider.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1224)]
+        [AWSProperty(Min = 10, Max = 1224)]
         public string IdentityCenterInstanceArn { get; set; }
 
         /// <summary>
@@ -121,7 +121,7 @@ namespace Amazon.IdentityManagement.Model
         /// the SAML provider.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 20, Max = 2048)]
+        [AWSProperty(Min = 62, Max = 93)]
         public string IdentityStoreArn { get; set; }
 
         /// <summary>

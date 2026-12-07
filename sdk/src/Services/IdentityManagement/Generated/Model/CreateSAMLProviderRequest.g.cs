@@ -114,7 +114,7 @@ namespace Amazon.IdentityManagement.Model
         /// in the <i>IAM Identity Center API Reference</i>.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1224)]
+        [AWSProperty(Min = 10, Max = 1224)]
         public string IdentityCenterInstanceArn { get; set; }
 
         /// <summary>

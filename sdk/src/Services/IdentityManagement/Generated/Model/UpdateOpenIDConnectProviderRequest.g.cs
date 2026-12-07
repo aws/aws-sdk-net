@@ -96,7 +96,7 @@ namespace Amazon.IdentityManagement.Model
         /// in the same request.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1224)]
+        [AWSProperty(Min = 10, Max = 1224)]
         public string IdentityCenterInstanceArn { get; set; }
 
         /// <summary>
