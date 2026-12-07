@@ -54,6 +54,20 @@ namespace Amazon.Connect.Model
         internal bool IsSetRegion() => this.Region != null;
 
         /// <summary>
+        /// Gets and sets the property RegionalAccessUrl. 
+        /// <para>
+        /// The URL that you use to access your Connect Customer instance in this Region. This
+        /// value is returned only when <c>ReplicationStatus</c> is <c>INSTANCE_REPLICATION_COMPLETE</c>.
+        /// </para>
+        /// </summary>
+        public string RegionalAccessUrl { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RegionalAccessUrl property is set.
+        /// </summary>
+        internal bool IsSetRegionalAccessUrl() => this.RegionalAccessUrl != null;
+
+        /// <summary>
         /// Gets and sets the property ReplicationStatus. 
         /// <para>
         /// The state of the replication.
