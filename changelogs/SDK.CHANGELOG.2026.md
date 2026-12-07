@@ -1,3 +1,33 @@
+### 4.1.19.0 (2026-12-07 19:12 UTC)
+* Assurance (4.1.1.0)
+	* Minor formatting updates - no functional change
+* ChimeSDKVoice (4.1.1.0)
+	* Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.
+* CloudHSMV2 (4.1.1.0)
+	* Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+* Connect (4.1.6.0)
+	* Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+* GroundStation (4.1.2.0)
+	* Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.
+* IdentityManagement (4.1.5.0)
+	* Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+* Organizations (4.1.2.0)
+	* This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
+* PartnerCentralAccount (4.1.1.0)
+	* Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans.
+* PCS (4.1.3.0)
+	* Change API Reference Documentation for JobSubmitPlugin name
+* RedshiftDataAPIService (4.1.0.4)
+	* Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+* SageMaker (4.1.7.0)
+	* SageMaker Training Plans can now be used with multiple SageMaker resource types
+* SecurityToken (4.1.3.0)
+	* AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+* StorageGateway (4.1.1.0)
+	* Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry.
+* WorkSpaces (4.1.4.0)
+	* Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed.
+
 ### 4.1.18.0 (2026-12-04 19:09 UTC)
 * AppFabric (4.1.1.0)
 	* Documentation update release for AWS service
