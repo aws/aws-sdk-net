@@ -63,6 +63,19 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetAgentRuntime() => this.AgentRuntime != null;
 
         /// <summary>
+        /// Gets and sets the property AgenticManagementMode. 
+        /// <para>
+        /// The management mode of the persona configuration that the WorkSpace was created from.
+        /// </para>
+        /// </summary>
+        public AgenticManagementMode AgenticManagementMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgenticManagementMode property is set.
+        /// </summary>
+        internal bool IsSetAgenticManagementMode() => this.AgenticManagementMode != null;
+
+        /// <summary>
         /// Gets and sets the property AgenticRuntimeState. 
         /// <para>
         /// The health of the agent on the WorkSpace. This field isn't returned if the service

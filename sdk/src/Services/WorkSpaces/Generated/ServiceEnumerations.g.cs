@@ -871,6 +871,47 @@ namespace Amazon.WorkSpaces
     }
 
     /// <summary>
+    /// Constants used for properties of type AgenticManagementMode.
+    /// </summary>
+    public class AgenticManagementMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AMAZON_MANAGED for AgenticManagementMode
+        /// </summary>
+        public static readonly AgenticManagementMode AMAZON_MANAGED = new AgenticManagementMode("AMAZON_MANAGED");
+
+        /// <summary>
+        /// Constant SELF_MANAGED for AgenticManagementMode
+        /// </summary>
+        public static readonly AgenticManagementMode SELF_MANAGED = new AgenticManagementMode("SELF_MANAGED");
+
+        /// <summary>
+        /// Constructs a custom AgenticManagementMode for a value not among the defined constants.
+        /// </summary>
+        public AgenticManagementMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgenticManagementMode FindValue(string value)
+        {
+            return FindValue<AgenticManagementMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgenticManagementMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AgenticPersonaConfigurationErrorCode.
     /// </summary>
     public class AgenticPersonaConfigurationErrorCode : ConstantClass

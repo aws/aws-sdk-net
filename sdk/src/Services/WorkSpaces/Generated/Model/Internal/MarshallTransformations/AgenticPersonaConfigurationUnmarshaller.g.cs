@@ -86,6 +86,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "AgenticManagementMode":
+                        context.AddPathSegment("AgenticManagementMode");
+                        unmarshalledObject.AgenticManagementMode = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "CreatedAt":
                         context.AddPathSegment("CreatedAt");
                         unmarshalledObject.CreatedAt = CborNullableDateTimeUnmarshaller.Instance.Unmarshall(context);

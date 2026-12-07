@@ -35,6 +35,19 @@ namespace Amazon.WorkSpaces.Model
     public partial class AgenticPersonaConfigurationSummary
     {
         /// <summary>
+        /// Gets and sets the property AgenticManagementMode. 
+        /// <para>
+        /// The management mode of the persona configuration.
+        /// </para>
+        /// </summary>
+        public AgenticManagementMode AgenticManagementMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgenticManagementMode property is set.
+        /// </summary>
+        internal bool IsSetAgenticManagementMode() => this.AgenticManagementMode != null;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// The description of the persona configuration.

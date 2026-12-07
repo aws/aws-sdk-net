@@ -62,6 +62,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "AgenticManagementMode":
+                        context.AddPathSegment("AgenticManagementMode");
+                        unmarshalledObject.AgenticManagementMode = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "Description":
                         context.AddPathSegment("Description");
                         unmarshalledObject.Description = CborStringUnmarshaller.Instance.Unmarshall(context);

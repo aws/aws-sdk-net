@@ -105,6 +105,20 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetAgenticContextIds() => this.AgenticContextIds != null && (this.AgenticContextIds.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property AgenticManagementMode. 
+        /// <para>
+        /// The management mode of the persona configuration: <c>AMAZON_MANAGED</c> or <c>SELF_MANAGED</c>.
+        /// For what each value means, see <c>CreateAgenticPersonaConfiguration</c>.
+        /// </para>
+        /// </summary>
+        public AgenticManagementMode AgenticManagementMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgenticManagementMode property is set.
+        /// </summary>
+        internal bool IsSetAgenticManagementMode() => this.AgenticManagementMode != null;
+
+        /// <summary>
         /// Gets and sets the property CreatedAt. 
         /// <para>
         /// The time when the persona configuration was created.

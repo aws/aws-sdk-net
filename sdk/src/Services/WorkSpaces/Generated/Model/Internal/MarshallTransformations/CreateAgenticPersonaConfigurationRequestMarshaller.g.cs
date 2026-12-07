@@ -92,6 +92,11 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                     }
                     context.Writer.WriteEndArray();
                 }
+                if (publicRequest.IsSetAgenticManagementMode())
+                {
+                    context.Writer.WriteTextString("AgenticManagementMode");
+                    context.Writer.WriteTextString(publicRequest.AgenticManagementMode);
+                }
                 if (publicRequest.IsSetClientToken())
                 {
                     context.Writer.WriteTextString("ClientToken");
