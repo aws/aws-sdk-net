@@ -33,6 +33,62 @@ namespace Amazon.PartnerCentralAccount.Model
         }
 
         /// <summary>
+        /// Paginator for ListBusinessPlanAssociations operation
+        /// </summary>
+        public IListBusinessPlanAssociationsPaginator ListBusinessPlanAssociations(ListBusinessPlanAssociationsRequest request)
+        {
+            return new ListBusinessPlanAssociationsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanAttachmentImportTasks operation
+        /// </summary>
+        public IListBusinessPlanAttachmentImportTasksPaginator ListBusinessPlanAttachmentImportTasks(ListBusinessPlanAttachmentImportTasksRequest request)
+        {
+            return new ListBusinessPlanAttachmentImportTasksPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanAttachments operation
+        /// </summary>
+        public IListBusinessPlanAttachmentsPaginator ListBusinessPlanAttachments(ListBusinessPlanAttachmentsRequest request)
+        {
+            return new ListBusinessPlanAttachmentsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanHistory operation
+        /// </summary>
+        public IListBusinessPlanHistoryPaginator ListBusinessPlanHistory(ListBusinessPlanHistoryRequest request)
+        {
+            return new ListBusinessPlanHistoryPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanItems operation
+        /// </summary>
+        public IListBusinessPlanItemsPaginator ListBusinessPlanItems(ListBusinessPlanItemsRequest request)
+        {
+            return new ListBusinessPlanItemsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanSubmissionTasks operation
+        /// </summary>
+        public IListBusinessPlanSubmissionTasksPaginator ListBusinessPlanSubmissionTasks(ListBusinessPlanSubmissionTasksRequest request)
+        {
+            return new ListBusinessPlanSubmissionTasksPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListBusinessPlans operation
+        /// </summary>
+        public IListBusinessPlansPaginator ListBusinessPlans(ListBusinessPlansRequest request)
+        {
+            return new ListBusinessPlansPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListConnectionInvitations operation
         /// </summary>
         public IListConnectionInvitationsPaginator ListConnectionInvitations(ListConnectionInvitationsRequest request)

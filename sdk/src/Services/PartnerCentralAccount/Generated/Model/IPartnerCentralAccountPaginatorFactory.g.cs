@@ -33,6 +33,48 @@ namespace Amazon.PartnerCentralAccount.Model
     public interface IPartnerCentralAccountPaginatorFactory
     {
         /// <summary>
+        /// Paginator for ListBusinessPlanAssociations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlanAssociationsPaginator ListBusinessPlanAssociations(ListBusinessPlanAssociationsRequest request);
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanAttachmentImportTasks operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlanAttachmentImportTasksPaginator ListBusinessPlanAttachmentImportTasks(ListBusinessPlanAttachmentImportTasksRequest request);
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanAttachments operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlanAttachmentsPaginator ListBusinessPlanAttachments(ListBusinessPlanAttachmentsRequest request);
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanHistory operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlanHistoryPaginator ListBusinessPlanHistory(ListBusinessPlanHistoryRequest request);
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanItems operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlanItemsPaginator ListBusinessPlanItems(ListBusinessPlanItemsRequest request);
+
+        /// <summary>
+        /// Paginator for ListBusinessPlanSubmissionTasks operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlanSubmissionTasksPaginator ListBusinessPlanSubmissionTasks(ListBusinessPlanSubmissionTasksRequest request);
+
+        /// <summary>
+        /// Paginator for ListBusinessPlans operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListBusinessPlansPaginator ListBusinessPlans(ListBusinessPlansRequest request);
+
+        /// <summary>
         /// Paginator for ListConnectionInvitations operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
