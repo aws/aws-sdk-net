@@ -98,16 +98,6 @@ namespace Amazon.Runtime
             /// </summary>
             internal DateTime AdvisoryRefreshAt { get; private set; }
 
-            /// <summary>
-            /// True when this credentials generation was born already at or inside its advisory window --
-            /// i.e. the computed advisory refresh instant is at or before the time the windows were finalized.
-            /// In that case a background (advisory) refresh would be due immediately and, because the window
-            /// is fixed for the life of these credentials, would re-fire on every call until they reach the
-            /// mandatory window. When set, <see cref="RefreshingAWSCredentials.TriggerBackgroundRefreshIfNeeded"/>
-            /// suppresses the background refresh and lets the credentials fall through to the (blocking)
-            /// mandatory path at <see cref="Expiration"/> instead.
-            /// </summary>
-            internal bool AdvisoryUnreachable { get; private set; }
 
             public CredentialsRefreshState() : this(null, default) { }
 
@@ -191,14 +181,10 @@ namespace Amazon.Runtime
                 Lifetime = RawExpiration - now;
 
                 var advisoryRefreshAt = ExpirationUtc - advisoryWindow;
-                // Include equality (<=), not strict <: a credential born with its advisory instant exactly at
-                // 'now' is still inside its advisory window and would otherwise start a background refresh on
-                // every call. Counterexample: now=T, RawExpiration=T+5m, ExpirationBuffer=1m, no explicit
-                // preempt -> advisoryRefreshAt=T, and T<T is false so a strict check would miss it.
-                AdvisoryUnreachable = advisoryRefreshAt <= now;
-                // Never schedule an advisory refresh in the past: short-lived credentials can be born
-                // inside their own advisory window, and without this clamp every call would start a
-                // background refresh (GitHub issue #4313).
+                // Never record an advisory instant in the past: credentials whose lifetime is at or below their
+                // advisory window are born inside it, and the refresh is due immediately. Clamped so the instant
+                // reads as "now", which is what the refresh timing requires: the credential refresh specification
+                // has the SDK attempt an advisory refresh as soon as credentials are inside the window.
                 AdvisoryRefreshAt = advisoryRefreshAt < now ? now : advisoryRefreshAt;
             }
 
@@ -1046,11 +1032,6 @@ namespace Amazon.Runtime
                 return;
             if (UsesManagedRefreshLifecycle)
             {
-                // Born at or inside the advisory window: a background refresh would be due immediately and, because
-                // the window is fixed for these credentials, would re-fire on every call. Suppress it and let the
-                // credentials fall through to the blocking mandatory path at Expiration instead.
-                if (state.AdvisoryUnreachable)
-                    return;
                 if (IsRefreshRateLimited())
                     return;
                 // A background refresh of these credentials already ended because the refresh needs the caller: they
@@ -1183,8 +1164,7 @@ namespace Amazon.Runtime
                     // lock-free read of the caller's state, and the state can have been replaced since: another
                     // background refresh may have published new credentials or recorded a deferral in the meantime.
                     if (UsesManagedRefreshLifecycle &&
-                        (ReferenceEquals(state, Volatile.Read(ref _backgroundRefreshDeferredState)) ||
-                         (state.AdvisoryUnreachable && !proactive)))
+                        ReferenceEquals(state, Volatile.Read(ref _backgroundRefreshDeferredState)))
                         return;
 
                     var newState = await GenerateNewCredentialsInBackgroundAsync().ConfigureAwait(false);

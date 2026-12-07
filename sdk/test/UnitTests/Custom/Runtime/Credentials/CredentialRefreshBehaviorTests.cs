@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -1059,39 +1059,80 @@ namespace AWSSDK.UnitTests
             // ExpirationBuffer subtraction in ResolveAdvisoryWindow cancels the buffer already applied to
             // Expiration, which moves the default advisory refresh ~1 minute later than earlier versions of the SDK.
             Assert.AreEqual(s.RawExpiration - TimeSpan.FromMinutes(15), s.AdvisoryRefreshAt);
-            Assert.IsFalse(s.AdvisoryUnreachable, "a 60m credential is not born inside its advisory window");
+            Assert.IsTrue(s.AdvisoryRefreshAt > _baseTimeUtc, "a 60m credential is not born inside its advisory window");
         }
 
-        [TestMethod] // An advisory instant EXACTLY at 'now' (equality) must be unreachable.
-        public void AdvisoryUnreachable_BornExactlyAtAdvisoryInstant_EqualityCase_SuppressesBackgroundRefresh()
+        /// <summary>
+        /// Credentials whose lifetime is at or below their advisory window are born inside it, so the advisory
+        /// refresh is due at once. The credential refresh specification has the SDK attempt an advisory refresh as
+        /// soon as credentials are inside the window, with no carve-out for this case -- unlike the mandatory
+        /// window, which has one -- so the refresh runs rather than being suppressed until the mandatory window.
+        /// <para />
+        /// This is the behavior of the released SDK as well: GenericContainerCredentials sets a 15-minute
+        /// PreemptExpiryTime and AssumeRoleAWSCredentials 5 or 15 minutes, so credentials shorter than that window
+        /// already resolve on every call there.
+        /// </summary>
+        [TestMethod]
+        public void AdvisoryWindow_BornExactlyAtAdvisoryInstant_RefreshesInTheAdvisoryPhase()
         {
             // now=T, RawExpiration=T+5m, ExpirationBuffer=1m: table(5m)=5m; corrected window=4m;
-            // Expiration=T+4m; advisoryRefreshAt = T+4m - 4m = T == now. Strict '<' would miss this.
+            // Expiration=T+4m; advisoryRefreshAt = T+4m - 4m = T == now, so the credentials are inside the window.
             var creds = NewCreds(TimeSpan.FromMinutes(5));
             creds.GetCredentials();
-            Assert.IsTrue(creds.CurrentState.AdvisoryUnreachable,
-                "advisory instant == now must be treated as unreachable (equality, not strict '<')");
+            Assert.AreEqual(_baseTimeUtc, creds.CurrentState.AdvisoryRefreshAt,
+                "an advisory instant at or before now is recorded as now");
 
             SetNow(3); // Advisory phase (between advisoryRefreshAt=T and Expiration=T+4m)
             var previousState = creds.CurrentState;
             creds.GetCredentials();
 
-            // A background refresh is dispatched before GetCredentials returns, so once the provider is idle any such
-            // refresh has already run.
+            // A background refresh is dispatched before GetCredentials returns, so once the provider is idle it
+            // has already run.
             WaitUntilIdle(creds);
-            Assert.AreSame(previousState, creds.CurrentState, "AdvisoryUnreachable must suppress the background refresh");
-            Assert.AreEqual(1, creds.AttemptCount, "AdvisoryUnreachable must suppress the background refresh");
-            Assert.AreEqual(1, creds.GeneratedTokenCount);
+            Assert.AreNotSame(previousState, creds.CurrentState, "the advisory refresh must publish new credentials");
+            Assert.AreEqual(2, creds.AttemptCount, "the advisory refresh must contact the source");
+            Assert.AreEqual(2, creds.GeneratedTokenCount);
         }
 
-        [TestMethod] // An advisory instant strictly before 'now' is unreachable and clamped.
-        public void AdvisoryUnreachable_BornInsideAdvisoryWindow_StrictlyPast_ClampsAndSuppresses()
+        /// <summary>
+        /// GitHub issue <see href="https://github.com/aws/aws-sdk-net/issues/4313">#4313</see>: a 15-minute
+        /// AssumeRole session against the fixed 15-minute PreemptExpiryTime of earlier versions of the SDK was born
+        /// inside its window, so every call started a refresh and STS throttled the customer out of their own
+        /// credentials. What fixes it is the lifetime table, not suppressing the advisory refresh: a 15-minute
+        /// lifetime now selects a 5-minute window, so the credentials are born well outside it and no refresh runs
+        /// until about 10 minutes in. This test pins that, because the advisory suppression that used to cover the
+        /// case has been removed.
+        /// </summary>
+        [TestMethod]
+        public void Issue4313_FifteenMinuteSession_IsNotBornInsideItsWindow_AndDoesNotRefreshPerCall()
+        {
+            var creds = NewCreds(TimeSpan.FromMinutes(15)); // no explicit preempt -> table window = 5m
+            creds.GetCredentials();
+            var state = creds.CurrentState;
+
+            // RawExpiration=T+15m, window 5m -> advisory instant T+10m, comfortably in the future.
+            Assert.AreEqual(state.RawExpiration - TimeSpan.FromMinutes(5), state.AdvisoryRefreshAt);
+            Assert.IsTrue(state.AdvisoryRefreshAt > _baseTimeUtc,
+                "a 15-minute session must not be born inside its advisory window");
+
+            for (var i = 0; i < 10; i++)
+            {
+                creds.GetCredentials();
+                WaitUntilIdle(creds);
+            }
+
+            Assert.AreSame(state, creds.CurrentState, "the cached credentials must be served unchanged");
+            Assert.AreEqual(1, creds.AttemptCount,
+                "ten further calls must not contact STS: this is the throttling in issue #4313");
+        }
+
+        [TestMethod] // An advisory instant strictly before 'now' is clamped to now, never left in the past.
+        public void AdvisoryWindow_BornInsideAdvisoryWindow_StrictlyPast_ClampsToNow()
         {
             // now=T, RawExpiration=T+3m: table(3m)=5m; corrected=4m; Expiration=T+2m; advisoryRefreshAt=T-2m < now.
             var creds = NewCreds(TimeSpan.FromMinutes(3));
             creds.GetCredentials();
             var s = creds.CurrentState;
-            Assert.IsTrue(s.AdvisoryUnreachable, "advisory instant strictly before now must be unreachable");
             Assert.AreEqual(_baseTimeUtc, s.AdvisoryRefreshAt, "AdvisoryRefreshAt must be clamped to now, never the past");
         }
 
