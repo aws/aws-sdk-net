@@ -912,6 +912,39 @@ namespace AWSSDKDocSamples.Amazon.StorageGateway.Generated
             #endregion
         }
 
+        public void StorageGatewayUpdateSMBLdapsSettings()
+        {
+            #region UpdateSMBLdapsSettings-1
+
+            var client = new AmazonStorageGatewayClient();
+            var response = client.UpdateSMBLdapsSettings(new UpdateSMBLdapsSettingsRequest
+            {
+                GatewayARN = "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+                Transport = "LDAP"
+            });
+
+            string gatewayARN = response.GatewayARN;
+
+            #endregion
+        }
+
+        public void StorageGatewayUpdateSMBLdapsSettings()
+        {
+            #region UpdateSMBLdapsSettings-2
+
+            var client = new AmazonStorageGatewayClient();
+            var response = client.UpdateSMBLdapsSettings(new UpdateSMBLdapsSettingsRequest
+            {
+                GatewayARN = "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+                LdapsCaCertificateBundle = "<PEM-encoded root CA certificate><PEM-encoded intermediate CA certificate>",
+                Transport = "LDAPS"
+            });
+
+            string gatewayARN = response.GatewayARN;
+
+            #endregion
+        }
+
         public void StorageGatewayUpdateSnapshotSchedule()
         {
             #region UpdateSnapshotSchedule-1

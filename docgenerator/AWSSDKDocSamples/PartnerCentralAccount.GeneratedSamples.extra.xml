@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.AssociateBusinessPlan(Amazon.PartnerCentralAccount.Model.AssociateBusinessPlanRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.AssociateBusinessPlan(Amazon.PartnerCentralAccount.Model.AssociateBusinessPlanRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.AssociateBusinessPlanRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.AssociateBusinessPlanResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Associate an opportunity with a business plan item" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="AssociateBusinessPlan-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.CancelBusinessPlan(Amazon.PartnerCentralAccount.Model.CancelBusinessPlanRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.CancelBusinessPlan(Amazon.PartnerCentralAccount.Model.CancelBusinessPlanRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CancelBusinessPlanRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CancelBusinessPlanResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Cancel a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="CancelBusinessPlan-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.CancelBusinessPlanSubmissionTask(Amazon.PartnerCentralAccount.Model.CancelBusinessPlanSubmissionTaskRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.CancelBusinessPlanSubmissionTask(Amazon.PartnerCentralAccount.Model.CancelBusinessPlanSubmissionTaskRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CancelBusinessPlanSubmissionTaskRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CancelBusinessPlanSubmissionTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Cancel a submission that is in review" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="CancelBusinessPlanSubmissionTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.CreateBusinessPlan(Amazon.PartnerCentralAccount.Model.CreateBusinessPlanRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.CreateBusinessPlan(Amazon.PartnerCentralAccount.Model.CreateBusinessPlanRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CreateBusinessPlanRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CreateBusinessPlanResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Create a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="CreateBusinessPlan-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.CreateBusinessPlanItem(Amazon.PartnerCentralAccount.Model.CreateBusinessPlanItemRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.CreateBusinessPlanItem(Amazon.PartnerCentralAccount.Model.CreateBusinessPlanItemRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CreateBusinessPlanItemRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.CreateBusinessPlanItemResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Create a marketing activity under an initiative" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="CreateBusinessPlanItem-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.DeleteBusinessPlanAttachment(Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanAttachmentRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.DeleteBusinessPlanAttachment(Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanAttachmentRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanAttachmentRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Delete an attachment" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="DeleteBusinessPlanAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.DeleteBusinessPlanItem(Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanItemRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.DeleteBusinessPlanItem(Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanItemRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanItemRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.DeleteBusinessPlanItemResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Delete an item that has no links" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="DeleteBusinessPlanItem-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.DisassociateBusinessPlan(Amazon.PartnerCentralAccount.Model.DisassociateBusinessPlanRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.DisassociateBusinessPlan(Amazon.PartnerCentralAccount.Model.DisassociateBusinessPlanRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.DisassociateBusinessPlanRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.DisassociateBusinessPlanResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Remove an opportunity association from a business plan item" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="DisassociateBusinessPlan-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlan(Amazon.PartnerCentralAccount.Model.GetBusinessPlanRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlan(Amazon.PartnerCentralAccount.Model.GetBusinessPlanRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlan-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlanAttachment(Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlanAttachment(Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get an attachment and its download URL" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlanAttachment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlanAttachmentImportTask(Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentImportTaskRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlanAttachmentImportTask(Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentImportTaskRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentImportTaskRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanAttachmentImportTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get an attachment import task" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlanAttachmentImportTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlanItem(Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlanItem(Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get an initiative" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlanItem-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlanItemSchema(Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemSchemaRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlanItemSchema(Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemSchemaRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemSchemaRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanItemSchemaResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get the item schema a business plan is bound to" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlanItemSchema-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlanSettings(Amazon.PartnerCentralAccount.Model.GetBusinessPlanSettingsRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlanSettings(Amazon.PartnerCentralAccount.Model.GetBusinessPlanSettingsRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanSettingsRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanSettingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get the business plan settings of a catalog" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlanSettings-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.GetBusinessPlanSubmissionTask(Amazon.PartnerCentralAccount.Model.GetBusinessPlanSubmissionTaskRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.GetBusinessPlanSubmissionTask(Amazon.PartnerCentralAccount.Model.GetBusinessPlanSubmissionTaskRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanSubmissionTaskRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.GetBusinessPlanSubmissionTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get a submission task that AWS sent back for rework" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="GetBusinessPlanSubmissionTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlanAssociations(Amazon.PartnerCentralAccount.Model.ListBusinessPlanAssociationsRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlanAssociations(Amazon.PartnerCentralAccount.Model.ListBusinessPlanAssociationsRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanAssociationsRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanAssociationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List the associations of a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlanAssociations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlanAttachmentImportTasks(Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentImportTasksRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlanAttachmentImportTasks(Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentImportTasksRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentImportTasksRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentImportTasksResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List the attachment import tasks of a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlanAttachmentImportTasks-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlanAttachments(Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentsRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlanAttachments(Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentsRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentsRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanAttachmentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List the attachments of a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlanAttachments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlanHistory(Amazon.PartnerCentralAccount.Model.ListBusinessPlanHistoryRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlanHistory(Amazon.PartnerCentralAccount.Model.ListBusinessPlanHistoryRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanHistoryRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanHistoryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List the plan-level change history of a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlanHistory-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlanItems(Amazon.PartnerCentralAccount.Model.ListBusinessPlanItemsRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlanItems(Amazon.PartnerCentralAccount.Model.ListBusinessPlanItemsRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanItemsRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanItemsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List the on-track items of a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlanItems-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlans(Amazon.PartnerCentralAccount.Model.ListBusinessPlansRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlans(Amazon.PartnerCentralAccount.Model.ListBusinessPlansRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlansRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlansResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List draft business plans for a location" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlans-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.ListBusinessPlanSubmissionTasks(Amazon.PartnerCentralAccount.Model.ListBusinessPlanSubmissionTasksRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.ListBusinessPlanSubmissionTasks(Amazon.PartnerCentralAccount.Model.ListBusinessPlanSubmissionTasksRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanSubmissionTasksRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.ListBusinessPlanSubmissionTasksResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List the submission tasks of a business plan" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="ListBusinessPlanSubmissionTasks-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.PutBusinessPlanSettings(Amazon.PartnerCentralAccount.Model.PutBusinessPlanSettingsRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.PutBusinessPlanSettings(Amazon.PartnerCentralAccount.Model.PutBusinessPlanSettingsRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.PutBusinessPlanSettingsRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.PutBusinessPlanSettingsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Allow AWS to engage on business plans in a catalog" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="PutBusinessPlanSettings-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.StartBusinessPlanAttachmentImportTask(Amazon.PartnerCentralAccount.Model.StartBusinessPlanAttachmentImportTaskRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.StartBusinessPlanAttachmentImportTask(Amazon.PartnerCentralAccount.Model.StartBusinessPlanAttachmentImportTaskRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.StartBusinessPlanAttachmentImportTaskRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.StartBusinessPlanAttachmentImportTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Start importing a staged file as a business plan attachment" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="StartBusinessPlanAttachmentImportTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.StartBusinessPlanSubmissionTask(Amazon.PartnerCentralAccount.Model.StartBusinessPlanSubmissionTaskRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.StartBusinessPlanSubmissionTask(Amazon.PartnerCentralAccount.Model.StartBusinessPlanSubmissionTaskRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.StartBusinessPlanSubmissionTaskRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.StartBusinessPlanSubmissionTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Submit a business plan for AWS review" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="StartBusinessPlanSubmissionTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.UpdateBusinessPlan(Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.UpdateBusinessPlan(Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Rename a business plan and change its location" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="UpdateBusinessPlan-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.PartnerCentralAccount.IAmazonPartnerCentralAccount.UpdateBusinessPlanItem(Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanItemRequest)" />
+      <member name="M:Amazon.PartnerCentralAccount.AmazonPartnerCentralAccountClient.UpdateBusinessPlanItem(Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanItemRequest)" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanItemRequest" />
+      <member name="T:Amazon.PartnerCentralAccount.Model.UpdateBusinessPlanItemResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Update the status and detail of an activity" source=".\AWSSDKDocSamples\PartnerCentralAccount\PartnerCentralAccount.GeneratedSamples.cs" region="UpdateBusinessPlanItem-1" />
+      </example>
+    </value>
+  </doc>
+</docs>

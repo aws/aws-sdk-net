@@ -610,6 +610,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.Organizations.IAmazonOrganizations.ResendOneTimePasscode(Amazon.Organizations.Model.ResendOneTimePasscodeRequest)" />
+      <member name="M:Amazon.Organizations.AmazonOrganizationsClient.ResendOneTimePasscode(Amazon.Organizations.Model.ResendOneTimePasscodeRequest)" />
+      <member name="T:Amazon.Organizations.Model.ResendOneTimePasscodeRequest" />
+      <member name="T:Amazon.Organizations.Model.ResendOneTimePasscodeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example calls ResendOneTimePasscode to request a new one-time passcode for an invitation that an account owned by Arnav Desai received to join an organization. The response shows that Arnav can request two more passcodes for this invitation.
+        </para>
+        <code title="To request a new one-time passcode" source=".\AWSSDKDocSamples\Organizations\Organizations.GeneratedSamples.cs" region="ResendOneTimePasscode-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.Organizations.IAmazonOrganizations.UpdateOrganizationalUnit(Amazon.Organizations.Model.UpdateOrganizationalUnitRequest)" />
       <member name="M:Amazon.Organizations.AmazonOrganizationsClient.UpdateOrganizationalUnit(Amazon.Organizations.Model.UpdateOrganizationalUnitRequest)" />
       <member name="T:Amazon.Organizations.Model.UpdateOrganizationalUnitRequest" />

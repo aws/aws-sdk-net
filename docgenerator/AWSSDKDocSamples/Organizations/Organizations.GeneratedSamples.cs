@@ -574,6 +574,21 @@ namespace AWSSDKDocSamples.Amazon.Organizations.Generated
             #endregion
         }
 
+        public void OrganizationsResendOneTimePasscode()
+        {
+            #region ResendOneTimePasscode-1
+
+            var client = new AmazonOrganizationsClient();
+            var response = client.ResendOneTimePasscode(new ResendOneTimePasscodeRequest
+            {
+                ResourceId = "h-examplehandshakeid111"
+            });
+
+            int? passcodesRemaining = response.PasscodesRemaining;
+
+            #endregion
+        }
+
         public void OrganizationsUpdateOrganizationalUnit()
         {
             #region UpdateOrganizationalUnit-1
