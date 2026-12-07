@@ -231,6 +231,11 @@ namespace Amazon.CloudHSMV2
         public static readonly ClusterState MODIFY_IN_PROGRESS = new ClusterState("MODIFY_IN_PROGRESS");
 
         /// <summary>
+        /// Constant PENDING_ROLLBACK for ClusterState
+        /// </summary>
+        public static readonly ClusterState PENDING_ROLLBACK = new ClusterState("PENDING_ROLLBACK");
+
+        /// <summary>
         /// Constant ROLLBACK_IN_PROGRESS for ClusterState
         /// </summary>
         public static readonly ClusterState ROLLBACK_IN_PROGRESS = new ClusterState("ROLLBACK_IN_PROGRESS");
