@@ -39,8 +39,8 @@ namespace Amazon.PCS.Model
         /// Gets and sets the property Name. 
         /// <para>
         /// A unique name for the plugin. The name can be up to 64 characters long. Valid characters
-        /// are letters, numbers, spaces, underscores (<c>_</c>), and hyphens (<c>-</c>). The
-        /// first character must be a letter or a number.
+        /// are letters, numbers, underscores (<c>_</c>), and hyphens (<c>-</c>). The first character
+        /// must be a letter or a number.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
