@@ -30,14 +30,14 @@ using Amazon.Runtime.Internal;
 namespace Amazon.GroundStation.Model
 {
     /// <summary>
-    /// Object that describes the frequency bandwidth.
+    /// Describes the signal bandwidth.
     /// </summary>
     public partial class FrequencyBandwidth
     {
         /// <summary>
         /// Gets and sets the property Units. 
         /// <para>
-        /// Frequency bandwidth units.
+        /// Signal bandwidth units.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -51,25 +51,14 @@ namespace Amazon.GroundStation.Model
         /// <summary>
         /// Gets and sets the property Value. 
         /// <para>
-        /// Frequency bandwidth value. AWS Ground Station currently has the following bandwidth
-        /// limitations:
+        /// Specifies the signal bandwidth value. Valid values depend on the <c>Config</c> type
+        /// and on the antenna capabilities at the ground station used for the contact. For the
+        /// bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+        /// Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the
+        /// Dedicated Antenna contract holder can provide this information.
         /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// For <c>AntennaDownlinkDemodDecodeconfig</c>, valid values are between 125 kHz to 650
-        /// MHz.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// For <c>AntennaDownlinkconfig</c>, valid values are between 10 kHz to 54 MHz.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// For <c>AntennaUplinkConfig</c>, valid values are between 10 kHz to 54 MHz.
-        /// </para>
-        ///  </li> </ul>
         /// </summary>
-        [AWSProperty(Required = true)]
+        [AWSProperty(Required = true, Min = 0)]
         public double? Value { get; set; }
 
         /// <summary>

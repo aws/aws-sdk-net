@@ -37,23 +37,17 @@ namespace Amazon.GroundStation.Model
         /// <summary>
         /// Gets and sets the property Bandwidth. 
         /// <para>
-        /// Bandwidth of a spectral <c>Config</c>. AWS Ground Station currently has the following
-        /// bandwidth limitations:
+        /// Specifies the signal bandwidth of a spectral <c>Config</c>. Valid values depend on
+        /// the <c>Config</c> type and on the antenna capabilities at the ground station used
+        /// for the contact. For the bandwidths supported at public ground stations, see the <a
+        /// href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+        /// Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the
+        /// Dedicated Antenna contract holder can provide this information.
         /// </para>
-        ///  <ul> <li> 
+        ///  
         /// <para>
-        /// For <c>AntennaDownlinkDemodDecodeconfig</c>, valid values are between 125 kHz to 650
-        /// MHz.
+        /// For the uplink bandwidth, use the <c>bandwidth</c> field of <c>UplinkSpectrumConfig</c>.
         /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// For <c>AntennaDownlinkconfig</c> valid values are between 10 kHz to 54 MHz.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// For <c>AntennaUplinkConfig</c>, valid values are between 10 kHz to 54 MHz.
-        /// </para>
-        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public FrequencyBandwidth Bandwidth { get; set; }
@@ -66,8 +60,11 @@ namespace Amazon.GroundStation.Model
         /// <summary>
         /// Gets and sets the property CenterFrequency. 
         /// <para>
-        /// Center frequency of a spectral <c>Config</c>. Valid values are between 2200 to 2300
-        /// MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.
+        /// Specifies the center frequency of a spectral <c>Config</c>. Valid values depend on
+        /// the antenna capabilities at the ground station used for the contact. For the frequency
+        /// ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+        /// Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the
+        /// Dedicated Antenna contract holder can provide this information.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

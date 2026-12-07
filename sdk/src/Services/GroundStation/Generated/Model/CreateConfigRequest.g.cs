@@ -31,8 +31,10 @@ namespace Amazon.GroundStation.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateConfig operation. Creates a <c>Config</c>
-    /// with the specified <c>configData</c> parameters. <para> Only one type of <c>configData</c>
-    /// can be specified. </para>
+    /// with the specified <c>configData</c> parameters. <para> If you omit <c>bandwidth</c>
+    /// from an <c>antennaUplinkConfig</c>, AWS Ground Station uses an effective bandwidth
+    /// of 15 MHz for provisioning. </para> <para> Only one type of <c>configData</c> can
+    /// be specified. </para>
     /// </summary>
     public partial class CreateConfigRequest : AmazonGroundStationRequest
     {
