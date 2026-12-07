@@ -248,6 +248,19 @@ namespace Microsoft.Extensions.Configuration
 
                     options.DefaultClientConfig.JsonMaxDepth = jsonMaxDepth;
                 }
+                else if (string.Equals(element.Key, nameof(DefaultClientConfig.MaxNumericConversionDigits), StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!int.TryParse(element.Value, out var maxNumericConversionDigits))
+                    {
+                        throw new ArgumentException($"Invalid integer value for {nameof(DefaultClientConfig.MaxNumericConversionDigits)}.");
+                    }
+                    if (maxNumericConversionDigits < 4300)
+                    {
+                        throw new ArgumentException($"Invalid integer value for {nameof(DefaultClientConfig.MaxNumericConversionDigits)}. Value cannot be less than 4300.");
+                    }
+
+                    options.DefaultClientConfig.MaxNumericConversionDigits = maxNumericConversionDigits;
+                }
 
                 else if (string.Equals(element.Key, nameof(DefaultClientConfig.DisableClockSkewCorrection), StringComparison.OrdinalIgnoreCase))
                 {

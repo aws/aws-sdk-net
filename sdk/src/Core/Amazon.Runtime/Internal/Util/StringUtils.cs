@@ -172,6 +172,7 @@ namespace Amazon.Runtime.Internal.Util
 
         public static string FromBigInteger(BigInteger value)
         {
+            NumericConversionLimits.EnsureMagnitudeWithinLimit(value, NumericConversionLimits.DefaultMaxNumericConversionDigits);
             return value.ToString(CultureInfo.InvariantCulture);
         }
 
@@ -182,7 +183,7 @@ namespace Amazon.Runtime.Internal.Util
                 return null;
             }
 
-            return value.Value.ToString(CultureInfo.InvariantCulture);
+            return FromBigInteger(value.Value);
         }
 
         /// <summary>
@@ -193,16 +194,20 @@ namespace Amazon.Runtime.Internal.Util
         public static void WriteBigIntegerValue(Utf8JsonWriter writer, BigInteger value)
         {
             // Utf8JsonWriter has no BigInteger overload, and going through double or decimal would lose digits.
-            writer.WriteRawValue(value.ToString(CultureInfo.InvariantCulture));
+            writer.WriteRawValue(FromBigInteger(value));
         }
 
         /// <summary>
-        /// Converts a <see cref="BigDecimal"/> to its plain decimal text, with no exponent, keeping
-        /// every digit and the scale (for example 1.50 stays "1.50").
+        /// Converts a <see cref="BigDecimal"/> to the decimal text the Full Numeric Type Support specification
+        /// requires, keeping every digit and the scale. Plain text is used when the scale is zero or positive and
+        /// the value is not very small (1.50 stays "1.50"); otherwise scientific notation is used, because plain
+        /// text would drop a negative scale on a round trip and would materialize a padding zero per place for a
+        /// large scale.
         /// </summary>
         public static string FromBigDecimal(BigDecimal value)
         {
-            return value.ToPlainString(CultureInfo.InvariantCulture);
+            NumericConversionLimits.EnsureMagnitudeWithinLimit(value.UnscaledValue, NumericConversionLimits.DefaultMaxNumericConversionDigits);
+            return value.ToString(CultureInfo.InvariantCulture);
         }
 
         public static string FromBigDecimal(BigDecimal? value)
@@ -224,6 +229,46 @@ namespace Amazon.Runtime.Internal.Util
         {
             // Utf8JsonWriter has no BigDecimal overload, and going through double or decimal would lose digits.
             writer.WriteRawValue(FromBigDecimal(value));
+        }
+
+        /// <summary>
+        /// Parses decimal text into a <see cref="BigInteger"/>, enforcing the conversion digit limit before any
+        /// digits are expanded. Exponent notation is accepted when it describes a whole integer, so "12E2" reads
+        /// as 1200; a value with a fractional part such as "12E-1" is rejected.
+        /// </summary>
+        /// <param name="text">The numeric text to parse.</param>
+        /// <param name="maxNumericConversionDigits">The configured conversion digit limit.</param>
+        public static BigInteger ParseBigInteger(string text, int maxNumericConversionDigits)
+        {
+            if (NumericConversionLimits.TryScanDecimalText(text, out var coefficientDigits, out var scale, out var isZero) && !isZero)
+            {
+                // A nonzero whole integer has "coefficient digits - scale" digits. A non-positive count means the
+                // value has a fractional part, which the parse below rejects on its own.
+                long integerDigits = coefficientDigits - scale;
+                if (integerDigits > 0)
+                {
+                    NumericConversionLimits.EnsureDigitCountWithinLimit(integerDigits, maxNumericConversionDigits);
+                }
+            }
+
+            return BigInteger.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// Parses decimal text into a <see cref="BigDecimal"/>, enforcing the conversion digit limit on the
+        /// coefficient before any digits are expanded. The scale costs nothing to store, so a compact value with
+        /// a large exponent such as "1E-5000" is accepted.
+        /// </summary>
+        /// <param name="text">The numeric text to parse.</param>
+        /// <param name="maxNumericConversionDigits">The configured conversion digit limit.</param>
+        public static BigDecimal ParseBigDecimal(string text, int maxNumericConversionDigits)
+        {
+            if (NumericConversionLimits.TryScanDecimalText(text, out var coefficientDigits, out _, out _))
+            {
+                NumericConversionLimits.EnsureDigitCountWithinLimit(coefficientDigits, maxNumericConversionDigits);
+            }
+
+            return BigDecimal.Parse(text, CultureInfo.InvariantCulture);
         }
 
         public static string FromLong(long value)

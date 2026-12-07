@@ -148,6 +148,8 @@ namespace Amazon.Runtime.Internal.Transform
             this.WebResponseData = responseData;
             this.MaintainResponseBody = maintainResponseBody;
             this.IsException = isException;
+            this.MaxNumericConversionDigits = requestContext?.ClientConfig?.MaxNumericConversionDigits
+                ?? NumericConversionLimits.DefaultMaxNumericConversionDigits;
         }
 
         #endregion

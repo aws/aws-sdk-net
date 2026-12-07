@@ -145,6 +145,13 @@ namespace Amazon.Extensions.NETCore.Setup
         public int? JsonMaxDepth { get; set; }
 
         /// <summary>
+        /// Gets or sets the maximum number of decimal digits the SDK will convert when reading or writing a
+        /// modeled bigInteger or the coefficient of a bigDecimal. The default is 4,300. Raise this value to read
+        /// or send larger numbers; it cannot be set below 4,300.
+        /// </summary>
+        public int? MaxNumericConversionDigits { get; set; }
+
+        /// <summary>
         /// Flag on whether to log metrics for service calls.
         /// </summary>
         public bool? LogMetrics { get; set; }
