@@ -77,9 +77,9 @@ namespace Amazon.StorageGateway.Model
         /// <summary>
         /// Gets and sets the property KMSKey. 
         /// <para>
-        /// The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon
-        /// S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This
-        /// value can only be set when <c>KMSEncrypted</c> is <c>true</c>. Optional.
+        /// The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side
+        /// encryption. Storage Gateway does not support asymmetric KMS keys. This value can only
+        /// be set when <c>KMSEncrypted</c> is <c>true</c>. Optional.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 7, Max = 2048)]

@@ -144,6 +144,22 @@ namespace Amazon.StorageGateway.Model
         internal bool IsSetSMBGuestPasswordSet() => this.SMBGuestPasswordSet.HasValue;
 
         /// <summary>
+        /// Gets and sets the property SMBLdapsSettings. 
+        /// <para>
+        /// The transport that is set for the gateway's communication with your Active Directory
+        /// domain controllers, and details of the certificates in the certificate authority (CA)
+        /// certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3
+        /// File Gateways.
+        /// </para>
+        /// </summary>
+        public SMBLdapsSettings SMBLdapsSettings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SMBLdapsSettings property is set.
+        /// </summary>
+        internal bool IsSetSMBLdapsSettings() => this.SMBLdapsSettings != null;
+
+        /// <summary>
         /// Gets and sets the property SMBLocalGroups. 
         /// <para>
         /// A list of Active Directory users and groups that have special permissions for SMB

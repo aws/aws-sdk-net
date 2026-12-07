@@ -75,6 +75,11 @@ namespace Amazon.StorageGateway.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("GatewayARN");
                 context.Writer.WriteStringValue(publicRequest.GatewayARN);
             }
+            if (publicRequest.IsSetTargetSoftwareVersion())
+            {
+                context.Writer.WritePropertyName("TargetSoftwareVersion");
+                context.Writer.WriteStringValue(publicRequest.TargetSoftwareVersion);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

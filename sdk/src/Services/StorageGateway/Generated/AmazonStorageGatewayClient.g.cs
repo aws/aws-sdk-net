@@ -7469,8 +7469,19 @@ namespace Amazon.StorageGateway
 #if NETFRAMEWORK
         /// <summary>
         /// Updates the gateway virtual machine (VM) software. The request immediately triggers
-        /// the software update.
+        /// the software update. By default, the gateway updates to the latest software version
+        /// that is available to it. To update the gateway to a specific software version that
+        /// was already made available to it instead, specify <c>TargetSoftwareVersion</c>. You
+        /// can't specify <c>TargetSoftwareVersion</c> for Amazon FSx File Gateway.
         /// 
+        ///  
+        /// <para>
+        /// For information about the software versions for each gateway type, see the release
+        /// notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon
+        /// S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume
+        /// Gateway User Guide</a>, or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape
+        /// Gateway User Guide</a>.
+        /// </para>
         ///  <note> 
         /// <para>
         /// When you make this request, you get a <c>200 OK</c> success response immediately.
@@ -7520,8 +7531,19 @@ namespace Amazon.StorageGateway
 
         /// <summary>
         /// Updates the gateway virtual machine (VM) software. The request immediately triggers
-        /// the software update.
+        /// the software update. By default, the gateway updates to the latest software version
+        /// that is available to it. To update the gateway to a specific software version that
+        /// was already made available to it instead, specify <c>TargetSoftwareVersion</c>. You
+        /// can't specify <c>TargetSoftwareVersion</c> for Amazon FSx File Gateway.
         /// 
+        ///  
+        /// <para>
+        /// For information about the software versions for each gateway type, see the release
+        /// notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon
+        /// S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume
+        /// Gateway User Guide</a>, or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape
+        /// Gateway User Guide</a>.
+        /// </para>
         ///  <note> 
         /// <para>
         /// When you make this request, you get a <c>200 OK</c> success response immediately.
@@ -7944,6 +7966,238 @@ namespace Amazon.StorageGateway
             options.ResponseUnmarshaller = UpdateSMBFileShareVisibilityResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateSMBFileShareVisibilityResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets the transport that an Amazon S3 file gateway uses to communicate with your Active
+        /// Directory domain controllers, and optionally sets the certificate authority (CA) certificates
+        /// that the gateway trusts for LDAPS. With <c>LDAPS</c>, the gateway sends LDAP traffic
+        /// to the domain controller over TCP port 636 and no longer needs port 389. It checks
+        /// that each domain controller's certificate chains to a CA certificate in the bundle
+        /// and contains the domain controller's fully qualified domain name (FQDN). It doesn't
+        /// check whether a certificate has been revoked. To stop trusting a CA, replace the bundle
+        /// with one that doesn't contain it. This action is only supported for Amazon S3 file
+        /// gateways.
+        /// 
+        ///  
+        /// <para>
+        /// You can call this operation before or after the gateway joins the domain. If your
+        /// network blocks port 389, set <c>LDAPS</c> before you join the gateway to the domain.
+        /// A join over LDAP needs port 389. Applying a change doesn't require you to join the
+        /// gateway to the domain again.
+        /// </para>
+        ///  
+        /// <para>
+        /// On a joined gateway, setting <c>LDAPS</c> or switching from <c>LDAPS</c> to <c>LDAP</c>
+        /// briefly restarts the gateway service that looks up Active Directory users and groups.
+        /// Existing SMB connections stay open.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>UpdateSMBLdapsSettings</c> doesn't test the connection to your domain controllers.
+        /// If the bundle doesn't contain the CA that issued their certificates, the call succeeds,
+        /// but the gateway can't look up Active Directory users and groups over LDAPS, and a
+        /// later <c>JoinDomain</c> fails.
+        /// </para>
+        ///  
+        /// <para>
+        /// The CA certificate bundle is replace-only. If you specify <c>LdapsCaCertificateBundle</c>,
+        /// it replaces the bundle that the gateway stores. If you omit it, the gateway keeps
+        /// the stored bundle. Switching the transport to <c>LDAP</c> keeps the stored bundle,
+        /// so you can switch back to <c>LDAPS</c> later without supplying it again. The gateway
+        /// reuses the stored bundle as it is and doesn't check whether its certificates have
+        /// expired. To rotate CA certificates, first specify a bundle that contains both the
+        /// old and the new CA certificates. After all your domain controllers use certificates
+        /// from the new CA, specify a bundle that contains only the new CA certificates.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Supply the certificates of the root CA and of every intermediate CA that issued your
+        /// domain controllers' certificates, not a domain controller's own certificate. If a
+        /// domain controller uses a self-signed certificate, supply that certificate. If your
+        /// domain controller certificates were issued by AWS Private CA, use the <c>Certificate</c>
+        /// value and, if it is present, the <c>CertificateChain</c> value that the <c>GetCertificateAuthorityCertificate</c>
+        /// operation returns. Don't use a domain controller certificate that <c>GetCertificate</c>
+        /// returns. LDAPS stops working when that certificate is renewed.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// This operation can return the following <c>errorCode</c> values in a <a>StorageGatewayError</a>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>LdapsCertificateInvalid</c>: The bundle isn't in PEM format, contains no certificate
+        /// or more than 10 certificates, contains a certificate that can't be parsed, or contains
+        /// a private key or another block that isn't a certificate. Nothing is changed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>LdapsCertificateExpired</c>: At least one certificate in the bundle has expired.
+        /// Nothing is changed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>LdapsCertificateNotFound</c>: You specified <c>LDAPS</c>, but the request has
+        /// no bundle and the gateway has none stored. Nothing is changed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>OutdatedGateway</c> or <c>NotSupported</c>: The gateway software version doesn't
+        /// support LDAPS. Update the gateway software. Nothing is changed.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If the call fails with an <c>InternalServerError</c>, the change might be partly applied.
+        /// Call <c>UpdateSMBLdapsSettings</c> again with the same parameters.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// For information about the network ports that LDAPS requires, see <a href="https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html">Use
+        /// LDAPS with Active Directory</a> in the <i>Amazon S3 File Gateway User Guide</i>.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSMBLdapsSettings service method.</param>
+        /// <returns>The response from the UpdateSMBLdapsSettings service method, as returned by StorageGateway.</returns>
+        /// <exception cref="Amazon.StorageGateway.Model.InternalServerErrorException">
+        /// An internal server error has occurred during the request. For more information, see
+        /// the error and message fields.
+        /// </exception>
+        /// <exception cref="Amazon.StorageGateway.Model.InvalidGatewayRequestException">
+        /// An exception occurred because an invalid gateway request was issued to the service.
+        /// For more information, see the error and message fields.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateSMBLdapsSettings">REST API Reference for UpdateSMBLdapsSettings Operation</seealso>
+        public virtual UpdateSMBLdapsSettingsResponse UpdateSMBLdapsSettings(UpdateSMBLdapsSettingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSMBLdapsSettingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSMBLdapsSettingsResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSMBLdapsSettingsResponse>(request, options);
+        }
+#else
+        internal virtual UpdateSMBLdapsSettingsResponse UpdateSMBLdapsSettings(UpdateSMBLdapsSettingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSMBLdapsSettingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSMBLdapsSettingsResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSMBLdapsSettingsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Sets the transport that an Amazon S3 file gateway uses to communicate with your Active
+        /// Directory domain controllers, and optionally sets the certificate authority (CA) certificates
+        /// that the gateway trusts for LDAPS. With <c>LDAPS</c>, the gateway sends LDAP traffic
+        /// to the domain controller over TCP port 636 and no longer needs port 389. It checks
+        /// that each domain controller's certificate chains to a CA certificate in the bundle
+        /// and contains the domain controller's fully qualified domain name (FQDN). It doesn't
+        /// check whether a certificate has been revoked. To stop trusting a CA, replace the bundle
+        /// with one that doesn't contain it. This action is only supported for Amazon S3 file
+        /// gateways.
+        /// 
+        ///  
+        /// <para>
+        /// You can call this operation before or after the gateway joins the domain. If your
+        /// network blocks port 389, set <c>LDAPS</c> before you join the gateway to the domain.
+        /// A join over LDAP needs port 389. Applying a change doesn't require you to join the
+        /// gateway to the domain again.
+        /// </para>
+        ///  
+        /// <para>
+        /// On a joined gateway, setting <c>LDAPS</c> or switching from <c>LDAPS</c> to <c>LDAP</c>
+        /// briefly restarts the gateway service that looks up Active Directory users and groups.
+        /// Existing SMB connections stay open.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>UpdateSMBLdapsSettings</c> doesn't test the connection to your domain controllers.
+        /// If the bundle doesn't contain the CA that issued their certificates, the call succeeds,
+        /// but the gateway can't look up Active Directory users and groups over LDAPS, and a
+        /// later <c>JoinDomain</c> fails.
+        /// </para>
+        ///  
+        /// <para>
+        /// The CA certificate bundle is replace-only. If you specify <c>LdapsCaCertificateBundle</c>,
+        /// it replaces the bundle that the gateway stores. If you omit it, the gateway keeps
+        /// the stored bundle. Switching the transport to <c>LDAP</c> keeps the stored bundle,
+        /// so you can switch back to <c>LDAPS</c> later without supplying it again. The gateway
+        /// reuses the stored bundle as it is and doesn't check whether its certificates have
+        /// expired. To rotate CA certificates, first specify a bundle that contains both the
+        /// old and the new CA certificates. After all your domain controllers use certificates
+        /// from the new CA, specify a bundle that contains only the new CA certificates.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Supply the certificates of the root CA and of every intermediate CA that issued your
+        /// domain controllers' certificates, not a domain controller's own certificate. If a
+        /// domain controller uses a self-signed certificate, supply that certificate. If your
+        /// domain controller certificates were issued by AWS Private CA, use the <c>Certificate</c>
+        /// value and, if it is present, the <c>CertificateChain</c> value that the <c>GetCertificateAuthorityCertificate</c>
+        /// operation returns. Don't use a domain controller certificate that <c>GetCertificate</c>
+        /// returns. LDAPS stops working when that certificate is renewed.
+        /// </para>
+        ///  </note> 
+        /// <para>
+        /// This operation can return the following <c>errorCode</c> values in a <a>StorageGatewayError</a>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>LdapsCertificateInvalid</c>: The bundle isn't in PEM format, contains no certificate
+        /// or more than 10 certificates, contains a certificate that can't be parsed, or contains
+        /// a private key or another block that isn't a certificate. Nothing is changed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>LdapsCertificateExpired</c>: At least one certificate in the bundle has expired.
+        /// Nothing is changed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>LdapsCertificateNotFound</c>: You specified <c>LDAPS</c>, but the request has
+        /// no bundle and the gateway has none stored. Nothing is changed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>OutdatedGateway</c> or <c>NotSupported</c>: The gateway software version doesn't
+        /// support LDAPS. Update the gateway software. Nothing is changed.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If the call fails with an <c>InternalServerError</c>, the change might be partly applied.
+        /// Call <c>UpdateSMBLdapsSettings</c> again with the same parameters.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// For information about the network ports that LDAPS requires, see <a href="https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html">Use
+        /// LDAPS with Active Directory</a> in the <i>Amazon S3 File Gateway User Guide</i>.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSMBLdapsSettings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSMBLdapsSettings service method, as returned by StorageGateway.</returns>
+        /// <exception cref="Amazon.StorageGateway.Model.InternalServerErrorException">
+        /// An internal server error has occurred during the request. For more information, see
+        /// the error and message fields.
+        /// </exception>
+        /// <exception cref="Amazon.StorageGateway.Model.InvalidGatewayRequestException">
+        /// An exception occurred because an invalid gateway request was issued to the service.
+        /// For more information, see the error and message fields.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateSMBLdapsSettings">REST API Reference for UpdateSMBLdapsSettings Operation</seealso>
+        public virtual Task<UpdateSMBLdapsSettingsResponse> UpdateSMBLdapsSettingsAsync(UpdateSMBLdapsSettingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSMBLdapsSettingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSMBLdapsSettingsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateSMBLdapsSettingsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

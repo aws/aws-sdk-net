@@ -32,13 +32,21 @@ namespace Amazon.StorageGateway.Model
     /// <summary>
     /// Container for the parameters to the UpdateGatewaySoftwareNow operation. Updates the
     /// gateway virtual machine (VM) software. The request immediately triggers the software
-    /// update. <note> <para> When you make this request, you get a <c>200 OK</c> success
-    /// response immediately. However, it might take some time for the update to complete.
-    /// You can call <a>DescribeGatewayInformation</a> to verify the gateway is in the <c>STATE_RUNNING</c>
-    /// state. </para> </note> <important> <para> A software update forces a system restart
-    /// of your gateway. You can minimize the chance of any disruption to your applications
-    /// by increasing your iSCSI Initiators' timeouts. For more information about increasing
-    /// iSCSI Initiator timeouts for Windows and Linux, see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings">Customizing
+    /// update. By default, the gateway updates to the latest software version that is available
+    /// to it. To update the gateway to a specific software version that was already made
+    /// available to it instead, specify <c>TargetSoftwareVersion</c>. You can't specify <c>TargetSoftwareVersion</c>
+    /// for Amazon FSx File Gateway. <para> For information about the software versions for
+    /// each gateway type, see the release notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon
+    /// S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume
+    /// Gateway User Guide</a>, or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape
+    /// Gateway User Guide</a>. </para> <note> <para> When you make this request, you get
+    /// a <c>200 OK</c> success response immediately. However, it might take some time for
+    /// the update to complete. You can call <a>DescribeGatewayInformation</a> to verify the
+    /// gateway is in the <c>STATE_RUNNING</c> state. </para> </note> <important> <para> A
+    /// software update forces a system restart of your gateway. You can minimize the chance
+    /// of any disruption to your applications by increasing your iSCSI Initiators' timeouts.
+    /// For more information about increasing iSCSI Initiator timeouts for Windows and Linux,
+    /// see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings">Customizing
     /// your Windows iSCSI settings</a> and <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings">Customizing
     /// your Linux iSCSI settings</a>, respectively. </para> </important>
     /// </summary>
@@ -54,5 +62,19 @@ namespace Amazon.StorageGateway.Model
         /// Checks to see if the GatewayARN property is set.
         /// </summary>
         internal bool IsSetGatewayARN() => this.GatewayARN != null;
+
+        /// <summary>
+        /// Gets and sets the property TargetSoftwareVersion. 
+        /// <para>
+        /// The available software version that you want to update the gateway to.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 5, Max = 32)]
+        public string TargetSoftwareVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TargetSoftwareVersion property is set.
+        /// </summary>
+        internal bool IsSetTargetSoftwareVersion() => this.TargetSoftwareVersion != null;
     }
 }
