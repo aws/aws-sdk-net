@@ -295,7 +295,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to run SQL on Amazon Redshift Serverless with express configuration,
+        /// omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c>, or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. The Data API signs in with your IAM identity. Also, permission
+        /// to call the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// isn't supported. Omit <c>Database</c> to use <c>dev</c>, or specify <c>dev</c> or
+        /// an external database in the format <c>database@catalog</c>.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -383,7 +392,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to run SQL on Amazon Redshift Serverless with express configuration,
+        /// omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c>, or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. The Data API signs in with your IAM identity. Also, permission
+        /// to call the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// isn't supported. Omit <c>Database</c> to use <c>dev</c>, or specify <c>dev</c> or
+        /// an external database in the format <c>database@catalog</c>.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -642,7 +660,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to look up schemas, tables, or columns in Amazon Redshift
+        /// Serverless with express configuration, set <c>Database</c> to the database that contains
+        /// them, and omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c> or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. Access uses your IAM identity. Also, permission to call
+        /// the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// and <c>ConnectedDatabase</c> aren't supported.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -727,7 +754,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to look up schemas, tables, or columns in Amazon Redshift
+        /// Serverless with express configuration, set <c>Database</c> to the database that contains
+        /// them, and omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c> or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. Access uses your IAM identity. Also, permission to call
+        /// the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// and <c>ConnectedDatabase</c> aren't supported.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -805,7 +841,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to run SQL on Amazon Redshift Serverless with express configuration,
+        /// omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c>, or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. The Data API signs in with your IAM identity. Also, permission
+        /// to call the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// isn't supported. Omit <c>Database</c> to use <c>dev</c>, or specify <c>dev</c> or
+        /// an external database in the format <c>database@catalog</c>.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -893,7 +938,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to run SQL on Amazon Redshift Serverless with express configuration,
+        /// omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c>, or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. The Data API signs in with your IAM identity. Also, permission
+        /// to call the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// isn't supported. Omit <c>Database</c> to use <c>dev</c>, or specify <c>dev</c> or
+        /// an external database in the format <c>database@catalog</c>.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -1155,7 +1209,15 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to list the databases in Amazon Redshift Serverless with express
+        /// configuration, omit <c>ClusterIdentifier</c>, <c>WorkgroupName</c>, and <c>Database</c>,
+        /// or set only <c>WorkgroupName</c> to <c>express-default</c>. The Data API uses your
+        /// IAM identity, and <c>SecretArn</c> isn't supported. Also, permission to call the <c>redshift-serverless:GetCredentials</c>
+        /// operation is required.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -1239,7 +1301,15 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to list the databases in Amazon Redshift Serverless with express
+        /// configuration, omit <c>ClusterIdentifier</c>, <c>WorkgroupName</c>, and <c>Database</c>,
+        /// or set only <c>WorkgroupName</c> to <c>express-default</c>. The Data API uses your
+        /// IAM identity, and <c>SecretArn</c> isn't supported. Also, permission to call the <c>redshift-serverless:GetCredentials</c>
+        /// operation is required.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -1317,7 +1387,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to look up schemas, tables, or columns in Amazon Redshift
+        /// Serverless with express configuration, set <c>Database</c> to the database that contains
+        /// them, and omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c> or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. Access uses your IAM identity. Also, permission to call
+        /// the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// and <c>ConnectedDatabase</c> aren't supported.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -1401,7 +1480,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to look up schemas, tables, or columns in Amazon Redshift
+        /// Serverless with express configuration, set <c>Database</c> to the database that contains
+        /// them, and omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c> or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. Access uses your IAM identity. Also, permission to call
+        /// the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// and <c>ConnectedDatabase</c> aren't supported.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -1662,7 +1750,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to look up schemas, tables, or columns in Amazon Redshift
+        /// Serverless with express configuration, set <c>Database</c> to the database that contains
+        /// them, and omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c> or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. Access uses your IAM identity. Also, permission to call
+        /// the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// and <c>ConnectedDatabase</c> aren't supported.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the
@@ -1747,7 +1844,16 @@ namespace Amazon.RedshiftDataAPIService
         /// database name, and the database user name. Also, permission to call the <c>redshift:GetClusterCredentials</c>
         /// operation is required.
         /// </para>
-        ///  </li> </ul> </li> </ul> 
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        /// Express configuration - to look up schemas, tables, or columns in Amazon Redshift
+        /// Serverless with express configuration, set <c>Database</c> to the database that contains
+        /// them, and omit <c>ClusterIdentifier</c> and <c>WorkgroupName</c> or set <c>WorkgroupName</c>
+        /// to <c>express-default</c>. Access uses your IAM identity. Also, permission to call
+        /// the <c>redshift-serverless:GetCredentials</c> operation is required. <c>SecretArn</c>
+        /// and <c>ConnectedDatabase</c> aren't supported.
+        /// </para>
+        ///  </li> </ul> 
         /// <para>
         /// For more information about the Amazon Redshift Data API and CLI usage examples, see
         /// <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the

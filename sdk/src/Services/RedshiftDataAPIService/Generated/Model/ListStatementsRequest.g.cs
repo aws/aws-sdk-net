@@ -61,7 +61,9 @@ namespace Amazon.RedshiftDataAPIService.Model
         /// Gets and sets the property Database. 
         /// <para>
         /// The name of the database when listing statements run against a <c>ClusterIdentifier</c>
-        /// or <c>WorkgroupName</c>. 
+        /// or <c>WorkgroupName</c>. When listing statements run against the <c>express-default</c>
+        /// workgroup, omit this parameter to list statements for all databases, or specify <c>dev</c>
+        /// or an external database in the format <c>database@catalog</c>. 
         /// </para>
         /// </summary>
         public string Database { get; set; }
