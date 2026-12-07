@@ -321,5 +321,18 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the ShadowProductionVariants property is set.
         /// </summary>
         internal bool IsSetShadowProductionVariants() => this.ShadowProductionVariants != null && (this.ShadowProductionVariants.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property TracingConfig. 
+        /// <para>
+        /// The tracing configuration of the endpoint, if its endpoint configuration sets one.
+        /// </para>
+        /// </summary>
+        public TracingConfig TracingConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TracingConfig property is set.
+        /// </summary>
+        internal bool IsSetTracingConfig() => this.TracingConfig != null;
     }
 }

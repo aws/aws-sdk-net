@@ -31,7 +31,7 @@ namespace Amazon.Continuum.Model
 {
     /// <summary>
     /// Public details for a customer-managed S3 integration. The sensitive external ID is
-    /// intentionally omitted.
+    /// omitted.
     /// </summary>
     public partial class S3Details
     {

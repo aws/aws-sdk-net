@@ -113,9 +113,32 @@ namespace Amazon.ECRPublic.Model
         internal bool IsSetRepositoryName() => this.RepositoryName != null;
 
         /// <summary>
+        /// Gets and sets the property RepositoryType. 
+        /// <para>
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses <c>FREE</c>.
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>FREE</c>: A free repository.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>PREMIUM</c>: A premium repository that holds paid content.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public RepositoryType RepositoryType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RepositoryType property is set.
+        /// </summary>
+        internal bool IsSetRepositoryType() => this.RepositoryType != null;
+
+        /// <summary>
         /// Gets and sets the property UploadId. 
         /// <para>
-        /// The upload ID from a previous <a>InitiateLayerUpload</a> operation to associate with
+        /// The upload ID from a previous <c>InitiateLayerUpload</c> operation to associate with
         /// the layer part upload.
         /// </para>
         /// </summary>

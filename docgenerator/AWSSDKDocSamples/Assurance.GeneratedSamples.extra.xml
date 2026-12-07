@@ -1,0 +1,1427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.AcceptInvitation(Amazon.Assurance.Model.AcceptInvitationRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.AcceptInvitation(Amazon.Assurance.Model.AcceptInvitationRequest)" />
+      <member name="T:Amazon.Assurance.Model.AcceptInvitationRequest" />
+      <member name="T:Amazon.Assurance.Model.AcceptInvitationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Accepts the invitation to connect the payments team's member account to the governance environment with the AWS Assurance service-linked role.
+        </para>
+        <code title="Accept an invitation" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="AcceptInvitation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.AssignPermissionSet(Amazon.Assurance.Model.AssignPermissionSetRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.AssignPermissionSet(Amazon.Assurance.Model.AssignPermissionSetRequest)" />
+      <member name="T:Amazon.Assurance.Model.AssignPermissionSetRequest" />
+      <member name="T:Amazon.Assurance.Model.AssignPermissionSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Assigns the payments auditor permission set to an auditor's IAM Identity Center user, scoped to the payments-prod project.
+        </para>
+        <code title="Assign a permission set" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="AssignPermissionSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.BatchGetComment(Amazon.Assurance.Model.BatchGetCommentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.BatchGetComment(Amazon.Assurance.Model.BatchGetCommentRequest)" />
+      <member name="T:Amazon.Assurance.Model.BatchGetCommentRequest" />
+      <member name="T:Amazon.Assurance.Model.BatchGetCommentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves several comments on a control in one request during the PCI DSS review.
+        </para>
+        <code title="Batch get comments on a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="BatchGetComment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.BatchGetControl(Amazon.Assurance.Model.BatchGetControlRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.BatchGetControl(Amazon.Assurance.Model.BatchGetControlRequest)" />
+      <member name="T:Amazon.Assurance.Model.BatchGetControlRequest" />
+      <member name="T:Amazon.Assurance.Model.BatchGetControlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves several PCI DSS controls in one request while scoping the payments-prod assessment, with any control that could not be returned reported per item.
+        </para>
+        <code title="Batch get controls" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="BatchGetControl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.BatchGetTask(Amazon.Assurance.Model.BatchGetTaskRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.BatchGetTask(Amazon.Assurance.Model.BatchGetTaskRequest)" />
+      <member name="T:Amazon.Assurance.Model.BatchGetTaskRequest" />
+      <member name="T:Amazon.Assurance.Model.BatchGetTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves several payments-prod PCI-DSS remediation tasks in one request instead of calling GetTask for each.
+        </para>
+        <code title="Get multiple tasks" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="BatchGetTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.Chat(Amazon.Assurance.Model.ChatRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.Chat(Amazon.Assurance.Model.ChatRequest)" />
+      <member name="T:Amazon.Assurance.Model.ChatRequest" />
+      <member name="T:Amazon.Assurance.Model.ChatResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Sends a follow-up question to the AWS Assurance agent to review the open controls in a PCI-DSS assessment.
+        </para>
+        <code title="Continue a chat session" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="Chat-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateComment(Amazon.Assurance.Model.CreateCommentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateComment(Amazon.Assurance.Model.CreateCommentRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateCommentRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateCommentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Adds a reviewer note to a control in the payments-prod project's PCI DSS assessment.
+        </para>
+        <code title="Add a comment to a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateComment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateControl(Amazon.Assurance.Model.CreateControlRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateControl(Amazon.Assurance.Model.CreateControlRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateControlRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateControlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates a leaf control in the payments team's custom framework while it is still a draft, with a requirement the payments-prod assessment will score.
+        </para>
+        <code title="Create a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateControl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateControlGroup(Amazon.Assurance.Model.CreateControlGroupRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateControlGroup(Amazon.Assurance.Model.CreateControlGroupRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateControlGroupRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateControlGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates a control group in the payments team's custom framework while it is still a draft, to organize the controls it will track for payments-prod alongside PCI DSS.
+        </para>
+        <code title="Create a control group" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateControlGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateEnvironment(Amazon.Assurance.Model.CreateEnvironmentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateEnvironment(Amazon.Assurance.Model.CreateEnvironmentRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateEnvironmentRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateEnvironmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates a single-account governance environment for the payments team to run its PCI-DSS assessment.
+        </para>
+        <code title="Create a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateEnvironment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateEnvironmentConnection(Amazon.Assurance.Model.CreateEnvironmentConnectionRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateEnvironmentConnection(Amazon.Assurance.Model.CreateEnvironmentConnectionRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateEnvironmentConnectionRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateEnvironmentConnectionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates an Amazon S3 connection so the payments team can collect PCI-DSS evidence from a bucket into the governance environment.
+        </para>
+        <code title="Create an S3 evidence connection" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateEnvironmentConnection-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateFramework(Amazon.Assurance.Model.CreateFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateFramework(Amazon.Assurance.Model.CreateFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates a custom PCI-DSS framework in a governance environment for the payments team assessment.
+        </para>
+        <code title="Create a custom framework" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateInvitation(Amazon.Assurance.Model.CreateInvitationRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateInvitation(Amazon.Assurance.Model.CreateInvitationRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateInvitationRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateInvitationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Invites the payments team's member account to connect to the governance environment running the PCI-DSS assessment.
+        </para>
+        <code title="Invite an account to an environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateInvitation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreatePermissionSet(Amazon.Assurance.Model.CreatePermissionSetRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreatePermissionSet(Amazon.Assurance.Model.CreatePermissionSetRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreatePermissionSetRequest" />
+      <member name="T:Amazon.Assurance.Model.CreatePermissionSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates a permission set for the payments compliance team running a PCI-DSS assessment.
+        </para>
+        <code title="Create a permission set" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreatePermissionSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.CreateProject(Amazon.Assurance.Model.CreateProjectRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.CreateProject(Amazon.Assurance.Model.CreateProjectRequest)" />
+      <member name="T:Amazon.Assurance.Model.CreateProjectRequest" />
+      <member name="T:Amazon.Assurance.Model.CreateProjectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Creates the payments-prod project scoped to the account's payment-processing resources so a PCI-DSS assessment can track them.
+        </para>
+        <code title="Create a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="CreateProject-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteComment(Amazon.Assurance.Model.DeleteCommentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteComment(Amazon.Assurance.Model.DeleteCommentRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteCommentRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteCommentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Removes a comment from a control once its review note is no longer needed.
+        </para>
+        <code title="Delete a comment from a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteComment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteControl(Amazon.Assurance.Model.DeleteControlRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteControl(Amazon.Assurance.Model.DeleteControlRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteControlRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteControlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes a custom control from the payments team's draft framework, before it is published, once it no longer applies to the payments-prod assessment.
+        </para>
+        <code title="Delete a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteControl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteControlGroup(Amazon.Assurance.Model.DeleteControlGroupRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteControlGroup(Amazon.Assurance.Model.DeleteControlGroupRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteControlGroupRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteControlGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes an empty control group from the payments team's draft custom framework, before it is published, once its controls are no longer planned for payments-prod.
+        </para>
+        <code title="Delete a control group" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteControlGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteEnvironment(Amazon.Assurance.Model.DeleteEnvironmentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteEnvironment(Amazon.Assurance.Model.DeleteEnvironmentRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteEnvironmentRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteEnvironmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes the payments team's governance environment once its PCI-DSS assessment is complete.
+        </para>
+        <code title="Delete a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteEnvironment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteEnvironmentConnection(Amazon.Assurance.Model.DeleteEnvironmentConnectionRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteEnvironmentConnection(Amazon.Assurance.Model.DeleteEnvironmentConnectionRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteEnvironmentConnectionRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteEnvironmentConnectionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Removes the Amazon S3 evidence connection from the payments team's governance environment.
+        </para>
+        <code title="Delete an S3 evidence connection" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteEnvironmentConnection-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteEvidence(Amazon.Assurance.Model.DeleteEvidenceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteEvidence(Amazon.Assurance.Model.DeleteEvidenceRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteEvidenceRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteEvidenceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Removes the user access review evidence from the payments-prod project.
+        </para>
+        <code title="Delete an evidence item" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteEvidence-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteFramework(Amazon.Assurance.Model.DeleteFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteFramework(Amazon.Assurance.Model.DeleteFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes a published custom PCI-DSS framework that is no longer enabled for any project, together with its control groups and controls.
+        </para>
+        <code title="Delete a custom framework" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteInvitation(Amazon.Assurance.Model.DeleteInvitationRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteInvitation(Amazon.Assurance.Model.DeleteInvitationRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteInvitationRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteInvitationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Unlinks the payments team's member account from the governance environment after the PCI-DSS assessment concludes.
+        </para>
+        <code title="Delete an invitation or unlink an account" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteInvitation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeletePermissionSet(Amazon.Assurance.Model.DeletePermissionSetRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeletePermissionSet(Amazon.Assurance.Model.DeletePermissionSetRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeletePermissionSetRequest" />
+      <member name="T:Amazon.Assurance.Model.DeletePermissionSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes the payments auditor permission set after the PCI-DSS assessment is complete.
+        </para>
+        <code title="Delete a permission set" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeletePermissionSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeleteProject(Amazon.Assurance.Model.DeleteProjectRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeleteProject(Amazon.Assurance.Model.DeleteProjectRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeleteProjectRequest" />
+      <member name="T:Amazon.Assurance.Model.DeleteProjectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Deletes the payments-prod project and all of its associated resources after the PCI-DSS assessment is complete.
+        </para>
+        <code title="Delete a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeleteProject-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DeregisterOrganizationDelegatedAdmin(Amazon.Assurance.Model.DeregisterOrganizationDelegatedAdminRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DeregisterOrganizationDelegatedAdmin(Amazon.Assurance.Model.DeregisterOrganizationDelegatedAdminRequest)" />
+      <member name="T:Amazon.Assurance.Model.DeregisterOrganizationDelegatedAdminRequest" />
+      <member name="T:Amazon.Assurance.Model.DeregisterOrganizationDelegatedAdminResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Removes the delegated administrator for AWS Assurance after the payments team's PCI-DSS assessment is complete, returning administration to the management account.
+        </para>
+        <code title="Deregister the delegated administrator" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DeregisterOrganizationDelegatedAdmin-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.DisableFramework(Amazon.Assurance.Model.DisableFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.DisableFramework(Amazon.Assurance.Model.DisableFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.DisableFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.DisableFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Disables the PCI-DSS framework for the payments-prod project once the assessment is complete, so its controls are no longer evaluated.
+        </para>
+        <code title="Disable a framework for a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="DisableFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.EnableFramework(Amazon.Assurance.Model.EnableFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.EnableFramework(Amazon.Assurance.Model.EnableFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.EnableFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.EnableFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Enables the PCI-DSS framework for the payments-prod project so its controls are assessed in the governance environment.
+        </para>
+        <code title="Enable a framework for a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="EnableFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetAnnotation(Amazon.Assurance.Model.GetAnnotationRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetAnnotation(Amazon.Assurance.Model.GetAnnotationRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetAnnotationRequest" />
+      <member name="T:Amazon.Assurance.Model.GetAnnotationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the reviewer note attached to a specific evidence version while auditing a PCI-DSS control.
+        </para>
+        <code title="Get an annotation" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetAnnotation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetAssessment(Amazon.Assurance.Model.GetAssessmentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetAssessment(Amazon.Assurance.Model.GetAssessmentRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetAssessmentRequest" />
+      <member name="T:Amazon.Assurance.Model.GetAssessmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the current status and score of a PCI-DSS assessment in the payments-prod project.
+        </para>
+        <code title="Get an assessment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetAssessment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetAssessmentReportContent(Amazon.Assurance.Model.GetAssessmentReportContentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetAssessmentReportContent(Amazon.Assurance.Model.GetAssessmentReportContentRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetAssessmentReportContentRequest" />
+      <member name="T:Amazon.Assurance.Model.GetAssessmentReportContentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get the content of a finished assessment report" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetAssessmentReportContent-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetAssessmentReportExport(Amazon.Assurance.Model.GetAssessmentReportExportRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetAssessmentReportExport(Amazon.Assurance.Model.GetAssessmentReportExportRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetAssessmentReportExportRequest" />
+      <member name="T:Amazon.Assurance.Model.GetAssessmentReportExportResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get an assessment report export" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetAssessmentReportExport-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetChatMessages(Amazon.Assurance.Model.GetChatMessagesRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetChatMessages(Amazon.Assurance.Model.GetChatMessagesRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetChatMessagesRequest" />
+      <member name="T:Amazon.Assurance.Model.GetChatMessagesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the messages in a chat session in chronological order to review a PCI-DSS assessment conversation.
+        </para>
+        <code title="Get chat session messages" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetChatMessages-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetComment(Amazon.Assurance.Model.GetCommentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetComment(Amazon.Assurance.Model.GetCommentRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetCommentRequest" />
+      <member name="T:Amazon.Assurance.Model.GetCommentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves a single comment on a control in the payments-prod PCI DSS assessment.
+        </para>
+        <code title="Get a comment on a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetComment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetControl(Amazon.Assurance.Model.GetControlRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetControl(Amazon.Assurance.Model.GetControlRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetControlRequest" />
+      <member name="T:Amazon.Assurance.Model.GetControlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves one control from the PCI DSS framework so the payments team can review its requirements before assessing payments-prod.
+        </para>
+        <code title="Get a PCI DSS control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetControl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetControlGroup(Amazon.Assurance.Model.GetControlGroupRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetControlGroup(Amazon.Assurance.Model.GetControlGroupRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetControlGroupRequest" />
+      <member name="T:Amazon.Assurance.Model.GetControlGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the authentication control group in the PCI DSS framework so the payments team can see its title and description before listing its controls.
+        </para>
+        <code title="Get a control group" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetControlGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetEnvironment(Amazon.Assurance.Model.GetEnvironmentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetEnvironment(Amazon.Assurance.Model.GetEnvironmentRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetEnvironmentRequest" />
+      <member name="T:Amazon.Assurance.Model.GetEnvironmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the payments team's governance environment by ARN to review its PCI-DSS assessment configuration.
+        </para>
+        <code title="Get a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetEnvironment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetEvidence(Amazon.Assurance.Model.GetEvidenceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetEvidence(Amazon.Assurance.Model.GetEvidenceRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetEvidenceRequest" />
+      <member name="T:Amazon.Assurance.Model.GetEvidenceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves metadata for the user access review evidence in the payments-prod project.
+        </para>
+        <code title="Get evidence metadata" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetEvidence-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetEvidenceContent(Amazon.Assurance.Model.GetEvidenceContentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetEvidenceContent(Amazon.Assurance.Model.GetEvidenceContentRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetEvidenceContentRequest" />
+      <member name="T:Amazon.Assurance.Model.GetEvidenceContentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Gets the file content of the user access review evidence for offline review.
+        </para>
+        <code title="Get evidence content" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetEvidenceContent-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetFramework(Amazon.Assurance.Model.GetFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetFramework(Amazon.Assurance.Model.GetFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.GetFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves a custom PCI-DSS framework by name and version so an auditor can review its details.
+        </para>
+        <code title="Get a framework" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetInvitation(Amazon.Assurance.Model.GetInvitationRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetInvitation(Amazon.Assurance.Model.GetInvitationRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetInvitationRequest" />
+      <member name="T:Amazon.Assurance.Model.GetInvitationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the invitation extended to the payments team's member account for the governance environment running the PCI-DSS assessment.
+        </para>
+        <code title="Retrieve an invitation" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetInvitation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetPermissionSet(Amazon.Assurance.Model.GetPermissionSetRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetPermissionSet(Amazon.Assurance.Model.GetPermissionSetRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetPermissionSetRequest" />
+      <member name="T:Amazon.Assurance.Model.GetPermissionSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the payments auditor permission set to confirm the permissions it grants before assigning it.
+        </para>
+        <code title="Get a permission set" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetPermissionSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetProject(Amazon.Assurance.Model.GetProjectRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetProject(Amazon.Assurance.Model.GetProjectRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetProjectRequest" />
+      <member name="T:Amazon.Assurance.Model.GetProjectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the payments-prod project with its resource filters.
+        </para>
+        <code title="Get a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetProject-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.GetTask(Amazon.Assurance.Model.GetTaskRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.GetTask(Amazon.Assurance.Model.GetTaskRequest)" />
+      <member name="T:Amazon.Assurance.Model.GetTaskRequest" />
+      <member name="T:Amazon.Assurance.Model.GetTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Retrieves the unique-user-ID task and its current status for the payments-prod PCI-DSS assessment.
+        </para>
+        <code title="Get a task" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="GetTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListAssessmentAnnotations(Amazon.Assurance.Model.ListAssessmentAnnotationsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListAssessmentAnnotations(Amazon.Assurance.Model.ListAssessmentAnnotationsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentAnnotationsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentAnnotationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists every reviewer note recorded for a control in the payments-prod PCI-DSS assessment.
+        </para>
+        <code title="List annotations for an assessment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListAssessmentAnnotations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListAssessmentJournalRecords(Amazon.Assurance.Model.ListAssessmentJournalRecordsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListAssessmentJournalRecords(Amazon.Assurance.Model.ListAssessmentJournalRecordsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentJournalRecordsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentJournalRecordsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the audit journal records produced during a PCI-DSS assessment run so an auditor can review each phase of the evaluation for the payments-prod project.
+        </para>
+        <code title="List assessment journal records" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListAssessmentJournalRecords-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListAssessmentOutcomes(Amazon.Assurance.Model.ListAssessmentOutcomesRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListAssessmentOutcomes(Amazon.Assurance.Model.ListAssessmentOutcomesRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentOutcomesRequest" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentOutcomesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists how a PCI DSS control has scored a payments bucket day by day, so the team can see whether a remediation took effect.
+        </para>
+        <code title="Daily score history for one control on one S3 bucket" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListAssessmentOutcomes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListAssessmentOutcomes(Amazon.Assurance.Model.ListAssessmentOutcomesRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListAssessmentOutcomes(Amazon.Assurance.Model.ListAssessmentOutcomesRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentOutcomesRequest" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentOutcomesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Reads the score the most recent assessment produced, for a dashboard tile that shows where the project stands now.
+        </para>
+        <code title="The current score for a project, with no window named" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListAssessmentOutcomes-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListAssessments(Amazon.Assurance.Model.ListAssessmentsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListAssessments(Amazon.Assurance.Model.ListAssessmentsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListAssessmentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the PCI-DSS assessments recorded for the payments-prod project.
+        </para>
+        <code title="List assessments for a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListAssessments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListChatSessions(Amazon.Assurance.Model.ListChatSessionsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListChatSessions(Amazon.Assurance.Model.ListChatSessionsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListChatSessionsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListChatSessionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the caller's chat sessions with the AWS Assurance agent in a governance environment.
+        </para>
+        <code title="List chat sessions" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListChatSessions-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListComments(Amazon.Assurance.Model.ListCommentsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListComments(Amazon.Assurance.Model.ListCommentsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListCommentsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListCommentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the comments on a control, narrowed to a specific task in the PCI DSS assessment.
+        </para>
+        <code title="List comments on a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListComments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListConnectionItems(Amazon.Assurance.Model.ListConnectionItemsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListConnectionItems(Amazon.Assurance.Model.ListConnectionItemsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListConnectionItemsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListConnectionItemsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the prefixes and objects at the top of an S3 connection, named by its source URI.
+        </para>
+        <code title="Browse an S3 connection" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListConnectionItems-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListControlGroups(Amazon.Assurance.Model.ListControlGroupsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListControlGroups(Amazon.Assurance.Model.ListControlGroupsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListControlGroupsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListControlGroupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the top-level control groups in the PCI DSS framework so the payments team can navigate the framework while scoping its payments-prod assessment.
+        </para>
+        <code title="List control groups in a framework" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListControlGroups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListControlResources(Amazon.Assurance.Model.ListControlResourcesRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListControlResources(Amazon.Assurance.Model.ListControlResourcesRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListControlResourcesRequest" />
+      <member name="T:Amazon.Assurance.Model.ListControlResourcesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the resources discovered for the payments-prod project that a PCI DSS control is evaluated against during an automated scan.
+        </para>
+        <code title="List resources in scope for a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListControlResources-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListControls(Amazon.Assurance.Model.ListControlsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListControls(Amazon.Assurance.Model.ListControlsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListControlsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListControlsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the leaf controls in the authentication group of the PCI DSS framework so the payments team can select which controls apply to payments-prod.
+        </para>
+        <code title="List controls in a group" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListControls-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListDiscoveredResources(Amazon.Assurance.Model.ListDiscoveredResourcesRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListDiscoveredResources(Amazon.Assurance.Model.ListDiscoveredResourcesRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListDiscoveredResourcesRequest" />
+      <member name="T:Amazon.Assurance.Model.ListDiscoveredResourcesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the resources found in the payments-prod project so the team can confirm PCI-DSS assessment scope.
+        </para>
+        <code title="List discovered resources" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListDiscoveredResources-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListEnabledFrameworks(Amazon.Assurance.Model.ListEnabledFrameworksRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListEnabledFrameworks(Amazon.Assurance.Model.ListEnabledFrameworksRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListEnabledFrameworksRequest" />
+      <member name="T:Amazon.Assurance.Model.ListEnabledFrameworksResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the frameworks enabled for the payments-prod project to confirm PCI-DSS is active before starting an assessment.
+        </para>
+        <code title="List enabled frameworks for a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListEnabledFrameworks-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListEnvironmentConnections(Amazon.Assurance.Model.ListEnvironmentConnectionsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListEnvironmentConnections(Amazon.Assurance.Model.ListEnvironmentConnectionsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListEnvironmentConnectionsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListEnvironmentConnectionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists all connections configured for the payments team's governance environment.
+        </para>
+        <code title="List all connections" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListEnvironmentConnections-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListEnvironmentConnections(Amazon.Assurance.Model.ListEnvironmentConnectionsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListEnvironmentConnections(Amazon.Assurance.Model.ListEnvironmentConnectionsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListEnvironmentConnectionsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListEnvironmentConnectionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists only Amazon S3 connections by filtering on connection-type.
+        </para>
+        <code title="List S3 connections only" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListEnvironmentConnections-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListEnvironments(Amazon.Assurance.Model.ListEnvironmentsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListEnvironments(Amazon.Assurance.Model.ListEnvironmentsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListEnvironmentsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListEnvironmentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the governance environments in the account so the payments team can find the one hosting its PCI-DSS assessment.
+        </para>
+        <code title="List governance environments" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListEnvironments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListEvidence(Amazon.Assurance.Model.ListEvidenceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListEvidence(Amazon.Assurance.Model.ListEvidenceRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListEvidenceRequest" />
+      <member name="T:Amazon.Assurance.Model.ListEvidenceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the valid evidence items collected for the payments-prod PCI-DSS assessment.
+        </para>
+        <code title="List evidence for a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListEvidence-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListEvidenceAnnotations(Amazon.Assurance.Model.ListEvidenceAnnotationsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListEvidenceAnnotations(Amazon.Assurance.Model.ListEvidenceAnnotationsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListEvidenceAnnotationsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListEvidenceAnnotationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the reviewer notes attached to one version of an evidence item during a PCI-DSS review.
+        </para>
+        <code title="List annotations for an evidence version" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListEvidenceAnnotations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListFrameworks(Amazon.Assurance.Model.ListFrameworksRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListFrameworks(Amazon.Assurance.Model.ListFrameworksRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListFrameworksRequest" />
+      <member name="T:Amazon.Assurance.Model.ListFrameworksResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the AWS-managed frameworks available in a governance environment before starting an assessment. Omit the type filter to page through custom frameworks as well.
+        </para>
+        <code title="List the managed frameworks in an environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListFrameworks-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListInboundInvitations(Amazon.Assurance.Model.ListInboundInvitationsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListInboundInvitations(Amazon.Assurance.Model.ListInboundInvitationsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListInboundInvitationsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListInboundInvitationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists pending invitations addressed to the payments team's member account across all governance environments.
+        </para>
+        <code title="List invitations addressed to your account" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListInboundInvitations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListOutboundInvitations(Amazon.Assurance.Model.ListOutboundInvitationsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListOutboundInvitations(Amazon.Assurance.Model.ListOutboundInvitationsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListOutboundInvitationsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListOutboundInvitationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the invitations the payments team extended from its governance environment to customer accounts.
+        </para>
+        <code title="List invitations from an owned environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListOutboundInvitations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListPermissionSetAssignments(Amazon.Assurance.Model.ListPermissionSetAssignmentsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListPermissionSetAssignments(Amazon.Assurance.Model.ListPermissionSetAssignmentsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListPermissionSetAssignmentsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListPermissionSetAssignmentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the permission set assignments in the environment to audit who has access to the payments-prod project during the PCI-DSS assessment.
+        </para>
+        <code title="List permission set assignments" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListPermissionSetAssignments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListPermissionSets(Amazon.Assurance.Model.ListPermissionSetsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListPermissionSets(Amazon.Assurance.Model.ListPermissionSetsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListPermissionSetsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListPermissionSetsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the permission sets defined in the environment to review who can be granted access during the PCI-DSS assessment.
+        </para>
+        <code title="List permission sets" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListPermissionSets-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListProjects(Amazon.Assurance.Model.ListProjectsRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListProjects(Amazon.Assurance.Model.ListProjectsRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListProjectsRequest" />
+      <member name="T:Amazon.Assurance.Model.ListProjectsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the projects in the governance environment so the payments team can find its payments-prod project.
+        </para>
+        <code title="List projects" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListProjects-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListTagsForResource(Amazon.Assurance.Model.ListTagsForResourceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListTagsForResource(Amazon.Assurance.Model.ListTagsForResourceRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListTagsForResourceRequest" />
+      <member name="T:Amazon.Assurance.Model.ListTagsForResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the tags currently applied to the governance environment.
+        </para>
+        <code title="List tags for a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListTagsForResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListTaskHistory(Amazon.Assurance.Model.ListTaskHistoryRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListTaskHistory(Amazon.Assurance.Model.ListTaskHistoryRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListTaskHistoryRequest" />
+      <member name="T:Amazon.Assurance.Model.ListTaskHistoryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the history of the unique-user-ID task to show how it progressed across the payments-prod PCI-DSS assessments.
+        </para>
+        <code title="List a task's history" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListTaskHistory-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.ListTasks(Amazon.Assurance.Model.ListTasksRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.ListTasks(Amazon.Assurance.Model.ListTasksRequest)" />
+      <member name="T:Amazon.Assurance.Model.ListTasksRequest" />
+      <member name="T:Amazon.Assurance.Model.ListTasksResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Lists the open tasks in the payments-prod project so the team can see the remaining PCI-DSS remediation work.
+        </para>
+        <code title="List open tasks in a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="ListTasks-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.PublishFramework(Amazon.Assurance.Model.PublishFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.PublishFramework(Amazon.Assurance.Model.PublishFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.PublishFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.PublishFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Publishes a custom PCI-DSS framework so it can be enabled on the governance environment.
+        </para>
+        <code title="Publish a custom framework" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="PublishFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.PutEvidence(Amazon.Assurance.Model.PutEvidenceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.PutEvidence(Amazon.Assurance.Model.PutEvidenceRequest)" />
+      <member name="T:Amazon.Assurance.Model.PutEvidenceRequest" />
+      <member name="T:Amazon.Assurance.Model.PutEvidenceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Adds a user access review as evidence for the payments-prod PCI-DSS assessment.
+        </para>
+        <code title="Add evidence for an assessment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="PutEvidence-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.RegisterOrganizationDelegatedAdmin(Amazon.Assurance.Model.RegisterOrganizationDelegatedAdminRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.RegisterOrganizationDelegatedAdmin(Amazon.Assurance.Model.RegisterOrganizationDelegatedAdminRequest)" />
+      <member name="T:Amazon.Assurance.Model.RegisterOrganizationDelegatedAdminRequest" />
+      <member name="T:Amazon.Assurance.Model.RegisterOrganizationDelegatedAdminResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Registers a member account as the AWS Assurance delegated administrator so it can help run the payments team's PCI-DSS assessment across the organization.
+        </para>
+        <code title="Register a delegated administrator" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="RegisterOrganizationDelegatedAdmin-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.RejectInvitation(Amazon.Assurance.Model.RejectInvitationRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.RejectInvitation(Amazon.Assurance.Model.RejectInvitationRequest)" />
+      <member name="T:Amazon.Assurance.Model.RejectInvitationRequest" />
+      <member name="T:Amazon.Assurance.Model.RejectInvitationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Declines a pending invitation to connect the account to the governance environment running the PCI-DSS assessment.
+        </para>
+        <code title="Reject an invitation" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="RejectInvitation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.RevokePermissionSet(Amazon.Assurance.Model.RevokePermissionSetRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.RevokePermissionSet(Amazon.Assurance.Model.RevokePermissionSetRequest)" />
+      <member name="T:Amazon.Assurance.Model.RevokePermissionSetRequest" />
+      <member name="T:Amazon.Assurance.Model.RevokePermissionSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Revokes the auditor's permission set assignment on the payments-prod project once the PCI-DSS assessment work is done.
+        </para>
+        <code title="Revoke a permission set assignment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="RevokePermissionSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.StartAssessment(Amazon.Assurance.Model.StartAssessmentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.StartAssessment(Amazon.Assurance.Model.StartAssessmentRequest)" />
+      <member name="T:Amazon.Assurance.Model.StartAssessmentRequest" />
+      <member name="T:Amazon.Assurance.Model.StartAssessmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Begins a PCI-DSS 4.0 assessment for a control in the payments-prod project.
+        </para>
+        <code title="Start a PCI-DSS assessment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="StartAssessment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.StartAssessmentReportExport(Amazon.Assurance.Model.StartAssessmentReportExportRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.StartAssessmentReportExport(Amazon.Assurance.Model.StartAssessmentReportExportRequest)" />
+      <member name="T:Amazon.Assurance.Model.StartAssessmentReportExportRequest" />
+      <member name="T:Amazon.Assurance.Model.StartAssessmentReportExportResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Start an assessment report export" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="StartAssessmentReportExport-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.TagResource(Amazon.Assurance.Model.TagResourceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.TagResource(Amazon.Assurance.Model.TagResourceRequest)" />
+      <member name="T:Amazon.Assurance.Model.TagResourceRequest" />
+      <member name="T:Amazon.Assurance.Model.TagResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Applies compliance-program and team tags to the governance environment so the payments team can track it alongside their other resources.
+        </para>
+        <code title="Tag a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="TagResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UntagResource(Amazon.Assurance.Model.UntagResourceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UntagResource(Amazon.Assurance.Model.UntagResourceRequest)" />
+      <member name="T:Amazon.Assurance.Model.UntagResourceRequest" />
+      <member name="T:Amazon.Assurance.Model.UntagResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Removes the team tag from the governance environment when ownership of the environment changes.
+        </para>
+        <code title="Remove a tag from a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UntagResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateComment(Amazon.Assurance.Model.UpdateCommentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateComment(Amazon.Assurance.Model.UpdateCommentRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateCommentRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateCommentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Revises an existing reviewer note on a control after the requested evidence is attached.
+        </para>
+        <code title="Update a comment on a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateComment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateControl(Amazon.Assurance.Model.UpdateControlRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateControl(Amazon.Assurance.Model.UpdateControlRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateControlRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateControlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Revises the description of a custom control in the payments team's draft framework, before it is published, to clarify what the payments-prod assessment will check for.
+        </para>
+        <code title="Update a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateControl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateControlGroup(Amazon.Assurance.Model.UpdateControlGroupRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateControlGroup(Amazon.Assurance.Model.UpdateControlGroupRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateControlGroupRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateControlGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Renames a control group in the payments team's draft custom framework, before it is published, so its title reflects the payments-prod scope.
+        </para>
+        <code title="Update a control group" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateControlGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateEnvironment(Amazon.Assurance.Model.UpdateEnvironmentRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateEnvironment(Amazon.Assurance.Model.UpdateEnvironmentRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateEnvironmentRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateEnvironmentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Updates the description of the payments team's governance environment.
+        </para>
+        <code title="Update a governance environment" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateEnvironment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateEvidence(Amazon.Assurance.Model.UpdateEvidenceRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateEvidence(Amazon.Assurance.Model.UpdateEvidenceRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateEvidenceRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateEvidenceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Links the user access review evidence to a PCI-DSS control in the payments-prod project.
+        </para>
+        <code title="Link evidence to a control" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateEvidence-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateFramework(Amazon.Assurance.Model.UpdateFrameworkRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateFramework(Amazon.Assurance.Model.UpdateFrameworkRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateFrameworkRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateFrameworkResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Updates the title and description of a custom PCI-DSS framework.
+        </para>
+        <code title="Update a custom framework" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateFramework-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdatePermissionSet(Amazon.Assurance.Model.UpdatePermissionSetRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdatePermissionSet(Amazon.Assurance.Model.UpdatePermissionSetRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdatePermissionSetRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdatePermissionSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Upgrades the payments auditor permission set from reviewing assessments to running them.
+        </para>
+        <code title="Update a permission set" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdatePermissionSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateProject(Amazon.Assurance.Model.UpdateProjectRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateProject(Amazon.Assurance.Model.UpdateProjectRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateProjectRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateProjectResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Broadens the payments-prod project's scope to also include the account's S3 buckets during the PCI-DSS assessment.
+        </para>
+        <code title="Update a project" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateProject-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Assurance.IAmazonAssurance.UpdateTask(Amazon.Assurance.Model.UpdateTaskRequest)" />
+      <member name="M:Amazon.Assurance.AmazonAssuranceClient.UpdateTask(Amazon.Assurance.Model.UpdateTaskRequest)" />
+      <member name="T:Amazon.Assurance.Model.UpdateTaskRequest" />
+      <member name="T:Amazon.Assurance.Model.UpdateTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Marks the task complete after the payments team replaces the shared database account with per-user IDs.
+        </para>
+        <code title="Mark a task complete" source=".\AWSSDKDocSamples\Assurance\Assurance.GeneratedSamples.cs" region="UpdateTask-1" />
+      </example>
+    </value>
+  </doc>
+</docs>

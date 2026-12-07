@@ -149,6 +149,29 @@ namespace Amazon.Backup.Model
         internal bool IsSetLifecycle() => this.Lifecycle != null;
 
         /// <summary>
+        /// Gets and sets the property LocalBackupConfiguration. 
+        /// <para>
+        /// Contains the backup settings for resources that you register with a backup appliance.
+        /// These settings apply only to registered resources, which always back up to the local
+        /// backup vault of their appliance. For other resources, Backup ignores this setting.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you don't specify this setting, local backups are copied to the target backup vault
+        /// of the rule and are retained in the local backup vault for the number of days in the
+        /// rule's <c>Lifecycle</c>. For snapshot backups, Backup also deletes a local backup
+        /// earlier if a newer backup of the same resource exists in the local backup vault and
+        /// the copy to the target backup vault has completed successfully.
+        /// </para>
+        /// </summary>
+        public LocalBackupConfiguration LocalBackupConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the LocalBackupConfiguration property is set.
+        /// </summary>
+        internal bool IsSetLocalBackupConfiguration() => this.LocalBackupConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property RecoveryPointTags. 
         /// <para>
         /// The tags to assign to the resources.

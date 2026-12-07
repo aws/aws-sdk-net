@@ -52,6 +52,13 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("authorizationData", targetDepth, ref reader))
+                {
+                    var unmarshaller = AuthorizationDataUnmarshaller.Instance;
+                    unmarshalledObject.AuthorizationData = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("createdAt", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;
@@ -119,6 +126,34 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = new JsonListUnmarshaller<Provenance, ProvenanceUnmarshaller>(ProvenanceUnmarshaller.Instance);
                     unmarshalledObject.Provenance = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quarantineReason", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.QuarantineReason = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quarantineStatus", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.QuarantineStatus = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quarantinedAt", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableDateTimeUnmarshaller.Instance;
+                    unmarshalledObject.QuarantinedAt = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quarantinedBy", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.QuarantinedBy = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

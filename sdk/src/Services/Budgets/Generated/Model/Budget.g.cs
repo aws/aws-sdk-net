@@ -99,6 +99,35 @@ namespace Amazon.Budgets.Model
         internal bool IsSetBudgetLimit() => this.BudgetLimit != null;
 
         /// <summary>
+        /// Gets and sets the property BudgetLimitDimensions. 
+        /// <para>
+        /// The dimension that the budget limit applies to. When you set a dimension, the <c>BudgetLimit</c>
+        /// applies to each value of that dimension separately instead of to the budget as a whole.
+        /// For example, with the <c>IDENTITY_CENTER_USER</c> key, each IAM Identity Center user
+        /// gets their own limit of <c>BudgetLimit</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you don't set <c>BudgetLimitDimensions</c>, the limit applies to the total spend
+        /// of the budget. You can specify at most one dimension. The dimension key must be the
+        /// same value as the budget's <c>SpendAttributions</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 1)]
+        public List<BudgetLimitDimension> BudgetLimitDimensions { get; set; } = AWSConfigs.InitializeCollections ? new List<BudgetLimitDimension>() : null;
+
+        /// <summary>
+        /// Checks to see if the BudgetLimitDimensions property is set.
+        /// </summary>
+        internal bool IsSetBudgetLimitDimensions() => this.BudgetLimitDimensions != null && (this.BudgetLimitDimensions.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property BudgetName. 
         /// <para>
         /// The name of a budget. The name must be unique within an account. The <c>:</c> and
@@ -331,6 +360,43 @@ namespace Amazon.Budgets.Model
         /// Checks to see if the PlannedBudgetLimits property is set.
         /// </summary>
         internal bool IsSetPlannedBudgetLimits() => this.PlannedBudgetLimits != null && (this.PlannedBudgetLimits.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property SpendAttributions. 
+        /// <para>
+        /// The kind of principal whose spend counts toward the budget. You can specify exactly
+        /// one value.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1)]
+        public List<string> SpendAttributions { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the SpendAttributions property is set.
+        /// </summary>
+        internal bool IsSetSpendAttributions() => this.SpendAttributions != null && (this.SpendAttributions.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property SpendSummary. 
+        /// <para>
+        /// A read-only summary of the budget's spend for the current period. <c>DescribeBudget</c>
+        /// and <c>DescribeBudgets</c> return this field for budgets that use the <c>PublicOnDemandCost</c>
+        /// or <c>EstimatedContractedCost</c> metric. You can't set it in <c>CreateBudget</c>
+        /// or <c>UpdateBudget</c>.
+        /// </para>
+        /// </summary>
+        public SpendSummary SpendSummary { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SpendSummary property is set.
+        /// </summary>
+        internal bool IsSetSpendSummary() => this.SpendSummary != null;
 
         /// <summary>
         /// Gets and sets the property TimePeriod. 

@@ -163,6 +163,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     unmarshalledObject.ShadowProductionVariants = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("TracingConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = TracingConfigUnmarshaller.Instance;
+                    unmarshalledObject.TracingConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
 
             return unmarshalledObject;

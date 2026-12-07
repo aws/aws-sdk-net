@@ -6573,6 +6573,52 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type FailoverReadiness.
+    /// </summary>
+    public class FailoverReadiness : ConstantClass
+    {
+        /// <summary>
+        /// Constant InsufficientData for FailoverReadiness
+        /// </summary>
+        public static readonly FailoverReadiness InsufficientData = new FailoverReadiness("insufficient-data");
+
+        /// <summary>
+        /// Constant NotReady for FailoverReadiness
+        /// </summary>
+        public static readonly FailoverReadiness NotReady = new FailoverReadiness("not-ready");
+
+        /// <summary>
+        /// Constant Ready for FailoverReadiness
+        /// </summary>
+        public static readonly FailoverReadiness Ready = new FailoverReadiness("ready");
+
+        /// <summary>
+        /// Constructs a custom FailoverReadiness for a value not among the defined constants.
+        /// </summary>
+        public FailoverReadiness(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FailoverReadiness FindValue(string value)
+        {
+            return FindValue<FailoverReadiness>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FailoverReadiness(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type FastLaunchResourceType.
     /// </summary>
     public class FastLaunchResourceType : ConstantClass
@@ -6887,6 +6933,93 @@ namespace Amazon.EC2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator FindingsFound(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type FirewallMode.
+    /// </summary>
+    public class FirewallMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant Enforce for FirewallMode
+        /// </summary>
+        public static readonly FirewallMode Enforce = new FirewallMode("enforce");
+
+        /// <summary>
+        /// Constant Monitor for FirewallMode
+        /// </summary>
+        public static readonly FirewallMode Monitor = new FirewallMode("monitor");
+
+        /// <summary>
+        /// Constructs a custom FirewallMode for a value not among the defined constants.
+        /// </summary>
+        public FirewallMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FirewallMode FindValue(string value)
+        {
+            return FindValue<FirewallMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FirewallMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type FirewallOnboardingStatus.
+    /// </summary>
+    public class FirewallOnboardingStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for FirewallOnboardingStatus
+        /// </summary>
+        public static readonly FirewallOnboardingStatus Active = new FirewallOnboardingStatus("active");
+
+        /// <summary>
+        /// Constant Disabling for FirewallOnboardingStatus
+        /// </summary>
+        public static readonly FirewallOnboardingStatus Disabling = new FirewallOnboardingStatus("disabling");
+
+        /// <summary>
+        /// Constant Pending for FirewallOnboardingStatus
+        /// </summary>
+        public static readonly FirewallOnboardingStatus Pending = new FirewallOnboardingStatus("pending");
+
+        /// <summary>
+        /// Constructs a custom FirewallOnboardingStatus for a value not among the defined constants.
+        /// </summary>
+        public FirewallOnboardingStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FirewallOnboardingStatus FindValue(string value)
+        {
+            return FindValue<FirewallOnboardingStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FirewallOnboardingStatus(string value)
         {
             return FindValue(value);
         }
@@ -18331,6 +18464,16 @@ namespace Amazon.EC2
         public static readonly IpamPolicyResourceType Eip = new IpamPolicyResourceType("eip");
 
         /// <summary>
+        /// Constant IgwFirewall for IpamPolicyResourceType
+        /// </summary>
+        public static readonly IpamPolicyResourceType IgwFirewall = new IpamPolicyResourceType("igw-firewall");
+
+        /// <summary>
+        /// Constant LambdaNetworkConnector for IpamPolicyResourceType
+        /// </summary>
+        public static readonly IpamPolicyResourceType LambdaNetworkConnector = new IpamPolicyResourceType("lambda-network-connector");
+
+        /// <summary>
         /// Constant Rds for IpamPolicyResourceType
         /// </summary>
         public static readonly IpamPolicyResourceType Rds = new IpamPolicyResourceType("rds");
@@ -18493,6 +18636,11 @@ namespace Amazon.EC2
         public static readonly IpamPoolAllocationResourceType Subnet = new IpamPoolAllocationResourceType("subnet");
 
         /// <summary>
+        /// Constant VirtualEdgeNetworkGatewayAllowedAdvertisement for IpamPoolAllocationResourceType
+        /// </summary>
+        public static readonly IpamPoolAllocationResourceType VirtualEdgeNetworkGatewayAllowedAdvertisement = new IpamPoolAllocationResourceType("virtual-edge-network-gateway-allowed-advertisement");
+
+        /// <summary>
         /// Constant Vpc for IpamPoolAllocationResourceType
         /// </summary>
         public static readonly IpamPoolAllocationResourceType Vpc = new IpamPoolAllocationResourceType("vpc");
@@ -18537,6 +18685,11 @@ namespace Amazon.EC2
         /// Constant GlobalServices for IpamPoolAwsService
         /// </summary>
         public static readonly IpamPoolAwsService GlobalServices = new IpamPoolAwsService("global-services");
+
+        /// <summary>
+        /// Constant VirtualEdgeNetwork for IpamPoolAwsService
+        /// </summary>
+        public static readonly IpamPoolAwsService VirtualEdgeNetwork = new IpamPoolAwsService("virtual-edge-network");
 
         /// <summary>
         /// Constructs a custom IpamPoolAwsService for a value not among the defined constants.
@@ -19721,6 +19874,11 @@ namespace Amazon.EC2
         /// Constant DeleteInProgress for IpamRoutingPolicyRegistrationState
         /// </summary>
         public static readonly IpamRoutingPolicyRegistrationState DeleteInProgress = new IpamRoutingPolicyRegistrationState("delete-in-progress");
+
+        /// <summary>
+        /// Constant DisableComplete for IpamRoutingPolicyRegistrationState
+        /// </summary>
+        public static readonly IpamRoutingPolicyRegistrationState DisableComplete = new IpamRoutingPolicyRegistrationState("disable-complete");
 
         /// <summary>
         /// Constant PendingActivate for IpamRoutingPolicyRegistrationState
@@ -22093,6 +22251,42 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type MultiAzConfigurationType.
+    /// </summary>
+    public class MultiAzConfigurationType : ConstantClass
+    {
+        /// <summary>
+        /// Constant MultiAz1 for MultiAzConfigurationType
+        /// </summary>
+        public static readonly MultiAzConfigurationType MultiAz1 = new MultiAzConfigurationType("multi-az-1");
+
+        /// <summary>
+        /// Constructs a custom MultiAzConfigurationType for a value not among the defined constants.
+        /// </summary>
+        public MultiAzConfigurationType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MultiAzConfigurationType FindValue(string value)
+        {
+            return FindValue<MultiAzConfigurationType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MultiAzConfigurationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type MulticastSupportValue.
     /// </summary>
     public class MulticastSupportValue : ConstantClass
@@ -22562,6 +22756,62 @@ namespace Amazon.EC2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator NetworkCardInterfaceType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type NetworkFirewallConnectivityType.
+    /// </summary>
+    public class NetworkFirewallConnectivityType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AzUnsupported for NetworkFirewallConnectivityType
+        /// </summary>
+        public static readonly NetworkFirewallConnectivityType AzUnsupported = new NetworkFirewallConnectivityType("az-unsupported");
+
+        /// <summary>
+        /// Constant Bidirectional for NetworkFirewallConnectivityType
+        /// </summary>
+        public static readonly NetworkFirewallConnectivityType Bidirectional = new NetworkFirewallConnectivityType("bidirectional");
+
+        /// <summary>
+        /// Constant Exclude for NetworkFirewallConnectivityType
+        /// </summary>
+        public static readonly NetworkFirewallConnectivityType Exclude = new NetworkFirewallConnectivityType("exclude");
+
+        /// <summary>
+        /// Constant Flexible for NetworkFirewallConnectivityType
+        /// </summary>
+        public static readonly NetworkFirewallConnectivityType Flexible = new NetworkFirewallConnectivityType("flexible");
+
+        /// <summary>
+        /// Constant OutboundOnly for NetworkFirewallConnectivityType
+        /// </summary>
+        public static readonly NetworkFirewallConnectivityType OutboundOnly = new NetworkFirewallConnectivityType("outbound-only");
+
+        /// <summary>
+        /// Constructs a custom NetworkFirewallConnectivityType for a value not among the defined constants.
+        /// </summary>
+        public NetworkFirewallConnectivityType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NetworkFirewallConnectivityType FindValue(string value)
+        {
+            return FindValue<NetworkFirewallConnectivityType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NetworkFirewallConnectivityType(string value)
         {
             return FindValue(value);
         }
@@ -24380,6 +24630,57 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type ReplicationDataState.
+    /// </summary>
+    public class ReplicationDataState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CatchingUp for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState CatchingUp = new ReplicationDataState("catching-up");
+
+        /// <summary>
+        /// Constant InSync for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState InSync = new ReplicationDataState("in-sync");
+
+        /// <summary>
+        /// Constant InsufficientData for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState InsufficientData = new ReplicationDataState("insufficient-data");
+
+        /// <summary>
+        /// Constant OutOfSync for ReplicationDataState
+        /// </summary>
+        public static readonly ReplicationDataState OutOfSync = new ReplicationDataState("out-of-sync");
+
+        /// <summary>
+        /// Constructs a custom ReplicationDataState for a value not among the defined constants.
+        /// </summary>
+        public ReplicationDataState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ReplicationDataState FindValue(string value)
+        {
+            return FindValue<ReplicationDataState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ReplicationDataState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ReportInstanceReasonCodes.
     /// </summary>
     public class ReportInstanceReasonCodes : ConstantClass
@@ -25286,6 +25587,16 @@ namespace Amazon.EC2
         public static readonly ResourceType SecondaryNetwork = new ResourceType("secondary-network");
 
         /// <summary>
+        /// Constant SecondaryNetworkAcl for ResourceType
+        /// </summary>
+        public static readonly ResourceType SecondaryNetworkAcl = new ResourceType("secondary-network-acl");
+
+        /// <summary>
+        /// Constant SecondaryNetworkAclAssociation for ResourceType
+        /// </summary>
+        public static readonly ResourceType SecondaryNetworkAclAssociation = new ResourceType("secondary-network-acl-association");
+
+        /// <summary>
         /// Constant SecondarySubnet for ResourceType
         /// </summary>
         public static readonly ResourceType SecondarySubnet = new ResourceType("secondary-subnet");
@@ -25419,6 +25730,26 @@ namespace Amazon.EC2
         /// Constant VerifiedAccessTrustProvider for ResourceType
         /// </summary>
         public static readonly ResourceType VerifiedAccessTrustProvider = new ResourceType("verified-access-trust-provider");
+
+        /// <summary>
+        /// Constant VirtualEdgeNetworkGateway for ResourceType
+        /// </summary>
+        public static readonly ResourceType VirtualEdgeNetworkGateway = new ResourceType("virtual-edge-network-gateway");
+
+        /// <summary>
+        /// Constant VirtualEdgeNetworkGatewayRouteTable for ResourceType
+        /// </summary>
+        public static readonly ResourceType VirtualEdgeNetworkGatewayRouteTable = new ResourceType("virtual-edge-network-gateway-route-table");
+
+        /// <summary>
+        /// Constant VirtualEdgeNetworkGatewayRouteTableAssociation for ResourceType
+        /// </summary>
+        public static readonly ResourceType VirtualEdgeNetworkGatewayRouteTableAssociation = new ResourceType("virtual-edge-network-gateway-route-table-association");
+
+        /// <summary>
+        /// Constant VirtualEdgeNetworkRouteServerPeer for ResourceType
+        /// </summary>
+        public static readonly ResourceType VirtualEdgeNetworkRouteServerPeer = new ResourceType("virtual-edge-network-route-server-peer");
 
         /// <summary>
         /// Constant Volume for ResourceType
@@ -26559,6 +26890,317 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type SecondaryInterfaceVlanMode.
+    /// </summary>
+    public class SecondaryInterfaceVlanMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant Access for SecondaryInterfaceVlanMode
+        /// </summary>
+        public static readonly SecondaryInterfaceVlanMode Access = new SecondaryInterfaceVlanMode("access");
+
+        /// <summary>
+        /// Constructs a custom SecondaryInterfaceVlanMode for a value not among the defined constants.
+        /// </summary>
+        public SecondaryInterfaceVlanMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryInterfaceVlanMode FindValue(string value)
+        {
+            return FindValue<SecondaryInterfaceVlanMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryInterfaceVlanMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecondaryNetworkAclAddressType.
+    /// </summary>
+    public class SecondaryNetworkAclAddressType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Ipv4 for SecondaryNetworkAclAddressType
+        /// </summary>
+        public static readonly SecondaryNetworkAclAddressType Ipv4 = new SecondaryNetworkAclAddressType("ipv4");
+
+        /// <summary>
+        /// Constant Ipv6 for SecondaryNetworkAclAddressType
+        /// </summary>
+        public static readonly SecondaryNetworkAclAddressType Ipv6 = new SecondaryNetworkAclAddressType("ipv6");
+
+        /// <summary>
+        /// Constructs a custom SecondaryNetworkAclAddressType for a value not among the defined constants.
+        /// </summary>
+        public SecondaryNetworkAclAddressType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryNetworkAclAddressType FindValue(string value)
+        {
+            return FindValue<SecondaryNetworkAclAddressType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryNetworkAclAddressType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecondaryNetworkAclAssociationState.
+    /// </summary>
+    public class SecondaryNetworkAclAssociationState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState CreateComplete = new SecondaryNetworkAclAssociationState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState CreateFailed = new SecondaryNetworkAclAssociationState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState CreateInProgress = new SecondaryNetworkAclAssociationState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState DeleteComplete = new SecondaryNetworkAclAssociationState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState DeleteFailed = new SecondaryNetworkAclAssociationState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState DeleteInProgress = new SecondaryNetworkAclAssociationState("delete-in-progress");
+
+        /// <summary>
+        /// Constant UpdateComplete for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState UpdateComplete = new SecondaryNetworkAclAssociationState("update-complete");
+
+        /// <summary>
+        /// Constant UpdateFailed for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState UpdateFailed = new SecondaryNetworkAclAssociationState("update-failed");
+
+        /// <summary>
+        /// Constant UpdateInProgress for SecondaryNetworkAclAssociationState
+        /// </summary>
+        public static readonly SecondaryNetworkAclAssociationState UpdateInProgress = new SecondaryNetworkAclAssociationState("update-in-progress");
+
+        /// <summary>
+        /// Constructs a custom SecondaryNetworkAclAssociationState for a value not among the defined constants.
+        /// </summary>
+        public SecondaryNetworkAclAssociationState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryNetworkAclAssociationState FindValue(string value)
+        {
+            return FindValue<SecondaryNetworkAclAssociationState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryNetworkAclAssociationState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecondaryNetworkAclEntryAction.
+    /// </summary>
+    public class SecondaryNetworkAclEntryAction : ConstantClass
+    {
+        /// <summary>
+        /// Constant Allow for SecondaryNetworkAclEntryAction
+        /// </summary>
+        public static readonly SecondaryNetworkAclEntryAction Allow = new SecondaryNetworkAclEntryAction("allow");
+
+        /// <summary>
+        /// Constant Deny for SecondaryNetworkAclEntryAction
+        /// </summary>
+        public static readonly SecondaryNetworkAclEntryAction Deny = new SecondaryNetworkAclEntryAction("deny");
+
+        /// <summary>
+        /// Constructs a custom SecondaryNetworkAclEntryAction for a value not among the defined constants.
+        /// </summary>
+        public SecondaryNetworkAclEntryAction(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryNetworkAclEntryAction FindValue(string value)
+        {
+            return FindValue<SecondaryNetworkAclEntryAction>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryNetworkAclEntryAction(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecondaryNetworkAclEntryDirection.
+    /// </summary>
+    public class SecondaryNetworkAclEntryDirection : ConstantClass
+    {
+        /// <summary>
+        /// Constant Egress for SecondaryNetworkAclEntryDirection
+        /// </summary>
+        public static readonly SecondaryNetworkAclEntryDirection Egress = new SecondaryNetworkAclEntryDirection("egress");
+
+        /// <summary>
+        /// Constant Ingress for SecondaryNetworkAclEntryDirection
+        /// </summary>
+        public static readonly SecondaryNetworkAclEntryDirection Ingress = new SecondaryNetworkAclEntryDirection("ingress");
+
+        /// <summary>
+        /// Constructs a custom SecondaryNetworkAclEntryDirection for a value not among the defined constants.
+        /// </summary>
+        public SecondaryNetworkAclEntryDirection(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryNetworkAclEntryDirection FindValue(string value)
+        {
+            return FindValue<SecondaryNetworkAclEntryDirection>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryNetworkAclEntryDirection(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecondaryNetworkAclState.
+    /// </summary>
+    public class SecondaryNetworkAclState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState CreateComplete = new SecondaryNetworkAclState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState CreateFailed = new SecondaryNetworkAclState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState CreateInProgress = new SecondaryNetworkAclState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState DeleteComplete = new SecondaryNetworkAclState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState DeleteFailed = new SecondaryNetworkAclState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState DeleteInProgress = new SecondaryNetworkAclState("delete-in-progress");
+
+        /// <summary>
+        /// Constant UpdateComplete for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState UpdateComplete = new SecondaryNetworkAclState("update-complete");
+
+        /// <summary>
+        /// Constant UpdateFailed for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState UpdateFailed = new SecondaryNetworkAclState("update-failed");
+
+        /// <summary>
+        /// Constant UpdateInProgress for SecondaryNetworkAclState
+        /// </summary>
+        public static readonly SecondaryNetworkAclState UpdateInProgress = new SecondaryNetworkAclState("update-in-progress");
+
+        /// <summary>
+        /// Constructs a custom SecondaryNetworkAclState for a value not among the defined constants.
+        /// </summary>
+        public SecondaryNetworkAclState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryNetworkAclState FindValue(string value)
+        {
+            return FindValue<SecondaryNetworkAclState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryNetworkAclState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SecondaryNetworkCidrBlockAssociationState.
     /// </summary>
     public class SecondaryNetworkCidrBlockAssociationState : ConstantClass
@@ -26691,6 +27333,11 @@ namespace Amazon.EC2
         public static readonly SecondaryNetworkType Rdma = new SecondaryNetworkType("rdma");
 
         /// <summary>
+        /// Constant VirtualEdge for SecondaryNetworkType
+        /// </summary>
+        public static readonly SecondaryNetworkType VirtualEdge = new SecondaryNetworkType("virtual-edge");
+
+        /// <summary>
         /// Constructs a custom SecondaryNetworkType for a value not among the defined constants.
         /// </summary>
         public SecondaryNetworkType(string value) : base(value) { }
@@ -26711,6 +27358,42 @@ namespace Amazon.EC2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SecondaryNetworkType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecondaryNetworkVlanMode.
+    /// </summary>
+    public class SecondaryNetworkVlanMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant Access for SecondaryNetworkVlanMode
+        /// </summary>
+        public static readonly SecondaryNetworkVlanMode Access = new SecondaryNetworkVlanMode("access");
+
+        /// <summary>
+        /// Constructs a custom SecondaryNetworkVlanMode for a value not among the defined constants.
+        /// </summary>
+        public SecondaryNetworkVlanMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecondaryNetworkVlanMode FindValue(string value)
+        {
+            return FindValue<SecondaryNetworkVlanMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecondaryNetworkVlanMode(string value)
         {
             return FindValue(value);
         }
@@ -27082,6 +27765,16 @@ namespace Amazon.EC2
         /// Constant Alb for ServiceManaged
         /// </summary>
         public static readonly ServiceManaged Alb = new ServiceManaged("alb");
+
+        /// <summary>
+        /// Constant IgwFirewall for ServiceManaged
+        /// </summary>
+        public static readonly ServiceManaged IgwFirewall = new ServiceManaged("igw-firewall");
+
+        /// <summary>
+        /// Constant LambdaNetworkConnector for ServiceManaged
+        /// </summary>
+        public static readonly ServiceManaged LambdaNetworkConnector = new ServiceManaged("lambda-network-connector");
 
         /// <summary>
         /// Constant Nlb for ServiceManaged
@@ -29500,6 +30193,11 @@ namespace Amazon.EC2
         public static readonly TransitGatewayAttachmentResourceType Peering = new TransitGatewayAttachmentResourceType("peering");
 
         /// <summary>
+        /// Constant SseConnect for TransitGatewayAttachmentResourceType
+        /// </summary>
+        public static readonly TransitGatewayAttachmentResourceType SseConnect = new TransitGatewayAttachmentResourceType("sse-connect");
+
+        /// <summary>
         /// Constant TgwPeering for TransitGatewayAttachmentResourceType
         /// </summary>
         public static readonly TransitGatewayAttachmentResourceType TgwPeering = new TransitGatewayAttachmentResourceType("tgw-peering");
@@ -30693,6 +31391,88 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type TrimOnAttach.
+    /// </summary>
+    public class TrimOnAttach : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for TrimOnAttach
+        /// </summary>
+        public static readonly TrimOnAttach Disabled = new TrimOnAttach("disabled");
+
+        /// <summary>
+        /// Constant Enabled for TrimOnAttach
+        /// </summary>
+        public static readonly TrimOnAttach Enabled = new TrimOnAttach("enabled");
+
+        /// <summary>
+        /// Constructs a custom TrimOnAttach for a value not among the defined constants.
+        /// </summary>
+        public TrimOnAttach(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TrimOnAttach FindValue(string value)
+        {
+            return FindValue<TrimOnAttach>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TrimOnAttach(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TrimState.
+    /// </summary>
+    public class TrimState : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for TrimState
+        /// </summary>
+        public static readonly TrimState Disabled = new TrimState("disabled");
+
+        /// <summary>
+        /// Constant Enabled for TrimState
+        /// </summary>
+        public static readonly TrimState Enabled = new TrimState("enabled");
+
+        /// <summary>
+        /// Constructs a custom TrimState for a value not among the defined constants.
+        /// </summary>
+        public TrimState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TrimState FindValue(string value)
+        {
+            return FindValue<TrimState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TrimState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TrustProviderType.
     /// </summary>
     public class TrustProviderType : ConstantClass
@@ -30803,6 +31583,11 @@ namespace Amazon.EC2
         /// Constant T8i for UnlimitedSupportedInstanceFamily
         /// </summary>
         public static readonly UnlimitedSupportedInstanceFamily T8i = new UnlimitedSupportedInstanceFamily("t8i");
+
+        /// <summary>
+        /// Constant T9g for UnlimitedSupportedInstanceFamily
+        /// </summary>
+        public static readonly UnlimitedSupportedInstanceFamily T9g = new UnlimitedSupportedInstanceFamily("t9g");
 
         /// <summary>
         /// Constructs a custom UnlimitedSupportedInstanceFamily for a value not among the defined constants.
@@ -31240,6 +32025,913 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayAllowedAdvertisementState.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayAllowedAdvertisementState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementState CreateComplete = new VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementState CreateFailed = new VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementState CreateInProgress = new VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementState DeleteComplete = new VirtualEdgeNetworkGatewayAllowedAdvertisementState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementState DeleteFailed = new VirtualEdgeNetworkGatewayAllowedAdvertisementState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementState DeleteInProgress = new VirtualEdgeNetworkGatewayAllowedAdvertisementState("delete-in-progress");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayAllowedAdvertisementState for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayAllowedAdvertisementState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayAllowedAdvertisementState FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayAllowedAdvertisementState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayAllowedAdvertisementState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayAllowedAdvertisementType.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayAllowedAdvertisementType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AwsGlobalNetwork for VirtualEdgeNetworkGatewayAllowedAdvertisementType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementType AwsGlobalNetwork = new VirtualEdgeNetworkGatewayAllowedAdvertisementType("aws-global-network");
+
+        /// <summary>
+        /// Constant Internet for VirtualEdgeNetworkGatewayAllowedAdvertisementType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayAllowedAdvertisementType Internet = new VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayAllowedAdvertisementType for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayAllowedAdvertisementType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayAllowedAdvertisementType FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayAllowedAdvertisementType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayAllowedAdvertisementType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteAnnouncementTarget.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteAnnouncementTarget : ConstantClass
+    {
+        /// <summary>
+        /// Constant AwsGlobalNetwork for VirtualEdgeNetworkGatewayRouteAnnouncementTarget
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteAnnouncementTarget AwsGlobalNetwork = new VirtualEdgeNetworkGatewayRouteAnnouncementTarget("aws-global-network");
+
+        /// <summary>
+        /// Constant Internet for VirtualEdgeNetworkGatewayRouteAnnouncementTarget
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteAnnouncementTarget Internet = new VirtualEdgeNetworkGatewayRouteAnnouncementTarget("internet");
+
+        /// <summary>
+        /// Constant Local for VirtualEdgeNetworkGatewayRouteAnnouncementTarget
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteAnnouncementTarget Local = new VirtualEdgeNetworkGatewayRouteAnnouncementTarget("local");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteAnnouncementTarget for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteAnnouncementTarget(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteAnnouncementTarget FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteAnnouncementTarget>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteAnnouncementTarget(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteBorderScope.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteBorderScope : ConstantClass
+    {
+        /// <summary>
+        /// Constant Continental for VirtualEdgeNetworkGatewayRouteBorderScope
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteBorderScope Continental = new VirtualEdgeNetworkGatewayRouteBorderScope("continental");
+
+        /// <summary>
+        /// Constant Global for VirtualEdgeNetworkGatewayRouteBorderScope
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteBorderScope Global = new VirtualEdgeNetworkGatewayRouteBorderScope("global");
+
+        /// <summary>
+        /// Constant Region for VirtualEdgeNetworkGatewayRouteBorderScope
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteBorderScope Region = new VirtualEdgeNetworkGatewayRouteBorderScope("region");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteBorderScope for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteBorderScope(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteBorderScope FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteBorderScope>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteBorderScope(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteFilteredReason.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteFilteredReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant AnotherRoutePreferred for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason AnotherRoutePreferred = new VirtualEdgeNetworkGatewayRouteFilteredReason("another-route-preferred");
+
+        /// <summary>
+        /// Constant BogonOrMartian for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason BogonOrMartian = new VirtualEdgeNetworkGatewayRouteFilteredReason("bogon-or-martian");
+
+        /// <summary>
+        /// Constant Dampened for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason Dampened = new VirtualEdgeNetworkGatewayRouteFilteredReason("dampened");
+
+        /// <summary>
+        /// Constant InternalError for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason InternalError = new VirtualEdgeNetworkGatewayRouteFilteredReason("internal-error");
+
+        /// <summary>
+        /// Constant InvalidPrependValue for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason InvalidPrependValue = new VirtualEdgeNetworkGatewayRouteFilteredReason("invalid-prepend-value");
+
+        /// <summary>
+        /// Constant InvalidScopeCommunityValue for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason InvalidScopeCommunityValue = new VirtualEdgeNetworkGatewayRouteFilteredReason("invalid-scope-community-value");
+
+        /// <summary>
+        /// Constant PrefixLengthExceeded for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason PrefixLengthExceeded = new VirtualEdgeNetworkGatewayRouteFilteredReason("prefix-length-exceeded");
+
+        /// <summary>
+        /// Constant PrefixLimitExceeded for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason PrefixLimitExceeded = new VirtualEdgeNetworkGatewayRouteFilteredReason("prefix-limit-exceeded");
+
+        /// <summary>
+        /// Constant PrefixNotAllowed for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason PrefixNotAllowed = new VirtualEdgeNetworkGatewayRouteFilteredReason("prefix-not-allowed");
+
+        /// <summary>
+        /// Constant PrivatePrefixRequiresCommunity for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason PrivatePrefixRequiresCommunity = new VirtualEdgeNetworkGatewayRouteFilteredReason("private-prefix-requires-community");
+
+        /// <summary>
+        /// Constant RoutePropagationDisabled for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason RoutePropagationDisabled = new VirtualEdgeNetworkGatewayRouteFilteredReason("route-propagation-disabled");
+
+        /// <summary>
+        /// Constant TransitViolation for VirtualEdgeNetworkGatewayRouteFilteredReason
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteFilteredReason TransitViolation = new VirtualEdgeNetworkGatewayRouteFilteredReason("transit-violation");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteFilteredReason for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteFilteredReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteFilteredReason FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteFilteredReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteFilteredReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteInternetScope.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteInternetScope : ConstantClass
+    {
+        /// <summary>
+        /// Constant City for VirtualEdgeNetworkGatewayRouteInternetScope
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteInternetScope City = new VirtualEdgeNetworkGatewayRouteInternetScope("city");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteInternetScope for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteInternetScope(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteInternetScope FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteInternetScope>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteInternetScope(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteOrigin.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteOrigin : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateVirtualEdgeNetworkGatewayRoute for VirtualEdgeNetworkGatewayRouteOrigin
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteOrigin CreateVirtualEdgeNetworkGatewayRoute = new VirtualEdgeNetworkGatewayRouteOrigin("create-virtual-edge-network-gateway-route");
+
+        /// <summary>
+        /// Constant RouteServerPeerEndpoint1 for VirtualEdgeNetworkGatewayRouteOrigin
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteOrigin RouteServerPeerEndpoint1 = new VirtualEdgeNetworkGatewayRouteOrigin("route-server-peer-endpoint-1");
+
+        /// <summary>
+        /// Constant RouteServerPeerEndpoint2 for VirtualEdgeNetworkGatewayRouteOrigin
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteOrigin RouteServerPeerEndpoint2 = new VirtualEdgeNetworkGatewayRouteOrigin("route-server-peer-endpoint-2");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteOrigin for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteOrigin(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteOrigin FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteOrigin>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteOrigin(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteReachabilityScope.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteReachabilityScope : ConstantClass
+    {
+        /// <summary>
+        /// Constant AwsGlobalNetwork for VirtualEdgeNetworkGatewayRouteReachabilityScope
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteReachabilityScope AwsGlobalNetwork = new VirtualEdgeNetworkGatewayRouteReachabilityScope("aws-global-network");
+
+        /// <summary>
+        /// Constant Internet for VirtualEdgeNetworkGatewayRouteReachabilityScope
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteReachabilityScope Internet = new VirtualEdgeNetworkGatewayRouteReachabilityScope("internet");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteReachabilityScope for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteReachabilityScope(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteReachabilityScope FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteReachabilityScope>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteReachabilityScope(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteStatus.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for VirtualEdgeNetworkGatewayRouteStatus
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteStatus Active = new VirtualEdgeNetworkGatewayRouteStatus("active");
+
+        /// <summary>
+        /// Constant Mismatch for VirtualEdgeNetworkGatewayRouteStatus
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteStatus Mismatch = new VirtualEdgeNetworkGatewayRouteStatus("mismatch");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteStatus for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteStatus FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteTableAddressType.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteTableAddressType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Ipv4 for VirtualEdgeNetworkGatewayRouteTableAddressType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAddressType Ipv4 = new VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4");
+
+        /// <summary>
+        /// Constant Ipv6 for VirtualEdgeNetworkGatewayRouteTableAddressType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAddressType Ipv6 = new VirtualEdgeNetworkGatewayRouteTableAddressType("ipv6");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteTableAddressType for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteTableAddressType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteTableAddressType FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteTableAddressType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteTableAddressType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteTableAssociationState.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteTableAssociationState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState CreateComplete = new VirtualEdgeNetworkGatewayRouteTableAssociationState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState CreateFailed = new VirtualEdgeNetworkGatewayRouteTableAssociationState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState CreateInProgress = new VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState DeleteComplete = new VirtualEdgeNetworkGatewayRouteTableAssociationState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState DeleteFailed = new VirtualEdgeNetworkGatewayRouteTableAssociationState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState DeleteInProgress = new VirtualEdgeNetworkGatewayRouteTableAssociationState("delete-in-progress");
+
+        /// <summary>
+        /// Constant UpdateComplete for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState UpdateComplete = new VirtualEdgeNetworkGatewayRouteTableAssociationState("update-complete");
+
+        /// <summary>
+        /// Constant UpdateFailed for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState UpdateFailed = new VirtualEdgeNetworkGatewayRouteTableAssociationState("update-failed");
+
+        /// <summary>
+        /// Constant UpdateInProgress for VirtualEdgeNetworkGatewayRouteTableAssociationState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableAssociationState UpdateInProgress = new VirtualEdgeNetworkGatewayRouteTableAssociationState("update-in-progress");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteTableAssociationState for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteTableAssociationState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteTableAssociationState FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteTableAssociationState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteTableAssociationState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteTableState.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteTableState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState CreateComplete = new VirtualEdgeNetworkGatewayRouteTableState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState CreateFailed = new VirtualEdgeNetworkGatewayRouteTableState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState CreateInProgress = new VirtualEdgeNetworkGatewayRouteTableState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState DeleteComplete = new VirtualEdgeNetworkGatewayRouteTableState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState DeleteFailed = new VirtualEdgeNetworkGatewayRouteTableState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState DeleteInProgress = new VirtualEdgeNetworkGatewayRouteTableState("delete-in-progress");
+
+        /// <summary>
+        /// Constant UpdateComplete for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState UpdateComplete = new VirtualEdgeNetworkGatewayRouteTableState("update-complete");
+
+        /// <summary>
+        /// Constant UpdateFailed for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState UpdateFailed = new VirtualEdgeNetworkGatewayRouteTableState("update-failed");
+
+        /// <summary>
+        /// Constant UpdateInProgress for VirtualEdgeNetworkGatewayRouteTableState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTableState UpdateInProgress = new VirtualEdgeNetworkGatewayRouteTableState("update-in-progress");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteTableState for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteTableState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteTableState FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteTableState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteTableState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayRouteTargetType.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayRouteTargetType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Blackhole for VirtualEdgeNetworkGatewayRouteTargetType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTargetType Blackhole = new VirtualEdgeNetworkGatewayRouteTargetType("blackhole");
+
+        /// <summary>
+        /// Constant Internet for VirtualEdgeNetworkGatewayRouteTargetType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTargetType Internet = new VirtualEdgeNetworkGatewayRouteTargetType("internet");
+
+        /// <summary>
+        /// Constant Subnet for VirtualEdgeNetworkGatewayRouteTargetType
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayRouteTargetType Subnet = new VirtualEdgeNetworkGatewayRouteTargetType("subnet");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayRouteTargetType for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayRouteTargetType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayRouteTargetType FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayRouteTargetType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayRouteTargetType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkGatewayState.
+    /// </summary>
+    public class VirtualEdgeNetworkGatewayState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState CreateComplete = new VirtualEdgeNetworkGatewayState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState CreateFailed = new VirtualEdgeNetworkGatewayState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState CreateInProgress = new VirtualEdgeNetworkGatewayState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState DeleteComplete = new VirtualEdgeNetworkGatewayState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState DeleteFailed = new VirtualEdgeNetworkGatewayState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState DeleteInProgress = new VirtualEdgeNetworkGatewayState("delete-in-progress");
+
+        /// <summary>
+        /// Constant UpdateComplete for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState UpdateComplete = new VirtualEdgeNetworkGatewayState("update-complete");
+
+        /// <summary>
+        /// Constant UpdateFailed for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState UpdateFailed = new VirtualEdgeNetworkGatewayState("update-failed");
+
+        /// <summary>
+        /// Constant UpdateInProgress for VirtualEdgeNetworkGatewayState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkGatewayState UpdateInProgress = new VirtualEdgeNetworkGatewayState("update-in-progress");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkGatewayState for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkGatewayState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkGatewayState FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkGatewayState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkGatewayState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkRouteServerPeerEndpoint.
+    /// </summary>
+    public class VirtualEdgeNetworkRouteServerPeerEndpoint : ConstantClass
+    {
+        /// <summary>
+        /// Constant Endpoint1 for VirtualEdgeNetworkRouteServerPeerEndpoint
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerEndpoint Endpoint1 = new VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1");
+
+        /// <summary>
+        /// Constant Endpoint2 for VirtualEdgeNetworkRouteServerPeerEndpoint
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerEndpoint Endpoint2 = new VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-2");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkRouteServerPeerEndpoint for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkRouteServerPeerEndpoint(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkRouteServerPeerEndpoint FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkRouteServerPeerEndpoint>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkRouteServerPeerEndpoint(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkRouteServerPeerLivenessDetection.
+    /// </summary>
+    public class VirtualEdgeNetworkRouteServerPeerLivenessDetection : ConstantClass
+    {
+        /// <summary>
+        /// Constant Bfd for VirtualEdgeNetworkRouteServerPeerLivenessDetection
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerLivenessDetection Bfd = new VirtualEdgeNetworkRouteServerPeerLivenessDetection("bfd");
+
+        /// <summary>
+        /// Constant BgpKeepalive for VirtualEdgeNetworkRouteServerPeerLivenessDetection
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerLivenessDetection BgpKeepalive = new VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkRouteServerPeerLivenessDetection for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkRouteServerPeerLivenessDetection(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkRouteServerPeerLivenessDetection FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkRouteServerPeerLivenessDetection>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkRouteServerPeerLivenessDetection(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VirtualEdgeNetworkRouteServerPeerState.
+    /// </summary>
+    public class VirtualEdgeNetworkRouteServerPeerState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CreateComplete for VirtualEdgeNetworkRouteServerPeerState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerState CreateComplete = new VirtualEdgeNetworkRouteServerPeerState("create-complete");
+
+        /// <summary>
+        /// Constant CreateFailed for VirtualEdgeNetworkRouteServerPeerState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerState CreateFailed = new VirtualEdgeNetworkRouteServerPeerState("create-failed");
+
+        /// <summary>
+        /// Constant CreateInProgress for VirtualEdgeNetworkRouteServerPeerState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerState CreateInProgress = new VirtualEdgeNetworkRouteServerPeerState("create-in-progress");
+
+        /// <summary>
+        /// Constant DeleteComplete for VirtualEdgeNetworkRouteServerPeerState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerState DeleteComplete = new VirtualEdgeNetworkRouteServerPeerState("delete-complete");
+
+        /// <summary>
+        /// Constant DeleteFailed for VirtualEdgeNetworkRouteServerPeerState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerState DeleteFailed = new VirtualEdgeNetworkRouteServerPeerState("delete-failed");
+
+        /// <summary>
+        /// Constant DeleteInProgress for VirtualEdgeNetworkRouteServerPeerState
+        /// </summary>
+        public static readonly VirtualEdgeNetworkRouteServerPeerState DeleteInProgress = new VirtualEdgeNetworkRouteServerPeerState("delete-in-progress");
+
+        /// <summary>
+        /// Constructs a custom VirtualEdgeNetworkRouteServerPeerState for a value not among the defined constants.
+        /// </summary>
+        public VirtualEdgeNetworkRouteServerPeerState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VirtualEdgeNetworkRouteServerPeerState FindValue(string value)
+        {
+            return FindValue<VirtualEdgeNetworkRouteServerPeerState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VirtualEdgeNetworkRouteServerPeerState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type VirtualizationType.
     /// </summary>
     public class VirtualizationType : ConstantClass
@@ -31602,6 +33294,11 @@ namespace Amazon.EC2
         public static readonly VolumeType Gp3 = new VolumeType("gp3");
 
         /// <summary>
+        /// Constant Gp3a for VolumeType
+        /// </summary>
+        public static readonly VolumeType Gp3a = new VolumeType("gp3a");
+
+        /// <summary>
         /// Constant Io1 for VolumeType
         /// </summary>
         public static readonly VolumeType Io1 = new VolumeType("io1");
@@ -31610,6 +33307,11 @@ namespace Amazon.EC2
         /// Constant Io2 for VolumeType
         /// </summary>
         public static readonly VolumeType Io2 = new VolumeType("io2");
+
+        /// <summary>
+        /// Constant Io2a for VolumeType
+        /// </summary>
+        public static readonly VolumeType Io2a = new VolumeType("io2a");
 
         /// <summary>
         /// Constant Sc1 for VolumeType

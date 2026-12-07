@@ -36,7 +36,8 @@ namespace Amazon.Continuum.Model
     {
         /// <summary>
         /// Gets and sets the property Configuration. Type-specific state, including Collector
-        /// details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+        /// details, the latest scan, and the pentest configuration. Read source and operating-policy
+        /// settings through GetEnvironment.
         /// </summary>
         [AWSProperty(Required = true)]
         public EnvironmentConfigurationDetails Configuration { get; set; }

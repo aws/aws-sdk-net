@@ -103,6 +103,68 @@ namespace Amazon.NetworkManager.Model
         internal bool IsSetDescription() => this.Description != null;
 
         /// <summary>
+        /// Gets and sets the property DryRunFailureReason. 
+        /// <para>
+        /// The reason that the dry run failed. The service returns this value only when <c>DryRunState</c>
+        /// is <c>FAILED</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 10000000)]
+        public string DryRunFailureReason { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DryRunFailureReason property is set.
+        /// </summary>
+        internal bool IsSetDryRunFailureReason() => this.DryRunFailureReason != null;
+
+        /// <summary>
+        /// Gets and sets the property DryRunState. 
+        /// <para>
+        /// The state of the dry run for the policy version.
+        /// </para>
+        ///  
+        /// <para>
+        /// Possible values:
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>PENDING</c> - The dry run is in progress.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>AVAILABLE</c> - The dry run results are ready.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>STALE</c> - The dry run no longer reflects the current state of the core network.
+        /// To get current results, start a new dry run.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>FAILED</c> - The dry run failed. For the reason, see <c>DryRunFailureReason</c>.
+        /// </para>
+        /// </summary>
+        public DryRunState DryRunState { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DryRunState property is set.
+        /// </summary>
+        internal bool IsSetDryRunState() => this.DryRunState != null;
+
+        /// <summary>
+        /// Gets and sets the property DryRunUpdatedAt. 
+        /// <para>
+        /// The timestamp when the dry run state of the policy version was last updated.
+        /// </para>
+        /// </summary>
+        public DateTime? DryRunUpdatedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DryRunUpdatedAt property is set.
+        /// </summary>
+        internal bool IsSetDryRunUpdatedAt() => this.DryRunUpdatedAt.HasValue;
+
+        /// <summary>
         /// Gets and sets the property PolicyDocument. 
         /// <para>
         /// Describes a core network policy.

@@ -43,15 +43,6 @@ namespace Amazon.S3Tables.Endpoints
         }
 
         /// <summary>
-        /// The AWS region used to dispatch the request.
-        /// </summary>
-        public string Region
-        {
-            get => (string)this["Region"];
-            set => this["Region"] = value;
-        }
-
-        /// <summary>
         /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
         /// </summary>
         public bool? UseDualStack
@@ -76,6 +67,33 @@ namespace Amazon.S3Tables.Endpoints
         {
             get => (string)this["Endpoint"];
             set => this["Endpoint"] = value;
+        }
+
+        /// <summary>
+        /// The AWS region used to dispatch the request.
+        /// </summary>
+        public string Region
+        {
+            get => (string)this["Region"];
+            set => this["Region"] = value;
+        }
+
+        /// <summary>
+        /// Set by the operations that the S3 Tables data plane serves, such as PutRows, to select the data-plane endpoint. Left unset by every other operation.
+        /// </summary>
+        public bool? IsPutRowsEndpoint
+        {
+            get => (bool?)this["IsPutRowsEndpoint"];
+            set => this["IsPutRowsEndpoint"] = value;
+        }
+
+        /// <summary>
+        /// The ARN of the table that the request addresses. Its account ID becomes the first label of the data-plane hostname.
+        /// </summary>
+        public string TableResourceArn
+        {
+            get => (string)this["TableResourceArn"];
+            set => this["TableResourceArn"] = value;
         }
     }
 }

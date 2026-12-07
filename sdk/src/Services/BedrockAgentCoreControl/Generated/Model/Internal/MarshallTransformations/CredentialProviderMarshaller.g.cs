@@ -77,6 +77,17 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+
+            if (requestObject.IsSetSvidCredentialProvider())
+            {
+                context.Writer.WritePropertyName("svidCredentialProvider");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SvidCredentialProviderMarshaller.Instance;
+                marshaller.Marshall(requestObject.SvidCredentialProvider, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

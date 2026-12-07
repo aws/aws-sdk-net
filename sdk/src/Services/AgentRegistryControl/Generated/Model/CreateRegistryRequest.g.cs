@@ -155,6 +155,22 @@ namespace Amazon.AgentRegistryControl.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
+        /// Gets and sets the property RecordVisibilityConfiguration. 
+        /// <para>
+        /// The registry's record visibility configuration, as a stringified JSON object. It controls
+        /// which records each caller can discover. To use this field, you must also have the
+        /// <c>agent-registry:PutRecordVisibilityConfiguration</c> permission on <c>registry/*</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 20480)]
+        public string RecordVisibilityConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecordVisibilityConfiguration property is set.
+        /// </summary>
+        internal bool IsSetRecordVisibilityConfiguration() => this.RecordVisibilityConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
         /// Tags to associate with the registry

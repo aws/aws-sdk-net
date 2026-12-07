@@ -45,6 +45,17 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAgentspace())
+            {
+                context.Writer.WritePropertyName("agentspace");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AgentSpaceServiceDetailsMarshaller.Instance;
+                marshaller.Marshall(requestObject.Agentspace, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetAzureidentity())
             {
                 context.Writer.WritePropertyName("azureidentity");

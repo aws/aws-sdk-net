@@ -81,17 +81,19 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AcceptAccountLinkInvitation">REST API Reference for AcceptAccountLinkInvitation Operation</seealso>
         AcceptAccountLinkInvitationResponse AcceptAccountLinkInvitation(AcceptAccountLinkInvitationRequest request);
@@ -115,20 +117,172 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AcceptAccountLinkInvitation">REST API Reference for AcceptAccountLinkInvitation Operation</seealso>
         Task<AcceptAccountLinkInvitationResponse> AcceptAccountLinkInvitationAsync(AcceptAccountLinkInvitationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Adds models from the supported model catalog to your account's model list. The operation
+        /// ignores models that are already on the list. You can specify up to 25 models in a
+        /// request. If a model isn't in the supported model catalog, the operation returns an
+        /// error. If the request would exceed the maximum number of models on your account's
+        /// model list, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateAccountModels service method.</param>
+        /// <returns>The response from the AssociateAccountModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAccountModels">REST API Reference for AssociateAccountModels Operation</seealso>
+        AssociateAccountModelsResponse AssociateAccountModels(AssociateAccountModelsRequest request);
+#endif
+
+        /// <summary>
+        /// Adds models from the supported model catalog to your account's model list. The operation
+        /// ignores models that are already on the list. You can specify up to 25 models in a
+        /// request. If a model isn't in the supported model catalog, the operation returns an
+        /// error. If the request would exceed the maximum number of models on your account's
+        /// model list, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateAccountModels service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateAccountModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAccountModels">REST API Reference for AssociateAccountModels Operation</seealso>
+        Task<AssociateAccountModelsResponse> AssociateAccountModelsAsync(AssociateAccountModelsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates an agent-enforced policy with the specified WorkSpace, replacing its current
+        /// agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated
+        /// and the operation returns <c>PolicyApplyFailedException</c>. If the WorkSpace is in
+        /// a state that doesn't allow the change, the policy is being deleted, or another request
+        /// changed the WorkSpace's agent-enforced policy at the same time, the operation returns
+        /// <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateAgentEnforcedPolicy service method.</param>
+        /// <returns>The response from the AssociateAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.PolicyApplyFailedException">
+        /// The service associated the enforced policy, but it couldn't apply it: the WorkSpace
+        /// or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't
+        /// retry. Fix the policy and associate it again. To see why, call <c>GetAgenticWorkspaceConfiguration</c>.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAgentEnforcedPolicy">REST API Reference for AssociateAgentEnforcedPolicy Operation</seealso>
+        AssociateAgentEnforcedPolicyResponse AssociateAgentEnforcedPolicy(AssociateAgentEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Associates an agent-enforced policy with the specified WorkSpace, replacing its current
+        /// agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated
+        /// and the operation returns <c>PolicyApplyFailedException</c>. If the WorkSpace is in
+        /// a state that doesn't allow the change, the policy is being deleted, or another request
+        /// changed the WorkSpace's agent-enforced policy at the same time, the operation returns
+        /// <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateAgentEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.PolicyApplyFailedException">
+        /// The service associated the enforced policy, but it couldn't apply it: the WorkSpace
+        /// or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't
+        /// retry. Fix the policy and associate it again. To see why, call <c>GetAgenticWorkspaceConfiguration</c>.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAgentEnforcedPolicy">REST API Reference for AssociateAgentEnforcedPolicy Operation</seealso>
+        Task<AssociateAgentEnforcedPolicyResponse> AssociateAgentEnforcedPolicyAsync(AssociateAgentEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -266,6 +420,148 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates agentic connectors with the specified WorkSpace. The operation ignores
+        /// connectors that are already associated with the WorkSpace. The connectors must be
+        /// activated for your account. To activate a connector, call <c>UpdateAgenticConnectorActivationStatus</c>.
+        /// A WorkSpace can have up to 25 connectors. If the request would exceed this limit,
+        /// the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceAgenticConnectors service method.</param>
+        /// <returns>The response from the AssociateWorkspaceAgenticConnectors service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticConnectors">REST API Reference for AssociateWorkspaceAgenticConnectors Operation</seealso>
+        AssociateWorkspaceAgenticConnectorsResponse AssociateWorkspaceAgenticConnectors(AssociateWorkspaceAgenticConnectorsRequest request);
+#endif
+
+        /// <summary>
+        /// Associates agentic connectors with the specified WorkSpace. The operation ignores
+        /// connectors that are already associated with the WorkSpace. The connectors must be
+        /// activated for your account. To activate a connector, call <c>UpdateAgenticConnectorActivationStatus</c>.
+        /// A WorkSpace can have up to 25 connectors. If the request would exceed this limit,
+        /// the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceAgenticConnectors service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateWorkspaceAgenticConnectors service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticConnectors">REST API Reference for AssociateWorkspaceAgenticConnectors Operation</seealso>
+        Task<AssociateWorkspaceAgenticConnectorsResponse> AssociateWorkspaceAgenticConnectorsAsync(AssociateWorkspaceAgenticConnectorsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates agentic contexts with the specified WorkSpace. The operation ignores contexts
+        /// that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts.
+        /// If the request would exceed this limit, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceAgenticContexts service method.</param>
+        /// <returns>The response from the AssociateWorkspaceAgenticContexts service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticContexts">REST API Reference for AssociateWorkspaceAgenticContexts Operation</seealso>
+        AssociateWorkspaceAgenticContextsResponse AssociateWorkspaceAgenticContexts(AssociateWorkspaceAgenticContextsRequest request);
+#endif
+
+        /// <summary>
+        /// Associates agentic contexts with the specified WorkSpace. The operation ignores contexts
+        /// that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts.
+        /// If the request would exceed this limit, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceAgenticContexts service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateWorkspaceAgenticContexts service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticContexts">REST API Reference for AssociateWorkspaceAgenticContexts Operation</seealso>
+        Task<AssociateWorkspaceAgenticContextsResponse> AssociateWorkspaceAgenticContextsAsync(AssociateWorkspaceAgenticContextsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Associates the specified application to the specified WorkSpace.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceApplication service method.</param>
@@ -347,6 +643,154 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its
+        /// current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy
+        /// stays associated and the operation returns <c>PolicyApplyFailedException</c>. If the
+        /// WorkSpace is in a state that doesn't allow the change, the policy is being deleted,
+        /// or another request changed the WorkSpace's WorkSpace-enforced policy at the same time,
+        /// the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceEnforcedPolicy service method.</param>
+        /// <returns>The response from the AssociateWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.PolicyApplyFailedException">
+        /// The service associated the enforced policy, but it couldn't apply it: the WorkSpace
+        /// or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't
+        /// retry. Fix the policy and associate it again. To see why, call <c>GetAgenticWorkspaceConfiguration</c>.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceEnforcedPolicy">REST API Reference for AssociateWorkspaceEnforcedPolicy Operation</seealso>
+        AssociateWorkspaceEnforcedPolicyResponse AssociateWorkspaceEnforcedPolicy(AssociateWorkspaceEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its
+        /// current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy
+        /// stays associated and the operation returns <c>PolicyApplyFailedException</c>. If the
+        /// WorkSpace is in a state that doesn't allow the change, the policy is being deleted,
+        /// or another request changed the WorkSpace's WorkSpace-enforced policy at the same time,
+        /// the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.PolicyApplyFailedException">
+        /// The service associated the enforced policy, but it couldn't apply it: the WorkSpace
+        /// or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't
+        /// retry. Fix the policy and associate it again. To see why, call <c>GetAgenticWorkspaceConfiguration</c>.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceEnforcedPolicy">REST API Reference for AssociateWorkspaceEnforcedPolicy Operation</seealso>
+        Task<AssociateWorkspaceEnforcedPolicyResponse> AssociateWorkspaceEnforcedPolicyAsync(AssociateWorkspaceEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates models with the specified WorkSpace. The models must be on your account's
+        /// model list. The operation ignores models that are already associated with the WorkSpace.
+        /// A WorkSpace can have up to 25 models. If the request would exceed this limit, the
+        /// operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceModels service method.</param>
+        /// <returns>The response from the AssociateWorkspaceModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceModels">REST API Reference for AssociateWorkspaceModels Operation</seealso>
+        AssociateWorkspaceModelsResponse AssociateWorkspaceModels(AssociateWorkspaceModelsRequest request);
+#endif
+
+        /// <summary>
+        /// Associates models with the specified WorkSpace. The models must be on your account's
+        /// model list. The operation ignores models that are already associated with the WorkSpace.
+        /// A WorkSpace can have up to 25 models. If the request would exceed this limit, the
+        /// operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateWorkspaceModels service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateWorkspaceModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceModels">REST API Reference for AssociateWorkspaceModels Operation</seealso>
+        Task<AssociateWorkspaceModelsResponse> AssociateWorkspaceModelsAsync(AssociateWorkspaceModelsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Adds one or more rules to the specified IP access control group.
         /// 
         ///  
@@ -407,6 +851,303 @@ namespace Amazon.WorkSpaces
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AuthorizeIpRules">REST API Reference for AuthorizeIpRules Operation</seealso>
         Task<AuthorizeIpRulesResponse> AuthorizeIpRulesAsync(AuthorizeIpRulesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified agent-enforced policies.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgentEnforcedPolicy service method.</param>
+        /// <returns>The response from the BatchGetAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentEnforcedPolicy">REST API Reference for BatchGetAgentEnforcedPolicy Operation</seealso>
+        BatchGetAgentEnforcedPolicyResponse BatchGetAgentEnforcedPolicy(BatchGetAgentEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified agent-enforced policies.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgentEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentEnforcedPolicy">REST API Reference for BatchGetAgentEnforcedPolicy Operation</seealso>
+        Task<BatchGetAgentEnforcedPolicyResponse> BatchGetAgentEnforcedPolicyAsync(BatchGetAgentEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified agent runtimes.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgentRuntime service method.</param>
+        /// <returns>The response from the BatchGetAgentRuntime service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentRuntime">REST API Reference for BatchGetAgentRuntime Operation</seealso>
+        BatchGetAgentRuntimeResponse BatchGetAgentRuntime(BatchGetAgentRuntimeRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified agent runtimes.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgentRuntime service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetAgentRuntime service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentRuntime">REST API Reference for BatchGetAgentRuntime Operation</seealso>
+        Task<BatchGetAgentRuntimeResponse> BatchGetAgentRuntimeAsync(BatchGetAgentRuntimeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified agentic connectors.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgenticConnector service method.</param>
+        /// <returns>The response from the BatchGetAgenticConnector service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticConnector">REST API Reference for BatchGetAgenticConnector Operation</seealso>
+        BatchGetAgenticConnectorResponse BatchGetAgenticConnector(BatchGetAgenticConnectorRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified agentic connectors.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgenticConnector service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetAgenticConnector service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticConnector">REST API Reference for BatchGetAgenticConnector Operation</seealso>
+        Task<BatchGetAgenticConnectorResponse> BatchGetAgenticConnectorAsync(BatchGetAgenticConnectorRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified agentic contexts, without their bodies. To get the body of
+        /// a context, call <c>GetAgenticContext</c>. If you don't have permission to describe
+        /// any one of the specified contexts, the operation returns <c>AccessDeniedException</c>
+        /// and no results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgenticContextMetadata service method.</param>
+        /// <returns>The response from the BatchGetAgenticContextMetadata service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticContextMetadata">REST API Reference for BatchGetAgenticContextMetadata Operation</seealso>
+        BatchGetAgenticContextMetadataResponse BatchGetAgenticContextMetadata(BatchGetAgenticContextMetadataRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified agentic contexts, without their bodies. To get the body of
+        /// a context, call <c>GetAgenticContext</c>. If you don't have permission to describe
+        /// any one of the specified contexts, the operation returns <c>AccessDeniedException</c>
+        /// and no results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgenticContextMetadata service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetAgenticContextMetadata service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticContextMetadata">REST API Reference for BatchGetAgenticContextMetadata Operation</seealso>
+        Task<BatchGetAgenticContextMetadataResponse> BatchGetAgenticContextMetadataAsync(BatchGetAgenticContextMetadataRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified agentic persona configurations. If you don't have permission
+        /// to describe any one of the specified persona configurations, the operation returns
+        /// <c>AccessDeniedException</c> and no results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgenticPersonaConfiguration service method.</param>
+        /// <returns>The response from the BatchGetAgenticPersonaConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticPersonaConfiguration">REST API Reference for BatchGetAgenticPersonaConfiguration Operation</seealso>
+        BatchGetAgenticPersonaConfigurationResponse BatchGetAgenticPersonaConfiguration(BatchGetAgenticPersonaConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified agentic persona configurations. If you don't have permission
+        /// to describe any one of the specified persona configurations, the operation returns
+        /// <c>AccessDeniedException</c> and no results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetAgenticPersonaConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetAgenticPersonaConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticPersonaConfiguration">REST API Reference for BatchGetAgenticPersonaConfiguration Operation</seealso>
+        Task<BatchGetAgenticPersonaConfigurationResponse> BatchGetAgenticPersonaConfigurationAsync(BatchGetAgenticPersonaConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified models from the supported model catalog.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetModel service method.</param>
+        /// <returns>The response from the BatchGetModel service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetModel">REST API Reference for BatchGetModel Operation</seealso>
+        BatchGetModelResponse BatchGetModel(BatchGetModelRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified models from the supported model catalog.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetModel service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetModel service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetModel">REST API Reference for BatchGetModel Operation</seealso>
+        Task<BatchGetModelResponse> BatchGetModelAsync(BatchGetModelRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the specified WorkSpace-enforced policies.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetWorkspaceEnforcedPolicy service method.</param>
+        /// <returns>The response from the BatchGetWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetWorkspaceEnforcedPolicy">REST API Reference for BatchGetWorkspaceEnforcedPolicy Operation</seealso>
+        BatchGetWorkspaceEnforcedPolicyResponse BatchGetWorkspaceEnforcedPolicy(BatchGetWorkspaceEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the specified WorkSpace-enforced policies.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetWorkspaceEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetWorkspaceEnforcedPolicy">REST API Reference for BatchGetWorkspaceEnforcedPolicy Operation</seealso>
+        Task<BatchGetWorkspaceEnforcedPolicyResponse> BatchGetWorkspaceEnforcedPolicyAsync(BatchGetWorkspaceEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -523,14 +1264,16 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAccountLinkInvitation">REST API Reference for CreateAccountLinkInvitation Operation</seealso>
         CreateAccountLinkInvitationResponse CreateAccountLinkInvitation(CreateAccountLinkInvitationRequest request);
@@ -548,17 +1291,242 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAccountLinkInvitation">REST API Reference for CreateAccountLinkInvitation Operation</seealso>
         Task<CreateAccountLinkInvitationResponse> CreateAccountLinkInvitationAsync(CreateAccountLinkInvitationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name
+        /// must be unique among the agent-enforced policies in your account. If it isn't, the
+        /// operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies the
+        /// existing policy. If your account would exceed its maximum number of agent-enforced
+        /// policies, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgentEnforcedPolicy service method.</param>
+        /// <returns>The response from the CreateAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgentEnforcedPolicy">REST API Reference for CreateAgentEnforcedPolicy Operation</seealso>
+        CreateAgentEnforcedPolicyResponse CreateAgentEnforcedPolicy(CreateAgentEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name
+        /// must be unique among the agent-enforced policies in your account. If it isn't, the
+        /// operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies the
+        /// existing policy. If your account would exceed its maximum number of agent-enforced
+        /// policies, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgentEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgentEnforcedPolicy">REST API Reference for CreateAgentEnforcedPolicy Operation</seealso>
+        Task<CreateAgentEnforcedPolicyResponse> CreateAgentEnforcedPolicyAsync(CreateAgentEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an agentic context, which is Markdown content that the service writes to a
+        /// file on the WorkSpace for the agent to use. The name must be unique among the contexts
+        /// in your account. If it isn't, the operation returns <c>ConflictException</c>, and
+        /// its <c>ResourceId</c> identifies the existing context. If the tags would exceed the
+        /// limit of 50 tags per resource, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgenticContext service method.</param>
+        /// <returns>The response from the CreateAgenticContext service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticContext">REST API Reference for CreateAgenticContext Operation</seealso>
+        CreateAgenticContextResponse CreateAgenticContext(CreateAgenticContextRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an agentic context, which is Markdown content that the service writes to a
+        /// file on the WorkSpace for the agent to use. The name must be unique among the contexts
+        /// in your account. If it isn't, the operation returns <c>ConflictException</c>, and
+        /// its <c>ResourceId</c> identifies the existing context. If the tags would exceed the
+        /// limit of 50 tags per resource, the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgenticContext service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateAgenticContext service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticContext">REST API Reference for CreateAgenticContext Operation</seealso>
+        Task<CreateAgenticContextResponse> CreateAgenticContextAsync(CreateAgenticContextRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an Amazon WorkSpaces agentic persona configuration with the specified models,
+        /// connectors, contexts, and enforced policies. The name must be unique among the persona
+        /// configurations in your account.
+        /// 
+        ///  
+        /// <para>
+        /// If the name is in use, the operation returns <c>ConflictException</c>, and its <c>ResourceId</c>
+        /// identifies the existing persona configuration. If you exceed the persona or tag limit,
+        /// it returns <c>ServiceQuotaExceededException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgenticPersonaConfiguration service method.</param>
+        /// <returns>The response from the CreateAgenticPersonaConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticPersonaConfiguration">REST API Reference for CreateAgenticPersonaConfiguration Operation</seealso>
+        CreateAgenticPersonaConfigurationResponse CreateAgenticPersonaConfiguration(CreateAgenticPersonaConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an Amazon WorkSpaces agentic persona configuration with the specified models,
+        /// connectors, contexts, and enforced policies. The name must be unique among the persona
+        /// configurations in your account.
+        /// 
+        ///  
+        /// <para>
+        /// If the name is in use, the operation returns <c>ConflictException</c>, and its <c>ResourceId</c>
+        /// identifies the existing persona configuration. If you exceed the persona or tag limit,
+        /// it returns <c>ServiceQuotaExceededException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgenticPersonaConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateAgenticPersonaConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticPersonaConfiguration">REST API Reference for CreateAgenticPersonaConfiguration Operation</seealso>
+        Task<CreateAgenticPersonaConfigurationResponse> CreateAgenticPersonaConfigurationAsync(CreateAgenticPersonaConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -1033,6 +2001,73 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be
+        /// unique among the WorkSpace-enforced policies in your account. If it isn't, the operation
+        /// returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies the existing
+        /// policy. If your account would exceed its maximum number of WorkSpace-enforced policies,
+        /// the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkspaceEnforcedPolicy service method.</param>
+        /// <returns>The response from the CreateWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceEnforcedPolicy">REST API Reference for CreateWorkspaceEnforcedPolicy Operation</seealso>
+        CreateWorkspaceEnforcedPolicyResponse CreateWorkspaceEnforcedPolicy(CreateWorkspaceEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be
+        /// unique among the WorkSpace-enforced policies in your account. If it isn't, the operation
+        /// returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies the existing
+        /// policy. If your account would exceed its maximum number of WorkSpace-enforced policies,
+        /// the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateWorkspaceEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceEnforcedPolicy">REST API Reference for CreateWorkspaceEnforcedPolicy Operation</seealso>
+        Task<CreateWorkspaceEnforcedPolicyResponse> CreateWorkspaceEnforcedPolicyAsync(CreateWorkspaceEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a new WorkSpace image from an existing WorkSpace.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateWorkspaceImage service method.</param>
@@ -1270,17 +2305,19 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAccountLinkInvitation">REST API Reference for DeleteAccountLinkInvitation Operation</seealso>
         DeleteAccountLinkInvitationResponse DeleteAccountLinkInvitation(DeleteAccountLinkInvitationRequest request);
@@ -1298,20 +2335,211 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAccountLinkInvitation">REST API Reference for DeleteAccountLinkInvitation Operation</seealso>
         Task<DeleteAccountLinkInvitationResponse> DeleteAccountLinkInvitationAsync(DeleteAccountLinkInvitationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an agent-enforced policy that you created. You can't undo this action. You
+        /// can't delete a policy that Amazon owns. If you try, the operation returns <c>ValidationException</c>.
+        /// You can't delete a policy that a persona configuration or a WorkSpace uses. If you
+        /// try, the operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies
+        /// a persona configuration or WorkSpace that uses the policy.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgentEnforcedPolicy service method.</param>
+        /// <returns>The response from the DeleteAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgentEnforcedPolicy">REST API Reference for DeleteAgentEnforcedPolicy Operation</seealso>
+        DeleteAgentEnforcedPolicyResponse DeleteAgentEnforcedPolicy(DeleteAgentEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an agent-enforced policy that you created. You can't undo this action. You
+        /// can't delete a policy that Amazon owns. If you try, the operation returns <c>ValidationException</c>.
+        /// You can't delete a policy that a persona configuration or a WorkSpace uses. If you
+        /// try, the operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies
+        /// a persona configuration or WorkSpace that uses the policy.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgentEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteAgentEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgentEnforcedPolicy">REST API Reference for DeleteAgentEnforcedPolicy Operation</seealso>
+        Task<DeleteAgentEnforcedPolicyResponse> DeleteAgentEnforcedPolicyAsync(DeleteAgentEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an agentic context. You can't undo this action. You can't delete a context
+        /// that a persona configuration or WorkSpace uses. If you try, the operation returns
+        /// <c>ConflictException</c>, and its <c>ResourceId</c> identifies a persona configuration
+        /// or WorkSpace that uses the context.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgenticContext service method.</param>
+        /// <returns>The response from the DeleteAgenticContext service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticContext">REST API Reference for DeleteAgenticContext Operation</seealso>
+        DeleteAgenticContextResponse DeleteAgenticContext(DeleteAgenticContextRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an agentic context. You can't undo this action. You can't delete a context
+        /// that a persona configuration or WorkSpace uses. If you try, the operation returns
+        /// <c>ConflictException</c>, and its <c>ResourceId</c> identifies a persona configuration
+        /// or WorkSpace that uses the context.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgenticContext service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteAgenticContext service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticContext">REST API Reference for DeleteAgenticContext Operation</seealso>
+        Task<DeleteAgenticContextResponse> DeleteAgenticContextAsync(DeleteAgenticContextRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an agentic persona configuration. You can't undo this action. Deleting a persona
+        /// configuration doesn't affect WorkSpaces that you already created with it. If another
+        /// request is already deleting the persona configuration, the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgenticPersonaConfiguration service method.</param>
+        /// <returns>The response from the DeleteAgenticPersonaConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticPersonaConfiguration">REST API Reference for DeleteAgenticPersonaConfiguration Operation</seealso>
+        DeleteAgenticPersonaConfigurationResponse DeleteAgenticPersonaConfiguration(DeleteAgenticPersonaConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an agentic persona configuration. You can't undo this action. Deleting a persona
+        /// configuration doesn't affect WorkSpaces that you already created with it. If another
+        /// request is already deleting the persona configuration, the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgenticPersonaConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteAgenticPersonaConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticPersonaConfiguration">REST API Reference for DeleteAgenticPersonaConfiguration Operation</seealso>
+        Task<DeleteAgenticPersonaConfigurationResponse> DeleteAgenticPersonaConfigurationAsync(DeleteAgenticPersonaConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -1638,6 +2866,71 @@ namespace Amazon.WorkSpaces
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceBundle">REST API Reference for DeleteWorkspaceBundle Operation</seealso>
         Task<DeleteWorkspaceBundleResponse> DeleteWorkspaceBundleAsync(DeleteWorkspaceBundleRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a WorkSpace-enforced policy that you created. You can't undo this action.
+        /// You can't delete a policy that Amazon owns. If you try, the operation returns <c>ValidationException</c>.
+        /// You can't delete a policy that a persona configuration or a WorkSpace uses. If you
+        /// try, the operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies
+        /// a persona configuration or WorkSpace that uses the policy.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkspaceEnforcedPolicy service method.</param>
+        /// <returns>The response from the DeleteWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceEnforcedPolicy">REST API Reference for DeleteWorkspaceEnforcedPolicy Operation</seealso>
+        DeleteWorkspaceEnforcedPolicyResponse DeleteWorkspaceEnforcedPolicy(DeleteWorkspaceEnforcedPolicyRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a WorkSpace-enforced policy that you created. You can't undo this action.
+        /// You can't delete a policy that Amazon owns. If you try, the operation returns <c>ValidationException</c>.
+        /// You can't delete a policy that a persona configuration or a WorkSpace uses. If you
+        /// try, the operation returns <c>ConflictException</c>, and its <c>ResourceId</c> identifies
+        /// a persona configuration or WorkSpace that uses the policy.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWorkspaceEnforcedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWorkspaceEnforcedPolicy service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceEnforcedPolicy">REST API Reference for DeleteWorkspaceEnforcedPolicy Operation</seealso>
+        Task<DeleteWorkspaceEnforcedPolicyResponse> DeleteWorkspaceEnforcedPolicyAsync(DeleteWorkspaceEnforcedPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2907,6 +4200,65 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Removes models from your account's model list. The operation ignores models that aren't
+        /// on the list. WorkSpaces and persona configurations that use a removed model continue
+        /// to reference it in their configuration, but the service blocks requests to the model.
+        /// Your account must keep at least one model. If the request would remove the last model,
+        /// the operation returns <c>ValidationException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateAccountModels service method.</param>
+        /// <returns>The response from the DisassociateAccountModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateAccountModels">REST API Reference for DisassociateAccountModels Operation</seealso>
+        DisassociateAccountModelsResponse DisassociateAccountModels(DisassociateAccountModelsRequest request);
+#endif
+
+        /// <summary>
+        /// Removes models from your account's model list. The operation ignores models that aren't
+        /// on the list. WorkSpaces and persona configurations that use a removed model continue
+        /// to reference it in their configuration, but the service blocks requests to the model.
+        /// Your account must keep at least one model. If the request would remove the last model,
+        /// the operation returns <c>ValidationException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateAccountModels service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateAccountModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateAccountModels">REST API Reference for DisassociateAccountModels Operation</seealso>
+        Task<DisassociateAccountModelsResponse> DisassociateAccountModelsAsync(DisassociateAccountModelsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Disassociates a connection alias from a directory. Disassociating a connection alias
         /// disables cross-Region redirection between two directories in different Regions. For
         /// more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html">
@@ -3031,6 +4383,128 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Disassociates agentic connectors from the specified WorkSpace. The operation ignores
+        /// connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state
+        /// that doesn't allow the change, the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceAgenticConnectors service method.</param>
+        /// <returns>The response from the DisassociateWorkspaceAgenticConnectors service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticConnectors">REST API Reference for DisassociateWorkspaceAgenticConnectors Operation</seealso>
+        DisassociateWorkspaceAgenticConnectorsResponse DisassociateWorkspaceAgenticConnectors(DisassociateWorkspaceAgenticConnectorsRequest request);
+#endif
+
+        /// <summary>
+        /// Disassociates agentic connectors from the specified WorkSpace. The operation ignores
+        /// connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state
+        /// that doesn't allow the change, the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceAgenticConnectors service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateWorkspaceAgenticConnectors service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticConnectors">REST API Reference for DisassociateWorkspaceAgenticConnectors Operation</seealso>
+        Task<DisassociateWorkspaceAgenticConnectorsResponse> DisassociateWorkspaceAgenticConnectorsAsync(DisassociateWorkspaceAgenticConnectorsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Disassociates agentic contexts from the specified WorkSpace. The operation ignores
+        /// contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state
+        /// that doesn't allow the change, the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceAgenticContexts service method.</param>
+        /// <returns>The response from the DisassociateWorkspaceAgenticContexts service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticContexts">REST API Reference for DisassociateWorkspaceAgenticContexts Operation</seealso>
+        DisassociateWorkspaceAgenticContextsResponse DisassociateWorkspaceAgenticContexts(DisassociateWorkspaceAgenticContextsRequest request);
+#endif
+
+        /// <summary>
+        /// Disassociates agentic contexts from the specified WorkSpace. The operation ignores
+        /// contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state
+        /// that doesn't allow the change, the operation returns <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceAgenticContexts service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateWorkspaceAgenticContexts service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticContexts">REST API Reference for DisassociateWorkspaceAgenticContexts Operation</seealso>
+        Task<DisassociateWorkspaceAgenticContextsResponse> DisassociateWorkspaceAgenticContextsAsync(DisassociateWorkspaceAgenticContextsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Disassociates the specified application from a WorkSpace.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceApplication service method.</param>
@@ -3082,6 +4556,71 @@ namespace Amazon.WorkSpaces
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Disassociates models from the specified WorkSpace. The operation ignores models that
+        /// aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If
+        /// the request would remove the last model, the operation returns <c>ValidationException</c>.
+        /// If the WorkSpace is in a state that doesn't allow the change, the operation returns
+        /// <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceModels service method.</param>
+        /// <returns>The response from the DisassociateWorkspaceModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceModels">REST API Reference for DisassociateWorkspaceModels Operation</seealso>
+        DisassociateWorkspaceModelsResponse DisassociateWorkspaceModels(DisassociateWorkspaceModelsRequest request);
+#endif
+
+        /// <summary>
+        /// Disassociates models from the specified WorkSpace. The operation ignores models that
+        /// aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If
+        /// the request would remove the last model, the operation returns <c>ValidationException</c>.
+        /// If the WorkSpace is in a state that doesn't allow the change, the operation returns
+        /// <c>ConflictException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateWorkspaceModels service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateWorkspaceModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceModels">REST API Reference for DisassociateWorkspaceModels Operation</seealso>
+        Task<DisassociateWorkspaceModelsResponse> DisassociateWorkspaceModelsAsync(DisassociateWorkspaceModelsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves account link information.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAccountLink service method.</param>
@@ -3090,14 +4629,14 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAccountLink">REST API Reference for GetAccountLink Operation</seealso>
         GetAccountLinkResponse GetAccountLink(GetAccountLinkRequest request);
@@ -3115,17 +4654,148 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAccountLink">REST API Reference for GetAccountLink Operation</seealso>
         Task<GetAccountLinkResponse> GetAccountLinkAsync(GetAccountLinkRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the agentic setup of your account in the current Region. If you haven't
+        /// set up your account, the status is <c>NOT_SET_UP</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgenticAccountSetup service method.</param>
+        /// <returns>The response from the GetAgenticAccountSetup service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticAccountSetup">REST API Reference for GetAgenticAccountSetup Operation</seealso>
+        GetAgenticAccountSetupResponse GetAgenticAccountSetup(GetAgenticAccountSetupRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the agentic setup of your account in the current Region. If you haven't
+        /// set up your account, the status is <c>NOT_SET_UP</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgenticAccountSetup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetAgenticAccountSetup service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticAccountSetup">REST API Reference for GetAgenticAccountSetup Operation</seealso>
+        Task<GetAgenticAccountSetupResponse> GetAgenticAccountSetupAsync(GetAgenticAccountSetupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes an agentic context, including its body.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgenticContext service method.</param>
+        /// <returns>The response from the GetAgenticContext service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticContext">REST API Reference for GetAgenticContext Operation</seealso>
+        GetAgenticContextResponse GetAgenticContext(GetAgenticContextRequest request);
+#endif
+
+        /// <summary>
+        /// Describes an agentic context, including its body.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgenticContext service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetAgenticContext service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticContext">REST API Reference for GetAgenticContext Operation</seealso>
+        Task<GetAgenticContextResponse> GetAgenticContextAsync(GetAgenticContextRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the agentic configuration of the specified WorkSpace, including its models,
+        /// agent runtime, connectors, contexts, enforced policies, and agent health.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgenticWorkspaceConfiguration service method.</param>
+        /// <returns>The response from the GetAgenticWorkspaceConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfiguration">REST API Reference for GetAgenticWorkspaceConfiguration Operation</seealso>
+        GetAgenticWorkspaceConfigurationResponse GetAgenticWorkspaceConfiguration(GetAgenticWorkspaceConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the agentic configuration of the specified WorkSpace, including its models,
+        /// agent runtime, connectors, contexts, enforced policies, and agent health.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgenticWorkspaceConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetAgenticWorkspaceConfiguration service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfiguration">REST API Reference for GetAgenticWorkspaceConfiguration Operation</seealso>
+        Task<GetAgenticWorkspaceConfigurationResponse> GetAgenticWorkspaceConfigurationAsync(GetAgenticWorkspaceConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3372,11 +5042,11 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountLinks">REST API Reference for ListAccountLinks Operation</seealso>
         ListAccountLinksResponse ListAccountLinks(ListAccountLinksRequest request);
@@ -3394,14 +5064,233 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountLinks">REST API Reference for ListAccountLinks Operation</seealso>
         Task<ListAccountLinksResponse> ListAccountLinksAsync(ListAccountLinksRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the models on your account's model list, sorted by model ID. This operation
+        /// is paginated. To get the next page, pass the <c>NextToken</c> from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAccountModels service method.</param>
+        /// <returns>The response from the ListAccountModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountModels">REST API Reference for ListAccountModels Operation</seealso>
+        ListAccountModelsResponse ListAccountModels(ListAccountModelsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the models on your account's model list, sorted by model ID. This operation
+        /// is paginated. To get the next page, pass the <c>NextToken</c> from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAccountModels service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAccountModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountModels">REST API Reference for ListAccountModels Operation</seealso>
+        Task<ListAccountModelsResponse> ListAccountModelsAsync(ListAccountModelsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the agent-enforced policies that you can use, including policies that Amazon
+        /// owns. This operation is paginated. To get the next page, pass the <c>NextToken</c>
+        /// from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgentEnforcedPolicies service method.</param>
+        /// <returns>The response from the ListAgentEnforcedPolicies service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgentEnforcedPolicies">REST API Reference for ListAgentEnforcedPolicies Operation</seealso>
+        ListAgentEnforcedPoliciesResponse ListAgentEnforcedPolicies(ListAgentEnforcedPoliciesRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the agent-enforced policies that you can use, including policies that Amazon
+        /// owns. This operation is paginated. To get the next page, pass the <c>NextToken</c>
+        /// from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgentEnforcedPolicies service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAgentEnforcedPolicies service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgentEnforcedPolicies">REST API Reference for ListAgentEnforcedPolicies Operation</seealso>
+        Task<ListAgentEnforcedPoliciesResponse> ListAgentEnforcedPoliciesAsync(ListAgentEnforcedPoliciesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the agentic connectors available to your account, with their activation status.
+        /// This operation is paginated. To get the next page, pass the <c>NextToken</c> from
+        /// the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgenticConnectors service method.</param>
+        /// <returns>The response from the ListAgenticConnectors service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticConnectors">REST API Reference for ListAgenticConnectors Operation</seealso>
+        ListAgenticConnectorsResponse ListAgenticConnectors(ListAgenticConnectorsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the agentic connectors available to your account, with their activation status.
+        /// This operation is paginated. To get the next page, pass the <c>NextToken</c> from
+        /// the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgenticConnectors service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAgenticConnectors service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticConnectors">REST API Reference for ListAgenticConnectors Operation</seealso>
+        Task<ListAgenticConnectorsResponse> ListAgenticConnectorsAsync(ListAgenticConnectorsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the agentic contexts in your account. This operation is paginated. To get the
+        /// next page, pass the <c>NextToken</c> from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgenticContexts service method.</param>
+        /// <returns>The response from the ListAgenticContexts service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticContexts">REST API Reference for ListAgenticContexts Operation</seealso>
+        ListAgenticContextsResponse ListAgenticContexts(ListAgenticContextsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the agentic contexts in your account. This operation is paginated. To get the
+        /// next page, pass the <c>NextToken</c> from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgenticContexts service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAgenticContexts service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticContexts">REST API Reference for ListAgenticContexts Operation</seealso>
+        Task<ListAgenticContextsResponse> ListAgenticContextsAsync(ListAgenticContextsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the agentic persona configurations in your account. This operation is paginated.
+        /// To get the next page, pass the <c>NextToken</c> from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgenticPersonaConfigurations service method.</param>
+        /// <returns>The response from the ListAgenticPersonaConfigurations service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurations">REST API Reference for ListAgenticPersonaConfigurations Operation</seealso>
+        ListAgenticPersonaConfigurationsResponse ListAgenticPersonaConfigurations(ListAgenticPersonaConfigurationsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the agentic persona configurations in your account. This operation is paginated.
+        /// To get the next page, pass the <c>NextToken</c> from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgenticPersonaConfigurations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAgenticPersonaConfigurations service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurations">REST API Reference for ListAgenticPersonaConfigurations Operation</seealso>
+        Task<ListAgenticPersonaConfigurationsResponse> ListAgenticPersonaConfigurationsAsync(ListAgenticPersonaConfigurationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3465,6 +5354,96 @@ namespace Amazon.WorkSpaces
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAvailableManagementCidrRanges">REST API Reference for ListAvailableManagementCidrRanges Operation</seealso>
         Task<ListAvailableManagementCidrRangesResponse> ListAvailableManagementCidrRangesAsync(ListAvailableManagementCidrRangesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the models that you can add to your account's model list, sorted by model ID.
+        /// This operation is paginated. To get the next page, pass the <c>NextToken</c> from
+        /// the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSupportedModels service method.</param>
+        /// <returns>The response from the ListSupportedModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListSupportedModels">REST API Reference for ListSupportedModels Operation</seealso>
+        ListSupportedModelsResponse ListSupportedModels(ListSupportedModelsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the models that you can add to your account's model list, sorted by model ID.
+        /// This operation is paginated. To get the next page, pass the <c>NextToken</c> from
+        /// the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSupportedModels service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSupportedModels service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListSupportedModels">REST API Reference for ListSupportedModels Operation</seealso>
+        Task<ListSupportedModelsResponse> ListSupportedModelsAsync(ListSupportedModelsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the WorkSpace-enforced policies that you can use, including policies that Amazon
+        /// owns. This operation is paginated. To get the next page, pass the <c>NextToken</c>
+        /// from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkspaceEnforcedPolicies service method.</param>
+        /// <returns>The response from the ListWorkspaceEnforcedPolicies service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListWorkspaceEnforcedPolicies">REST API Reference for ListWorkspaceEnforcedPolicies Operation</seealso>
+        ListWorkspaceEnforcedPoliciesResponse ListWorkspaceEnforcedPolicies(ListWorkspaceEnforcedPoliciesRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the WorkSpace-enforced policies that you can use, including policies that Amazon
+        /// owns. This operation is paginated. To get the next page, pass the <c>NextToken</c>
+        /// from the previous response.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWorkspaceEnforcedPolicies service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWorkspaceEnforcedPolicies service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListWorkspaceEnforcedPolicies">REST API Reference for ListWorkspaceEnforcedPolicies Operation</seealso>
+        Task<ListWorkspaceEnforcedPoliciesResponse> ListWorkspaceEnforcedPoliciesAsync(ListWorkspaceEnforcedPoliciesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4359,17 +6338,19 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/RejectAccountLinkInvitation">REST API Reference for RejectAccountLinkInvitation Operation</seealso>
         RejectAccountLinkInvitationResponse RejectAccountLinkInvitation(RejectAccountLinkInvitationRequest request);
@@ -4387,17 +6368,19 @@ namespace Amazon.WorkSpaces
         /// The user is not authorized to access a resource.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
-        /// The <c>TargetAccountId</c> is already linked or invited.
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.InternalServerException">
-        /// Unexpected server error occured.
+        /// An unexpected server error occurred. Retry your request.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
         /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
-        /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-        /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/RejectAccountLinkInvitation">REST API Reference for RejectAccountLinkInvitation Operation</seealso>
         Task<RejectAccountLinkInvitationResponse> RejectAccountLinkInvitationAsync(RejectAccountLinkInvitationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -4523,6 +6506,53 @@ namespace Amazon.WorkSpaces
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/RevokeIpRules">REST API Reference for RevokeIpRules Operation</seealso>
         Task<RevokeIpRulesResponse> RevokeIpRulesAsync(RevokeIpRulesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts setting up Agentic WorkSpaces for your account in the current Region. Setup
+        /// is asynchronous. To track its progress, call <c>GetAgenticAccountSetup</c>. If setup
+        /// fails, this operation doesn't return an error. Instead, <c>GetAgenticAccountSetup</c>
+        /// returns the <c>SETUP_FAILED</c> status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartAgenticAccountSetup service method.</param>
+        /// <returns>The response from the StartAgenticAccountSetup service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/StartAgenticAccountSetup">REST API Reference for StartAgenticAccountSetup Operation</seealso>
+        StartAgenticAccountSetupResponse StartAgenticAccountSetup(StartAgenticAccountSetupRequest request);
+#endif
+
+        /// <summary>
+        /// Starts setting up Agentic WorkSpaces for your account in the current Region. Setup
+        /// is asynchronous. To track its progress, call <c>GetAgenticAccountSetup</c>. If setup
+        /// fails, this operation doesn't return an error. Instead, <c>GetAgenticAccountSetup</c>
+        /// returns the <c>SETUP_FAILED</c> status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartAgenticAccountSetup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartAgenticAccountSetup service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/StartAgenticAccountSetup">REST API Reference for StartAgenticAccountSetup Operation</seealso>
+        Task<StartAgenticAccountSetupResponse> StartAgenticAccountSetupAsync(StartAgenticAccountSetupRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -5008,6 +7038,79 @@ namespace Amazon.WorkSpaces
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/TerminateWorkspacesPoolSession">REST API Reference for TerminateWorkspacesPoolSession Operation</seealso>
         Task<TerminateWorkspacesPoolSessionResponse> TerminateWorkspacesPoolSessionAsync(TerminateWorkspacesPoolSessionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Activates or deactivates an agentic connector for your account. Your account setup
+        /// must be <c>READY</c> first. The change is asynchronous. To track it, check the connector's
+        /// <c>ActivationStatus</c>. You can repeat the same change safely. An account can have
+        /// up to 25 activated connectors. If activating a connector would exceed this limit,
+        /// the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAgenticConnectorActivationStatus service method.</param>
+        /// <returns>The response from the UpdateAgenticConnectorActivationStatus service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/UpdateAgenticConnectorActivationStatus">REST API Reference for UpdateAgenticConnectorActivationStatus Operation</seealso>
+        UpdateAgenticConnectorActivationStatusResponse UpdateAgenticConnectorActivationStatus(UpdateAgenticConnectorActivationStatusRequest request);
+#endif
+
+        /// <summary>
+        /// Activates or deactivates an agentic connector for your account. Your account setup
+        /// must be <c>READY</c> first. The change is asynchronous. To track it, check the connector's
+        /// <c>ActivationStatus</c>. You can repeat the same change safely. An account can have
+        /// up to 25 activated connectors. If activating a connector would exceed this limit,
+        /// the operation returns <c>ServiceQuotaExceededException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAgenticConnectorActivationStatus service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateAgenticConnectorActivationStatus service method, as returned by WorkSpaces.</returns>
+        /// <exception cref="Amazon.WorkSpaces.Model.AccessDeniedException">
+        /// The user is not authorized to access a resource.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ConflictException">
+        /// The request conflicts with the current state of a resource, for example because a
+        /// name is already in use or the resource is still in use. Resolve the conflict, and
+        /// then retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce the number
+        /// of resources in your request.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ThrottlingException">
+        /// The request was throttled. Retry the request with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.WorkSpaces.Model.ValidationException">
+        /// Your request failed validation. Check the error message for the parameter that isn't
+        /// valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/UpdateAgenticConnectorActivationStatus">REST API Reference for UpdateAgenticConnectorActivationStatus Operation</seealso>
+        Task<UpdateAgenticConnectorActivationStatusResponse> UpdateAgenticConnectorActivationStatusAsync(UpdateAgenticConnectorActivationStatusRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

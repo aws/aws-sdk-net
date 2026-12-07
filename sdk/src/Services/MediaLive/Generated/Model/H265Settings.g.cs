@@ -64,9 +64,14 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetAfdSignaling() => this.AfdSignaling != null;
 
         /// <summary>
-        /// Gets and sets the property AlternativeTransferFunction. Whether or not EML should
-        /// insert an Alternative Transfer Function SEI message to support backwards compatibility
-        /// with non-HDR decoders and displays.
+        /// Gets and sets the property AlternativeTransferFunction. When video uses HLG color
+        /// space, whether to support backward compatibility with SDR decoders and displays. -
+        /// 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics
+        /// to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying
+        /// preferredTransferCharacteristics=18. - 'omit' (the default): do not support SDR backward
+        /// compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert
+        /// such SEI. For Dolby Vision 8.4 this field also sets Chroma Location following H.265
+        /// (2018-02)
         /// </summary>
         public H265AlternativeTransferFunction AlternativeTransferFunction { get; set; }
 

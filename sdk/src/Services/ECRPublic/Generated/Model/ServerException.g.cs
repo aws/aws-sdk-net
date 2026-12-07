@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// These errors are usually caused by a server-side issue.
+    /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+    /// to fail, contact Amazon Web Services Support.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

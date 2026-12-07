@@ -32,7 +32,7 @@ namespace Amazon.CertificateManager
     public partial class AmazonCertificateManagerConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("ACM", "4.1.0.2");
+            InternalSDKUtils.BuildUserAgentString("ACM", "4.1.2.1");
 
         private static readonly AmazonCertificateManagerEndpointResolver EndpointResolver =
             new AmazonCertificateManagerEndpointResolver();
@@ -71,7 +71,7 @@ namespace Amazon.CertificateManager
         public override string UserAgent => _userAgent;
 
         /// <summary>
-        /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+        /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
         /// </summary>
         public string ServiceType { get; set; }
 

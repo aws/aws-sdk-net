@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-16"?>
 <property-value-rules>
   <property-value-rule>
+    <property>Amazon.RDS.Model.AddDBClusterToDBClusterGroupRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.AddDBClusterToDBClusterGroupRequest.DBClusterGroupUpgradeWave</property>
+    <min>1</min>
+    <max>10</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.AddRoleToDBClusterRequest.RoleArn</property>
     <min>20</min>
     <max>2048</max>
@@ -47,6 +58,21 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[0-9A-Za-z-_.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateBranchRequest.BranchName</property>
+    <min>1</min>
+    <max>63</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateBranchRequest.SourceBranchName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateBranchRequest.SourceDBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.CreateCustomDBEngineVersionRequest.DatabaseInstallationFilesS3BucketName</property>
@@ -127,6 +153,24 @@
     <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDBClusterGroupRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDBClusterGroupSnapshotRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDBClusterGroupSnapshotRequest.DBClusterGroupSnapshotIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9:][a-zA-Z0-9:\-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.CreateDBInstanceRequest.DBCapacityReservationIdentifier</property>
     <min>1</min>
     <max>63</max>
@@ -168,6 +212,30 @@
     <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDataGroupRequest.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDataGroupRequest.DataGroupEndpointName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDataGroupRequest.DataGroupName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateDataGroupRequest.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.CreateGlobalClusterRequest.GlobalClusterIdentifier</property>
     <min>1</min>
     <max>255</max>
@@ -178,6 +246,11 @@
     <min>1</min>
     <max>25600</max>
     <pattern>^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateIntegrationRequest.DataRules</property>
+    <min>1</min>
+    <max>2097152</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.CreateIntegrationRequest.Description</property>
@@ -207,6 +280,11 @@
     <min>1</min>
     <max>25600</max>
     <pattern>^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.CreateIntegrationResponse.DataRules</property>
+    <min>1</min>
+    <max>2097152</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.CreateIntegrationResponse.Description</property>
@@ -244,6 +322,16 @@
     <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteBranchRequest.BranchName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteBranchRequest.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DeleteCustomDBEngineVersionRequest.Engine</property>
     <min>1</min>
     <max>35</max>
@@ -260,6 +348,24 @@
     <min>1</min>
     <max>51000</max>
     <pattern>^[\s\S]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteDBClusterGroupRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteDBClusterGroupAutomatedBackupRequest.DBClusterGroupResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^clustergroup-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteDBClusterGroupSnapshotRequest.DBClusterGroupSnapshotIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9:][a-zA-Z0-9:\-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.DeleteDBProxyRequest.DBProxyName</property>
@@ -286,6 +392,12 @@
     <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteDataGroupRequest.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DeleteGlobalClusterRequest.GlobalClusterIdentifier</property>
     <min>1</min>
     <max>255</max>
@@ -302,6 +414,11 @@
     <min>1</min>
     <max>25600</max>
     <pattern>^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DeleteIntegrationResponse.DataRules</property>
+    <min>1</min>
+    <max>2097152</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.DeleteIntegrationResponse.Description</property>
@@ -356,6 +473,31 @@
     <max>100</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeBranchesRequest.BranchName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeBranchesRequest.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeBranchesRequest.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeBranchesRequest.MaxRecords</property>
+    <min>20</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeBranchesResponse.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DescribeDBCapacityReservationsRequest.DBCapacityReservationIdentifier</property>
     <min>1</min>
     <max>63</max>
@@ -365,6 +507,100 @@
     <property>Amazon.RDS.Model.DescribeDBCapacityReservationsRequest.MaxRecords</property>
     <min>20</min>
     <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest.DBClusterGroupResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^clustergroup-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest.DBClusterResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^cluster-[A-Z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest.MaxRecords</property>
+    <min>20</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersResponse.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest.DBClusterGroupResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^clustergroup-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest.MaxRecords</property>
+    <min>20</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsResponse.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupSnapshotsRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupSnapshotsRequest.DBClusterGroupSnapshotIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9:][a-zA-Z0-9:\-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterGroupsRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsRequest.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsRequest.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsResponse.Marker</property>
+    <min>1</min>
+    <max>340</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.DescribeDBMajorEngineVersionsRequest.Engine</property>
@@ -460,6 +696,50 @@
     <max>100</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupRestoreWindowsRequest.DBClusterAutomatedBackupsArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:rds(-[a-z]+)?:[a-z0-9-]*:[0-9]*:cluster-auto-backup:.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupRestoreWindowsRequest.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupRestoreWindowsRequest.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupRestoreWindowsResponse.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupsRequest.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupsRequest.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupsRequest.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DescribeDataGroupsResponse.Marker</property>
+    <min>1</min>
+    <max>340</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DescribeExportTasksRequest.MaxRecords</property>
     <min>20</min>
     <max>100</max>
@@ -535,6 +815,17 @@
     <pattern>^arn:aws[a-z-]*:backup:[-a-z0-9]+:[0-9]{12}:[-a-z]+:([a-z0-9\-]+:)?[a-z][a-z0-9\-]{0,255}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.ModifyDBClusterRequest.DBClusterGroupUpgradeWave</property>
+    <min>1</min>
+    <max>10</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ModifyDBClusterGroupRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.ModifyDBInstanceRequest.AwsBackupRecoveryPointArn</property>
     <min>43</min>
     <max>350</max>
@@ -600,6 +891,18 @@
     <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.ModifyDataGroupRequest.DataGroupEndpointName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ModifyDataGroupRequest.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.ModifyGlobalClusterRequest.GlobalClusterIdentifier</property>
     <min>1</min>
     <max>255</max>
@@ -616,6 +919,11 @@
     <min>1</min>
     <max>25600</max>
     <pattern>^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ModifyIntegrationRequest.DataRules</property>
+    <min>1</min>
+    <max>2097152</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.ModifyIntegrationRequest.Description</property>
@@ -640,6 +948,11 @@
     <min>1</min>
     <max>25600</max>
     <pattern>^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ModifyIntegrationResponse.DataRules</property>
+    <min>1</min>
+    <max>2097152</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.ModifyIntegrationResponse.Description</property>
@@ -671,6 +984,18 @@
     <max>2048</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.MoveDataGroupRequest.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.MoveDataGroupRequest.TargetDBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.RebootDBShardGroupRequest.DBShardGroupIdentifier</property>
     <min>1</min>
     <max>63</max>
@@ -695,6 +1020,12 @@
     <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.RemoveDBClusterFromDBClusterGroupRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.RemoveFromGlobalClusterRequest.GlobalClusterIdentifier</property>
     <min>1</min>
     <max>255</max>
@@ -705,6 +1036,60 @@
     <min>20</min>
     <max>2048</max>
     <pattern>^arn:aws[a-z-]*:iam::[0-9]*:role/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest.DBClusterGroupSnapshotIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9:][a-zA-Z0-9:\-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest.PreferredBackupWindow</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest.PreferredMaintenanceWindow</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[a-zA-Z0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest.PreferredBackupWindow</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest.PreferredMaintenanceWindow</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[a-zA-Z0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest.SourceDBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest.SourceDBClusterGroupResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^clustergroup-[a-f0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.RestoreDBInstanceFromDBSnapshotRequest.DBCapacityReservationIdentifier</property>
@@ -723,6 +1108,52 @@
     <min>1</min>
     <max>63</max>
     <pattern>^[a-z](?:-?[a-z0-9]+){0,15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationRequest.IntegrationIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.DataFilter</property>
+    <min>1</min>
+    <max>25600</max>
+    <pattern>^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.DataRules</property>
+    <min>1</min>
+    <max>2097152</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.Description</property>
+    <min>0</min>
+    <max>1000</max>
+    <pattern>.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.IntegrationArn</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:integration:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.IntegrationName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.SourceArn</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:(cluster|db):[a-z][a-z0-9]*(-[a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.ResyncIntegrationResponse.TargetArn</property>
+    <min>20</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.StartDBInstanceRequest.DBCapacityReservationIdentifier</property>
@@ -777,6 +1208,11 @@
     <pattern>^arn:[A-Za-z][0-9A-Za-z-:._]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.Branch.BranchName</property>
+    <min>1</min>
+    <max>63</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DBCapacityReservation.DBCapacityReservationIdentifier</property>
     <min>1</min>
     <max>63</max>
@@ -795,6 +1231,18 @@
     <pattern>^db\.[0-9a-z]{2,6}\.[0-9a-z\.]{4,20}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DBCluster.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBCluster.DataGroupDomainIdentifier</property>
+    <min>26</min>
+    <max>26</max>
+    <pattern>^dg-domain-[a-f0-9]{16}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DBCluster.GlobalClusterIdentifier</property>
     <min>1</min>
     <max>255</max>
@@ -807,16 +1255,250 @@
     <pattern>^arn:aws[a-z-]*:iam::[0-9]*:role/.*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroup.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackup.DBClusterGroupArn</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^arn:aws[a-z\-]*:rds:[a-z0-9\-]*:[0-9]*:cluster-group:clustergroup-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackup.DBClusterGroupAutomatedBackupArn</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^arn:aws[a-z\-]*:rds:[a-z0-9\-]*:[0-9]*:cluster-group-auto-backup:cgab-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackup.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackup.DBClusterGroupResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^clustergroup-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackup.PreferredBackupWindow</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackup.Region</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[a-z]{2,4}(-[a-z]+)*-\d+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackupMember.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackupMember.DBClusterResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^cluster-[A-Z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackupMember.EngineVersion</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9_.-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupAutomatedBackupMember.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupMemberSnapshot.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupMemberSnapshot.DBClusterResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^cluster-[A-Z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupMemberSnapshot.EngineVersion</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9_.-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupMemberSnapshot.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupSnapshot.DBClusterGroupIdentifier</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupSnapshot.DBClusterGroupResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^clustergroup-[a-f0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupSnapshot.DBClusterGroupSnapshotArn</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^arn:aws[a-z\-]*:rds:[a-z0-9\-]*:[0-9]*:cluster-group-snapshot:[a-zA-Z0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupSnapshot.DBClusterGroupSnapshotIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9:][a-zA-Z0-9:\-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterGroupSnapshot.PreferredBackupWindow</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[0-9:\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterSnapshotDataGroup.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterSnapshotDataGroup.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterSnapshotDataGroup.DataGroupName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DBClusterSnapshotDataGroup.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:kms:[a-z0-9-]*:[0-9]*:key/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.DBInstance.DBCapacityReservationIdentifier</property>
     <min>1</min>
     <max>63</max>
     <pattern>^[a-z](?:-?[a-z0-9]+){0,15}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroup.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroup.DataGroupArn</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroup.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroup.DataGroupName</property>
+    <min>1</min>
+    <max>63</max>
+    <pattern>^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroup.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroup.TargetDBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroupRestoreConfiguration.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroupRestoreConfiguration.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroupRestoreWindow.DBClusterAutomatedBackupsArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:rds(-[a-z]+)?:[a-z0-9-]*:[0-9]*:cluster-auto-backup:.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroupRestoreWindow.DataGroupIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.DataGroupRestoreWindow.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:kms:[a-z0-9-]*:[0-9]*:key/.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RDS.Model.GlobalCluster.GlobalClusterIdentifier</property>
     <min>1</min>
     <max>255</max>
     <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.MemberClusterOverride.DBClusterIdentifier</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.MemberClusterOverride.SourceDBClusterResourceId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^cluster-[A-Z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.MemberClusterProvisioningConfiguration.DBSubnetGroupName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z][0-9A-Za-z-:._ ]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RDS.Model.MemberClusterProvisioningConfiguration.KmsKeyId</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9_:\-\/]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RDS.Model.PendingModifiedValues.DBCapacityReservationIdentifier</property>

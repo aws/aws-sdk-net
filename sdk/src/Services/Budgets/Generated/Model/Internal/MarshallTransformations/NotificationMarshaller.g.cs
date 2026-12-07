@@ -51,6 +51,12 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ComparisonOperator);
             }
 
+            if (requestObject.IsSetInAlarmCount())
+            {
+                context.Writer.WritePropertyName("InAlarmCount");
+                context.Writer.WriteNumberValue(requestObject.InAlarmCount.Value);
+            }
+
             if (requestObject.IsSetNotificationState())
             {
                 context.Writer.WritePropertyName("NotificationState");

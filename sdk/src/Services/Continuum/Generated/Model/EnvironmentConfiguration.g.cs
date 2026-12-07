@@ -35,6 +35,28 @@ namespace Amazon.Continuum.Model
     public partial class EnvironmentConfiguration
     {
         /// <summary>
+        /// Gets and sets the property FocusMode. Which findings Continuum pursues, by the severity
+        /// reported when the finding is created. Defaults to COMPREHENSIVE.
+        /// </summary>
+        public FocusMode FocusMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the FocusMode property is set.
+        /// </summary>
+        internal bool IsSetFocusMode() => this.FocusMode != null;
+
+        /// <summary>
+        /// Gets and sets the property IssueBudget. Caps the new issues each scan may start. Absent,
+        /// or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+        /// </summary>
+        public IssueBudget IssueBudget { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IssueBudget property is set.
+        /// </summary>
+        internal bool IsSetIssueBudget() => this.IssueBudget != null;
+
+        /// <summary>
         /// Gets and sets the property Network. Network policy for agent execution.
         /// </summary>
         public EnvironmentNetworkConfiguration Network { get; set; }

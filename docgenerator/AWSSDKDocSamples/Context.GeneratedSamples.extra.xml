@@ -1,0 +1,1027 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.AcceptCurationProposal(Amazon.Context.Model.AcceptCurationProposalRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.AcceptCurationProposal(Amazon.Context.Model.AcceptCurationProposalRequest)" />
+      <member name="T:Amazon.Context.Model.AcceptCurationProposalRequest" />
+      <member name="T:Amazon.Context.Model.AcceptCurationProposalResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example accepts a curation proposal that is waiting for review, using the revisionId from GetCurationProposal, so AWS Context applies its change set to the agent context.
+        </para>
+        <code title="Accept a curation proposal" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="AcceptCurationProposal-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.AcceptCurationProposal(Amazon.Context.Model.AcceptCurationProposalRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.AcceptCurationProposal(Amazon.Context.Model.AcceptCurationProposalRequest)" />
+      <member name="T:Amazon.Context.Model.AcceptCurationProposalRequest" />
+      <member name="T:Amazon.Context.Model.AcceptCurationProposalResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails with a ConflictException because the proposal changed after the caller read it, so the revisionId in the request is no longer current.
+        </para>
+        <code title="Accept a curation proposal with a stale revision, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="AcceptCurationProposal-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.AgenticRetrieve(Amazon.Context.Model.AgenticRetrieveRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.AgenticRetrieve(Amazon.Context.Model.AgenticRetrieveRequest)" />
+      <member name="T:Amazon.Context.Model.AgenticRetrieveRequest" />
+      <member name="T:Amazon.Context.Model.AgenticRetrieveResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example asks which table holds customer orders and returns the retrieved context in a single response.
+        </para>
+        <code title="Retrieve context for a question about an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="AgenticRetrieve-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.AgenticRetrieveStream(Amazon.Context.Model.AgenticRetrieveStreamRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.AgenticRetrieveStream(Amazon.Context.Model.AgenticRetrieveStreamRequest)" />
+      <member name="T:Amazon.Context.Model.AgenticRetrieveStreamRequest" />
+      <member name="T:Amazon.Context.Model.AgenticRetrieveStreamResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example asks which table holds customer orders. The response is an event stream; this example shows only its final result event, which carries the answer, the retrieved context, and a citation.
+        </para>
+        <code title="Ask a question about an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="AgenticRetrieveStream-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.AssociateCurationPolicy(Amazon.Context.Model.AssociateCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.AssociateCurationPolicy(Amazon.Context.Model.AssociateCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.AssociateCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.AssociateCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example associates a curation policy with an agent context, which then enforces the policy's latest published version.
+        </para>
+        <code title="Associate a curation policy with an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="AssociateCurationPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CancelOntologyInduction(Amazon.Context.Model.CancelOntologyInductionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CancelOntologyInduction(Amazon.Context.Model.CancelOntologyInductionRequest)" />
+      <member name="T:Amazon.Context.Model.CancelOntologyInductionRequest" />
+      <member name="T:Amazon.Context.Model.CancelOntologyInductionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example cancels an ontology induction that is still INDUCING, so no ontology is created.
+        </para>
+        <code title="Cancel an ontology induction" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CancelOntologyInduction-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CancelTask(Amazon.Context.Model.CancelTaskRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CancelTask(Amazon.Context.Model.CancelTaskRequest)" />
+      <member name="T:Amazon.Context.Model.CancelTaskRequest" />
+      <member name="T:Amazon.Context.Model.CancelTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example cancels a verified queries import task that is in progress, which moves it to CANCELLING.
+        </para>
+        <code title="Cancel a running task" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CancelTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CancelTask(Amazon.Context.Model.CancelTaskRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CancelTask(Amazon.Context.Model.CancelTaskRequest)" />
+      <member name="T:Amazon.Context.Model.CancelTaskRequest" />
+      <member name="T:Amazon.Context.Model.CancelTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example tries to cancel a task that is COMPLETED, which fails with ConflictException.
+        </para>
+        <code title="Cancel a task that has already completed, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CancelTask-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateAgentContext(Amazon.Context.Model.CreateAgentContextRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateAgentContext(Amazon.Context.Model.CreateAgentContextRequest)" />
+      <member name="T:Amazon.Context.Model.CreateAgentContextRequest" />
+      <member name="T:Amazon.Context.Model.CreateAgentContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an agent context over one AWS Glue Data Catalog connection, scoped to the sales database and mapped to the AWS managed Data ontology.
+        </para>
+        <code title="Create an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateAgentContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateChangeSet(Amazon.Context.Model.CreateChangeSetRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateChangeSet(Amazon.Context.Model.CreateChangeSetRequest)" />
+      <member name="T:Amazon.Context.Model.CreateChangeSetRequest" />
+      <member name="T:Amazon.Context.Model.CreateChangeSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates or replaces the retrieval instructions of an agent context with one update operation on the fixed instructions node. No curation policy holds direct changes, so AWS Context applies the change set right away.
+        </para>
+        <code title="Create or replace the retrieval instructions" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateChangeSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateChangeSet(Amazon.Context.Model.CreateChangeSetRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateChangeSet(Amazon.Context.Model.CreateChangeSetRequest)" />
+      <member name="T:Amazon.Context.Model.CreateChangeSetRequest" />
+      <member name="T:Amazon.Context.Model.CreateChangeSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds a relationship between two existing concepts. Because the request specifies accessControlConfig, only members of the group can read the change set's operations, and the change set is ACL_RESTRICTED. The relationship itself is visible to anyone who can read both concepts. AWS Context applies the change set right away because no curation policy holds it.
+        </para>
+        <code title="Create a relationship in a change set that only one group can read" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateChangeSet-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateConnection(Amazon.Context.Model.CreateConnectionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateConnection(Amazon.Context.Model.CreateConnectionRequest)" />
+      <member name="T:Amazon.Context.Model.CreateConnectionRequest" />
+      <member name="T:Amazon.Context.Model.CreateConnectionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a connection to the sales_db database in the AWS Glue Data Catalog of account 111122223333, with a role that AWS Context assumes to read the catalog and a role that the data producer assumes to push data. An AWS Glue Data Catalog connection is ACTIVE as soon as CreateConnection returns.
+        </para>
+        <code title="Create a connection to an AWS Glue Data Catalog" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateConnection-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateCurationPolicy(Amazon.Context.Model.CreateCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateCurationPolicy(Amazon.Context.Model.CreateCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.CreateCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.CreateCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a curation policy that holds change sets that trace analysis generates for review, and rejects a held proposal after 7 days without a decision.
+        </para>
+        <code title="Create a curation policy" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateCurationPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateCurationPolicyVersion(Amazon.Context.Model.CreateCurationPolicyVersionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateCurationPolicyVersion(Amazon.Context.Model.CreateCurationPolicyVersionRequest)" />
+      <member name="T:Amazon.Context.Model.CreateCurationPolicyVersionRequest" />
+      <member name="T:Amazon.Context.Model.CreateCurationPolicyVersionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example publishes the working copy of a draft curation policy as version 1, so the agent contexts associated with the policy start enforcing it.
+        </para>
+        <code title="Publish a curation policy" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateCurationPolicyVersion-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.CreateOntology(Amazon.Context.Model.CreateOntologyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.CreateOntology(Amazon.Context.Model.CreateOntologyRequest)" />
+      <member name="T:Amazon.Context.Model.CreateOntologyRequest" />
+      <member name="T:Amazon.Context.Model.CreateOntologyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an ontology from a Turtle (OWL) document that defines customers, orders, and the relationship between them.
+        </para>
+        <code title="Create an ontology" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="CreateOntology-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteAgentContext(Amazon.Context.Model.DeleteAgentContextRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteAgentContext(Amazon.Context.Model.DeleteAgentContextRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteAgentContextRequest" />
+      <member name="T:Amazon.Context.Model.DeleteAgentContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes the agent context ac-8d2b6f1e4a9c4e37b5d0a2c8f6e1b394; deletion is asynchronous, and the agent context no longer appears in GetAgentContext or ListAgentContexts as soon as deletion starts.
+        </para>
+        <code title="Delete an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteAgentContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteConnection(Amazon.Context.Model.DeleteConnectionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteConnection(Amazon.Context.Model.DeleteConnectionRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteConnectionRequest" />
+      <member name="T:Amazon.Context.Model.DeleteConnectionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b, which no agent context uses.
+        </para>
+        <code title="Delete a connection" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteConnection-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteCurationPolicy(Amazon.Context.Model.DeleteCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteCurationPolicy(Amazon.Context.Model.DeleteCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.DeleteCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a curation policy that isn't associated with any agent context.
+        </para>
+        <code title="Delete a curation policy" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteCurationPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteCurationPolicy(Amazon.Context.Model.DeleteCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteCurationPolicy(Amazon.Context.Model.DeleteCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.DeleteCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails because the curation policy is still associated with an agent context; disassociate it with DisassociateCurationPolicy first.
+        </para>
+        <code title="Delete a curation policy that is still associated with an agent context, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteCurationPolicy-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteOntology(Amazon.Context.Model.DeleteOntologyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteOntology(Amazon.Context.Model.DeleteOntologyRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyRequest" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an ontology and all of its versions.
+        </para>
+        <code title="Delete an ontology" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteOntology-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteOntology(Amazon.Context.Model.DeleteOntologyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteOntology(Amazon.Context.Model.DeleteOntologyRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyRequest" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails with ConflictException because an agent context still maps the ontology; remove the ontology from the agent context's connection mappings with UpdateAgentContext, then retry.
+        </para>
+        <code title="Delete an ontology that an agent context maps, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteOntology-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteOntologyInduction(Amazon.Context.Model.DeleteOntologyInductionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteOntologyInduction(Amazon.Context.Model.DeleteOntologyInductionRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyInductionRequest" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyInductionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a CANCELLED ontology induction.
+        </para>
+        <code title="Delete an ontology induction" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteOntologyInduction-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteOntologyInduction(Amazon.Context.Model.DeleteOntologyInductionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteOntologyInduction(Amazon.Context.Model.DeleteOntologyInductionRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyInductionRequest" />
+      <member name="T:Amazon.Context.Model.DeleteOntologyInductionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails with ConflictException because the induction's ontology is still a DRAFT; to delete the draft ontology and its induction together, call DeleteOntology.
+        </para>
+        <code title="Delete an ontology induction whose ontology is a draft, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteOntologyInduction-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DeleteResourcePolicy(Amazon.Context.Model.DeleteResourcePolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DeleteResourcePolicy(Amazon.Context.Model.DeleteResourcePolicyRequest)" />
+      <member name="T:Amazon.Context.Model.DeleteResourcePolicyRequest" />
+      <member name="T:Amazon.Context.Model.DeleteResourcePolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes the resource-based policy from an agent context, only if the stored policy is still at the given revision.
+        </para>
+        <code title="Remove the resource-based policy from an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DeleteResourcePolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.DisassociateCurationPolicy(Amazon.Context.Model.DisassociateCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.DisassociateCurationPolicy(Amazon.Context.Model.DisassociateCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.DisassociateCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.DisassociateCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example disassociates a curation policy from an agent context, so the agent context stops enforcing it.
+        </para>
+        <code title="Disassociate a curation policy from an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="DisassociateCurationPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ExecuteSql(Amazon.Context.Model.ExecuteSqlRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ExecuteSql(Amazon.Context.Model.ExecuteSqlRequest)" />
+      <member name="T:Amazon.Context.Model.ExecuteSqlRequest" />
+      <member name="T:Amazon.Context.Model.ExecuteSqlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example totals order value by sales region from an AWS Glue table that a connection in the agent context links, and returns the top three sales regions.
+        </para>
+        <code title="Run a SQL query" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ExecuteSql-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ExecuteSql(Amazon.Context.Model.ExecuteSqlRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ExecuteSql(Amazon.Context.Model.ExecuteSqlRequest)" />
+      <member name="T:Amazon.Context.Model.ExecuteSqlRequest" />
+      <member name="T:Amazon.Context.Model.ExecuteSqlResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails with ResourceNotFoundException because the connection isn't linked to the agent context.
+        </para>
+        <code title="Run a SQL query on a connection that isn't linked, which fails with ResourceNotFoundException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ExecuteSql-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetAgentContext(Amazon.Context.Model.GetAgentContextRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetAgentContext(Amazon.Context.Model.GetAgentContextRequest)" />
+      <member name="T:Amazon.Context.Model.GetAgentContextRequest" />
+      <member name="T:Amazon.Context.Model.GetAgentContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the configuration and status of the agent context ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53.
+        </para>
+        <code title="Get an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetAgentContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetChangeSet(Amazon.Context.Model.GetChangeSetRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetChangeSet(Amazon.Context.Model.GetChangeSetRequest)" />
+      <member name="T:Amazon.Context.Model.GetChangeSetRequest" />
+      <member name="T:Amazon.Context.Model.GetChangeSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the metadata of a change set that ontology grounding produced and that a curation policy holds for review, including the changeSetVersion to pass to UpdateChangeSet.
+        </para>
+        <code title="Get a change set" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetChangeSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetConnection(Amazon.Context.Model.GetConnectionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetConnection(Amazon.Context.Model.GetConnectionRequest)" />
+      <member name="T:Amazon.Context.Model.GetConnectionRequest" />
+      <member name="T:Amazon.Context.Model.GetConnectionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the configuration and status of the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b.
+        </para>
+        <code title="Get a connection" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetConnection-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetCurationPolicy(Amazon.Context.Model.GetCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetCurationPolicy(Amazon.Context.Model.GetCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.GetCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.GetCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns version 1 of a curation policy, including the Cedar policy document that the associated agent contexts enforce.
+        </para>
+        <code title="Get a published version of a curation policy" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetCurationPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetCurationProposal(Amazon.Context.Model.GetCurationProposalRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetCurationProposal(Amazon.Context.Model.GetCurationProposalRequest)" />
+      <member name="T:Amazon.Context.Model.GetCurationProposalRequest" />
+      <member name="T:Amazon.Context.Model.GetCurationProposalResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns a curation proposal that a curation policy held for review, including the revisionId to pass when you accept or reject it.
+        </para>
+        <code title="Get a curation proposal" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetCurationProposal-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetOntology(Amazon.Context.Model.GetOntologyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetOntology(Amazon.Context.Model.GetOntologyRequest)" />
+      <member name="T:Amazon.Context.Model.GetOntologyRequest" />
+      <member name="T:Amazon.Context.Model.GetOntologyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the current default version of an ontology, with its Turtle source document in place of the template.
+        </para>
+        <code title="Get an ontology and its source document" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetOntology-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetOntologyInduction(Amazon.Context.Model.GetOntologyInductionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetOntologyInduction(Amazon.Context.Model.GetOntologyInductionRequest)" />
+      <member name="T:Amazon.Context.Model.GetOntologyInductionRequest" />
+      <member name="T:Amazon.Context.Model.GetOntologyInductionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns an ontology induction that has finished and created a DRAFT ontology.
+        </para>
+        <code title="Get an ontology induction" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetOntologyInduction-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetResourcePolicy(Amazon.Context.Model.GetResourcePolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetResourcePolicy(Amazon.Context.Model.GetResourcePolicyRequest)" />
+      <member name="T:Amazon.Context.Model.GetResourcePolicyRequest" />
+      <member name="T:Amazon.Context.Model.GetResourcePolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the resource-based policy attached to an agent context, with the revision ID to pass to PutResourcePolicy or DeleteResourcePolicy.
+        </para>
+        <code title="Get the resource-based policy of an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetResourcePolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetResourcePolicy(Amazon.Context.Model.GetResourcePolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetResourcePolicy(Amazon.Context.Model.GetResourcePolicyRequest)" />
+      <member name="T:Amazon.Context.Model.GetResourcePolicyRequest" />
+      <member name="T:Amazon.Context.Model.GetResourcePolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example shows the ResourceNotFoundException returned when no resource-based policy is attached to the agent context.
+        </para>
+        <code title="Get the policy of an agent context that has none, which fails with ResourceNotFoundException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetResourcePolicy-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.GetTask(Amazon.Context.Model.GetTaskRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.GetTask(Amazon.Context.Model.GetTaskRequest)" />
+      <member name="T:Amazon.Context.Model.GetTaskRequest" />
+      <member name="T:Amazon.Context.Model.GetTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example gets a data dictionary import task that has completed and lists the change sets that it created.
+        </para>
+        <code title="Get a completed task" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="GetTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListAgentContexts(Amazon.Context.Model.ListAgentContextsRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListAgentContexts(Amazon.Context.Model.ListAgentContextsRequest)" />
+      <member name="T:Amazon.Context.Model.ListAgentContextsRequest" />
+      <member name="T:Amazon.Context.Model.ListAgentContextsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the agent contexts in the account.
+        </para>
+        <code title="List agent contexts" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListAgentContexts-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListChangeSetOperations(Amazon.Context.Model.ListChangeSetOperationsRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListChangeSetOperations(Amazon.Context.Model.ListChangeSetOperationsRequest)" />
+      <member name="T:Amazon.Context.Model.ListChangeSetOperationsRequest" />
+      <member name="T:Amazon.Context.Model.ListChangeSetOperationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns the operations in a change set that ontology grounding produced for one table: a link from the table to an ontology class, and a link from each of two columns to an ontology property.
+        </para>
+        <code title="List the operations in a change set" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListChangeSetOperations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListChangeSets(Amazon.Context.Model.ListChangeSetsRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListChangeSets(Amazon.Context.Model.ListChangeSetsRequest)" />
+      <member name="T:Amazon.Context.Model.ListChangeSetsRequest" />
+      <member name="T:Amazon.Context.Model.ListChangeSetsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists an agent context's published change sets, newest first, two per page.
+        </para>
+        <code title="List published change sets" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListChangeSets-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListConnections(Amazon.Context.Model.ListConnectionsRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListConnections(Amazon.Context.Model.ListConnectionsRequest)" />
+      <member name="T:Amazon.Context.Model.ListConnectionsRequest" />
+      <member name="T:Amazon.Context.Model.ListConnectionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the connections in the account, most recently updated first.
+        </para>
+        <code title="List connections" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListConnections-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListCurationPolicies(Amazon.Context.Model.ListCurationPoliciesRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListCurationPolicies(Amazon.Context.Model.ListCurationPoliciesRequest)" />
+      <member name="T:Amazon.Context.Model.ListCurationPoliciesRequest" />
+      <member name="T:Amazon.Context.Model.ListCurationPoliciesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the curation policies in the account, one published and one still a draft.
+        </para>
+        <code title="List the curation policies in your account" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListCurationPolicies-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListCurationProposals(Amazon.Context.Model.ListCurationProposalsRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListCurationProposals(Amazon.Context.Model.ListCurationProposalsRequest)" />
+      <member name="T:Amazon.Context.Model.ListCurationProposalsRequest" />
+      <member name="T:Amazon.Context.Model.ListCurationProposalsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the curation proposals of an agent context that are waiting for a curator's decision, newest first.
+        </para>
+        <code title="List the curation proposals waiting for review" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListCurationProposals-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListOntologies(Amazon.Context.Model.ListOntologiesRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListOntologies(Amazon.Context.Model.ListOntologiesRequest)" />
+      <member name="T:Amazon.Context.Model.ListOntologiesRequest" />
+      <member name="T:Amazon.Context.Model.ListOntologiesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the ontologies in the account: one created with CreateOntology and one created by an ontology induction and then published.
+        </para>
+        <code title="List ontologies" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListOntologies-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListOntologyInductions(Amazon.Context.Model.ListOntologyInductionsRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListOntologyInductions(Amazon.Context.Model.ListOntologyInductionsRequest)" />
+      <member name="T:Amazon.Context.Model.ListOntologyInductionsRequest" />
+      <member name="T:Amazon.Context.Model.ListOntologyInductionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the ontology inductions in the account: one that created a DRAFT ontology and one that was cancelled.
+        </para>
+        <code title="List ontology inductions" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListOntologyInductions-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListTagsForResource(Amazon.Context.Model.ListTagsForResourceRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListTagsForResource(Amazon.Context.Model.ListTagsForResourceRequest)" />
+      <member name="T:Amazon.Context.Model.ListTagsForResourceRequest" />
+      <member name="T:Amazon.Context.Model.ListTagsForResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the tags on the agent context ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d.
+        </para>
+        <code title="List the tags on an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListTagsForResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.ListTasks(Amazon.Context.Model.ListTasksRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.ListTasks(Amazon.Context.Model.ListTasksRequest)" />
+      <member name="T:Amazon.Context.Model.ListTasksRequest" />
+      <member name="T:Amazon.Context.Model.ListTasksResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the tasks of an agent context, newest first.
+        </para>
+        <code title="List the tasks of an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="ListTasks-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.PutResourcePolicy(Amazon.Context.Model.PutResourcePolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.PutResourcePolicy(Amazon.Context.Model.PutResourcePolicyRequest)" />
+      <member name="T:Amazon.Context.Model.PutResourcePolicyRequest" />
+      <member name="T:Amazon.Context.Model.PutResourcePolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lets account 444455556666 also get an agent context, in addition to searching and traversing it, replacing the policy at the revision that GetResourcePolicy returned.
+        </para>
+        <code title="Attach a resource-based policy to an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="PutResourcePolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.PutResourcePolicy(Amazon.Context.Model.PutResourcePolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.PutResourcePolicy(Amazon.Context.Model.PutResourcePolicyRequest)" />
+      <member name="T:Amazon.Context.Model.PutResourcePolicyRequest" />
+      <member name="T:Amazon.Context.Model.PutResourcePolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example shows the ConflictException returned when expectedRevisionId doesn't match the stored revision because another writer changed the policy first.
+        </para>
+        <code title="Put a policy with a stale revision ID, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="PutResourcePolicy-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.PutTrace(Amazon.Context.Model.PutTraceRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.PutTrace(Amazon.Context.Model.PutTraceRequest)" />
+      <member name="T:Amazon.Context.Model.PutTraceRequest" />
+      <member name="T:Amazon.Context.Model.PutTraceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example submits two Amazon Bedrock Converse messages from one agent session so that AWS Context can learn from them.
+        </para>
+        <code title="Submit agent traces for analysis" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="PutTrace-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.RejectCurationProposal(Amazon.Context.Model.RejectCurationProposalRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.RejectCurationProposal(Amazon.Context.Model.RejectCurationProposalRequest)" />
+      <member name="T:Amazon.Context.Model.RejectCurationProposalRequest" />
+      <member name="T:Amazon.Context.Model.RejectCurationProposalResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example rejects a curation proposal that is waiting for review, so AWS Context doesn't apply its change set to the agent context.
+        </para>
+        <code title="Reject a curation proposal" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="RejectCurationProposal-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.SearchAgentContext(Amazon.Context.Model.SearchAgentContextRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.SearchAgentContext(Amazon.Context.Model.SearchAgentContextRequest)" />
+      <member name="T:Amazon.Context.Model.SearchAgentContextRequest" />
+      <member name="T:Amazon.Context.Model.SearchAgentContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example runs a semantic search for customer orders and returns the two best-matching nodes, an AWS Glue table and one of its columns.
+        </para>
+        <code title="Search an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="SearchAgentContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.StartOntologyInduction(Amazon.Context.Model.StartOntologyInductionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.StartOntologyInduction(Amazon.Context.Model.StartOntologyInductionRequest)" />
+      <member name="T:Amazon.Context.Model.StartOntologyInductionRequest" />
+      <member name="T:Amazon.Context.Model.StartOntologyInductionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example starts an ontology induction from one Markdown document; the induction runs asynchronously and creates a DRAFT ontology when it finishes.
+        </para>
+        <code title="Start an ontology induction" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="StartOntologyInduction-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.StartTask(Amazon.Context.Model.StartTaskRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.StartTask(Amazon.Context.Model.StartTaskRequest)" />
+      <member name="T:Amazon.Context.Model.StartTaskRequest" />
+      <member name="T:Amazon.Context.Model.StartTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example starts a task that imports a CSV data dictionary that describes the columns of a sales table.
+        </para>
+        <code title="Import a data dictionary into an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="StartTask-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.StartTask(Amazon.Context.Model.StartTaskRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.StartTask(Amazon.Context.Model.StartTaskRequest)" />
+      <member name="T:Amazon.Context.Model.StartTaskRequest" />
+      <member name="T:Amazon.Context.Model.StartTaskResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example starts a task that imports version 1.2.0 of an ontology into an agent context.
+        </para>
+        <code title="Import an ontology into an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="StartTask-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.TagResource(Amazon.Context.Model.TagResourceRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.TagResource(Amazon.Context.Model.TagResourceRequest)" />
+      <member name="T:Amazon.Context.Model.TagResourceRequest" />
+      <member name="T:Amazon.Context.Model.TagResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds two tags to the agent context ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d.
+        </para>
+        <code title="Add tags to an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="TagResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.TraverseAgentContext(Amazon.Context.Model.TraverseAgentContextRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.TraverseAgentContext(Amazon.Context.Model.TraverseAgentContextRequest)" />
+      <member name="T:Amazon.Context.Model.TraverseAgentContextRequest" />
+      <member name="T:Amazon.Context.Model.TraverseAgentContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example follows outgoing HAS_COLUMN edges one hop from an AWS Glue table node, and returns two of the table's columns with the edge that connects each one to the table.
+        </para>
+        <code title="Traverse from a node" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="TraverseAgentContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UntagResource(Amazon.Context.Model.UntagResourceRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UntagResource(Amazon.Context.Model.UntagResourceRequest)" />
+      <member name="T:Amazon.Context.Model.UntagResourceRequest" />
+      <member name="T:Amazon.Context.Model.UntagResourceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes the team tag from the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b.
+        </para>
+        <code title="Remove a tag from a connection" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UntagResource-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UpdateAgentContext(Amazon.Context.Model.UpdateAgentContextRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UpdateAgentContext(Amazon.Context.Model.UpdateAgentContextRequest)" />
+      <member name="T:Amazon.Context.Model.UpdateAgentContextRequest" />
+      <member name="T:Amazon.Context.Model.UpdateAgentContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example turns on trace analysis for the agent context ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53 with an IAM role in the same account, and updates its description.
+        </para>
+        <code title="Turn on trace analysis for an agent context" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UpdateAgentContext-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UpdateChangeSet(Amazon.Context.Model.UpdateChangeSetRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UpdateChangeSet(Amazon.Context.Model.UpdateChangeSetRequest)" />
+      <member name="T:Amazon.Context.Model.UpdateChangeSetRequest" />
+      <member name="T:Amazon.Context.Model.UpdateChangeSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example drops one column link from a grounding change set that is held for review, copying the operation unchanged from ListChangeSetOperations, and returns the change set's new version.
+        </para>
+        <code title="Drop a link from a change set" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UpdateChangeSet-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UpdateChangeSet(Amazon.Context.Model.UpdateChangeSetRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UpdateChangeSet(Amazon.Context.Model.UpdateChangeSetRequest)" />
+      <member name="T:Amazon.Context.Model.UpdateChangeSetRequest" />
+      <member name="T:Amazon.Context.Model.UpdateChangeSetResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails with a ConflictException because the change set was edited after the caller read version 1 with GetChangeSet.
+        </para>
+        <code title="Update a change set with a stale version, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UpdateChangeSet-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UpdateConnection(Amazon.Context.Model.UpdateConnectionRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UpdateConnection(Amazon.Context.Model.UpdateConnectionRequest)" />
+      <member name="T:Amazon.Context.Model.UpdateConnectionRequest" />
+      <member name="T:Amazon.Context.Model.UpdateConnectionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds the marketing_db database to the scope of the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b and keeps its ingestion role, which every update must specify.
+        </para>
+        <code title="Update the scope of a connection" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UpdateConnection-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UpdateCurationPolicy(Amazon.Context.Model.UpdateCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UpdateCurationPolicy(Amazon.Context.Model.UpdateCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.UpdateCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.UpdateCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example changes the working copy of a curation policy to also hold change sets that ontology grounding generates, and extends the auto-reject window to 14 days.
+        </para>
+        <code title="Update a curation policy" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UpdateCurationPolicy-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Context.IAmazonContext.UpdateCurationPolicy(Amazon.Context.Model.UpdateCurationPolicyRequest)" />
+      <member name="M:Amazon.Context.AmazonContextClient.UpdateCurationPolicy(Amazon.Context.Model.UpdateCurationPolicyRequest)" />
+      <member name="T:Amazon.Context.Model.UpdateCurationPolicyRequest" />
+      <member name="T:Amazon.Context.Model.UpdateCurationPolicyResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example fails because another edit changed the policy's working copy after the caller last read it, so the revision ID no longer matches.
+        </para>
+        <code title="Update a curation policy with a stale revision ID, which fails with ConflictException" source=".\AWSSDKDocSamples\Context\Context.GeneratedSamples.cs" region="UpdateCurationPolicy-2" />
+      </example>
+    </value>
+  </doc>
+</docs>

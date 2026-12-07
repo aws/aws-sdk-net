@@ -35,6 +35,20 @@ namespace Amazon.DevOpsAgent.Model
     public partial class ServiceDetails
     {
         /// <summary>
+        /// Gets and sets the property Agentspace. 
+        /// <para>
+        /// The service-specific configuration details to use when registering a service of type
+        /// AgentSpace.
+        /// </para>
+        /// </summary>
+        public AgentSpaceServiceDetails Agentspace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Agentspace property is set.
+        /// </summary>
+        internal bool IsSetAgentspace() => this.Agentspace != null;
+
+        /// <summary>
         /// Gets and sets the property Azureidentity. 
         /// <para>
         /// Azure integration with AWS Outbound Identity Federation specific service details.

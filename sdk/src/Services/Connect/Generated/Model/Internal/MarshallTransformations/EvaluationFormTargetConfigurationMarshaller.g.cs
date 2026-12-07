@@ -45,6 +45,12 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAutomatedParticipantRole())
+            {
+                context.Writer.WritePropertyName("AutomatedParticipantRole");
+                context.Writer.WriteStringValue(requestObject.AutomatedParticipantRole);
+            }
+
             if (requestObject.IsSetContactInteractionType())
             {
                 context.Writer.WritePropertyName("ContactInteractionType");

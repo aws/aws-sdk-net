@@ -67,6 +67,27 @@ namespace Amazon.Budgets.Model
         internal bool IsSetMaxResults() => this.MaxResults.HasValue;
 
         /// <summary>
+        /// Gets and sets the property Metrics. 
+        /// <para>
+        /// The metrics to filter by. If you specify this parameter, the response includes only
+        /// budgets that use one of the specified metrics.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 10)]
+        public List<string> Metrics { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Metrics property is set.
+        /// </summary>
+        internal bool IsSetMetrics() => this.Metrics != null && (this.Metrics.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property NextToken. 
         /// <para>
         /// The pagination token that you include in your request to indicate the next set of

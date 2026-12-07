@@ -148,6 +148,19 @@ namespace Amazon.RedshiftServerless.Model
         internal bool IsSetIamRoles() => this.IamRoles != null && (this.IamRoles.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property IdentityConfiguration. 
+        /// <para>
+        /// The identity configuration of the namespace.
+        /// </para>
+        /// </summary>
+        public IdentityConfiguration IdentityConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityConfiguration property is set.
+        /// </summary>
+        internal bool IsSetIdentityConfiguration() => this.IdentityConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property KmsKeyId. 
         /// <para>
         /// The ID of the Amazon Web Services Key Management Service key used to encrypt your

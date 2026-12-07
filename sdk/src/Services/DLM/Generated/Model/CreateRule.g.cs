@@ -51,8 +51,8 @@ namespace Amazon.DLM.Model
         /// Gets and sets the property CronExpression. 
         /// <para>
         /// The schedule, as a Cron expression. The schedule interval must be between 1 hour and
-        /// 1 year. For more information, see the <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cron-expressions.html">Cron
-        /// expressions reference</a> in the <i>Amazon EventBridge User Guide</i>.
+        /// 1 year. For more information, see the <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html">Cron
+        /// and rate expressions</a> in the <i>Amazon EventBridge User Guide</i>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 17, Max = 106)]

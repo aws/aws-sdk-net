@@ -139,7 +139,7 @@ internal static class ShapeSubstitutions
         {
             throw new GeneratorException($"{context} modifies a shape substituted by '{to}', which a request already sends; the modifiers can't apply to the substituted members alone.");
         }
-        if (modifier.Exclude.Count > 0 || modifier.DeprecatedMessage is not null)
+        if (modifier.HasExclusions() || modifier.DeprecatedMessage is not null || modifier.ShapeDocumentation is not null)
         {
             throw new GeneratorException($"{context} modifies a substituted shape, which only supports modify and inject.");
         }
@@ -149,8 +149,9 @@ internal static class ShapeSubstitutions
 
         foreach (var (memberName, property) in modifier.Modify.SelectMany(entry => entry))
         {
-            if (property.DeprecatedMessage is not null || property.AccessModifier is not null || property.OverridesBaseMember
-                || (property.EmitPropertyName ?? memberName) != customizations.EmittedName(newName, memberName))
+            // The merge below copies only locationName and customMarshall, so any other key would be dropped silently.
+            var allowed = new PropertyModifier { LocationName = property.LocationName, CustomMarshall = property.CustomMarshall, EmitPropertyName = property.EmitPropertyName };
+            if (property != allowed || (property.EmitPropertyName ?? memberName) != customizations.EmittedName(newName, memberName))
             {
                 throw new GeneratorException($"{context} modifies '{memberName}' in a way that changes the emitted '{newName}' class; only locationName and customMarshall are supported.");
             }
@@ -273,8 +274,8 @@ internal static class ShapeSubstitutions
         }
     }
 
-    // TODO: C2J merges shapes renamed to one name (S3's Grant and TargetGrant both become S3Grant). This also
-    // scans unreachable shapes: S3 renames Rule, used only by operations it excludes, to its existing LifecycleRule.
+    // TODO: C2J merges shapes renamed to one name; this throws instead. No service needs the merge (S3 uses emitAsShape
+    // for TargetGrant). This also scans unreachable shapes.
     // Exceptions share the model namespace, so compare the generated type names (error Foo emits FooException).
     // Service, resource and operation shapes emit no type of their own (an operation emits FooRequest and
     // FooResponse), so a rename may take their name, as C2J's models do (Pinpoint's CreateRecommenderConfiguration).

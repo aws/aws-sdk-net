@@ -63,6 +63,20 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetBuyerIdentifier() => this.BuyerIdentifier != null;
 
         /// <summary>
+        /// Gets and sets the property EinvoiceDeliveryEmail. 
+        /// <para>
+        /// The test environment email address that receives customer invoices for Zip.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 1024)]
+        public string EinvoiceDeliveryEmail { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EinvoiceDeliveryEmail property is set.
+        /// </summary>
+        internal bool IsSetEinvoiceDeliveryEmail() => this.EinvoiceDeliveryEmail != null;
+
+        /// <summary>
         /// Gets and sets the property ProcurementPortalInstanceEndpoint. 
         /// <para>
         /// The endpoint URL where e-invoices will be delivered in the test environment.
@@ -108,8 +122,19 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property SupplierIdentifier. 
         /// <para>
-        /// The unique identifier to use for the supplier in the test environment.
+        /// Specifies the supplier identifier in the test environment. The value depends on the
+        /// portal:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// For Coupa, specify a free-form value.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For all other portals, use the exact <c>SupplierIdentifier</c> that <c>ListProcurementPortalSuppliers</c>
+        /// returns for the test environment.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1024)]
         public string SupplierIdentifier { get; set; }

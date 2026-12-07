@@ -58,6 +58,12 @@ namespace Amazon.S3Control.Model
         /// associated with your Identity Center instance. If the grant includes an application
         /// ARN, the grantee can only access the S3 data through this application. 
         /// </para>
+        ///  
+        /// <para>
+        /// Grants with an application ARN match only users who sign in through an IAM Identity
+        /// Center instance that uses the legacy experience, not the simplified experience for
+        /// trusted identity propagation.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 10, Max = 1224)]
         public string ApplicationArn { get; set; }
@@ -85,11 +91,51 @@ namespace Amazon.S3Control.Model
         /// <summary>
         /// Gets and sets the property GranteeIdentifier. 
         /// <para>
-        /// The unique identifer of the <c>Grantee</c>. If the grantee type is <c>IAM</c>, the
-        /// identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the grantee
-        /// type is a directory user or group, the identifier is 128-bit universally unique identifier
-        /// (UUID) in the format <c>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</c>. You can obtain this
-        /// UUID from your Amazon Web Services IAM Identity Center instance.
+        /// The unique identifier of the <c>Grantee</c>. The format depends on the grantee type:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>IAM</c> - The IAM Amazon Resource Name (ARN) of the user or role.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>DIRECTORY_USER</c> - The user's name, or the ID that IAM Identity Center uses
+        /// for the user, for example, <c>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</c>. For IAM federation,
+        /// the name is the subject that IAM sets from your identity provider token, for example,
+        /// the user ID <c>00u1a2b3c4EXAMPLE</c>. For IAM Identity Center, the name is the user's
+        /// username.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>DIRECTORY_GROUP</c> - The group's display name in IAM Identity Center, for example,
+        /// <c>finance-analysts</c>, or the group's IAM Identity Center ID.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ATTRIBUTE</c> - One runtime claim and its value, in the form <c>aws:TransactionContext/IdentityProvider/<i>key</i>=<i>value</i>
+        /// </c>, for example, <c>aws:TransactionContext/IdentityProvider/department=Finance</c>.
+        /// Each attribute grant contains one key and one value.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// S3 Access Grants stores the identifier exactly as you enter it. It compares identifiers
+        /// exactly, and the comparison is case sensitive. S3 Access Grants doesn't check that
+        /// the user, group, or attribute exists when you create the grant.
+        /// </para>
+        ///  
+        /// <para>
+        /// User names can be up to 128 characters long. They can contain letters, numbers, spaces,
+        /// and the characters <c>_ . : / = + - @</c>. Group names can be up to 128 characters
+        /// long. They can contain any character that IAM Identity Center allows in a group display
+        /// name, such as <c>R&amp;D</c> or <c>Finance (EU)</c>. Attribute keys and values can
+        /// each be up to 128 characters long. Both can contain letters, numbers, and the characters
+        /// <c>_ . : / + - @</c>. Values can also contain spaces and <c>=</c>. As a best practice,
+        /// use an immutable user ID from your identity provider instead of an email address.
+        /// </para>
+        ///  
+        /// <para>
+        /// The filter matches the identifier stored in the grant. A grant for a user's name and
+        /// a grant for the same user's IAM Identity Center user ID are separate grants.
         /// </para>
         /// </summary>
         public string GranteeIdentifier { get; set; }
@@ -111,15 +157,22 @@ namespace Amazon.S3Control.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>DIRECTORY_USER</c> - Your corporate directory user. You can use this option if
-        /// you have added your corporate identity directory to IAM Identity Center and associated
-        /// the IAM Identity Center instance with your S3 Access Grants instance.
+        ///  <c>DIRECTORY_USER</c> - A user from your corporate directory. The user can sign in
+        /// through IAM Identity Center or through IAM federation with your external identity
+        /// provider.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>DIRECTORY_GROUP</c> - Your corporate directory group. You can use this option
-        /// if you have added your corporate identity directory to IAM Identity Center and associated
-        /// the IAM Identity Center instance with your S3 Access Grants instance.
+        ///  <c>DIRECTORY_GROUP</c> - A group from your corporate directory. Group grants match
+        /// users who sign in through IAM Identity Center. They also match users who sign in through
+        /// IAM federation when the IAM identity provider is configured for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based
+        /// access</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ATTRIBUTE</c> - A runtime claim that you map on your IAM identity provider, such
+        /// as a department. The grant matches every user who signs in through IAM federation
+        /// with this runtime claim and value.
         /// </para>
         ///  </li> </ul>
         /// </summary>

@@ -492,6 +492,11 @@ namespace Amazon.CloudFormation
         public static readonly Category ACTIVATED = new Category("ACTIVATED");
 
         /// <summary>
+        /// Constant AWS_MANAGED for Category
+        /// </summary>
+        public static readonly Category AWS_MANAGED = new Category("AWS_MANAGED");
+
+        /// <summary>
         /// Constant AWS_TYPES for Category
         /// </summary>
         public static readonly Category AWS_TYPES = new Category("AWS_TYPES");
@@ -1669,6 +1674,47 @@ namespace Amazon.CloudFormation
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HandlerErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HookCategory.
+    /// </summary>
+    public class HookCategory : ConstantClass
+    {
+        /// <summary>
+        /// Constant CUSTOM for HookCategory
+        /// </summary>
+        public static readonly HookCategory CUSTOM = new HookCategory("CUSTOM");
+
+        /// <summary>
+        /// Constant MANAGED for HookCategory
+        /// </summary>
+        public static readonly HookCategory MANAGED = new HookCategory("MANAGED");
+
+        /// <summary>
+        /// Constructs a custom HookCategory for a value not among the defined constants.
+        /// </summary>
+        public HookCategory(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HookCategory FindValue(string value)
+        {
+            return FindValue<HookCategory>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HookCategory(string value)
         {
             return FindValue(value);
         }

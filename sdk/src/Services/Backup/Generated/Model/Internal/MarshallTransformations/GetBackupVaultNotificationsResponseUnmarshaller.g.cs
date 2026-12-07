@@ -73,6 +73,13 @@ namespace Amazon.Backup.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("ReportsInS3", targetDepth, ref reader))
+                {
+                    var unmarshaller = ReportsInS3ConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.ReportsInS3 = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("SNSTopicArn", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

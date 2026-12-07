@@ -240,6 +240,43 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Accepts an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To reject the attachment,
+        /// use <a>RejectTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AcceptTransitGatewaySseConnectAttachment service method.</param>
+        /// <returns>The response from the AcceptTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachment">REST API Reference for AcceptTransitGatewaySseConnectAttachment Operation</seealso>
+        AcceptTransitGatewaySseConnectAttachmentResponse AcceptTransitGatewaySseConnectAttachment(AcceptTransitGatewaySseConnectAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Accepts an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To reject the attachment,
+        /// use <a>RejectTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AcceptTransitGatewaySseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AcceptTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachment">REST API Reference for AcceptTransitGatewaySseConnectAttachment Operation</seealso>
+        Task<AcceptTransitGatewaySseConnectAttachmentResponse> AcceptTransitGatewaySseConnectAttachmentAsync(AcceptTransitGatewaySseConnectAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Accepts a request to attach a VPC to a transit gateway.
         /// 
         ///  
@@ -6574,12 +6611,6 @@ namespace Amazon.EC2
 #if NETFRAMEWORK
         /// <summary>
         /// Creates a secondary network.
-        /// 
-        ///  
-        /// <para>
-        /// The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
-        /// addresses) and /12 netmask (1,048,576 IP addresses).
-        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetwork service method.</param>
         /// <returns>The response from the CreateSecondaryNetwork service method, as returned by EC2.</returns>
@@ -6589,12 +6620,6 @@ namespace Amazon.EC2
 
         /// <summary>
         /// Creates a secondary network.
-        /// 
-        ///  
-        /// <para>
-        /// The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
-        /// addresses) and /12 netmask (1,048,576 IP addresses).
-        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetwork service method.</param>
         /// <param name="cancellationToken">
@@ -6603,6 +6628,119 @@ namespace Amazon.EC2
         /// <returns>The response from the CreateSecondaryNetwork service method, as returned by EC2.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetwork">REST API Reference for CreateSecondaryNetwork Operation</seealso>
         Task<CreateSecondaryNetworkResponse> CreateSecondaryNetworkAsync(CreateSecondaryNetworkRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a secondary network ACL in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary network ACL provides stateless filtering of inbound and outbound traffic
+        /// for the secondary subnets that it is associated with.
+        /// </para>
+        ///  
+        /// <para>
+        /// A secondary network ACL doesn't filter traffic between instances in the same secondary
+        /// subnet. Traffic that matches no entry is denied. This operation is supported only
+        /// for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAcl service method.</param>
+        /// <returns>The response from the CreateSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAcl">REST API Reference for CreateSecondaryNetworkAcl Operation</seealso>
+        CreateSecondaryNetworkAclResponse CreateSecondaryNetworkAcl(CreateSecondaryNetworkAclRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a secondary network ACL in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary network ACL provides stateless filtering of inbound and outbound traffic
+        /// for the secondary subnets that it is associated with.
+        /// </para>
+        ///  
+        /// <para>
+        /// A secondary network ACL doesn't filter traffic between instances in the same secondary
+        /// subnet. Traffic that matches no entry is denied. This operation is supported only
+        /// for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAcl service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAcl">REST API Reference for CreateSecondaryNetworkAcl Operation</seealso>
+        Task<CreateSecondaryNetworkAclResponse> CreateSecondaryNetworkAclAsync(CreateSecondaryNetworkAclRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates a secondary network ACL with a secondary subnet. The secondary network
+        /// ACL and the secondary subnet must belong to the same secondary network. The address
+        /// family of the secondary network ACL must match the address family of the secondary
+        /// subnet's CIDR block. This operation is supported only for secondary subnets in <c>virtual-edge</c>
+        /// secondary networks.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclAssociation service method.</param>
+        /// <returns>The response from the CreateSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociation">REST API Reference for CreateSecondaryNetworkAclAssociation Operation</seealso>
+        CreateSecondaryNetworkAclAssociationResponse CreateSecondaryNetworkAclAssociation(CreateSecondaryNetworkAclAssociationRequest request);
+#endif
+
+        /// <summary>
+        /// Associates a secondary network ACL with a secondary subnet. The secondary network
+        /// ACL and the secondary subnet must belong to the same secondary network. The address
+        /// family of the secondary network ACL must match the address family of the secondary
+        /// subnet's CIDR block. This operation is supported only for secondary subnets in <c>virtual-edge</c>
+        /// secondary networks.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociation">REST API Reference for CreateSecondaryNetworkAclAssociation Operation</seealso>
+        Task<CreateSecondaryNetworkAclAssociationResponse> CreateSecondaryNetworkAclAssociationAsync(CreateSecondaryNetworkAclAssociationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates one or more entries in a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// Each secondary network ACL has a set of numbered ingress entries and a separate set
+        /// of numbered egress entries. When determining whether a packet is allowed in or out
+        /// of a secondary subnet that is associated with the secondary network ACL, we process
+        /// the entries in ascending order by rule number. Each entry must have a unique combination
+        /// of direction and rule number in the secondary network ACL.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclEntries service method.</param>
+        /// <returns>The response from the CreateSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntries">REST API Reference for CreateSecondaryNetworkAclEntries Operation</seealso>
+        CreateSecondaryNetworkAclEntriesResponse CreateSecondaryNetworkAclEntries(CreateSecondaryNetworkAclEntriesRequest request);
+#endif
+
+        /// <summary>
+        /// Creates one or more entries in a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// Each secondary network ACL has a set of numbered ingress entries and a separate set
+        /// of numbered egress entries. When determining whether a packet is allowed in or out
+        /// of a secondary subnet that is associated with the secondary network ACL, we process
+        /// the entries in ascending order by rule number. Each entry must have a unique combination
+        /// of direction and rule number in the secondary network ACL.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSecondaryNetworkAclEntries service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntries">REST API Reference for CreateSecondaryNetworkAclEntries Operation</seealso>
+        Task<CreateSecondaryNetworkAclEntriesResponse> CreateSecondaryNetworkAclEntriesAsync(CreateSecondaryNetworkAclEntriesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -6616,9 +6754,12 @@ namespace Amazon.EC2
         /// </para>
         ///  
         /// <para>
-        /// The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses)
-        /// and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses
-        /// and the last IP address in each secondary subnet for internal use.
+        /// For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For
+        /// an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon
+        /// Web Services reserves IP addresses in each secondary subnet for internal use. In an
+        /// <c>rdma</c> secondary subnet, Amazon Web Services reserves the first four IP addresses
+        /// and the last IP address. In a <c>virtual-edge</c> secondary subnet, Amazon Web Services
+        /// reserves the first five IP addresses and the last IP address.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondarySubnet service method.</param>
@@ -6638,9 +6779,12 @@ namespace Amazon.EC2
         /// </para>
         ///  
         /// <para>
-        /// The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses)
-        /// and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses
-        /// and the last IP address in each secondary subnet for internal use.
+        /// For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For
+        /// an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon
+        /// Web Services reserves IP addresses in each secondary subnet for internal use. In an
+        /// <c>rdma</c> secondary subnet, Amazon Web Services reserves the first four IP addresses
+        /// and the last IP address. In a <c>virtual-edge</c> secondary subnet, Amazon Web Services
+        /// reserves the first five IP addresses and the last IP address.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSecondarySubnet service method.</param>
@@ -7955,6 +8099,236 @@ namespace Amazon.EC2
         /// <returns>The response from the CreateVerifiedAccessTrustProvider service method, as returned by EC2.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVerifiedAccessTrustProvider">REST API Reference for CreateVerifiedAccessTrustProvider Operation</seealso>
         Task<CreateVerifiedAccessTrustProviderResponse> CreateVerifiedAccessTrustProviderAsync(CreateVerifiedAccessTrustProviderRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a virtual edge network gateway in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary network must have the network type <c>virtual-edge</c>. The virtual
+        /// edge network gateway is in the same Availability Zone as the secondary network.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGateway service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGateway">REST API Reference for CreateVirtualEdgeNetworkGateway Operation</seealso>
+        CreateVirtualEdgeNetworkGatewayResponse CreateVirtualEdgeNetworkGateway(CreateVirtualEdgeNetworkGatewayRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a virtual edge network gateway in a secondary network.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary network must have the network type <c>virtual-edge</c>. The virtual
+        /// edge network gateway is in the same Availability Zone as the secondary network.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGateway">REST API Reference for CreateVirtualEdgeNetworkGateway Operation</seealso>
+        Task<CreateVirtualEdgeNetworkGatewayResponse> CreateVirtualEdgeNetworkGatewayAsync(CreateVirtualEdgeNetworkGatewayRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an allowed advertisement for a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement specifies a CIDR block that the virtual edge network gateway
+        /// is allowed to advertise, and where the CIDR block can be advertised.
+        /// </para>
+        ///  
+        /// <para>
+        /// Specify one of the following combinations:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>IpamPoolId</c> and exactly one of <c>Ipv4CidrBlock</c> or <c>Ipv6CidrBlock</c>,
+        /// to allow a CIDR block from an IPAM pool.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Exactly one of <c>Ipv4NetmaskLength</c> or <c>Ipv6NetmaskLength</c>, without <c>IpamPoolId</c>
+        /// or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for CreateVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an allowed advertisement for a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement specifies a CIDR block that the virtual edge network gateway
+        /// is allowed to advertise, and where the CIDR block can be advertised.
+        /// </para>
+        ///  
+        /// <para>
+        /// Specify one of the following combinations:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>IpamPoolId</c> and exactly one of <c>Ipv4CidrBlock</c> or <c>Ipv6CidrBlock</c>,
+        /// to allow a CIDR block from an IPAM pool.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Exactly one of <c>Ipv4NetmaskLength</c> or <c>Ipv6NetmaskLength</c>, without <c>IpamPoolId</c>
+        /// or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for CreateVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        Task<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementAsync(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a route table for a virtual edge network gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTable">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        CreateVirtualEdgeNetworkGatewayRouteTableResponse CreateVirtualEdgeNetworkGatewayRouteTable(CreateVirtualEdgeNetworkGatewayRouteTableRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a route table for a virtual edge network gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTable">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        Task<CreateVirtualEdgeNetworkGatewayRouteTableResponse> CreateVirtualEdgeNetworkGatewayRouteTableAsync(CreateVirtualEdgeNetworkGatewayRouteTableRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Associates a virtual edge network gateway route table with a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary subnet must be in the same secondary network as the route table. The
+        /// address family of the route table must match the address family of the secondary subnet
+        /// CIDR block.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse CreateVirtualEdgeNetworkGatewayRouteTableAssociation(CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest request);
+#endif
+
+        /// <summary>
+        /// Associates a virtual edge network gateway route table with a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// The secondary subnet must be in the same secondary network as the route table. The
+        /// address family of the route table must match the address family of the secondary subnet
+        /// CIDR block.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for CreateVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        Task<CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse> CreateVirtualEdgeNetworkGatewayRouteTableAssociationAsync(CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates one or more static routes in a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// The request creates all of the specified routes or none of them. Each destination
+        /// CIDR block must be unique in the request and must not already exist in the route table.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutes">REST API Reference for CreateVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        CreateVirtualEdgeNetworkGatewayRoutesResponse CreateVirtualEdgeNetworkGatewayRoutes(CreateVirtualEdgeNetworkGatewayRoutesRequest request);
+#endif
+
+        /// <summary>
+        /// Creates one or more static routes in a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// The request creates all of the specified routes or none of them. Each destination
+        /// CIDR block must be unique in the request and must not already exist in the route table.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutes">REST API Reference for CreateVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        Task<CreateVirtualEdgeNetworkGatewayRoutesResponse> CreateVirtualEdgeNetworkGatewayRoutesAsync(CreateVirtualEdgeNetworkGatewayRoutesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a virtual edge network route server peer in a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route
+        /// server endpoint and your instances that run a BGP daemon in the secondary subnet.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each secondary subnet has two route server endpoints, <c>endpoint-1</c> and <c>endpoint-2</c>.
+        /// Each route server peer connects to one endpoint, so for redundancy, create a route
+        /// server peer for each endpoint with the same settings.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeer">REST API Reference for CreateVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        CreateVirtualEdgeNetworkRouteServerPeerResponse CreateVirtualEdgeNetworkRouteServerPeer(CreateVirtualEdgeNetworkRouteServerPeerRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a virtual edge network route server peer in a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route
+        /// server endpoint and your instances that run a BGP daemon in the secondary subnet.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each secondary subnet has two route server endpoints, <c>endpoint-1</c> and <c>endpoint-2</c>.
+        /// Each route server peer connects to one endpoint, so for redundancy, create a route
+        /// server peer for each endpoint with the same settings.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeer">REST API Reference for CreateVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        Task<CreateVirtualEdgeNetworkRouteServerPeerResponse> CreateVirtualEdgeNetworkRouteServerPeerAsync(CreateVirtualEdgeNetworkRouteServerPeerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -10279,8 +10653,9 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes a secondary network. You must delete all secondary subnets in the secondary
-        /// network before you can delete the secondary network.
+        /// Deletes a secondary network. You must delete all secondary subnets, virtual edge network
+        /// gateways, and secondary network ACLs in the secondary network before you can delete
+        /// the secondary network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetwork service method.</param>
         /// <returns>The response from the DeleteSecondaryNetwork service method, as returned by EC2.</returns>
@@ -10289,8 +10664,9 @@ namespace Amazon.EC2
 #endif
 
         /// <summary>
-        /// Deletes a secondary network. You must delete all secondary subnets in the secondary
-        /// network before you can delete the secondary network.
+        /// Deletes a secondary network. You must delete all secondary subnets, virtual edge network
+        /// gateways, and secondary network ACLs in the secondary network before you can delete
+        /// the secondary network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetwork service method.</param>
         /// <param name="cancellationToken">
@@ -10302,8 +10678,101 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a secondary network ACL. You must delete all associations for the secondary
+        /// network ACL before you can delete it. You don't need to delete its entries first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAcl service method.</param>
+        /// <returns>The response from the DeleteSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAcl">REST API Reference for DeleteSecondaryNetworkAcl Operation</seealso>
+        DeleteSecondaryNetworkAclResponse DeleteSecondaryNetworkAcl(DeleteSecondaryNetworkAclRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a secondary network ACL. You must delete all associations for the secondary
+        /// network ACL before you can delete it. You don't need to delete its entries first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAcl service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSecondaryNetworkAcl service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAcl">REST API Reference for DeleteSecondaryNetworkAcl Operation</seealso>
+        Task<DeleteSecondaryNetworkAclResponse> DeleteSecondaryNetworkAclAsync(DeleteSecondaryNetworkAclRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an association between a secondary network ACL and a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary subnet that isn't associated with a secondary network ACL denies all inbound
+        /// and outbound traffic.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclAssociation service method.</param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociation">REST API Reference for DeleteSecondaryNetworkAclAssociation Operation</seealso>
+        DeleteSecondaryNetworkAclAssociationResponse DeleteSecondaryNetworkAclAssociation(DeleteSecondaryNetworkAclAssociationRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an association between a secondary network ACL and a secondary subnet.
+        /// 
+        ///  
+        /// <para>
+        /// A secondary subnet that isn't associated with a secondary network ACL denies all inbound
+        /// and outbound traffic.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociation">REST API Reference for DeleteSecondaryNetworkAclAssociation Operation</seealso>
+        Task<DeleteSecondaryNetworkAclAssociationResponse> DeleteSecondaryNetworkAclAssociationAsync(DeleteSecondaryNetworkAclAssociationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes one or more entries from a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each entry by its direction and rule number.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclEntries service method.</param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntries">REST API Reference for DeleteSecondaryNetworkAclEntries Operation</seealso>
+        DeleteSecondaryNetworkAclEntriesResponse DeleteSecondaryNetworkAclEntries(DeleteSecondaryNetworkAclEntriesRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes one or more entries from a secondary network ACL.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each entry by its direction and rule number.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSecondaryNetworkAclEntries service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntries">REST API Reference for DeleteSecondaryNetworkAclEntries Operation</seealso>
+        Task<DeleteSecondaryNetworkAclEntriesResponse> DeleteSecondaryNetworkAclEntriesAsync(DeleteSecondaryNetworkAclEntriesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces
         /// prior to deletion.
+        /// 
+        ///  
+        /// <para>
+        /// A <c>virtual-edge</c> secondary subnet also must not have a route table association,
+        /// route server peers, or a secondary network ACL association prior to deletion.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondarySubnet service method.</param>
         /// <returns>The response from the DeleteSecondarySubnet service method, as returned by EC2.</returns>
@@ -10314,6 +10783,12 @@ namespace Amazon.EC2
         /// <summary>
         /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces
         /// prior to deletion.
+        /// 
+        ///  
+        /// <para>
+        /// A <c>virtual-edge</c> secondary subnet also must not have a route table association,
+        /// route server peers, or a secondary network ACL association prior to deletion.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteSecondarySubnet service method.</param>
         /// <param name="cancellationToken">
@@ -11077,6 +11552,174 @@ namespace Amazon.EC2
         /// <returns>The response from the DeleteVerifiedAccessTrustProvider service method, as returned by EC2.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVerifiedAccessTrustProvider">REST API Reference for DeleteVerifiedAccessTrustProvider Operation</seealso>
         Task<DeleteVerifiedAccessTrustProviderResponse> DeleteVerifiedAccessTrustProviderAsync(DeleteVerifiedAccessTrustProviderRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a virtual edge network gateway. A virtual edge network gateway must not have
+        /// any route tables or allowed advertisements prior to deletion.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGateway service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGateway">REST API Reference for DeleteVirtualEdgeNetworkGateway Operation</seealso>
+        DeleteVirtualEdgeNetworkGatewayResponse DeleteVirtualEdgeNetworkGateway(DeleteVirtualEdgeNetworkGatewayRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a virtual edge network gateway. A virtual edge network gateway must not have
+        /// any route tables or allowed advertisements prior to deletion.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGateway service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGateway">REST API Reference for DeleteVirtualEdgeNetworkGateway Operation</seealso>
+        Task<DeleteVirtualEdgeNetworkGatewayResponse> DeleteVirtualEdgeNetworkGatewayAsync(DeleteVirtualEdgeNetworkGatewayRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an allowed advertisement from a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement is identified by the ID of the virtual edge network gateway
+        /// and its CIDR block.
+        /// </para>
+        ///  
+        /// <para>
+        /// An allowed advertisement must not be used by a secondary subnet, and must not cover
+        /// an advertised route, prior to deletion.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an allowed advertisement from a virtual edge network gateway.
+        /// 
+        ///  
+        /// <para>
+        /// An allowed advertisement is identified by the ID of the virtual edge network gateway
+        /// and its CIDR block.
+        /// </para>
+        ///  
+        /// <para>
+        /// An allowed advertisement must not be used by a secondary subnet, and must not cover
+        /// an advertised route, prior to deletion.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement">REST API Reference for DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement Operation</seealso>
+        Task<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementAsync(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a virtual edge network gateway route table. A route table must not have any
+        /// route table associations prior to deletion. You don't need to delete the routes in
+        /// the route table first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTable">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        DeleteVirtualEdgeNetworkGatewayRouteTableResponse DeleteVirtualEdgeNetworkGatewayRouteTable(DeleteVirtualEdgeNetworkGatewayRouteTableRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a virtual edge network gateway route table. A route table must not have any
+        /// route table associations prior to deletion. You don't need to delete the routes in
+        /// the route table first.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTable service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTable service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTable">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTable Operation</seealso>
+        Task<DeleteVirtualEdgeNetworkGatewayRouteTableResponse> DeleteVirtualEdgeNetworkGatewayRouteTableAsync(DeleteVirtualEdgeNetworkGatewayRouteTableRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an association between a virtual edge network gateway route table and a secondary
+        /// subnet.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an association between a virtual edge network gateway route table and a secondary
+        /// subnet.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRouteTableAssociation service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociation">REST API Reference for DeleteVirtualEdgeNetworkGatewayRouteTableAssociation Operation</seealso>
+        Task<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationAsync(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes one or more static routes from a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each route by its destination CIDR block. Route deletions are atomic:
+        /// either all of the specified routes are deleted or none of them are.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutes">REST API Reference for DeleteVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        DeleteVirtualEdgeNetworkGatewayRoutesResponse DeleteVirtualEdgeNetworkGatewayRoutes(DeleteVirtualEdgeNetworkGatewayRoutesRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes one or more static routes from a virtual edge network gateway route table.
+        /// 
+        ///  
+        /// <para>
+        /// You identify each route by its destination CIDR block. Route deletions are atomic:
+        /// either all of the specified routes are deleted or none of them are.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutes">REST API Reference for DeleteVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        Task<DeleteVirtualEdgeNetworkGatewayRoutesResponse> DeleteVirtualEdgeNetworkGatewayRoutesAsync(DeleteVirtualEdgeNetworkGatewayRoutesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a virtual edge network route server peer.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeer">REST API Reference for DeleteVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        DeleteVirtualEdgeNetworkRouteServerPeerResponse DeleteVirtualEdgeNetworkRouteServerPeer(DeleteVirtualEdgeNetworkRouteServerPeerRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a virtual edge network route server peer.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteVirtualEdgeNetworkRouteServerPeer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteVirtualEdgeNetworkRouteServerPeer service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeer">REST API Reference for DeleteVirtualEdgeNetworkRouteServerPeer Operation</seealso>
+        Task<DeleteVirtualEdgeNetworkRouteServerPeerResponse> DeleteVirtualEdgeNetworkRouteServerPeerAsync(DeleteVirtualEdgeNetworkRouteServerPeerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -17749,6 +18392,69 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Describes one or more secondary network ACL associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclAssociations service method.</param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociations">REST API Reference for DescribeSecondaryNetworkAclAssociations Operation</seealso>
+        DescribeSecondaryNetworkAclAssociationsResponse DescribeSecondaryNetworkAclAssociations(DescribeSecondaryNetworkAclAssociationsRequest request);
+#endif
+
+        /// <summary>
+        /// Describes one or more secondary network ACL associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociations">REST API Reference for DescribeSecondaryNetworkAclAssociations Operation</seealso>
+        Task<DescribeSecondaryNetworkAclAssociationsResponse> DescribeSecondaryNetworkAclAssociationsAsync(DescribeSecondaryNetworkAclAssociationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the entries in your secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclEntries service method.</param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntries">REST API Reference for DescribeSecondaryNetworkAclEntries Operation</seealso>
+        DescribeSecondaryNetworkAclEntriesResponse DescribeSecondaryNetworkAclEntries(DescribeSecondaryNetworkAclEntriesRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the entries in your secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAclEntries service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeSecondaryNetworkAclEntries service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntries">REST API Reference for DescribeSecondaryNetworkAclEntries Operation</seealso>
+        Task<DescribeSecondaryNetworkAclEntriesResponse> DescribeSecondaryNetworkAclEntriesAsync(DescribeSecondaryNetworkAclEntriesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAcls service method.</param>
+        /// <returns>The response from the DescribeSecondaryNetworkAcls service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAcls">REST API Reference for DescribeSecondaryNetworkAcls Operation</seealso>
+        DescribeSecondaryNetworkAclsResponse DescribeSecondaryNetworkAcls(DescribeSecondaryNetworkAclsRequest request);
+#endif
+
+        /// <summary>
+        /// Describes one or more secondary network ACLs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworkAcls service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeSecondaryNetworkAcls service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAcls">REST API Reference for DescribeSecondaryNetworkAcls Operation</seealso>
+        Task<DescribeSecondaryNetworkAclsResponse> DescribeSecondaryNetworkAclsAsync(DescribeSecondaryNetworkAclsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Describes one or more secondary networks.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeSecondaryNetworks service method.</param>
@@ -19403,6 +20109,232 @@ namespace Amazon.EC2
         /// <returns>The response from the DescribeVerifiedAccessTrustProviders service method, as returned by EC2.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVerifiedAccessTrustProviders">REST API Reference for DescribeVerifiedAccessTrustProviders Operation</seealso>
         Task<DescribeVerifiedAccessTrustProvidersResponse> DescribeVerifiedAccessTrustProvidersAsync(DescribeVerifiedAccessTrustProvidersRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the allowed advertisements for your virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements">REST API Reference for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the allowed advertisements for your virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements">REST API Reference for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsAsync(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route table associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociations">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request);
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route table associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociations">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsAsync(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the forwarding information base (FIB) of a virtual edge network gateway
+        /// route table.
+        /// 
+        ///  
+        /// <para>
+        /// The FIB contains the routes that are applied to traffic. For more information about
+        /// viewing all candidate routes, including routes that are filtered out of the FIB, see
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableFib Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse DescribeVirtualEdgeNetworkGatewayRouteTableFib(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the forwarding information base (FIB) of a virtual edge network gateway
+        /// route table.
+        /// 
+        ///  
+        /// <para>
+        /// The FIB contains the routes that are applied to traffic. For more information about
+        /// viewing all candidate routes, including routes that are filtered out of the FIB, see
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableFib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableFib Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse> DescribeVirtualEdgeNetworkGatewayRouteTableFibAsync(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the routing information base (RIB) of a virtual edge network gateway route
+        /// table.
+        /// 
+        ///  
+        /// <para>
+        /// The RIB contains all candidate routes for the route table, including static routes
+        /// and routes learned from route server peers. For each route, <c>filtered</c> indicates
+        /// whether the route is filtered out of the forwarding information base (FIB), and <c>filteredReason</c>
+        /// indicates why. To view only the routes that are applied to traffic, use <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableRib Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse DescribeVirtualEdgeNetworkGatewayRouteTableRib(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the routing information base (RIB) of a virtual edge network gateway route
+        /// table.
+        /// 
+        ///  
+        /// <para>
+        /// The RIB contains all candidate routes for the route table, including static routes
+        /// and routes learned from route server peers. For each route, <c>filtered</c> indicates
+        /// whether the route is filtered out of the forwarding information base (FIB), and <c>filteredReason</c>
+        /// indicates why. To view only the routes that are applied to traffic, use <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTableRib service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRib">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTableRib Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse> DescribeVirtualEdgeNetworkGatewayRouteTableRibAsync(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// To view the routes in a route table, use <a>DescribeVirtualEdgeNetworkGatewayRoutes</a>,
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>, or <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTables service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTables service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTables">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTables Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewayRouteTablesResponse DescribeVirtualEdgeNetworkGatewayRouteTables(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request);
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// To view the routes in a route table, use <a>DescribeVirtualEdgeNetworkGatewayRoutes</a>,
+        /// <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>, or <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRouteTables service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRouteTables service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTables">REST API Reference for DescribeVirtualEdgeNetworkGatewayRouteTables Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewayRouteTablesResponse> DescribeVirtualEdgeNetworkGatewayRouteTablesAsync(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes the static routes in your virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// This operation returns only static routes. For more information about viewing all
+        /// routes in a route table, including routes learned from route server peers, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutes">REST API Reference for DescribeVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewayRoutesResponse DescribeVirtualEdgeNetworkGatewayRoutes(DescribeVirtualEdgeNetworkGatewayRoutesRequest request);
+#endif
+
+        /// <summary>
+        /// Describes the static routes in your virtual edge network gateway route tables.
+        /// 
+        ///  
+        /// <para>
+        /// This operation returns only static routes. For more information about viewing all
+        /// routes in a route table, including routes learned from route server peers, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGatewayRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGatewayRoutes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutes">REST API Reference for DescribeVirtualEdgeNetworkGatewayRoutes Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewayRoutesResponse> DescribeVirtualEdgeNetworkGatewayRoutesAsync(DescribeVirtualEdgeNetworkGatewayRoutesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGateways service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGateways service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGateways">REST API Reference for DescribeVirtualEdgeNetworkGateways Operation</seealso>
+        DescribeVirtualEdgeNetworkGatewaysResponse DescribeVirtualEdgeNetworkGateways(DescribeVirtualEdgeNetworkGatewaysRequest request);
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network gateways.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkGateways service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkGateways service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGateways">REST API Reference for DescribeVirtualEdgeNetworkGateways Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkGatewaysResponse> DescribeVirtualEdgeNetworkGatewaysAsync(DescribeVirtualEdgeNetworkGatewaysRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one or more virtual edge network route server peers.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkRouteServerPeers service method.</param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkRouteServerPeers service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeers">REST API Reference for DescribeVirtualEdgeNetworkRouteServerPeers Operation</seealso>
+        DescribeVirtualEdgeNetworkRouteServerPeersResponse DescribeVirtualEdgeNetworkRouteServerPeers(DescribeVirtualEdgeNetworkRouteServerPeersRequest request);
+#endif
+
+        /// <summary>
+        /// Describes one or more virtual edge network route server peers.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeVirtualEdgeNetworkRouteServerPeers service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeVirtualEdgeNetworkRouteServerPeers service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeers">REST API Reference for DescribeVirtualEdgeNetworkRouteServerPeers Operation</seealso>
+        Task<DescribeVirtualEdgeNetworkRouteServerPeersResponse> DescribeVirtualEdgeNetworkRouteServerPeersAsync(DescribeVirtualEdgeNetworkRouteServerPeersRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -23495,6 +24427,95 @@ namespace Amazon.EC2
         /// <returns>The response from the ExportVerifiedAccessInstanceClientConfiguration service method, as returned by EC2.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ExportVerifiedAccessInstanceClientConfiguration">REST API Reference for ExportVerifiedAccessInstanceClientConfiguration Operation</seealso>
         Task<ExportVerifiedAccessInstanceClientConfigurationResponse> ExportVerifiedAccessInstanceClientConfigurationAsync(ExportVerifiedAccessInstanceClientConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or
+        /// fails over all Multi-AZ volumes that are attached to an instance and have their active
+        /// replica in the instance's Availability Zone. During a failover, EBS promotes the standby
+        /// replica to the active replica. After the failover, the volume's active and standby
+        /// Availability Zones are swapped.
+        /// 
+        ///  
+        /// <para>
+        /// Specify either a <c>VolumeId</c> or an <c>InstanceId</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>VolumeId</c>: Fails over the specified volume.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>InstanceId</c>: Fails over all Multi-AZ volumes that are attached to the instance
+        /// and have their active replica in the instance's Availability Zone. The following attached
+        /// volumes are not failed over:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Volumes that are not Multi-AZ volumes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Multi-AZ volumes whose standby replica is in the instance's Availability Zone.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// When you specify <c>InstanceId</c>, all of the volumes fail over together, and the
+        /// failover is crash-consistent across all of the volumes. The failover is atomic: either
+        /// all of the volumes fail over, or none of them do.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the FailoverVolumes service method.</param>
+        /// <returns>The response from the FailoverVolumes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumes">REST API Reference for FailoverVolumes Operation</seealso>
+        FailoverVolumesResponse FailoverVolumes(FailoverVolumesRequest request);
+#endif
+
+        /// <summary>
+        /// Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or
+        /// fails over all Multi-AZ volumes that are attached to an instance and have their active
+        /// replica in the instance's Availability Zone. During a failover, EBS promotes the standby
+        /// replica to the active replica. After the failover, the volume's active and standby
+        /// Availability Zones are swapped.
+        /// 
+        ///  
+        /// <para>
+        /// Specify either a <c>VolumeId</c> or an <c>InstanceId</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>VolumeId</c>: Fails over the specified volume.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>InstanceId</c>: Fails over all Multi-AZ volumes that are attached to the instance
+        /// and have their active replica in the instance's Availability Zone. The following attached
+        /// volumes are not failed over:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Volumes that are not Multi-AZ volumes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Multi-AZ volumes whose standby replica is in the instance's Availability Zone.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// When you specify <c>InstanceId</c>, all of the volumes fail over together, and the
+        /// failover is crash-consistent across all of the volumes. The failover is atomic: either
+        /// all of the volumes fail over, or none of them do.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the FailoverVolumes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the FailoverVolumes service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumes">REST API Reference for FailoverVolumes Operation</seealso>
+        Task<FailoverVolumesResponse> FailoverVolumesAsync(FailoverVolumesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -31221,6 +32242,43 @@ namespace Amazon.EC2
         /// <returns>The response from the RejectTransitGatewayPeeringAttachment service method, as returned by EC2.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewayPeeringAttachment">REST API Reference for RejectTransitGatewayPeeringAttachment Operation</seealso>
         Task<RejectTransitGatewayPeeringAttachmentResponse> RejectTransitGatewayPeeringAttachmentAsync(RejectTransitGatewayPeeringAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Rejects an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To accept the attachment,
+        /// use <a>AcceptTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RejectTransitGatewaySseConnectAttachment service method.</param>
+        /// <returns>The response from the RejectTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachment">REST API Reference for RejectTransitGatewaySseConnectAttachment Operation</seealso>
+        RejectTransitGatewaySseConnectAttachmentResponse RejectTransitGatewaySseConnectAttachment(RejectTransitGatewaySseConnectAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Rejects an SSE Connect attachment to a transit gateway. To use this operation, you
+        /// must have ownership of the transit gateway and must have shared it with the SSE Connect
+        /// owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+        /// 
+        ///  
+        /// <para>
+        /// The attachment must be in the <c>pendingAcceptance</c> state. To accept the attachment,
+        /// use <a>AcceptTransitGatewaySseConnectAttachment</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RejectTransitGatewaySseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RejectTransitGatewaySseConnectAttachment service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachment">REST API Reference for RejectTransitGatewaySseConnectAttachment Operation</seealso>
+        Task<RejectTransitGatewaySseConnectAttachmentResponse> RejectTransitGatewaySseConnectAttachmentAsync(RejectTransitGatewaySseConnectAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

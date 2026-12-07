@@ -33,12 +33,13 @@ namespace Amazon.CostExplorer.Model
     /// Container for the parameters to the GetSavingsPlansCoverage operation. Retrieves the
     /// Savings Plans covered for your account. This enables you to see how much of your cost
     /// is covered by a Savings Plan. An organization’s management account can see the coverage
-    /// of the associated member accounts. This supports dimensions, cost categories, and
-    /// nested expressions. For any time period, you can filter data for Savings Plans usage
-    /// with the following dimensions: <ul> <li> <para> <c>LINKED_ACCOUNT</c> </para> </li>
-    /// <li> <para> <c>REGION</c> </para> </li> <li> <para> <c>SERVICE</c> </para> </li> <li>
-    /// <para> <c>INSTANCE_FAMILY</c> </para> </li> </ul> <para> To determine valid values
-    /// for a dimension, use the <c>GetDimensionValues</c> operation. </para>
+    /// of the associated member accounts. The filter supports dimensions and cost categories,
+    /// combined with one level of <c>And</c> or <c>Not</c>. For details, see <c>Filter</c>.
+    /// For any time period, you can filter data for Savings Plans usage with the following
+    /// dimensions: <ul> <li> <para> <c>LINKED_ACCOUNT</c> </para> </li> <li> <para> <c>REGION</c>
+    /// </para> </li> <li> <para> <c>SERVICE</c> </para> </li> <li> <para> <c>INSTANCE_TYPE_FAMILY</c>
+    /// </para> </li> </ul> <para> To determine valid values for a dimension, use the <c>GetDimensionValues</c>
+    /// operation. </para>
     /// </summary>
     public partial class GetSavingsPlansCoverageRequest : AmazonCostExplorerRequest
     {
@@ -62,17 +63,39 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>INSTANCE_FAMILY</c> 
+        ///  <c>INSTANCE_TYPE_FAMILY</c> 
         /// </para>
         ///  </li> </ul> 
         /// <para>
         ///  <c>GetSavingsPlansCoverage</c> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object as the other operations, but only <c>AND</c> is supported among each dimension.
-        /// If there are multiple values for a dimension, they are OR'd together.
+        /// object as the other operations. The filter must have one of the following shapes:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// A <c>Dimensions</c> or <c>CostCategories</c> expression.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// A <c>Not</c> expression that contains one <c>Dimensions</c> or <c>CostCategories</c>
+        /// expression.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An <c>And</c> expression with two or more operands, where each operand has one of
+        /// the two shapes above.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>Or</c> and <c>Tags</c> expressions aren't supported. An <c>And</c> expression
+        /// can't contain another <c>And</c>, and a <c>Not</c> expression can't contain an <c>And</c>
+        /// or another <c>Not</c>.
         /// </para>
         ///  
         /// <para>
-        /// Cost category is also supported.
+        /// Each dimension can appear only once in the filter, including inside <c>Not</c>, and
+        /// you can use only one <c>CostCategories</c> expression. To filter on several values
+        /// of a dimension, put all of the values in one expression. Cost Explorer combines the
+        /// values in one expression with OR.
         /// </para>
         /// </summary>
         public Expression Filter { get; set; }
@@ -104,7 +127,7 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property GroupBy. 
         /// <para>
-        /// You can group the data using the attributes <c>INSTANCE_FAMILY</c>, <c>REGION</c>,
+        /// You can group the data using the attributes <c>INSTANCE_TYPE_FAMILY</c>, <c>REGION</c>,
         /// or <c>SERVICE</c>.
         /// </para>
         /// <para />

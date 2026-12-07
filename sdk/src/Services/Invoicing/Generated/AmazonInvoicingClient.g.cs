@@ -1272,8 +1272,9 @@ namespace Amazon.Invoicing
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns the suppliers configured for a specified procurement portal, including supplier
-        /// identifiers and associated metadata. For faster, more reliable responses, use pagination.
+        /// Returns the allowlisted suppliers for a specified procurement portal, including supplier
+        /// identifiers and associated metadata. Use this operation to select a supplier identifier
+        /// for every portal except Coupa. For faster, more reliable responses, use pagination.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListProcurementPortalSuppliers service method.</param>
         /// <returns>The response from the ListProcurementPortalSuppliers service method, as returned by Invoicing.</returns>
@@ -1313,8 +1314,9 @@ namespace Amazon.Invoicing
 #endif
 
         /// <summary>
-        /// Returns the suppliers configured for a specified procurement portal, including supplier
-        /// identifiers and associated metadata. For faster, more reliable responses, use pagination.
+        /// Returns the allowlisted suppliers for a specified procurement portal, including supplier
+        /// identifiers and associated metadata. Use this operation to select a supplier identifier
+        /// for every portal except Coupa. For faster, more reliable responses, use pagination.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListProcurementPortalSuppliers service method.</param>
         /// <param name="cancellationToken">

@@ -651,6 +651,16 @@
     <max>255</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.LakeFormation.Model.CellFilter.ColumnName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.LakeFormation.Model.CellFilter.RowFilterExpression</property>
+    <min>0</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.LakeFormation.Model.Column.Name</property>
     <min>1</min>
     <max>255</max>
@@ -669,6 +679,16 @@
     <property>Amazon.LakeFormation.Model.Condition.Expression</property>
     <min>0</min>
     <max>3000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.LakeFormation.Model.ContextAttribute.Key</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.LakeFormation.Model.ContextAttribute.Value</property>
+    <min>1</min>
+    <max>256</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.LakeFormation.Model.DataCellsFilter.DatabaseName</property>

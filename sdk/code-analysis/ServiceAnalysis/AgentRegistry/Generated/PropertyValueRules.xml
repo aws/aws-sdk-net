@@ -19,7 +19,12 @@
   <property-value-rule>
     <property>Amazon.AgentRegistry.Model.SearchDiscoverableRegistryRecordsRequest.MaxResults</property>
     <min>1</min>
-    <max>20</max>
+    <max>50</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistry.Model.SearchDiscoverableRegistryRecordsRequest.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistry.Model.SearchDiscoverableRegistryRecordsRequest.SearchQuery</property>
@@ -77,7 +82,7 @@
     <property>Amazon.AgentRegistry.Model.DescriptorSourceFromUrl.Url</property>
     <min>1</min>
     <max>2048</max>
-    <pattern>^https://.*$</pattern>
+    <pattern>^(https|s3)://.*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.AgentRegistry.Model.DiscoverableRegistryRecordSummary.Description</property>
@@ -140,6 +145,17 @@
     <max>255</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.AgentRegistry.Model.RegistryRecordArtifactDownload.DownloadUrl</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistry.Model.RegistryRecordArtifactDownload.Sha256</property>
+    <min>64</min>
+    <max>64</max>
+    <pattern>^[0-9a-f]{64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.AgentRegistry.Model.RegistryRecordSummary.Description</property>
     <min>1</min>
     <max>4096</max>
@@ -184,5 +200,15 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistry.Model.SignatureAgentCardDescriptor.Data</property>
+    <min>1</min>
+    <max>102400</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.AgentRegistry.Model.SignatureAgentCardDescriptor.DataSchemaVersion</property>
+    <min>1</min>
+    <max>255</max>
   </property-value-rule>
 </property-value-rules>

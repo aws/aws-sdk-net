@@ -808,6 +808,88 @@ namespace Amazon.Connect
     }
 
     /// <summary>
+    /// Constants used for properties of type AutoEvaluationParticipantSelectionMode.
+    /// </summary>
+    public class AutoEvaluationParticipantSelectionMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant ALL for AutoEvaluationParticipantSelectionMode
+        /// </summary>
+        public static readonly AutoEvaluationParticipantSelectionMode ALL = new AutoEvaluationParticipantSelectionMode("ALL");
+
+        /// <summary>
+        /// Constant SPECIFIC for AutoEvaluationParticipantSelectionMode
+        /// </summary>
+        public static readonly AutoEvaluationParticipantSelectionMode SPECIFIC = new AutoEvaluationParticipantSelectionMode("SPECIFIC");
+
+        /// <summary>
+        /// Constructs a custom AutoEvaluationParticipantSelectionMode for a value not among the defined constants.
+        /// </summary>
+        public AutoEvaluationParticipantSelectionMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AutoEvaluationParticipantSelectionMode FindValue(string value)
+        {
+            return FindValue<AutoEvaluationParticipantSelectionMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AutoEvaluationParticipantSelectionMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AutoEvaluationParticipantType.
+    /// </summary>
+    public class AutoEvaluationParticipantType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AI_AGENT for AutoEvaluationParticipantType
+        /// </summary>
+        public static readonly AutoEvaluationParticipantType AI_AGENT = new AutoEvaluationParticipantType("AI_AGENT");
+
+        /// <summary>
+        /// Constant LEX_BOT for AutoEvaluationParticipantType
+        /// </summary>
+        public static readonly AutoEvaluationParticipantType LEX_BOT = new AutoEvaluationParticipantType("LEX_BOT");
+
+        /// <summary>
+        /// Constructs a custom AutoEvaluationParticipantType for a value not among the defined constants.
+        /// </summary>
+        public AutoEvaluationParticipantType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AutoEvaluationParticipantType FindValue(string value)
+        {
+            return FindValue<AutoEvaluationParticipantType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AutoEvaluationParticipantType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AutoEvaluationStatus.
     /// </summary>
     public class AutoEvaluationStatus : ConstantClass
@@ -1881,6 +1963,11 @@ namespace Amazon.Connect
         public static readonly ContactParticipantRole AGENT = new ContactParticipantRole("AGENT");
 
         /// <summary>
+        /// Constant AI_AGENT for ContactParticipantRole
+        /// </summary>
+        public static readonly ContactParticipantRole AI_AGENT = new ContactParticipantRole("AI_AGENT");
+
+        /// <summary>
         /// Constant CUSTOMER for ContactParticipantRole
         /// </summary>
         public static readonly ContactParticipantRole CUSTOMER = new ContactParticipantRole("CUSTOMER");
@@ -1889,6 +1976,11 @@ namespace Amazon.Connect
         /// Constant CUSTOM_BOT for ContactParticipantRole
         /// </summary>
         public static readonly ContactParticipantRole CUSTOM_BOT = new ContactParticipantRole("CUSTOM_BOT");
+
+        /// <summary>
+        /// Constant LEX_BOT for ContactParticipantRole
+        /// </summary>
+        public static readonly ContactParticipantRole LEX_BOT = new ContactParticipantRole("LEX_BOT");
 
         /// <summary>
         /// Constant SYSTEM for ContactParticipantRole
@@ -2931,6 +3023,16 @@ namespace Amazon.Connect
     public class EvaluationFormAiMetricsField : ConstantClass
     {
         /// <summary>
+        /// Constant AI_AGENT_GOAL_SUCCESS for EvaluationFormAiMetricsField
+        /// </summary>
+        public static readonly EvaluationFormAiMetricsField AI_AGENT_GOAL_SUCCESS = new EvaluationFormAiMetricsField("AI_AGENT_GOAL_SUCCESS");
+
+        /// <summary>
+        /// Constant AI_AGENT_INVOCATION_SUCCESS for EvaluationFormAiMetricsField
+        /// </summary>
+        public static readonly EvaluationFormAiMetricsField AI_AGENT_INVOCATION_SUCCESS = new EvaluationFormAiMetricsField("AI_AGENT_INVOCATION_SUCCESS");
+
+        /// <summary>
         /// Constant AI_AGENT_MAX_PROMPT_LATENCY for EvaluationFormAiMetricsField
         /// </summary>
         public static readonly EvaluationFormAiMetricsField AI_AGENT_MAX_PROMPT_LATENCY = new EvaluationFormAiMetricsField("AI_AGENT_MAX_PROMPT_LATENCY");
@@ -3001,6 +3103,52 @@ namespace Amazon.Connect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator EvaluationFormAiMetricsField(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type EvaluationFormAutomatedParticipantRole.
+    /// </summary>
+    public class EvaluationFormAutomatedParticipantRole : ConstantClass
+    {
+        /// <summary>
+        /// Constant AI_AGENT for EvaluationFormAutomatedParticipantRole
+        /// </summary>
+        public static readonly EvaluationFormAutomatedParticipantRole AI_AGENT = new EvaluationFormAutomatedParticipantRole("AI_AGENT");
+
+        /// <summary>
+        /// Constant LEX_BOT for EvaluationFormAutomatedParticipantRole
+        /// </summary>
+        public static readonly EvaluationFormAutomatedParticipantRole LEX_BOT = new EvaluationFormAutomatedParticipantRole("LEX_BOT");
+
+        /// <summary>
+        /// Constant SYSTEM for EvaluationFormAutomatedParticipantRole
+        /// </summary>
+        public static readonly EvaluationFormAutomatedParticipantRole SYSTEM = new EvaluationFormAutomatedParticipantRole("SYSTEM");
+
+        /// <summary>
+        /// Constructs a custom EvaluationFormAutomatedParticipantRole for a value not among the defined constants.
+        /// </summary>
+        public EvaluationFormAutomatedParticipantRole(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EvaluationFormAutomatedParticipantRole FindValue(string value)
+        {
+            return FindValue<EvaluationFormAutomatedParticipantRole>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EvaluationFormAutomatedParticipantRole(string value)
         {
             return FindValue(value);
         }
@@ -4762,6 +4910,11 @@ namespace Amazon.Connect
     public class EventSourceName : ConstantClass
     {
         /// <summary>
+        /// Constant OnAIAgentLogAvailable for EventSourceName
+        /// </summary>
+        public static readonly EventSourceName OnAIAgentLogAvailable = new EventSourceName("OnAIAgentLogAvailable");
+
+        /// <summary>
         /// Constant OnAfterCallWorkAvailable for EventSourceName
         /// </summary>
         public static readonly EventSourceName OnAfterCallWorkAvailable = new EventSourceName("OnAfterCallWorkAvailable");
@@ -5109,6 +5262,26 @@ namespace Amazon.Connect
         /// Constant EMAIL_MESSAGE_REDACTED for FileUseCaseType
         /// </summary>
         public static readonly FileUseCaseType EMAIL_MESSAGE_REDACTED = new FileUseCaseType("EMAIL_MESSAGE_REDACTED");
+
+        /// <summary>
+        /// Constant VOICEMAIL_ANALYSIS for FileUseCaseType
+        /// </summary>
+        public static readonly FileUseCaseType VOICEMAIL_ANALYSIS = new FileUseCaseType("VOICEMAIL_ANALYSIS");
+
+        /// <summary>
+        /// Constant VOICEMAIL_ANALYSIS_REDACTED for FileUseCaseType
+        /// </summary>
+        public static readonly FileUseCaseType VOICEMAIL_ANALYSIS_REDACTED = new FileUseCaseType("VOICEMAIL_ANALYSIS_REDACTED");
+
+        /// <summary>
+        /// Constant VOICEMAIL_RECORDING for FileUseCaseType
+        /// </summary>
+        public static readonly FileUseCaseType VOICEMAIL_RECORDING = new FileUseCaseType("VOICEMAIL_RECORDING");
+
+        /// <summary>
+        /// Constant VOICEMAIL_RECORDING_REDACTED for FileUseCaseType
+        /// </summary>
+        public static readonly FileUseCaseType VOICEMAIL_RECORDING_REDACTED = new FileUseCaseType("VOICEMAIL_RECORDING_REDACTED");
 
         /// <summary>
         /// Constant VOICE_RECORDING for FileUseCaseType
@@ -7338,6 +7511,16 @@ namespace Amazon.Connect
         public static readonly NumericQuestionPropertyAutomationLabel AGENT_INTERACTION_DURATION = new NumericQuestionPropertyAutomationLabel("AGENT_INTERACTION_DURATION");
 
         /// <summary>
+        /// Constant AI_AGENT_CONTEXT_FIDELITY_SCORE for NumericQuestionPropertyAutomationLabel
+        /// </summary>
+        public static readonly NumericQuestionPropertyAutomationLabel AI_AGENT_CONTEXT_FIDELITY_SCORE = new NumericQuestionPropertyAutomationLabel("AI_AGENT_CONTEXT_FIDELITY_SCORE");
+
+        /// <summary>
+        /// Constant AI_AGENT_CONVERSATION_TURNS for NumericQuestionPropertyAutomationLabel
+        /// </summary>
+        public static readonly NumericQuestionPropertyAutomationLabel AI_AGENT_CONVERSATION_TURNS = new NumericQuestionPropertyAutomationLabel("AI_AGENT_CONVERSATION_TURNS");
+
+        /// <summary>
         /// Constant AI_AGENT_MAX_PROMPT_LATENCY for NumericQuestionPropertyAutomationLabel
         /// </summary>
         public static readonly NumericQuestionPropertyAutomationLabel AI_AGENT_MAX_PROMPT_LATENCY = new NumericQuestionPropertyAutomationLabel("AI_AGENT_MAX_PROMPT_LATENCY");
@@ -7401,6 +7584,11 @@ namespace Amazon.Connect
         /// Constant CUSTOMER_SENTIMENT_SCORE_WITH_AGENT for NumericQuestionPropertyAutomationLabel
         /// </summary>
         public static readonly NumericQuestionPropertyAutomationLabel CUSTOMER_SENTIMENT_SCORE_WITH_AGENT = new NumericQuestionPropertyAutomationLabel("CUSTOMER_SENTIMENT_SCORE_WITH_AGENT");
+
+        /// <summary>
+        /// Constant LEX_BOT_INTENTS_SUCCESS_RATE for NumericQuestionPropertyAutomationLabel
+        /// </summary>
+        public static readonly NumericQuestionPropertyAutomationLabel LEX_BOT_INTENTS_SUCCESS_RATE = new NumericQuestionPropertyAutomationLabel("LEX_BOT_INTENTS_SUCCESS_RATE");
 
         /// <summary>
         /// Constant LONGEST_HOLD_DURATION for NumericQuestionPropertyAutomationLabel
@@ -7969,6 +8157,210 @@ namespace Amazon.Connect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator PerformanceCategoryName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PersonaCommunicationStyle.
+    /// </summary>
+    public class PersonaCommunicationStyle : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONCISE for PersonaCommunicationStyle
+        /// </summary>
+        public static readonly PersonaCommunicationStyle CONCISE = new PersonaCommunicationStyle("CONCISE");
+
+        /// <summary>
+        /// Constant STANDARD for PersonaCommunicationStyle
+        /// </summary>
+        public static readonly PersonaCommunicationStyle STANDARD = new PersonaCommunicationStyle("STANDARD");
+
+        /// <summary>
+        /// Constant TERSE for PersonaCommunicationStyle
+        /// </summary>
+        public static readonly PersonaCommunicationStyle TERSE = new PersonaCommunicationStyle("TERSE");
+
+        /// <summary>
+        /// Constant VERBOSE for PersonaCommunicationStyle
+        /// </summary>
+        public static readonly PersonaCommunicationStyle VERBOSE = new PersonaCommunicationStyle("VERBOSE");
+
+        /// <summary>
+        /// Constructs a custom PersonaCommunicationStyle for a value not among the defined constants.
+        /// </summary>
+        public PersonaCommunicationStyle(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PersonaCommunicationStyle FindValue(string value)
+        {
+            return FindValue<PersonaCommunicationStyle>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PersonaCommunicationStyle(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PersonaCooperativeness.
+    /// </summary>
+    public class PersonaCooperativeness : ConstantClass
+    {
+        /// <summary>
+        /// Constant COOPERATIVE for PersonaCooperativeness
+        /// </summary>
+        public static readonly PersonaCooperativeness COOPERATIVE = new PersonaCooperativeness("COOPERATIVE");
+
+        /// <summary>
+        /// Constant NEUTRAL for PersonaCooperativeness
+        /// </summary>
+        public static readonly PersonaCooperativeness NEUTRAL = new PersonaCooperativeness("NEUTRAL");
+
+        /// <summary>
+        /// Constant UNCOOPERATIVE for PersonaCooperativeness
+        /// </summary>
+        public static readonly PersonaCooperativeness UNCOOPERATIVE = new PersonaCooperativeness("UNCOOPERATIVE");
+
+        /// <summary>
+        /// Constructs a custom PersonaCooperativeness for a value not among the defined constants.
+        /// </summary>
+        public PersonaCooperativeness(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PersonaCooperativeness FindValue(string value)
+        {
+            return FindValue<PersonaCooperativeness>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PersonaCooperativeness(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PersonaEmotionalState.
+    /// </summary>
+    public class PersonaEmotionalState : ConstantClass
+    {
+        /// <summary>
+        /// Constant ANGRY for PersonaEmotionalState
+        /// </summary>
+        public static readonly PersonaEmotionalState ANGRY = new PersonaEmotionalState("ANGRY");
+
+        /// <summary>
+        /// Constant ANXIOUS for PersonaEmotionalState
+        /// </summary>
+        public static readonly PersonaEmotionalState ANXIOUS = new PersonaEmotionalState("ANXIOUS");
+
+        /// <summary>
+        /// Constant CONFUSED for PersonaEmotionalState
+        /// </summary>
+        public static readonly PersonaEmotionalState CONFUSED = new PersonaEmotionalState("CONFUSED");
+
+        /// <summary>
+        /// Constant FRUSTRATED for PersonaEmotionalState
+        /// </summary>
+        public static readonly PersonaEmotionalState FRUSTRATED = new PersonaEmotionalState("FRUSTRATED");
+
+        /// <summary>
+        /// Constant HAPPY for PersonaEmotionalState
+        /// </summary>
+        public static readonly PersonaEmotionalState HAPPY = new PersonaEmotionalState("HAPPY");
+
+        /// <summary>
+        /// Constant NEUTRAL for PersonaEmotionalState
+        /// </summary>
+        public static readonly PersonaEmotionalState NEUTRAL = new PersonaEmotionalState("NEUTRAL");
+
+        /// <summary>
+        /// Constructs a custom PersonaEmotionalState for a value not among the defined constants.
+        /// </summary>
+        public PersonaEmotionalState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PersonaEmotionalState FindValue(string value)
+        {
+            return FindValue<PersonaEmotionalState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PersonaEmotionalState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PersonaVoiceEngine.
+    /// </summary>
+    public class PersonaVoiceEngine : ConstantClass
+    {
+        /// <summary>
+        /// Constant GENERATIVE for PersonaVoiceEngine
+        /// </summary>
+        public static readonly PersonaVoiceEngine GENERATIVE = new PersonaVoiceEngine("GENERATIVE");
+
+        /// <summary>
+        /// Constant NEURAL for PersonaVoiceEngine
+        /// </summary>
+        public static readonly PersonaVoiceEngine NEURAL = new PersonaVoiceEngine("NEURAL");
+
+        /// <summary>
+        /// Constant STANDARD for PersonaVoiceEngine
+        /// </summary>
+        public static readonly PersonaVoiceEngine STANDARD = new PersonaVoiceEngine("STANDARD");
+
+        /// <summary>
+        /// Constructs a custom PersonaVoiceEngine for a value not among the defined constants.
+        /// </summary>
+        public PersonaVoiceEngine(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PersonaVoiceEngine FindValue(string value)
+        {
+            return FindValue<PersonaVoiceEngine>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PersonaVoiceEngine(string value)
         {
             return FindValue(value);
         }
@@ -10136,6 +10528,62 @@ namespace Amazon.Connect
     }
 
     /// <summary>
+    /// Constants used for properties of type RecordType.
+    /// </summary>
+    public class RecordType : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETION for RecordType
+        /// </summary>
+        public static readonly RecordType COMPLETION = new RecordType("COMPLETION");
+
+        /// <summary>
+        /// Constant EXECUTION_START for RecordType
+        /// </summary>
+        public static readonly RecordType EXECUTION_START = new RecordType("EXECUTION_START");
+
+        /// <summary>
+        /// Constant INITIATION for RecordType
+        /// </summary>
+        public static readonly RecordType INITIATION = new RecordType("INITIATION");
+
+        /// <summary>
+        /// Constant MESSAGE for RecordType
+        /// </summary>
+        public static readonly RecordType MESSAGE = new RecordType("MESSAGE");
+
+        /// <summary>
+        /// Constant OBSERVATION for RecordType
+        /// </summary>
+        public static readonly RecordType OBSERVATION = new RecordType("OBSERVATION");
+
+        /// <summary>
+        /// Constructs a custom RecordType for a value not among the defined constants.
+        /// </summary>
+        public RecordType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecordType FindValue(string value)
+        {
+            return FindValue<RecordType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecordType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RecordingStatus.
     /// </summary>
     public class RecordingStatus : ConstantClass
@@ -10347,6 +10795,26 @@ namespace Amazon.Connect
         /// Constant URL for ReferenceType
         /// </summary>
         public static readonly ReferenceType URL = new ReferenceType("URL");
+
+        /// <summary>
+        /// Constant VOICEMAIL_ANALYSIS for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType VOICEMAIL_ANALYSIS = new ReferenceType("VOICEMAIL_ANALYSIS");
+
+        /// <summary>
+        /// Constant VOICEMAIL_ANALYSIS_REDACTED for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType VOICEMAIL_ANALYSIS_REDACTED = new ReferenceType("VOICEMAIL_ANALYSIS_REDACTED");
+
+        /// <summary>
+        /// Constant VOICEMAIL_RECORDING for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType VOICEMAIL_RECORDING = new ReferenceType("VOICEMAIL_RECORDING");
+
+        /// <summary>
+        /// Constant VOICEMAIL_RECORDING_REDACTED for ReferenceType
+        /// </summary>
+        public static readonly ReferenceType VOICEMAIL_RECORDING_REDACTED = new ReferenceType("VOICEMAIL_RECORDING_REDACTED");
 
         /// <summary>
         /// Constructs a custom ReferenceType for a value not among the defined constants.
@@ -12213,6 +12681,11 @@ namespace Amazon.Connect
         /// Constant NONE for Visibility
         /// </summary>
         public static readonly Visibility NONE = new Visibility("NONE");
+
+        /// <summary>
+        /// Constant PUBLIC for Visibility
+        /// </summary>
+        public static readonly Visibility PUBLIC = new Visibility("PUBLIC");
 
         /// <summary>
         /// Constructs a custom Visibility for a value not among the defined constants.

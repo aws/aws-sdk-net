@@ -74,6 +74,13 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("BudgetLimitDimensions", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<BudgetLimitDimension, BudgetLimitDimensionUnmarshaller>(BudgetLimitDimensionUnmarshaller.Instance);
+                    unmarshalledObject.BudgetLimitDimensions = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("BudgetName", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
@@ -141,6 +148,20 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = new JsonDictionaryUnmarshaller<string, Spend, StringUnmarshaller, SpendUnmarshaller>(StringUnmarshaller.Instance, SpendUnmarshaller.Instance);
                     unmarshalledObject.PlannedBudgetLimits = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("SpendAttributions", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);
+                    unmarshalledObject.SpendAttributions = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("SpendSummary", targetDepth, ref reader))
+                {
+                    var unmarshaller = SpendSummaryUnmarshaller.Instance;
+                    unmarshalledObject.SpendSummary = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

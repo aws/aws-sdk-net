@@ -108,6 +108,75 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Adds an Aurora DB cluster to a DB cluster group.
+        /// 
+        ///  
+        /// <para>
+        /// The DB cluster must use the same database engine as the DB cluster group. The DB cluster's
+        /// maintenance window can't overlap the backup window of the DB cluster group, and its
+        /// backup retention period must be at least the backup retention period of the DB cluster
+        /// group.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddDBClusterToDBClusterGroup service method.</param>
+        /// <returns>The response from the AddDBClusterToDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupMemberQuotaExceededException">
+        /// The DB cluster group already has the maximum number of member DB clusters.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/AddDBClusterToDBClusterGroup">REST API Reference for AddDBClusterToDBClusterGroup Operation</seealso>
+        AddDBClusterToDBClusterGroupResponse AddDBClusterToDBClusterGroup(AddDBClusterToDBClusterGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Adds an Aurora DB cluster to a DB cluster group.
+        /// 
+        ///  
+        /// <para>
+        /// The DB cluster must use the same database engine as the DB cluster group. The DB cluster's
+        /// maintenance window can't overlap the backup window of the DB cluster group, and its
+        /// backup retention period must be at least the backup retention period of the DB cluster
+        /// group.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddDBClusterToDBClusterGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AddDBClusterToDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupMemberQuotaExceededException">
+        /// The DB cluster group already has the maximum number of member DB clusters.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/AddDBClusterToDBClusterGroup">REST API Reference for AddDBClusterToDBClusterGroup Operation</seealso>
+        Task<AddDBClusterToDBClusterGroupResponse> AddDBClusterToDBClusterGroupAsync(AddDBClusterToDBClusterGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Associates an Identity and Access Management (IAM) role with a DB cluster.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AddRoleToDBCluster service method.</param>
@@ -275,8 +344,23 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.BlueGreenDeploymentNotFoundException">
         /// <c>BlueGreenDeploymentIdentifier</c> doesn't refer to an existing blue/green deployment.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBCapacityReservationNotFoundException">
         /// <c>DBCapacityReservationIdentifier</c> doesn't refer to an existing DB capacity reservation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
         /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
@@ -303,6 +387,10 @@ namespace Amazon.RDS
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBSnapshotTenantDatabaseNotFoundException">
         /// The specified snapshot tenant database wasn't found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
         /// The specified integration could not be found.
@@ -344,8 +432,23 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.BlueGreenDeploymentNotFoundException">
         /// <c>BlueGreenDeploymentIdentifier</c> doesn't refer to an existing blue/green deployment.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBCapacityReservationNotFoundException">
         /// <c>DBCapacityReservationIdentifier</c> doesn't refer to an existing DB capacity reservation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
         /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
@@ -373,6 +476,10 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.DBSnapshotTenantDatabaseNotFoundException">
         /// The specified snapshot tenant database wasn't found.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
         /// The specified integration could not be found.
         /// </exception>
@@ -398,6 +505,9 @@ namespace Amazon.RDS
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ApplyPendingMaintenanceAction service method.</param>
         /// <returns>The response from the ApplyPendingMaintenanceAction service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
         /// The requested operation can't be performed while the cluster is in this state.
         /// </exception>
@@ -419,6 +529,9 @@ namespace Amazon.RDS
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the ApplyPendingMaintenanceAction service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
         /// The requested operation can't be performed while the cluster is in this state.
         /// </exception>
@@ -1279,6 +1392,125 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster
+        /// of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch
+        /// as an isolated, writable copy of the DB cluster with its own endpoint, for development
+        /// and testing.
+        /// 
+        ///  
+        /// <para>
+        /// Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch.
+        /// </para>
+        ///  
+        /// <para>
+        /// A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account.
+        /// Branches that are being deleted count toward this quota. For the quota on branches
+        /// per account, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html">Quotas
+        /// for Amazon Aurora</a> in the <i>Amazon Aurora User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// CreateBranch returns the branch with the status <c>creating</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBranch service method.</param>
+        /// <returns>The response from the CreateBranch service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.BranchAlreadyExistsException">
+        /// The DB cluster already has a branch with the specified name.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchQuotaExceededException">
+        /// You can't create the branch because the quota for branches of the DB cluster, or for
+        /// branches of the account, has been reached.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientCapacityException">
+        /// There isn't enough capacity to create the branch. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidBranchSourceException">
+        /// You can't create a branch from the specified source because its configuration doesn't
+        /// support branches.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidBranchStateException">
+        /// The branch isn't in a valid state for the operation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidVPCNetworkStateException">
+        /// The DB subnet group doesn't cover all Availability Zones after it's created because
+        /// of users' change.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateBranch">REST API Reference for CreateBranch Operation</seealso>
+        CreateBranchResponse CreateBranch(CreateBranchRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster
+        /// of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch
+        /// as an isolated, writable copy of the DB cluster with its own endpoint, for development
+        /// and testing.
+        /// 
+        ///  
+        /// <para>
+        /// Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch.
+        /// </para>
+        ///  
+        /// <para>
+        /// A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account.
+        /// Branches that are being deleted count toward this quota. For the quota on branches
+        /// per account, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html">Quotas
+        /// for Amazon Aurora</a> in the <i>Amazon Aurora User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// CreateBranch returns the branch with the status <c>creating</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBranch service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateBranch service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.BranchAlreadyExistsException">
+        /// The DB cluster already has a branch with the specified name.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchQuotaExceededException">
+        /// You can't create the branch because the quota for branches of the DB cluster, or for
+        /// branches of the account, has been reached.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientCapacityException">
+        /// There isn't enough capacity to create the branch. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidBranchSourceException">
+        /// You can't create a branch from the specified source because its configuration doesn't
+        /// support branches.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidBranchStateException">
+        /// The branch isn't in a valid state for the operation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidVPCNetworkStateException">
+        /// The DB subnet group doesn't cover all Availability Zones after it's created because
+        /// of users' change.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateBranch">REST API Reference for CreateBranch Operation</seealso>
+        Task<CreateBranchResponse> CreateBranchAsync(CreateBranchRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a custom DB engine version (CEV).
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateCustomDBEngineVersion service method.</param>
@@ -1551,6 +1783,10 @@ namespace Amazon.RDS
         /// </para>
         ///  
         /// <para>
+        /// To create an Aurora PostgreSQL DB cluster without VPC networking, see <c>EnableVPCNetworking</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// You can use the <c>AssociatedRoles</c> parameter to associate one or more Amazon Web
         /// Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each
         /// associated role lets the DB cluster access other Amazon Web Services on your behalf,
@@ -1682,6 +1918,10 @@ namespace Amazon.RDS
         /// with express configuration and create cluster in seconds. Express configuration provides
         /// a cluster with a writer instance and feature specific values set to all other input
         /// parameters of this API. 
+        /// </para>
+        ///  
+        /// <para>
+        /// To create an Aurora PostgreSQL DB cluster without VPC networking, see <c>EnableVPCNetworking</c>.
         /// </para>
         ///  
         /// <para>
@@ -1856,6 +2096,116 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterEndpoint">REST API Reference for CreateDBClusterEndpoint Operation</seealso>
         Task<CreateDBClusterEndpointResponse> CreateDBClusterEndpointAsync(CreateDBClusterEndpointRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that
+        /// Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster
+        /// group, use <c>AddDBClusterToDBClusterGroup</c> to add DB clusters to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDBClusterGroup service method.</param>
+        /// <returns>The response from the CreateDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster groups.
+        /// Delete DB cluster groups that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroup">REST API Reference for CreateDBClusterGroup Operation</seealso>
+        CreateDBClusterGroupResponse CreateDBClusterGroup(CreateDBClusterGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that
+        /// Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster
+        /// group, use <c>AddDBClusterToDBClusterGroup</c> to add DB clusters to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDBClusterGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster groups.
+        /// Delete DB cluster groups that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroup">REST API Reference for CreateDBClusterGroup Operation</seealso>
+        Task<CreateDBClusterGroupResponse> CreateDBClusterGroupAsync(CreateDBClusterGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot
+        /// of each member DB cluster.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDBClusterGroupSnapshot service method.</param>
+        /// <returns>The response from the CreateDBClusterGroupSnapshot service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotAlreadyExistsException">
+        /// A DB cluster group snapshot with the specified identifier already exists.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster group snapshots.
+        /// Delete DB cluster group snapshots that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupSnapshot">REST API Reference for CreateDBClusterGroupSnapshot Operation</seealso>
+        CreateDBClusterGroupSnapshotResponse CreateDBClusterGroupSnapshot(CreateDBClusterGroupSnapshotRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot
+        /// of each member DB cluster.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDBClusterGroupSnapshot service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateDBClusterGroupSnapshot service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotAlreadyExistsException">
+        /// A DB cluster group snapshot with the specified identifier already exists.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster group snapshots.
+        /// Delete DB cluster group snapshots that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupSnapshot">REST API Reference for CreateDBClusterGroupSnapshot Operation</seealso>
+        Task<CreateDBClusterGroupSnapshotResponse> CreateDBClusterGroupSnapshotAsync(CreateDBClusterGroupSnapshotRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2980,6 +3330,95 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a data group in an Aurora DB cluster. A data group is a container for one
+        /// or more databases in an Aurora DB cluster that you manage as a single unit.
+        /// 
+        ///  
+        /// <para>
+        /// Creating a data group is asynchronous. The data group has the status <c>creating</c>
+        /// until it becomes <c>active</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDataGroup service method.</param>
+        /// <returns>The response from the CreateDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointAlreadyExistsException">
+        /// The specified data group endpoint name is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different name.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointNameRequiredException">
+        /// You must specify <c>DataGroupEndpointName</c> when you enable the data group endpoint.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of data group endpoints.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNameInUseException">
+        /// The specified data group name is already in use on the DB cluster. For a move, the
+        /// name is in use on the target DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupQuotaExceededException">
+        /// The DB cluster already has the maximum number of data groups. For a move, the target
+        /// DB cluster already has the maximum number of data groups.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDataGroup">REST API Reference for CreateDataGroup Operation</seealso>
+        CreateDataGroupResponse CreateDataGroup(CreateDataGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a data group in an Aurora DB cluster. A data group is a container for one
+        /// or more databases in an Aurora DB cluster that you manage as a single unit.
+        /// 
+        ///  
+        /// <para>
+        /// Creating a data group is asynchronous. The data group has the status <c>creating</c>
+        /// until it becomes <c>active</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDataGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointAlreadyExistsException">
+        /// The specified data group endpoint name is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different name.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointNameRequiredException">
+        /// You must specify <c>DataGroupEndpointName</c> when you enable the data group endpoint.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of data group endpoints.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNameInUseException">
+        /// The specified data group name is already in use on the DB cluster. For a move, the
+        /// name is in use on the target DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupQuotaExceededException">
+        /// The DB cluster already has the maximum number of data groups. For a move, the target
+        /// DB cluster already has the maximum number of data groups.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDataGroup">REST API Reference for CreateDataGroup Operation</seealso>
+        Task<CreateDataGroupResponse> CreateDataGroupAsync(CreateDataGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates an RDS event notification subscription. This operation requires a topic Amazon
         /// Resource Name (ARN) created by either the RDS console, the SNS console, or the SNS
         /// API. To obtain an ARN with SNS, you must create a topic in Amazon SNS and subscribe
@@ -3416,6 +3855,59 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a branch. Amazon RDS sets the status of the branch to <c>deleting</c> and
+        /// deletes it asynchronously.
+        /// 
+        ///  
+        /// <para>
+        /// You can't delete a branch that other branches were created from. Delete those branches
+        /// first.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteBranch service method.</param>
+        /// <returns>The response from the DeleteBranch service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidBranchStateException">
+        /// The branch isn't in a valid state for the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteBranch">REST API Reference for DeleteBranch Operation</seealso>
+        DeleteBranchResponse DeleteBranch(DeleteBranchRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a branch. Amazon RDS sets the status of the branch to <c>deleting</c> and
+        /// deletes it asynchronously.
+        /// 
+        ///  
+        /// <para>
+        /// You can't delete a branch that other branches were created from. Delete those branches
+        /// first.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteBranch service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteBranch service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidBranchStateException">
+        /// The branch isn't in a valid state for the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteBranch">REST API Reference for DeleteBranch Operation</seealso>
+        Task<DeleteBranchResponse> DeleteBranchAsync(DeleteBranchRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a custom engine version. To run this command, make sure you meet the following
         /// prerequisites:
         /// 
@@ -3520,6 +4012,12 @@ namespace Amazon.RDS
         /// </para>
         ///  
         /// <para>
+        /// To delete an Amazon Aurora DB cluster and all of its DB instances in a single call,
+        /// set <c>DeleteDBInstances</c> to <c>true</c>. Otherwise, delete each DB instance in
+        /// the DB cluster before you delete the DB cluster.
+        /// </para>
+        ///  
+        /// <para>
         /// For more information on Amazon Aurora, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">
         /// What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.
         /// </para>
@@ -3570,6 +4068,12 @@ namespace Amazon.RDS
         /// <para>
         /// If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are
         /// terminated and read replicas are promoted to standalone instances.
+        /// </para>
+        ///  
+        /// <para>
+        /// To delete an Amazon Aurora DB cluster and all of its DB instances in a single call,
+        /// set <c>DeleteDBInstances</c> to <c>true</c>. Otherwise, delete each DB instance in
+        /// the DB cluster before you delete the DB cluster.
         /// </para>
         ///  
         /// <para>
@@ -3705,6 +4209,125 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterEndpoint">REST API Reference for DeleteDBClusterEndpoint Operation</seealso>
         Task<DeleteDBClusterEndpointResponse> DeleteDBClusterEndpointAsync(DeleteDBClusterEndpointRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a DB cluster group. You can't delete a DB cluster group that has deletion
+        /// protection enabled.
+        /// 
+        ///  
+        /// <para>
+        /// Remove all DB clusters from the DB cluster group with <c>RemoveDBClusterFromDBClusterGroup</c>
+        /// before you delete it.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDBClusterGroup service method.</param>
+        /// <returns>The response from the DeleteDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroup">REST API Reference for DeleteDBClusterGroup Operation</seealso>
+        DeleteDBClusterGroupResponse DeleteDBClusterGroup(DeleteDBClusterGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a DB cluster group. You can't delete a DB cluster group that has deletion
+        /// protection enabled.
+        /// 
+        ///  
+        /// <para>
+        /// Remove all DB clusters from the DB cluster group with <c>RemoveDBClusterFromDBClusterGroup</c>
+        /// before you delete it.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDBClusterGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroup">REST API Reference for DeleteDBClusterGroup Operation</seealso>
+        Task<DeleteDBClusterGroupResponse> DeleteDBClusterGroupAsync(DeleteDBClusterGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes the automated backups of a DB cluster group.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDBClusterGroupAutomatedBackup service method.</param>
+        /// <returns>The response from the DeleteDBClusterGroupAutomatedBackup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupAutomatedBackupStateException">
+        /// The automated backup of the DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupAutomatedBackup">REST API Reference for DeleteDBClusterGroupAutomatedBackup Operation</seealso>
+        DeleteDBClusterGroupAutomatedBackupResponse DeleteDBClusterGroupAutomatedBackup(DeleteDBClusterGroupAutomatedBackupRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes the automated backups of a DB cluster group.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDBClusterGroupAutomatedBackup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteDBClusterGroupAutomatedBackup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupAutomatedBackupStateException">
+        /// The automated backup of the DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupAutomatedBackup">REST API Reference for DeleteDBClusterGroupAutomatedBackup Operation</seealso>
+        Task<DeleteDBClusterGroupAutomatedBackupResponse> DeleteDBClusterGroupAutomatedBackupAsync(DeleteDBClusterGroupAutomatedBackupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a DB cluster group snapshot.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDBClusterGroupSnapshot service method.</param>
+        /// <returns>The response from the DeleteDBClusterGroupSnapshot service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupSnapshotStateException">
+        /// The DB cluster group snapshot isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupSnapshot">REST API Reference for DeleteDBClusterGroupSnapshot Operation</seealso>
+        DeleteDBClusterGroupSnapshotResponse DeleteDBClusterGroupSnapshot(DeleteDBClusterGroupSnapshotRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a DB cluster group snapshot.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDBClusterGroupSnapshot service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteDBClusterGroupSnapshot service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupSnapshotStateException">
+        /// The DB cluster group snapshot isn't in a valid state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupSnapshot">REST API Reference for DeleteDBClusterGroupSnapshot Operation</seealso>
+        Task<DeleteDBClusterGroupSnapshotResponse> DeleteDBClusterGroupSnapshotAsync(DeleteDBClusterGroupSnapshotRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4335,6 +4958,61 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a data group. Before you delete a data group, drop the databases in it.
+        /// 
+        ///  
+        /// <para>
+        /// You can delete a data group only when its status is <c>active</c>, <c>create-failed</c>,
+        /// or <c>inaccessible-encryption-credentials</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDataGroup service method.</param>
+        /// <returns>The response from the DeleteDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDataGroupStateException">
+        /// The data group isn't in a valid state for the requested operation. Wait until the
+        /// data group is in a valid state and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDataGroup">REST API Reference for DeleteDataGroup Operation</seealso>
+        DeleteDataGroupResponse DeleteDataGroup(DeleteDataGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a data group. Before you delete a data group, drop the databases in it.
+        /// 
+        ///  
+        /// <para>
+        /// You can delete a data group only when its status is <c>active</c>, <c>create-failed</c>,
+        /// or <c>inaccessible-encryption-credentials</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDataGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDataGroupStateException">
+        /// The data group isn't in a valid state for the requested operation. Wait until the
+        /// data group is in a valid state and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDataGroup">REST API Reference for DeleteDataGroup Operation</seealso>
+        Task<DeleteDataGroupResponse> DeleteDataGroupAsync(DeleteDataGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes an RDS event notification subscription.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteEventSubscription service method.</param>
@@ -4720,6 +5398,53 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Describes branches. You can describe one branch, the branches of a DB cluster, or
+        /// all of your branches in the Amazon Web Services Region.
+        /// 
+        ///  
+        /// <para>
+        /// Results are paginated. If more results are available, the response includes a <c>Marker</c>.
+        /// To get the next page, call <c>DescribeBranches</c> again with that <c>Marker</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeBranches service method.</param>
+        /// <returns>The response from the DescribeBranches service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranches">REST API Reference for DescribeBranches Operation</seealso>
+        DescribeBranchesResponse DescribeBranches(DescribeBranchesRequest request);
+#endif
+
+        /// <summary>
+        /// Describes branches. You can describe one branch, the branches of a DB cluster, or
+        /// all of your branches in the Amazon Web Services Region.
+        /// 
+        ///  
+        /// <para>
+        /// Results are paginated. If more results are available, the response includes a <c>Marker</c>.
+        /// To get the next page, call <c>DescribeBranches</c> again with that <c>Marker</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeBranches service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeBranches service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranches">REST API Reference for DescribeBranches Operation</seealso>
+        Task<DescribeBranchesResponse> DescribeBranchesAsync(DescribeBranchesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the set of certificate authority (CA) certificates provided by Amazon RDS for
         /// this Amazon Web Services account.
         /// 
@@ -4953,6 +5678,142 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the DB clusters that were members of a DB cluster group at a specified point
+        /// in time, from the automated backups of the DB cluster group, and the time interval
+        /// during which each DB cluster was a member. Use this operation to find the DB clusters
+        /// that you can restore to that point in time.
+        /// 
+        ///  
+        /// <para>
+        /// You must specify <c>RestoreToTime</c>, and either <c>DBClusterGroupIdentifier</c>
+        /// or <c>DBClusterGroupResourceId</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroupAutomatedBackupMembers service method.</param>
+        /// <returns>The response from the DescribeDBClusterGroupAutomatedBackupMembers service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupMembers">REST API Reference for DescribeDBClusterGroupAutomatedBackupMembers Operation</seealso>
+        DescribeDBClusterGroupAutomatedBackupMembersResponse DescribeDBClusterGroupAutomatedBackupMembers(DescribeDBClusterGroupAutomatedBackupMembersRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the DB clusters that were members of a DB cluster group at a specified point
+        /// in time, from the automated backups of the DB cluster group, and the time interval
+        /// during which each DB cluster was a member. Use this operation to find the DB clusters
+        /// that you can restore to that point in time.
+        /// 
+        ///  
+        /// <para>
+        /// You must specify <c>RestoreToTime</c>, and either <c>DBClusterGroupIdentifier</c>
+        /// or <c>DBClusterGroupResourceId</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroupAutomatedBackupMembers service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDBClusterGroupAutomatedBackupMembers service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupMembers">REST API Reference for DescribeDBClusterGroupAutomatedBackupMembers Operation</seealso>
+        Task<DescribeDBClusterGroupAutomatedBackupMembersResponse> DescribeDBClusterGroupAutomatedBackupMembersAsync(DescribeDBClusterGroupAutomatedBackupMembersRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the automated backups of DB cluster groups, including retained automated backups
+        /// of deleted DB cluster groups.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroupAutomatedBackups service method.</param>
+        /// <returns>The response from the DescribeDBClusterGroupAutomatedBackups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackups">REST API Reference for DescribeDBClusterGroupAutomatedBackups Operation</seealso>
+        DescribeDBClusterGroupAutomatedBackupsResponse DescribeDBClusterGroupAutomatedBackups(DescribeDBClusterGroupAutomatedBackupsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the automated backups of DB cluster groups, including retained automated backups
+        /// of deleted DB cluster groups.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroupAutomatedBackups service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDBClusterGroupAutomatedBackups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackups">REST API Reference for DescribeDBClusterGroupAutomatedBackups Operation</seealso>
+        Task<DescribeDBClusterGroupAutomatedBackupsResponse> DescribeDBClusterGroupAutomatedBackupsAsync(DescribeDBClusterGroupAutomatedBackupsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about DB cluster group snapshots.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroupSnapshots service method.</param>
+        /// <returns>The response from the DescribeDBClusterGroupSnapshots service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupSnapshots">REST API Reference for DescribeDBClusterGroupSnapshots Operation</seealso>
+        DescribeDBClusterGroupSnapshotsResponse DescribeDBClusterGroupSnapshots(DescribeDBClusterGroupSnapshotsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about DB cluster group snapshots.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroupSnapshots service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDBClusterGroupSnapshots service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupSnapshots">REST API Reference for DescribeDBClusterGroupSnapshots Operation</seealso>
+        Task<DescribeDBClusterGroupSnapshotsResponse> DescribeDBClusterGroupSnapshotsAsync(DescribeDBClusterGroupSnapshotsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about DB cluster groups.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroups service method.</param>
+        /// <returns>The response from the DescribeDBClusterGroups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroups">REST API Reference for DescribeDBClusterGroups Operation</seealso>
+        DescribeDBClusterGroupsResponse DescribeDBClusterGroups(DescribeDBClusterGroupsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about DB cluster groups.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterGroups service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDBClusterGroups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroups">REST API Reference for DescribeDBClusterGroups Operation</seealso>
+        Task<DescribeDBClusterGroupsResponse> DescribeDBClusterGroupsAsync(DescribeDBClusterGroupsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of <c>DBClusterParameterGroup</c> descriptions. If a <c>DBClusterParameterGroupName</c>
         /// parameter is specified, the list will contain only the description of the specified
         /// DB cluster parameter group.
@@ -5113,6 +5974,39 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotAttributes">REST API Reference for DescribeDBClusterSnapshotAttributes Operation</seealso>
         Task<DescribeDBClusterSnapshotAttributesResponse> DescribeDBClusterSnapshotAttributesAsync(DescribeDBClusterSnapshotAttributesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about the data groups in DB cluster snapshots.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterSnapshotDataGroups service method.</param>
+        /// <returns>The response from the DescribeDBClusterSnapshotDataGroups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterSnapshotDataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group in the DB cluster snapshot.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterSnapshotNotFoundException">
+        /// <c>DBClusterSnapshotIdentifier</c> doesn't refer to an existing DB cluster snapshot.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotDataGroups">REST API Reference for DescribeDBClusterSnapshotDataGroups Operation</seealso>
+        DescribeDBClusterSnapshotDataGroupsResponse DescribeDBClusterSnapshotDataGroups(DescribeDBClusterSnapshotDataGroupsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about the data groups in DB cluster snapshots.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDBClusterSnapshotDataGroups service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDBClusterSnapshotDataGroups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterSnapshotDataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group in the DB cluster snapshot.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterSnapshotNotFoundException">
+        /// <c>DBClusterSnapshotIdentifier</c> doesn't refer to an existing DB cluster snapshot.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotDataGroups">REST API Reference for DescribeDBClusterSnapshotDataGroups Operation</seealso>
+        Task<DescribeDBClusterSnapshotDataGroupsResponse> DescribeDBClusterSnapshotDataGroupsAsync(DescribeDBClusterSnapshotDataGroupsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -6093,6 +6987,92 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBSubnetGroups">REST API Reference for DescribeDBSubnetGroups Operation</seealso>
         Task<DescribeDBSubnetGroupsResponse> DescribeDBSubnetGroupsAsync(CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the times to which you can restore a data group.
+        /// 
+        ///  
+        /// <para>
+        /// Specify <c>DataGroupIdentifier</c> to return the restore windows of a data group.
+        /// To return only the restore window that contains a specific time, also specify <c>RestoreToTime</c>.
+        /// Or specify <c>DBClusterAutomatedBackupsArn</c> and <c>RestoreToTime</c> to return
+        /// the data groups that an automated backup contains at that time.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDataGroupRestoreWindows service method.</param>
+        /// <returns>The response from the DescribeDataGroupRestoreWindows service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterAutomatedBackupNotFoundException">
+        /// No automated backup for this DB cluster was found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupRestoreWindowNotFoundException">
+        /// Amazon RDS didn't find a restore window for the specified data group or automated
+        /// backup. If you specified <c>RestoreToTime</c>, no restore window contains that time.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupRestoreWindows">REST API Reference for DescribeDataGroupRestoreWindows Operation</seealso>
+        DescribeDataGroupRestoreWindowsResponse DescribeDataGroupRestoreWindows(DescribeDataGroupRestoreWindowsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the times to which you can restore a data group.
+        /// 
+        ///  
+        /// <para>
+        /// Specify <c>DataGroupIdentifier</c> to return the restore windows of a data group.
+        /// To return only the restore window that contains a specific time, also specify <c>RestoreToTime</c>.
+        /// Or specify <c>DBClusterAutomatedBackupsArn</c> and <c>RestoreToTime</c> to return
+        /// the data groups that an automated backup contains at that time.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDataGroupRestoreWindows service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDataGroupRestoreWindows service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterAutomatedBackupNotFoundException">
+        /// No automated backup for this DB cluster was found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupRestoreWindowNotFoundException">
+        /// Amazon RDS didn't find a restore window for the specified data group or automated
+        /// backup. If you specified <c>RestoreToTime</c>, no restore window contains that time.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupRestoreWindows">REST API Reference for DescribeDataGroupRestoreWindows Operation</seealso>
+        Task<DescribeDataGroupRestoreWindowsResponse> DescribeDataGroupRestoreWindowsAsync(DescribeDataGroupRestoreWindowsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about data groups.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDataGroups service method.</param>
+        /// <returns>The response from the DescribeDataGroups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroups">REST API Reference for DescribeDataGroups Operation</seealso>
+        DescribeDataGroupsResponse DescribeDataGroups(DescribeDataGroupsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about data groups.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeDataGroups service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeDataGroups service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroups">REST API Reference for DescribeDataGroups Operation</seealso>
+        Task<DescribeDataGroupsResponse> DescribeDataGroupsAsync(DescribeDataGroupsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -7387,8 +8367,23 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.BlueGreenDeploymentNotFoundException">
         /// <c>BlueGreenDeploymentIdentifier</c> doesn't refer to an existing blue/green deployment.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBCapacityReservationNotFoundException">
         /// <c>DBCapacityReservationIdentifier</c> doesn't refer to an existing DB capacity reservation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
         /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
@@ -7415,6 +8410,10 @@ namespace Amazon.RDS
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBSnapshotTenantDatabaseNotFoundException">
         /// The specified snapshot tenant database wasn't found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
         /// The specified integration could not be found.
@@ -7444,8 +8443,23 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.BlueGreenDeploymentNotFoundException">
         /// <c>BlueGreenDeploymentIdentifier</c> doesn't refer to an existing blue/green deployment.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBCapacityReservationNotFoundException">
         /// <c>DBCapacityReservationIdentifier</c> doesn't refer to an existing DB capacity reservation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
         /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
@@ -7472,6 +8486,10 @@ namespace Amazon.RDS
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBSnapshotTenantDatabaseNotFoundException">
         /// The specified snapshot tenant database wasn't found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
         /// The specified integration could not be found.
@@ -7895,6 +8913,12 @@ namespace Amazon.RDS
         /// 
         ///  
         /// <para>
+        /// To change the VPC networking configuration of an Aurora PostgreSQL DB cluster, see
+        /// <c>EnableVPCNetworking</c>. To move an Aurora MySQL or Aurora PostgreSQL DB cluster
+        /// to a different DB subnet group, in the same VPC or a different VPC, see <c>DBSubnetGroupName</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// For more information on Amazon Aurora DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">
         /// What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.
         /// </para>
@@ -7986,6 +9010,12 @@ namespace Amazon.RDS
         /// can change one or more settings by specifying these parameters and the new values
         /// in the request.
         /// 
+        ///  
+        /// <para>
+        /// To change the VPC networking configuration of an Aurora PostgreSQL DB cluster, see
+        /// <c>EnableVPCNetworking</c>. To move an Aurora MySQL or Aurora PostgreSQL DB cluster
+        /// to a different DB subnet group, in the same VPC or a different VPC, see <c>DBSubnetGroupName</c>.
+        /// </para>
         ///  
         /// <para>
         /// For more information on Amazon Aurora DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">
@@ -8140,6 +9170,67 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterEndpoint">REST API Reference for ModifyDBClusterEndpoint Operation</seealso>
         Task<ModifyDBClusterEndpointResponse> ModifyDBClusterEndpointAsync(ModifyDBClusterEndpointRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Modifies the settings of a DB cluster group.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyDBClusterGroup service method.</param>
+        /// <returns>The response from the ModifyDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterGroup">REST API Reference for ModifyDBClusterGroup Operation</seealso>
+        ModifyDBClusterGroupResponse ModifyDBClusterGroup(ModifyDBClusterGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Modifies the settings of a DB cluster group.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyDBClusterGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ModifyDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterGroup">REST API Reference for ModifyDBClusterGroup Operation</seealso>
+        Task<ModifyDBClusterGroupResponse> ModifyDBClusterGroupAsync(ModifyDBClusterGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -8999,6 +10090,89 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Modifies the settings of a data group. You can enable the data group endpoint, rename
+        /// it, or disable it.
+        /// 
+        ///  
+        /// <para>
+        /// You can modify a data group only when its status is <c>active</c>. To move a data
+        /// group to another DB cluster, use <c>MoveDataGroup</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyDataGroup service method.</param>
+        /// <returns>The response from the ModifyDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointAlreadyExistsException">
+        /// The specified data group endpoint name is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different name.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointNameRequiredException">
+        /// You must specify <c>DataGroupEndpointName</c> when you enable the data group endpoint.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of data group endpoints.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDataGroupStateException">
+        /// The data group isn't in a valid state for the requested operation. Wait until the
+        /// data group is in a valid state and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDataGroup">REST API Reference for ModifyDataGroup Operation</seealso>
+        ModifyDataGroupResponse ModifyDataGroup(ModifyDataGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Modifies the settings of a data group. You can enable the data group endpoint, rename
+        /// it, or disable it.
+        /// 
+        ///  
+        /// <para>
+        /// You can modify a data group only when its status is <c>active</c>. To move a data
+        /// group to another DB cluster, use <c>MoveDataGroup</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyDataGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ModifyDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointAlreadyExistsException">
+        /// The specified data group endpoint name is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different name.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointNameRequiredException">
+        /// You must specify <c>DataGroupEndpointName</c> when you enable the data group endpoint.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of data group endpoints.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDataGroupStateException">
+        /// The data group isn't in a valid state for the requested operation. Wait until the
+        /// data group is in a valid state and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDataGroup">REST API Reference for ModifyDataGroup Operation</seealso>
+        Task<ModifyDataGroupResponse> ModifyDataGroupAsync(ModifyDataGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Modifies an existing RDS event notification subscription. You can't modify the source
         /// identifiers using this call. To change source identifiers for a subscription, use
         /// the <c>AddSourceIdentifierToSubscription</c> and <c>RemoveSourceIdentifierFromSubscription</c>
@@ -9279,6 +10453,99 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyTenantDatabase">REST API Reference for ModifyTenantDatabase Operation</seealso>
         Task<ModifyTenantDatabaseResponse> ModifyTenantDatabaseAsync(ModifyTenantDatabaseRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Runs one step of moving a data group from its DB cluster to another Aurora DB cluster
+        /// in the same Amazon Web Services account and Amazon Web Services Region.
+        /// 
+        ///  
+        /// <para>
+        /// A move has two steps. First, run <c>prepare-move</c>. When the data group status is
+        /// <c>ready-to-move</c>, run <c>execute-move</c> with the same target DB cluster to complete
+        /// the move. To cancel a move before you execute it, run <c>cancel-move</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the MoveDataGroup service method.</param>
+        /// <returns>The response from the MoveDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of data group endpoints.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNameInUseException">
+        /// The specified data group name is already in use on the DB cluster. For a move, the
+        /// name is in use on the target DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupQuotaExceededException">
+        /// The DB cluster already has the maximum number of data groups. For a move, the target
+        /// DB cluster already has the maximum number of data groups.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDataGroupStateException">
+        /// The data group isn't in a valid state for the requested operation. Wait until the
+        /// data group is in a valid state and try again.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MoveDataGroup">REST API Reference for MoveDataGroup Operation</seealso>
+        MoveDataGroupResponse MoveDataGroup(MoveDataGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Runs one step of moving a data group from its DB cluster to another Aurora DB cluster
+        /// in the same Amazon Web Services account and Amazon Web Services Region.
+        /// 
+        ///  
+        /// <para>
+        /// A move has two steps. First, run <c>prepare-move</c>. When the data group status is
+        /// <c>ready-to-move</c>, run <c>execute-move</c> with the same target DB cluster to complete
+        /// the move. To cancel a move before you execute it, run <c>cancel-move</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the MoveDataGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the MoveDataGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupEndpointQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of data group endpoints.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNameInUseException">
+        /// The specified data group name is already in use on the DB cluster. For a move, the
+        /// name is in use on the target DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupQuotaExceededException">
+        /// The DB cluster already has the maximum number of data groups. For a move, the target
+        /// DB cluster already has the maximum number of data groups.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDataGroupStateException">
+        /// The data group isn't in a valid state for the requested operation. Wait until the
+        /// data group is in a valid state and try again.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MoveDataGroup">REST API Reference for MoveDataGroup Operation</seealso>
+        Task<MoveDataGroupResponse> MoveDataGroupAsync(MoveDataGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -9703,6 +10970,55 @@ namespace Amazon.RDS
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a
+        /// standalone DB cluster.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RemoveDBClusterFromDBClusterGroup service method.</param>
+        /// <returns>The response from the RemoveDBClusterFromDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RemoveDBClusterFromDBClusterGroup">REST API Reference for RemoveDBClusterFromDBClusterGroup Operation</seealso>
+        RemoveDBClusterFromDBClusterGroupResponse RemoveDBClusterFromDBClusterGroup(RemoveDBClusterFromDBClusterGroupRequest request);
+#endif
+
+        /// <summary>
+        /// Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a
+        /// standalone DB cluster.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RemoveDBClusterFromDBClusterGroup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RemoveDBClusterFromDBClusterGroup service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
+        /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterStateException">
+        /// The requested operation can't be performed while the cluster is in this state.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RemoveDBClusterFromDBClusterGroup">REST API Reference for RemoveDBClusterFromDBClusterGroup Operation</seealso>
+        Task<RemoveDBClusterFromDBClusterGroupResponse> RemoveDBClusterFromDBClusterGroupAsync(RemoveDBClusterFromDBClusterGroupRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Detaches an Aurora secondary cluster from an Aurora global database cluster. The cluster
         /// becomes a standalone cluster with read-write capability instead of being read-only
         /// and receiving data from a primary cluster in a different Region.
@@ -9919,8 +11235,23 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.BlueGreenDeploymentNotFoundException">
         /// <c>BlueGreenDeploymentIdentifier</c> doesn't refer to an existing blue/green deployment.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBCapacityReservationNotFoundException">
         /// <c>DBCapacityReservationIdentifier</c> doesn't refer to an existing DB capacity reservation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
         /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
@@ -9947,6 +11278,10 @@ namespace Amazon.RDS
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBSnapshotTenantDatabaseNotFoundException">
         /// The specified snapshot tenant database wasn't found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
         /// The specified integration could not be found.
@@ -9986,8 +11321,23 @@ namespace Amazon.RDS
         /// <exception cref="Amazon.RDS.Model.BlueGreenDeploymentNotFoundException">
         /// <c>BlueGreenDeploymentIdentifier</c> doesn't refer to an existing blue/green deployment.
         /// </exception>
+        /// <exception cref="Amazon.RDS.Model.BranchNotFoundException">
+        /// The specified branch doesn't exist.
+        /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBCapacityReservationNotFoundException">
         /// <c>DBCapacityReservationIdentifier</c> doesn't refer to an existing DB capacity reservation.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBClusterNotFoundException">
         /// <c>DBClusterIdentifier</c> doesn't refer to an existing DB cluster.
@@ -10014,6 +11364,10 @@ namespace Amazon.RDS
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.DBSnapshotTenantDatabaseNotFoundException">
         /// The specified snapshot tenant database wasn't found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DataGroupNotFoundException">
+        /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier
+        /// is correct.
         /// </exception>
         /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
         /// The specified integration could not be found.
@@ -10637,6 +11991,230 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterFromSnapshot">REST API Reference for RestoreDBClusterFromSnapshot Operation</seealso>
         Task<RestoreDBClusterFromSnapshotResponse> RestoreDBClusterFromSnapshotAsync(RestoreDBClusterFromSnapshotRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates
+        /// a DB cluster for each member DB cluster in the snapshot. The restored DB clusters
+        /// have no DB instances. Add DB instances to them with <c>CreateDBInstance</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RestoreDBClusterGroupFromSnapshot service method.</param>
+        /// <returns>The response from the RestoreDBClusterGroupFromSnapshot service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterAlreadyExistsException">
+        /// The user already has a DB cluster with the given identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster groups.
+        /// Delete DB cluster groups that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterQuotaExceededException">
+        /// The user attempted to create a new DB cluster and the user has already reached the
+        /// maximum allowed DB cluster quota.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBSubnetGroupNotFoundException">
+        /// <c>DBSubnetGroupName</c> doesn't refer to an existing DB subnet group.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupSnapshotStateException">
+        /// The DB cluster group snapshot isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidVPCNetworkStateException">
+        /// The DB subnet group doesn't cover all Availability Zones after it's created because
+        /// of users' change.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupFromSnapshot">REST API Reference for RestoreDBClusterGroupFromSnapshot Operation</seealso>
+        RestoreDBClusterGroupFromSnapshotResponse RestoreDBClusterGroupFromSnapshot(RestoreDBClusterGroupFromSnapshotRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates
+        /// a DB cluster for each member DB cluster in the snapshot. The restored DB clusters
+        /// have no DB instances. Add DB instances to them with <c>CreateDBInstance</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RestoreDBClusterGroupFromSnapshot service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RestoreDBClusterGroupFromSnapshot service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterAlreadyExistsException">
+        /// The user already has a DB cluster with the given identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster groups.
+        /// Delete DB cluster groups that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupSnapshotNotFoundException">
+        /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group
+        /// snapshot identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterQuotaExceededException">
+        /// The user attempted to create a new DB cluster and the user has already reached the
+        /// maximum allowed DB cluster quota.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBSubnetGroupNotFoundException">
+        /// <c>DBSubnetGroupName</c> doesn't refer to an existing DB subnet group.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupSnapshotStateException">
+        /// The DB cluster group snapshot isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidVPCNetworkStateException">
+        /// The DB subnet group doesn't cover all Availability Zones after it's created because
+        /// of users' change.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupFromSnapshot">REST API Reference for RestoreDBClusterGroupFromSnapshot Operation</seealso>
+        Task<RestoreDBClusterGroupFromSnapshotResponse> RestoreDBClusterGroupFromSnapshotAsync(RestoreDBClusterGroupFromSnapshotRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Restores a DB cluster group to a specified point in time. Amazon RDS creates a new
+        /// DB cluster group and a new DB cluster for each DB cluster that was a member of the
+        /// source DB cluster group at that time. The source DB cluster group is not affected.
+        /// The restored DB clusters have no DB instances. Add DB instances to them with <c>CreateDBInstance</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RestoreDBClusterGroupToPointInTime service method.</param>
+        /// <returns>The response from the RestoreDBClusterGroupToPointInTime service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterAlreadyExistsException">
+        /// The user already has a DB cluster with the given identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster groups.
+        /// Delete DB cluster groups that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterQuotaExceededException">
+        /// The user attempted to create a new DB cluster and the user has already reached the
+        /// maximum allowed DB cluster quota.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBSubnetGroupNotFoundException">
+        /// <c>DBSubnetGroupName</c> doesn't refer to an existing DB subnet group.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidVPCNetworkStateException">
+        /// The DB subnet group doesn't cover all Availability Zones after it's created because
+        /// of users' change.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupToPointInTime">REST API Reference for RestoreDBClusterGroupToPointInTime Operation</seealso>
+        RestoreDBClusterGroupToPointInTimeResponse RestoreDBClusterGroupToPointInTime(RestoreDBClusterGroupToPointInTimeRequest request);
+#endif
+
+        /// <summary>
+        /// Restores a DB cluster group to a specified point in time. Amazon RDS creates a new
+        /// DB cluster group and a new DB cluster for each DB cluster that was a member of the
+        /// source DB cluster group at that time. The source DB cluster group is not affected.
+        /// The restored DB clusters have no DB instances. Add DB instances to them with <c>CreateDBInstance</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RestoreDBClusterGroupToPointInTime service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RestoreDBClusterGroupToPointInTime service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.DBClusterAlreadyExistsException">
+        /// The user already has a DB cluster with the given identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAlreadyExistsException">
+        /// The specified DB cluster group identifier is already in use in your Amazon Web Services
+        /// account in the current Amazon Web Services Region. Specify a different identifier.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupAutomatedBackupNotFoundException">
+        /// The specified automated backup of the DB cluster group wasn't found. Verify that the
+        /// DB cluster group identifier or resource ID is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupNotFoundException">
+        /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier
+        /// is correct.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterGroupQuotaExceededException">
+        /// The request would result in you exceeding the allowed number of DB cluster groups.
+        /// Delete DB cluster groups that you no longer need, or request a quota increase.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBClusterQuotaExceededException">
+        /// The user attempted to create a new DB cluster and the user has already reached the
+        /// maximum allowed DB cluster quota.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.DBSubnetGroupNotFoundException">
+        /// <c>DBSubnetGroupName</c> doesn't refer to an existing DB subnet group.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InsufficientAvailableIPsInSubnetException">
+        /// The requested operation can't be performed because there aren't enough available IP
+        /// addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address
+        /// that aren't required from the subnets.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidDBClusterGroupStateException">
+        /// The DB cluster group isn't in a valid state.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidSubnetException">
+        /// The requested subnet is invalid, or multiple subnets were requested that are not all
+        /// in a common VPC.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidVPCNetworkStateException">
+        /// The DB subnet group doesn't cover all Availability Zones after it's created because
+        /// of users' change.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.KMSKeyNotAccessibleException">
+        /// An error occurred accessing an Amazon Web Services KMS key.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupToPointInTime">REST API Reference for RestoreDBClusterGroupToPointInTime Operation</seealso>
+        Task<RestoreDBClusterGroupToPointInTimeResponse> RestoreDBClusterGroupToPointInTimeAsync(RestoreDBClusterGroupToPointInTimeRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -11651,6 +13229,51 @@ namespace Amazon.RDS
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBInstanceToPointInTime">REST API Reference for RestoreDBInstanceToPointInTime Operation</seealso>
         Task<RestoreDBInstanceToPointInTimeResponse> RestoreDBInstanceToPointInTimeAsync(RestoreDBInstanceToPointInTimeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Resynchronizes the data in an integration with an Amazon S3 Tables target. You can
+        /// resynchronize all tables in the integration, or specify individual tables to resynchronize.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ResyncIntegration service method.</param>
+        /// <returns>The response from the ResyncIntegration service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.IntegrationConflictOperationException">
+        /// A conflicting conditional operation is currently in progress against this resource.
+        /// Typically occurs when there are multiple requests being made to the same resource
+        /// at the same time, and these requests conflict with each other.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
+        /// The specified integration could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidIntegrationStateException">
+        /// The integration is in an invalid state and can't perform the requested operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ResyncIntegration">REST API Reference for ResyncIntegration Operation</seealso>
+        ResyncIntegrationResponse ResyncIntegration(ResyncIntegrationRequest request);
+#endif
+
+        /// <summary>
+        /// Resynchronizes the data in an integration with an Amazon S3 Tables target. You can
+        /// resynchronize all tables in the integration, or specify individual tables to resynchronize.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ResyncIntegration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ResyncIntegration service method, as returned by RDS.</returns>
+        /// <exception cref="Amazon.RDS.Model.IntegrationConflictOperationException">
+        /// A conflicting conditional operation is currently in progress against this resource.
+        /// Typically occurs when there are multiple requests being made to the same resource
+        /// at the same time, and these requests conflict with each other.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.IntegrationNotFoundException">
+        /// The specified integration could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RDS.Model.InvalidIntegrationStateException">
+        /// The integration is in an invalid state and can't perform the requested operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ResyncIntegration">REST API Reference for ResyncIntegration Operation</seealso>
+        Task<ResyncIntegrationResponse> ResyncIntegrationAsync(ResyncIntegrationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

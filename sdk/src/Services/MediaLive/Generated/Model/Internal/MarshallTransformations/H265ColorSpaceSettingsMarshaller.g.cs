@@ -67,6 +67,17 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetDolbyVision84Settings())
+            {
+                context.Writer.WritePropertyName("dolbyVision84Settings");
+                context.Writer.WriteStartObject();
+
+                var marshaller = DolbyVision84SettingsMarshaller.Instance;
+                marshaller.Marshall(requestObject.DolbyVision84Settings, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetHdr10Settings())
             {
                 context.Writer.WritePropertyName("hdr10Settings");

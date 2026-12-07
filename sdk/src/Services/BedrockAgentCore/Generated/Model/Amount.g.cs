@@ -54,7 +54,7 @@ namespace Amazon.BedrockAgentCore.Model
         /// The numeric value of the amount.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
+        [AWSProperty(Required = true, Min = 1, Max = 40)]
         public string Value { get; set; }
 
         /// <summary>

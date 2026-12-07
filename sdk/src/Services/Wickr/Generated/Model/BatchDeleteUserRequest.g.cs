@@ -44,7 +44,7 @@ namespace Amazon.Wickr.Model
         /// to delete users again.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 64)]
+        [AWSProperty(Sensitive = true, Min = 1, Max = 64)]
         public string ClientToken { get; set; }
 
         /// <summary>

@@ -289,6 +289,46 @@ namespace Amazon.IdentityManagement.Model
         }
 
         /// <summary>
+        /// Paginator for ListWorkloadIdentityProviderOutboundSigners operation
+        /// </summary>
+        public IListWorkloadIdentityProviderOutboundSignersPaginator ListWorkloadIdentityProviderOutboundSigners(ListWorkloadIdentityProviderOutboundSignersRequest request)
+        {
+            return new ListWorkloadIdentityProviderOutboundSignersPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityProviderTags operation
+        /// </summary>
+        public IListWorkloadIdentityProviderTagsPaginator ListWorkloadIdentityProviderTags(ListWorkloadIdentityProviderTagsRequest request)
+        {
+            return new ListWorkloadIdentityProviderTagsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityProviders operation
+        /// </summary>
+        public IListWorkloadIdentityProvidersPaginator ListWorkloadIdentityProviders(ListWorkloadIdentityProvidersRequest request)
+        {
+            return new ListWorkloadIdentityProvidersPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityTemplateTags operation
+        /// </summary>
+        public IListWorkloadIdentityTemplateTagsPaginator ListWorkloadIdentityTemplateTags(ListWorkloadIdentityTemplateTagsRequest request)
+        {
+            return new ListWorkloadIdentityTemplateTagsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListWorkloadIdentityTemplates operation
+        /// </summary>
+        public IListWorkloadIdentityTemplatesPaginator ListWorkloadIdentityTemplates(ListWorkloadIdentityTemplatesRequest request)
+        {
+            return new ListWorkloadIdentityTemplatesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for SimulateCustomPolicy operation
         /// </summary>
         public ISimulateCustomPolicyPaginator SimulateCustomPolicy(SimulateCustomPolicyRequest request)

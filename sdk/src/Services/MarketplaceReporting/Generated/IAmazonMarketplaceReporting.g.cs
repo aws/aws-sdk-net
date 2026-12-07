@@ -98,6 +98,173 @@ namespace Amazon.MarketplaceReporting
     /// </summary>
     public partial interface IAmazonMarketplaceReporting : IAmazonService, IDisposable
     {
+        /// <summary>
+        /// Paginators for the service
+        /// </summary>
+        IMarketplaceReportingPaginatorFactory Paginators { get; }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a data subscription that delivers a seller dataset to an S3 bucket in the
+        /// caller's AWS account on a schedule. The delivery destination is validated before the
+        /// subscription is created: the service performs a test write to the bucket as its delivery
+        /// principal using the supplied KMS key. Subscriptions are immutable; delete and recreate
+        /// to change one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDataSubscription service method.</param>
+        /// <returns>The response from the CreateDataSubscription service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ConflictException">
+        /// An active data subscription with the same dataset, delivery method, and destination
+        /// already exists for the caller.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.IdempotentParameterMismatchException">
+        /// The supplied clientToken was used on a prior successful request with different parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.KmsKeyAccessException">
+        /// The KMS key is not usable by the delivery principal for the destination bucket. Check
+        /// the key policy.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.S3AccessException">
+        /// The destination S3 bucket is not accessible to the delivery principal. Check the bucket
+        /// policy and ownership.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ServiceQuotaExceededException">
+        /// Creating the data subscription would exceed the per-dataset subscription quota for
+        /// the caller.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/CreateDataSubscription">REST API Reference for CreateDataSubscription Operation</seealso>
+        CreateDataSubscriptionResponse CreateDataSubscription(CreateDataSubscriptionRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a data subscription that delivers a seller dataset to an S3 bucket in the
+        /// caller's AWS account on a schedule. The delivery destination is validated before the
+        /// subscription is created: the service performs a test write to the bucket as its delivery
+        /// principal using the supplied KMS key. Subscriptions are immutable; delete and recreate
+        /// to change one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDataSubscription service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateDataSubscription service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ConflictException">
+        /// An active data subscription with the same dataset, delivery method, and destination
+        /// already exists for the caller.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.IdempotentParameterMismatchException">
+        /// The supplied clientToken was used on a prior successful request with different parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.KmsKeyAccessException">
+        /// The KMS key is not usable by the delivery principal for the destination bucket. Check
+        /// the key policy.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.S3AccessException">
+        /// The destination S3 bucket is not accessible to the delivery principal. Check the bucket
+        /// policy and ownership.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ServiceQuotaExceededException">
+        /// Creating the data subscription would exceed the per-dataset subscription quota for
+        /// the caller.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/CreateDataSubscription">REST API Reference for CreateDataSubscription Operation</seealso>
+        Task<CreateDataSubscriptionResponse> CreateDataSubscriptionAsync(CreateDataSubscriptionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a data subscription owned by the calling account. Delivery stops immediately;
+        /// data already delivered stays in the caller's bucket. Deleting an already-deleted subscription
+        /// succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDataSubscription service method.</param>
+        /// <returns>The response from the DeleteDataSubscription service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/DeleteDataSubscription">REST API Reference for DeleteDataSubscription Operation</seealso>
+        DeleteDataSubscriptionResponse DeleteDataSubscription(DeleteDataSubscriptionRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a data subscription owned by the calling account. Delivery stops immediately;
+        /// data already delivered stays in the caller's bucket. Deleting an already-deleted subscription
+        /// succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteDataSubscription service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteDataSubscription service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/DeleteDataSubscription">REST API Reference for DeleteDataSubscription Operation</seealso>
+        Task<DeleteDataSubscriptionResponse> DeleteDataSubscriptionAsync(DeleteDataSubscriptionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
 #if NETFRAMEWORK
         /// <summary>
         /// Generates an embedding URL for an Amazon QuickSight dashboard for an anonymous user.
@@ -188,6 +355,299 @@ namespace Amazon.MarketplaceReporting
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/GetBuyerDashboard">REST API Reference for GetBuyerDashboard Operation</seealso>
         Task<GetBuyerDashboardResponse> GetBuyerDashboardAsync(GetBuyerDashboardRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the full details of a data subscription owned by the calling account, including
+        /// its delivery status and how far delivery has progressed.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDataSubscription service method.</param>
+        /// <returns>The response from the GetDataSubscription service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/GetDataSubscription">REST API Reference for GetDataSubscription Operation</seealso>
+        GetDataSubscriptionResponse GetDataSubscription(GetDataSubscriptionRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the full details of a data subscription owned by the calling account, including
+        /// its delivery status and how far delivery has progressed.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDataSubscription service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetDataSubscription service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/GetDataSubscription">REST API Reference for GetDataSubscription Operation</seealso>
+        Task<GetDataSubscriptionResponse> GetDataSubscriptionAsync(GetDataSubscriptionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the data subscriptions owned by the calling account. Deleted subscriptions are
+        /// not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDataSubscriptions service method.</param>
+        /// <returns>The response from the ListDataSubscriptions service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListDataSubscriptions">REST API Reference for ListDataSubscriptions Operation</seealso>
+        ListDataSubscriptionsResponse ListDataSubscriptions(ListDataSubscriptionsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the data subscriptions owned by the calling account. Deleted subscriptions are
+        /// not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDataSubscriptions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListDataSubscriptions service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListDataSubscriptions">REST API Reference for ListDataSubscriptions Operation</seealso>
+        Task<ListDataSubscriptionsResponse> ListDataSubscriptionsAsync(ListDataSubscriptionsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the tags on a data subscription owned by the calling account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
+        /// <returns>The response from the ListTagsForResource service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
+        ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the tags on a data subscription owned by the calling account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListTagsForResource service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
+        Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Adds or overwrites tags on a data subscription owned by the calling account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
+        /// <returns>The response from the TagResource service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/TagResource">REST API Reference for TagResource Operation</seealso>
+        TagResourceResponse TagResource(TagResourceRequest request);
+#endif
+
+        /// <summary>
+        /// Adds or overwrites tags on a data subscription owned by the calling account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the TagResource service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/TagResource">REST API Reference for TagResource Operation</seealso>
+        Task<TagResourceResponse> TagResourceAsync(TagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the named tag keys from a data subscription owned by the calling account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
+        /// <returns>The response from the UntagResource service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/UntagResource">REST API Reference for UntagResource Operation</seealso>
+        UntagResourceResponse UntagResource(UntagResourceRequest request);
+#endif
+
+        /// <summary>
+        /// Removes the named tag keys from a data subscription owned by the calling account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UntagResource service method, as returned by MarketplaceReporting.</returns>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.BadRequestException">
+        /// The request is malformed, or it contains an error such as an invalid parameter. Ensure
+        /// the request has all required parameters.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.InternalServerException">
+        /// The operation failed due to a server error.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ResourceNotFoundException">
+        /// The requested data subscription does not exist or is not owned by the calling account.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.ThrottlingException">
+        /// The request was throttled. Retry with exponential backoff.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceReporting.Model.UnauthorizedException">
+        /// You do not have permission to perform this action.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/UntagResource">REST API Reference for UntagResource Operation</seealso>
+        Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Returns the endpoint that will be used for a particular request.

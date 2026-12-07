@@ -62,6 +62,21 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetLineageType() => this.LineageType != null;
 
         /// <summary>
+        /// Gets and sets the property Source. 
+        /// <para>
+        /// The source of the lineage entity. <c>QueryLineage</c> returns this only when you set
+        /// <c>IncludeSource</c> to <c>True</c>. <c>QueryLineage</c> doesn't return the source
+        /// for a deleted entity or for an entity in another account.
+        /// </para>
+        /// </summary>
+        public VertexSource Source { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Source property is set.
+        /// </summary>
+        internal bool IsSetSource() => this.Source != null;
+
+        /// <summary>
         /// Gets and sets the property Type. 
         /// <para>
         /// The type of the lineage entity resource. For example: <c>DataSet</c>, <c>Model</c>,

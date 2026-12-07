@@ -3604,57 +3604,6 @@ namespace Amazon.Glue
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes an asset type from Glue Data Catalog.
-        /// </summary>
-        /// <param name="request">Container for the necessary parameters to execute the DeleteAssetType service method.</param>
-        /// <returns>The response from the DeleteAssetType service method, as returned by Glue.</returns>
-        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
-        /// Access to a resource was denied.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
-        /// Two processes are trying to modify a resource simultaneously.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
-        /// An internal service error occurred.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
-        /// The input provided was not valid.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
-        /// The throttling threshhold was exceeded.
-        /// </exception>
-        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAssetType">REST API Reference for DeleteAssetType Operation</seealso>
-        DeleteAssetTypeResponse DeleteAssetType(DeleteAssetTypeRequest request);
-#endif
-
-        /// <summary>
-        /// Deletes an asset type from Glue Data Catalog.
-        /// </summary>
-        /// <param name="request">Container for the necessary parameters to execute the DeleteAssetType service method.</param>
-        /// <param name="cancellationToken">
-        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
-        /// </param>
-        /// <returns>The response from the DeleteAssetType service method, as returned by Glue.</returns>
-        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
-        /// Access to a resource was denied.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
-        /// Two processes are trying to modify a resource simultaneously.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
-        /// An internal service error occurred.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
-        /// The input provided was not valid.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
-        /// The throttling threshhold was exceeded.
-        /// </exception>
-        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAssetType">REST API Reference for DeleteAssetType Operation</seealso>
-        Task<DeleteAssetTypeResponse> DeleteAssetTypeAsync(DeleteAssetTypeRequest request, CancellationToken cancellationToken = default(CancellationToken));
-
-#if NETFRAMEWORK
-        /// <summary>
         /// Deletes a form attachment from an asset in Glue Data Catalog.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteAttachment service method.</param>
@@ -4616,6 +4565,9 @@ namespace Amazon.Glue
         /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
         /// Two processes are trying to modify a resource simultaneously.
         /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConflictException">
+        /// The <c>CreatePartitions</c> API was called on a table that has indexes enabled.
+        /// </exception>
         /// <exception cref="Amazon.Glue.Model.InternalServiceException">
         /// An internal service error occurred.
         /// </exception>
@@ -4642,6 +4594,9 @@ namespace Amazon.Glue
         /// </exception>
         /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
         /// Two processes are trying to modify a resource simultaneously.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConflictException">
+        /// The <c>CreatePartitions</c> API was called on a table that has indexes enabled.
         /// </exception>
         /// <exception cref="Amazon.Glue.Model.InternalServiceException">
         /// An internal service error occurred.
@@ -5185,6 +5140,14 @@ namespace Amazon.Glue
 #if NETFRAMEWORK
         /// <summary>
         /// Deletes a specified policy.
+        /// 
+        ///  
+        /// <para>
+        /// To restrict who can delete the Data Catalog resource policy, use a <c>Deny</c> statement
+        /// for <c>glue:DeleteResourcePolicy</c> in an identity-based policy or a service control
+        /// policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy
+        /// from blocking its own removal.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteResourcePolicy service method.</param>
         /// <returns>The response from the DeleteResourcePolicy service method, as returned by Glue.</returns>
@@ -5209,6 +5172,14 @@ namespace Amazon.Glue
 
         /// <summary>
         /// Deletes a specified policy.
+        /// 
+        ///  
+        /// <para>
+        /// To restrict who can delete the Data Catalog resource policy, use a <c>Deny</c> statement
+        /// for <c>glue:DeleteResourcePolicy</c> in an identity-based policy or a service control
+        /// policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy
+        /// from blocking its own removal.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteResourcePolicy service method.</param>
         /// <param name="cancellationToken">
@@ -6489,6 +6460,47 @@ namespace Amazon.Glue
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and
+        /// any problems with the last change to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCatalogDiscovery service method.</param>
+        /// <returns>The response from the GetCatalogDiscovery service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogDiscovery">REST API Reference for GetCatalogDiscovery Operation</seealso>
+        GetCatalogDiscoveryResponse GetCatalogDiscovery(GetCatalogDiscoveryRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and
+        /// any problems with the last change to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCatalogDiscovery service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetCatalogDiscovery service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogDiscovery">REST API Reference for GetCatalogDiscovery Operation</seealso>
+        Task<GetCatalogDiscoveryResponse> GetCatalogDiscoveryAsync(GetCatalogDiscoveryRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves the status of a migration operation.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetCatalogImportStatus service method.</param>
@@ -7209,6 +7221,9 @@ namespace Amazon.Glue
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetDataCatalogExportConfiguration service method.</param>
         /// <returns>The response from the GetDataCatalogExportConfiguration service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
         /// <exception cref="Amazon.Glue.Model.EntityNotFoundException">
         /// A specified entity does not exist
         /// </exception>
@@ -7234,6 +7249,9 @@ namespace Amazon.Glue
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the GetDataCatalogExportConfiguration service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
         /// <exception cref="Amazon.Glue.Model.EntityNotFoundException">
         /// A specified entity does not exist
         /// </exception>
@@ -8061,6 +8079,9 @@ namespace Amazon.Glue
         /// <exception cref="Amazon.Glue.Model.InternalServiceException">
         /// An internal service error occurred.
         /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
         /// <exception cref="Amazon.Glue.Model.ThrottlingException">
         /// The throttling threshhold was exceeded.
         /// </exception>
@@ -8085,6 +8106,9 @@ namespace Amazon.Glue
         /// <exception cref="Amazon.Glue.Model.InternalServiceException">
         /// An internal service error occurred.
         /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
         /// <exception cref="Amazon.Glue.Model.ThrottlingException">
         /// The throttling threshhold was exceeded.
         /// </exception>
@@ -8105,6 +8129,9 @@ namespace Amazon.Glue
         /// </exception>
         /// <exception cref="Amazon.Glue.Model.InternalServiceException">
         /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
         /// </exception>
         /// <exception cref="Amazon.Glue.Model.ThrottlingException">
         /// The throttling threshhold was exceeded.
@@ -8129,6 +8156,9 @@ namespace Amazon.Glue
         /// </exception>
         /// <exception cref="Amazon.Glue.Model.InternalServiceException">
         /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
         /// </exception>
         /// <exception cref="Amazon.Glue.Model.ThrottlingException">
         /// The throttling threshhold was exceeded.
@@ -8664,6 +8694,59 @@ namespace Amazon.Glue
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetJobs">REST API Reference for GetJobs Operation</seealso>
         Task<GetJobsResponse> GetJobsAsync(GetJobsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream
+        /// and downstream of it. A node represents one dataset or one run in the lineage graph.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLineageNode service method.</param>
+        /// <returns>The response from the GetLineageNode service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.EntityNotFoundException">
+        /// A specified entity does not exist
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetLineageNode">REST API Reference for GetLineageNode Operation</seealso>
+        GetLineageNodeResponse GetLineageNode(GetLineageNodeRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream
+        /// and downstream of it. A node represents one dataset or one run in the lineage graph.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLineageNode service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLineageNode service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.EntityNotFoundException">
+        /// A specified entity does not exist
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetLineageNode">REST API Reference for GetLineageNode Operation</seealso>
+        Task<GetLineageNodeResponse> GetLineageNodeAsync(GetLineageNodeRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -9916,6 +9999,59 @@ namespace Amazon.Glue
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemLogsForSession">REST API Reference for GetSystemLogsForSession Operation</seealso>
         Task<GetSystemLogsForSessionResponse> GetSystemLogsForSessionAsync(GetSystemLogsForSessionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the status and configuration of a single Glue system table for the account
+        /// in the current Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSystemTable service method.</param>
+        /// <returns>The response from the GetSystemTable service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationNotSupportedException">
+        /// The operation is not available in the region.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationTimeoutException">
+        /// The operation timed out.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemTable">REST API Reference for GetSystemTable Operation</seealso>
+        GetSystemTableResponse GetSystemTable(GetSystemTableRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the status and configuration of a single Glue system table for the account
+        /// in the current Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSystemTable service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSystemTable service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationNotSupportedException">
+        /// The operation is not available in the region.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationTimeoutException">
+        /// The operation timed out.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemTable">REST API Reference for GetSystemTable Operation</seealso>
+        Task<GetSystemTableResponse> GetSystemTableAsync(GetSystemTableRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -12756,6 +12892,67 @@ namespace Amazon.Glue
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Publishes a lineage event to the Glue Data Catalog. The event describes a run and
+        /// the datasets that it reads and writes. Glue uses the event to build the lineage graph
+        /// that you retrieve with <c>GetLineageNode</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PostLineageEvent service method.</param>
+        /// <returns>The response from the PostLineageEvent service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConflictException">
+        /// The <c>CreatePartitions</c> API was called on a table that has indexes enabled.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ResourceNumberLimitExceededException">
+        /// A resource numerical limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PostLineageEvent">REST API Reference for PostLineageEvent Operation</seealso>
+        PostLineageEventResponse PostLineageEvent(PostLineageEventRequest request);
+#endif
+
+        /// <summary>
+        /// Publishes a lineage event to the Glue Data Catalog. The event describes a run and
+        /// the datasets that it reads and writes. Glue uses the event to build the lineage graph
+        /// that you retrieve with <c>GetLineageNode</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PostLineageEvent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PostLineageEvent service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConflictException">
+        /// The <c>CreatePartitions</c> API was called on a table that has indexes enabled.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ResourceNumberLimitExceededException">
+        /// A resource numerical limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PostLineageEvent">REST API Reference for PostLineageEvent Operation</seealso>
+        Task<PostLineageEventResponse> PostLineageEventAsync(PostLineageEventRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// <note> 
         /// <para>
         /// This operation is intended for internal use. Do not call it directly.
@@ -12880,67 +13077,6 @@ namespace Amazon.Glue
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure
-        /// of assets by specifying which forms they include. If an asset type with the given
-        /// name already exists, it is updated.
-        /// </summary>
-        /// <param name="request">Container for the necessary parameters to execute the PutAssetType service method.</param>
-        /// <returns>The response from the PutAssetType service method, as returned by Glue.</returns>
-        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
-        /// Access to a resource was denied.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
-        /// Two processes are trying to modify a resource simultaneously.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.EntityNotFoundException">
-        /// A specified entity does not exist
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
-        /// An internal service error occurred.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
-        /// The input provided was not valid.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
-        /// The throttling threshhold was exceeded.
-        /// </exception>
-        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetType">REST API Reference for PutAssetType Operation</seealso>
-        PutAssetTypeResponse PutAssetType(PutAssetTypeRequest request);
-#endif
-
-        /// <summary>
-        /// Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure
-        /// of assets by specifying which forms they include. If an asset type with the given
-        /// name already exists, it is updated.
-        /// </summary>
-        /// <param name="request">Container for the necessary parameters to execute the PutAssetType service method.</param>
-        /// <param name="cancellationToken">
-        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
-        /// </param>
-        /// <returns>The response from the PutAssetType service method, as returned by Glue.</returns>
-        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
-        /// Access to a resource was denied.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
-        /// Two processes are trying to modify a resource simultaneously.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.EntityNotFoundException">
-        /// A specified entity does not exist
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
-        /// An internal service error occurred.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
-        /// The input provided was not valid.
-        /// </exception>
-        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
-        /// The throttling threshhold was exceeded.
-        /// </exception>
-        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetType">REST API Reference for PutAssetType Operation</seealso>
-        Task<PutAssetTypeResponse> PutAssetTypeAsync(PutAssetTypeRequest request, CancellationToken cancellationToken = default(CancellationToken));
-
-#if NETFRAMEWORK
-        /// <summary>
         /// Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment
         /// with the same name already exists, it is overwritten.
         /// </summary>
@@ -12997,6 +13133,75 @@ namespace Amazon.Glue
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAttachment">REST API Reference for PutAttachment Operation</seealso>
         Task<PutAttachmentResponse> PutAttachmentAsync(PutAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Turns business context and search on or off for the Glue Data Catalog in your account.
+        /// Set <c>Mode</c> to <c>OPTED_IN</c> to turn it on, or to <c>OPTED_OUT</c> to turn it
+        /// off.
+        /// 
+        ///  
+        /// <para>
+        /// A call with the mode that is already set has no effect, unless the last change failed.
+        /// In that case the call runs the change again. If an earlier change is still in progress,
+        /// the call fails with a <c>ConflictException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutCatalogDiscovery service method.</param>
+        /// <returns>The response from the PutCatalogDiscovery service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConflictException">
+        /// The <c>CreatePartitions</c> API was called on a table that has indexes enabled.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutCatalogDiscovery">REST API Reference for PutCatalogDiscovery Operation</seealso>
+        PutCatalogDiscoveryResponse PutCatalogDiscovery(PutCatalogDiscoveryRequest request);
+#endif
+
+        /// <summary>
+        /// Turns business context and search on or off for the Glue Data Catalog in your account.
+        /// Set <c>Mode</c> to <c>OPTED_IN</c> to turn it on, or to <c>OPTED_OUT</c> to turn it
+        /// off.
+        /// 
+        ///  
+        /// <para>
+        /// A call with the mode that is already set has no effect, unless the last change failed.
+        /// In that case the call runs the change again. If an earlier change is still in progress,
+        /// the call fails with a <c>ConflictException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutCatalogDiscovery service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutCatalogDiscovery service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConflictException">
+        /// The <c>CreatePartitions</c> API was called on a table that has indexes enabled.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutCatalogDiscovery">REST API Reference for PutCatalogDiscovery Operation</seealso>
+        Task<PutCatalogDiscoveryResponse> PutCatalogDiscoveryAsync(PutCatalogDiscoveryRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -13848,8 +14053,8 @@ namespace Amazon.Glue
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Searches for assets in Glue Data Catalog using full-text search, filters, sorting,
-        /// and aggregations. Returns matching assets with relevance-ranked results.
+        /// Searches for assets in Glue Data Catalog using full-text search, filters, and sorting.
+        /// Returns matching assets with relevance-ranked results.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchAssets service method.</param>
         /// <returns>The response from the SearchAssets service method, as returned by Glue.</returns>
@@ -13870,8 +14075,8 @@ namespace Amazon.Glue
 #endif
 
         /// <summary>
-        /// Searches for assets in Glue Data Catalog using full-text search, filters, sorting,
-        /// and aggregations. Returns matching assets with relevance-ranked results.
+        /// Searches for assets in Glue Data Catalog using full-text search, filters, and sorting.
+        /// Returns matching assets with relevance-ranked results.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SearchAssets service method.</param>
         /// <param name="cancellationToken">
@@ -17223,6 +17428,79 @@ namespace Amazon.Glue
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSourceControlFromJob">REST API Reference for UpdateSourceControlFromJob Operation</seealso>
         Task<UpdateSourceControlFromJobResponse> UpdateSourceControlFromJobAsync(UpdateSourceControlFromJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the status of a single Glue system table for the account in the current Region.
+        /// Provisioning happens asynchronously; use <c>GetSystemTable</c> to retrieve the resulting
+        /// state of the table.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSystemTable service method.</param>
+        /// <returns>The response from the UpdateSystemTable service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
+        /// Two processes are trying to modify a resource simultaneously.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationNotSupportedException">
+        /// The operation is not available in the region.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationTimeoutException">
+        /// The operation timed out.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ResourceNumberLimitExceededException">
+        /// A resource numerical limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSystemTable">REST API Reference for UpdateSystemTable Operation</seealso>
+        UpdateSystemTableResponse UpdateSystemTable(UpdateSystemTableRequest request);
+#endif
+
+        /// <summary>
+        /// Updates the status of a single Glue system table for the account in the current Region.
+        /// Provisioning happens asynchronously; use <c>GetSystemTable</c> to retrieve the resulting
+        /// state of the table.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSystemTable service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSystemTable service method, as returned by Glue.</returns>
+        /// <exception cref="Amazon.Glue.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ConcurrentModificationException">
+        /// Two processes are trying to modify a resource simultaneously.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationNotSupportedException">
+        /// The operation is not available in the region.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.OperationTimeoutException">
+        /// The operation timed out.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ResourceNumberLimitExceededException">
+        /// A resource numerical limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Glue.Model.ThrottlingException">
+        /// The throttling threshhold was exceeded.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSystemTable">REST API Reference for UpdateSystemTable Operation</seealso>
+        Task<UpdateSystemTableResponse> UpdateSystemTableAsync(UpdateSystemTableRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

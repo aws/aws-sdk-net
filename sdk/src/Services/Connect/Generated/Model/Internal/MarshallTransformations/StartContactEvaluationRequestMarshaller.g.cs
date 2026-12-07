@@ -99,6 +99,16 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ContactId");
                 context.Writer.WriteStringValue(publicRequest.ContactId);
             }
+            if (publicRequest.IsSetContactParticipant())
+            {
+                context.Writer.WritePropertyName("ContactParticipant");
+                context.Writer.WriteStartObject();
+
+                var marshaller = EvaluationContactParticipantMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ContactParticipant, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetEvaluationFormId())
             {
                 context.Writer.WritePropertyName("EvaluationFormId");

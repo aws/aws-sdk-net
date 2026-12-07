@@ -31,7 +31,10 @@ namespace Amazon.Glue.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteResourcePolicy operation. Deletes a specified
-    /// policy.
+    /// policy. <para> To restrict who can delete the Data Catalog resource policy, use a
+    /// <c>Deny</c> statement for <c>glue:DeleteResourcePolicy</c> in an identity-based policy
+    /// or a service control policy (SCP), not in the Data Catalog resource policy. This prevents
+    /// a resource policy from blocking its own removal. </para>
     /// </summary>
     public partial class DeleteResourcePolicyRequest : AmazonGlueRequest
     {

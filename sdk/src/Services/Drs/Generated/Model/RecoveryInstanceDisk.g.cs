@@ -54,7 +54,7 @@ namespace Amazon.Drs.Model
         /// The EBS Volume ID of this disk.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 10, Max = 19)]
+        [AWSProperty(Min = 12, Max = 21)]
         public string EbsVolumeID { get; set; }
 
         /// <summary>

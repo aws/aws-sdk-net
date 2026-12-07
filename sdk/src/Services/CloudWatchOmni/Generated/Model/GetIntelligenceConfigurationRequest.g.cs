@@ -31,8 +31,10 @@ namespace Amazon.CloudWatchOmni.Model
 {
     /// <summary>
     /// Container for the parameters to the GetIntelligenceConfiguration operation. Retrieves
-    /// the intelligence configuration for the calling account. Account is identified via
-    /// FAS (caller identity). Returns the default configuration if none exists yet.
+    /// the intelligence configuration for the calling account in the current Region. The
+    /// account is the account of the caller's credentials; the request does not name it.
+    /// If the account has no configuration yet, the response is the default configuration,
+    /// with intelligenceEnabled set to false.
     /// </summary>
     public partial class GetIntelligenceConfigurationRequest : AmazonCloudWatchOmniRequest
     {

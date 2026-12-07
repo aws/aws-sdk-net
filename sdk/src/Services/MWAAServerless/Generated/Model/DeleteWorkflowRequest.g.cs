@@ -30,13 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.MWAAServerless.Model
 {
     /// <summary>
-    /// Container for the parameters to the DeleteWorkflow operation. Deletes a workflow and
-    /// all its versions. This operation permanently removes the workflow and cannot be undone.
-    /// Amazon Managed Workflows for Apache Airflow Serverless ensures that all associated
-    /// resources are properly cleaned up, including stopping any running executions, removing
-    /// scheduled triggers, and cleaning up execution history. The deletion process respects
-    /// the multi-tenant isolation boundaries and ensures that no residual data or configurations
-    /// remain that could affect other customers or workflows.
+    /// Container for the parameters to the DeleteWorkflow operation. Deletes a workflow.
+    /// By default, this operation deletes the workflow and all of its versions. To delete
+    /// only a specific version, provide the <c>WorkflowVersion</c> parameter. This operation
+    /// is permanent and can't be undone.
     /// </summary>
     public partial class DeleteWorkflowRequest : AmazonMWAAServerlessRequest
     {

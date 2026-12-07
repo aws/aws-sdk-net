@@ -589,6 +589,19 @@ namespace Amazon.Redshift.Model
         internal bool IsSetIamRoles() => this.IamRoles != null && (this.IamRoles.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property IdentityConfiguration. 
+        /// <para>
+        /// The identity configuration for the cluster.
+        /// </para>
+        /// </summary>
+        public IdentityConfiguration IdentityConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityConfiguration property is set.
+        /// </summary>
+        internal bool IsSetIdentityConfiguration() => this.IdentityConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property IpAddressType. 
         /// <para>
         /// The IP address types that the cluster supports. Possible values are <c>ipv4</c> and

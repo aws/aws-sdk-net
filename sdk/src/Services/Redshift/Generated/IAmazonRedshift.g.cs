@@ -3326,7 +3326,8 @@ namespace Amazon.Redshift
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns a list of attributes attached to an account
+        /// Returns the attributes and account-level settings of your Amazon Redshift account,
+        /// grouped by functional area.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeAccountAttributes service method.</param>
         /// <returns>The response from the DescribeAccountAttributes service method, as returned by Redshift.</returns>
@@ -3335,7 +3336,8 @@ namespace Amazon.Redshift
 #endif
 
         /// <summary>
-        /// Returns a list of attributes attached to an account
+        /// Returns the attributes and account-level settings of your Amazon Redshift account,
+        /// grouped by functional area.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeAccountAttributes service method.</param>
         /// <param name="cancellationToken">
@@ -6818,6 +6820,43 @@ namespace Amazon.Redshift
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ListRecommendations">REST API Reference for ListRecommendations Operation</seealso>
         Task<ListRecommendationsResponse> ListRecommendationsAsync(ListRecommendationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Modifies the account-level settings for Amazon Redshift in the current Amazon Web
+        /// Services Region. Account-level settings are the default for provisioned clusters and
+        /// Redshift Serverless namespaces in the Region that don't override them.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyAccountAttributes service method.</param>
+        /// <returns>The response from the ModifyAccountAttributes service method, as returned by Redshift.</returns>
+        /// <exception cref="Amazon.Redshift.Model.UnauthorizedOperationException">
+        /// Your account is not authorized to perform the requested operation.
+        /// </exception>
+        /// <exception cref="Amazon.Redshift.Model.UnsupportedOperationException">
+        /// The requested operation isn't supported.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyAccountAttributes">REST API Reference for ModifyAccountAttributes Operation</seealso>
+        ModifyAccountAttributesResponse ModifyAccountAttributes(ModifyAccountAttributesRequest request);
+#endif
+
+        /// <summary>
+        /// Modifies the account-level settings for Amazon Redshift in the current Amazon Web
+        /// Services Region. Account-level settings are the default for provisioned clusters and
+        /// Redshift Serverless namespaces in the Region that don't override them.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifyAccountAttributes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ModifyAccountAttributes service method, as returned by Redshift.</returns>
+        /// <exception cref="Amazon.Redshift.Model.UnauthorizedOperationException">
+        /// Your account is not authorized to perform the requested operation.
+        /// </exception>
+        /// <exception cref="Amazon.Redshift.Model.UnsupportedOperationException">
+        /// The requested operation isn't supported.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyAccountAttributes">REST API Reference for ModifyAccountAttributes Operation</seealso>
+        Task<ModifyAccountAttributesResponse> ModifyAccountAttributesAsync(ModifyAccountAttributesRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

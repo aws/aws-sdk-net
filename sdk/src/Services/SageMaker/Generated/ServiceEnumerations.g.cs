@@ -559,6 +559,47 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type AccessControlStatus.
+    /// </summary>
+    public class AccessControlStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for AccessControlStatus
+        /// </summary>
+        public static readonly AccessControlStatus DISABLED = new AccessControlStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for AccessControlStatus
+        /// </summary>
+        public static readonly AccessControlStatus ENABLED = new AccessControlStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom AccessControlStatus for a value not among the defined constants.
+        /// </summary>
+        public AccessControlStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AccessControlStatus FindValue(string value)
+        {
+            return FindValue<AccessControlStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AccessControlStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AccountDefaultStatus.
     /// </summary>
     public class AccountDefaultStatus : ConstantClass
@@ -3982,6 +4023,170 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type CapacityReservationEndpointSharing.
+    /// </summary>
+    public class CapacityReservationEndpointSharing : ConstantClass
+    {
+        /// <summary>
+        /// Constant MultipleEndpoints for CapacityReservationEndpointSharing
+        /// </summary>
+        public static readonly CapacityReservationEndpointSharing MultipleEndpoints = new CapacityReservationEndpointSharing("MultipleEndpoints");
+
+        /// <summary>
+        /// Constant SingleEndpoint for CapacityReservationEndpointSharing
+        /// </summary>
+        public static readonly CapacityReservationEndpointSharing SingleEndpoint = new CapacityReservationEndpointSharing("SingleEndpoint");
+
+        /// <summary>
+        /// Constructs a custom CapacityReservationEndpointSharing for a value not among the defined constants.
+        /// </summary>
+        public CapacityReservationEndpointSharing(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CapacityReservationEndpointSharing FindValue(string value)
+        {
+            return FindValue<CapacityReservationEndpointSharing>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CapacityReservationEndpointSharing(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CapacityReservationFilterName.
+    /// </summary>
+    public class CapacityReservationFilterName : ConstantClass
+    {
+        /// <summary>
+        /// Constant Status for CapacityReservationFilterName
+        /// </summary>
+        public static readonly CapacityReservationFilterName Status = new CapacityReservationFilterName("Status");
+
+        /// <summary>
+        /// Constructs a custom CapacityReservationFilterName for a value not among the defined constants.
+        /// </summary>
+        public CapacityReservationFilterName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CapacityReservationFilterName FindValue(string value)
+        {
+            return FindValue<CapacityReservationFilterName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CapacityReservationFilterName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CapacityReservationMatchCriteria.
+    /// </summary>
+    public class CapacityReservationMatchCriteria : ConstantClass
+    {
+        /// <summary>
+        /// Constant Open for CapacityReservationMatchCriteria
+        /// </summary>
+        public static readonly CapacityReservationMatchCriteria Open = new CapacityReservationMatchCriteria("Open");
+
+        /// <summary>
+        /// Constant Targeted for CapacityReservationMatchCriteria
+        /// </summary>
+        public static readonly CapacityReservationMatchCriteria Targeted = new CapacityReservationMatchCriteria("Targeted");
+
+        /// <summary>
+        /// Constructs a custom CapacityReservationMatchCriteria for a value not among the defined constants.
+        /// </summary>
+        public CapacityReservationMatchCriteria(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CapacityReservationMatchCriteria FindValue(string value)
+        {
+            return FindValue<CapacityReservationMatchCriteria>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CapacityReservationMatchCriteria(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CapacityReservationOptInStatus.
+    /// </summary>
+    public class CapacityReservationOptInStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for CapacityReservationOptInStatus
+        /// </summary>
+        public static readonly CapacityReservationOptInStatus Active = new CapacityReservationOptInStatus("Active");
+
+        /// <summary>
+        /// Constant Inactive for CapacityReservationOptInStatus
+        /// </summary>
+        public static readonly CapacityReservationOptInStatus Inactive = new CapacityReservationOptInStatus("Inactive");
+
+        /// <summary>
+        /// Constant Pending for CapacityReservationOptInStatus
+        /// </summary>
+        public static readonly CapacityReservationOptInStatus Pending = new CapacityReservationOptInStatus("Pending");
+
+        /// <summary>
+        /// Constructs a custom CapacityReservationOptInStatus for a value not among the defined constants.
+        /// </summary>
+        public CapacityReservationOptInStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CapacityReservationOptInStatus FindValue(string value)
+        {
+            return FindValue<CapacityReservationOptInStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CapacityReservationOptInStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type CapacityReservationPreference.
     /// </summary>
     public class CapacityReservationPreference : ConstantClass
@@ -4012,6 +4217,93 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator CapacityReservationPreference(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CapacityReservationResourceType.
+    /// </summary>
+    public class CapacityReservationResourceType : ConstantClass
+    {
+        /// <summary>
+        /// Constant Endpoints for CapacityReservationResourceType
+        /// </summary>
+        public static readonly CapacityReservationResourceType Endpoints = new CapacityReservationResourceType("Endpoints");
+
+        /// <summary>
+        /// Constant HyperPodClusters for CapacityReservationResourceType
+        /// </summary>
+        public static readonly CapacityReservationResourceType HyperPodClusters = new CapacityReservationResourceType("HyperPodClusters");
+
+        /// <summary>
+        /// Constructs a custom CapacityReservationResourceType for a value not among the defined constants.
+        /// </summary>
+        public CapacityReservationResourceType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CapacityReservationResourceType FindValue(string value)
+        {
+            return FindValue<CapacityReservationResourceType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CapacityReservationResourceType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CapacityReservationStatus.
+    /// </summary>
+    public class CapacityReservationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for CapacityReservationStatus
+        /// </summary>
+        public static readonly CapacityReservationStatus Active = new CapacityReservationStatus("Active");
+
+        /// <summary>
+        /// Constant Expired for CapacityReservationStatus
+        /// </summary>
+        public static readonly CapacityReservationStatus Expired = new CapacityReservationStatus("Expired");
+
+        /// <summary>
+        /// Constant Scheduled for CapacityReservationStatus
+        /// </summary>
+        public static readonly CapacityReservationStatus Scheduled = new CapacityReservationStatus("Scheduled");
+
+        /// <summary>
+        /// Constructs a custom CapacityReservationStatus for a value not among the defined constants.
+        /// </summary>
+        public CapacityReservationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CapacityReservationStatus FindValue(string value)
+        {
+            return FindValue<CapacityReservationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CapacityReservationStatus(string value)
         {
             return FindValue(value);
         }
@@ -5050,9 +5342,19 @@ namespace Amazon.SageMaker
     public class ClusterInstanceStatus : ConstantClass
     {
         /// <summary>
+        /// Constant AttachInProgress for ClusterInstanceStatus
+        /// </summary>
+        public static readonly ClusterInstanceStatus AttachInProgress = new ClusterInstanceStatus("AttachInProgress");
+
+        /// <summary>
         /// Constant DeepHealthCheckInProgress for ClusterInstanceStatus
         /// </summary>
         public static readonly ClusterInstanceStatus DeepHealthCheckInProgress = new ClusterInstanceStatus("DeepHealthCheckInProgress");
+
+        /// <summary>
+        /// Constant DetachInProgress for ClusterInstanceStatus
+        /// </summary>
+        public static readonly ClusterInstanceStatus DetachInProgress = new ClusterInstanceStatus("DetachInProgress");
 
         /// <summary>
         /// Constant Failure for ClusterInstanceStatus
@@ -9185,6 +9487,190 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type GlobalInferenceGatewayFilterName.
+    /// </summary>
+    public class GlobalInferenceGatewayFilterName : ConstantClass
+    {
+        /// <summary>
+        /// Constant Status for GlobalInferenceGatewayFilterName
+        /// </summary>
+        public static readonly GlobalInferenceGatewayFilterName Status = new GlobalInferenceGatewayFilterName("Status");
+
+        /// <summary>
+        /// Constructs a custom GlobalInferenceGatewayFilterName for a value not among the defined constants.
+        /// </summary>
+        public GlobalInferenceGatewayFilterName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static GlobalInferenceGatewayFilterName FindValue(string value)
+        {
+            return FindValue<GlobalInferenceGatewayFilterName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator GlobalInferenceGatewayFilterName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type GlobalInferenceGatewayMemberFilterName.
+    /// </summary>
+    public class GlobalInferenceGatewayMemberFilterName : ConstantClass
+    {
+        /// <summary>
+        /// Constant ClusterArn for GlobalInferenceGatewayMemberFilterName
+        /// </summary>
+        public static readonly GlobalInferenceGatewayMemberFilterName ClusterArn = new GlobalInferenceGatewayMemberFilterName("ClusterArn");
+
+        /// <summary>
+        /// Constant Status for GlobalInferenceGatewayMemberFilterName
+        /// </summary>
+        public static readonly GlobalInferenceGatewayMemberFilterName Status = new GlobalInferenceGatewayMemberFilterName("Status");
+
+        /// <summary>
+        /// Constructs a custom GlobalInferenceGatewayMemberFilterName for a value not among the defined constants.
+        /// </summary>
+        public GlobalInferenceGatewayMemberFilterName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static GlobalInferenceGatewayMemberFilterName FindValue(string value)
+        {
+            return FindValue<GlobalInferenceGatewayMemberFilterName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator GlobalInferenceGatewayMemberFilterName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type GlobalInferenceGatewayMemberStatus.
+    /// </summary>
+    public class GlobalInferenceGatewayMemberStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for GlobalInferenceGatewayMemberStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayMemberStatus ACTIVE = new GlobalInferenceGatewayMemberStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant ADDING for GlobalInferenceGatewayMemberStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayMemberStatus ADDING = new GlobalInferenceGatewayMemberStatus("ADDING");
+
+        /// <summary>
+        /// Constant FAILED for GlobalInferenceGatewayMemberStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayMemberStatus FAILED = new GlobalInferenceGatewayMemberStatus("FAILED");
+
+        /// <summary>
+        /// Constant REMOVING for GlobalInferenceGatewayMemberStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayMemberStatus REMOVING = new GlobalInferenceGatewayMemberStatus("REMOVING");
+
+        /// <summary>
+        /// Constructs a custom GlobalInferenceGatewayMemberStatus for a value not among the defined constants.
+        /// </summary>
+        public GlobalInferenceGatewayMemberStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static GlobalInferenceGatewayMemberStatus FindValue(string value)
+        {
+            return FindValue<GlobalInferenceGatewayMemberStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator GlobalInferenceGatewayMemberStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type GlobalInferenceGatewayStatus.
+    /// </summary>
+    public class GlobalInferenceGatewayStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for GlobalInferenceGatewayStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayStatus ACTIVE = new GlobalInferenceGatewayStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant CREATING for GlobalInferenceGatewayStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayStatus CREATING = new GlobalInferenceGatewayStatus("CREATING");
+
+        /// <summary>
+        /// Constant DELETING for GlobalInferenceGatewayStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayStatus DELETING = new GlobalInferenceGatewayStatus("DELETING");
+
+        /// <summary>
+        /// Constant FAILED for GlobalInferenceGatewayStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayStatus FAILED = new GlobalInferenceGatewayStatus("FAILED");
+
+        /// <summary>
+        /// Constant UPDATING for GlobalInferenceGatewayStatus
+        /// </summary>
+        public static readonly GlobalInferenceGatewayStatus UPDATING = new GlobalInferenceGatewayStatus("UPDATING");
+
+        /// <summary>
+        /// Constructs a custom GlobalInferenceGatewayStatus for a value not among the defined constants.
+        /// </summary>
+        public GlobalInferenceGatewayStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static GlobalInferenceGatewayStatus FindValue(string value)
+        {
+            return FindValue<GlobalInferenceGatewayStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator GlobalInferenceGatewayStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type HomeEfsFileSystemCreation.
     /// </summary>
     public class HomeEfsFileSystemCreation : ConstantClass
@@ -11968,6 +12454,16 @@ namespace Amazon.SageMaker
         public static readonly JobCategory DataTransformation = new JobCategory("DataTransformation");
 
         /// <summary>
+        /// Constant GapAnalysis for JobCategory
+        /// </summary>
+        public static readonly JobCategory GapAnalysis = new JobCategory("GapAnalysis");
+
+        /// <summary>
+        /// Constant GenAIEvaluation for JobCategory
+        /// </summary>
+        public static readonly JobCategory GenAIEvaluation = new JobCategory("GenAIEvaluation");
+
+        /// <summary>
         /// Constant SyntheticDataGeneration for JobCategory
         /// </summary>
         public static readonly JobCategory SyntheticDataGeneration = new JobCategory("SyntheticDataGeneration");
@@ -12399,6 +12895,165 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator LastUpdateStatusValue(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LeaderboardCandidateProducer.
+    /// </summary>
+    public class LeaderboardCandidateProducer : ConstantClass
+    {
+        /// <summary>
+        /// Constant EXTERNAL for LeaderboardCandidateProducer
+        /// </summary>
+        public static readonly LeaderboardCandidateProducer EXTERNAL = new LeaderboardCandidateProducer("EXTERNAL");
+
+        /// <summary>
+        /// Constant MLFLOW for LeaderboardCandidateProducer
+        /// </summary>
+        public static readonly LeaderboardCandidateProducer MLFLOW = new LeaderboardCandidateProducer("MLFLOW");
+
+        /// <summary>
+        /// Constructs a custom LeaderboardCandidateProducer for a value not among the defined constants.
+        /// </summary>
+        public LeaderboardCandidateProducer(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LeaderboardCandidateProducer FindValue(string value)
+        {
+            return FindValue<LeaderboardCandidateProducer>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LeaderboardCandidateProducer(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LeaderboardSortBy.
+    /// </summary>
+    public class LeaderboardSortBy : ConstantClass
+    {
+        /// <summary>
+        /// Constant CREATION_TIME for LeaderboardSortBy
+        /// </summary>
+        public static readonly LeaderboardSortBy CREATION_TIME = new LeaderboardSortBy("CREATION_TIME");
+
+        /// <summary>
+        /// Constant METRIC for LeaderboardSortBy
+        /// </summary>
+        public static readonly LeaderboardSortBy METRIC = new LeaderboardSortBy("METRIC");
+
+        /// <summary>
+        /// Constructs a custom LeaderboardSortBy for a value not among the defined constants.
+        /// </summary>
+        public LeaderboardSortBy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LeaderboardSortBy FindValue(string value)
+        {
+            return FindValue<LeaderboardSortBy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LeaderboardSortBy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LeaderboardSortOrder.
+    /// </summary>
+    public class LeaderboardSortOrder : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASCENDING for LeaderboardSortOrder
+        /// </summary>
+        public static readonly LeaderboardSortOrder ASCENDING = new LeaderboardSortOrder("ASCENDING");
+
+        /// <summary>
+        /// Constant DESCENDING for LeaderboardSortOrder
+        /// </summary>
+        public static readonly LeaderboardSortOrder DESCENDING = new LeaderboardSortOrder("DESCENDING");
+
+        /// <summary>
+        /// Constructs a custom LeaderboardSortOrder for a value not among the defined constants.
+        /// </summary>
+        public LeaderboardSortOrder(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LeaderboardSortOrder FindValue(string value)
+        {
+            return FindValue<LeaderboardSortOrder>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LeaderboardSortOrder(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LeaderboardType.
+    /// </summary>
+    public class LeaderboardType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CUSTOMER_MODEL for LeaderboardType
+        /// </summary>
+        public static readonly LeaderboardType CUSTOMER_MODEL = new LeaderboardType("CUSTOMER_MODEL");
+
+        /// <summary>
+        /// Constructs a custom LeaderboardType for a value not among the defined constants.
+        /// </summary>
+        public LeaderboardType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LeaderboardType FindValue(string value)
+        {
+            return FindValue<LeaderboardType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LeaderboardType(string value)
         {
             return FindValue(value);
         }
@@ -13515,6 +14170,11 @@ namespace Amazon.SageMaker
         public static readonly MlTools Models = new MlTools("Models");
 
         /// <summary>
+        /// Constant Optimizer for MlTools
+        /// </summary>
+        public static readonly MlTools Optimizer = new MlTools("Optimizer");
+
+        /// <summary>
         /// Constant PerformanceEvaluation for MlTools
         /// </summary>
         public static readonly MlTools PerformanceEvaluation = new MlTools("PerformanceEvaluation");
@@ -14214,6 +14874,245 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ModelMetadataFilterType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ModelMonitorConfigStatus.
+    /// </summary>
+    public class ModelMonitorConfigStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus Active = new ModelMonitorConfigStatus("Active");
+
+        /// <summary>
+        /// Constant Creating for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus Creating = new ModelMonitorConfigStatus("Creating");
+
+        /// <summary>
+        /// Constant DeleteFailed for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus DeleteFailed = new ModelMonitorConfigStatus("DeleteFailed");
+
+        /// <summary>
+        /// Constant Deleting for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus Deleting = new ModelMonitorConfigStatus("Deleting");
+
+        /// <summary>
+        /// Constant Failed for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus Failed = new ModelMonitorConfigStatus("Failed");
+
+        /// <summary>
+        /// Constant Inactive for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus Inactive = new ModelMonitorConfigStatus("Inactive");
+
+        /// <summary>
+        /// Constant Updating for ModelMonitorConfigStatus
+        /// </summary>
+        public static readonly ModelMonitorConfigStatus Updating = new ModelMonitorConfigStatus("Updating");
+
+        /// <summary>
+        /// Constructs a custom ModelMonitorConfigStatus for a value not among the defined constants.
+        /// </summary>
+        public ModelMonitorConfigStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ModelMonitorConfigStatus FindValue(string value)
+        {
+            return FindValue<ModelMonitorConfigStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ModelMonitorConfigStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ModelMonitorExecutionReasonCode.
+    /// </summary>
+    public class ModelMonitorExecutionReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AllUnevaluable for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode AllUnevaluable = new ModelMonitorExecutionReasonCode("AllUnevaluable");
+
+        /// <summary>
+        /// Constant MostlyUnparsable for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode MostlyUnparsable = new ModelMonitorExecutionReasonCode("MostlyUnparsable");
+
+        /// <summary>
+        /// Constant NoTraffic for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode NoTraffic = new ModelMonitorExecutionReasonCode("NoTraffic");
+
+        /// <summary>
+        /// Constant NoUsableSpans for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode NoUsableSpans = new ModelMonitorExecutionReasonCode("NoUsableSpans");
+
+        /// <summary>
+        /// Constant SamplingExcludedAll for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode SamplingExcludedAll = new ModelMonitorExecutionReasonCode("SamplingExcludedAll");
+
+        /// <summary>
+        /// Constant SpansMissingTraceId for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode SpansMissingTraceId = new ModelMonitorExecutionReasonCode("SpansMissingTraceId");
+
+        /// <summary>
+        /// Constant TraceFormatNotSupported for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode TraceFormatNotSupported = new ModelMonitorExecutionReasonCode("TraceFormatNotSupported");
+
+        /// <summary>
+        /// Constant TracesIncomplete for ModelMonitorExecutionReasonCode
+        /// </summary>
+        public static readonly ModelMonitorExecutionReasonCode TracesIncomplete = new ModelMonitorExecutionReasonCode("TracesIncomplete");
+
+        /// <summary>
+        /// Constructs a custom ModelMonitorExecutionReasonCode for a value not among the defined constants.
+        /// </summary>
+        public ModelMonitorExecutionReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ModelMonitorExecutionReasonCode FindValue(string value)
+        {
+            return FindValue<ModelMonitorExecutionReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ModelMonitorExecutionReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ModelMonitorExecutionStatus.
+    /// </summary>
+    public class ModelMonitorExecutionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Completed for ModelMonitorExecutionStatus
+        /// </summary>
+        public static readonly ModelMonitorExecutionStatus Completed = new ModelMonitorExecutionStatus("Completed");
+
+        /// <summary>
+        /// Constant Failed for ModelMonitorExecutionStatus
+        /// </summary>
+        public static readonly ModelMonitorExecutionStatus Failed = new ModelMonitorExecutionStatus("Failed");
+
+        /// <summary>
+        /// Constant InProgress for ModelMonitorExecutionStatus
+        /// </summary>
+        public static readonly ModelMonitorExecutionStatus InProgress = new ModelMonitorExecutionStatus("InProgress");
+
+        /// <summary>
+        /// Constant Pending for ModelMonitorExecutionStatus
+        /// </summary>
+        public static readonly ModelMonitorExecutionStatus Pending = new ModelMonitorExecutionStatus("Pending");
+
+        /// <summary>
+        /// Constant Stopped for ModelMonitorExecutionStatus
+        /// </summary>
+        public static readonly ModelMonitorExecutionStatus Stopped = new ModelMonitorExecutionStatus("Stopped");
+
+        /// <summary>
+        /// Constant Stopping for ModelMonitorExecutionStatus
+        /// </summary>
+        public static readonly ModelMonitorExecutionStatus Stopping = new ModelMonitorExecutionStatus("Stopping");
+
+        /// <summary>
+        /// Constructs a custom ModelMonitorExecutionStatus for a value not among the defined constants.
+        /// </summary>
+        public ModelMonitorExecutionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ModelMonitorExecutionStatus FindValue(string value)
+        {
+            return FindValue<ModelMonitorExecutionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ModelMonitorExecutionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ModelMonitorTargetType.
+    /// </summary>
+    public class ModelMonitorTargetType : ConstantClass
+    {
+        /// <summary>
+        /// Constant BedrockModel for ModelMonitorTargetType
+        /// </summary>
+        public static readonly ModelMonitorTargetType BedrockModel = new ModelMonitorTargetType("BedrockModel");
+
+        /// <summary>
+        /// Constant SageMakerEndpoint for ModelMonitorTargetType
+        /// </summary>
+        public static readonly ModelMonitorTargetType SageMakerEndpoint = new ModelMonitorTargetType("SageMakerEndpoint");
+
+        /// <summary>
+        /// Constructs a custom ModelMonitorTargetType for a value not among the defined constants.
+        /// </summary>
+        public ModelMonitorTargetType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ModelMonitorTargetType FindValue(string value)
+        {
+            return FindValue<ModelMonitorTargetType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ModelMonitorTargetType(string value)
         {
             return FindValue(value);
         }
@@ -15073,6 +15972,57 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator MonitoringType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type MoveClusterNodesErrorCode.
+    /// </summary>
+    public class MoveClusterNodesErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant InvalidNodeStatus for MoveClusterNodesErrorCode
+        /// </summary>
+        public static readonly MoveClusterNodesErrorCode InvalidNodeStatus = new MoveClusterNodesErrorCode("InvalidNodeStatus");
+
+        /// <summary>
+        /// Constant NodeIdInUse for MoveClusterNodesErrorCode
+        /// </summary>
+        public static readonly MoveClusterNodesErrorCode NodeIdInUse = new MoveClusterNodesErrorCode("NodeIdInUse");
+
+        /// <summary>
+        /// Constant NodeIdNotFound for MoveClusterNodesErrorCode
+        /// </summary>
+        public static readonly MoveClusterNodesErrorCode NodeIdNotFound = new MoveClusterNodesErrorCode("NodeIdNotFound");
+
+        /// <summary>
+        /// Constant NodeInstanceTypeMismatch for MoveClusterNodesErrorCode
+        /// </summary>
+        public static readonly MoveClusterNodesErrorCode NodeInstanceTypeMismatch = new MoveClusterNodesErrorCode("NodeInstanceTypeMismatch");
+
+        /// <summary>
+        /// Constructs a custom MoveClusterNodesErrorCode for a value not among the defined constants.
+        /// </summary>
+        public MoveClusterNodesErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MoveClusterNodesErrorCode FindValue(string value)
+        {
+            return FindValue<MoveClusterNodesErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MoveClusterNodesErrorCode(string value)
         {
             return FindValue(value);
         }
@@ -19674,6 +20624,47 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type ProjectType.
+    /// </summary>
+    public class ProjectType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CLASSIC for ProjectType
+        /// </summary>
+        public static readonly ProjectType CLASSIC = new ProjectType("CLASSIC");
+
+        /// <summary>
+        /// Constant STANDARD for ProjectType
+        /// </summary>
+        public static readonly ProjectType STANDARD = new ProjectType("STANDARD");
+
+        /// <summary>
+        /// Constructs a custom ProjectType for a value not among the defined constants.
+        /// </summary>
+        public ProjectType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ProjectType FindValue(string value)
+        {
+            return FindValue<ProjectType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ProjectType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RStudioServerProAccessStatus.
     /// </summary>
     public class RStudioServerProAccessStatus : ConstantClass
@@ -21758,6 +22749,11 @@ namespace Amazon.SageMaker
         /// Constant InProgress for SoftwareUpdateStatus
         /// </summary>
         public static readonly SoftwareUpdateStatus InProgress = new SoftwareUpdateStatus("InProgress");
+
+        /// <summary>
+        /// Constant PartiallySucceeded for SoftwareUpdateStatus
+        /// </summary>
+        public static readonly SoftwareUpdateStatus PartiallySucceeded = new SoftwareUpdateStatus("PartiallySucceeded");
 
         /// <summary>
         /// Constant Pending for SoftwareUpdateStatus

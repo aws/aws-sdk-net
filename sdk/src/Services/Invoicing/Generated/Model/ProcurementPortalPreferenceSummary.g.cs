@@ -150,8 +150,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property MarketplacePunchOutEnabled. 
         /// <para>
-        /// Indicates whether Marketplace PunchOut is enabled for this procurement portal preference.
-        /// Defaults to <c>false</c>.
+        /// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement
+        /// portal preference. Defaults to <c>false</c>.
         /// </para>
         /// </summary>
         public bool? MarketplacePunchOutEnabled { get; set; }
@@ -258,7 +258,7 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property SupplierIdentifier. 
         /// <para>
-        /// The unique identifier for the supplier in the procurement portal.
+        /// The supplier identifier in the procurement portal.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1024)]

@@ -74,6 +74,13 @@ namespace Amazon.DLM.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("CrossRegionCopyConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = CrossRegionCopyConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.CrossRegionCopyConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("CrossRegionCopyTargets", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<CrossRegionCopyTarget, CrossRegionCopyTargetUnmarshaller>(CrossRegionCopyTargetUnmarshaller.Instance);

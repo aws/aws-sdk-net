@@ -41,7 +41,7 @@ namespace Amazon.Invoicing.Model
         /// The email address of the contact person or role.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1024)]
+        [AWSProperty(Sensitive = true, Min = 1, Max = 1024)]
         public string Email { get; set; }
 
         /// <summary>

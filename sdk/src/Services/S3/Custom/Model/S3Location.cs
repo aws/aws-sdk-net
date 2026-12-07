@@ -26,8 +26,8 @@ namespace Amazon.S3.Model
 
         internal void Marshall(string memberName, XmlWriter xmlWriter)
         {
-            if (string.IsNullOrEmpty(_bucketName)) throw new System.ArgumentException("BucketName is a required property and must be set before making this call.", "S3Location.BucketName");
-            if (string.IsNullOrEmpty(_prefix)) throw new System.ArgumentException("Prefix is a required property and must be set before making this call.", "S3Location.Prefix");
+            if (string.IsNullOrEmpty(BucketName)) throw new System.ArgumentException("BucketName is a required property and must be set before making this call.", "S3Location.BucketName");
+            if (string.IsNullOrEmpty(Prefix)) throw new System.ArgumentException("Prefix is a required property and must be set before making this call.", "S3Location.Prefix");
 
             xmlWriter.WriteStartElement(memberName);
             {

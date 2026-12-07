@@ -78,6 +78,11 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("clientToken");
                 context.Writer.WriteStringValue(Guid.NewGuid().ToString());
             }
+            if (publicRequest.IsSetKmsKeyId())
+            {
+                context.Writer.WritePropertyName("kmsKeyId");
+                context.Writer.WriteStringValue(publicRequest.KmsKeyId);
+            }
             if (publicRequest.IsSetName())
             {
                 context.Writer.WritePropertyName("name");
@@ -91,6 +96,18 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                 var marshaller = ProviderConfigurationMarshaller.Instance;
                 marshaller.Marshall(publicRequest.ProviderConfiguration, context);
 
+                context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetTags())
+            {
+                context.Writer.WritePropertyName("tags");
+                context.Writer.WriteStartObject();
+                foreach (var publicRequestTagsKvp in publicRequest.Tags)
+                {
+                    context.Writer.WritePropertyName(publicRequestTagsKvp.Key);
+                    var publicRequestTagsValue = publicRequestTagsKvp.Value;
+                    context.Writer.WriteStringValue(publicRequestTagsValue);
+                }
                 context.Writer.WriteEndObject();
             }
 

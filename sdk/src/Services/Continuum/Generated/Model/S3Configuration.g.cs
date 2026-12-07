@@ -47,7 +47,7 @@ namespace Amazon.Continuum.Model
 
         /// <summary>
         /// Gets and sets the property ExternalId. Caller-provided external ID required by the
-        /// role trust policy.
+        /// role's trust policy. Sensitive; never returned on read operations.
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 2, Max = 1224)]
         public string ExternalId { get; set; }
@@ -58,7 +58,7 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExternalId() => this.ExternalId != null;
 
         /// <summary>
-        /// Gets and sets the property RoleArn. Role Continuum will assume to read from the source
+        /// Gets and sets the property RoleArn. IAM role Continuum assumes to read from the source
         /// bucket.
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]

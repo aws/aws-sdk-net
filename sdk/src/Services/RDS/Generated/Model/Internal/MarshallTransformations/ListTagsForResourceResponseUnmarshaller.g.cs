@@ -114,9 +114,25 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                     {
                         return BlueGreenDeploymentNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("BranchNotFound"))
+                    {
+                        return BranchNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("DBCapacityReservationNotFound"))
                     {
                         return DBCapacityReservationNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("DBClusterGroupAutomatedBackupNotFound"))
+                    {
+                        return DBClusterGroupAutomatedBackupNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("DBClusterGroupNotFound"))
+                    {
+                        return DBClusterGroupNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("DBClusterGroupSnapshotNotFound"))
+                    {
+                        return DBClusterGroupSnapshotNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("DBClusterNotFoundFault"))
                     {
@@ -149,6 +165,10 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                     if (errorResponse.Code != null && errorResponse.Code.Equals("DBSnapshotTenantDatabaseNotFoundFault"))
                     {
                         return DBSnapshotTenantDatabaseNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("DataGroupNotFoundFault"))
+                    {
+                        return DataGroupNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("IntegrationNotFoundFault"))
                     {

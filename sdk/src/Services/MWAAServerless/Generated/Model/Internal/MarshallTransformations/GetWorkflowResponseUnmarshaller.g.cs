@@ -108,6 +108,13 @@ namespace Amazon.MWAAServerless.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("IdentityContextStatus", targetDepth, ref reader))
+                {
+                    var unmarshaller = IdentityContextStatusUnmarshaller.Instance;
+                    unmarshalledObject.IdentityContextStatus = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("LoggingConfiguration", targetDepth, ref reader))
                 {
                     var unmarshaller = LoggingConfigurationUnmarshaller.Instance;
@@ -133,6 +140,13 @@ namespace Amazon.MWAAServerless.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = NetworkConfigurationUnmarshaller.Instance;
                     unmarshalledObject.NetworkConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("OnBehalfOf", targetDepth, ref reader))
+                {
+                    var unmarshaller = OnBehalfOfDetailsUnmarshaller.Instance;
+                    unmarshalledObject.OnBehalfOf = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

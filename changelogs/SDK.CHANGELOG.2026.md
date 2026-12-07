@@ -1,3 +1,389 @@
+### 4.1.18.0 (2026-12-04 19:09 UTC)
+* AppFabric (4.1.1.0)
+	* Documentation update release for AWS service
+* ApplicationInsights (4.1.1.0)
+	* Documentation update release for AWS service
+* Connect (4.1.5.2)
+	* Updating workspace visibility in docs for end customer workspace launch
+* ConnectHealth (4.1.1.3)
+	* Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+* ControlCatalog (4.1.1.0)
+	* Documentation update release for AWS service
+* CustomerProfiles (4.1.2.0)
+	* Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+* ElasticFileSystem (4.1.2.0)
+	* We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+* GroundStation (4.1.1.0)
+	* Documentation update release for AWS service
+* Invoicing (4.1.1.0)
+	* Add Zip as an AWS-supported 3rd party procurement portal.
+* MarketplaceCatalog (4.1.2.0)
+	* This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+* MarketplaceReporting (4.1.1.0)
+	* This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.
+* MediaLive (4.1.4.0)
+	* AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.
+* MedicalImaging (4.1.1.0)
+	* Documentation update release for AWS service
+* PartnerCentralAnalytics (4.1.0.0)
+	* This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.
+* QuickSight (4.1.3.0)
+	* Adds support for new capability configurations.
+* S3 (4.1.4.0)
+	* S3 is now generated from its Smithy model.
+* Wickr (4.1.1.0)
+	* Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+
+### 4.1.17.0 (2026-12-02 16:26 UTC)
+* DevOpsAgent (4.1.4.0)
+	* AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.
+* NetworkManager (4.1.4.0)
+	* Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.
+* RDS (4.1.3.0)
+	* Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.
+
+### 4.1.16.0 (2026-12-01 16:07 UTC)
+* ACMPCA (4.1.1.0)
+	* AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas.
+* AgentRegistryControl (4.1.3.0)
+	* Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records.
+* Assurance (4.1.0.0)
+	* Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service
+* Athena (4.1.2.0)
+	* Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format.
+* BedrockAgentCoreControl (4.1.6.0)
+	* Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime.
+* Budgets (4.1.1.0)
+	* AI Cost Governance - Account-level and user-based cost budgets
+* CognitoIdentity (4.1.0.4)
+	* Fully qualified the `ResourceNotFoundException` reference in `CognitoAWSCredentials`.
+* Context (4.1.0.0)
+	* Initial release of AWS Context. AWS Context helps agents understand how your business works. It connects to your data where it lives, maps what it means, and gets smarter every time agents and experts use it.
+* Continuum (4.1.1.0)
+	* Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.
+* CostExplorer (4.1.2.0)
+	* Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric.
+* EKS (4.1.1.0)
+	* Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.
+* IdentityManagement (4.1.4.0)
+	* Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.
+* RedshiftServerless (4.1.2.0)
+	* Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles.
+* SecurityToken (4.1.2.0)
+	* Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions.
+
+### 4.1.15.0 (2026-12-01 02:27 UTC)
+* AmplifyGen3 (4.1.0.0)
+	* Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in.
+* BedrockAgent (4.1.1.0)
+	* Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering.
+* ComputeOptimizer (4.1.1.0)
+	* This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs.
+* DLM (4.1.1.0)
+	* Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery.
+* Drs (4.1.1.0)
+	* AWS Elastic Disaster Recovery now supports Amazon EC2 source servers with Amazon EBS Multi-AZ volumes. After the volumes fail over to a standby instance in another Availability Zone, the same source server keeps replicating. DescribeSourceServers returns the new multiAzEnabledType field.
+* EC2 (4.1.7.0)
+	* Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types.
+* LakeFormation (4.1.2.0)
+	* AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units.
+* Mgn (4.1.2.0)
+	* Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.
+* S3 (4.1.3.1)
+	* Fixed `DeleteBucket` requests not being signed with the `AuthenticationRegion` set in the client config. It now takes precedence over the client region unless `DeleteBucketRequest.BucketRegion` is set (https://github.com/aws/aws-sdk-net/issues/4608).
+* WAFV2 (4.1.4.0)
+	* AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2.
+* Core 4.1.1.3
+	* Fixed service-specific endpoint settings (such as `AWS_ENDPOINT_URL_KINESIS`) not being found when the current culture is Turkish or Azerbaijani (https://github.com/aws/aws-sdk-net/issues/4607).
+	* Fixed the `DISABLED` and `REQUIRED` values of `AccountIdEndpointMode` being ignored when the current culture is Turkish or Azerbaijani.
+	* All service and extension packages updated to require new Core
+
+### 4.1.14.0 (2026-11-30 06:24 UTC)
+* BedrockAgentCore (4.1.4.0)
+	* Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.
+* BedrockAgentCoreControl (4.1.5.0)
+	* Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+* CloudFormation (4.1.4.0)
+	* AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+* Connect (4.1.5.0)
+	* This is the combined reInvent release for Amazon Connect.
+* CustomerProfiles (4.1.1.0)
+	* Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions.
+* ECR (4.1.3.0)
+	* ECR Pull Through Cache Support for ECR Public release
+* ECRPublic (4.1.1.0)
+	* ECR Public now supports premium content.
+* QConnect (4.1.2.0)
+	* Adding support for Context reuse
+* QuickSight (4.1.2.0)
+	* This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+* SageMaker (4.1.6.0)
+	* Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
+### 4.1.13.0 (2026-11-29 21:29 UTC)
+* AppConfigCloudExtension (4.1.0.0)
+	* Initial release of SDK for Cloud Extension support
+* AppMonetization (4.1.0.0)
+	* Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics.
+* Backup (4.1.3.0)
+	* AWS Backup adds support for on-premises and self-managed workloads.
+* BackupExternal (4.1.0.0)
+	* AWS Backup adds support for on-premises and self-managed workloads.
+* CertificateManager (4.1.2.0)
+	* AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.
+* CloudExtensions (4.1.0.0)
+	* Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information.
+* CloudWatchOmni (4.1.3.0)
+	* Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.
+* CredentialBroker (4.1.0.0)
+	* Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code.
+* CredentialBrokerControl (4.1.0.0)
+	* Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code.
+* EC2 (4.1.6.0)
+	* This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+* ElasticFileSystem (4.1.1.0)
+	* Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).
+* ElasticMapReduce (4.1.1.0)
+	* Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.
+* EMRContainers (4.1.2.0)
+	* This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+* Glue (4.1.3.0)
+	* This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.
+* MWAAServerless (4.1.2.0)
+	* Add support of Onbehalf of scheduling
+* NetworkManager (4.1.3.0)
+	* This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments.
+* Redshift (4.1.1.0)
+	* Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* RedshiftServerless (4.1.1.0)
+	* Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* S3 (4.1.3.0)
+	* Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+	* GetPreSignedURL now supports the GetPart operation. Setting both UploadId and PartNumber on GetPreSignedUrlRequest with a Verb of GET produces a url that reads a part of an in-progress multipart upload, by adding the part query marker that S3 routes GetPart on. Other verbs with the same pair of properties are unaffected, so existing UploadPart urls are unchanged.
+* S3Control (4.1.2.0)
+	* DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.
+* S3Files (4.1.1.0)
+	* Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+* S3Tables (4.1.2.0)
+	* Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows
+* WorkSpaces (4.1.3.0)
+	* Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies
+
+### 4.1.12.0 (2026-11-27 19:12 UTC)
+* CloudWatch (4.1.2.0)
+	* CloudWatch OTel enrichment supports a free basic option and a paid tag enrichment option, using the EnableTagEnrichment flag. Set it to true (default) to enrich vended metrics with resource ARN and tag labels for PromQL queries. Set it to false to get the free basic option without resource tags.
+* Elasticsearch (4.1.1.0)
+	* Catalog APIs for Optimized engine domains
+* MarketplaceAgreement (4.1.2.0)
+	* This release adds per-Region pricing to AWS Marketplace usage-based pricing terms. Rate card items can now include Region-specific price overrides. When a Regional price is present for an AWS Region, it replaces the default price for that dimension.
+* NeptuneGraph (4.1.1.0)
+	* Adds support for Graph Sessions, a new offering backed by on-demand ephemeral compute.
+* OpenSearchService (4.1.1.0)
+	* Catalog APIs for Optimized engine domains
+* RDS (4.1.2.0)
+	* Aurora PostgreSQL and Aurora MySQL now let you delete a DB cluster and all its instances in a single API call or console action, without deleting each instance first. Cluster deletion also completes faster.
+
+### 4.1.11.0 (2026-11-25 19:14 UTC)
+* ELBProxy (4.1.0.0)
+	* Introducing Elastic Load Balancing for Envoy. Run your existing Envoy configurations with AWS integrations, managed scaling, and automatic patching.
+* WAFV2 (4.1.3.0)
+	* AWS WAF added support for associating AWS WAF web ACLs with Elastic Load Balancing proxies. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL with the ELB PROXY resource type to protect your proxies with AWS WAF
+
+### 4.1.10.0 (2026-11-24 19:11 UTC)
+* BedrockAgentCore (4.1.3.0)
+	* Adds the optional userLocation parameter to InvokeWebSearch. Specify a two-letter ISO 3166-1 alpha-2 country code to refine web search results for that country. InvokeWebSearch also accepts search queries in languages other than English.
+* GlobalAccelerator (4.1.0.3)
+	* AWS Global Accelerator supports Client IP Preservation for NLBs with TLS Listener endpoints.
+* S3 (4.1.2.1)
+	* Fixed `GetPreSignedURL` intermittently rejecting a 7 day expiry as over the SigV4 limit (https://github.com/aws/aws-sdk-net/issues/4604)
+
+### 4.1.9.0 (2026-11-23 20:19 UTC)
+* CloudFront (4.1.3.0)
+	* Launch CloudFront in AWS European Sovereign Cloud.
+* CloudFrontKeyValueStore (4.1.1.0)
+	* This release adds support for KVSHQ API in the AWS European Sovereign Cloud. Requests for key value stores in the aws-eusc partition are now routed to account-based endpoints under cloudfront-kvs.global.api.amazonwebservices.eu.
+* CloudWatchOmni (4.1.2.0)
+	* Release of the new integration type in CreateIntegration API - Used to add Microsoft Azure resources to the Amazon CloudWatch Omni context graph through an AWS Config connector for your Azure tenant.
+* FSx (4.1.2.0)
+	* Adds support for new FSx for NetApp ONTAP resources
+
+### 4.1.8.0 (2026-11-21 00:26 UTC)
+* QuickSight (4.1.1.0)
+	* Quicksight public SDK release for November 20
+* SageMaker (4.1.5.0)
+	* Amazon SageMaker AI adds APIs to view capacity reservations and their usage.
+
+### 4.1.7.0 (2026-11-20 20:02 UTC)
+* AgentDiscovery (4.1.0.0)
+	* Adds the SearchPublicRecords API, which searches public registry records for AI agents, tools, and skills that their publishers have made discoverable.
+* AgentRegistry (4.1.2.0)
+	* Adds support for the WEBBOT registry record type
+* AgentRegistryControl (4.1.2.0)
+	* Adds APIs to create publishers, verify that a publisher owns a domain, and associate registry records with a publisher. Publishers can approve or reject each association.
+* APIPortal (4.1.0.0)
+	* Adds support for API Portal, a new Amazon API Gateway feature that discovers the APIs running behind API Gateway, Application Load Balancer, and CloudFront across an AWS Organization, evaluates their security posture, and publishes documentation portals for them.
+* Backup (4.1.2.0)
+	* This release adds ResourceTypeOptInIncremental to the UpdateRegionSettings request and the DescribeRegionSettings response, so customers can opt in to or out of incremental backups. It currently applies only to Amazon DynamoDB table backups.
+* Bedrock (4.1.1.0)
+	* Amazon Bedrock adds APIs to manage projects, discover and apply to Trusted Access Programs, manage enrollments, and configure data retention storage for accounts, organizations, and projects. Model and inference profile discovery now supports project context.
+* BedrockAgentCoreControl (4.1.4.0)
+	* Adds responseInterceptionMode and responseStreamingConfiguration to gateway interceptor configurations. Set responseInterceptionMode to STREAM to have the response interceptor process streaming responses from HTTP and inference targets in batches of events.
+* BedrockRuntime (4.1.1.0)
+	* Amazon Bedrock Runtime adds an optional projectIdentifier parameter to InvokeModel, InvokeModelWithResponseStream, Converse, and ConverseStream, allowing requests to specify a project by ID or ARN.
+	* The NuGet package README now includes an example of the bidirectional streaming operation and a pointer to the AWS.Bedrock.MEAI package.
+* CloudFront (4.1.2.0)
+	* Amazon CloudFront now supports HTTP2 connections to custom and VPC origins, so you can multiplex many requests over fewer origin connections, including WebSocket connections to HTTP2 origins that support extended CONNECT.
+* ComputeOptimizerAutomation (4.1.1.0)
+	* Adds organization enrollment configurations, which enable Automation and set the organization rule mode for the organization root, organizational units (OUs), and accounts. Organization rules can include and exclude OUs, and recommended actions and automation events can be filtered by OU.
+* DataZone (4.1.1.0)
+	* Amazon DataZone now supports detaching a project from its project profile via UpdateProject, specifying the environment blueprint ID in environment configuration user parameters, and transferring asset ownership from a source project to a target project via UpdateAssetOwner.
+* DeviceFarm (4.1.1.0)
+	* Add support for the use of virtual devices on Device Farm.
+* DSQL (4.1.1.2)
+	* The NuGet package README now includes an example of generating an authentication token.
+* EC2 (4.1.5.0)
+	* This release adds documentation for the T9g instance family to the EC2 ModifyDefaultCreditSpecification and GetDefaultCreditSpecification APIs, adds the disable-complete state for IPAM routing policy registrations, and adds Network Firewall automated Internet firewall API changes.
+* ElementalInference (4.1.2.0)
+	* Adds Arabic (ara) as a supported language for subtitling transcription and custom vocabulary dictionaries.
+* FSx (4.1.1.0)
+	* Adds support for FSx for NetApp ONTAP 3rd Generation file systems and API operations for new FSx for NetApp ONTAP resources
+* Glue (4.1.2.0)
+	* Minor updates to the Glue Business Context APIs
+* Inspector2 (4.1.3.0)
+	* This release adds runtimeReachability, runtimeReachabilityReason, and purl fields to vulnerable packages in the finding model. It also adds runtimeReachability, runtimeReachabilityReason and purlQualifier package filters for listing findings, suppression rules, and findings reports.
+* LambdaMicrovms (4.1.1.0)
+	* AWS Lambda MicroVMs now supports customer managed keys (CMK) in AWS Key Management Service (AWS KMS), enabling you to encrypt Lambda MicroVM data at rest using keys you control.
+* MarketplaceDiscovery (4.1.1.0)
+	* AWS Marketplace Discovery adds ListListingAttributes, an API for trust center, case study, and specialization details. SearchListings adds summaries, seller engagements and filters. GetListing and GetProduct return purchase indicators when products cannot be subscribed to or require no subscription.
+* MediaConvert (4.1.1.0)
+	* This release adds support for the DTS-X and DTS audio codecs, AV1 encoding improvements including Fast decode, GOP size in seconds, and temporal adaptive quantization, and Dynamic Multiview for H.264 and H.265 outputs.
+* MediaLive (4.1.3.0)
+	* AWS Elemental MediaLive now supports converting captions from non-embedded sources, such as Teletext and Smart Subtitles, into CEA-608 and CEA-708 embedded captions, and supports WebVTT subtitle renditions from HLS inputs as a caption source.
+* NetworkFirewall (4.1.3.0)
+	* Adds read-only support for internet gateway firewalls, which are created and managed by AWS Network Security Manager. Adds FirewallType to firewall operations and IgwFirewallConfiguration to Firewall.
+* NetworkSecurityManager (4.1.1.0)
+	* Adds support for Network Firewall automated internet firewall to Network Security Manager
+* ObservabilityAdmin (4.1.2.0)
+	* Enablement for Network Firewall and Omni Events via Observability Admin Telemetry Rule for account and organization level
+* Odb (4.1.2.0)
+	* Adds the ListAutonomousDatabaseRefreshableClones and StartAutonomousDatabaseRefresh APIs for listing and refreshing refreshable clones of Autonomous Database Serverless.
+* Omics (4.1.1.0)
+	* Adds the parametersUri field to StartRun, which lets you provide run parameters in a JSON file in Amazon S3 instead of inline. GetRun returns parametersUri for runs started this way.
+* PartnerCentralChannel (4.1.1.0)
+	* Adds MSP program relationships support in AWS Partner Central. Partners can now create, update, list, and delete MSP relationships using the new MSP program type on the CreateProgramManagementAccount, CreateRelationship, UpdateRelationship, and ListRelationships operations.
+* Payments (4.1.0.0)
+	* Initial release of AWS Payments API, which lets you view your account balance, invoices, credit memos, and payment instruments.
+* PCS (4.1.2.0)
+	* Added support for Instance Health Checks in AWS PCS.
+* RDS (4.1.1.1)
+	* The NuGet package README now includes an example of generating an IAM database authentication token.
+* Route53 (4.1.3.0)
+	* Amazon Route 53 support for advanced hosted zones. Including change guardrails, public dns fallback, change history. Also support for AZAffinityRouting.
+* SageMaker (4.1.4.0)
+	* Adds HyperPod Global Inference Gateway APIs to route inference across HyperPod clusters in multiple Regions. Adds the MoveClusterNodes API, which moves running nodes between instance groups, within a cluster or between clusters in the same region, account and subnet, without releasing the instances.
+* SageMakerGatewayRuntime (4.1.0.0)
+	* Adds the InvokeGlobalInferenceGateway and InvokeGlobalInferenceGatewayWithResponseStream APIs for sending inference requests to a SageMaker HyperPod Global Inference Gateway.
+* SecurityToken (4.1.1.1)
+	* The NuGet package README now shows how to use temporary credentials and lists the credential sources that need this package.
+* SimpleSystemsManagement (4.1.2.0)
+	* This release adds a CloudProviders field to SSM documents. Specify the cloud providers (AWS, Azure, GCP) a document can run on in CreateDocument and UpdateDocument, view it in DescribeDocument, ListDocuments and ListDocumentVersions, and filter ListDocuments by cloud provider.
+* SSO (4.1.0.3)
+	* The NuGet package README now explains when the SDK needs this package.
+* SSOOIDC (4.1.0.3)
+	* The NuGet package README now explains when the SDK needs this package.
+* TaxSettings (4.1.1.0)
+	* Adds support for Norway, New Zealand and United Arab Emirates additional tax information, and the Vietnam VAT credit method and 20-digit payment voucher number.
+* Textract (4.1.1.0)
+	* Amazon Textract Insights uses generative AI to split, classify, and extract data from documents with one asynchronous API. Get text, layout, and tables as Markdown, HTML, or CSV, plus summaries and figure captions, and extract the fields you define in a blueprint with confidence scores and locations
+* TranscribeService (4.1.1.0)
+	* This release adds the TranscribeAudio API for synchronous transcription. Send a media file inline or from Amazon S3 and receive the transcript in the same response, with support for speaker, channel identification, language identification, custom vocabularies, vocabulary filters, and PII redaction.
+* WAFV2 (4.1.2.0)
+	* This release adds AI Security AMR configuration and five read-only APIs for AWS WAF API Security events. Use ListEvents and ListEventsByWebACL to list events, GetEvent to get event details including the timeline, and ListEventActors and GetEventActor to view the clients attributed to events
+
+### 4.1.6.0 (2026-11-19 19:26 UTC)
+* AgentRegistry (4.1.1.0)
+	* BatchGetDiscoverableRegistryRecord returns a short-lived download URL and SHA-256 checksum for approved skill packages. SearchDiscoverableRegistryRecords adds searchType (KEYWORD, SEMANTIC, HYBRID) and pagination. Adds bearer token authentication for registries that use JWT authorization.
+* AgentRegistryControl (4.1.1.0)
+	* Adds skill packages and skill source sync for agent skill records. Upload a skill package (ZIP) or sync SKILL.md or the full package from Amazon S3 or GitHub. GetRegistryRecord returns a short-lived download URL and SHA-256 checksum. GitHub sources use OAuth 2.0 user authorization.
+* AppStream (4.1.3.0)
+	* Enable stack-level WebAuthn redirection to relay passkey and security-key authentication from a WorkSpaces Applications streaming session to the user's local device.
+* BCMPricingCalculator (4.1.1.0)
+	* Adding new API, GetUsageLinesEstimatedCost which can be used to estimate the cost of usage lines.
+* BedrockAgentCore (4.1.2.0)
+	* Adds the AWS Billing x402 payment type to ProcessPayment. Agents can purchase x402-enabled AWS Marketplace products and have the charges billed to the AWS account, without a wallet. Requests use the service-managed payment instrument ID aws.agentcorepayments.awsbilling.v1.
+* BedrockAgentCoreControl (4.1.3.0)
+	* Adds AWS Billing payments to ProcessPayment. Agents can pay x402 sellers that accept AWS Marketplace billing, and the charge goes on the buyer's AWS bill. Adds support for nested virtualization in Runtime Instances. When you turn on nested virtualization, Runtime launches instances with KVM enabled.
+* CertificateManager (4.1.1.0)
+	* AWS Certificate Manager now supports the ability to issue certificates from the Amazon N2 certificate authorities (CAs), an Amazon-operated CA hierarchy.
+* CloudFormation (4.1.3.0)
+	* Adds parameters to support custom execution roles for service-managed stack sets to CreateStackSet, UpdateStackSet, and DescribeStackSet, enabling the use of Macros, Transforms, and Nested Stacks.
+* CloudFront (4.1.1.0)
+	* Amazon CloudFront adds configuration for SNI-less clients on Anycast static IPs, introduces Anycast IP based domain routing for Distribution Tenants, provides automatic domain ownership validation when creating or updating Distribution Tenants, and enables HTTP traffic via DNS validation.
+* CodeConnections (4.1.1.0)
+	* AWS CodeConnections now supports GitHub Enterprise Cloud with data residency (GHEC-DR) via the new GitHubEnterpriseCloudDataResidency provider type and ProviderEndpoint parameter in CreateConnection. This release also tightens connection ARN validation to enforce the expected ARN format.
+* CognitoIdentityProvider (4.1.4.0)
+	* Adds support for storing user pool app client secrets in AWS Secrets Manager and adds support OAuth Client ID Metadata Document (CIMD) which lets a client use an HTTPS URL as its client ID instead of registering in advance.
+* Connect (4.1.4.0)
+	* Amazon Connect adds voicemail support, with new reference types, file use case types, contact details, and a voicemail task contact subtype for managing voicemail recordings and transcripts.
+* ConnectCases (4.1.2.0)
+	* This release adds support for SLAs that track any single-select field, including custom fields, and for updating the target duration of an SLA with the UpdateRelatedItem API.
+* CostExplorer (4.1.1.0)
+	* This release adds five standardized cost metrics to the Cost Explorer API BilledCost, ListCost, ContractedCost, PublicEquivalentBilledCost and PublicOnDemandCost. Use these metrics with GetCostAndUsage and GetCostAndUsageWithResources. The metrics return values for usage from November 2026 onwards.
+* DevOpsAgent (4.1.3.0)
+	* AWS DevOps Agent adds AWS Organizations support so that agent spaces can monitor member accounts across an organizational unit.
+* DynamoDBv2 (4.1.0.3)
+	* The NuGet package README now includes an overview of the object persistence model and the document model.
+* ElasticLoadBalancingV2 (4.1.1.0)
+	* Network Load Balancer now supports mutual TLS (mTLS), letting you authenticate client certificates before granting access. You can configure a trust store of certificate authorities on your Network Load Balancer, which will then verify the client certificate on each inbound connection.
+* EventBridgeV2 (4.1.1.0)
+	* This release adds Webhook event sources, which receive events from third-party providers over HTTPS and authenticate them with a static token, HTTP Basic authentication, or an HMAC signature, and Amazon MSK subscribers, which deliver events to a topic in an Amazon MSK and MSK Serverless cluster.
+* IAMRolesAnywhere (4.1.2.0)
+	* Adds the tipConfiguration field to profiles to turn on trusted identity propagation, which adds the identity from an X.509 certificate to sessions as origin identity condition keys.
+* IdentityManagement (4.1.3.0)
+	* This release adds API support for configuring trusted identity propagation for IAM SAML and OpenIDConnect providers.
+* Inspector2 (4.1.2.0)
+	* Amazon Inspector Code Security now supports GitHub Enterprise Server integrations. For GitHub Enterprise Server and GitLab Self-Managed, you can connect over a private network by adding a VPC configuration when you create an integration.
+* Kafka (4.1.1.0)
+	* Amazon MSK now supports in-place migration of provisioned clusters from Standard to Express brokers. This release adds APIs to assess a cluster before migration and to reassign topics, and returns broker type upgrade details in cluster operations.
+* LakeFormation (4.1.1.0)
+	* Adds Status and StatusReason to RLSPolicy in GetRLSPolicy and ListRLSPolicies, indicating whether a row-level security policy is valid or references a deleted lookup table or user-defined function
+* Lambda (4.1.4.0)
+	* Increase function timeout limit to 30 minutes for Lambda Event Functions.
+* MarketplaceCatalog (4.1.1.0)
+	* AI Listing Experience that provides listing quality, content and feature recommendations through ListAssessments and DescribeAssessment APIs. Adds a new API StartAssessment to trigger Seller testing for Metering and Entitlement integration for products.
+* MarketplaceDeployment (4.1.1.0)
+	* Add support for deployment configurations for Data as a Service products in AWS Marketplace
+* MediaLive (4.1.2.0)
+	* This feature adds a new codec "JPEGXS" to the Input Specification Codec field. It adds a new "MAX 500 MBPS" maximum bitrate to the maximum bitrate Input Specification field. These input spec changes are used to enable TR-07 inputs and are also tied to metering of JPEGXS inputs.
+* PartnerCentralMarketing (4.1.0.0)
+	* Initial release of AWS Partner Central Marketing, which AWS Partners use to create co-branded marketing campaigns from AWS-authored templates, tailor and activate their emails, landing pages, documents and social posts, and export campaign assets.
+* PartnerCentralRevenueMeasurement (4.1.1.0)
+	* Marketplace revenue shares are now identified by a marketplace revenue share ID. Adds the UpdateMarketplaceRevenueShare API, optional grouping of AWS Marketplace products that run on the same backend AWS infrastructure, and context attributes for revenue attributions.
+* PartnerCentralSelling (4.1.1.0)
+	* Adds the Leads APIs (SearchEngagements, ListEngagementGroups), customer account APIs with statistics and bulk jobs, SearchOpportunities, opportunity bulk jobs, account planning invitations, co-sell motion reason on AWS opportunity summaries, and channel recommendations on lead insights.
+* PCS (4.1.1.0)
+	* Added support for Job Submit Plugins in AWS PCS.
+* Polly (4.1.1.0)
+	* Adds voice cloning to Amazon Polly. The new CreateVoice, GetVoice and DeleteVoice operations create and manage a custom voice from a speaker's recording, usable with the generative engine in all synthesis operations.
+* RDS (4.1.1.0)
+	* Adds the PrimaryEndpoint structure to DBInstance. It returns the connection endpoint for the current primary instance, so no need to reconnect to a different DNS name after the switchover. Create Aurora clusters with express configuration in a VPC, and move clusters into, out of, or between VPCs.
+* Route53 (4.1.2.0)
+	* Route 53 Private Endpoint Health Checks support
+* Route53Resolver (4.1.1.0)
+	* Route 53 Resolver DNS Firewall adds the AutoAllowlist firewall rule type, which observes the domains your VPCs resolve and allows the ones you approve, and the ListFirewallRuleDomains API.
+* RTBFabric (4.1.1.0)
+	* AWS RTB Fabric now lets you discover modules and attach them to your links. Find modules and their versions with ListAvailableModules, GetAvailableModule, ListAvailableModuleVersions and GetAvailableModuleVersion, attach them with PutLinkFlows and track each change with GetUpdate and ListUpdates.
+* S3Tables (4.1.1.0)
+	* Adds support for disassociating replica tables in S3 Tables replication with the new DisassociateTableReplication API, which promotes a read-only replica table to a standalone table.
+* SecurityAgent (4.1.3.0)
+	* This release exposes additional per-job metadata within code remediation tasks.
+* SecurityToken (4.1.1.0)
+	* AWS STS adds GetScopedCredentials and expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. GetScopedCredentials reduces an existing session's permissions and duration. TIP carries verified user or workload identity for authorization and CloudTrail auditing.
+* Extensions.NETCore.Setup (4.1.0.3)
+	* Added a README to the NuGet package.
+* Core 4.1.1.2
+	* Added a README to the NuGet package.
+
 ### 4.1.5.0 (2026-11-18 19:36 UTC)
 * AbuseSignal (4.1.0.0)
 	* This release introduces the AWS Abuse Signal API, enabling customers to programmatically submit and track AWS abuse reports.

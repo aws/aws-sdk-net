@@ -59,6 +59,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     unmarshalledObject.EvaluationFormId = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("ParticipantSelection", targetDepth, ref reader))
+                {
+                    var unmarshaller = AutoEvaluationParticipantSelectionUnmarshaller.Instance;
+                    unmarshalledObject.ParticipantSelection = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

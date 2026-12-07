@@ -287,13 +287,6 @@
                 }
             ]
         },
-        "BucketLocationConstraint": {
-            "inject": [
-                {
-                    "ca-west-1": {}
-                }
-            ]
-        },
         "Type": {
             "modify": [
                 {
@@ -412,8 +405,7 @@
                 "WRITE",
                 "READ_ACP",
                 "WRITE_ACP",
-                "FULL_CONTROL",
-                "RESTORE"
+                "FULL_CONTROL"
             ]
         }
     },
@@ -430,29 +422,15 @@
     },
     "excludeShapes":[
         "Protocol",
-        "MetadataDirective"
+        "MetadataDirective",
+        "MFADelete",
+        "MFADeleteStatus"
     ],
     "mergedEnums": {
-        "MFADeleteStatus": {
-            "mergeInto": "VersionStatus"
-        },
-        "MFADelete": {
-            "mergeInto": "VersionStatus"
-        },
-        "ObjectStorageClass": {
-            "mergeInto": "StorageClass"
-        },
-        "TransitionStorageClass": {
-            "mergeInto": "StorageClass"
-        },
-        "ObjectVersionStorageClass": {
-            "mergeInto": "StorageClass"
-        },
-        "BucketCannedACL": {
-            "mergeInto": "ObjectCannedACL"
-        },
-        "BucketLogsPermission": {
-            "mergeInto": "Permission"
-        }
+        "ObjectStorageClass": "StorageClass",
+        "TransitionStorageClass": "StorageClass",
+        "ObjectVersionStorageClass": "StorageClass",
+        "BucketCannedACL": "ObjectCannedACL",
+        "BucketLogsPermission": "Permission"
     }
 }

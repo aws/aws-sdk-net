@@ -84,6 +84,21 @@ namespace Amazon.Backup.Model
         internal bool IsSetBackupVaultName() => this.BackupVaultName != null;
 
         /// <summary>
+        /// Gets and sets the property ReportsInS3. 
+        /// <para>
+        /// The configuration that Backup uses to deliver file-level error reports for jobs in
+        /// this local backup vault to an Amazon S3 bucket. This value is returned only for local
+        /// backup vaults that have reports configured.
+        /// </para>
+        /// </summary>
+        public ReportsInS3Configuration ReportsInS3 { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReportsInS3 property is set.
+        /// </summary>
+        internal bool IsSetReportsInS3() => this.ReportsInS3 != null;
+
+        /// <summary>
         /// Gets and sets the property SNSTopicArn. 
         /// <para>
         /// An ARN that uniquely identifies an Amazon Simple Notification Service (Amazon SNS)

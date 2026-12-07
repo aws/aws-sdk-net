@@ -251,6 +251,182 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the current measurements of up to 50 SLOs in one space: state, attainment,
+        /// error budget consumed, burn rate over one recent window, and the estimated time the
+        /// budget runs out. GetOmniSlo and ListOmniSlos report the measurement taken when the
+        /// state last changed; this operation reports it as of now. Each requested SLO appears
+        /// exactly once, in reports or in errors. An SLO that does not exist in the space is
+        /// a NOT_FOUND entry in errors, not a failure of the call.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetOmniSloReport service method.</param>
+        /// <returns>The response from the BatchGetOmniSloReport service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/BatchGetOmniSloReport">REST API Reference for BatchGetOmniSloReport Operation</seealso>
+        public virtual BatchGetOmniSloReportResponse BatchGetOmniSloReport(BatchGetOmniSloReportRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetOmniSloReportRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetOmniSloReportResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetOmniSloReportResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetOmniSloReportResponse BatchGetOmniSloReport(BatchGetOmniSloReportRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetOmniSloReportRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetOmniSloReportResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetOmniSloReportResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the current measurements of up to 50 SLOs in one space: state, attainment,
+        /// error budget consumed, burn rate over one recent window, and the estimated time the
+        /// budget runs out. GetOmniSlo and ListOmniSlos report the measurement taken when the
+        /// state last changed; this operation reports it as of now. Each requested SLO appears
+        /// exactly once, in reports or in errors. An SLO that does not exist in the space is
+        /// a NOT_FOUND entry in errors, not a failure of the call.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetOmniSloReport service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetOmniSloReport service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/BatchGetOmniSloReport">REST API Reference for BatchGetOmniSloReport Operation</seealso>
+        public virtual Task<BatchGetOmniSloReportResponse> BatchGetOmniSloReportAsync(BatchGetOmniSloReportRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetOmniSloReportRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetOmniSloReportResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetOmniSloReportResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Completes a run that is reported from the caller's code. Call this after reporting
+        /// the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED,
+        /// and the service computes its summary and, when it has a rule, its verdict. Cases that
+        /// were never reported count as not run. The run record is written to the run's log stream
+        /// in the experiment's results log group. After the run ends, PutExperimentRunResults
+        /// calls for it fail with a ConflictException (RUN_TERMINAL).
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CompleteExperimentRun service method.</param>
+        /// <returns>The response from the CompleteExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CompleteExperimentRun">REST API Reference for CompleteExperimentRun Operation</seealso>
+        public virtual CompleteExperimentRunResponse CompleteExperimentRun(CompleteExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CompleteExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CompleteExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<CompleteExperimentRunResponse>(request, options);
+        }
+#else
+        internal virtual CompleteExperimentRunResponse CompleteExperimentRun(CompleteExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CompleteExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CompleteExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<CompleteExperimentRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Completes a run that is reported from the caller's code. Call this after reporting
+        /// the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED,
+        /// and the service computes its summary and, when it has a rule, its verdict. Cases that
+        /// were never reported count as not run. The run record is written to the run's log stream
+        /// in the experiment's results log group. After the run ends, PutExperimentRunResults
+        /// calls for it fail with a ConflictException (RUN_TERMINAL).
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CompleteExperimentRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CompleteExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CompleteExperimentRun">REST API Reference for CompleteExperimentRun Operation</seealso>
+        public virtual Task<CompleteExperimentRunResponse> CompleteExperimentRunAsync(CompleteExperimentRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CompleteExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CompleteExperimentRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CompleteExperimentRunResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates an AccessGrant that authorizes a principal to perform a set of actions on
         /// resources in a space. Optionally narrow the grant with scoped actions that limit it
         /// to specific resources and fields. Use ListAccessGrants and GetAccessGrant to retrieve
@@ -777,6 +953,98 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates an experiment. An experiment defines the target its runs are tested against
+        /// and the configuration for its type; each run specifies the dataset it tests and the
+        /// evaluators it is scored with. The name, description, and configuration can be changed
+        /// later, but the target and type cannot. Use GetExperiment to retrieve the experiment,
+        /// ListExperiments to enumerate experiments, UpdateExperiment to modify it, and DeleteExperiment
+        /// to remove it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateExperiment service method.</param>
+        /// <returns>The response from the CreateExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateExperiment">REST API Reference for CreateExperiment Operation</seealso>
+        public virtual CreateExperimentResponse CreateExperiment(CreateExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<CreateExperimentResponse>(request, options);
+        }
+#else
+        internal virtual CreateExperimentResponse CreateExperiment(CreateExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<CreateExperimentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an experiment. An experiment defines the target its runs are tested against
+        /// and the configuration for its type; each run specifies the dataset it tests and the
+        /// evaluators it is scored with. The name, description, and configuration can be changed
+        /// later, but the target and type cannot. Use GetExperiment to retrieve the experiment,
+        /// ListExperiments to enumerate experiments, UpdateExperiment to modify it, and DeleteExperiment
+        /// to remove it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateExperiment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateExperiment">REST API Reference for CreateExperiment Operation</seealso>
+        public virtual Task<CreateExperimentResponse> CreateExperimentAsync(CreateExperimentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateExperimentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateExperimentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates an integration with a third-party provider. Returns the integration identifier
         /// and its initial status; when the provider requires interactive consent, an authorization
         /// URL is returned for the user to complete setup.
@@ -859,6 +1127,92 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = CreateIntegrationResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateIntegrationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a lookup table from CSV content. A lookup table is a named set of rows that
+        /// telemetry queries can join against. Every column is stored as a string. Lookup table
+        /// names must be unique within the account and Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLookup service method.</param>
+        /// <returns>The response from the CreateLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateLookup">REST API Reference for CreateLookup Operation</seealso>
+        public virtual CreateLookupResponse CreateLookup(CreateLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLookupResponseUnmarshaller.Instance;
+
+            return Invoke<CreateLookupResponse>(request, options);
+        }
+#else
+        internal virtual CreateLookupResponse CreateLookup(CreateLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLookupResponseUnmarshaller.Instance;
+
+            return Invoke<CreateLookupResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a lookup table from CSV content. A lookup table is a named set of rows that
+        /// telemetry queries can join against. Every column is stored as a string. Lookup table
+        /// names must be unique within the account and Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLookup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateLookup">REST API Reference for CreateLookup Operation</seealso>
+        public virtual Task<CreateLookupResponse> CreateLookupAsync(CreateLookupRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLookupResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateLookupResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -955,6 +1309,96 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a service level objective (SLO) within a space. The SLO measures a service
+        /// against a reliability target over a time window.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateOmniSlo service method.</param>
+        /// <returns>The response from the CreateOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateOmniSlo">REST API Reference for CreateOmniSlo Operation</seealso>
+        public virtual CreateOmniSloResponse CreateOmniSlo(CreateOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<CreateOmniSloResponse>(request, options);
+        }
+#else
+        internal virtual CreateOmniSloResponse CreateOmniSlo(CreateOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<CreateOmniSloResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a service level objective (SLO) within a space. The SLO measures a service
+        /// against a reliability target over a time window.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateOmniSlo service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateOmniSlo">REST API Reference for CreateOmniSlo Operation</seealso>
+        public virtual Task<CreateOmniSloResponse> CreateOmniSloAsync(CreateOmniSloRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateOmniSloResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateOmniSloResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Generates a one-time code for deep-link authentication. Direct the user's browser
         /// to the returned deepLinkUrl before it expires. The code is exchanged for an authenticated,
         /// domain-scoped session and can be used only once.
@@ -1029,6 +1473,114 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = CreateOneTimeDeepLinkCodeResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateOneTimeDeepLinkCodeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates the IAM roles that an organization member account needs before a space can
+        /// be set up in it: the provisioning role, the space data access role, and the dataset
+        /// integration role. It also creates an AgentCore evaluation role when `agentCoreEvaluationRoleConfiguration`
+        /// is set. The provisioning role is reused when it already exists in the target account.
+        /// The other roles are created once per `clientToken`: retrying with the same token and
+        /// input returns the same roles. The caller must be the organization's management account
+        /// or a delegated administrator with an access grant on the organization domain. The
+        /// target account must be an active member of the same organization as the domain, and
+        /// must not be the management account. Fails with ServiceQuotaExceededException when
+        /// the target member account already has the maximum number of roles of a type the call
+        /// creates, or has reached an IAM quota.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateProvisioningRolesForOrganization service method.</param>
+        /// <returns>The response from the CreateProvisioningRolesForOrganization service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateProvisioningRolesForOrganization">REST API Reference for CreateProvisioningRolesForOrganization Operation</seealso>
+        public virtual CreateProvisioningRolesForOrganizationResponse CreateProvisioningRolesForOrganization(CreateProvisioningRolesForOrganizationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateProvisioningRolesForOrganizationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateProvisioningRolesForOrganizationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateProvisioningRolesForOrganizationResponse>(request, options);
+        }
+#else
+        internal virtual CreateProvisioningRolesForOrganizationResponse CreateProvisioningRolesForOrganization(CreateProvisioningRolesForOrganizationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateProvisioningRolesForOrganizationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateProvisioningRolesForOrganizationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateProvisioningRolesForOrganizationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates the IAM roles that an organization member account needs before a space can
+        /// be set up in it: the provisioning role, the space data access role, and the dataset
+        /// integration role. It also creates an AgentCore evaluation role when `agentCoreEvaluationRoleConfiguration`
+        /// is set. The provisioning role is reused when it already exists in the target account.
+        /// The other roles are created once per `clientToken`: retrying with the same token and
+        /// input returns the same roles. The caller must be the organization's management account
+        /// or a delegated administrator with an access grant on the organization domain. The
+        /// target account must be an active member of the same organization as the domain, and
+        /// must not be the management account. Fails with ServiceQuotaExceededException when
+        /// the target member account already has the maximum number of roles of a type the call
+        /// creates, or has reached an IAM quota.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateProvisioningRolesForOrganization service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateProvisioningRolesForOrganization service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateProvisioningRolesForOrganization">REST API Reference for CreateProvisioningRolesForOrganization Operation</seealso>
+        public virtual Task<CreateProvisioningRolesForOrganizationResponse> CreateProvisioningRolesForOrganizationAsync(CreateProvisioningRolesForOrganizationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateProvisioningRolesForOrganizationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateProvisioningRolesForOrganizationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateProvisioningRolesForOrganizationResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1665,6 +2217,192 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes an experiment and its runs. The runs' stored results and cases are also deleted;
+        /// records in the caller's log group are kept. Fails with a ConflictException while a
+        /// run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does
+        /// not exist or was already deleted succeeds. A large experiment can take more than one
+        /// call: while the delete is still in progress, the call fails with a ConflictException
+        /// (DELETE_IN_PROGRESS), and repeating the call continues it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteExperiment service method.</param>
+        /// <returns>The response from the DeleteExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperiment">REST API Reference for DeleteExperiment Operation</seealso>
+        public virtual DeleteExperimentResponse DeleteExperiment(DeleteExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteExperimentResponse>(request, options);
+        }
+#else
+        internal virtual DeleteExperimentResponse DeleteExperiment(DeleteExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteExperimentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an experiment and its runs. The runs' stored results and cases are also deleted;
+        /// records in the caller's log group are kept. Fails with a ConflictException while a
+        /// run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does
+        /// not exist or was already deleted succeeds. A large experiment can take more than one
+        /// call: while the delete is still in progress, the call fails with a ConflictException
+        /// (DELETE_IN_PROGRESS), and repeating the call continues it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteExperiment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperiment">REST API Reference for DeleteExperiment Operation</seealso>
+        public virtual Task<DeleteExperimentResponse> DeleteExperimentAsync(DeleteExperimentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteExperimentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteExperimentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a run that has ended. Also deletes the run's stored results and cases, and
+        /// the live control run of a target run. Records in the experiment's results log group,
+        /// in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be
+        /// reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting
+        /// a run that does not exist or was already deleted succeeds, but the experiment must
+        /// exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING;
+        /// stop or complete it first. Also fails with RUN_REFERENCED for a live control run while
+        /// its target run exists, and for the control of a RUNNING or STOPPING run. A run with
+        /// many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still
+        /// in progress, and repeating the call continues it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteExperimentRun service method.</param>
+        /// <returns>The response from the DeleteExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperimentRun">REST API Reference for DeleteExperimentRun Operation</seealso>
+        public virtual DeleteExperimentRunResponse DeleteExperimentRun(DeleteExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteExperimentRunResponse>(request, options);
+        }
+#else
+        internal virtual DeleteExperimentRunResponse DeleteExperimentRun(DeleteExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteExperimentRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a run that has ended. Also deletes the run's stored results and cases, and
+        /// the live control run of a target run. Records in the experiment's results log group,
+        /// in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be
+        /// reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting
+        /// a run that does not exist or was already deleted succeeds, but the experiment must
+        /// exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING;
+        /// stop or complete it first. Also fails with RUN_REFERENCED for a live control run while
+        /// its target run exists, and for the control of a RUNNING or STOPPING run. A run with
+        /// many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still
+        /// in progress, and repeating the call continues it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteExperimentRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperimentRun">REST API Reference for DeleteExperimentRun Operation</seealso>
+        public virtual Task<DeleteExperimentRunResponse> DeleteExperimentRunAsync(DeleteExperimentRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteExperimentRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteExperimentRunResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes an integration. Returns the resulting status.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegration service method.</param>
@@ -1729,6 +2467,82 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = DeleteIntegrationResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteIntegrationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes the specified lookup table. Queries that join against the lookup table fail
+        /// after it is deleted.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLookup service method.</param>
+        /// <returns>The response from the DeleteLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteLookup">REST API Reference for DeleteLookup Operation</seealso>
+        public virtual DeleteLookupResponse DeleteLookup(DeleteLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteLookupResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteLookupResponse>(request, options);
+        }
+#else
+        internal virtual DeleteLookupResponse DeleteLookup(DeleteLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteLookupResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteLookupResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes the specified lookup table. Queries that join against the lookup table fail
+        /// after it is deleted.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLookup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteLookup">REST API Reference for DeleteLookup Operation</seealso>
+        public virtual Task<DeleteLookupResponse> DeleteLookupAsync(DeleteLookupRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteLookupResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteLookupResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1805,6 +2619,94 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = DeleteOmniDashboardResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteOmniDashboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an SLO by its identifier and stops its evaluation. Idempotent: deleting an
+        /// SLO that has already been removed succeeds without error. An SLO that alerts reference
+        /// is refused with a ConflictException (conflictType RESOURCE_IN_USE) unless force is
+        /// true. The error does not name the alerts; ListAlerts with filterCriteria.sloIds lists
+        /// them. With force, the alerts are not changed: the SLO's metrics stop being published,
+        /// so they report their noData state (NODATA by default) until they are deleted or pointed
+        /// at another SLO.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteOmniSlo service method.</param>
+        /// <returns>The response from the DeleteOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteOmniSlo">REST API Reference for DeleteOmniSlo Operation</seealso>
+        public virtual DeleteOmniSloResponse DeleteOmniSlo(DeleteOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteOmniSloResponse>(request, options);
+        }
+#else
+        internal virtual DeleteOmniSloResponse DeleteOmniSlo(DeleteOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteOmniSloResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an SLO by its identifier and stops its evaluation. Idempotent: deleting an
+        /// SLO that has already been removed succeeds without error. An SLO that alerts reference
+        /// is refused with a ConflictException (conflictType RESOURCE_IN_USE) unless force is
+        /// true. The error does not name the alerts; ListAlerts with filterCriteria.sloIds lists
+        /// them. With force, the alerts are not changed: the SLO's metrics stop being published,
+        /// so they report their noData state (NODATA by default) until they are deleted or pointed
+        /// at another SLO.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteOmniSlo service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteOmniSlo">REST API Reference for DeleteOmniSlo Operation</seealso>
+        public virtual Task<DeleteOmniSloResponse> DeleteOmniSloAsync(DeleteOmniSloRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteOmniSloResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteOmniSloResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -2485,6 +3387,164 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves the details of an experiment by ID. The response includes the experiment's
+        /// target, type, configuration, run count, latest run, and baseline run. To read the
+        /// experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate
+        /// experiments.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetExperiment service method.</param>
+        /// <returns>The response from the GetExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperiment">REST API Reference for GetExperiment Operation</seealso>
+        public virtual GetExperimentResponse GetExperiment(GetExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<GetExperimentResponse>(request, options);
+        }
+#else
+        internal virtual GetExperimentResponse GetExperiment(GetExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<GetExperimentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the details of an experiment by ID. The response includes the experiment's
+        /// target, type, configuration, run count, latest run, and baseline run. To read the
+        /// experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate
+        /// experiments.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetExperiment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperiment">REST API Reference for GetExperiment Operation</seealso>
+        public virtual Task<GetExperimentResponse> GetExperimentAsync(GetExperimentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExperimentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetExperimentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the details of a run. The response includes the run's status, progress,
+        /// case summary, evaluator metrics and, when it has a rule, its verdict and the checks
+        /// behind it. For a hosted run, it also includes the batch evaluation's progress.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetExperimentRun service method.</param>
+        /// <returns>The response from the GetExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperimentRun">REST API Reference for GetExperimentRun Operation</seealso>
+        public virtual GetExperimentRunResponse GetExperimentRun(GetExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<GetExperimentRunResponse>(request, options);
+        }
+#else
+        internal virtual GetExperimentRunResponse GetExperimentRun(GetExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<GetExperimentRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the details of a run. The response includes the run's status, progress,
+        /// case summary, evaluator metrics and, when it has a rule, its verdict and the checks
+        /// behind it. For a hosted run, it also includes the batch evaluation's progress.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetExperimentRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperimentRun">REST API Reference for GetExperimentRun Operation</seealso>
+        public virtual Task<GetExperimentRunResponse> GetExperimentRunAsync(GetExperimentRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExperimentRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetExperimentRunResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns the details of a single integration, identified by its identifier, Amazon
         /// Resource Name, or name.
         /// </summary>
@@ -2561,8 +3621,10 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Retrieves the intelligence configuration for the calling account. Account is identified
-        /// via FAS (caller identity). Returns the default configuration if none exists yet.
+        /// Retrieves the intelligence configuration for the calling account in the current Region.
+        /// The account is the account of the caller's credentials; the request does not name
+        /// it. If the account has no configuration yet, the response is the default configuration,
+        /// with intelligenceEnabled set to false.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetIntelligenceConfiguration service method.</param>
         /// <returns>The response from the GetIntelligenceConfiguration service method, as returned by CloudWatchOmni.</returns>
@@ -2599,8 +3661,10 @@ namespace Amazon.CloudWatchOmni
 #endif
 
         /// <summary>
-        /// Retrieves the intelligence configuration for the calling account. Account is identified
-        /// via FAS (caller identity). Returns the default configuration if none exists yet.
+        /// Retrieves the intelligence configuration for the calling account in the current Region.
+        /// The account is the account of the caller's credentials; the request does not name
+        /// it. If the account has no configuration yet, the response is the default configuration,
+        /// with intelligenceEnabled set to false.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetIntelligenceConfiguration service method.</param>
         /// <param name="cancellationToken">
@@ -2627,6 +3691,154 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = GetIntelligenceConfigurationResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetIntelligenceConfigurationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the metadata of the specified lookup table.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLookup service method.</param>
+        /// <returns>The response from the GetLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookup">REST API Reference for GetLookup Operation</seealso>
+        public virtual GetLookupResponse GetLookup(GetLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLookupResponseUnmarshaller.Instance;
+
+            return Invoke<GetLookupResponse>(request, options);
+        }
+#else
+        internal virtual GetLookupResponse GetLookup(GetLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLookupResponseUnmarshaller.Instance;
+
+            return Invoke<GetLookupResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the metadata of the specified lookup table.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLookup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookup">REST API Reference for GetLookup Operation</seealso>
+        public virtual Task<GetLookupResponse> GetLookupAsync(GetLookupRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLookupResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetLookupResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the content of the specified lookup table as CSV.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLookupData service method.</param>
+        /// <returns>The response from the GetLookupData service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookupData">REST API Reference for GetLookupData Operation</seealso>
+        public virtual GetLookupDataResponse GetLookupData(GetLookupDataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLookupDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLookupDataResponseUnmarshaller.Instance;
+
+            return Invoke<GetLookupDataResponse>(request, options);
+        }
+#else
+        internal virtual GetLookupDataResponse GetLookupData(GetLookupDataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLookupDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLookupDataResponseUnmarshaller.Instance;
+
+            return Invoke<GetLookupDataResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the content of the specified lookup table as CSV.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLookupData service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLookupData service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookupData">REST API Reference for GetLookupData Operation</seealso>
+        public virtual Task<GetLookupDataResponse> GetLookupDataAsync(GetLookupDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLookupDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLookupDataResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetLookupDataResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -2701,6 +3913,86 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = GetOmniDashboardResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetOmniDashboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a single service level objective (SLO) by its identifier, including its
+        /// definition and its current state. The state reports the measurement taken when the
+        /// state last changed, not a live figure. Use ListOmniSlos to enumerate the SLOs in a
+        /// space.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetOmniSlo service method.</param>
+        /// <returns>The response from the GetOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetOmniSlo">REST API Reference for GetOmniSlo Operation</seealso>
+        public virtual GetOmniSloResponse GetOmniSlo(GetOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<GetOmniSloResponse>(request, options);
+        }
+#else
+        internal virtual GetOmniSloResponse GetOmniSlo(GetOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<GetOmniSloResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves a single service level objective (SLO) by its identifier, including its
+        /// definition and its current state. The state reports the measurement taken when the
+        /// state last changed, not a live figure. Use ListOmniSlos to enumerate the SLOs in a
+        /// space.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetOmniSlo service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetOmniSlo">REST API Reference for GetOmniSlo Operation</seealso>
+        public virtual Task<GetOmniSloResponse> GetOmniSloAsync(GetOmniSloRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetOmniSloResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetOmniSloResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3321,6 +4613,76 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+        /// Omni and is subject to change. Retrieves the anomalies matching the given filters.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAnomalies service method.</param>
+        /// <returns>The response from the ListAnomalies service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListAnomalies">REST API Reference for ListAnomalies Operation</seealso>
+        public virtual ListAnomaliesResponse ListAnomalies(ListAnomaliesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnomaliesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnomaliesResponseUnmarshaller.Instance;
+
+            return Invoke<ListAnomaliesResponse>(request, options);
+        }
+#else
+        internal virtual ListAnomaliesResponse ListAnomalies(ListAnomaliesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnomaliesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnomaliesResponseUnmarshaller.Instance;
+
+            return Invoke<ListAnomaliesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+        /// Omni and is subject to change. Retrieves the anomalies matching the given filters.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAnomalies service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAnomalies service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListAnomalies">REST API Reference for ListAnomalies Operation</seealso>
+        public virtual Task<ListAnomaliesResponse> ListAnomaliesAsync(ListAnomaliesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListAnomaliesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListAnomaliesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListAnomaliesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns organization-level domain access grants, with optional filtering by domain,
         /// principal, or permission. A grant is returned only when it matches every filter supplied.
         /// With no filters, returns the grants for the caller's organization.
@@ -3469,6 +4831,158 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the runs of an experiment. Returns a summary for each run, newest first. Use
+        /// GetExperimentRun to retrieve a single run's full details.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListExperimentRuns service method.</param>
+        /// <returns>The response from the ListExperimentRuns service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperimentRuns">REST API Reference for ListExperimentRuns Operation</seealso>
+        public virtual ListExperimentRunsResponse ListExperimentRuns(ListExperimentRunsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListExperimentRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListExperimentRunsResponseUnmarshaller.Instance;
+
+            return Invoke<ListExperimentRunsResponse>(request, options);
+        }
+#else
+        internal virtual ListExperimentRunsResponse ListExperimentRuns(ListExperimentRunsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListExperimentRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListExperimentRunsResponseUnmarshaller.Instance;
+
+            return Invoke<ListExperimentRunsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the runs of an experiment. Returns a summary for each run, newest first. Use
+        /// GetExperimentRun to retrieve a single run's full details.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListExperimentRuns service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListExperimentRuns service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperimentRuns">REST API Reference for ListExperimentRuns Operation</seealso>
+        public virtual Task<ListExperimentRunsResponse> ListExperimentRunsAsync(ListExperimentRunsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListExperimentRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListExperimentRunsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListExperimentRunsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the experiments in the caller's account. Returns a summary for each experiment,
+        /// newest first. Results can be filtered by experiment type, target service name, and
+        /// creation time. An experiment is returned only when it matches every specified filter.
+        /// Use GetExperiment to retrieve a single experiment's full detail. To find experiments
+        /// by tag, use the Resource Groups Tagging API.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListExperiments service method.</param>
+        /// <returns>The response from the ListExperiments service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperiments">REST API Reference for ListExperiments Operation</seealso>
+        public virtual ListExperimentsResponse ListExperiments(ListExperimentsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListExperimentsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListExperimentsResponseUnmarshaller.Instance;
+
+            return Invoke<ListExperimentsResponse>(request, options);
+        }
+#else
+        internal virtual ListExperimentsResponse ListExperiments(ListExperimentsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListExperimentsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListExperimentsResponseUnmarshaller.Instance;
+
+            return Invoke<ListExperimentsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the experiments in the caller's account. Returns a summary for each experiment,
+        /// newest first. Results can be filtered by experiment type, target service name, and
+        /// creation time. An experiment is returned only when it matches every specified filter.
+        /// Use GetExperiment to retrieve a single experiment's full detail. To find experiments
+        /// by tag, use the Resource Groups Tagging API.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListExperiments service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListExperiments service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperiments">REST API Reference for ListExperiments Operation</seealso>
+        public virtual Task<ListExperimentsResponse> ListExperimentsAsync(ListExperimentsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListExperimentsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListExperimentsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListExperimentsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the integrations in the account, optionally filtered by type, status, or name.
         /// Results are paginated.
         /// </summary>
@@ -3535,6 +5049,140 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = ListIntegrationsResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListIntegrationsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the lookup tables in the caller's account and Region. Returns a summary for
+        /// each table. Content is not included.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListLookups service method.</param>
+        /// <returns>The response from the ListLookups service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListLookups">REST API Reference for ListLookups Operation</seealso>
+        public virtual ListLookupsResponse ListLookups(ListLookupsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListLookupsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListLookupsResponseUnmarshaller.Instance;
+
+            return Invoke<ListLookupsResponse>(request, options);
+        }
+#else
+        internal virtual ListLookupsResponse ListLookups(ListLookupsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListLookupsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListLookupsResponseUnmarshaller.Instance;
+
+            return Invoke<ListLookupsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the lookup tables in the caller's account and Region. Returns a summary for
+        /// each table. Content is not included.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListLookups service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListLookups service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListLookups">REST API Reference for ListLookups Operation</seealso>
+        public virtual Task<ListLookupsResponse> ListLookupsAsync(ListLookupsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListLookupsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListLookupsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListLookupsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+        /// Omni and is subject to change. Lists observations matching the given filters.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListObservations service method.</param>
+        /// <returns>The response from the ListObservations service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListObservations">REST API Reference for ListObservations Operation</seealso>
+        public virtual ListObservationsResponse ListObservations(ListObservationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListObservationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListObservationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListObservationsResponse>(request, options);
+        }
+#else
+        internal virtual ListObservationsResponse ListObservations(ListObservationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListObservationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListObservationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListObservationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// This operation is part of Observations, which is in preview release for Amazon CloudWatch
+        /// Omni and is subject to change. Lists observations matching the given filters.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListObservations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListObservations service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListObservations">REST API Reference for ListObservations Operation</seealso>
+        public virtual Task<ListObservationsResponse> ListObservationsAsync(ListObservationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListObservationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListObservationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListObservationsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3609,6 +5257,82 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = ListOmniDashboardsResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListOmniDashboardsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the SLOs in a space, with their current state, optionally filtered and sorted,
+        /// with pagination. Each item reports the measurement taken when its state last changed.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListOmniSlos service method.</param>
+        /// <returns>The response from the ListOmniSlos service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListOmniSlos">REST API Reference for ListOmniSlos Operation</seealso>
+        public virtual ListOmniSlosResponse ListOmniSlos(ListOmniSlosRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListOmniSlosRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListOmniSlosResponseUnmarshaller.Instance;
+
+            return Invoke<ListOmniSlosResponse>(request, options);
+        }
+#else
+        internal virtual ListOmniSlosResponse ListOmniSlos(ListOmniSlosRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListOmniSlosRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListOmniSlosResponseUnmarshaller.Instance;
+
+            return Invoke<ListOmniSlosResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the SLOs in a space, with their current state, optionally filtered and sorted,
+        /// with pagination. Each item reports the measurement taken when its state last changed.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListOmniSlos service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListOmniSlos service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListOmniSlos">REST API Reference for ListOmniSlos Operation</seealso>
+        public virtual Task<ListOmniSlosResponse> ListOmniSlosAsync(ListOmniSlosRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListOmniSlosRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListOmniSlosResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListOmniSlosResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3965,13 +5689,145 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates or updates the intelligence configuration for the calling account. Account
-        /// is identified via FAS (caller identity).
+        /// Reports a batch of scored cases for a run. Applies to runs reported from the caller's
+        /// code (REPORTED runs). Each call reports up to 25 cases. The first call with a new
+        /// runId creates the run and must include the run block. Repeat the call to report more
+        /// cases, then call CompleteExperimentRun to end the run. Fails with a ConflictException
+        /// (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId of a deleted
+        /// run. The batch is atomic: an invalid item fails the whole request with a ValidationException
+        /// that names the item and field (for example, results[3].caseId), and nothing is written.
+        /// A request is at most 1 MB, and each results item at most 256 KB as canonical JSON.
+        /// A larger item fails with a ValidationException, and a larger request is rejected before
+        /// it reaches the API.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutExperimentRunResults service method.</param>
+        /// <returns>The response from the PutExperimentRunResults service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/PutExperimentRunResults">REST API Reference for PutExperimentRunResults Operation</seealso>
+        public virtual PutExperimentRunResultsResponse PutExperimentRunResults(PutExperimentRunResultsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutExperimentRunResultsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutExperimentRunResultsResponseUnmarshaller.Instance;
+
+            return Invoke<PutExperimentRunResultsResponse>(request, options);
+        }
+#else
+        internal virtual PutExperimentRunResultsResponse PutExperimentRunResults(PutExperimentRunResultsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutExperimentRunResultsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutExperimentRunResultsResponseUnmarshaller.Instance;
+
+            return Invoke<PutExperimentRunResultsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Reports a batch of scored cases for a run. Applies to runs reported from the caller's
+        /// code (REPORTED runs). Each call reports up to 25 cases. The first call with a new
+        /// runId creates the run and must include the run block. Repeat the call to report more
+        /// cases, then call CompleteExperimentRun to end the run. Fails with a ConflictException
+        /// (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId of a deleted
+        /// run. The batch is atomic: an invalid item fails the whole request with a ValidationException
+        /// that names the item and field (for example, results[3].caseId), and nothing is written.
+        /// A request is at most 1 MB, and each results item at most 256 KB as canonical JSON.
+        /// A larger item fails with a ValidationException, and a larger request is rejected before
+        /// it reaches the API.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutExperimentRunResults service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutExperimentRunResults service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/PutExperimentRunResults">REST API Reference for PutExperimentRunResults Operation</seealso>
+        public virtual Task<PutExperimentRunResultsResponse> PutExperimentRunResultsAsync(PutExperimentRunResultsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutExperimentRunResultsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutExperimentRunResultsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutExperimentRunResultsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates or updates the intelligence configuration for the calling account in the current
+        /// Region. The account is the account of the caller's credentials; the request does not
+        /// name it. Set intelligenceEnabled to true to enable Observations, or to false to disable
+        /// it. A request that sets no setting fails with ValidationException. Each setting that
+        /// the request sends replaces the stored value, and each setting that it omits stays
+        /// unchanged. An automatic-investigation entry for the stored integration sent without
+        /// minimumSeverity keeps the stored minimumSeverity. The service does not check whether
+        /// the configuration changed after the caller last read it. The request carries no version,
+        /// so a request based on an earlier GetIntelligenceConfiguration response replaces any
+        /// change saved after that read, and no error is returned. One exception is a notification
+        /// target sent with a targetId that is no longer stored, for example because another
+        /// save removed it, which fails with ValidationException. ConflictException means only
+        /// that another update was saved while this request was being processed, after the service
+        /// read the configuration for this request and before it saved the result. The service
+        /// checks for such a change to the notification targets when the request carries notificationTargets,
+        /// to the automatic-investigation entries when it carries autoInvestigations, and to
+        /// the KMS key when it sets a new key or removes the key. A request that adds a notification
+        /// target or changes its filter also fails with ConflictException if Observations is
+        /// turned off while the request is being processed. Other updates saved while the request
+        /// is being processed can also cause ConflictException. When the request fails with ConflictException,
+        /// nothing is saved. To lower the chance of replacing another caller's change, call GetIntelligenceConfiguration
+        /// right before saving, and omit each setting that you do not mean to change. The service
+        /// does not use clientToken to recognize a retry, so a retried request is processed again
+        /// like a new one (see clientToken).
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutIntelligenceConfiguration service method.</param>
         /// <returns>The response from the PutIntelligenceConfiguration service method, as returned by CloudWatchOmni.</returns>
         /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
         /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
         /// </exception>
         /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
         /// An unexpected error occurred while processing the request.
@@ -4003,8 +5859,30 @@ namespace Amazon.CloudWatchOmni
 #endif
 
         /// <summary>
-        /// Creates or updates the intelligence configuration for the calling account. Account
-        /// is identified via FAS (caller identity).
+        /// Creates or updates the intelligence configuration for the calling account in the current
+        /// Region. The account is the account of the caller's credentials; the request does not
+        /// name it. Set intelligenceEnabled to true to enable Observations, or to false to disable
+        /// it. A request that sets no setting fails with ValidationException. Each setting that
+        /// the request sends replaces the stored value, and each setting that it omits stays
+        /// unchanged. An automatic-investigation entry for the stored integration sent without
+        /// minimumSeverity keeps the stored minimumSeverity. The service does not check whether
+        /// the configuration changed after the caller last read it. The request carries no version,
+        /// so a request based on an earlier GetIntelligenceConfiguration response replaces any
+        /// change saved after that read, and no error is returned. One exception is a notification
+        /// target sent with a targetId that is no longer stored, for example because another
+        /// save removed it, which fails with ValidationException. ConflictException means only
+        /// that another update was saved while this request was being processed, after the service
+        /// read the configuration for this request and before it saved the result. The service
+        /// checks for such a change to the notification targets when the request carries notificationTargets,
+        /// to the automatic-investigation entries when it carries autoInvestigations, and to
+        /// the KMS key when it sets a new key or removes the key. A request that adds a notification
+        /// target or changes its filter also fails with ConflictException if Observations is
+        /// turned off while the request is being processed. Other updates saved while the request
+        /// is being processed can also cause ConflictException. When the request fails with ConflictException,
+        /// nothing is saved. To lower the chance of replacing another caller's change, call GetIntelligenceConfiguration
+        /// right before saving, and omit each setting that you do not mean to change. The service
+        /// does not use clientToken to recognize a retry, so a retried request is processed again
+        /// like a new one (see clientToken).
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutIntelligenceConfiguration service method.</param>
         /// <param name="cancellationToken">
@@ -4013,6 +5891,10 @@ namespace Amazon.CloudWatchOmni
         /// <returns>The response from the PutIntelligenceConfiguration service method, as returned by CloudWatchOmni.</returns>
         /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
         /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
         /// </exception>
         /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
         /// An unexpected error occurred while processing the request.
@@ -4109,6 +5991,104 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = SearchPrincipalsResponseUnmarshaller.Instance;
 
             return InvokeAsync<SearchPrincipalsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a hosted run of an experiment. The service runs the dataset's cases against
+        /// the given version of the experiment's target with an Amazon Bedrock AgentCore batch
+        /// evaluation and scores them with the given evaluators. The run starts as RUNNING and
+        /// ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use GetExperimentRun
+        /// to check the run's progress. When the run has a rule, it gets a verdict when it ends.
+        /// A target control starts a second, live control run alongside this one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartExperimentRun service method.</param>
+        /// <returns>The response from the StartExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StartExperimentRun">REST API Reference for StartExperimentRun Operation</seealso>
+        public virtual StartExperimentRunResponse StartExperimentRun(StartExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<StartExperimentRunResponse>(request, options);
+        }
+#else
+        internal virtual StartExperimentRunResponse StartExperimentRun(StartExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<StartExperimentRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Starts a hosted run of an experiment. The service runs the dataset's cases against
+        /// the given version of the experiment's target with an Amazon Bedrock AgentCore batch
+        /// evaluation and scores them with the given evaluators. The run starts as RUNNING and
+        /// ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use GetExperimentRun
+        /// to check the run's progress. When the run has a rule, it gets a verdict when it ends.
+        /// A target control starts a second, live control run alongside this one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartExperimentRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ServiceQuotaExceededException">
+        /// A service quota was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StartExperimentRun">REST API Reference for StartExperimentRun Operation</seealso>
+        public virtual Task<StartExperimentRunResponse> StartExperimentRunAsync(StartExperimentRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartExperimentRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StartExperimentRunResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4265,6 +6245,96 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Stops a run. Applies to runs reported from the caller's code and to hosted runs. The
+        /// run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until
+        /// its batch evaluation has stopped. Stopping a run that is STOPPING or has ended returns
+        /// its current state. Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun
+        /// call is finishing the run; retry CompleteExperimentRun instead.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopExperimentRun service method.</param>
+        /// <returns>The response from the StopExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StopExperimentRun">REST API Reference for StopExperimentRun Operation</seealso>
+        public virtual StopExperimentRunResponse StopExperimentRun(StopExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<StopExperimentRunResponse>(request, options);
+        }
+#else
+        internal virtual StopExperimentRunResponse StopExperimentRun(StopExperimentRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopExperimentRunResponseUnmarshaller.Instance;
+
+            return Invoke<StopExperimentRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Stops a run. Applies to runs reported from the caller's code and to hosted runs. The
+        /// run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until
+        /// its batch evaluation has stopped. Stopping a run that is STOPPING or has ended returns
+        /// its current state. Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun
+        /// call is finishing the run; retry CompleteExperimentRun instead.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopExperimentRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StopExperimentRun service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StopExperimentRun">REST API Reference for StopExperimentRun Operation</seealso>
+        public virtual Task<StopExperimentRunResponse> StopExperimentRunAsync(StopExperimentRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopExperimentRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopExperimentRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StopExperimentRunResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Stops a running telemetry query.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StopTelemetryQuery service method.</param>
@@ -4405,6 +6475,82 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = StopTelemetryQuerySessionResponseUnmarshaller.Instance;
 
             return InvokeAsync<StopTelemetryQuerySessionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// This operation is in preview release for Amazon CloudWatch Omni and is subject to
+        /// change. Sends feedback about the CloudWatch Omni observability experience. Describe
+        /// what was helpful, wrong, or missing in the `text` member. The feedback is recorded
+        /// against the calling account, which is taken from the caller's identity rather than
+        /// from the request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SubmitFeedback service method.</param>
+        /// <returns>The response from the SubmitFeedback service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/SubmitFeedback">REST API Reference for SubmitFeedback Operation</seealso>
+        public virtual SubmitFeedbackResponse SubmitFeedback(SubmitFeedbackRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SubmitFeedbackRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SubmitFeedbackResponseUnmarshaller.Instance;
+
+            return Invoke<SubmitFeedbackResponse>(request, options);
+        }
+#else
+        internal virtual SubmitFeedbackResponse SubmitFeedback(SubmitFeedbackRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SubmitFeedbackRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SubmitFeedbackResponseUnmarshaller.Instance;
+
+            return Invoke<SubmitFeedbackResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// This operation is in preview release for Amazon CloudWatch Omni and is subject to
+        /// change. Sends feedback about the CloudWatch Omni observability experience. Describe
+        /// what was helpful, wrong, or missing in the `text` member. The feedback is recorded
+        /// against the calling account, which is taken from the caller's identity rather than
+        /// from the request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SubmitFeedback service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SubmitFeedback service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/SubmitFeedback">REST API Reference for SubmitFeedback Operation</seealso>
+        public virtual Task<SubmitFeedbackResponse> SubmitFeedbackAsync(SubmitFeedbackRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SubmitFeedbackRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SubmitFeedbackResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SubmitFeedbackResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4761,6 +6907,96 @@ namespace Amazon.CloudWatchOmni
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Updates an experiment. Only the provided fields are changed; omitted fields are left
+        /// unchanged. A request must set at least one of name, description, experimentConfig,
+        /// or baselineRunId, and the target and type cannot be changed. Fails with a ConflictException
+        /// if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to the
+        /// name, description, or baseline run are always allowed.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateExperiment service method.</param>
+        /// <returns>The response from the UpdateExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateExperiment">REST API Reference for UpdateExperiment Operation</seealso>
+        public virtual UpdateExperimentResponse UpdateExperiment(UpdateExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateExperimentResponse>(request, options);
+        }
+#else
+        internal virtual UpdateExperimentResponse UpdateExperiment(UpdateExperimentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateExperimentResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateExperimentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates an experiment. Only the provided fields are changed; omitted fields are left
+        /// unchanged. A request must set at least one of name, description, experimentConfig,
+        /// or baselineRunId, and the target and type cannot be changed. Fails with a ConflictException
+        /// if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to the
+        /// name, description, or baseline run are always allowed.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateExperiment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateExperiment service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateExperiment">REST API Reference for UpdateExperiment Operation</seealso>
+        public virtual Task<UpdateExperimentResponse> UpdateExperimentAsync(UpdateExperimentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateExperimentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateExperimentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateExperimentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Updates an existing integration, identified by its id, ARN, or name. Only the fields
         /// you provide are changed.
         /// </summary>
@@ -4833,6 +7069,90 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = UpdateIntegrationResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateIntegrationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Replaces a lookup table's content, its description, or both. Only the fields you provide
+        /// are changed. Replacing the content replaces every row: there is no partial row update.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateLookup service method.</param>
+        /// <returns>The response from the UpdateLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateLookup">REST API Reference for UpdateLookup Operation</seealso>
+        public virtual UpdateLookupResponse UpdateLookup(UpdateLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateLookupResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateLookupResponse>(request, options);
+        }
+#else
+        internal virtual UpdateLookupResponse UpdateLookup(UpdateLookupRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateLookupResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateLookupResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Replaces a lookup table's content, its description, or both. Only the fields you provide
+        /// are changed. Replacing the content replaces every row: there is no partial row update.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateLookup service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateLookup service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateLookup">REST API Reference for UpdateLookup Operation</seealso>
+        public virtual Task<UpdateLookupResponse> UpdateLookupAsync(UpdateLookupRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateLookupRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateLookupResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateLookupResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4923,6 +7243,92 @@ namespace Amazon.CloudWatchOmni
             options.ResponseUnmarshaller = UpdateOmniDashboardResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateOmniDashboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates an existing SLO. Omitted members are left unchanged, and a member that is
+        /// present replaces that block whole, so read the SLO, change it, and write it back.
+        /// Changing the SLI starts a new revision, which restarts the window totals.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateOmniSlo service method.</param>
+        /// <returns>The response from the UpdateOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateOmniSlo">REST API Reference for UpdateOmniSlo Operation</seealso>
+        public virtual UpdateOmniSloResponse UpdateOmniSlo(UpdateOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateOmniSloResponse>(request, options);
+        }
+#else
+        internal virtual UpdateOmniSloResponse UpdateOmniSlo(UpdateOmniSloRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateOmniSloResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateOmniSloResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates an existing SLO. Omitted members are left unchanged, and a member that is
+        /// present replaces that block whole, so read the SLO, change it, and write it back.
+        /// Changing the SLI starts a new revision, which restarts the window totals.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateOmniSlo service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateOmniSlo service method, as returned by CloudWatchOmni.</returns>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.AccessDeniedException">
+        /// The caller is not authorized to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ConflictException">
+        /// The operation could not be completed because of a conflict with the current state
+        /// of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.InternalServerException">
+        /// An unexpected error occurred while processing the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ResourceNotFoundException">
+        /// The specified resource does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ThrottlingException">
+        /// The request was throttled due to exceeding the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchOmni.Model.ValidationException">
+        /// A parameter is specified incorrectly.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateOmniSlo">REST API Reference for UpdateOmniSlo Operation</seealso>
+        public virtual Task<UpdateOmniSloResponse> UpdateOmniSloAsync(UpdateOmniSloRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateOmniSloRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateOmniSloResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateOmniSloResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

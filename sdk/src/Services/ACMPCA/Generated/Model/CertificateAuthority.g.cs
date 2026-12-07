@@ -141,6 +141,20 @@ namespace Amazon.ACMPCA.Model
         internal bool IsSetLastStateChangeAt() => this.LastStateChangeAt.HasValue;
 
         /// <summary>
+        /// Gets and sets the property MultiRegionConfiguration. 
+        /// <para>
+        /// The multi-Region configuration of the private CA. This field is present only when
+        /// the private CA is the primary or a replica of a multi-Region CA.
+        /// </para>
+        /// </summary>
+        public MultiRegionConfiguration MultiRegionConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiRegionConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiRegionConfiguration() => this.MultiRegionConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property NotAfter. 
         /// <para>
         /// Date and time after which your private CA certificate is not valid.
@@ -223,6 +237,19 @@ namespace Amazon.ACMPCA.Model
         internal bool IsSetSerial() => this.Serial != null;
 
         /// <summary>
+        /// Gets and sets the property ServiceAffiliation. 
+        /// <para>
+        /// Service-affiliation details for the CA. Present only when the CA is service-affiliated.
+        /// </para>
+        /// </summary>
+        public ServiceAffiliation ServiceAffiliation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ServiceAffiliation property is set.
+        /// </summary>
+        internal bool IsSetServiceAffiliation() => this.ServiceAffiliation != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// Status of your private CA.
@@ -252,9 +279,14 @@ namespace Amazon.ACMPCA.Model
         /// Gets and sets the property UsageMode. 
         /// <para>
         /// Specifies whether the CA issues general-purpose certificates that typically require
-        /// a revocation mechanism, or short-lived certificates that may optionally omit revocation
-        /// because they expire quickly. Short-lived certificate validity is limited to seven
-        /// days.
+        /// a revocation mechanism, short-lived certificates that might omit revocation because
+        /// they expire quickly, or certificates that only an affiliated Amazon Web Services service
+        /// can issue. Short-lived certificate validity is limited to seven days. For <c>SERVICE_AFFILIATED</c>,
+        /// you must also specify <c>ServiceAffiliation</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can't change the usage mode after you create the CA.
         /// </para>
         ///  
         /// <para>

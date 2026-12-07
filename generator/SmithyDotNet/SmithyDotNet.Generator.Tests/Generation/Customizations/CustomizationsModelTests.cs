@@ -56,7 +56,7 @@ public class CustomizationsModelTests
     [InlineData("""[{ "operation": "remove", "targetType": "T", "newType": "N" }]""", "overrides[0] needs")]
     [InlineData("""[{ "operation": "addbefore", "targetType": "T", "newType": "N" }]""", "overrides[0] needs")]
     [InlineData("""[{ "operation": "addBefore", "targetType": "", "newType": "N" }]""", "overrides[0] needs")]
-    [InlineData("""[{ "operation": "addBefore", "targetType": "T", "newType": null }]""", "overrides[0] needs")]
+    [InlineData("""[{ "operation": "addBefore", "targetType": "T", "newType": null }]""", "newType")]
     [InlineData("""[null]""", "overrides[0] needs")]
     [InlineData("""null""", "needs an 'overrides' list")]
     [InlineData("""[{ "operation": "addBefore", "targetType": "T" }]""", "newType")]
@@ -94,6 +94,7 @@ public class CustomizationsModelTests
                     "retryPolicyRequestList": true,
                     "customPropertyValueRules": true,
                     "endpointResolverPartial": true,
+                    "partialEnumsAndPaginators": true,
                     "endpointResolvedLabel": "Bucket",
                     "keepGreedyLabelLeadingSlash": true
                 }
@@ -108,6 +109,7 @@ public class CustomizationsModelTests
         Assert.True(model.Service?.RetryPolicyRequestList);
         Assert.True(model.Service?.CustomPropertyValueRules);
         Assert.True(model.Service?.EndpointResolverPartial);
+        Assert.True(model.Service?.PartialEnumsAndPaginators);
         Assert.Equal("Bucket", model.Service?.EndpointResolvedLabel);
         Assert.True(model.Service?.KeepGreedyLabelLeadingSlash);
     }
@@ -123,7 +125,7 @@ public class CustomizationsModelTests
             .Where(part => part != missing)
             .Select(part => $""" "{part}": "X" """);
         var ex = Assert.Throws<GeneratorException>(() => LoadFiles($$"""{ "service": { "customErrorHandling": { {{string.Join(", ", parts)}} } } }"""));
-        Assert.Contains($"missing required properties, including the following: {missing}", ex.Message);
+        Assert.Contains($"missing required properties including: '{missing}'", ex.Message);
     }
 
     [Fact]
@@ -159,6 +161,7 @@ public class CustomizationsModelTests
                 "InvokeAsync": { "exclude": true },
                 "CreateBucket": { "name": "PutBucket" },
                 "SelectObjectContent": { "clientMethodOnly": true },
+                "ListParts": { "excludePaginators": true },
                 "DescribeDomain": { "useWrappingResult": true, "wrappedResultShape": "DomainDetail", "wrappedResultMember": "DomainDetail" }
               }
             }
@@ -168,8 +171,19 @@ public class CustomizationsModelTests
         Assert.True(model.OperationModifiers["InvokeAsync"].Exclude);
         Assert.Equal("PutBucket", model.OperationName("CreateBucket"));
         Assert.True(model.IsClientMethodOnly("SelectObjectContent"));
+        Assert.True(model.OperationModifiers["ListParts"].ExcludePaginators);
         var wrap = model.OperationModifiers["DescribeDomain"];
         Assert.Equal((true, "DomainDetail", "DomainDetail"), (wrap.UseWrappingResult, wrap.WrappedResultShape, wrap.WrappedResultMember));
+    }
+
+    [Fact]
+    public void ExcludesPaginators_FindsARenamedOperationByEitherName()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.OperationModifiers["ListObjectVersions"] = new OperationModifier { Name = "ListVersions", ExcludePaginators = true };
+
+        Assert.True(customizations.ExcludesPaginators("ListVersions"));
+        Assert.True(customizations.ExcludesPaginators("ListObjectVersions"));
     }
 
     [Fact]
@@ -235,6 +249,73 @@ public class CustomizationsModelTests
         Assert.True(model.IsExcludedMember("S3ObjectVersion", "Key"));
     }
 
+    // The lists hold emitted names; the lookups take the modeled one.
+    [Fact]
+    public void Load_RestXmlMarshallingHooks()
+    {
+        var model = LoadFiles(
+            """
+            {
+              "shapeModifiers": {
+                "PutObjectRequest": {
+                  "modify": [
+                    { "Tagging": { "emitPropertyName": "TagSet" } },
+                    { "ContentType": { "skipXmlIsSet": true } },
+                    { "Range": { "injectMarshallCode": ["RangeMarshall(request, publicRequest);"] } },
+                    { "ETag": { "injectUnmarshallCode": ["ETagUnmarshall(context, unmarshalledObject);"], "injectPrivateMemberAssignment": ["private string _eTag = string.Empty;"] } }
+                  ],
+                  "injectMarshallCodeInPayload": ["Sort(publicRequest);"],
+                  "injectUnmarshallResultCode": ["Prepare(unmarshalledObject);"],
+                  "skipXmlTestExpression": ["Configuration"],
+                  "excludeFromMarshalling": ["TagSet"],
+                  "excludeFromUnmarshalling": ["Expiration"]
+                }
+              }
+            }
+            """);
+
+        Assert.True(model.IsExcludedFromMarshalling("PutObjectRequest", "Tagging"));
+        Assert.True(model.IsExcludedFromUnmarshalling("PutObjectRequest", "Expiration"));
+        Assert.True(model.SkipsXmlIsSet("PutObjectRequest", "ContentType"));
+        Assert.Equal(["RangeMarshall(request, publicRequest);"], model.InjectedMarshallCode("PutObjectRequest", "Range"));
+        Assert.Equal(["Sort(publicRequest);"], model.ShapeModifiers["PutObjectRequest"].InjectMarshallCodeInPayload);
+        Assert.Equal(["ETagUnmarshall(context, unmarshalledObject);"], model.InjectedUnmarshallCode("PutObjectRequest", "ETag"));
+        Assert.Equal(["private string _eTag = string.Empty;"], model.CustomFieldDeclaration("PutObjectRequest", "ETag"));
+        Assert.Equal(["Prepare(unmarshalledObject);"], model.InjectedUnmarshallResultCode("PutObjectRequest"));
+        Assert.True(model.SkipsXmlTestExpression("PutObjectRequest", "Configuration"));
+    }
+
+    // Keyed by the modeled name, unlike C2J, which reads these by a renamed member's new name.
+    [Fact]
+    public void Load_AccessorAndDocumentationHooks()
+    {
+        var model = LoadFiles(
+            """
+            {
+              "shapeModifiers": {
+                "Grantee": {
+                  "modify": [
+                    { "ID": { "emitPropertyName": "CanonicalUser", "injectIsSet": ["return this._canonicalUser != null;"] } },
+                    { "Type": { "skipSetter": true, "skipPrivateMember": true, "additionalDocumentation": ["<para>Derived.</para>"] } }
+                  ],
+                  "shapeDocumentation": ["A grantee."]
+                }
+              },
+              "operationModifiers": {
+                "GetBucketReplication": { "documentation": "Retrieves the replication configuration." }
+              }
+            }
+            """);
+
+        Assert.Equal(["return this._canonicalUser != null;"], model.CustomIsSet("Grantee", "ID"));
+        Assert.Null(model.CustomIsSet("Grantee", "CanonicalUser"));
+        Assert.True(model.SkipsSetter("Grantee", "Type"));
+        Assert.True(model.SkipsPrivateMember("Grantee", "Type"));
+        Assert.Equal(["<para>Derived.</para>"], model.AdditionalDocumentation("Grantee", "Type"));
+        Assert.Equal(["A grantee."], model.ShapeModifiers["Grantee"].ShapeDocumentation);
+        Assert.Equal("Retrieves the replication configuration.", model.OperationModifiers["GetBucketReplication"].Documentation);
+    }
+
     [Theory]
     [InlineData("""{ "excludeShapes": ["Protocol"] }""", "excludeShapes lists 'Protocol' more than once")]
     [InlineData("""{ "excludeMembers": { "PartDetail": ["Size"] } }""", "excludeMembers['PartDetail'] appears in more than one customizations file")]
@@ -264,6 +345,31 @@ public class CustomizationsModelTests
             """{ "flattenShapes": { "DeleteObjectsRequest": ["Delete"] } }""",
             """{ "flattenShapes": { "DeleteObjectsRequest": ["Other"] } }"""));
         Assert.Contains("flattenShapes['DeleteObjectsRequest'] appears in more than one customizations file", ex.Message);
+    }
+
+    // S3 keeps mergedEnums in its enums file and the other two in its main file.
+    [Fact]
+    public void Load_BaseClassAndEnumHooks_MergeAcrossFiles()
+    {
+        var model = LoadFiles(
+            """{ "inheritAlternateBaseClass": { "PutObjectRequest": "PutWithACLRequest" }, "overrideTreatEnumsAsString": { "ObjectAttributesList": false } }""",
+            """{ "mergedEnums": { "MFADelete": "VersionStatus" } }""");
+
+        Assert.Equal("PutWithACLRequest", model.AlternateBaseClassFor("PutObjectRequest"));
+        Assert.Null(model.AlternateBaseClassFor("GetObjectRequest"));
+        Assert.Equal("VersionStatus", model.MergedEnums["MFADelete"]);
+        Assert.False(model.TreatsEnumsAsString("ObjectAttributesList"));
+        Assert.True(model.TreatsEnumsAsString("OtherList"));
+    }
+
+    [Theory]
+    [InlineData("""{ "inheritAlternateBaseClass": { "A": "B" } }""", "inheritAlternateBaseClass['A'] appears in more than one customizations file")]
+    [InlineData("""{ "mergedEnums": { "A": "B" } }""", "mergedEnums['A'] appears in more than one customizations file")]
+    [InlineData("""{ "overrideTreatEnumsAsString": { "A": false } }""", "overrideTreatEnumsAsString['A'] appears in more than one customizations file")]
+    public void Load_BaseClassAndEnumHooks_SameShapeInTwoFiles_Throws(string file, string expectedInMessage)
+    {
+        var ex = Assert.Throws<GeneratorException>(() => LoadFiles(file, file));
+        Assert.Contains(expectedInMessage, ex.Message);
     }
 
     [Fact]

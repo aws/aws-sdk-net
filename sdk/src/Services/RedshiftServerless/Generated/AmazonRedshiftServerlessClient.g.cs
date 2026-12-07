@@ -667,6 +667,100 @@ namespace Amazon.RedshiftServerless
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates an IAM principal with an Amazon Redshift system-defined role on Amazon
+        /// Redshift Serverless with express configuration. When the principal connects to the
+        /// regional endpoint, its database user gets the associated system-defined role for monitoring,
+        /// operational, or administrative tasks. A role association doesn't give access to your
+        /// data. You must also have separate permissions to obtain credentials and connect to
+        /// the regional endpoint. To associate multiple principals or role types, submit a separate
+        /// request for each association. You can associate up to 10 principals with each role
+        /// type.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateRoleAssociation service method.</param>
+        /// <returns>The response from the CreateRoleAssociation service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ConflictException">
+        /// The submitted action has conflicts.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateRoleAssociation">REST API Reference for CreateRoleAssociation Operation</seealso>
+        public virtual CreateRoleAssociationResponse CreateRoleAssociation(CreateRoleAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateRoleAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateRoleAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateRoleAssociationResponse>(request, options);
+        }
+#else
+        internal virtual CreateRoleAssociationResponse CreateRoleAssociation(CreateRoleAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateRoleAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateRoleAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<CreateRoleAssociationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Associates an IAM principal with an Amazon Redshift system-defined role on Amazon
+        /// Redshift Serverless with express configuration. When the principal connects to the
+        /// regional endpoint, its database user gets the associated system-defined role for monitoring,
+        /// operational, or administrative tasks. A role association doesn't give access to your
+        /// data. You must also have separate permissions to obtain credentials and connect to
+        /// the regional endpoint. To associate multiple principals or role types, submit a separate
+        /// request for each association. You can associate up to 10 principals with each role
+        /// type.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateRoleAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateRoleAssociation service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ConflictException">
+        /// The submitted action has conflicts.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateRoleAssociation">REST API Reference for CreateRoleAssociation Operation</seealso>
+        public virtual Task<CreateRoleAssociationResponse> CreateRoleAssociationAsync(CreateRoleAssociationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateRoleAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateRoleAssociationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateRoleAssociationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift
         /// API action. For example, you can create a schedule of when to run the <c>CreateSnapshot</c>
         /// API operation.
@@ -1399,6 +1493,84 @@ namespace Amazon.RedshiftServerless
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Removes the association, if it exists, between an IAM principal and an Amazon Redshift
+        /// system-defined role on Amazon Redshift Serverless with express configuration. This
+        /// operation is idempotent. If the association doesn't exist, the request still succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteRoleAssociation service method.</param>
+        /// <returns>The response from the DeleteRoleAssociation service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteRoleAssociation">REST API Reference for DeleteRoleAssociation Operation</seealso>
+        public virtual DeleteRoleAssociationResponse DeleteRoleAssociation(DeleteRoleAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteRoleAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteRoleAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteRoleAssociationResponse>(request, options);
+        }
+#else
+        internal virtual DeleteRoleAssociationResponse DeleteRoleAssociation(DeleteRoleAssociationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteRoleAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteRoleAssociationResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteRoleAssociationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the association, if it exists, between an IAM principal and an Amazon Redshift
+        /// system-defined role on Amazon Redshift Serverless with express configuration. This
+        /// operation is idempotent. If the association doesn't exist, the request still succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteRoleAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteRoleAssociation service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteRoleAssociation">REST API Reference for DeleteRoleAssociation Operation</seealso>
+        public virtual Task<DeleteRoleAssociationResponse> DeleteRoleAssociationAsync(DeleteRoleAssociationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteRoleAssociationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteRoleAssociationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteRoleAssociationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a scheduled action.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteScheduledAction service method.</param>
@@ -1979,6 +2151,90 @@ namespace Amazon.RedshiftServerless
             options.ResponseUnmarshaller = GetEndpointAccessResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetEndpointAccessResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the configuration of Amazon Redshift Serverless with express configuration.
+        /// The first call in an Amazon Web Services account and Amazon Web Services Region activates
+        /// Amazon Redshift Serverless with express configuration in that Region. To use this
+        /// operation, you must have the <c>redshift-serverless:GetExpressConfiguration</c> permission,
+        /// and the <c>iam:CreateServiceLinkedRole</c> permission if the account doesn't already
+        /// have the Amazon Redshift service-linked role.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetExpressConfiguration service method.</param>
+        /// <returns>The response from the GetExpressConfiguration service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ConflictException">
+        /// The submitted action has conflicts.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetExpressConfiguration">REST API Reference for GetExpressConfiguration Operation</seealso>
+        public virtual GetExpressConfigurationResponse GetExpressConfiguration(GetExpressConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExpressConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExpressConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<GetExpressConfigurationResponse>(request, options);
+        }
+#else
+        internal virtual GetExpressConfigurationResponse GetExpressConfiguration(GetExpressConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExpressConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExpressConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<GetExpressConfigurationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the configuration of Amazon Redshift Serverless with express configuration.
+        /// The first call in an Amazon Web Services account and Amazon Web Services Region activates
+        /// Amazon Redshift Serverless with express configuration in that Region. To use this
+        /// operation, you must have the <c>redshift-serverless:GetExpressConfiguration</c> permission,
+        /// and the <c>iam:CreateServiceLinkedRole</c> permission if the account doesn't already
+        /// have the Amazon Redshift service-linked role.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetExpressConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetExpressConfiguration service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ConflictException">
+        /// The submitted action has conflicts.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetExpressConfiguration">REST API Reference for GetExpressConfiguration Operation</seealso>
+        public virtual Task<GetExpressConfigurationResponse> GetExpressConfigurationAsync(GetExpressConfigurationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetExpressConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetExpressConfigurationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetExpressConfigurationResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3265,6 +3521,84 @@ namespace Amazon.RedshiftServerless
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the role associations on Amazon Redshift Serverless with express configuration,
+        /// grouped by role type. The response isn't paginated: it contains at most five role
+        /// types with up to 10 principals each.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListRoleAssociations service method.</param>
+        /// <returns>The response from the ListRoleAssociations service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRoleAssociations">REST API Reference for ListRoleAssociations Operation</seealso>
+        public virtual ListRoleAssociationsResponse ListRoleAssociations(ListRoleAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListRoleAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListRoleAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListRoleAssociationsResponse>(request, options);
+        }
+#else
+        internal virtual ListRoleAssociationsResponse ListRoleAssociations(ListRoleAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListRoleAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListRoleAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListRoleAssociationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the role associations on Amazon Redshift Serverless with express configuration,
+        /// grouped by role type. The response isn't paginated: it contains at most five role
+        /// types with up to 10 principals each.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListRoleAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListRoleAssociations service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRoleAssociations">REST API Reference for ListRoleAssociations Operation</seealso>
+        public virtual Task<ListRoleAssociationsResponse> ListRoleAssociationsAsync(ListRoleAssociationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListRoleAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListRoleAssociationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListRoleAssociationsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of scheduled actions. You can use the flags to filter the list of returned
         /// scheduled actions.
         /// </summary>
@@ -4457,6 +4791,84 @@ namespace Amazon.RedshiftServerless
             options.ResponseUnmarshaller = UpdateEndpointAccessResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateEndpointAccessResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the configuration of Amazon Redshift Serverless with express configuration.
+        /// Each request can update only one of <c>configParameters</c>, <c>maxCapacity</c>, or
+        /// <c>loggingConfiguration</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateExpressConfiguration service method.</param>
+        /// <returns>The response from the UpdateExpressConfiguration service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ConflictException">
+        /// The submitted action has conflicts.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateExpressConfiguration">REST API Reference for UpdateExpressConfiguration Operation</seealso>
+        public virtual UpdateExpressConfigurationResponse UpdateExpressConfiguration(UpdateExpressConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateExpressConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateExpressConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateExpressConfigurationResponse>(request, options);
+        }
+#else
+        internal virtual UpdateExpressConfigurationResponse UpdateExpressConfiguration(UpdateExpressConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateExpressConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateExpressConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateExpressConfigurationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the configuration of Amazon Redshift Serverless with express configuration.
+        /// Each request can update only one of <c>configParameters</c>, <c>maxCapacity</c>, or
+        /// <c>loggingConfiguration</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateExpressConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateExpressConfiguration service method, as returned by RedshiftServerless.</returns>
+        /// <exception cref="Amazon.RedshiftServerless.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ConflictException">
+        /// The submitted action has conflicts.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.InternalServerException">
+        /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.RedshiftServerless.Model.ValidationException">
+        /// The input failed to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateExpressConfiguration">REST API Reference for UpdateExpressConfiguration Operation</seealso>
+        public virtual Task<UpdateExpressConfigurationResponse> UpdateExpressConfigurationAsync(UpdateExpressConfigurationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateExpressConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateExpressConfigurationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateExpressConfigurationResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

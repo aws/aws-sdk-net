@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(UpdateNotebookMetadataRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.UpdateNotebookMetadata";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "PATCH";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetNotebookId())
+            {
+                throw new AmazonAthenaException("Request object does not have required field NotebookId set");
+            }
+            request.AddPathResource("{NotebookId}", StringUtils.FromString(publicRequest.NotebookId));
+
+            request.ResourcePath = "/notebooks/{NotebookId}/metadata";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -79,11 +83,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("Name");
                 context.Writer.WriteStringValue(publicRequest.Name);
-            }
-            if (publicRequest.IsSetNotebookId())
-            {
-                context.Writer.WritePropertyName("NotebookId");
-                context.Writer.WriteStringValue(publicRequest.NotebookId);
             }
 
             writer.WriteEndObject();

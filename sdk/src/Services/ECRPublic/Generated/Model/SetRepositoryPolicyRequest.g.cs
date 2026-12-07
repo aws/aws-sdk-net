@@ -32,8 +32,9 @@ namespace Amazon.ECRPublic.Model
     /// <summary>
     /// Container for the parameters to the SetRepositoryPolicy operation. Applies a repository
     /// policy to the specified public repository to control access permissions. For more
-    /// information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html">Amazon
-    /// ECR Repository Policies</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+    /// information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+    /// ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User
+    /// Guide</i>.
     /// </summary>
     public partial class SetRepositoryPolicyRequest : AmazonECRPublicRequest
     {
@@ -41,7 +42,7 @@ namespace Amazon.ECRPublic.Model
         /// Gets and sets the property Force. 
         /// <para>
         /// If the policy that you want to set on a repository policy would prevent you from setting
-        /// another policy in the future, you must force the <a>SetRepositoryPolicy</a> operation.
+        /// another policy in the future, you must force the <c>SetRepositoryPolicy</c> operation.
         /// This prevents accidental repository lockouts.
         /// </para>
         /// </summary>
@@ -56,8 +57,9 @@ namespace Amazon.ECRPublic.Model
         /// Gets and sets the property PolicyText. 
         /// <para>
         /// The JSON repository policy text to apply to the repository. For more information,
-        /// see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html">Amazon
-        /// ECR Repository Policies</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+        /// see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+        /// ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User
+        /// Guide</i>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 10240)]

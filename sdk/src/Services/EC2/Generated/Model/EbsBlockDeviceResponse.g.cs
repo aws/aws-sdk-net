@@ -63,10 +63,10 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Iops. 
         /// <para>
-        /// The number of I/O operations per second (IOPS). For <c>gp3</c>, <c>io1</c>, and <c>io2</c>
-        /// volumes, this represents the number of IOPS that are provisioned for the volume. For
-        /// <c>gp2</c> volumes, this represents the baseline performance of the volume and the
-        /// rate at which the volume accumulates I/O credits for bursting.
+        /// The number of I/O operations per second (IOPS). For <c>gp3</c>, <c>gp3a</c>, <c>io1</c>,
+        /// <c>io2</c>, and <c>io2a</c> volumes, this represents the number of IOPS that are provisioned
+        /// for the volume. For <c>gp2</c> volumes, this represents the baseline performance of
+        /// the volume and the rate at which the volume accumulates I/O credits for bursting.
         /// </para>
         /// </summary>
         public int? Iops { get; set; }
@@ -89,6 +89,20 @@ namespace Amazon.EC2.Model
         /// Checks to see if the KmsKeyId property is set.
         /// </summary>
         internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
+
+        /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability
+        /// Zone volumes.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property SnapshotId. 

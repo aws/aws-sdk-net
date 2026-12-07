@@ -131,9 +131,9 @@ namespace Amazon.S3.Model
         internal void Marshall(string memberName, XmlWriter xmlWriter)
         {
             xmlWriter.WriteStartElement(memberName);
-            if (_grants != null)
+            if (Grants != null)
             {
-                foreach (var grant in _grants)
+                foreach (var grant in Grants)
                 {
                     if (grant != null)
                     {

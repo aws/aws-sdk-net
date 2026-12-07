@@ -58,6 +58,11 @@ namespace Amazon.Wickr.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2024-02-01";
             request.HttpMethod = "POST";
 
+            if (publicRequest.IsSetClientToken())
+            {
+                request.Headers["X-Client-Token"] = publicRequest.ClientToken;
+            }
+
             request.ResourcePath = "/networks";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
@@ -87,6 +92,18 @@ namespace Amazon.Wickr.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("networkName");
                 context.Writer.WriteStringValue(publicRequest.NetworkName);
+            }
+            if (publicRequest.IsSetTags())
+            {
+                context.Writer.WritePropertyName("tags");
+                context.Writer.WriteStartObject();
+                foreach (var publicRequestTagsKvp in publicRequest.Tags)
+                {
+                    context.Writer.WritePropertyName(publicRequestTagsKvp.Key);
+                    var publicRequestTagsValue = publicRequestTagsKvp.Value;
+                    context.Writer.WriteStringValue(publicRequestTagsValue);
+                }
+                context.Writer.WriteEndObject();
             }
 
             writer.WriteEndObject();

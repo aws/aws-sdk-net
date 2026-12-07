@@ -100,6 +100,16 @@ namespace Amazon.RedshiftServerless.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+            if (publicRequest.IsSetIdentityConfiguration())
+            {
+                context.Writer.WritePropertyName("identityConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = IdentityConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.IdentityConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetKmsKeyId())
             {
                 context.Writer.WritePropertyName("kmsKeyId");

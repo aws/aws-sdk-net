@@ -1449,6 +1449,42 @@ namespace Amazon.Drs
     }
 
     /// <summary>
+    /// Constants used for properties of type MultiAzEnabledType.
+    /// </summary>
+    public class MultiAzEnabledType : ConstantClass
+    {
+        /// <summary>
+        /// Constant MULTI_AZ_ENABLED_VOLUME for MultiAzEnabledType
+        /// </summary>
+        public static readonly MultiAzEnabledType MULTI_AZ_ENABLED_VOLUME = new MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME");
+
+        /// <summary>
+        /// Constructs a custom MultiAzEnabledType for a value not among the defined constants.
+        /// </summary>
+        public MultiAzEnabledType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MultiAzEnabledType FindValue(string value)
+        {
+            return FindValue<MultiAzEnabledType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MultiAzEnabledType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type OriginEnvironment.
     /// </summary>
     public class OriginEnvironment : ConstantClass
@@ -2404,6 +2440,11 @@ namespace Amazon.Drs
         /// Constant IO1 for ReplicationConfigurationReplicatedDiskStagingDiskType
         /// </summary>
         public static readonly ReplicationConfigurationReplicatedDiskStagingDiskType IO1 = new ReplicationConfigurationReplicatedDiskStagingDiskType("IO1");
+
+        /// <summary>
+        /// Constant IO2 for ReplicationConfigurationReplicatedDiskStagingDiskType
+        /// </summary>
+        public static readonly ReplicationConfigurationReplicatedDiskStagingDiskType IO2 = new ReplicationConfigurationReplicatedDiskStagingDiskType("IO2");
 
         /// <summary>
         /// Constant SC1 for ReplicationConfigurationReplicatedDiskStagingDiskType

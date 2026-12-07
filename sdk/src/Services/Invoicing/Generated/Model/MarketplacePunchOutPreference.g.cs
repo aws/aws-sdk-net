@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Invoicing.Model
 {
     /// <summary>
-    /// Represents the Marketplace PunchOut configuration for a procurement portal preference.
+    /// Represents the Amazon Web Services Marketplace PunchOut configuration for a procurement
+    /// portal preference.
     /// </summary>
     public partial class MarketplacePunchOutPreference
     {

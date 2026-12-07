@@ -35,6 +35,19 @@ namespace Amazon.Athena.Model
     public partial class NamedQuery
     {
         /// <summary>
+        /// Gets and sets the property CompatibilityResult. 
+        /// <para>
+        /// The result of translating the named query to DuckDB, if a translation has been performed.
+        /// </para>
+        /// </summary>
+        public NamedQueryCompatibilityResult CompatibilityResult { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CompatibilityResult property is set.
+        /// </summary>
+        internal bool IsSetCompatibilityResult() => this.CompatibilityResult != null;
+
+        /// <summary>
         /// Gets and sets the property Database. 
         /// <para>
         /// The database to which the query belongs.

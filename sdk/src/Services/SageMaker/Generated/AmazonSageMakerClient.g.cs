@@ -330,6 +330,218 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics
+        /// to an existing candidate.
+        /// 
+        ///  
+        /// <para>
+        /// The candidate configuration (<c>CandidateConfig</c>) identifies the candidate. SageMaker
+        /// derives the <c>CandidateId</c> from the configuration, so the same configuration always
+        /// produces the same <c>CandidateId</c> on a leaderboard. The display name and labels
+        /// aren't part of the identity.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a candidate with the same configuration already exists on the leaderboard, <c>AddCandidate</c>
+        /// updates it as follows:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Adds the evaluation metrics in the request to the candidate's existing metrics.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Replaces the candidate's labels if you specify <c>Labels</c>. If you don't specify
+        /// <c>Labels</c>, the existing labels are kept.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Keeps the existing display name. <c>DisplayName</c> takes effect only when the candidate
+        /// is created.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddCandidate service method.</param>
+        /// <returns>The response from the AddCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidate">REST API Reference for AddCandidate Operation</seealso>
+        public virtual AddCandidateResponse AddCandidate(AddCandidateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AddCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AddCandidateResponseUnmarshaller.Instance;
+
+            return Invoke<AddCandidateResponse>(request, options);
+        }
+#else
+        internal virtual AddCandidateResponse AddCandidate(AddCandidateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AddCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AddCandidateResponseUnmarshaller.Instance;
+
+            return Invoke<AddCandidateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics
+        /// to an existing candidate.
+        /// 
+        ///  
+        /// <para>
+        /// The candidate configuration (<c>CandidateConfig</c>) identifies the candidate. SageMaker
+        /// derives the <c>CandidateId</c> from the configuration, so the same configuration always
+        /// produces the same <c>CandidateId</c> on a leaderboard. The display name and labels
+        /// aren't part of the identity.
+        /// </para>
+        ///  
+        /// <para>
+        /// If a candidate with the same configuration already exists on the leaderboard, <c>AddCandidate</c>
+        /// updates it as follows:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Adds the evaluation metrics in the request to the candidate's existing metrics.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Replaces the candidate's labels if you specify <c>Labels</c>. If you don't specify
+        /// <c>Labels</c>, the existing labels are kept.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Keeps the existing display name. <c>DisplayName</c> takes effect only when the candidate
+        /// is created.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddCandidate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AddCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidate">REST API Reference for AddCandidate Operation</seealso>
+        public virtual Task<AddCandidateResponse> AddCandidateAsync(AddCandidateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AddCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AddCandidateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AddCandidateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Adds an in-cluster inference gateway to a global inference gateway. This operation
+        /// is asynchronous: the in-cluster inference gateway starts in the `ADDING` status. To
+        /// check its status, call `ListInferenceGateways`. If the in-cluster inference gateway
+        /// is already in the global inference gateway, the operation succeeds and returns its
+        /// current status. An in-cluster inference gateway can belong to only one global inference
+        /// gateway. If it already belongs to another global inference gateway, the operation
+        /// fails with `ResourceInUse`. The operation fails with `ConflictException` while another
+        /// operation is in progress on the global inference gateway, or if the global inference
+        /// gateway failed to create.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddInferenceGateway service method.</param>
+        /// <returns>The response from the AddInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddInferenceGateway">REST API Reference for AddInferenceGateway Operation</seealso>
+        public virtual AddInferenceGatewayResponse AddInferenceGateway(AddInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AddInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AddInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<AddInferenceGatewayResponse>(request, options);
+        }
+#else
+        internal virtual AddInferenceGatewayResponse AddInferenceGateway(AddInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AddInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AddInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<AddInferenceGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Adds an in-cluster inference gateway to a global inference gateway. This operation
+        /// is asynchronous: the in-cluster inference gateway starts in the `ADDING` status. To
+        /// check its status, call `ListInferenceGateways`. If the in-cluster inference gateway
+        /// is already in the global inference gateway, the operation succeeds and returns its
+        /// current status. An in-cluster inference gateway can belong to only one global inference
+        /// gateway. If it already belongs to another global inference gateway, the operation
+        /// fails with `ResourceInUse`. The operation fails with `ConflictException` while another
+        /// operation is in progress on the global inference gateway, or if the global inference
+        /// gateway failed to create.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AddInferenceGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AddInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddInferenceGateway">REST API Reference for AddInferenceGateway Operation</seealso>
+        public virtual Task<AddInferenceGatewayResponse> AddInferenceGatewayAsync(AddInferenceGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AddInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AddInferenceGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AddInferenceGatewayResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Adds or overwrites one or more tags for the specified SageMaker resource. You can
         /// add tags to notebook instances, training jobs, hyperparameter tuning jobs, batch transform
         /// jobs, models, labeling jobs, work teams, endpoint configurations, and endpoints.
@@ -3528,6 +3740,72 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a global inference gateway. This operation is asynchronous: the global inference
+        /// gateway starts in the `CREATING` status. To check its status, call `DescribeGlobalInferenceGateway`
+        /// until the status is `ACTIVE` or `FAILED`. The operation fails with `ResourceInUse`
+        /// if the name is already in use, or if one of the in-cluster inference gateways in `Gateways`
+        /// already belongs to another global inference gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateGlobalInferenceGateway service method.</param>
+        /// <returns>The response from the CreateGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateGlobalInferenceGateway">REST API Reference for CreateGlobalInferenceGateway Operation</seealso>
+        public virtual CreateGlobalInferenceGatewayResponse CreateGlobalInferenceGateway(CreateGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<CreateGlobalInferenceGatewayResponse>(request, options);
+        }
+#else
+        internal virtual CreateGlobalInferenceGatewayResponse CreateGlobalInferenceGateway(CreateGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<CreateGlobalInferenceGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a global inference gateway. This operation is asynchronous: the global inference
+        /// gateway starts in the `CREATING` status. To check its status, call `DescribeGlobalInferenceGateway`
+        /// until the status is `ACTIVE` or `FAILED`. The operation fails with `ResourceInUse`
+        /// if the name is already in use, or if one of the in-cluster inference gateways in `Gateways`
+        /// already belongs to another global inference gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateGlobalInferenceGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateGlobalInferenceGateway">REST API Reference for CreateGlobalInferenceGateway Operation</seealso>
+        public virtual Task<CreateGlobalInferenceGatewayResponse> CreateGlobalInferenceGatewayAsync(CreateGlobalInferenceGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateGlobalInferenceGatewayResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Create a hub.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateHub service method.</param>
@@ -4356,6 +4634,18 @@ namespace Amazon.SageMaker
         /// <para>
         /// Transform datasets into the format you need, for example for model customization.
         /// </para>
+        ///  </dd> <dt>GapAnalysis</dt> <dd> 
+        /// <para>
+        /// Run a gap analysis job. Analyze completed model evaluation results against your evaluation
+        /// criteria to find the records that fail and categorize the failures behind model underperformance
+        /// in your domain.
+        /// </para>
+        ///  </dd> <dt>GenAIEvaluation</dt> <dd> 
+        /// <para>
+        /// Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge
+        /// evaluators, or score your own pre-generated responses. Use this category to check
+        /// response quality before you deploy.
+        /// </para>
         ///  </dd> <dt>SyntheticDataGeneration</dt> <dd> 
         /// <para>
         /// Generate synthetic training and testing datasets from your context data and specifications.
@@ -4456,6 +4746,18 @@ namespace Amazon.SageMaker
         ///  </dd> <dt>DataTransformation</dt> <dd> 
         /// <para>
         /// Transform datasets into the format you need, for example for model customization.
+        /// </para>
+        ///  </dd> <dt>GapAnalysis</dt> <dd> 
+        /// <para>
+        /// Run a gap analysis job. Analyze completed model evaluation results against your evaluation
+        /// criteria to find the records that fail and categorize the failures behind model underperformance
+        /// in your domain.
+        /// </para>
+        ///  </dd> <dt>GenAIEvaluation</dt> <dd> 
+        /// <para>
+        /// Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge
+        /// evaluators, or score your own pre-generated responses. Use this category to check
+        /// response quality before you deploy.
         /// </para>
         ///  </dd> <dt>SyntheticDataGeneration</dt> <dd> 
         /// <para>
@@ -4688,6 +4990,90 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = CreateLabelingJobResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateLabelingJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the
+        /// evaluation metrics that you add to it with <c>AddCandidate</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The leaderboard name must be unique in your account in the current Region. If a leaderboard
+        /// with the same name already exists, <c>CreateLeaderboard</c> returns a <c>ResourceAlreadyExists</c>
+        /// error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLeaderboard service method.</param>
+        /// <returns>The response from the CreateLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceAlreadyExistsException">
+        /// The resource that you are trying to create already exists. Use a different resource
+        /// name, or delete the existing resource before retrying.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboard">REST API Reference for CreateLeaderboard Operation</seealso>
+        public virtual CreateLeaderboardResponse CreateLeaderboard(CreateLeaderboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLeaderboardResponseUnmarshaller.Instance;
+
+            return Invoke<CreateLeaderboardResponse>(request, options);
+        }
+#else
+        internal virtual CreateLeaderboardResponse CreateLeaderboard(CreateLeaderboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLeaderboardResponseUnmarshaller.Instance;
+
+            return Invoke<CreateLeaderboardResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the
+        /// evaluation metrics that you add to it with <c>AddCandidate</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The leaderboard name must be unique in your account in the current Region. If a leaderboard
+        /// with the same name already exists, <c>CreateLeaderboard</c> returns a <c>ResourceAlreadyExists</c>
+        /// error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLeaderboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceAlreadyExistsException">
+        /// The resource that you are trying to create already exists. Use a different resource
+        /// name, or delete the existing resource before retrying.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboard">REST API Reference for CreateLeaderboard Operation</seealso>
+        public virtual Task<CreateLeaderboardResponse> CreateLeaderboardAsync(CreateLeaderboardRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateLeaderboardResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateLeaderboardResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -5164,6 +5550,102 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = CreateModelExplainabilityJobDefinitionResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateModelExplainabilityJobDefinitionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a model monitor configuration.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateModelMonitorConfig service method.</param>
+        /// <returns>The response from the CreateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig">REST API Reference for CreateModelMonitorConfig Operation</seealso>
+        public virtual CreateModelMonitorConfigResponse CreateModelMonitorConfig(CreateModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<CreateModelMonitorConfigResponse>(request, options);
+        }
+#else
+        internal virtual CreateModelMonitorConfigResponse CreateModelMonitorConfig(CreateModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<CreateModelMonitorConfigResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a model monitor configuration.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceInUseException">
+        /// Resource being accessed is in use.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceLimitExceededException">
+        /// You have exceeded an SageMaker resource limit. For example, you might have too many
+        /// training jobs created.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig">REST API Reference for CreateModelMonitorConfig Operation</seealso>
+        public virtual Task<CreateModelMonitorConfigResponse> CreateModelMonitorConfigAsync(CreateModelMonitorConfigRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateModelMonitorConfigResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -6370,8 +6852,24 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a machine learning (ML) project that can contain one or more templates that
-        /// set up an ML pipeline from training to deploying an approved model.
+        /// Creates a machine learning (ML) project. You can create the following types of projects:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>CLASSIC</c> - A project that contains one or more templates that set up an ML
+        /// pipeline from training to deploying an approved model. To create a <c>CLASSIC</c>
+        /// project, specify <c>ServiceCatalogProvisioningDetails</c> or <c>TemplateProviders</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>STANDARD</c> - A project that SageMaker sets up with an Amazon Web Services CodeCommit
+        /// repository and a leaderboard. To create a <c>STANDARD</c> project, specify <c>ProjectConfig</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>STANDARD</c> projects are available only in the US East (N. Virginia) and US West
+        /// (Oregon) Regions.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateProject service method.</param>
         /// <returns>The response from the CreateProject service method, as returned by SageMaker.</returns>
@@ -6400,8 +6898,24 @@ namespace Amazon.SageMaker
 #endif
 
         /// <summary>
-        /// Creates a machine learning (ML) project that can contain one or more templates that
-        /// set up an ML pipeline from training to deploying an approved model.
+        /// Creates a machine learning (ML) project. You can create the following types of projects:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>CLASSIC</c> - A project that contains one or more templates that set up an ML
+        /// pipeline from training to deploying an approved model. To create a <c>CLASSIC</c>
+        /// project, specify <c>ServiceCatalogProvisioningDetails</c> or <c>TemplateProviders</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>STANDARD</c> - A project that SageMaker sets up with an Amazon Web Services CodeCommit
+        /// repository and a leaderboard. To create a <c>STANDARD</c> project, specify <c>ProjectConfig</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>STANDARD</c> projects are available only in the US East (N. Virginia) and US West
+        /// (Oregon) Regions.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateProject service method.</param>
         /// <param name="cancellationToken">
@@ -8142,6 +8656,56 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a candidate and all of its evaluation metrics from a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteCandidate service method.</param>
+        /// <returns>The response from the DeleteCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidate">REST API Reference for DeleteCandidate Operation</seealso>
+        public virtual DeleteCandidateResponse DeleteCandidate(DeleteCandidateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteCandidateResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteCandidateResponse>(request, options);
+        }
+#else
+        internal virtual DeleteCandidateResponse DeleteCandidate(DeleteCandidateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteCandidateResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteCandidateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a candidate and all of its evaluation metrics from a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteCandidate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidate">REST API Reference for DeleteCandidate Operation</seealso>
+        public virtual Task<DeleteCandidateResponse> DeleteCandidateAsync(DeleteCandidateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteCandidateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteCandidateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Delete a SageMaker HyperPod cluster.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteCluster service method.</param>
@@ -9214,6 +9778,68 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Delete a global inference gateway and its member inference gateways, which are then
+        /// free to join another global inference gateway. Asynchronous: the global inference
+        /// gateway is DELETING while its managed endpoint resources are torn down; poll DescribeGlobalInferenceGateway
+        /// until it returns ResourceNotFound. Does not touch the customer's clusters. Idempotent:
+        /// a Delete whose Identifier matches no global inference gateway succeeds and echoes
+        /// what the Identifier says (Arn and Id for an ARN or Id, Name for a name).
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteGlobalInferenceGateway service method.</param>
+        /// <returns>The response from the DeleteGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteGlobalInferenceGateway">REST API Reference for DeleteGlobalInferenceGateway Operation</seealso>
+        public virtual DeleteGlobalInferenceGatewayResponse DeleteGlobalInferenceGateway(DeleteGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteGlobalInferenceGatewayResponse>(request, options);
+        }
+#else
+        internal virtual DeleteGlobalInferenceGatewayResponse DeleteGlobalInferenceGateway(DeleteGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteGlobalInferenceGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Delete a global inference gateway and its member inference gateways, which are then
+        /// free to join another global inference gateway. Asynchronous: the global inference
+        /// gateway is DELETING while its managed endpoint resources are torn down; poll DescribeGlobalInferenceGateway
+        /// until it returns ResourceNotFound. Does not touch the customer's clusters. Idempotent:
+        /// a Delete whose Identifier matches no global inference gateway succeeds and echoes
+        /// what the Identifier says (Arn and Id for an ARN or Id, Name for a name).
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteGlobalInferenceGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteGlobalInferenceGateway">REST API Reference for DeleteGlobalInferenceGateway Operation</seealso>
+        public virtual Task<DeleteGlobalInferenceGatewayResponse> DeleteGlobalInferenceGatewayAsync(DeleteGlobalInferenceGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteGlobalInferenceGatewayResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Delete a hub.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteHub service method.</param>
@@ -9886,6 +10512,78 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a leaderboard and its tags.
+        /// 
+        ///  
+        /// <para>
+        /// You can't delete a leaderboard that has candidates. Delete its candidates first with
+        /// <c>DeleteCandidate</c>. If the leaderboard still has candidates, <c>DeleteLeaderboard</c>
+        /// returns a <c>ConflictException</c> error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLeaderboard service method.</param>
+        /// <returns>The response from the DeleteLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboard">REST API Reference for DeleteLeaderboard Operation</seealso>
+        public virtual DeleteLeaderboardResponse DeleteLeaderboard(DeleteLeaderboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteLeaderboardResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteLeaderboardResponse>(request, options);
+        }
+#else
+        internal virtual DeleteLeaderboardResponse DeleteLeaderboard(DeleteLeaderboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteLeaderboardResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteLeaderboardResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a leaderboard and its tags.
+        /// 
+        ///  
+        /// <para>
+        /// You can't delete a leaderboard that has candidates. Delete its candidates first with
+        /// <c>DeleteCandidate</c>. If the leaderboard still has candidates, <c>DeleteLeaderboard</c>
+        /// returns a <c>ConflictException</c> error.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLeaderboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboard">REST API Reference for DeleteLeaderboard Operation</seealso>
+        public virtual Task<DeleteLeaderboardResponse> DeleteLeaderboardAsync(DeleteLeaderboardRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteLeaderboardResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteLeaderboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes an MLflow App.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteMlflowApp service method.</param>
@@ -10192,6 +10890,84 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = DeleteModelExplainabilityJobDefinitionResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteModelExplainabilityJobDefinitionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a model monitor configuration. You identify the configuration by its name
+        /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
+        /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
+        /// completes. The response is empty.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteModelMonitorConfig service method.</param>
+        /// <returns>The response from the DeleteModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig">REST API Reference for DeleteModelMonitorConfig Operation</seealso>
+        public virtual DeleteModelMonitorConfigResponse DeleteModelMonitorConfig(DeleteModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteModelMonitorConfigResponse>(request, options);
+        }
+#else
+        internal virtual DeleteModelMonitorConfigResponse DeleteModelMonitorConfig(DeleteModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteModelMonitorConfigResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a model monitor configuration. You identify the configuration by its name
+        /// or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration
+        /// changes to <c>Deleting</c>, and SageMaker AI removes the configuration when deletion
+        /// completes. The response is empty.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig">REST API Reference for DeleteModelMonitorConfig Operation</seealso>
+        public virtual Task<DeleteModelMonitorConfigResponse> DeleteModelMonitorConfigAsync(DeleteModelMonitorConfigRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteModelMonitorConfigResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -12062,6 +12838,58 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns details about a SageMaker Capacity Reservation, such as its instance type,
+        /// instance count, Availability Zone, and start and end times.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeCapacityReservation service method.</param>
+        /// <returns>The response from the DescribeCapacityReservation service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeCapacityReservation">REST API Reference for DescribeCapacityReservation Operation</seealso>
+        public virtual DescribeCapacityReservationResponse DescribeCapacityReservation(DescribeCapacityReservationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeCapacityReservationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeCapacityReservationResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeCapacityReservationResponse>(request, options);
+        }
+#else
+        internal virtual DescribeCapacityReservationResponse DescribeCapacityReservation(DescribeCapacityReservationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeCapacityReservationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeCapacityReservationResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeCapacityReservationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns details about a SageMaker Capacity Reservation, such as its instance type,
+        /// instance count, Availability Zone, and start and end times.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeCapacityReservation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeCapacityReservation service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeCapacityReservation">REST API Reference for DescribeCapacityReservation Operation</seealso>
+        public virtual Task<DescribeCapacityReservationResponse> DescribeCapacityReservationAsync(DescribeCapacityReservationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeCapacityReservationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeCapacityReservationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeCapacityReservationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves information of a SageMaker HyperPod cluster.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeCluster service method.</param>
@@ -13180,6 +14008,62 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = DescribeFlowDefinitionResponseUnmarshaller.Instance;
 
             return InvokeAsync<DescribeFlowDefinitionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves information about a global inference gateway, including its status, endpoints,
+        /// and routing configuration. To list the in-cluster inference gateways of the global
+        /// inference gateway, use <c>ListInferenceGateways</c>. To read the tags of the global
+        /// inference gateway, use <c>ListTags</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeGlobalInferenceGateway service method.</param>
+        /// <returns>The response from the DescribeGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeGlobalInferenceGateway">REST API Reference for DescribeGlobalInferenceGateway Operation</seealso>
+        public virtual DescribeGlobalInferenceGatewayResponse DescribeGlobalInferenceGateway(DescribeGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeGlobalInferenceGatewayResponse>(request, options);
+        }
+#else
+        internal virtual DescribeGlobalInferenceGatewayResponse DescribeGlobalInferenceGateway(DescribeGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeGlobalInferenceGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves information about a global inference gateway, including its status, endpoints,
+        /// and routing configuration. To list the in-cluster inference gateways of the global
+        /// inference gateway, use <c>ListInferenceGateways</c>. To read the tags of the global
+        /// inference gateway, use <c>ListTags</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeGlobalInferenceGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeGlobalInferenceGateway">REST API Reference for DescribeGlobalInferenceGateway Operation</seealso>
+        public virtual Task<DescribeGlobalInferenceGatewayResponse> DescribeGlobalInferenceGatewayAsync(DescribeGlobalInferenceGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeGlobalInferenceGatewayResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -15068,6 +15952,60 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the resources in your account that are associated with a SageMaker Capacity
+        /// Reservation and the status of each association. Resources include SageMaker AI HyperPod
+        /// clusters and SageMaker AI endpoints.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeResourceAssociations service method.</param>
+        /// <returns>The response from the DescribeResourceAssociations service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeResourceAssociations">REST API Reference for DescribeResourceAssociations Operation</seealso>
+        public virtual DescribeResourceAssociationsResponse DescribeResourceAssociations(DescribeResourceAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeResourceAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeResourceAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeResourceAssociationsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeResourceAssociationsResponse DescribeResourceAssociations(DescribeResourceAssociationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeResourceAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeResourceAssociationsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeResourceAssociationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the resources in your account that are associated with a SageMaker Capacity
+        /// Reservation and the status of each association. Resources include SageMaker AI HyperPod
+        /// clusters and SageMaker AI endpoints.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeResourceAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeResourceAssociations service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeResourceAssociations">REST API Reference for DescribeResourceAssociations Operation</seealso>
+        public virtual Task<DescribeResourceAssociationsResponse> DescribeResourceAssociationsAsync(DescribeResourceAssociationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeResourceAssociationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeResourceAssociationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeResourceAssociationsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Describes the space.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeSpace service method.</param>
@@ -16106,6 +17044,122 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about a candidate on a leaderboard, including all of its evaluation
+        /// metrics.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCandidate service method.</param>
+        /// <returns>The response from the GetCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidate">REST API Reference for GetCandidate Operation</seealso>
+        public virtual GetCandidateResponse GetCandidate(GetCandidateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCandidateResponseUnmarshaller.Instance;
+
+            return Invoke<GetCandidateResponse>(request, options);
+        }
+#else
+        internal virtual GetCandidateResponse GetCandidate(GetCandidateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCandidateResponseUnmarshaller.Instance;
+
+            return Invoke<GetCandidateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about a candidate on a leaderboard, including all of its evaluation
+        /// metrics.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCandidate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetCandidate service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidate">REST API Reference for GetCandidate Operation</seealso>
+        public virtual Task<GetCandidateResponse> GetCandidateAsync(GetCandidateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCandidateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCandidateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetCandidateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the number of instances in use from a SageMaker Capacity Reservation, for
+        /// each account that uses them.
+        /// 
+        ///  
+        /// <para>
+        /// SageMaker AI refreshes the usage counts periodically. The <c>LastRefreshTime</c> value
+        /// shows when the counts were last refreshed.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCapacityReservationUsage service method.</param>
+        /// <returns>The response from the GetCapacityReservationUsage service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCapacityReservationUsage">REST API Reference for GetCapacityReservationUsage Operation</seealso>
+        public virtual GetCapacityReservationUsageResponse GetCapacityReservationUsage(GetCapacityReservationUsageRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCapacityReservationUsageRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCapacityReservationUsageResponseUnmarshaller.Instance;
+
+            return Invoke<GetCapacityReservationUsageResponse>(request, options);
+        }
+#else
+        internal virtual GetCapacityReservationUsageResponse GetCapacityReservationUsage(GetCapacityReservationUsageRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCapacityReservationUsageRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCapacityReservationUsageResponseUnmarshaller.Instance;
+
+            return Invoke<GetCapacityReservationUsageResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the number of instances in use from a SageMaker Capacity Reservation, for
+        /// each account that uses them.
+        /// 
+        ///  
+        /// <para>
+        /// SageMaker AI refreshes the usage counts periodically. The <c>LastRefreshTime</c> value
+        /// shows when the counts were last refreshed.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCapacityReservationUsage service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetCapacityReservationUsage service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCapacityReservationUsage">REST API Reference for GetCapacityReservationUsage Operation</seealso>
+        public virtual Task<GetCapacityReservationUsageResponse> GetCapacityReservationUsageAsync(GetCapacityReservationUsageRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCapacityReservationUsageRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCapacityReservationUsageResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetCapacityReservationUsageResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Describes a fleet.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetDeviceFleetReport service method.</param>
@@ -16202,6 +17256,56 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLeaderboard service method.</param>
+        /// <returns>The response from the GetLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboard">REST API Reference for GetLeaderboard Operation</seealso>
+        public virtual GetLeaderboardResponse GetLeaderboard(GetLeaderboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLeaderboardResponseUnmarshaller.Instance;
+
+            return Invoke<GetLeaderboardResponse>(request, options);
+        }
+#else
+        internal virtual GetLeaderboardResponse GetLeaderboard(GetLeaderboardRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLeaderboardResponseUnmarshaller.Instance;
+
+            return Invoke<GetLeaderboardResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about a leaderboard.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLeaderboard service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLeaderboard service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboard">REST API Reference for GetLeaderboard Operation</seealso>
+        public virtual Task<GetLeaderboardResponse> GetLeaderboardAsync(GetLeaderboardRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetLeaderboardRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetLeaderboardResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetLeaderboardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// The resource policy for the lineage group.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetLineageGroupPolicy service method.</param>
@@ -16248,6 +17352,140 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = GetLineageGroupPolicyResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetLineageGroupPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about a model monitor configuration. You identify the configuration
+        /// by its name or Amazon Resource Name (ARN).
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorConfig service method.</param>
+        /// <returns>The response from the GetModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig">REST API Reference for GetModelMonitorConfig Operation</seealso>
+        public virtual GetModelMonitorConfigResponse GetModelMonitorConfig(GetModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<GetModelMonitorConfigResponse>(request, options);
+        }
+#else
+        internal virtual GetModelMonitorConfigResponse GetModelMonitorConfig(GetModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<GetModelMonitorConfigResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about a model monitor configuration. You identify the configuration
+        /// by its name or Amazon Resource Name (ARN).
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig">REST API Reference for GetModelMonitorConfig Operation</seealso>
+        public virtual Task<GetModelMonitorConfigResponse> GetModelMonitorConfigAsync(GetModelMonitorConfigRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetModelMonitorConfigResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about one execution of a model monitor configuration. You identify
+        /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
+        /// time that the execution was scheduled to run.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorExecution service method.</param>
+        /// <returns>The response from the GetModelMonitorExecution service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution">REST API Reference for GetModelMonitorExecution Operation</seealso>
+        public virtual GetModelMonitorExecutionResponse GetModelMonitorExecution(GetModelMonitorExecutionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetModelMonitorExecutionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetModelMonitorExecutionResponseUnmarshaller.Instance;
+
+            return Invoke<GetModelMonitorExecutionResponse>(request, options);
+        }
+#else
+        internal virtual GetModelMonitorExecutionResponse GetModelMonitorExecution(GetModelMonitorExecutionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetModelMonitorExecutionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetModelMonitorExecutionResponseUnmarshaller.Instance;
+
+            return Invoke<GetModelMonitorExecutionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about one execution of a model monitor configuration. You identify
+        /// the execution by the name or Amazon Resource Name (ARN) of the configuration and the
+        /// time that the execution was scheduled to run.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetModelMonitorExecution service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetModelMonitorExecution service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution">REST API Reference for GetModelMonitorExecution Operation</seealso>
+        public virtual Task<GetModelMonitorExecutionResponse> GetModelMonitorExecutionAsync(GetModelMonitorExecutionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetModelMonitorExecutionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetModelMonitorExecutionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetModelMonitorExecutionResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -17030,6 +18268,82 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the candidates on a leaderboard. You can filter the candidates by dataset or
+        /// by evaluation criteria, and sort them by creation time or by a metric.
+        /// 
+        ///  
+        /// <para>
+        /// For each evaluation criterion, <c>ListCandidates</c> returns the metrics from the
+        /// candidate's most recent evaluation run. To get all of a candidate's evaluation metrics,
+        /// use <c>GetCandidate</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changes that you make with <c>AddCandidate</c> or <c>DeleteCandidate</c> can take
+        /// a short time to appear in <c>ListCandidates</c> results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCandidates service method.</param>
+        /// <returns>The response from the ListCandidates service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidates">REST API Reference for ListCandidates Operation</seealso>
+        public virtual ListCandidatesResponse ListCandidates(ListCandidatesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCandidatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCandidatesResponseUnmarshaller.Instance;
+
+            return Invoke<ListCandidatesResponse>(request, options);
+        }
+#else
+        internal virtual ListCandidatesResponse ListCandidates(ListCandidatesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCandidatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCandidatesResponseUnmarshaller.Instance;
+
+            return Invoke<ListCandidatesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the candidates on a leaderboard. You can filter the candidates by dataset or
+        /// by evaluation criteria, and sort them by creation time or by a metric.
+        /// 
+        ///  
+        /// <para>
+        /// For each evaluation criterion, <c>ListCandidates</c> returns the metrics from the
+        /// candidate's most recent evaluation run. To get all of a candidate's evaluation metrics,
+        /// use <c>GetCandidate</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Changes that you make with <c>AddCandidate</c> or <c>DeleteCandidate</c> can take
+        /// a short time to appear in <c>ListCandidates</c> results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCandidates service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCandidates service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidates">REST API Reference for ListCandidates Operation</seealso>
+        public virtual Task<ListCandidatesResponse> ListCandidatesAsync(ListCandidatesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCandidatesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCandidatesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListCandidatesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// List the candidates created for the job.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCandidatesForAutoMLJob service method.</param>
@@ -17076,6 +18390,60 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = ListCandidatesForAutoMLJobResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListCandidatesForAutoMLJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the SageMaker Capacity Reservations in your account.
+        /// 
+        ///  
+        /// <para>
+        /// An empty list is a valid response.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCapacityReservations service method.</param>
+        /// <returns>The response from the ListCapacityReservations service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCapacityReservations">REST API Reference for ListCapacityReservations Operation</seealso>
+        public virtual ListCapacityReservationsResponse ListCapacityReservations(ListCapacityReservationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCapacityReservationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCapacityReservationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListCapacityReservationsResponse>(request, options);
+        }
+#else
+        internal virtual ListCapacityReservationsResponse ListCapacityReservations(ListCapacityReservationsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCapacityReservationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCapacityReservationsResponseUnmarshaller.Instance;
+
+            return Invoke<ListCapacityReservationsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the SageMaker Capacity Reservations in your account.
+        /// 
+        ///  
+        /// <para>
+        /// An empty list is a valid response.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCapacityReservations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCapacityReservations service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCapacityReservations">REST API Reference for ListCapacityReservations Operation</seealso>
+        public virtual Task<ListCapacityReservationsResponse> ListCapacityReservationsAsync(ListCapacityReservationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListCapacityReservationsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListCapacityReservationsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListCapacityReservationsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -18126,6 +19494,52 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists summaries of the global inference gateways in your account. You can filter the
+        /// results by status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListGlobalInferenceGateways service method.</param>
+        /// <returns>The response from the ListGlobalInferenceGateways service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListGlobalInferenceGateways">REST API Reference for ListGlobalInferenceGateways Operation</seealso>
+        public virtual ListGlobalInferenceGatewaysResponse ListGlobalInferenceGateways(ListGlobalInferenceGatewaysRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListGlobalInferenceGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListGlobalInferenceGatewaysResponseUnmarshaller.Instance;
+
+            return Invoke<ListGlobalInferenceGatewaysResponse>(request, options);
+        }
+#else
+        internal virtual ListGlobalInferenceGatewaysResponse ListGlobalInferenceGateways(ListGlobalInferenceGatewaysRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListGlobalInferenceGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListGlobalInferenceGatewaysResponseUnmarshaller.Instance;
+
+            return Invoke<ListGlobalInferenceGatewaysResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists summaries of the global inference gateways in your account. You can filter the
+        /// results by status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListGlobalInferenceGateways service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListGlobalInferenceGateways service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListGlobalInferenceGateways">REST API Reference for ListGlobalInferenceGateways Operation</seealso>
+        public virtual Task<ListGlobalInferenceGatewaysResponse> ListGlobalInferenceGatewaysAsync(ListGlobalInferenceGatewaysRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListGlobalInferenceGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListGlobalInferenceGatewaysResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListGlobalInferenceGatewaysResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// List hub content versions.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListHubContentVersions service method.</param>
@@ -18546,6 +19960,62 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the in-cluster inference gateways in a global inference gateway, in the order
+        /// that they were added. Each summary includes the status of the in-cluster inference
+        /// gateway and, if the status is `FAILED`, the reason for the failure. `DescribeGlobalInferenceGateway`
+        /// doesn't return the in-cluster inference gateways; use this operation to list them.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInferenceGateways service method.</param>
+        /// <returns>The response from the ListInferenceGateways service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceGateways">REST API Reference for ListInferenceGateways Operation</seealso>
+        public virtual ListInferenceGatewaysResponse ListInferenceGateways(ListInferenceGatewaysRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInferenceGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInferenceGatewaysResponseUnmarshaller.Instance;
+
+            return Invoke<ListInferenceGatewaysResponse>(request, options);
+        }
+#else
+        internal virtual ListInferenceGatewaysResponse ListInferenceGateways(ListInferenceGatewaysRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInferenceGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInferenceGatewaysResponseUnmarshaller.Instance;
+
+            return Invoke<ListInferenceGatewaysResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the in-cluster inference gateways in a global inference gateway, in the order
+        /// that they were added. Each summary includes the status of the in-cluster inference
+        /// gateway and, if the status is `FAILED`, the reason for the failure. `DescribeGlobalInferenceGateway`
+        /// doesn't return the in-cluster inference gateways; use this operation to list them.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListInferenceGateways service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListInferenceGateways service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceGateways">REST API Reference for ListInferenceGateways Operation</seealso>
+        public virtual Task<ListInferenceGatewaysResponse> ListInferenceGatewaysAsync(ListInferenceGatewaysRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListInferenceGatewaysRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListInferenceGatewaysResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListInferenceGatewaysResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of the subtasks for an Inference Recommender job.
         /// 
         ///  
@@ -18944,6 +20414,50 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = ListLabelingJobsForWorkteamResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListLabelingJobsForWorkteamResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the leaderboards in the caller's account and Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListLeaderboards service method.</param>
+        /// <returns>The response from the ListLeaderboards service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards">REST API Reference for ListLeaderboards Operation</seealso>
+        public virtual ListLeaderboardsResponse ListLeaderboards(ListLeaderboardsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListLeaderboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListLeaderboardsResponseUnmarshaller.Instance;
+
+            return Invoke<ListLeaderboardsResponse>(request, options);
+        }
+#else
+        internal virtual ListLeaderboardsResponse ListLeaderboards(ListLeaderboardsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListLeaderboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListLeaderboardsResponseUnmarshaller.Instance;
+
+            return Invoke<ListLeaderboardsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the leaderboards in the caller's account and Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListLeaderboards service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListLeaderboards service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards">REST API Reference for ListLeaderboards Operation</seealso>
+        public virtual Task<ListLeaderboardsResponse> ListLeaderboardsAsync(ListLeaderboardsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListLeaderboardsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListLeaderboardsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListLeaderboardsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -19352,6 +20866,132 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = ListModelMetadataResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListModelMetadataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the model monitor configurations that are attached to a single target, a SageMaker
+        /// AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations
+        /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
+        /// target can have more than one configuration, so the response includes every configuration
+        /// that is attached to the target that you specify.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorConfigs service method.</param>
+        /// <returns>The response from the ListModelMonitorConfigs service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs">REST API Reference for ListModelMonitorConfigs Operation</seealso>
+        public virtual ListModelMonitorConfigsResponse ListModelMonitorConfigs(ListModelMonitorConfigsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListModelMonitorConfigsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListModelMonitorConfigsResponseUnmarshaller.Instance;
+
+            return Invoke<ListModelMonitorConfigsResponse>(request, options);
+        }
+#else
+        internal virtual ListModelMonitorConfigsResponse ListModelMonitorConfigs(ListModelMonitorConfigsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListModelMonitorConfigsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListModelMonitorConfigsResponseUnmarshaller.Instance;
+
+            return Invoke<ListModelMonitorConfigsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the model monitor configurations that are attached to a single target, a SageMaker
+        /// AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations
+        /// newest first. Results are paginated. To get the next page, use <c>NextToken</c>. A
+        /// target can have more than one configuration, so the response includes every configuration
+        /// that is attached to the target that you specify.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorConfigs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListModelMonitorConfigs service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs">REST API Reference for ListModelMonitorConfigs Operation</seealso>
+        public virtual Task<ListModelMonitorConfigsResponse> ListModelMonitorConfigsAsync(ListModelMonitorConfigsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListModelMonitorConfigsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListModelMonitorConfigsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListModelMonitorConfigsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
+        /// To get the next page, use <c>NextToken</c>.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorExecutions service method.</param>
+        /// <returns>The response from the ListModelMonitorExecutions service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions">REST API Reference for ListModelMonitorExecutions Operation</seealso>
+        public virtual ListModelMonitorExecutionsResponse ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListModelMonitorExecutionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListModelMonitorExecutionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListModelMonitorExecutionsResponse>(request, options);
+        }
+#else
+        internal virtual ListModelMonitorExecutionsResponse ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListModelMonitorExecutionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListModelMonitorExecutionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListModelMonitorExecutionsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the executions of a model monitor configuration, newest first. Results are paginated.
+        /// To get the next page, use <c>NextToken</c>.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListModelMonitorExecutions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListModelMonitorExecutions service method, as returned by SageMaker.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions">REST API Reference for ListModelMonitorExecutions Operation</seealso>
+        public virtual Task<ListModelMonitorExecutionsResponse> ListModelMonitorExecutionsAsync(ListModelMonitorExecutionsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListModelMonitorExecutionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListModelMonitorExecutionsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListModelMonitorExecutionsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -21166,6 +22806,126 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Moves running nodes from one instance group to another instance group. The target
+        /// instance group can be in the same HyperPod cluster or in a different HyperPod cluster
+        /// in the same account and Region. The underlying instances aren't terminated.
+        /// 
+        ///  
+        /// <para>
+        /// Each node keeps its instance ID, its <c>NodeLogicalId</c>, its network interfaces
+        /// and IP addresses, and its capacity. The node then joins the target instance group
+        /// with the target's configuration and lifecycle scripts.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and
+        /// secondary EBS volume, which deletes any data stored on them. Back up any data that
+        /// you need before you move the node.
+        /// </para>
+        ///  </important> 
+        /// <para>
+        /// Specify the nodes to move with exactly one of <c>NodeIds</c>, <c>NodeLogicalIds</c>,
+        /// or <c>InstanceCount</c>. The operation is asynchronous and returns after it accepts
+        /// the nodes for the move. While a node moves, its status is <c>DetachInProgress</c>
+        /// and then <c>AttachInProgress</c>. The node appears in the source cluster while it
+        /// detaches. After HyperPod hands the node off to the target instance group, the node
+        /// appears in the target cluster. To track the node, call <c>DescribeClusterNode</c>
+        /// or <c>ListClusterNodes</c> on the source or target cluster.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Both clusters must be <c>InService</c>, use Amazon EKS orchestration, and use <c>Continuous</c>
+        /// as the <c>NodeProvisioningMode</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The source and target instance groups must also use compatible configurations.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the MoveClusterNodes service method.</param>
+        /// <returns>The response from the MoveClusterNodes service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodes">REST API Reference for MoveClusterNodes Operation</seealso>
+        public virtual MoveClusterNodesResponse MoveClusterNodes(MoveClusterNodesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = MoveClusterNodesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = MoveClusterNodesResponseUnmarshaller.Instance;
+
+            return Invoke<MoveClusterNodesResponse>(request, options);
+        }
+#else
+        internal virtual MoveClusterNodesResponse MoveClusterNodes(MoveClusterNodesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = MoveClusterNodesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = MoveClusterNodesResponseUnmarshaller.Instance;
+
+            return Invoke<MoveClusterNodesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Moves running nodes from one instance group to another instance group. The target
+        /// instance group can be in the same HyperPod cluster or in a different HyperPod cluster
+        /// in the same account and Region. The underlying instances aren't terminated.
+        /// 
+        ///  
+        /// <para>
+        /// Each node keeps its instance ID, its <c>NodeLogicalId</c>, its network interfaces
+        /// and IP addresses, and its capacity. The node then joins the target instance group
+        /// with the target's configuration and lifecycle scripts.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and
+        /// secondary EBS volume, which deletes any data stored on them. Back up any data that
+        /// you need before you move the node.
+        /// </para>
+        ///  </important> 
+        /// <para>
+        /// Specify the nodes to move with exactly one of <c>NodeIds</c>, <c>NodeLogicalIds</c>,
+        /// or <c>InstanceCount</c>. The operation is asynchronous and returns after it accepts
+        /// the nodes for the move. While a node moves, its status is <c>DetachInProgress</c>
+        /// and then <c>AttachInProgress</c>. The node appears in the source cluster while it
+        /// detaches. After HyperPod hands the node off to the target instance group, the node
+        /// appears in the target cluster. To track the node, call <c>DescribeClusterNode</c>
+        /// or <c>ListClusterNodes</c> on the source or target cluster.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// Both clusters must be <c>InService</c>, use Amazon EKS orchestration, and use <c>Continuous</c>
+        /// as the <c>NodeProvisioningMode</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The source and target instance groups must also use compatible configurations.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the MoveClusterNodes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the MoveClusterNodes service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodes">REST API Reference for MoveClusterNodes Operation</seealso>
+        public virtual Task<MoveClusterNodesResponse> MoveClusterNodesAsync(MoveClusterNodesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = MoveClusterNodesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = MoveClusterNodesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<MoveClusterNodesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Attaches a resource-based policy to an endpoint. With an endpoint policy, you can
         /// allow other Amazon Web Services accounts to send requests to your endpoint, or to
         /// inference components on it, through an inference router. The policy that you specify
@@ -21410,6 +23170,80 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = RegisterDevicesResponseUnmarshaller.Instance;
 
             return InvokeAsync<RegisterDevicesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes an in-cluster inference gateway from a global inference gateway. This operation
+        /// is asynchronous: the in-cluster inference gateway moves to the `REMOVING` status,
+        /// and then no longer appears in `ListInferenceGateways`. If the in-cluster inference
+        /// gateway isn't in the global inference gateway, the operation succeeds and returns
+        /// no status. The operation returns `ResourceNotFound` only if the global inference gateway
+        /// doesn't exist. The operation fails with `ConflictException` while another operation
+        /// is in progress on the global inference gateway. It fails with `ValidationException`
+        /// if the in-cluster inference gateway is the last one, because a global inference gateway
+        /// must have at least one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RemoveInferenceGateway service method.</param>
+        /// <returns>The response from the RemoveInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RemoveInferenceGateway">REST API Reference for RemoveInferenceGateway Operation</seealso>
+        public virtual RemoveInferenceGatewayResponse RemoveInferenceGateway(RemoveInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RemoveInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RemoveInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<RemoveInferenceGatewayResponse>(request, options);
+        }
+#else
+        internal virtual RemoveInferenceGatewayResponse RemoveInferenceGateway(RemoveInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RemoveInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RemoveInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<RemoveInferenceGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes an in-cluster inference gateway from a global inference gateway. This operation
+        /// is asynchronous: the in-cluster inference gateway moves to the `REMOVING` status,
+        /// and then no longer appears in `ListInferenceGateways`. If the in-cluster inference
+        /// gateway isn't in the global inference gateway, the operation succeeds and returns
+        /// no status. The operation returns `ResourceNotFound` only if the global inference gateway
+        /// doesn't exist. The operation fails with `ConflictException` while another operation
+        /// is in progress on the global inference gateway. It fails with `ValidationException`
+        /// if the in-cluster inference gateway is the last one, because a global inference gateway
+        /// must have at least one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RemoveInferenceGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RemoveInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RemoveInferenceGateway">REST API Reference for RemoveInferenceGateway Operation</seealso>
+        public virtual Task<RemoveInferenceGatewayResponse> RemoveInferenceGatewayAsync(RemoveInferenceGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = RemoveInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = RemoveInferenceGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<RemoveInferenceGatewayResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -24740,6 +26574,72 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Updates the routing configuration of a global inference gateway. To add or remove
+        /// in-cluster inference gateways, use `AddInferenceGateway` and `RemoveInferenceGateway`.
+        /// This operation is asynchronous: the global inference gateway moves to the `UPDATING`
+        /// status. The operation fails with `ConflictException` while another operation is in
+        /// progress on the global inference gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateGlobalInferenceGateway service method.</param>
+        /// <returns>The response from the UpdateGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateGlobalInferenceGateway">REST API Reference for UpdateGlobalInferenceGateway Operation</seealso>
+        public virtual UpdateGlobalInferenceGatewayResponse UpdateGlobalInferenceGateway(UpdateGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateGlobalInferenceGatewayResponse>(request, options);
+        }
+#else
+        internal virtual UpdateGlobalInferenceGatewayResponse UpdateGlobalInferenceGateway(UpdateGlobalInferenceGatewayRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateGlobalInferenceGatewayResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the routing configuration of a global inference gateway. To add or remove
+        /// in-cluster inference gateways, use `AddInferenceGateway` and `RemoveInferenceGateway`.
+        /// This operation is asynchronous: the global inference gateway moves to the `UPDATING`
+        /// status. The operation fails with `ConflictException` while another operation is in
+        /// progress on the global inference gateway.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateGlobalInferenceGateway service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateGlobalInferenceGateway service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateGlobalInferenceGateway">REST API Reference for UpdateGlobalInferenceGateway Operation</seealso>
+        public virtual Task<UpdateGlobalInferenceGatewayResponse> UpdateGlobalInferenceGatewayAsync(UpdateGlobalInferenceGatewayRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateGlobalInferenceGatewayRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateGlobalInferenceGatewayResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateGlobalInferenceGatewayResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Update a hub.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateHub service method.</param>
@@ -25592,6 +27492,92 @@ namespace Amazon.SageMaker
             options.ResponseUnmarshaller = UpdateModelCardResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateModelCardResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates a model monitor configuration. Parameters that you don't specify keep their
+        /// current values. If another request modifies the configuration at the same time, you
+        /// get a <c>ConflictException</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateModelMonitorConfig service method.</param>
+        /// <returns>The response from the UpdateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig">REST API Reference for UpdateModelMonitorConfig Operation</seealso>
+        public virtual UpdateModelMonitorConfigResponse UpdateModelMonitorConfig(UpdateModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateModelMonitorConfigResponse>(request, options);
+        }
+#else
+        internal virtual UpdateModelMonitorConfigResponse UpdateModelMonitorConfig(UpdateModelMonitorConfigRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateModelMonitorConfigResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates a model monitor configuration. Parameters that you don't specify keep their
+        /// current values. If another request modifies the configuration at the same time, you
+        /// get a <c>ConflictException</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The operation runs synchronously and is idempotent. If you retry the request with
+        /// the same <c>ClientToken</c>, you get the result of the original request.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// This operation is in public preview release for Amazon SageMaker AI and is subject
+        /// to change. This feature is not recommended for production environments.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateModelMonitorConfig service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateModelMonitorConfig service method, as returned by SageMaker.</returns>
+        /// <exception cref="Amazon.SageMaker.Model.ConflictException">
+        /// There was a conflict when you attempted to modify a SageMaker entity such as an <c>Experiment</c>
+        /// or <c>Artifact</c>.
+        /// </exception>
+        /// <exception cref="Amazon.SageMaker.Model.ResourceNotFoundException">
+        /// Resource being access is not found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig">REST API Reference for UpdateModelMonitorConfig Operation</seealso>
+        public virtual Task<UpdateModelMonitorConfigResponse> UpdateModelMonitorConfigAsync(UpdateModelMonitorConfigRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateModelMonitorConfigRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateModelMonitorConfigResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateModelMonitorConfigResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

@@ -111,7 +111,7 @@ namespace Amazon.NetworkManager.Model
         /// <summary>
         /// Gets and sets the property RouteTableTimestamp. 
         /// <para>
-        /// The route table creation time.
+        /// The time when Network Manager last collected the routes in the route table.
         /// </para>
         /// </summary>
         public DateTime? RouteTableTimestamp { get; set; }

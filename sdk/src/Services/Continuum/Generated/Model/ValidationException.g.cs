@@ -30,6 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
+    /// The request isn't valid. Check the request parameters and try again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]
@@ -72,7 +73,10 @@ namespace Amazon.Continuum.Model
         public ValidationException(string message, Amazon.Runtime.ErrorType errorType, string errorCode, string requestId, HttpStatusCode statusCode) : base(message, errorType, errorCode, requestId, statusCode) { }
 
         /// <summary>
-        /// Gets and sets the property FieldList.
+        /// Gets and sets the property FieldList. 
+        /// <para>
+        /// The fields that failed validation, if the failure is about specific fields.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

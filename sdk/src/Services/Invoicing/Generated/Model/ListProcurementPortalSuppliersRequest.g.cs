@@ -31,8 +31,9 @@ namespace Amazon.Invoicing.Model
 {
     /// <summary>
     /// Container for the parameters to the ListProcurementPortalSuppliers operation. Returns
-    /// the suppliers configured for a specified procurement portal, including supplier identifiers
-    /// and associated metadata. For faster, more reliable responses, use pagination.
+    /// the allowlisted suppliers for a specified procurement portal, including supplier identifiers
+    /// and associated metadata. Use this operation to select a supplier identifier for every
+    /// portal except Coupa. For faster, more reliable responses, use pagination.
     /// </summary>
     public partial class ListProcurementPortalSuppliersRequest : AmazonInvoicingRequest
     {

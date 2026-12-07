@@ -112,6 +112,22 @@ namespace Amazon.CustomerProfiles.Model
         internal bool IsSetEventTriggerName() => this.EventTriggerName != null;
 
         /// <summary>
+        /// Gets and sets the property IntentFilterDefinition. 
+        /// <para>
+        /// Defines a filter on the intents of a profile. When set, the destination is triggered
+        /// only if the event trigger conditions are met and the profile's intents also meet this
+        /// filter. The intent types used in the filter must be enabled in the intent definition
+        /// of the domain.
+        /// </para>
+        /// </summary>
+        public IntentFilterDefinition IntentFilterDefinition { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IntentFilterDefinition property is set.
+        /// </summary>
+        internal bool IsSetIntentFilterDefinition() => this.IntentFilterDefinition != null;
+
+        /// <summary>
         /// Gets and sets the property ObjectTypeName. 
         /// <para>
         /// The unique name of the object type.

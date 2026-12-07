@@ -130,5 +130,20 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the WorkloadIdentityDetails property is set.
         /// </summary>
         internal bool IsSetWorkloadIdentityDetails() => this.WorkloadIdentityDetails != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the workload identity template that the updated
+        /// AgentCore Runtime uses.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

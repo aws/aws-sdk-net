@@ -105,10 +105,24 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("DataRules", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.DataRules = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("Description", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.Description = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("ErrorMessage", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.ErrorMessage = unmarshaller.Unmarshall(context);
                         continue;
                     }
 
@@ -130,6 +144,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("IntegrationCreateTime", targetDepth))
+                    {
+                        var unmarshaller = NullableDateTimeUnmarshaller.Instance;
+                        unmarshalledObject.IntegrationCreateTime = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("IntegrationName", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
@@ -148,6 +169,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.SourceArn = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("Statistics", targetDepth))
+                    {
+                        var unmarshaller = IntegrationStatisticsUnmarshaller.Instance;
+                        unmarshalledObject.Statistics = unmarshaller.Unmarshall(context);
                         continue;
                     }
 

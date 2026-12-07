@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(UpdateSystemTableConfigurationRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.UpdateSystemTableConfiguration";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "PATCH";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetTableName())
+            {
+                throw new AmazonAthenaException("Request object does not have required field TableName set");
+            }
+            request.AddPathResource("{TableName}", StringUtils.FromString(publicRequest.TableName));
+
+            request.ResourcePath = "/system-tables/configurations/{TableName}";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -74,11 +78,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("KmsKeyArn");
                 context.Writer.WriteStringValue(publicRequest.KmsKeyArn);
-            }
-            if (publicRequest.IsSetTableName())
-            {
-                context.Writer.WritePropertyName("TableName");
-                context.Writer.WriteStringValue(publicRequest.TableName);
             }
 
             writer.WriteEndObject();

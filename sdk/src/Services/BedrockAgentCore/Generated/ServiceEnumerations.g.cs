@@ -231,6 +231,47 @@ namespace Amazon.BedrockAgentCore
     }
 
     /// <summary>
+    /// Constants used for properties of type AmountMode.
+    /// </summary>
+    public class AmountMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant EXACT for AmountMode
+        /// </summary>
+        public static readonly AmountMode EXACT = new AmountMode("EXACT");
+
+        /// <summary>
+        /// Constant UPTO for AmountMode
+        /// </summary>
+        public static readonly AmountMode UPTO = new AmountMode("UPTO");
+
+        /// <summary>
+        /// Constructs a custom AmountMode for a value not among the defined constants.
+        /// </summary>
+        public AmountMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AmountMode FindValue(string value)
+        {
+            return FindValue<AmountMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AmountMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AutomationStreamStatus.
     /// </summary>
     public class AutomationStreamStatus : ConstantClass
@@ -522,6 +563,62 @@ namespace Amazon.BedrockAgentCore
     }
 
     /// <summary>
+    /// Constants used for properties of type BuyerApprovalStatus.
+    /// </summary>
+    public class BuyerApprovalStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant BUYER_APPROVAL_CONFIRMED for BuyerApprovalStatus
+        /// </summary>
+        public static readonly BuyerApprovalStatus BUYER_APPROVAL_CONFIRMED = new BuyerApprovalStatus("BUYER_APPROVAL_CONFIRMED");
+
+        /// <summary>
+        /// Constant BUYER_APPROVAL_EXPIRED for BuyerApprovalStatus
+        /// </summary>
+        public static readonly BuyerApprovalStatus BUYER_APPROVAL_EXPIRED = new BuyerApprovalStatus("BUYER_APPROVAL_EXPIRED");
+
+        /// <summary>
+        /// Constant BUYER_APPROVAL_IN_PROGRESS for BuyerApprovalStatus
+        /// </summary>
+        public static readonly BuyerApprovalStatus BUYER_APPROVAL_IN_PROGRESS = new BuyerApprovalStatus("BUYER_APPROVAL_IN_PROGRESS");
+
+        /// <summary>
+        /// Constant BUYER_APPROVAL_REJECTED for BuyerApprovalStatus
+        /// </summary>
+        public static readonly BuyerApprovalStatus BUYER_APPROVAL_REJECTED = new BuyerApprovalStatus("BUYER_APPROVAL_REJECTED");
+
+        /// <summary>
+        /// Constant BUYER_APPROVAL_REQUIRED for BuyerApprovalStatus
+        /// </summary>
+        public static readonly BuyerApprovalStatus BUYER_APPROVAL_REQUIRED = new BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED");
+
+        /// <summary>
+        /// Constructs a custom BuyerApprovalStatus for a value not among the defined constants.
+        /// </summary>
+        public BuyerApprovalStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BuyerApprovalStatus FindValue(string value)
+        {
+            return FindValue<BuyerApprovalStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BuyerApprovalStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type CapacityProviderSessionStatus.
     /// </summary>
     public class CapacityProviderSessionStatus : ConstantClass
@@ -577,6 +674,98 @@ namespace Amazon.BedrockAgentCore
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator CapacityProviderSessionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CaptureStatus.
+    /// </summary>
+    public class CaptureStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CAPTURED for CaptureStatus
+        /// </summary>
+        public static readonly CaptureStatus CAPTURED = new CaptureStatus("CAPTURED");
+
+        /// <summary>
+        /// Constant CAPTURE_PENDING for CaptureStatus
+        /// </summary>
+        public static readonly CaptureStatus CAPTURE_PENDING = new CaptureStatus("CAPTURE_PENDING");
+
+        /// <summary>
+        /// Constant FAILED for CaptureStatus
+        /// </summary>
+        public static readonly CaptureStatus FAILED = new CaptureStatus("FAILED");
+
+        /// <summary>
+        /// Constructs a custom CaptureStatus for a value not among the defined constants.
+        /// </summary>
+        public CaptureStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CaptureStatus FindValue(string value)
+        {
+            return FindValue<CaptureStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CaptureStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CaptureStrategy.
+    /// </summary>
+    public class CaptureStrategy : ConstantClass
+    {
+        /// <summary>
+        /// Constant FUTURE for CaptureStrategy
+        /// </summary>
+        public static readonly CaptureStrategy FUTURE = new CaptureStrategy("FUTURE");
+
+        /// <summary>
+        /// Constant INSTANT for CaptureStrategy
+        /// </summary>
+        public static readonly CaptureStrategy INSTANT = new CaptureStrategy("INSTANT");
+
+        /// <summary>
+        /// Constant SETUP for CaptureStrategy
+        /// </summary>
+        public static readonly CaptureStrategy SETUP = new CaptureStrategy("SETUP");
+
+        /// <summary>
+        /// Constructs a custom CaptureStrategy for a value not among the defined constants.
+        /// </summary>
+        public CaptureStrategy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CaptureStrategy FindValue(string value)
+        {
+            return FindValue<CaptureStrategy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CaptureStrategy(string value)
         {
             return FindValue(value);
         }
@@ -1979,6 +2168,88 @@ namespace Amazon.BedrockAgentCore
     }
 
     /// <summary>
+    /// Constants used for properties of type JwkEllipticCurve.
+    /// </summary>
+    public class JwkEllipticCurve : ConstantClass
+    {
+        /// <summary>
+        /// Constant P256 for JwkEllipticCurve
+        /// </summary>
+        public static readonly JwkEllipticCurve P256 = new JwkEllipticCurve("P-256");
+
+        /// <summary>
+        /// Constant P384 for JwkEllipticCurve
+        /// </summary>
+        public static readonly JwkEllipticCurve P384 = new JwkEllipticCurve("P-384");
+
+        /// <summary>
+        /// Constant P521 for JwkEllipticCurve
+        /// </summary>
+        public static readonly JwkEllipticCurve P521 = new JwkEllipticCurve("P-521");
+
+        /// <summary>
+        /// Constructs a custom JwkEllipticCurve for a value not among the defined constants.
+        /// </summary>
+        public JwkEllipticCurve(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static JwkEllipticCurve FindValue(string value)
+        {
+            return FindValue<JwkEllipticCurve>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator JwkEllipticCurve(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type JwkKeyType.
+    /// </summary>
+    public class JwkKeyType : ConstantClass
+    {
+        /// <summary>
+        /// Constant EC for JwkKeyType
+        /// </summary>
+        public static readonly JwkKeyType EC = new JwkKeyType("EC");
+
+        /// <summary>
+        /// Constructs a custom JwkKeyType for a value not among the defined constants.
+        /// </summary>
+        public JwkKeyType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static JwkKeyType FindValue(string value)
+        {
+            return FindValue<JwkKeyType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator JwkKeyType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type LanguageRuntime.
     /// </summary>
     public class LanguageRuntime : ConstantClass
@@ -2331,6 +2602,47 @@ namespace Amazon.BedrockAgentCore
     }
 
     /// <summary>
+    /// Constants used for properties of type PayPalEnvironmentType.
+    /// </summary>
+    public class PayPalEnvironmentType : ConstantClass
+    {
+        /// <summary>
+        /// Constant LIVE for PayPalEnvironmentType
+        /// </summary>
+        public static readonly PayPalEnvironmentType LIVE = new PayPalEnvironmentType("LIVE");
+
+        /// <summary>
+        /// Constant SANDBOX for PayPalEnvironmentType
+        /// </summary>
+        public static readonly PayPalEnvironmentType SANDBOX = new PayPalEnvironmentType("SANDBOX");
+
+        /// <summary>
+        /// Constructs a custom PayPalEnvironmentType for a value not among the defined constants.
+        /// </summary>
+        public PayPalEnvironmentType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PayPalEnvironmentType FindValue(string value)
+        {
+            return FindValue<PayPalEnvironmentType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PayPalEnvironmentType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PaymentHttpMethodType.
     /// </summary>
     public class PaymentHttpMethodType : ConstantClass
@@ -2479,6 +2791,138 @@ namespace Amazon.BedrockAgentCore
     }
 
     /// <summary>
+    /// Constants used for properties of type PaymentIntentCurrency.
+    /// </summary>
+    public class PaymentIntentCurrency : ConstantClass
+    {
+        /// <summary>
+        /// Constant EUR for PaymentIntentCurrency
+        /// </summary>
+        public static readonly PaymentIntentCurrency EUR = new PaymentIntentCurrency("EUR");
+
+        /// <summary>
+        /// Constant USD for PaymentIntentCurrency
+        /// </summary>
+        public static readonly PaymentIntentCurrency USD = new PaymentIntentCurrency("USD");
+
+        /// <summary>
+        /// Constructs a custom PaymentIntentCurrency for a value not among the defined constants.
+        /// </summary>
+        public PaymentIntentCurrency(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PaymentIntentCurrency FindValue(string value)
+        {
+            return FindValue<PaymentIntentCurrency>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PaymentIntentCurrency(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PaymentIntentStatus.
+    /// </summary>
+    public class PaymentIntentStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTHORIZED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus AUTHORIZED = new PaymentIntentStatus("AUTHORIZED");
+
+        /// <summary>
+        /// Constant CANCELLED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus CANCELLED = new PaymentIntentStatus("CANCELLED");
+
+        /// <summary>
+        /// Constant CAPTURED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus CAPTURED = new PaymentIntentStatus("CAPTURED");
+
+        /// <summary>
+        /// Constant CREATED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus CREATED = new PaymentIntentStatus("CREATED");
+
+        /// <summary>
+        /// Constant FAILED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus FAILED = new PaymentIntentStatus("FAILED");
+
+        /// <summary>
+        /// Constant INITIATED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus INITIATED = new PaymentIntentStatus("INITIATED");
+
+        /// <summary>
+        /// Constant PARTIALLY_CAPTURED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus PARTIALLY_CAPTURED = new PaymentIntentStatus("PARTIALLY_CAPTURED");
+
+        /// <summary>
+        /// Constant PAYMENT_DECLINED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus PAYMENT_DECLINED = new PaymentIntentStatus("PAYMENT_DECLINED");
+
+        /// <summary>
+        /// Constant REAUTH_REQUIRED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus REAUTH_REQUIRED = new PaymentIntentStatus("REAUTH_REQUIRED");
+
+        /// <summary>
+        /// Constant SAVED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus SAVED = new PaymentIntentStatus("SAVED");
+
+        /// <summary>
+        /// Constant SAVE_FAILED for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus SAVE_FAILED = new PaymentIntentStatus("SAVE_FAILED");
+
+        /// <summary>
+        /// Constant SAVE_PENDING for PaymentIntentStatus
+        /// </summary>
+        public static readonly PaymentIntentStatus SAVE_PENDING = new PaymentIntentStatus("SAVE_PENDING");
+
+        /// <summary>
+        /// Constructs a custom PaymentIntentStatus for a value not among the defined constants.
+        /// </summary>
+        public PaymentIntentStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PaymentIntentStatus FindValue(string value)
+        {
+            return FindValue<PaymentIntentStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PaymentIntentStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PaymentSessionStatus.
     /// </summary>
     public class PaymentSessionStatus : ConstantClass
@@ -2565,6 +3009,11 @@ namespace Amazon.BedrockAgentCore
     /// </summary>
     public class PaymentType : ConstantClass
     {
+        /// <summary>
+        /// Constant AWS_BILLING_X402 for PaymentType
+        /// </summary>
+        public static readonly PaymentType AWS_BILLING_X402 = new PaymentType("AWS_BILLING_X402");
+
         /// <summary>
         /// Constant CRYPTO_X402 for PaymentType
         /// </summary>

@@ -24,7 +24,7 @@ A **removed** line in generated output is a red flag — investigate it, do not 
 - Public method signatures (name, parameters, return type)
 - `[AWSProperty]` attributes on public members (Required, Min, Max)
 - XML doc comments on public types and members (content, not formatting)
-- `partial` modifier on all generated types
+- `partial` modifier on generated types (see below for the three kinds that are not)
 - Namespace structure (`{Namespace}`, `{Namespace}.Model`)
 - `internal bool IsSet{Property}()` per member — the public `AWSSDKUtils.IsPropertySet`
   reflection API and existing marshallers invoke these by name
@@ -175,15 +175,16 @@ alone for its partitions and endpoints merges, so any change to them has to be m
   private `USEast1Regional` precedes `USEast1` for S3.
 - `Amazon.Runtime/Internal/Endpoints/StandardLibrary/Partition.generated.cs` (`PartitionWriter`): the endpoint
   rules' partition lookup tables, including the `*-global` regions.
+- S3's `Generated/S3Enumerations.cs` (`S3RegionWriter`): an `S3Region` constant per region, with the same names,
+  order and `*-global` skip as `RegionEndpoint`. Its values are the region codes, except S3's legacy `us-east-1`
+  (`""`) and `eu-west-1` (`"EU"`). S3's own run leaves it out of its stale-file cleanup.
 
 From `_sdk-versions.json` (`CoreVersionWriter`): Core's `Properties/AssemblyInfo.cs`,
 `Amazon.Util/Internal/InternalSDKUtils.generated.cs` and the git-ignored `AWSSDK.Core.nuspec`. `AssemblyInfo.cs`
 shares the services' `FileHeader.WriteAssemblyInfoBody`, and C2J's `CoreAssemblyInfo.tt` matches it. From
 `sdk-default-configuration.json` (`DefaultConfigurationModeWriter`): `Amazon.Runtime/DefaultConfigurationMode.generated.cs`.
 
-Core's files are written unformatted and, as C2J trims them, without a final newline. S3's `S3Enumerations.cs`,
-built from `partitions.json`, stays with C2J until S3 migrates: C2J deletes any file under an unmigrated service's
-`Generated/` folder that it didn't write in that run, and it runs after the Smithy generator.
+Core's files are written unformatted and, as C2J trims them, without a final newline.
 
 Each extension under `extensions/src` with a nuspec gets its `ExtensionVersions` entry stamped into the nuspec and
 `Properties/AssemblyInfo.cs` (`ExtensionVersionUpdater`). Those files are hand-written, so they're edited in place;
@@ -250,15 +251,16 @@ differ (see `marshalling`). Each `@streaming` union is emitted once, however man
 | Client class | `AmazonServiceClient, IAmazon{BaseName}` |
 | Service exception base | `AmazonServiceException` |
 | Service request base | `AmazonWebServiceRequest` |
-| Request classes | `Amazon{BaseName}Request` (the service request base), or `service.requestBaseClass` |
+| Request classes | `Amazon{BaseName}Request` (the service request base), or `service.requestBaseClass`; `inheritAlternateBaseClass` on the input wins over both |
 | Response classes | `AmazonWebServiceResponse`, plus `, IDisposable` when an output member is `@streaming` (emits a `#region Dispose Pattern` that disposes each streaming member's stream). With `service.streamingResponseBaseClass`, a response with a `@streaming` blob member derives from that class instead, without the member (the unmarshaller assigns its `ResponseStream`) |
-| Structure classes | No base type (plain class) |
+| Structure classes | No base type (plain class), or its `inheritAlternateBaseClass` (S3's `PartETag : IComparable<PartETag>`) |
 | Exception classes | `Amazon{BaseName}Exception` (the service exception base) |
 | Config class (`Amazon{BaseName}Config`) | `ClientConfig` |
 
 ## All Types Are `partial`
 
-Every generated class and interface uses the `partial` modifier.
+Every generated class and interface uses the `partial` modifier, except the enums, the paginator factory with its
+interface, and the paginator interfaces. Those are `partial` only with `service.partialEnumsAndPaginators`.
 
 ## Property Pattern
 
@@ -289,10 +291,28 @@ required.
 **Exception — `emitIsSetProperties` customization.** A listed member (shape name → modeled member
 names) also gets a public `bool Is{Property}Set { get; set; }` whose accessors call
 `InternalSDKUtils.GetIsSet`/`SetIsSet(value, ref field)`. A property can't be passed by `ref`, so the
-member gets a private `_{Property}` backing field (collections keep the `InitializeCollections`
-initializer) instead of an auto-property. `IsSet{Property}()` returns `Is{Property}Set`. Only nullable
-value types and collections have `SetIsSet` overloads; any other listed member throws. Doc text
-matches C2J's `StructureGenerator.tt`.
+member gets a private `_{Property}` backing field (collections keep the `InitializeCollections` initializer)
+instead of an auto-property. `IsSet{Property}()` returns `Is{Property}Set`. Only nullable value types and
+collections have `SetIsSet` overloads; any other listed member throws. Doc text matches C2J's
+`StructureGenerator.tt`.
+
+**Exception — `injectPropertyGetter`/`injectPropertySetter` (S3; C2J's `injectXmlPropertyGetter`/`Setter`).**
+The lines replace that accessor verbatim, and the member gets a backing field the injected code reads; the other accessor is
+`get { return this._field; }`/`set { this._field = value; }`. `IsSet{Property}()` checks the field, since an
+injected getter can hide a null (`?? new LifecycleConfiguration()`). Both keys sit in the modeled member's
+entry like every other `modify` key. C2J reads them by the emitted name instead, so S3's renamed members kept
+them in a second entry (`ModifiedSinceDate` beside `CopySourceIfModifiedSince`), merged into the modeled member's entry when S3 migrated.
+
+An injected-accessor backing field is named as C2J names it, `_` + the camel-cased property name
+(`_modifiedSinceDate`), because the injected lines are C2J's and refer to it.
+
+`injectPrivateMemberAssignment` lines replace that field's declaration, to give it a default.
+
+`injectIsSet` lines replace the `IsSet` body and read the same `_camelCase` field. `skipSetter` drops the
+setter and needs an injected getter; `skipPrivateMember` drops the field, so both accessors must be injected (or the setter skipped).
+
+`additionalDocumentation` entries are deduplicated (C2J's HashSet), joined and written uncleaned after a property's `</summary>`.
+`shapeDocumentation` and an operation's `documentation` set `@documentation` in the transform, so every writer sees them.
 
 **`[AWSProperty]` attribute rules:**
 - `Required=true` when member has `@required` trait, unless it also carries `@idempotencyToken` (the SDK fills it)
@@ -322,13 +342,13 @@ with nothing hand-written; the C2J-inherited `generate-client-constructors` and 
 and stay in metadata.json. A hook with a Smithy
 trait equivalent (`deprecatedMessage`, `renameShape`), or a structural edit (a member-keyed `renameShape`, `exclude`, `useWrappingResult`), is folded into the model in-memory by
 `CustomizationTransform.Apply` before the `ServiceIndex` is built; every other hook is checked by
-`CustomizationTransform` and read from `GenerationContext.Customizations` by shape and member
+`CustomizationValidator` and read from `GenerationContext.Customizations` by shape and member
 name where the member is resolved (`TypeMapper.ResolveMembers`), never stored on a shape. An unknown
 hook key fails deserialization (fail-closed) rather than silently diverging from C2J.
 
 `shapeSubstitutions.renameShape` is applied first, as an entry in the service's `rename` map (the shape ID
 is unchanged, so targets still resolve). Every hook keys a renamed shape by its modeled name. C2J keys a renamed
-structure by its new name, so S3's entries for its renamed structures must be rekeyed on migration. Wire error codes
+structure by its new name; S3's entries were rekeyed by modeled name when it migrated. Wire error codes
 keep the modeled name. A model that already renames the shape fails; so does a name another shape already emits, except
 service, resource and operation shapes, which emit no type.
 A Smithy-only `"Structure$member"` key instead copies that member's target under the new name (QApps: one
@@ -353,6 +373,11 @@ nothing targets it.
   operation-keyed hooks keep the modeled name (the lookup helpers accept the C# name the writers pass);
   `simpleMethods`, `noArgOverloads` and `simpleConstructors` take the C# name, as C2J does.
 - `operationModifiers.{Operation}.stopPaginationOnSameToken` stops on a repeated token (CloudWatch Logs `GetLogEvents`).
+- `operationModifiers.{Operation}.excludePaginators` writes no paginator class or interface for the operation; the
+  factory still returns the hand-written ones (S3 `ListParts`). It fails together with `stopPaginationOnSameToken`
+  and on an operation that is not paginated.
+- `operationModifiers.{Operation}.excludeResultKey` — not supported; the key fails to load. Leave the entry out of the
+  operation's `paginators` items instead (S3 `ListObjectVersions`).
 - `operationModifiers.{Operation}.skipChecksumDuringMarshalling` drops the marshaller's checksum call (S3 `PutObject`,
   `UploadPart`).
 - The Smithy-only `service` section (one file per service) replaces C2J's `ServiceId == "S3"` branches. Each key names
@@ -372,15 +397,19 @@ nothing targets it.
     half must implement, so a missing file fails to compile: `BeforeInjectHostPrefix` (S3's SigV2/KMS tweaks) and
     `TryMapNonGeneratedRequest` (maps presigned/ACL requests and returns early, ahead of the per-operation blocks).
     Needs an endpoint rule set, else generation fails.
+  - `partialEnumsAndPaginators`: the enums, the paginator factory with its interface, and the paginator interfaces are
+    `partial` (S3 adds to them by hand). C2J hard-codes this for S3.
   - `endpointResolvedLabel`, `keepGreedyLabelLeadingSlash`, `requiredLabelServiceExceptionOperations`: change the
     `@httpLabel` handling (see marshalling).
 
 Three convenience hooks add hand-picked public members, read from `GenerationContext.Customizations` (not folded into the
 model). A form names members by C# property name (case-insensitive); a stale operation/class/member reference fails
-generation, as the other hooks do (`CustomizationTransform.Validate` for the operation/class key, `ConvenienceMembers.Resolve`
+generation, as the other hooks do (`CustomizationValidator.Validate` for the operation/class key, `ConvenienceMembers.Resolve`
 for a form member). All three carry the member `@documentation` onto the parameters via `DocumentationFormatter.ParamDocFor*`.
 - `noArgOverloads` — parameterless client overloads (sync + async), via `ClientClassWriter`/`ClientInterfaceWriter`.
 - `simpleMethods` — client overloads taking listed request members positionally (sync + async), same writers.
+- `suppressSimpleMethodExceptionDocs` — not supported; the key fails to load. S3's client methods get `<exception>`
+  tags, which C2J leaves off.
 - `simpleConstructors` — request/structure constructors taking listed members, via `OperationWriter`/`StructureWriter` using
   `SimpleConstructorWriter` (assigns the property, not C2J's backing field — same constructor signature).
 
@@ -410,12 +439,15 @@ Hooks that remove or reshape what is emitted:
   - The target keeps its class, as in C2J (S3's `Delete`), unless `excludeShapes` lists it.
   - It runs before `shapeModifiers`, which address the flattened members on the parent as C2J does, and drops their
     `@required` (C2J checks it against the parent).
+- `mergedEnums` (S3) copies an enum's values into the enum it maps to (deduplicated by value, before
+  `shapeModifiers`), and the merged enum gets no class. As in C2J, a member targeting it is still typed by its name, so
+  S3 `dataTypeSwap`s those members to the target.
 - `useWrappingResult` moves the output under one member, `wrappedResultMember`, of a new output structure. The response
   has a single property of the output's type, paginator paths go through it, and the JSON, CBOR and ec2Query response
   unmarshallers read it from the whole body.
 
-- What Smithy supports today is whatever `Generation/Customizations/CustomizationsModel.cs` parses;
-  each hook's per-level behavior lives on that record, its `Apply`/`Validate` step, and its lookup.
+- What Smithy supports today is whatever `Generation/Customizations/CustomizationsModel.cs` and `Sections/` parse;
+  each hook's per-level behavior lives on those records, its `Apply`/`Validate` step, and its lookup.
 - What each hook means (and every hook C2J has) is documented in `generator/customization-hooks.md`.
 
 ## Reference: Existing Generator
@@ -438,7 +470,9 @@ generator's `CleanupDocumentation` (`ServiceClientGeneratorLib/Generators/BaseGe
 The transform, in order:
 - Collapse runs of whitespace (the source doc's newlines + indentation) to single spaces. The
   meaningful `<para>` line breaks are inserted afterward.
-- `<code>...</code>` → `<c>...</c>`
+- `<code>...</code>` → `<c>...</c>`; a span holding an XML example with prefixed attributes (S3's
+  `<Grantee xmlns:xsi=... xsi:type=...>`) is escaped to text, as C2J's docs.json had it — SDKDocGenerator fails
+  on a prefixed attribute name, which compiles fine, so only the doc build catches it
 - `<p>...</p>` → `<para>...</para>` (including `<p>` tags carrying attributes)
 - Strip `<br>`, `<fullname>`, `<function>`, `<p/>` (bare and attribute-carrying forms)
 - `<i>...</i>` → keep as-is

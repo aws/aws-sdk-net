@@ -32,7 +32,7 @@ namespace Amazon.OpenSearchMemory
     public partial class AmazonOpenSearchMemoryConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("OpenSearchMemory", "4.1.0.1");
+            InternalSDKUtils.BuildUserAgentString("OpenSearchMemory", "4.1.0.2");
 
         private static readonly AmazonOpenSearchMemoryEndpointResolver EndpointResolver =
             new AmazonOpenSearchMemoryEndpointResolver();

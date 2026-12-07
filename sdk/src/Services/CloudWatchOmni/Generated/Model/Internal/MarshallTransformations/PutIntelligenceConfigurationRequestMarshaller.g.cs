@@ -67,6 +67,21 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
             {
                 writer.WriteStartMap(null);
                 var context = new CborMarshallerContext(request, writer);
+                if (publicRequest.IsSetAutoInvestigations())
+                {
+                    context.Writer.WriteTextString("autoInvestigations");
+                    context.Writer.WriteStartArray(publicRequest.AutoInvestigations.Count);
+                    foreach (var publicRequestAutoInvestigationsListValue in publicRequest.AutoInvestigations)
+                    {
+                        context.Writer.WriteStartMap(null);
+
+                        var marshaller = AutoInvestigationEntryMarshaller.Instance;
+                        marshaller.Marshall(publicRequestAutoInvestigationsListValue, context);
+
+                        context.Writer.WriteEndMap();
+                    }
+                    context.Writer.WriteEndArray();
+                }
                 if (publicRequest.IsSetClientToken())
                 {
                     context.Writer.WriteTextString("clientToken");
@@ -77,10 +92,30 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                     context.Writer.WriteTextString("clientToken");
                     context.Writer.WriteTextString(Guid.NewGuid().ToString());
                 }
+                if (publicRequest.IsSetIntelligenceEnabled())
+                {
+                    context.Writer.WriteTextString("intelligenceEnabled");
+                    context.Writer.WriteBoolean(publicRequest.IntelligenceEnabled.Value);
+                }
                 if (publicRequest.IsSetKmsKeyArn())
                 {
                     context.Writer.WriteTextString("kmsKeyArn");
                     context.Writer.WriteTextString(publicRequest.KmsKeyArn);
+                }
+                if (publicRequest.IsSetNotificationTargets())
+                {
+                    context.Writer.WriteTextString("notificationTargets");
+                    context.Writer.WriteStartArray(publicRequest.NotificationTargets.Count);
+                    foreach (var publicRequestNotificationTargetsListValue in publicRequest.NotificationTargets)
+                    {
+                        context.Writer.WriteStartMap(null);
+
+                        var marshaller = IntelligenceNotificationTargetEntryMarshaller.Instance;
+                        marshaller.Marshall(publicRequestNotificationTargetsListValue, context);
+
+                        context.Writer.WriteEndMap();
+                    }
+                    context.Writer.WriteEndArray();
                 }
                 if (publicRequest.IsSetRemoveKmsKey())
                 {

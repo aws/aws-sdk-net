@@ -33,6 +33,7 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
 {
     public partial class PutBucketMetricsConfigurationRequestMarshaller : IMarshaller<IRequest, PutBucketMetricsConfigurationRequest>, IMarshaller<IRequest, AmazonWebServiceRequest>
     {
+        // Kept for compatibility: MetricsConfigurationMarshaller writes the filter now.
         /// <summary>
         /// Custom marshaller for Metrics Filter
         /// </summary>
@@ -40,15 +41,7 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
         /// <param name="xmlWriter"></param>
         public void MetricsFilterCustomMarshall(PutBucketMetricsConfigurationRequest publicRequest, XmlWriter xmlWriter)
         {
-            if (publicRequest.MetricsConfiguration.MetricsFilter != null)
-            {
-                xmlWriter.WriteStartElement("Filter");
-                if (publicRequest.MetricsConfiguration.MetricsFilter.MetricsFilterPredicate != null)
-                {
-                    publicRequest.MetricsConfiguration.MetricsFilter.MetricsFilterPredicate.Accept(new MetricsPredicateVisitor(xmlWriter));
-                }
-                xmlWriter.WriteEndElement();
-            }
+            MetricsConfigurationMarshaller.Instance.MetricsFilterCustomMarshall(publicRequest.MetricsConfiguration, xmlWriter);
         }
 
         // preserving this logic https://github.com/aws/aws-sdk-net-staging/blob/aaa45084f08d8a778582048974d0246f5707f213/sdk/src/Services/S3/Custom/Model/Internal/MarshallTransformations/PutBucketMetricsConfigurationRequestMarshaller.cs#L91

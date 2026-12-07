@@ -109,7 +109,7 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// The ARN of the updated policy.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 96, Max = 203)]
+        [AWSProperty(Required = true, Min = 95, Max = 202)]
         public string PolicyArn { get; set; }
 
         /// <summary>

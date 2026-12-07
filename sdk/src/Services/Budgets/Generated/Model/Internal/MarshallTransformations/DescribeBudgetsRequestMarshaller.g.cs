@@ -80,6 +80,16 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("MaxResults");
                 context.Writer.WriteNumberValue(publicRequest.MaxResults.Value);
             }
+            if (publicRequest.IsSetMetrics())
+            {
+                context.Writer.WritePropertyName("Metrics");
+                context.Writer.WriteStartArray();
+                foreach (var publicRequestMetricsListValue in publicRequest.Metrics)
+                {
+                    context.Writer.WriteStringValue(publicRequestMetricsListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
             if (publicRequest.IsSetNextToken())
             {
                 context.Writer.WritePropertyName("NextToken");

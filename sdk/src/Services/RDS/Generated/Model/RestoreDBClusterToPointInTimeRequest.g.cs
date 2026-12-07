@@ -296,6 +296,32 @@ namespace Amazon.RDS.Model
         internal bool IsSetDBSubnetGroupName() => this.DBSubnetGroupName != null;
 
         /// <summary>
+        /// Gets and sets the property DataGroupRestoreConfigurations. 
+        /// <para>
+        /// A list of the data groups to restore, with optional encryption settings for each one.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you don't specify this parameter, Amazon RDS restores all of the data groups. If
+        /// you specify it, Amazon RDS restores only the data groups in the list. Restored data
+        /// groups get new identifiers.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 100)]
+        public List<DataGroupRestoreConfiguration> DataGroupRestoreConfigurations { get; set; } = AWSConfigs.InitializeCollections ? new List<DataGroupRestoreConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the DataGroupRestoreConfigurations property is set.
+        /// </summary>
+        internal bool IsSetDataGroupRestoreConfigurations() => this.DataGroupRestoreConfigurations != null && (this.DataGroupRestoreConfigurations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property DeletionProtection. 
         /// <para>
         /// Specifies whether to enable deletion protection for the DB cluster. The database can't

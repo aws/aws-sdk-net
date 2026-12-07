@@ -35,9 +35,8 @@ namespace Amazon.Continuum.Model
     public partial class GitLabConfiguration
     {
         /// <summary>
-        /// Gets and sets the property AccessToken. The GitLab access token (personal, group or
-        /// project). Write-only; not stored or returned after creation. If the token carries
-        /// the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+        /// Gets and sets the property AccessToken. GitLab access token. Write-only; not stored
+        /// or returned after creation.
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 512)]
         public string AccessToken { get; set; }
@@ -48,8 +47,8 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAccessToken() => this.AccessToken != null;
 
         /// <summary>
-        /// Gets and sets the property InstanceUrl. The HTTPS base URL of the GitLab instance
-        /// (gitlab.com or self-managed).
+        /// Gets and sets the property InstanceUrl. HTTPS base URL of the GitLab instance (gitlab.com
+        /// or self-managed).
         /// </summary>
         [AWSProperty(Required = true, Min = 9, Max = 2083)]
         public string InstanceUrl { get; set; }
@@ -60,7 +59,7 @@ namespace Amazon.Continuum.Model
         internal bool IsSetInstanceUrl() => this.InstanceUrl != null;
 
         /// <summary>
-        /// Gets and sets the property TargetPath. The group or project path the integration targets.
+        /// Gets and sets the property TargetPath. Group or project path the integration targets.
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string TargetPath { get; set; }

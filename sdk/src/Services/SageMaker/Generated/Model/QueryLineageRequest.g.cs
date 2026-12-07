@@ -103,6 +103,20 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetIncludeEdges() => this.IncludeEdges.HasValue;
 
         /// <summary>
+        /// Gets and sets the property IncludeSource. 
+        /// <para>
+        /// Set to <c>True</c> to include the <c>Source</c> of each lineage entity in the response.
+        /// The default is <c>False</c>.
+        /// </para>
+        /// </summary>
+        public bool? IncludeSource { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IncludeSource property is set.
+        /// </summary>
+        internal bool IsSetIncludeSource() => this.IncludeSource.HasValue;
+
+        /// <summary>
         /// Gets and sets the property MaxDepth. 
         /// <para>
         /// The maximum depth in lineage relationships from the <c>StartArns</c> that are traversed.

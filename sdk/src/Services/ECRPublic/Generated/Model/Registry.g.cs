@@ -55,6 +55,32 @@ namespace Amazon.ECRPublic.Model
         internal bool IsSetAliases() => this.Aliases != null && (this.Aliases.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property PremiumRegistryUri. 
+        /// <para>
+        /// The URI of the endpoint for the premium repositories in the registry.
+        /// </para>
+        /// </summary>
+        public string PremiumRegistryUri { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PremiumRegistryUri property is set.
+        /// </summary>
+        internal bool IsSetPremiumRegistryUri() => this.PremiumRegistryUri != null;
+
+        /// <summary>
+        /// Gets and sets the property PremiumStatus. 
+        /// <para>
+        /// Indicates whether the registry is enabled for premium repositories.
+        /// </para>
+        /// </summary>
+        public RegistryPremiumStatus PremiumStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PremiumStatus property is set.
+        /// </summary>
+        internal bool IsSetPremiumStatus() => this.PremiumStatus != null;
+
+        /// <summary>
         /// Gets and sets the property RegistryArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the public registry.

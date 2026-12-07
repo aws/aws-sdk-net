@@ -57,6 +57,14 @@ namespace Amazon.CustomerProfiles.Model
         }
 
         /// <summary>
+        /// Paginator for ListDomainReplicaDefinitions operation
+        /// </summary>
+        public IListDomainReplicaDefinitionsPaginator ListDomainReplicaDefinitions(ListDomainReplicaDefinitionsRequest request)
+        {
+            return new ListDomainReplicaDefinitionsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListEventStreams operation
         /// </summary>
         public IListEventStreamsPaginator ListEventStreams(ListEventStreamsRequest request)
@@ -70,6 +78,14 @@ namespace Amazon.CustomerProfiles.Model
         public IListEventTriggersPaginator ListEventTriggers(ListEventTriggersRequest request)
         {
             return new ListEventTriggersPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListIntentTypes operation
+        /// </summary>
+        public IListIntentTypesPaginator ListIntentTypes(ListIntentTypesRequest request)
+        {
+            return new ListIntentTypesPaginator(this.client, request);
         }
 
         /// <summary>

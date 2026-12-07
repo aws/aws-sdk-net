@@ -129,6 +129,28 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
+        /// Gets and sets the property CpuConfigurations. 
+        /// <para>
+        /// The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration
+        /// when omitted. At most one entry is permitted. Immutable after creation. Supported
+        /// only with Runtime platform version V2.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 1)]
+        public List<CpuConfiguration> CpuConfigurations { get; set; } = AWSConfigs.InitializeCollections ? new List<CpuConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the CpuConfigurations property is set.
+        /// </summary>
+        internal bool IsSetCpuConfigurations() => this.CpuConfigurations != null && (this.CpuConfigurations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// The description of the AgentCore Runtime.
@@ -320,5 +342,23 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the Tags property is set.
         /// </summary>
         internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore
+        /// Runtime an identity, so that the agent's AWS calls carry that identity. The template
+        /// must be in your own account or owned by your organization, and you need the <c>iam:PassWorkloadIdentityTemplate</c>
+        /// permission to pass it. Supported only on a runtime that uses platform version V2 or
+        /// the Instances compute type. Agent and workload identity is in preview.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

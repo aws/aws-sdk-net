@@ -112,9 +112,10 @@ namespace Amazon.EC2.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>launch.block-device-mapping.volume-type</c> - The type of EBS volume: <c>gp2</c>
-        /// or <c>gp3</c> for General Purpose SSD, <c>io1</c> or <c>io2</c> for Provisioned IOPS
-        /// SSD, <c>st1</c> for Throughput Optimized HDD, <c>sc1</c> for Cold HDD, or <c>standard</c>
-        /// for Magnetic.
+        /// or <c>gp3</c> for General Purpose SSD, <c>gp3a</c> for General Purpose Adaptive SSD,
+        /// <c>io1</c> or <c>io2</c> for Provisioned IOPS SSD, <c>io2a</c> for Provisioned IOPS
+        /// Adaptive SSD, <c>st1</c> for Throughput Optimized HDD, <c>sc1</c> for Cold HDD, or
+        /// <c>standard</c> for Magnetic.
         /// </para>
         ///  </li> <li> 
         /// <para>

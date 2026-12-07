@@ -81,6 +81,14 @@ namespace Amazon.Continuum.Model
         }
 
         /// <summary>
+        /// Paginator for ListDecisionEvidence operation
+        /// </summary>
+        public IListDecisionEvidencePaginator ListDecisionEvidence(ListDecisionEvidenceRequest request)
+        {
+            return new ListDecisionEvidencePaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListEnvironments operation
         /// </summary>
         public IListEnvironmentsPaginator ListEnvironments(ListEnvironmentsRequest request)
@@ -94,6 +102,30 @@ namespace Amazon.Continuum.Model
         public IListIntegrationsPaginator ListIntegrations(ListIntegrationsRequest request)
         {
             return new ListIntegrationsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPackageDecisions operation
+        /// </summary>
+        public IListPackageDecisionsPaginator ListPackageDecisions(ListPackageDecisionsRequest request)
+        {
+            return new ListPackageDecisionsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListSupplyChainPolicies operation
+        /// </summary>
+        public IListSupplyChainPoliciesPaginator ListSupplyChainPolicies(ListSupplyChainPoliciesRequest request)
+        {
+            return new ListSupplyChainPoliciesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListSupplyChainPolicyExceptions operation
+        /// </summary>
+        public IListSupplyChainPolicyExceptionsPaginator ListSupplyChainPolicyExceptions(ListSupplyChainPolicyExceptionsRequest request)
+        {
+            return new ListSupplyChainPolicyExceptionsPaginator(this.client, request);
         }
     }
 }

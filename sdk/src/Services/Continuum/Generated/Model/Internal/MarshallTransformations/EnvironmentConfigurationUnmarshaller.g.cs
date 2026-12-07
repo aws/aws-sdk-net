@@ -53,6 +53,20 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("focusMode", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.FocusMode = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("issueBudget", targetDepth, ref reader))
+                {
+                    var unmarshaller = IssueBudgetUnmarshaller.Instance;
+                    unmarshalledObject.IssueBudget = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("network", targetDepth, ref reader))
                 {
                     var unmarshaller = EnvironmentNetworkConfigurationUnmarshaller.Instance;

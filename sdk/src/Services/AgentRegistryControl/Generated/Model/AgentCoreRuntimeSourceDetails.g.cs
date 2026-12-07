@@ -72,5 +72,21 @@ namespace Amazon.AgentRegistryControl.Model
         /// Checks to see if the WorkloadIdentityDetails property is set.
         /// </summary>
         internal bool IsSetWorkloadIdentityDetails() => this.WorkloadIdentityDetails != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template associated with
+        /// the AgentCore Runtime resource. Present when the runtime has a workload identity template
+        /// configured. Otherwise, this field is absent.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

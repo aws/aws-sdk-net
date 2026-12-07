@@ -793,6 +793,30 @@ namespace Amazon.EC2.Model
         }
 
         /// <summary>
+        /// Paginator for DescribeSecondaryNetworkAclAssociations operation
+        /// </summary>
+        public IDescribeSecondaryNetworkAclAssociationsPaginator DescribeSecondaryNetworkAclAssociations(DescribeSecondaryNetworkAclAssociationsRequest request)
+        {
+            return new DescribeSecondaryNetworkAclAssociationsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeSecondaryNetworkAclEntries operation
+        /// </summary>
+        public IDescribeSecondaryNetworkAclEntriesPaginator DescribeSecondaryNetworkAclEntries(DescribeSecondaryNetworkAclEntriesRequest request)
+        {
+            return new DescribeSecondaryNetworkAclEntriesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeSecondaryNetworkAcls operation
+        /// </summary>
+        public IDescribeSecondaryNetworkAclsPaginator DescribeSecondaryNetworkAcls(DescribeSecondaryNetworkAclsRequest request)
+        {
+            return new DescribeSecondaryNetworkAclsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeSecondaryNetworks operation
         /// </summary>
         public IDescribeSecondaryNetworksPaginator DescribeSecondaryNetworks(DescribeSecondaryNetworksRequest request)
@@ -1054,6 +1078,70 @@ namespace Amazon.EC2.Model
         public IDescribeVerifiedAccessTrustProvidersPaginator DescribeVerifiedAccessTrustProviders(DescribeVerifiedAccessTrustProvidersRequest request)
         {
             return new DescribeVerifiedAccessTrustProvidersPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTableAssociations operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTableFib operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewayRouteTableFibPaginator DescribeVirtualEdgeNetworkGatewayRouteTableFib(DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTableRib operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewayRouteTableRibPaginator DescribeVirtualEdgeNetworkGatewayRouteTableRib(DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRouteTables operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewayRouteTablesPaginator DescribeVirtualEdgeNetworkGatewayRouteTables(DescribeVirtualEdgeNetworkGatewayRouteTablesRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewayRouteTablesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGatewayRoutes operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewayRoutesPaginator DescribeVirtualEdgeNetworkGatewayRoutes(DescribeVirtualEdgeNetworkGatewayRoutesRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewayRoutesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkGateways operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkGatewaysPaginator DescribeVirtualEdgeNetworkGateways(DescribeVirtualEdgeNetworkGatewaysRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkGatewaysPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeVirtualEdgeNetworkRouteServerPeers operation
+        /// </summary>
+        public IDescribeVirtualEdgeNetworkRouteServerPeersPaginator DescribeVirtualEdgeNetworkRouteServerPeers(DescribeVirtualEdgeNetworkRouteServerPeersRequest request)
+        {
+            return new DescribeVirtualEdgeNetworkRouteServerPeersPaginator(this.client, request);
         }
 
         /// <summary>

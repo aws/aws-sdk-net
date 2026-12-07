@@ -27,23 +27,70 @@ internal static class ShapeModifiers
                 shape.SetDeprecatedMessage(shapeMessage);
             }
 
-            // TODO: S3's excludeFromMarshalling and excludeFromUnmarshalling keep the member on the class but off the
-            // wire, so they need a marshalling-level flag rather than this removal.
+            if (modifier.ShapeDocumentation is { } shapeDocumentation)
+            {
+                if (shapeDocumentation.Count == 0)
+                {
+                    throw new GeneratorException($"shapeModifiers['{shapeName}'] sets an empty shapeDocumentation.");
+                }
+
+                shape.SetDocumentation(shape.GetDocumentation() + string.Concat(shapeDocumentation.Select(entry => entry + " ")));
+            }
+
+            // An inject's originalMember names a member as modeled, which exclude drops.
+            var modeledMembers = new Dictionary<string, MemberShape>();
+
             foreach (var memberName in modifier.Exclude)
             {
-                if (shape is not StructureShape excluded || !excluded.Members.Remove(memberName))
+                // An enum's entries are keyed by wire value, like its modify entries (S3's Permission keeps only hand-written values).
+                if (shape is EnumShape excludedEnum)
+                {
+                    string? excludedKey = null;
+                    foreach (var (key, value) in excludedEnum.Members)
+                    {
+                        if (value.GetEnumValue() == memberName)
+                        {
+                            excludedKey = key;
+                        }
+                    }
+
+                    if (excludedKey is null)
+                    {
+                        throw new GeneratorException($"shapeModifiers['{shapeName}'] excludes value '{memberName}', which the enum does not have.");
+                    }
+
+                    excludedEnum.Members.Remove(excludedKey);
+                    continue;
+                }
+
+                if (shape is not StructureShape excluded || !excluded.Members.Remove(memberName, out var removed))
                 {
                     throw new GeneratorException($"shapeModifiers['{shapeName}'] excludes member '{memberName}', which the shape does not have.");
                 }
+                modeledMembers[memberName] = removed;
             }
 
             foreach (var (memberName, injector) in modifier.Inject.SelectMany(entry => entry))
             {
+                // On an enum the entry adds a value (S3's ObjectCannedACL gets "log-delivery-write").
+                if (shape is EnumShape injectedEnum)
+                {
+                    if (injectedEnum.Members.Values.Any(existing => existing.GetEnumValue() == memberName))
+                    {
+                        throw new GeneratorException($"shapeModifiers['{shapeName}'] injects value '{memberName}', which the enum already has.");
+                    }
+
+                    var value = new MemberShape { Target = ShapeId.Unit };
+                    value.SetEnumValue(memberName);
+                    injectedEnum.Members[memberName] = value;
+                    continue;
+                }
+
                 if (shape is not StructureShape target)
                 {
-                    throw new GeneratorException($"shapeModifiers['{shapeName}'] injects '{memberName}' into a '{shape.Type}' shape; only structures are supported.");
+                    throw new GeneratorException($"shapeModifiers['{shapeName}'] injects '{memberName}' into a '{shape.Type}' shape; only structures and enums are supported.");
                 }
-                MemberInjection.Apply(model, target, memberName, injector, shapeName, customizations);
+                MemberInjection.Apply(model, target, modeledMembers, memberName, injector, shapeName, customizations);
             }
 
             // The structure/enum restriction only bites member modifications - a shape-level hook (e.g.
@@ -75,7 +122,9 @@ internal static class ShapeModifiers
     // becomes one entry per structure.
     private static void ExpandGlobal(SmithyModel model, ShapeModifier global, CustomizationsModel customizations)
     {
-        if (global.Exclude.Count > 0 || global.DeprecatedMessage is not null)
+        var hasShapeHooks = global.HasExclusions() || global.DeprecatedMessage is not null || global.ShapeDocumentation is not null || global.InjectMarshallCodeInPayload is not null;
+        var hasResponseBodyHooks = global.InjectUnmarshallResultCode is not null || global.SkipXmlTestExpression.Count > 0;
+        if (hasShapeHooks || hasResponseBodyHooks)
         {
             throw new GeneratorException("shapeModifiers['*'] only supports modify.");
         }

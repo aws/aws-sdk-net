@@ -259,5 +259,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the WafConfiguration property is set.
         /// </summary>
         internal bool IsSetWafConfiguration() => this.WafConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The updated Amazon Resource Name (ARN) of the IAM workload identity template for the
+        /// gateway. The template defines the workload identity format of the gateway and grants
+        /// permission for the gateway to render the workload identity.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

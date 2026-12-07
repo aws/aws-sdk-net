@@ -39,7 +39,7 @@ namespace Amazon.S3.Transfer.Internal
 
 
 
-#if !NETSTANDARD
+#if NETFRAMEWORK
         // Set of web exception status codes to retry on.
         private static ICollection<WebExceptionStatus> WebExceptionStatusesToRetryOn = new HashSet<WebExceptionStatus>
         {
@@ -103,7 +103,7 @@ namespace Amazon.S3.Transfer.Internal
             {
                 throw new InvalidOperationException("The BucketName specified is null or empty!");
             }
-#if BCL
+#if NETFRAMEWORK
             if (!this._request.IsSetFilePath())
             {
                 throw new InvalidOperationException("The filepath specified is null or empty!");
@@ -131,7 +131,7 @@ namespace Amazon.S3.Transfer.Internal
             var canRetry = true;
             if (exception is IOException)
             {
-#if !NETSTANDARD
+#if NETFRAMEWORK
                 while (exception.InnerException != null)
                 {
                     if (exception.InnerException is ThreadAbortException)
@@ -152,7 +152,7 @@ namespace Amazon.S3.Transfer.Internal
                     canRetry = false;
             }
 
-#if !NETSTANDARD
+#if NETFRAMEWORK
             var webException = exception as WebException;
             if (webException != null)
             {

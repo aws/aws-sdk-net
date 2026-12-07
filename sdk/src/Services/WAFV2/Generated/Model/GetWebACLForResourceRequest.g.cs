@@ -61,6 +61,11 @@ namespace Amazon.WAFV2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For an Elastic Load Balancing for Envoy proxy: <c>arn:<i>partition</i>:elasticloadbalancing:<i>region</i>:<i>account-id</i>:proxy/<i>proxy-name</i>:<i>proxy-id</i>
+        /// </c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For an Amazon API Gateway REST API: <c>arn:<i>partition</i>:apigateway:<i>region</i>::/restapis/<i>api-id</i>/stages/<i>stage-name</i>
         /// </c> 
         /// </para>
@@ -87,6 +92,11 @@ namespace Amazon.WAFV2.Model
         ///  </li> <li> 
         /// <para>
         /// For an Amplify application: <c>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i>
+        /// </c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For an Amazon Web Services Amplify Gen 3 application: <c>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i>
         /// </c> 
         /// </para>
         ///  </li> <li> 

@@ -95,6 +95,17 @@ namespace Amazon.CloudWatchOmni.Model
         internal bool IsSetEncryptionConfiguration() => this.EncryptionConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property IdentityCenterConfiguration. Identity Center settings for
+        /// this space. Absent for IAM-only spaces.
+        /// </summary>
+        public SpaceIdentityCenterConfiguration IdentityCenterConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityCenterConfiguration property is set.
+        /// </summary>
+        internal bool IsSetIdentityCenterConfiguration() => this.IdentityCenterConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Name. A name that identifies the space.
         /// </summary>
         [AWSProperty(Required = true)]

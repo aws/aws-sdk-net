@@ -818,6 +818,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.Wickr.IAmazonWickr.GetServerlessDataRetentionResources(Amazon.Wickr.Model.GetServerlessDataRetentionResourcesRequest)" />
+      <member name="M:Amazon.Wickr.AmazonWickrClient.GetServerlessDataRetentionResources(Amazon.Wickr.Model.GetServerlessDataRetentionResourcesRequest)" />
+      <member name="T:Amazon.Wickr.Model.GetServerlessDataRetentionResourcesRequest" />
+      <member name="T:Amazon.Wickr.Model.GetServerlessDataRetentionResourcesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Get serverless data retention resources successfully" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="GetServerlessDataRetentionResources-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.Wickr.IAmazonWickr.GetUser(Amazon.Wickr.Model.GetUserRequest)" />
       <member name="M:Amazon.Wickr.AmazonWickrClient.GetUser(Amazon.Wickr.Model.GetUserRequest)" />
       <member name="T:Amazon.Wickr.Model.GetUserRequest" />
@@ -1218,6 +1234,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.Wickr.IAmazonWickr.PutServerlessDataRetentionResources(Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest)" />
+      <member name="M:Amazon.Wickr.AmazonWickrClient.PutServerlessDataRetentionResources(Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest)" />
+      <member name="T:Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest" />
+      <member name="T:Amazon.Wickr.Model.PutServerlessDataRetentionResourcesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Put serverless resources successfully" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="PutServerlessDataRetentionResources-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.Wickr.IAmazonWickr.RegisterOidcConfig(Amazon.Wickr.Model.RegisterOidcConfigRequest)" />
       <member name="M:Amazon.Wickr.AmazonWickrClient.RegisterOidcConfig(Amazon.Wickr.Model.RegisterOidcConfigRequest)" />
       <member name="T:Amazon.Wickr.Model.RegisterOidcConfigRequest" />
@@ -1389,6 +1421,70 @@
 
         </para>
         <code title="Save OpenTDF config - network not found" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="RegisterOpentdfConfig-5" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Wickr.IAmazonWickr.RegisterServerlessDataRetentionPortfolio(Amazon.Wickr.Model.RegisterServerlessDataRetentionPortfolioRequest)" />
+      <member name="M:Amazon.Wickr.AmazonWickrClient.RegisterServerlessDataRetentionPortfolio(Amazon.Wickr.Model.RegisterServerlessDataRetentionPortfolioRequest)" />
+      <member name="T:Amazon.Wickr.Model.RegisterServerlessDataRetentionPortfolioRequest" />
+      <member name="T:Amazon.Wickr.Model.RegisterServerlessDataRetentionPortfolioResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Register customer AWS account to Service Catalog portfolio successfully" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="RegisterServerlessDataRetentionPortfolio-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Wickr.IAmazonWickr.StartServerlessDataRetentionBotDevice(Amazon.Wickr.Model.StartServerlessDataRetentionBotDeviceRequest)" />
+      <member name="M:Amazon.Wickr.AmazonWickrClient.StartServerlessDataRetentionBotDevice(Amazon.Wickr.Model.StartServerlessDataRetentionBotDeviceRequest)" />
+      <member name="T:Amazon.Wickr.Model.StartServerlessDataRetentionBotDeviceRequest" />
+      <member name="T:Amazon.Wickr.Model.StartServerlessDataRetentionBotDeviceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Start serverless data retention bot device successfully" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="StartServerlessDataRetentionBotDevice-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Wickr.IAmazonWickr.StopDataRetentionBotDevice(Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest)" />
+      <member name="M:Amazon.Wickr.AmazonWickrClient.StopDataRetentionBotDevice(Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest)" />
+      <member name="T:Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest" />
+      <member name="T:Amazon.Wickr.Model.StopDataRetentionBotDeviceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Stop serverless data retention bot device successfully" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="StopDataRetentionBotDevice-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Wickr.IAmazonWickr.StopDataRetentionBotDevice(Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest)" />
+      <member name="M:Amazon.Wickr.AmazonWickrClient.StopDataRetentionBotDevice(Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest)" />
+      <member name="T:Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest" />
+      <member name="T:Amazon.Wickr.Model.StopDataRetentionBotDeviceResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Stop docker data retention bot device successfully" source=".\AWSSDKDocSamples\Wickr\Wickr.GeneratedSamples.cs" region="StopDataRetentionBotDevice-2" />
       </example>
     </value>
   </doc>

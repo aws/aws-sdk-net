@@ -173,6 +173,12 @@
     <pattern>^[\S\s]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Wickr.Model.CreateNetworkRequest.ClientToken</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_:]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Wickr.Model.CreateNetworkRequest.EncryptionKeyArn</property>
     <pattern>^[\S\s]*$</pattern>
   </property-value-rule>
@@ -447,6 +453,24 @@
     <pattern>^[0-9]{8}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Wickr.Model.GetServerlessDataRetentionResourcesRequest.NetworkId</property>
+    <min>8</min>
+    <max>8</max>
+    <pattern>^[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.GetServerlessDataRetentionResourcesResponse.KmsKeyArn</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.GetServerlessDataRetentionResourcesResponse.PasswordRecoveryKmsKeyArn</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.GetServerlessDataRetentionResourcesResponse.S3BucketName</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Wickr.Model.GetUserRequest.NetworkId</property>
     <min>8</min>
     <max>8</max>
@@ -641,6 +665,12 @@
     <pattern>^[\S\s]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Wickr.Model.ListTagsForResourceRequest.Arn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Wickr.Model.ListUsersRequest.FirstName</property>
     <pattern>^[\S\s]*$</pattern>
   </property-value-rule>
@@ -672,6 +702,28 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Wickr.Model.ListUsersResponse.NextToken</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest.KmsKeyArn</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest.NetworkId</property>
+    <min>8</min>
+    <max>8</max>
+    <pattern>^[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest.PasswordRecoveryKmsKeyArn</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.PutServerlessDataRetentionResourcesRequest.S3BucketName</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.PutServerlessDataRetentionResourcesResponse.Message</property>
     <pattern>^[\S\s]*$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -848,6 +900,52 @@
   <property-value-rule>
     <property>Amazon.Wickr.Model.RegisterOpentdfConfigResponse.Provider</property>
     <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.RegisterServerlessDataRetentionPortfolioRequest.NetworkId</property>
+    <min>8</min>
+    <max>8</max>
+    <pattern>^[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.RegisterServerlessDataRetentionPortfolioResponse.PortfolioId</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.StartServerlessDataRetentionBotDeviceRequest.NetworkId</property>
+    <min>8</min>
+    <max>8</max>
+    <pattern>^[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.StartServerlessDataRetentionBotDeviceResponse.Message</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest.DataRetentionType</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.StopDataRetentionBotDeviceRequest.NetworkId</property>
+    <min>8</min>
+    <max>8</max>
+    <pattern>^[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.StopDataRetentionBotDeviceResponse.Message</property>
+    <pattern>^[\S\s]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.TagResourceRequest.Arn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Wickr.Model.UntagResourceRequest.Arn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Wickr.Model.UpdateBotRequest.BotId</property>

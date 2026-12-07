@@ -25,7 +25,8 @@
       "type": "structure",
       "members": {
         "nextToken": { "target": "smithy.api#String" },
-        "buckets": { "target": "com.example#BucketList" }
+        "buckets": { "target": "com.example#BucketList" },
+        "status": { "target": "smithy.api#Integer", "traits": { "smithy.api#httpResponseCode": {} } }
       },
       "traits": { "smithy.api#output": {} }
     },
@@ -50,7 +51,8 @@
         "name": { "target": "smithy.api#String" },
         "arn": { "target": "smithy.api#String" },
         "created": { "target": "smithy.api#Timestamp", "traits": { "smithy.api#deprecated": { "since": "2020-01-01" } } }
-      }
+      },
+      "traits": { "smithy.api#documentation": "<p>A bucket.</p>" }
     },
     "com.example#Holder": {
       "type": "structure",
@@ -143,6 +145,28 @@
         "YES": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "yes" } }
       }
     },
+    "com.example#ObjectStorageClass": {
+      "type": "enum",
+      "members": {
+        "STANDARD": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "STANDARD" } },
+        "GLACIER": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "GLACIER" } }
+      }
+    },
+    "com.example#ActionAlias": {
+      "type": "enum",
+      "members": {
+        "READ": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "READ" } }
+      }
+    },
+    "com.example#StorageClassMap": {
+      "type": "map",
+      "key": { "target": "smithy.api#String" },
+      "value": { "target": "com.example#ObjectStorageClass" }
+    },
+    "com.example#StorageClassList": {
+      "type": "list",
+      "member": { "target": "com.example#ObjectStorageClass" }
+    },
     "com.example#InputStream": {
       "type": "union",
       "members": {
@@ -196,10 +220,27 @@
       "type": "operation",
       "input": { "target": "com.example#PutBucketRequest" }
     },
+    "com.example#UploadBlob": {
+      "type": "operation",
+      "input": { "target": "com.example#UploadBlobRequest" },
+      "output": { "target": "com.example#UploadBlobResponse" }
+    },
+    "com.example#UploadBlobRequest": {
+      "type": "structure",
+      "members": { "body": { "target": "com.example#StreamingBlob", "traits": { "smithy.api#httpPayload": {} } } }
+    },
+    "com.example#UploadBlobResponse": {
+      "type": "structure",
+      "members": { "body": { "target": "com.example#StreamingBlob", "traits": { "smithy.api#httpPayload": {} } } }
+    },
+    "com.example#StreamingBlob": {
+      "type": "blob",
+      "traits": { "smithy.api#streaming": {} }
+    },
     "com.example#PutBucketRequest": {
       "type": "structure",
       "members": {
-        "id": { "target": "smithy.api#String", "traits": { "smithy.api#httpLabel": {} } },
+        "id": { "target": "smithy.api#String", "traits": { "smithy.api#httpLabel": {}, "smithy.rules#contextParam": { "name": "Id" } } },
         "config": { "target": "com.example#BucketConfig", "traits": { "smithy.api#httpPayload": {}, "smithy.api#xmlName": "CreateBucketConfiguration" } },
         "trace": { "target": "smithy.api#String", "traits": { "smithy.api#httpHeader": "x-trace" } }
       }
@@ -226,6 +267,34 @@
       "members": {
         "name": { "target": "smithy.api#String", "traits": { "smithy.api#httpHeader": "x-name" } },
         "config": { "target": "com.example#BucketConfig", "traits": { "smithy.api#httpPayload": {} } }
+      }
+    },
+    "com.example#PutBucketLifecycleConfigurationRequest": {
+      "type": "structure",
+      "members": {
+        "LifecycleConfiguration": { "target": "com.example#BucketLifecycleConfiguration", "traits": { "smithy.api#httpPayload": {}, "smithy.api#xmlName": "LifecycleConfiguration" } }
+      }
+    },
+    "com.example#GetBucketLifecycleConfigurationOutput": {
+      "type": "structure",
+      "members": {
+        "Rules": { "target": "com.example#LifecycleRules", "traits": { "smithy.api#xmlFlattened": {}, "smithy.api#xmlName": "Rule" } }
+      }
+    },
+    "com.example#BucketLifecycleConfiguration": {
+      "type": "structure",
+      "members": {
+        "Rules": { "target": "com.example#LifecycleRules", "traits": { "smithy.api#xmlFlattened": {}, "smithy.api#xmlName": "Rule" } }
+      }
+    },
+    "com.example#LifecycleRules": {
+      "type": "list",
+      "member": { "target": "com.example#LifecycleRule" }
+    },
+    "com.example#LifecycleRule": {
+      "type": "structure",
+      "members": {
+        "ID": { "target": "smithy.api#String" }
       }
     },
     "com.example#Dup": {

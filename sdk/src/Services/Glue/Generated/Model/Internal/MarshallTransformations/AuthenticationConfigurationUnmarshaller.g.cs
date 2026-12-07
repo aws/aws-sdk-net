@@ -60,6 +60,13 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("CredentialBrokerProperties", targetDepth, ref reader))
+                {
+                    var unmarshaller = CredentialBrokerPropertiesUnmarshaller.Instance;
+                    unmarshalledObject.CredentialBrokerProperties = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("KmsKeyArn", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

@@ -62,6 +62,17 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetCredentialBrokerProperties())
+            {
+                context.Writer.WritePropertyName("CredentialBrokerProperties");
+                context.Writer.WriteStartObject();
+
+                var marshaller = CredentialBrokerPropertiesMarshaller.Instance;
+                marshaller.Marshall(requestObject.CredentialBrokerProperties, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetCustomAuthenticationCredentials())
             {
                 context.Writer.WritePropertyName("CustomAuthenticationCredentials");

@@ -35,11 +35,25 @@ namespace Amazon.Glue.Model
     public partial class GlossaryTermItem
     {
         /// <summary>
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp at which the glossary term was created.
+        /// </para>
+        /// </summary>
+        public DateTime? CreatedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreatedAt property is set.
+        /// </summary>
+        internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
         /// The unique identifier of the glossary term.
         /// </para>
         /// </summary>
+        [AWSProperty(Min = 1, Max = 36)]
         public string Id { get; set; }
 
         /// <summary>
@@ -74,5 +88,18 @@ namespace Amazon.Glue.Model
         /// Checks to see if the ShortDescription property is set.
         /// </summary>
         internal bool IsSetShortDescription() => this.ShortDescription != null;
+
+        /// <summary>
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp at which the glossary term was last updated.
+        /// </para>
+        /// </summary>
+        public DateTime? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UpdatedAt property is set.
+        /// </summary>
+        internal bool IsSetUpdatedAt() => this.UpdatedAt.HasValue;
     }
 }

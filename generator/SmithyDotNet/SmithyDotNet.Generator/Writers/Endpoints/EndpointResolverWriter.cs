@@ -41,7 +41,7 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
         ["AWS::S3::UseGlobalEndpoint"] = "config.USEast1RegionalEndpointValue == S3UsEast1RegionalEndpointValue.Legacy",
         ["AWS::STS::UseGlobalEndpoint"] = "false",
         ["AWS::Auth::AccountId"] = "requestContext.Identity is AWSCredentials credentials ? credentials.GetCredentials()?.AccountId : null",
-        ["AWS::Auth::AccountIdEndpointMode"] = "config.AccountIdEndpointMode.ToString().ToLower()",
+        ["AWS::Auth::AccountIdEndpointMode"] = "config.AccountIdEndpointMode.ToString().ToLowerInvariant()",
     };
 
     /// <summary>

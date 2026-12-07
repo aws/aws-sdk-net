@@ -60,6 +60,13 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("InAlarmCount", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableIntUnmarshaller.Instance;
+                    unmarshalledObject.InAlarmCount = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("NotificationState", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

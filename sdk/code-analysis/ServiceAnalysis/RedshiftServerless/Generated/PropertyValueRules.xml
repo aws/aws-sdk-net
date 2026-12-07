@@ -59,6 +59,26 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.CreateRoleAssociationRequest.RoleType</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.CreateRoleAssociationRequest.TargetArn</property>
+    <min>1</min>
+    <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.CreateRoleAssociationResponse.RoleType</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.CreateRoleAssociationResponse.TargetArn</property>
+    <min>1</min>
+    <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RedshiftServerless.Model.CreateScheduledActionRequest.NamespaceName</property>
     <min>3</min>
     <max>64</max>
@@ -115,6 +135,26 @@
     <min>3</min>
     <max>64</max>
     <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.DeleteRoleAssociationRequest.RoleType</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.DeleteRoleAssociationRequest.TargetArn</property>
+    <min>1</min>
+    <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.DeleteRoleAssociationResponse.RoleType</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.DeleteRoleAssociationResponse.TargetArn</property>
+    <min>1</min>
+    <max>1011</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RedshiftServerless.Model.DeleteScheduledActionRequest.ScheduledActionName</property>
@@ -306,6 +346,21 @@
     <property>Amazon.RedshiftServerless.Model.ListReservationsResponse.NextToken</property>
     <min>8</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.ListRoleAssociationsRequest.RoleType</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.ListRoleAssociationsRequest.TargetArn</property>
+    <min>1</min>
+    <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.ListRoleAssociationsResponse.TargetArn</property>
+    <min>1</min>
+    <max>1011</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RedshiftServerless.Model.ListScheduledActionsRequest.MaxResults</property>
@@ -561,6 +616,18 @@
     <max>235</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.ExpressConfiguration.WorkgroupName</property>
+    <min>3</min>
+    <max>63</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.IamPrincipalOutput.ResolvedUniqueId</property>
+    <min>16</min>
+    <max>128</max>
+    <pattern>^(AROA|AIDA)[A-Z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.RedshiftServerless.Model.ManagedWorkgroupListItem.ManagedWorkgroupName</property>
     <min>3</min>
     <max>255</max>
@@ -617,6 +684,11 @@
     <property>Amazon.RedshiftServerless.Model.ResourceNotFoundException.ResourceName</property>
     <min>1</min>
     <max>1011</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.RedshiftServerless.Model.RoleAssociationEntry.RoleType</property>
+    <min>1</min>
+    <max>128</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.RedshiftServerless.Model.ScheduledActionAssociation.NamespaceName</property>

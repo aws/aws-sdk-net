@@ -51,10 +51,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property TokenInfo. 
         /// <para>
-        /// OAuth token information including access token, refresh token, and expiration details
-        /// (only present if token parameters were provided in the request).
+        /// Deprecated. This member is retained only for backward compatibility. Do not use <c>GetOidcInfo</c>
+        /// for OIDC token exchange. OAuth token information including access token, refresh token,
+        /// and expiration details (only present if token parameters were provided in the request).
         /// </para>
         /// </summary>
+        [Obsolete("Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.")]
         public OidcTokenInfo TokenInfo { get; set; }
 
         /// <summary>

@@ -48,6 +48,19 @@ namespace Amazon.Glue.Model
         internal bool IsSetAuthenticationType() => this.AuthenticationType != null;
 
         /// <summary>
+        /// Gets and sets the property CredentialBrokerProperties. 
+        /// <para>
+        /// Credential broker settings used to obtain OAuth tokens for this connection.
+        /// </para>
+        /// </summary>
+        public CredentialBrokerProperties CredentialBrokerProperties { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CredentialBrokerProperties property is set.
+        /// </summary>
+        internal bool IsSetCredentialBrokerProperties() => this.CredentialBrokerProperties != null;
+
+        /// <summary>
         /// Gets and sets the property KmsKeyArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive authentication

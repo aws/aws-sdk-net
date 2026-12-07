@@ -38,9 +38,9 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property Fields. 
         /// <para>
-        /// The list of sort fields that define how data is sorted within files. Each field specifies
-        /// a source field, sort direction, and null ordering. This field is required if <c>writeOrder</c>
-        /// is provided.
+        /// The sort fields that define how data is sorted within files. Each field specifies
+        /// a source field, sort direction, and null ordering. A sort order for a migration can
+        /// have at most five fields.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -60,8 +60,8 @@ namespace Amazon.S3Tables.Model
         /// <summary>
         /// Gets and sets the property OrderId. 
         /// <para>
-        /// The unique identifier for this sort order. If not specified, defaults to <c>1</c>.
-        /// The order ID is used by Apache Iceberg to track sort order evolution.
+        /// The ID of the sort order. Use <c>1</c> for a new sort order. Apache Iceberg uses the
+        /// ID to track changes to a table's sort order.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

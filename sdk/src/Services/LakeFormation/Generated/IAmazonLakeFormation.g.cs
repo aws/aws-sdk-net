@@ -101,6 +101,79 @@ namespace Amazon.LakeFormation
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the effective access of a principal on a resource, and the Lake Formation
+        /// permissions and row-level security policies that contributed to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AnalyzeAccess service method.</param>
+        /// <returns>The response from the AnalyzeAccess service method, as returned by LakeFormation.</returns>
+        /// <exception cref="Amazon.LakeFormation.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.EntityNotFoundException">
+        /// A specified entity does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.FederationSourceException">
+        /// A generic exception encapsulating exceptions from the federation source that are not
+        /// actionable by query engines.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.FederationSourceRetryableException">
+        /// The federation source failed. This failure might be temporary. Retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.GlueEncryptionException">
+        /// An encryption operation failed.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.OperationTimeoutException">
+        /// The operation timed out.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AnalyzeAccess">REST API Reference for AnalyzeAccess Operation</seealso>
+        AnalyzeAccessResponse AnalyzeAccess(AnalyzeAccessRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the effective access of a principal on a resource, and the Lake Formation
+        /// permissions and row-level security policies that contributed to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AnalyzeAccess service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AnalyzeAccess service method, as returned by LakeFormation.</returns>
+        /// <exception cref="Amazon.LakeFormation.Model.AccessDeniedException">
+        /// Access to a resource was denied.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.EntityNotFoundException">
+        /// A specified entity does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.FederationSourceException">
+        /// A generic exception encapsulating exceptions from the federation source that are not
+        /// actionable by query engines.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.FederationSourceRetryableException">
+        /// The federation source failed. This failure might be temporary. Retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.GlueEncryptionException">
+        /// An encryption operation failed.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.InternalServiceException">
+        /// An internal service error occurred.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.InvalidInputException">
+        /// The input provided was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.LakeFormation.Model.OperationTimeoutException">
+        /// The operation timed out.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AnalyzeAccess">REST API Reference for AnalyzeAccess Operation</seealso>
+        Task<AnalyzeAccessResponse> AnalyzeAccessAsync(AnalyzeAccessRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Allows a caller to assume an IAM role decorated as the SAML user specified in the
         /// SAML assertion included in the request. This decoration allows Lake Formation to enforce
         /// access policies against the SAML users and groups. This API operation requires SAML

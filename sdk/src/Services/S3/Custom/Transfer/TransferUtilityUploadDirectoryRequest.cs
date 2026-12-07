@@ -225,11 +225,7 @@ namespace Amazon.S3.Transfer
         /// The number of concurrent web requests used is controlled 
         /// by the TransferUtilityConfig.ConcurrencyLevel property.
         /// </summary>
-#if BCL || NETSTANDARD
         public
-#else
-        internal 
-#endif
             bool UploadFilesConcurrently
         {
             get { return _uploadFilesConcurrently; }
@@ -388,7 +384,6 @@ namespace Amazon.S3.Transfer
         /// <value>The bytes transferred across all files being uploaded.</value>
         public long TransferredBytes { get; set; }
 
-#if BCL || NETSTANDARD
         /// <summary>
         /// Gets or sets the current file.
         /// </summary>
@@ -398,15 +393,8 @@ namespace Amazon.S3.Transfer
         /// will return null.
         /// </remarks>
         /// <value>The current file.</value>
-#else
-        /// <summary>
-        /// Gets or sets the current file.
-        /// </summary>
-        /// <value>The current file.</value>
-#endif
         public string CurrentFile { get; set; }
 
-#if BCL || NETSTANDARD
         /// <summary>
         /// Gets or sets the transferred bytes for current file.
         /// </summary>
@@ -416,15 +404,8 @@ namespace Amazon.S3.Transfer
         /// will return 0.
         /// </remarks>
         /// <value>The transferred bytes for current file.</value>
-#else
-        /// <summary>
-        /// Gets or sets the transferred bytes for current file.
-        /// </summary>
-        /// <value>The transferred bytes for current file.</value>
-#endif
         public long TransferredBytesForCurrentFile { get; set; }
 
-#if BCL || NETSTANDARD
         /// <summary>
         /// Gets or sets the total number of bytes for current file.
         /// </summary>
@@ -434,12 +415,6 @@ namespace Amazon.S3.Transfer
         /// will return 0.
         /// </remarks>
         /// <value>The total number of bytes for current file.</value>
-#else
-        /// <summary>
-        /// Gets or sets the total number of bytes for current file.
-        /// </summary>
-        /// <value>The total number of bytes for current file.</value>
-#endif
         public long TotalNumberOfBytesForCurrentFile { get; set; }
 
         /// <summary>

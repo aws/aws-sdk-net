@@ -110,6 +110,16 @@ namespace Amazon.EKS.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("targetRoleArn");
                 context.Writer.WriteStringValue(publicRequest.TargetRoleArn);
             }
+            if (publicRequest.IsSetWorkloadIdentityConfig())
+            {
+                context.Writer.WritePropertyName("workloadIdentityConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = WorkloadIdentityConfigRequestMarshaller.Instance;
+                marshaller.Marshall(publicRequest.WorkloadIdentityConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
 
             writer.WriteEndObject();
             writer.Flush();

@@ -102,6 +102,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             {
                                 request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".KmsKeyId", StringUtils.FromString(item0.Ebs.KmsKeyId));
                             }
+                            if (item0.Ebs.IsSetMultiAvailabilityZoneConfiguration())
+                            {
+                                if (item0.Ebs.MultiAvailabilityZoneConfiguration.IsSetConfigurationType())
+                                {
+                                    request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".ConfigurationType", StringUtils.FromString(item0.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType));
+                                }
+                                if (item0.Ebs.MultiAvailabilityZoneConfiguration.IsSetStandbyAvailabilityZones())
+                                {
+                                    if (item0.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones.Count == 0)
+                                    {
+                                        request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone", "");
+                                    }
+                                    else
+                                    {
+                                        int index3 = 1;
+                                        foreach (var item3 in item0.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones)
+                                        {
+                                            if (item3.IsSetAvailabilityZone())
+                                            {
+                                                request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index3 + ".AvailabilityZone", StringUtils.FromString(item3.AvailabilityZone));
+                                            }
+                                            if (item3.IsSetAvailabilityZoneId())
+                                            {
+                                                request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index3 + ".AvailabilityZoneId", StringUtils.FromString(item3.AvailabilityZoneId));
+                                            }
+                                            index3++;
+                                        }
+                                    }
+                                }
+                            }
                             if (item0.Ebs.IsSetOutpostArn())
                             {
                                 request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".OutpostArn", StringUtils.FromString(item0.Ebs.OutpostArn));
@@ -738,9 +768,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         {
                             request.Parameters.Add("SecondaryInterface" + "." + index0 + ".DeviceIndex", StringUtils.FromInt(item0.DeviceIndex.Value));
                         }
+                        if (item0.IsSetEnaQueueCount())
+                        {
+                            request.Parameters.Add("SecondaryInterface" + "." + index0 + ".EnaQueueCount", StringUtils.FromInt(item0.EnaQueueCount.Value));
+                        }
                         if (item0.IsSetInterfaceType())
                         {
                             request.Parameters.Add("SecondaryInterface" + "." + index0 + ".InterfaceType", StringUtils.FromString(item0.InterfaceType));
+                        }
+                        if (item0.IsSetIpv6AddressCount())
+                        {
+                            request.Parameters.Add("SecondaryInterface" + "." + index0 + ".Ipv6AddressCount", StringUtils.FromInt(item0.Ipv6AddressCount.Value));
+                        }
+                        if (item0.IsSetIpv6Addresses())
+                        {
+                            if (item0.Ipv6Addresses.Count == 0)
+                            {
+                                request.Parameters.Add("SecondaryInterface" + "." + index0 + ".Ipv6Address", "");
+                            }
+                            else
+                            {
+                                int index1 = 1;
+                                foreach (var item1 in item0.Ipv6Addresses)
+                                {
+                                    if (item1.IsSetIpv6Address())
+                                    {
+                                        request.Parameters.Add("SecondaryInterface" + "." + index0 + ".Ipv6Address" + "." + index1 + ".Ipv6Address", StringUtils.FromString(item1.Ipv6Address));
+                                    }
+                                    index1++;
+                                }
+                            }
                         }
                         if (item0.IsSetNetworkCardIndex())
                         {
@@ -772,6 +829,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         if (item0.IsSetSecondarySubnetId())
                         {
                             request.Parameters.Add("SecondaryInterface" + "." + index0 + ".SecondarySubnetId", StringUtils.FromString(item0.SecondarySubnetId));
+                        }
+                        if (item0.IsSetVlanMode())
+                        {
+                            request.Parameters.Add("SecondaryInterface" + "." + index0 + ".VlanMode", StringUtils.FromString(item0.VlanMode));
                         }
                         index0++;
                     }

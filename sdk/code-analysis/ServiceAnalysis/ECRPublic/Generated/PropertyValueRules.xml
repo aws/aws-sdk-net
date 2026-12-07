@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="utf-16"?>
 <property-value-rules>
   <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociateRepositoriesRequest.AssociatedRepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociateRepositoriesRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociateRepositoriesRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociateRepositoriesResponse.AssociatedRepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociateRepositoriesResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociateRepositoriesResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECRPublic.Model.BatchCheckLayerAvailabilityRequest.RegistryId</property>
     <min>2</min>
     <max>50</max>
@@ -9,7 +41,7 @@
     <property>Amazon.ECRPublic.Model.BatchCheckLayerAvailabilityRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.BatchDeleteImageRequest.RegistryId</property>
@@ -20,7 +52,7 @@
     <property>Amazon.ECRPublic.Model.BatchDeleteImageRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.CompleteLayerUploadRequest.RegistryId</property>
@@ -31,7 +63,7 @@
     <property>Amazon.ECRPublic.Model.CompleteLayerUploadRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.CompleteLayerUploadRequest.UploadId</property>
@@ -49,17 +81,58 @@
     <property>Amazon.ECRPublic.Model.CompleteLayerUploadResponse.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.CompleteLayerUploadResponse.UploadId</property>
     <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECRPublic.Model.CreatePremiumRepositoryRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECRPublic.Model.CreateRepositoryRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyResponse.PolicyText</property>
+    <min>0</min>
+    <max>10240</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DeletePremiumRepositoryPolicyResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.DeleteRepositoryRequest.RegistryId</property>
@@ -69,7 +142,7 @@
     <property>Amazon.ECRPublic.Model.DeleteRepositoryRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.DeleteRepositoryPolicyRequest.RegistryId</property>
@@ -79,7 +152,7 @@
     <property>Amazon.ECRPublic.Model.DeleteRepositoryPolicyRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.DeleteRepositoryPolicyResponse.PolicyText</property>
@@ -94,7 +167,95 @@
     <property>Amazon.ECRPublic.Model.DeleteRepositoryPolicyResponse.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImageTagsRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImageTagsRequest.RegistryAlias</property>
+    <min>2</min>
+    <max>50</max>
+    <pattern>^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImageTagsRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImageTagsResponse.RegistryAlias</property>
+    <min>2</min>
+    <max>50</max>
+    <pattern>^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImageTagsResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImagesRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImagesRequest.RegistryAlias</property>
+    <min>2</min>
+    <max>50</max>
+    <pattern>^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImagesRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImagesResponse.RegistryAlias</property>
+    <min>2</min>
+    <max>50</max>
+    <pattern>^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledImagesResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeEntitledRepositoriesRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeImageScanFindingsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeImageScanFindingsRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeImageScanFindingsRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeImageScanFindingsResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribeImageScanFindingsResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.DescribeImageTagsRequest.MaxResults</property>
@@ -109,7 +270,7 @@
     <property>Amazon.ECRPublic.Model.DescribeImageTagsRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.DescribeImagesRequest.MaxResults</property>
@@ -124,7 +285,16 @@
     <property>Amazon.ECRPublic.Model.DescribeImagesRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribePremiumRepositoriesRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DescribePremiumRepositoriesRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.DescribeRegistriesRequest.MaxResults</property>
@@ -141,6 +311,95 @@
     <pattern>^[0-9]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DisassociateRepositoriesRequest.AssociatedRepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DisassociateRepositoriesRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DisassociateRepositoriesRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DisassociateRepositoriesResponse.AssociatedRepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DisassociateRepositoriesResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.DisassociateRepositoriesResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetDownloadUrlForPublisherReportRequest.ReportId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetDownloadUrlForPublisherReportResponse.ReportId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryCatalogDataResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyResponse.PolicyText</property>
+    <min>0</min>
+    <max>10240</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.GetPremiumRepositoryPolicyResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECRPublic.Model.GetRepositoryCatalogDataRequest.RegistryId</property>
     <pattern>^[0-9]{12}$</pattern>
   </property-value-rule>
@@ -148,7 +407,7 @@
     <property>Amazon.ECRPublic.Model.GetRepositoryCatalogDataRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.GetRepositoryPolicyRequest.RegistryId</property>
@@ -158,7 +417,7 @@
     <property>Amazon.ECRPublic.Model.GetRepositoryPolicyRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.GetRepositoryPolicyResponse.PolicyText</property>
@@ -173,7 +432,7 @@
     <property>Amazon.ECRPublic.Model.GetRepositoryPolicyResponse.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.InitiateLayerUploadRequest.RegistryId</property>
@@ -184,7 +443,7 @@
     <property>Amazon.ECRPublic.Model.InitiateLayerUploadRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.InitiateLayerUploadResponse.PartSize</property>
@@ -193,6 +452,11 @@
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.InitiateLayerUploadResponse.UploadId</property>
     <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ListPublisherReportsRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.ListTagsForResourceRequest.ResourceArn</property>
@@ -218,12 +482,62 @@
     <property>Amazon.ECRPublic.Model.PutImageRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryCatalogDataResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryProductsRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryProductsRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryProductsResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutPremiumRepositoryProductsResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutRegistryCatalogDataRequest.Description</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.PutRegistryCatalogDataRequest.DisplayName</property>
     <min>0</min>
     <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PutRegistryCatalogDataRequest.LogoImageBlob</property>
+    <min>0</min>
+    <max>512000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.PutRepositoryCatalogDataRequest.RegistryId</property>
@@ -233,7 +547,58 @@
     <property>Amazon.ECRPublic.Model.PutRepositoryCatalogDataRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetImageStatusRequest.DeprecationPeriodDays</property>
+    <min>90</min>
+    <max>365</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetImageStatusRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetImageStatusRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetImageStatusResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyRequest.PolicyText</property>
+    <min>0</min>
+    <max>10240</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyResponse.PolicyText</property>
+    <min>0</min>
+    <max>10240</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetPremiumRepositoryPolicyResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.SetRepositoryPolicyRequest.PolicyText</property>
@@ -248,7 +613,7 @@
     <property>Amazon.ECRPublic.Model.SetRepositoryPolicyRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.SetRepositoryPolicyResponse.PolicyText</property>
@@ -263,7 +628,27 @@
     <property>Amazon.ECRPublic.Model.SetRepositoryPolicyResponse.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetRepositoryStateRequest.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetRepositoryStateRequest.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetRepositoryStateResponse.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.SetRepositoryStateResponse.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.TagResourceRequest.ResourceArn</property>
@@ -297,7 +682,7 @@
     <property>Amazon.ECRPublic.Model.UploadLayerPartRequest.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.UploadLayerPartRequest.UploadId</property>
@@ -315,15 +700,75 @@
     <property>Amazon.ECRPublic.Model.UploadLayerPartResponse.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.UploadLayerPartResponse.UploadId</property>
     <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECRPublic.Model.AssociatedRepository.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECRPublic.Model.AuthorizationData.AuthorizationToken</property>
     <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ContainerImageDetails.Platform</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ContainerImageDetails.Registry</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ContainerImageDetails.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledImageDetail.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledImageTagDetail.ImageTag</property>
+    <min>1</min>
+    <max>300</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledRepository.EntitledViaProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[A-Za-z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledRepository.RegistryAlias</property>
+    <min>2</min>
+    <max>50</max>
+    <pattern>^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledRepository.RegistryDisplayName</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledRepository.RepositoryArn</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.EntitledRepository.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.Image.ImageManifest</property>
@@ -339,7 +784,7 @@
     <property>Amazon.ECRPublic.Model.Image.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.ImageDetail.RegistryId</property>
@@ -349,12 +794,31 @@
     <property>Amazon.ECRPublic.Model.ImageDetail.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.ImageIdentifier.ImageTag</property>
     <min>1</min>
     <max>300</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ImageScanFinding.AwsAccountId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ImageScanFinding.Description</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ImageScanFinding.FindingId</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.ImageScanFinding.Title</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.ImageTagDetail.ImageTag</property>
@@ -373,7 +837,7 @@
     <property>Amazon.ECRPublic.Model.InvalidLayerPartException.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.InvalidLayerPartException.UploadId</property>
@@ -387,6 +851,44 @@
     <property>Amazon.ECRPublic.Model.LayerFailure.LayerDigest</property>
     <min>0</min>
     <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PackageVulnerabilityDetails.VulnerabilityId</property>
+    <min>0</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PremiumRepository.RegistryId</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PremiumRepository.RepositoryArn</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PremiumRepository.RepositoryName</property>
+    <min>2</min>
+    <max>205</max>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PublisherReport.ReportId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PublisherReportPeriod.EndDate</property>
+    <min>10</min>
+    <max>10</max>
+    <pattern>^[0-9]{4}-[0-9]{2}-[0-9]{2}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.PublisherReportPeriod.StartDate</property>
+    <min>10</min>
+    <max>10</max>
+    <pattern>^[0-9]{4}-[0-9]{2}-[0-9]{2}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.Registry.RegistryArn</property>
@@ -404,9 +906,19 @@
     <pattern>^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECRPublic.Model.RegistryCatalogData.Description</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECRPublic.Model.RegistryCatalogData.DisplayName</property>
     <min>0</min>
     <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.RegistryCatalogData.LogoUrl</property>
+    <min>0</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.Repository.RegistryId</property>
@@ -421,7 +933,7 @@
     <property>Amazon.ECRPublic.Model.Repository.RepositoryName</property>
     <min>2</min>
     <max>205</max>
-    <pattern>^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$</pattern>
+    <pattern>^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ECRPublic.Model.RepositoryCatalogData.AboutText</property>
@@ -472,5 +984,30 @@
     <property>Amazon.ECRPublic.Model.Tag.Value</property>
     <min>0</min>
     <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.VulnerablePackage.FilePath</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.VulnerablePackage.FixedInVersion</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.VulnerablePackage.Name</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.VulnerablePackage.Release</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECRPublic.Model.VulnerablePackage.SourceLayerHash</property>
+    <min>0</min>
+    <max>71</max>
   </property-value-rule>
 </property-value-rules>

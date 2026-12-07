@@ -33,8 +33,13 @@ namespace Amazon.CostExplorer.Model
     /// Container for the parameters to the ListCostCategoryResourceAssociations operation.
     /// Returns resource associations of all cost categories defined in the account. You have
     /// the option to use <c>CostCategoryArn</c> to get the association for a specific cost
-    /// category. <c>ListCostCategoryResourceAssociations</c> supports pagination. The request
-    /// can have a <c>MaxResults</c> range up to 100.
+    /// category. For benefit level sharing, the resource ARN is <c>arn:aws:billing::&lt;accountId&gt;:benefitlevelsharing/<ri|sp>/&lt;benefitId&gt;/<prioritized|restricted></c>
+    /// or <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitlevelsharing/credit/&lt;creditId&gt;</c>.
+    /// For a Reserved Instance, <c>&lt;accountId&gt;</c> is the management account. For a
+    /// Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing,
+    /// the resource ARN is <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitgroupsharing/<risp|credit>/&lt;payerAccountId&gt;</c>.
+    /// <c>ListCostCategoryResourceAssociations</c> supports pagination. The request can have
+    /// a <c>MaxResults</c> range up to 100.
     /// </summary>
     public partial class ListCostCategoryResourceAssociationsRequest : AmazonCostExplorerRequest
     {

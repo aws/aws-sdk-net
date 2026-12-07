@@ -1338,6 +1338,55 @@ namespace Amazon.ElasticMapReduce
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the system tables configuration of your account in the current Region. For
+        /// each Amazon EMR platform, the response shows which system tables are enabled, how
+        /// they are encrypted, and the status of each table. You can request a single platform.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSystemTablesConfiguration service method.</param>
+        /// <returns>The response from the GetSystemTablesConfiguration service method, as returned by ElasticMapReduce.</returns>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.InternalServerException">
+        /// This exception occurs when there is an internal failure in the Amazon EMR service.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ThrottlingException">
+        /// The request was denied because of request throttling. Retry the request after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ValidationException">
+        /// The request failed because an input parameter is not valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/GetSystemTablesConfiguration">REST API Reference for GetSystemTablesConfiguration Operation</seealso>
+        GetSystemTablesConfigurationResponse GetSystemTablesConfiguration(GetSystemTablesConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the system tables configuration of your account in the current Region. For
+        /// each Amazon EMR platform, the response shows which system tables are enabled, how
+        /// they are encrypted, and the status of each table. You can request a single platform.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSystemTablesConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSystemTablesConfiguration service method, as returned by ElasticMapReduce.</returns>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.InternalServerException">
+        /// This exception occurs when there is an internal failure in the Amazon EMR service.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ThrottlingException">
+        /// The request was denied because of request throttling. Retry the request after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ValidationException">
+        /// The request failed because an input parameter is not valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/GetSystemTablesConfiguration">REST API Reference for GetSystemTablesConfiguration Operation</seealso>
+        Task<GetSystemTablesConfigurationResponse> GetSystemTablesConfigurationAsync(GetSystemTablesConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Provides information about the bootstrap actions associated with a cluster.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListBootstrapActions service method.</param>
@@ -2260,6 +2309,77 @@ namespace Amazon.ElasticMapReduce
         /// <returns>The response from the PutManagedScalingPolicy service method, as returned by ElasticMapReduce.</returns>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutManagedScalingPolicy">REST API Reference for PutManagedScalingPolicy Operation</seealso>
         Task<PutManagedScalingPolicyResponse> PutManagedScalingPolicyAsync(PutManagedScalingPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Enables or disables system tables for one or more Amazon EMR platforms in your account
+        /// in the current Region. System tables store Amazon EMR operational data as Apache Iceberg
+        /// tables in Amazon S3 Tables in your account. For each platform in the request, the
+        /// operation replaces that platform's system tables configuration; platforms that you
+        /// don't specify are unchanged. The operation isn't atomic across platforms: if it returns
+        /// an error, some of the platforms in the request might already be updated. Call <c>GetSystemTablesConfiguration</c>
+        /// to see the current configuration of each platform before you retry. Tables are set
+        /// up asynchronously: a table that you enable reports <c>PROVISIONING</c> until it is
+        /// ready. Use <c>GetSystemTablesConfiguration</c> to check its status. If the storage
+        /// for your system tables is still transitioning after a recent deletion, the operation
+        /// returns a <c>ConflictException</c>. Wait a few minutes and retry.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutSystemTablesConfiguration service method.</param>
+        /// <returns>The response from the PutSystemTablesConfiguration service method, as returned by ElasticMapReduce.</returns>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.InternalServerException">
+        /// This exception occurs when there is an internal failure in the Amazon EMR service.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ThrottlingException">
+        /// The request was denied because of request throttling. Retry the request after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ValidationException">
+        /// The request failed because an input parameter is not valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutSystemTablesConfiguration">REST API Reference for PutSystemTablesConfiguration Operation</seealso>
+        PutSystemTablesConfigurationResponse PutSystemTablesConfiguration(PutSystemTablesConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Enables or disables system tables for one or more Amazon EMR platforms in your account
+        /// in the current Region. System tables store Amazon EMR operational data as Apache Iceberg
+        /// tables in Amazon S3 Tables in your account. For each platform in the request, the
+        /// operation replaces that platform's system tables configuration; platforms that you
+        /// don't specify are unchanged. The operation isn't atomic across platforms: if it returns
+        /// an error, some of the platforms in the request might already be updated. Call <c>GetSystemTablesConfiguration</c>
+        /// to see the current configuration of each platform before you retry. Tables are set
+        /// up asynchronously: a table that you enable reports <c>PROVISIONING</c> until it is
+        /// ready. Use <c>GetSystemTablesConfiguration</c> to check its status. If the storage
+        /// for your system tables is still transitioning after a recent deletion, the operation
+        /// returns a <c>ConflictException</c>. Wait a few minutes and retry.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutSystemTablesConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutSystemTablesConfiguration service method, as returned by ElasticMapReduce.</returns>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.AccessDeniedException">
+        /// You do not have sufficient permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.InternalServerException">
+        /// This exception occurs when there is an internal failure in the Amazon EMR service.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ThrottlingException">
+        /// The request was denied because of request throttling. Retry the request after a delay.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticMapReduce.Model.ValidationException">
+        /// The request failed because an input parameter is not valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutSystemTablesConfiguration">REST API Reference for PutSystemTablesConfiguration Operation</seealso>
+        Task<PutSystemTablesConfigurationResponse> PutSystemTablesConfigurationAsync(PutSystemTablesConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

@@ -46,6 +46,17 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGithub() => this.Github != null;
 
         /// <summary>
+        /// Gets and sets the property Gitlab. The GitLab project the patch is delivered to, including
+        /// the merge request once it is opened.
+        /// </summary>
+        public GitLabTarget Gitlab { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Gitlab property is set.
+        /// </summary>
+        internal bool IsSetGitlab() => this.Gitlab != null;
+
+        /// <summary>
         /// Gets and sets the property S3. The S3 object the patch is delivered to.
         /// </summary>
         public S3Target S3 { get; set; }

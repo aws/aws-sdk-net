@@ -61,6 +61,19 @@ namespace Amazon.Glue.Model
         internal bool IsSetBasicAuthenticationCredentials() => this.BasicAuthenticationCredentials != null;
 
         /// <summary>
+        /// Gets and sets the property CredentialBrokerProperties. 
+        /// <para>
+        /// Credential broker settings used to obtain OAuth tokens for this connection.
+        /// </para>
+        /// </summary>
+        public CredentialBrokerProperties CredentialBrokerProperties { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CredentialBrokerProperties property is set.
+        /// </summary>
+        internal bool IsSetCredentialBrokerProperties() => this.CredentialBrokerProperties != null;
+
+        /// <summary>
         /// Gets and sets the property CustomAuthenticationCredentials. 
         /// <para>
         /// The credentials used when the authentication type is custom authentication.

@@ -112,7 +112,7 @@ namespace Amazon.EC2.Model
         /// The maximum number of results to return in a single call.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 5, Max = 1000)]
+        [AWSProperty(Min = 1, Max = 1000)]
         public int? MaxResults { get; set; }
 
         /// <summary>
@@ -146,6 +146,26 @@ namespace Amazon.EC2.Model
         ///  <ul> <li> 
         /// <para>
         /// Elastic IP addresses
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Application Load Balancers
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Amazon RDS
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// NAT gateways in regional availability mode
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Lambda Network Connector
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Automated Internet Firewall
         /// </para>
         ///  </li> </ul>
         /// </summary>

@@ -1,6 +1,7 @@
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Generation.Customizations;
 using SmithyDotNet.Generator.Generation.ProjectFiles;
+using SmithyDotNet.Generator.Model;
 using Xunit;
 
 namespace SmithyDotNet.Generator.Tests.Generation.Output;
@@ -23,6 +24,9 @@ public class ServiceGeneratorTests : IDisposable
         _outputDir = Path.Combine(Path.GetTempPath(), $"smithy-gen-test-{Guid.NewGuid():N}");
         _codeAnalysisDir = Path.Combine(Path.GetTempPath(), $"smithy-gen-test-{Guid.NewGuid():N}");
         _testsOutputDir = Path.Combine(Path.GetTempPath(), $"smithy-gen-test-{Guid.NewGuid():N}");
+
+        Directory.CreateDirectory(Path.Combine(_outputDir, "Custom"));
+        File.WriteAllText(Path.Combine(_outputDir, "Custom", "nuget-readme.md"), "Hand-written content.");
 
         var generator = new ServiceGenerator(fixture.Context, ModelFileName, ServiceFileVersion, fixture.DefaultConfigurationModes);
         _written = generator.Generate(_outputDir, _codeAnalysisDir, _testsOutputDir, TestContext.Current.CancellationToken);
@@ -134,6 +138,27 @@ public class ServiceGeneratorTests : IDisposable
     }
 
     [Fact]
+    public void ExcludePaginators_WritesOnlyTheFactoryMethod()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.OperationModifiers["ListThings"] = new OperationModifier { ExcludePaginators = true };
+        var context = new GenerationContext(new ServiceIndex(TestModels.Load("Model/paginated-model.json")), TestManifests.CloudTrailData("TestPaginated"), customizations: customizations);
+        var outputDir = Path.Combine(_outputDir, "paginated");
+        var generator = new ServiceGenerator(context, ModelFileName, ServiceFileVersion, _fixture.DefaultConfigurationModes);
+        var written = generator.Generate(outputDir, Path.Combine(outputDir, "code-analysis"), testsOutputPath: null, TestContext.Current.CancellationToken);
+
+        var model = Path.Combine("Generated", "Model");
+        Assert.DoesNotContain(Path.Combine(model, "ListThingsPaginator.g.cs"), written);
+        Assert.DoesNotContain(Path.Combine(model, "IListThingsPaginator.g.cs"), written);
+        Assert.Contains(Path.Combine(model, "ListWidgetsPaginator.g.cs"), written);
+
+        var factoryInterface = File.ReadAllText(Path.Combine(outputDir, model, "ITestPaginatedPaginatorFactory.g.cs"));
+        var factoryClass = File.ReadAllText(Path.Combine(outputDir, model, "TestPaginatedPaginatorFactory.g.cs"));
+        Assert.Contains("IListThingsPaginator ListThings(ListThingsRequest request);", factoryInterface);
+        Assert.Contains("public IListThingsPaginator ListThings(ListThingsRequest request)", factoryClass);
+    }
+
+    [Fact]
     public void CustomErrorHandling_EmitsNoServiceException()
     {
         var customizations = new CustomizationsModel { Service = TestCustomizations.ErrorHandling() };
@@ -222,9 +247,19 @@ public class ServiceGeneratorTests : IDisposable
     }
 
     [Fact]
-    public void WritesReadme()
+    public void ReadmePutsCustomContentAfterServiceDocumentation()
     {
-        AssertFileExists("nuget-readme.md");
+        var readme = File.ReadAllText(Path.Combine(_outputDir, "nuget-readme.md"));
+        Assert.StartsWith("The CloudTrail Data Service", readme);
+        Assert.Contains("---", readme);
+        Assert.EndsWith("Hand-written content.", readme);
+    }
+
+    [Fact]
+    public void ReadmeHasAGettingStartedExample()
+    {
+        var readme = File.ReadAllText(Path.Combine(_outputDir, "nuget-readme.md"));
+        Assert.Contains("var response = await client.PutAuditEventsAsync(new PutAuditEventsRequest", readme);
     }
 
     [Fact]

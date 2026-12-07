@@ -32,16 +32,15 @@ namespace Amazon.S3Control.Model
     /// <summary>
     /// Container for the parameters to the CreateAccessGrant operation. Creates an access
     /// grant that gives a grantee access to your S3 data. The grantee can be an IAM user
-    /// or role or a directory user, or group. Before you can create a grant, you must have
-    /// an S3 Access Grants instance in the same Region as the S3 data. You can create an
-    /// S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>.
+    /// or role, a directory user or group, or an attribute. Before you can create a grant,
+    /// you must have an S3 Access Grants instance in the same Region as the S3 data. You
+    /// can create an S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>.
     /// You must also have registered at least one S3 data location in your S3 Access Grants
     /// instance using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html">CreateAccessGrantsLocation</a>.
     /// <dl> <dt>Permissions</dt> <dd> <para> You must have the <c>s3:CreateAccessGrant</c>
     /// permission to use this operation. </para> </dd> <dt>Additional Permissions</dt> <dd>
-    /// <para> For any directory identity - <c>sso:DescribeInstance</c> and <c>sso:DescribeApplication</c>
-    /// </para> <para> For directory users - <c>identitystore:DescribeUser</c> </para> <para>
-    /// For directory groups - <c>identitystore:DescribeGroup</c> </para> </dd> </dl>
+    /// <para> To create a grant with an <c>ApplicationArn</c>, you must also have the <c>sso:DescribeInstance</c>
+    /// permission. Other grants don't require additional permissions. </para> </dd> </dl>
     /// </summary>
     public partial class CreateAccessGrantRequest : AmazonS3ControlRequest
     {
@@ -102,9 +101,12 @@ namespace Amazon.S3Control.Model
         /// Gets and sets the property ApplicationArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application
-        /// associated with your Identity Center instance. If an application ARN is included in
-        /// the request to create an access grant, the grantee can only access the S3 data through
-        /// this application. 
+        /// associated with your Identity Center instance. If you include an application ARN in
+        /// the request, the grantee can access the S3 data only through this application. This
+        /// is an application-scoped grant. You can create one only for a directory user or group.
+        /// Your S3 Access Grants instance must also be associated with an IAM Identity Center
+        /// instance that uses the legacy experience, not the simplified experience for trusted
+        /// identity propagation. Otherwise, the request fails with an <c>InvalidRequest</c> error.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 10, Max = 1224)]
@@ -118,10 +120,14 @@ namespace Amazon.S3Control.Model
         /// <summary>
         /// Gets and sets the property Grantee. 
         /// <para>
-        /// The user, group, or role to which you are granting access. You can grant access to
-        /// an IAM user or role. If you have added your corporate directory to Amazon Web Services
-        /// IAM Identity Center and associated your Identity Center instance with your S3 Access
-        /// Grants instance, the grantee can also be a corporate directory user or group.
+        /// The user, group, role, or attribute to which you are granting access. The grantee
+        /// can be an IAM user or role, a directory user or group, or an attribute. A directory
+        /// user or group comes from your corporate directory. Your users can sign in through
+        /// IAM Identity Center or through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM
+        /// federation with trusted identity propagation (TIP)</a>. IAM Identity Center instances
+        /// use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified
+        /// experience for trusted identity propagation</a>. If your instance uses the legacy
+        /// experience, associate it with your S3 Access Grants instance.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

@@ -159,6 +159,24 @@ namespace Amazon.Connect.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
+        /// Gets and sets the property SyntheticCustomerConfiguration. 
+        /// <para>
+        /// The configuration of an AI-driven synthetic customer that you use to simulate the
+        /// customer side of the test. If you specify this parameter, it replaces your entire
+        /// existing configuration. If you omit it, Amazon Connect keeps your existing configuration.
+        /// If you set <c>Enabled</c> to <c>true</c> and the test case status to <c>PUBLISHED</c>,
+        /// you must provide a <c>Persona</c> with a <c>Name</c>, and a <c>Scenario</c> with a
+        /// <c>Name</c>, <c>Goal</c>, and <c>ExpectedOutcome</c>.
+        /// </para>
+        /// </summary>
+        public SyntheticCustomerConfiguration SyntheticCustomerConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SyntheticCustomerConfiguration property is set.
+        /// </summary>
+        internal bool IsSetSyntheticCustomerConfiguration() => this.SyntheticCustomerConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property TestCaseId. 
         /// <para>
         /// The identifier of the test case to update.

@@ -107,6 +107,26 @@ namespace Amazon.CloudWatchOmni.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
+        /// Gets and sets the property Operations. Names of the operations this metric measures.
+        /// Each is a key in the node's `operationDetails`, whose identifier sets select that
+        /// operation on this metric. Absent when the metric measures no operation or when the
+        /// association is unknown.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 50)]
+        public List<string> Operations { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Operations property is set.
+        /// </summary>
+        internal bool IsSetOperations() => this.Operations != null && (this.Operations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property PreferredStat. The statistic to chart or alarm on, such
         /// as "p99" or "Sum". Free-form and frequently absent.
         /// </summary>

@@ -145,6 +145,18 @@ public class StructureWriterTests
         Assert.Contains("""context.Writer.WritePropertyName("created");""", marshaller);
     }
 
+    [Fact]
+    public void AlternateBaseClass_IsDerivedFrom()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.InheritAlternateBaseClass["ConflictDetails"] = "IComparable<ConflictDetails>";
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var output = new StructureWriter(context, ModelFileName)
+            .Write(context.Structures[ShapeId.Parse("com.example#ConflictDetails")], TestContext.Current.CancellationToken);
+        Assert.Contains("public partial class ConflictDetails : IComparable<ConflictDetails>", output);
+    }
+
     // C2J keys dataTypeSwap and emitIsSetProperties by the emitted name, so both reach a renamed member by its new one.
     [Fact]
     public void RenamedMember_HooksListedByNewName_Apply()
@@ -158,6 +170,108 @@ public class StructureWriterTests
         var structure = new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken);
         Assert.Contains("public long? Total", structure);
         Assert.Contains("public bool IsTotalSet", structure);
+    }
+
+    // S3's CopyObjectRequest.ModifiedSinceDate: the accessors sit in the renamed member's own entry and use the new
+    // name's _camelCase field, which IsSet reads too since an injected getter can hide a null.
+    [Fact]
+    public void InjectedAccessors_ReplaceTheirDefaultsOverABackingField()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Modify("since", new PropertyModifier
+        {
+            EmitPropertyName = "ModifiedSinceDate",
+            InjectPropertyGetter = ["get => this._modifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc);"],
+        });
+        customizations.ShapeModifiers["DoScalarsRequest"] = modifier;
+        TestCustomizations.Modify("count", new PropertyModifier { InjectPropertySetter = ["set => CountCustomSetter(value);"] }, modifier);
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var requestId = ShapeId.Parse("com.example#DoScalarsRequest");
+        var structure = new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken);
+
+        Assert.Contains("private DateTime? _modifiedSinceDate;", structure);
+        Assert.Contains("get => this._modifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc);", structure);
+        Assert.Contains("set { this._modifiedSinceDate = value; }", structure);
+        Assert.Contains("internal bool IsSetModifiedSinceDate() => this._modifiedSinceDate.HasValue;", structure);
+        Assert.Contains("get { return this._count; }", structure);
+        Assert.Contains("set => CountCustomSetter(value);", structure);
+    }
+
+    // S3's InputSerialization.CompressionType: the lines declare the _camelCase field with its default.
+    [Fact]
+    public void InjectPrivateMemberAssignment_ReplacesTheBackingFieldDeclaration()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["DoScalarsRequest"] = TestCustomizations.Modify("count", new PropertyModifier { InjectPrivateMemberAssignment = ["private int? _count = 1;"] });
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var requestId = ShapeId.Parse("com.example#DoScalarsRequest");
+        var structure = new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken);
+
+        Assert.Contains("private int? _count = 1;", structure);
+        Assert.Contains("internal bool IsSetCount() => this._count.HasValue;", structure);
+    }
+
+    // S3's CompleteMultipartUploadRequest.IfMatch: the lines read the _camelCase field of the emitted name.
+    [Fact]
+    public void InjectIsSet_ReplacesTheIsSetBodyOverABackingField()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["DoScalarsRequest"] = TestCustomizations.Modify("count", new PropertyModifier { EmitPropertyName = "Total", InjectIsSet = ["return this._total > 0;"] });
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var requestId = ShapeId.Parse("com.example#DoScalarsRequest");
+        var structure = new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken);
+
+        Assert.Contains("private int? _total;", structure);
+        Assert.Contains("public int? Total { get => this._total; set => this._total = value; }", structure);
+        Assert.Contains("internal bool IsSetTotal()" + Environment.NewLine, structure);
+        Assert.Contains("return this._total > 0;", structure);
+    }
+
+    // S3's S3Grantee.Type is computed: no field, no setter.
+    [Fact]
+    public void SkipSetterAndSkipPrivateMember_EmitAGetterOnlyProperty()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["DoScalarsRequest"] = TestCustomizations.Modify("count", new PropertyModifier { InjectPropertyGetter = ["get { return CountGetter(); }"], SkipSetter = true, SkipPrivateMember = true });
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var requestId = ShapeId.Parse("com.example#DoScalarsRequest");
+        var structure = new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken);
+
+        Assert.DoesNotContain("_count", structure);
+        Assert.Contains("get { return CountGetter(); }", structure);
+        Assert.Contains("internal bool IsSetCount() => this.Count.HasValue;", structure);
+        Assert.DoesNotContain("set {", structure);
+    }
+
+    // S3's GetObjectRequest.Key: a repeated entry is written once, as C2J's HashSet does; the rest are uncleaned.
+    [Fact]
+    public void AdditionalDocumentation_FollowsTheSummary()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["DoScalarsRequest"] = TestCustomizations.Modify("count", new PropertyModifier { AdditionalDocumentation = ["<remarks>\n", "<para>Kept <code>as is</code>.</para>\n", "<para>Kept <code>as is</code>.</para>\n", "</remarks>"] });
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var requestId = ShapeId.Parse("com.example#DoScalarsRequest");
+        var structure = new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken);
+
+        var lines = string.Join("\n", structure.Split(Environment.NewLine).Select(line => line.Trim()));
+        Assert.Contains("/// </summary>\n/// <remarks>\n/// <para>Kept <code>as is</code>.</para>\n/// </remarks>\n", lines);
+    }
+
+    [Fact]
+    public void InjectPrivateMemberAssignment_DeclaringAnotherField_Throws()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["DoScalarsRequest"] = TestCustomizations.Modify("count", new PropertyModifier { InjectPrivateMemberAssignment = ["private int? _total = 1;"] });
+        var context = TestModels.Context(TestModels.Load("Codegen/codegen-model.json"), customizations);
+
+        var requestId = ShapeId.Parse("com.example#DoScalarsRequest");
+        var ex = Assert.Throws<GeneratorException>(() => new StructureWriter(context, "scalars.json").Write(context.Structures[requestId], TestContext.Current.CancellationToken));
+        Assert.Equal("injectPrivateMemberAssignment on member 'Count' has to declare the field _count.", ex.Message);
     }
 
     // CognitoIdentity's and SecurityToken's Credentials derive from AWSCredentials, whose Expiration they override.
@@ -186,5 +300,18 @@ public class StructureWriterTests
         Assert.DoesNotContain(" Total", structure);
         Assert.DoesNotContain("IsSetTotal", structure);
         Assert.Contains("public DateTime? Created ", structure);
+    }
+
+    [Fact]
+    public void SkipXmlIsSet_EmitsThePropertyWithoutIsSet()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["Tag"] = TestCustomizations.Modify("key", new PropertyModifier { SkipXmlIsSet = true });
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var structure = new StructureWriter(context, "example.json").Write(context.Structures[ShapeId.Parse("com.example#Tag")], TestContext.Current.CancellationToken);
+        Assert.Contains("public string Key ", structure);
+        Assert.DoesNotContain("IsSetKey", structure);
+        Assert.Contains("IsSetValue", structure);
     }
 }

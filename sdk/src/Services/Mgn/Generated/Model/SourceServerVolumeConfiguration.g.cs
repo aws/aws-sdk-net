@@ -52,7 +52,7 @@ namespace Amazon.Mgn.Model
         /// <summary>
         /// Gets and sets the property Iops. 
         /// <para>
-        /// Provisioned IOPS, for io1, io2 and gp3 volumes.
+        /// Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 100, Max = 80000)]
@@ -66,7 +66,7 @@ namespace Amazon.Mgn.Model
         /// <summary>
         /// Gets and sets the property Throughput. 
         /// <para>
-        /// Throughput in MiB/s, for gp3 volumes only.
+        /// Throughput in MiB/s, for gp3 and gp3a volumes only.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 125, Max = 2000)]

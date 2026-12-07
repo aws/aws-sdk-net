@@ -789,6 +789,21 @@ namespace Amazon.CostExplorer
         public static readonly Dimension DEPLOYMENT_OPTION = new Dimension("DEPLOYMENT_OPTION");
 
         /// <summary>
+        /// Constant IAM_PRINCIPAL for Dimension
+        /// </summary>
+        public static readonly Dimension IAM_PRINCIPAL = new Dimension("IAM_PRINCIPAL");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_GROUP for Dimension
+        /// </summary>
+        public static readonly Dimension IDENTITY_CENTER_GROUP = new Dimension("IDENTITY_CENTER_GROUP");
+
+        /// <summary>
+        /// Constant IDENTITY_CENTER_USER for Dimension
+        /// </summary>
+        public static readonly Dimension IDENTITY_CENTER_USER = new Dimension("IDENTITY_CENTER_USER");
+
+        /// <summary>
         /// Constant INSTANCE_TYPE for Dimension
         /// </summary>
         public static readonly Dimension INSTANCE_TYPE = new Dimension("INSTANCE_TYPE");
@@ -1387,9 +1402,29 @@ namespace Amazon.CostExplorer
         public static readonly Metric AMORTIZED_COST = new Metric("AMORTIZED_COST");
 
         /// <summary>
+        /// Constant BILLED_COST for Metric
+        /// </summary>
+        public static readonly Metric BILLED_COST = new Metric("BILLED_COST");
+
+        /// <summary>
         /// Constant BLENDED_COST for Metric
         /// </summary>
         public static readonly Metric BLENDED_COST = new Metric("BLENDED_COST");
+
+        /// <summary>
+        /// Constant CONTRACTED_COST for Metric
+        /// </summary>
+        public static readonly Metric CONTRACTED_COST = new Metric("CONTRACTED_COST");
+
+        /// <summary>
+        /// Constant ESTIMATED_CONTRACTED_COST for Metric
+        /// </summary>
+        public static readonly Metric ESTIMATED_CONTRACTED_COST = new Metric("ESTIMATED_CONTRACTED_COST");
+
+        /// <summary>
+        /// Constant LIST_COST for Metric
+        /// </summary>
+        public static readonly Metric LIST_COST = new Metric("LIST_COST");
 
         /// <summary>
         /// Constant NET_AMORTIZED_COST for Metric
@@ -1405,6 +1440,16 @@ namespace Amazon.CostExplorer
         /// Constant NORMALIZED_USAGE_AMOUNT for Metric
         /// </summary>
         public static readonly Metric NORMALIZED_USAGE_AMOUNT = new Metric("NORMALIZED_USAGE_AMOUNT");
+
+        /// <summary>
+        /// Constant PUBLIC_EQUIVALENT_BILLED_COST for Metric
+        /// </summary>
+        public static readonly Metric PUBLIC_EQUIVALENT_BILLED_COST = new Metric("PUBLIC_EQUIVALENT_BILLED_COST");
+
+        /// <summary>
+        /// Constant PUBLIC_ON_DEMAND_COST for Metric
+        /// </summary>
+        public static readonly Metric PUBLIC_ON_DEMAND_COST = new Metric("PUBLIC_ON_DEMAND_COST");
 
         /// <summary>
         /// Constant UNBLENDED_COST for Metric

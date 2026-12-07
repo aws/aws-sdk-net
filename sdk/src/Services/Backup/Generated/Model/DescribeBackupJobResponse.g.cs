@@ -352,6 +352,21 @@ namespace Amazon.Backup.Model
         internal bool IsSetIsParent() => this.IsParent.HasValue;
 
         /// <summary>
+        /// Gets and sets the property JobStatusCode. 
+        /// <para>
+        /// A code that gives more detail about the progress of a running backup job. For example,
+        /// for log backups of resources that you register with a backup appliance, this code
+        /// shows the log capture status of the job.
+        /// </para>
+        /// </summary>
+        public string JobStatusCode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the JobStatusCode property is set.
+        /// </summary>
+        internal bool IsSetJobStatusCode() => this.JobStatusCode != null;
+
+        /// <summary>
         /// Gets and sets the property MessageCategory. 
         /// <para>
         /// The job count for the specified message category.
@@ -538,8 +553,9 @@ namespace Amazon.Backup.Model
         /// Gets and sets the property VaultType. 
         /// <para>
         /// The type of backup vault where the recovery point is stored. Valid values are <c>BACKUP_VAULT</c>
-        /// for standard backup vaults and <c>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</c> for logically
-        /// air-gapped vaults.
+        /// for standard backup vaults, <c>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</c> for logically
+        /// air-gapped vaults, and <c>LOCAL_BACKUP_VAULT</c> for local backup vaults on a backup
+        /// appliance.
         /// </para>
         /// </summary>
         public string VaultType { get; set; }

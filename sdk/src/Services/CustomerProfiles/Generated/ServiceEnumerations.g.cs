@@ -1371,6 +1371,210 @@ namespace Amazon.CustomerProfiles
     }
 
     /// <summary>
+    /// Constants used for properties of type IntentDomain.
+    /// </summary>
+    public class IntentDomain : ConstantClass
+    {
+        /// <summary>
+        /// Constant DEFAULT for IntentDomain
+        /// </summary>
+        public static readonly IntentDomain DEFAULT = new IntentDomain("DEFAULT");
+
+        /// <summary>
+        /// Constructs a custom IntentDomain for a value not among the defined constants.
+        /// </summary>
+        public IntentDomain(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IntentDomain FindValue(string value)
+        {
+            return FindValue<IntentDomain>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IntentDomain(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type IntentErrorCode.
+    /// </summary>
+    public class IntentErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant INSUFFICIENT_DATA for IntentErrorCode
+        /// </summary>
+        public static readonly IntentErrorCode INSUFFICIENT_DATA = new IntentErrorCode("INSUFFICIENT_DATA");
+
+        /// <summary>
+        /// Constant INTENT_NOT_ENABLED for IntentErrorCode
+        /// </summary>
+        public static readonly IntentErrorCode INTENT_NOT_ENABLED = new IntentErrorCode("INTENT_NOT_ENABLED");
+
+        /// <summary>
+        /// Constant INTERNAL_SERVER_ERROR for IntentErrorCode
+        /// </summary>
+        public static readonly IntentErrorCode INTERNAL_SERVER_ERROR = new IntentErrorCode("INTERNAL_SERVER_ERROR");
+
+        /// <summary>
+        /// Constructs a custom IntentErrorCode for a value not among the defined constants.
+        /// </summary>
+        public IntentErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IntentErrorCode FindValue(string value)
+        {
+            return FindValue<IntentErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IntentErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type IntentFilterComparisonOperator.
+    /// </summary>
+    public class IntentFilterComparisonOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONTAINS for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator CONTAINS = new IntentFilterComparisonOperator("CONTAINS");
+
+        /// <summary>
+        /// Constant EQUAL for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator EQUAL = new IntentFilterComparisonOperator("EQUAL");
+
+        /// <summary>
+        /// Constant EXCLUSIVE for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator EXCLUSIVE = new IntentFilterComparisonOperator("EXCLUSIVE");
+
+        /// <summary>
+        /// Constant GREATER_THAN for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator GREATER_THAN = new IntentFilterComparisonOperator("GREATER_THAN");
+
+        /// <summary>
+        /// Constant GREATER_THAN_OR_EQUAL for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator GREATER_THAN_OR_EQUAL = new IntentFilterComparisonOperator("GREATER_THAN_OR_EQUAL");
+
+        /// <summary>
+        /// Constant INCLUSIVE for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator INCLUSIVE = new IntentFilterComparisonOperator("INCLUSIVE");
+
+        /// <summary>
+        /// Constant LESS_THAN for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator LESS_THAN = new IntentFilterComparisonOperator("LESS_THAN");
+
+        /// <summary>
+        /// Constant LESS_THAN_OR_EQUAL for IntentFilterComparisonOperator
+        /// </summary>
+        public static readonly IntentFilterComparisonOperator LESS_THAN_OR_EQUAL = new IntentFilterComparisonOperator("LESS_THAN_OR_EQUAL");
+
+        /// <summary>
+        /// Constructs a custom IntentFilterComparisonOperator for a value not among the defined constants.
+        /// </summary>
+        public IntentFilterComparisonOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IntentFilterComparisonOperator FindValue(string value)
+        {
+            return FindValue<IntentFilterComparisonOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IntentFilterComparisonOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type IntentType.
+    /// </summary>
+    public class IntentType : ConstantClass
+    {
+        /// <summary>
+        /// Constant LAST_SEARCH_INTENT for IntentType
+        /// </summary>
+        public static readonly IntentType LAST_SEARCH_INTENT = new IntentType("LAST_SEARCH_INTENT");
+
+        /// <summary>
+        /// Constant PRICE_SENSITIVITY for IntentType
+        /// </summary>
+        public static readonly IntentType PRICE_SENSITIVITY = new IntentType("PRICE_SENSITIVITY");
+
+        /// <summary>
+        /// Constant UPGRADE_UPSELL_PROPENSITY for IntentType
+        /// </summary>
+        public static readonly IntentType UPGRADE_UPSELL_PROPENSITY = new IntentType("UPGRADE_UPSELL_PROPENSITY");
+
+        /// <summary>
+        /// Constant WEB_SESSION_SUMMARY for IntentType
+        /// </summary>
+        public static readonly IntentType WEB_SESSION_SUMMARY = new IntentType("WEB_SESSION_SUMMARY");
+
+        /// <summary>
+        /// Constructs a custom IntentType for a value not among the defined constants.
+        /// </summary>
+        public IntentType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IntentType FindValue(string value)
+        {
+            return FindValue<IntentType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IntentType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type JobScheduleDayOfTheWeek.
     /// </summary>
     public class JobScheduleDayOfTheWeek : ConstantClass

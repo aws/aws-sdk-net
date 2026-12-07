@@ -77,6 +77,10 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
                     {
                         return InvalidPolicyExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidRequestException"))
+                    {
+                        return InvalidRequestExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidStateException"))
                     {
                         return InvalidStateExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);

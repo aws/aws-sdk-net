@@ -82,7 +82,7 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// The Amazon Resource Name (ARN) of the policy engine.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 76, Max = 136)]
+        [AWSProperty(Required = true, Min = 75, Max = 135)]
         public string PolicyEngineArn { get; set; }
 
         /// <summary>

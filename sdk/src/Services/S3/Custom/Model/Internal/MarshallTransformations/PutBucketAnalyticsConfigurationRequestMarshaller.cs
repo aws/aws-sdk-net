@@ -34,16 +34,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
     /// </summary> 
     public partial class PutBucketAnalyticsConfigurationRequestMarshaller : IMarshaller<IRequest, PutBucketAnalyticsConfigurationRequest>, IMarshaller<IRequest, Amazon.Runtime.AmazonWebServiceRequest>
     {
-        void AnalyticsFilterCustomMarshall(PutBucketAnalyticsConfigurationRequest publicRequest, XmlWriter xmlWriter)
-        {
-            if (publicRequest.AnalyticsConfiguration.AnalyticsFilter != null)
-            {
-                xmlWriter.WriteStartElement("Filter");
-                var predicate = publicRequest.AnalyticsConfiguration.AnalyticsFilter.AnalyticsFilterPredicate;
-                predicate.Accept(new AnalyticsPredicateVisitor(xmlWriter));
-                xmlWriter.WriteEndElement();
-            }
-        }
         partial void PostMarshallCustomization(DefaultRequest defaultRequest, PutBucketAnalyticsConfigurationRequest publicRequest)
         {
             ChecksumUtils.SetChecksumData(defaultRequest);

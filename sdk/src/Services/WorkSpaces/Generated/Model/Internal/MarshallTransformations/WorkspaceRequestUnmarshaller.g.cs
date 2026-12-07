@@ -62,6 +62,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "AgenticPersonaConfigurationId":
+                        context.AddPathSegment("AgenticPersonaConfigurationId");
+                        unmarshalledObject.AgenticPersonaConfigurationId = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "BundleId":
                         context.AddPathSegment("BundleId");
                         unmarshalledObject.BundleId = CborStringUnmarshaller.Instance.Unmarshall(context);

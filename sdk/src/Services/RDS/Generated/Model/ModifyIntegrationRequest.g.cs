@@ -52,6 +52,21 @@ namespace Amazon.RDS.Model
         internal bool IsSetDataFilter() => this.DataFilter != null;
 
         /// <summary>
+        /// Gets and sets the property DataRules. 
+        /// <para>
+        /// New data rules for the integration, provided as a JSON string. Data rules define how
+        /// data is processed for the integration.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 2097152)]
+        public string DataRules { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataRules property is set.
+        /// </summary>
+        internal bool IsSetDataRules() => this.DataRules != null;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// A new description for the integration.

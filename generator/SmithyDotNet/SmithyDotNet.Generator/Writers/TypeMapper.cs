@@ -23,7 +23,8 @@ namespace SmithyDotNet.Generator.Writers;
 /// member it describes the swapped type (<c>DateTime?</c> is, <c>string</c> is not).</param>
 /// <param name="IsStructure">True if this targets a structure shape.</param>
 /// <param name="IsString">True if this targets a string shape.</param>
-/// <param name="IsCollection">True if this is itself a list or map.</param>
+/// <param name="IsCollection">True if this is itself a list or map, or a scalar swapped to a <c>List&lt;&gt;</c> or
+/// <c>Dictionary&lt;&gt;</c> (S3's <c>TagSet</c> header), which gets the same default and <c>IsSet</c> check as in C2J.</param>
 /// <param name="IsEnum">True if this targets an enum shape; marshals as a string (see <see cref="MarshalsAsString"/>).</param>
 /// <param name="IsBlob">True if this targets a blob shape. A non-streaming blob maps to <c>MemoryStream</c>
 /// (supported as an <c>@httpPayload</c> body or a JSON body member — base64 string on the wire); a
@@ -61,6 +62,8 @@ namespace SmithyDotNet.Generator.Writers;
 /// modeled conversion, or null.</param>
 /// <param name="UnmarshallerOverride">The <c>dataTypeSwap</c> unmarshaller the writers use instead of the
 /// modeled one, or null.</param>
+/// <param name="IsSwapped">True when a <c>dataTypeSwap</c> set <see cref="DotNetType"/>; the other fields describe the
+/// modeled <see cref="Target"/>.</param>
 /// <param name="MarshallerName">The generated marshaller class for a structure target (see
 /// <see cref="GenerationContext.StructureMarshallerName"/>); null for any other target. Non-null whenever
 /// <see cref="IsStructure"/> is.</param>
@@ -89,6 +92,7 @@ public sealed record TypeDescriptor(
     string? MediaType = null,
     string? MarshallerOverride = null,
     string? UnmarshallerOverride = null,
+    bool IsSwapped = false,
     string? MarshallerName = null,
     string? UnmarshallerName = null,
     UnwrappedValue? Unwrapped = null)
@@ -98,7 +102,7 @@ public sealed record TypeDescriptor(
     /// nullable value type. Aggregates (list, map, structure) and blobs are excluded; unsupported
     /// shapes never reach here (they throw in <see cref="TypeMapper.MapType"/>).
     /// </summary>
-    public bool IsScalar => !IsCollection && !IsStructure && !IsBlob && !IsDocument;
+    public bool IsScalar => ListElement is null && MapValue is null && !IsStructure && !IsBlob && !IsDocument;
 
     /// <summary>
     /// True when the value is a string on the wire (a real string, or an enum: its ConstantClass
@@ -141,13 +145,12 @@ public sealed record UnwrappedValue(string Wrapper, string QueryName, string Ele
 /// <param name="Obsolete">The <c>[Obsolete(...)]</c> attribute for a @deprecated member, or null.</param>
 /// <param name="Documentation">The documentation for the member.</param>
 /// <param name="ModeledName">The name of the member as it appears in the model</param>
-/// <param name="EmitIsSetProperties">True when the <c>emitIsSetProperties</c> customization lists this member: it gets a public <c>Is{Property}Set</c> flag backing its set-ness.</param>
+/// <param name="ShapeName">The name of the structure that has the member.</param>
+/// <param name="Customizations">The service's customizations, which the properties below are read from once.</param>
 /// <param name="JsonName">For JSON protocols, represents the value that should be used over the wire for the member (specified via JsonName trait). </param>
 /// <param name="BaseMemberModifier">How the member relates to a same-named base-class member: <c>new</c> for any structure's <c>Equals</c> (hides <c>object.Equals</c>) and, on exceptions, <c>Retryable</c> (hides <c>AmazonServiceException.Retryable</c>); <c>override</c> when the customizations set <c>overridesBaseMember</c>.</param>
 /// <param name="IsEventPayload">True when the member carries <c>@eventPayload</c>: it is the event message payload, unmarshalled from the raw stream rather than a header.</param>
 /// <param name="IsEventHeader">True when the member carries <c>@eventHeader</c>: it is unmarshalled from an event-message header.</param>
-/// <param name="IsInternal">True when the customizations' <c>accessModifier</c> makes the property <c>internal</c>.</param>
-/// <param name="IsPropertyExcluded">True when <c>excludeMembers</c> lists the member: hand-written code declares the property, so the class omits it but the (un)marshallers still use it.</param>
 /// <param name="EventStreamPublisher">Set when this is a request event-stream member: the member is emitted as a <c>Func&lt;Task&lt;I{Stream}Event&gt;&gt;</c> publisher property (keeping any modeled <c>[Obsolete]</c>/<c>[AWSProperty]</c>, but with no <c>IsSet</c>) instead of a normal property.</param>
 public sealed record Member(
     string PropertyName,
@@ -158,16 +161,70 @@ public sealed record Member(
     string? Obsolete,
     string Documentation,
     string ModeledName,
-    bool EmitIsSetProperties = false,
+    string ShapeName,
+    CustomizationsModel Customizations,
     string? JsonName = null,
     BaseMemberModifier BaseMemberModifier = BaseMemberModifier.None,
     bool IsEventPayload = false,
     bool IsEventHeader = false,
-    EventStreamPublisherInfo? EventStreamPublisher = null,
-    bool IsInternal = false,
-    bool IsPropertyExcluded = false
+    EventStreamPublisherInfo? EventStreamPublisher = null
 )
 {
+    /// <summary>True when the <c>emitIsSetProperties</c> customization lists this member: it gets a public <c>Is{Property}Set</c> flag backing its set-ness.</summary>
+    public bool EmitIsSetProperties { get; } = Customizations.EmitIsSet(ShapeName, ModeledName);
+
+    /// <summary>True when <c>excludeMembers</c> lists the member: hand-written code declares the property, so the class omits it but the (un)marshallers still use it.</summary>
+    public bool IsPropertyExcluded { get; } = Customizations.IsExcludedMember(ShapeName, ModeledName);
+
+    /// <summary>True when the customizations' <c>accessModifier</c> makes the property <c>internal</c>.</summary>
+    public bool IsInternal { get; } = Customizations.IsInternal(ShapeName, ModeledName);
+
+    /// <summary>True when <c>excludeFromMarshalling</c> lists the member: hand-written code sends it.</summary>
+    public bool IsExcludedFromMarshalling { get; } = Customizations.IsExcludedFromMarshalling(ShapeName, ModeledName);
+
+    /// <summary>True when <c>excludeFromUnmarshalling</c> lists the member: hand-written code reads it.</summary>
+    public bool IsExcludedFromUnmarshalling { get; } = Customizations.IsExcludedFromUnmarshalling(ShapeName, ModeledName);
+
+    /// <summary>True when the customizations' <c>skipXmlIsSet</c> is set: the member gets no <c>IsSet</c> method, so the restXml request marshaller sends it unguarded.</summary>
+    public bool SkipIsSet { get; } = Customizations.SkipsXmlIsSet(ShapeName, ModeledName);
+
+    /// <summary>The <c>injectMarshallCode</c> lines written in place of the member, or null.</summary>
+    public IReadOnlyList<string>? InjectedMarshallCode { get; } = Customizations.InjectedMarshallCode(ShapeName, ModeledName);
+
+    /// <summary>The <c>injectUnmarshallCode</c> lines written in place of the member's read, or null.</summary>
+    public IReadOnlyList<string>? InjectedUnmarshallCode { get; } = Customizations.InjectedUnmarshallCode(ShapeName, ModeledName);
+
+    /// <summary>True when <c>skipXmlTestExpression</c> lists the member: its read is not guarded by a name match.</summary>
+    public bool SkipsTestExpression { get; } = Customizations.SkipsXmlTestExpression(ShapeName, ModeledName);
+
+    /// <summary>The <c>injectPrivateMemberAssignment</c> lines that replace the backing field's declaration, or null.</summary>
+    public IReadOnlyList<string>? CustomFieldDeclaration { get; } = Customizations.CustomFieldDeclaration(ShapeName, ModeledName);
+
+    /// <summary>
+    /// A <c>dataTypeSwap</c>'s path-shaped <c>alternateLocationName</c> (S3's <c>ErrorDocument/Key</c>), which the
+    /// restXml unmarshaller matches instead of the element name, or null.
+    /// </summary>
+    public string? ResponseElementPath { get; } =
+        Customizations.DataTypeSwapFor(ShapeName, Customizations.EmittedName(ShapeName, ModeledName))?.AlternateLocationName is { } name && name.Contains('/') ? name : null;
+
+    /// <summary>The <c>injectPropertyGetter</c> lines that replace the getter, or null.</summary>
+    public IReadOnlyList<string>? CustomGetter { get; } = Customizations.CustomGetter(ShapeName, ModeledName);
+
+    /// <summary>The <c>injectPropertySetter</c> lines that replace the setter, or null.</summary>
+    public IReadOnlyList<string>? CustomSetter { get; } = Customizations.CustomSetter(ShapeName, ModeledName);
+
+    /// <summary>The <c>additionalDocumentation</c> entries written after the property's summary, or null.</summary>
+    public IReadOnlyList<string>? AdditionalDocumentation { get; } = Customizations.AdditionalDocumentation(ShapeName, ModeledName);
+
+    /// <summary>The <c>injectIsSet</c> lines that replace the <c>IsSet</c> method's body, or null.</summary>
+    public IReadOnlyList<string>? CustomIsSet { get; } = Customizations.CustomIsSet(ShapeName, ModeledName);
+
+    /// <summary>True when <c>skipSetter</c> is set: the property has only a getter.</summary>
+    public bool SkipSetter { get; } = Customizations.SkipsSetter(ShapeName, ModeledName);
+
+    /// <summary>True when <c>skipPrivateMember</c> is set: the injected accessors need no backing field.</summary>
+    public bool SkipPrivateMember { get; } = Customizations.SkipsPrivateMember(ShapeName, ModeledName);
+
     /// <summary>
     /// The member's explicit <c>@timestampFormat</c>, or null when unset. Lives on <see cref="Type"/>
     /// so it is resolved once and shared with nested collection elements; surfaced here for the common
@@ -189,13 +246,21 @@ public sealed record Member(
     /// reference-null nor <c>.HasValue</c> compiles) uses <c>!….IsNull()</c>, matching C2J;
     /// reference types (<c>string</c>, generated classes) use <c>!= null</c>.
     /// </summary>
-    public string IsSetExpression => Type.IsCollection
-        ? $"this.{PropertyName} != null && (this.{PropertyName}.Count > 0 || !AWSConfigs.InitializeCollections)"
-        : Type.IsDocument
-            ? $"!this.{PropertyName}.IsNull()"
-            : IsNullableValueType
-                ? $"this.{PropertyName}.HasValue"
-                : $"this.{PropertyName} != null";
+    public string IsSetExpression => IsSetOf(PropertyName);
+
+    /// <summary><see cref="IsSetExpression"/> over <paramref name="name"/>, the property or its backing field.</summary>
+    public string IsSetOf(string name)
+    {
+        if (Type.IsCollection)
+        {
+            return $"this.{name} != null && (this.{name}.Count > 0 || !AWSConfigs.InitializeCollections)";
+        }
+        if (Type.IsDocument)
+        {
+            return $"!this.{name}.IsNull()";
+        }
+        return IsNullableValueType ? $"this.{name}.HasValue" : $"this.{name} != null";
+    }
 }
 
 /// <summary>
@@ -231,7 +296,7 @@ public static class TypeMapper
             var target = context.Resolve(member.Target);
 
             // Keyed by the structure's modeled name (even if renameShape renamed it), then the member's emitted name,
-            // as in C2J; CustomizationTransform has already validated the entries.
+            // as in C2J; CustomizationValidator has already validated the entries.
             var shapeName = structure.Id.Name;
             var propertyName = context.Customizations.PropertyName(shapeName, memberName);
             var emittedName = context.Customizations.EmittedName(shapeName, memberName);
@@ -246,14 +311,13 @@ public static class TypeMapper
                 Obsolete: BuildObsolete(member),
                 Documentation: member.GetDocumentation() ?? string.Empty,
                 ModeledName: memberName,
-                EmitIsSetProperties: context.Customizations.EmitIsSet(shapeName, emittedName),
+                ShapeName: shapeName,
+                Customizations: context.Customizations,
                 // awsJson1.x ignores @jsonName (not in its supported traits); the wire name is the member name.
                 JsonName: context.UsesHttpBindings ? member.GetJsonName() : null,
                 BaseMemberModifier: BaseMemberModifierFor(context.Customizations, shapeName, memberName, propertyName),
                 IsEventPayload: member.IsEventPayload(),
-                IsEventHeader: member.IsEventHeader(),
-                IsInternal: context.Customizations.IsInternal(shapeName, memberName),
-                IsPropertyExcluded: context.Customizations.IsExcludedMember(shapeName, emittedName))
+                IsEventHeader: member.IsEventHeader())
             );
         }
 
@@ -309,15 +373,44 @@ public static class TypeMapper
             isNullableValueType = false;
         }
 
+        string dotNetType;
+        if (swap is not null)
+        {
+            dotNetType = swap.Type;
+        }
+        else if (isCollectionValue)
+        {
+            dotNetType = MapCollectionValueType(target, context, isSparse);
+        }
+        else if (target is ListShape enumList && !context.Customizations.TreatsEnumsAsString(member.Target.Name))
+        {
+            // overrideTreatEnumsAsString (S3's ObjectAttributesList): only the list's type names the enum, as C2J does. Its
+            // element descriptor stays a string, which the restXml writers convert to and from the ConstantClass implicitly.
+            dotNetType = $"List<{EnumTypeName(enumList.Member.Target, context)}>";
+        }
+        else
+        {
+            dotNetType = MapType(target, context);
+        }
+
+        var isCollection = IsCollection(target);
+        if (swap is not null && swap.Type.StartsWith("List<", StringComparison.Ordinal))
+        {
+            isCollection = true;
+        }
+
+        if (swap is not null && swap.Type.StartsWith("Dictionary<", StringComparison.Ordinal))
+        {
+            isCollection = true;
+        }
+
         return new TypeDescriptor(
-            DotNetType: swap?.Type ?? (isCollectionValue
-                ? MapCollectionValueType(target, context, isSparse)
-                : MapType(target, context)),
+            DotNetType: dotNetType,
             Target: target,
             IsNullableValueType: swap is null ? isNullableValueType : swap.Type.EndsWith('?'),
             IsStructure: target is StructureShape,
             IsString: target is StringShape,
-            IsCollection: IsCollection(target),
+            IsCollection: isCollection,
             IsEnum: target is EnumShape,
             IsBlob: target is BlobShape,
             IsStreaming: target is BlobShape && target.IsStreaming(),
@@ -333,6 +426,7 @@ public static class TypeMapper
             MediaType: target.GetMediaType(),
             MarshallerOverride: swap?.Marshaller,
             UnmarshallerOverride: swap?.Unmarshaller,
+            IsSwapped: swap is not null,
             MarshallerName: target is StructureShape ? context.StructureMarshallerName(target.Id) : null,
             UnmarshallerName: target is StructureShape ? context.StructureUnmarshallerName(target.Id) : null);
     }

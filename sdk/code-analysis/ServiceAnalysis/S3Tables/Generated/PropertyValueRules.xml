@@ -62,6 +62,12 @@
     <pattern>^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.S3Tables.Model.DeleteStorageLensConfigurationRequest.StorageLensId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.S3Tables.Model.DeleteTableRequest.Name</property>
     <min>1</min>
     <max>255</max>
@@ -130,6 +136,24 @@
     <pattern>^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.S3Tables.Model.DisassociateTableReplicationRequest.TableArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.GetChannelRequest.ChannelId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.GetChannelRequest.TableARN</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.S3Tables.Model.GetNamespaceRequest.Namespace</property>
     <min>1</min>
     <max>255</max>
@@ -150,6 +174,12 @@
     <min>12</min>
     <max>12</max>
     <pattern>^[0-9].*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.GetStorageLensConfigurationRequest.StorageLensId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_.]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Tables.Model.GetTableRequest.Name</property>
@@ -513,6 +543,16 @@
     <max>2048</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.S3Tables.Model.ListStorageLensConfigurationsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.ListStorageLensConfigurationsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.S3Tables.Model.ListTableBucketsRequest.ContinuationToken</property>
     <min>1</min>
     <max>2048</max>
@@ -603,7 +643,35 @@
     <property>Amazon.S3Tables.Model.ListTagsForResourceRequest.ResourceArn</property>
     <min>1</min>
     <max>2048</max>
-    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+$</pattern>
+    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.PutRowsRequest.ChannelId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.PutRowsRequest.TableARN</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.PutRowsResponse.AcceptedRows</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.PutStorageLensConfigurationRequest.StorageLensId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.PutStorageLensConfigurationResponse.Arn</property>
+    <min>4</min>
+    <max>1024</max>
+    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:storage-lens/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Tables.Model.PutTableBucketEncryptionRequest.TableBucketARN</property>
@@ -764,13 +832,13 @@
     <property>Amazon.S3Tables.Model.TagResourceRequest.ResourceArn</property>
     <min>1</min>
     <max>2048</max>
-    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+$</pattern>
+    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Tables.Model.UntagResourceRequest.ResourceArn</property>
     <min>1</min>
     <max>2048</max>
-    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+$</pattern>
+    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Tables.Model.UpdateTableMetadataLocationRequest.MetadataLocation</property>
@@ -1042,6 +1110,59 @@
   <property-value-rule>
     <property>Amazon.S3Tables.Model.ReportOverview.Prefix</property>
     <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.S3BucketDestination.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9].*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.S3BucketDestination.Arn</property>
+    <min>12</min>
+    <max>1024</max>
+    <pattern>^arn:aws[-a-z0-9]*:s3[a-z]*:[-a-z0-9]*:([0-9]{12})?:.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.S3BucketDestination.Prefix</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.StorageLensAwsOrg.Arn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[-a-z0-9]*:organizations::[0-9]{12}:organization/[a-z]-[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.StorageLensConfiguration.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.StorageLensConfiguration.StorageLensArn</property>
+    <min>4</min>
+    <max>1024</max>
+    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:storage-lens/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.StorageLensConfigurationSummary.HomeRegion</property>
+    <min>5</min>
+    <max>30</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.StorageLensConfigurationSummary.Id</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Tables.Model.StorageLensConfigurationSummary.StorageLensArn</property>
+    <min>4</min>
+    <max>1024</max>
+    <pattern>^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:storage-lens/.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Tables.Model.TableBucketReplicationConfiguration.Role</property>

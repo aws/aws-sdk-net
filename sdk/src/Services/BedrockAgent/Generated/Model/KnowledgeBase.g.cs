@@ -229,6 +229,27 @@ namespace Amazon.BedrockAgent.Model
         internal bool IsSetStorageConfiguration() => this.StorageConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property TrustedIdentitySources. 
+        /// <para>
+        /// The identity sources that your knowledge base trusts for identity-enhanced sessions,
+        /// in addition to identity sources in your account.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 5)]
+        public List<TrustedIdentitySource> TrustedIdentitySources { get; set; } = AWSConfigs.InitializeCollections ? new List<TrustedIdentitySource>() : null;
+
+        /// <summary>
+        /// Checks to see if the TrustedIdentitySources property is set.
+        /// </summary>
+        internal bool IsSetTrustedIdentitySources() => this.TrustedIdentitySources != null && (this.TrustedIdentitySources.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property UpdatedAt. 
         /// <para>
         /// The time the knowledge base was last updated.
@@ -241,5 +262,19 @@ namespace Amazon.BedrockAgent.Model
         /// Checks to see if the UpdatedAt property is set.
         /// </summary>
         internal bool IsSetUpdatedAt() => this.UpdatedAt.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property UserContextModeForRetrieval. 
+        /// <para>
+        /// The end-user identity that your knowledge base uses to filter retrieval results by
+        /// document access controls.
+        /// </para>
+        /// </summary>
+        public UserContextModeForRetrieval UserContextModeForRetrieval { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UserContextModeForRetrieval property is set.
+        /// </summary>
+        internal bool IsSetUserContextModeForRetrieval() => this.UserContextModeForRetrieval != null;
     }
 }

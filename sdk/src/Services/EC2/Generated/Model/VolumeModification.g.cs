@@ -100,6 +100,19 @@ namespace Amazon.EC2.Model
         internal bool IsSetOriginalMultiAttachEnabled() => this.OriginalMultiAttachEnabled.HasValue;
 
         /// <summary>
+        /// Gets and sets the property OriginalMultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration of the volume before the modification.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration OriginalMultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OriginalMultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetOriginalMultiAvailabilityZoneConfiguration() => this.OriginalMultiAvailabilityZoneConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property OriginalSize. 
         /// <para>
         /// The original size of the volume, in GiB.
@@ -124,6 +137,19 @@ namespace Amazon.EC2.Model
         /// Checks to see if the OriginalThroughput property is set.
         /// </summary>
         internal bool IsSetOriginalThroughput() => this.OriginalThroughput.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property OriginalTrimOnAttach. 
+        /// <para>
+        /// The <c>TrimOnAttach</c> setting of the volume before the modification.
+        /// </para>
+        /// </summary>
+        public TrimOnAttach OriginalTrimOnAttach { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OriginalTrimOnAttach property is set.
+        /// </summary>
+        internal bool IsSetOriginalTrimOnAttach() => this.OriginalTrimOnAttach != null;
 
         /// <summary>
         /// Gets and sets the property OriginalVolumeType. 
@@ -204,6 +230,19 @@ namespace Amazon.EC2.Model
         internal bool IsSetTargetMultiAttachEnabled() => this.TargetMultiAttachEnabled.HasValue;
 
         /// <summary>
+        /// Gets and sets the property TargetMultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration that the volume is being modified to.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration TargetMultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TargetMultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetTargetMultiAvailabilityZoneConfiguration() => this.TargetMultiAvailabilityZoneConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property TargetSize. 
         /// <para>
         /// The target size of the volume, in GiB.
@@ -228,6 +267,19 @@ namespace Amazon.EC2.Model
         /// Checks to see if the TargetThroughput property is set.
         /// </summary>
         internal bool IsSetTargetThroughput() => this.TargetThroughput.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property TargetTrimOnAttach. 
+        /// <para>
+        /// The <c>TrimOnAttach</c> setting that the volume is being modified to.
+        /// </para>
+        /// </summary>
+        public TrimOnAttach TargetTrimOnAttach { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TargetTrimOnAttach property is set.
+        /// </summary>
+        internal bool IsSetTargetTrimOnAttach() => this.TargetTrimOnAttach != null;
 
         /// <summary>
         /// Gets and sets the property TargetVolumeType. 

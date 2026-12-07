@@ -210,6 +210,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("CustomDataGroupPresent", targetDepth))
+                    {
+                        var unmarshaller = NullableBoolUnmarshaller.Instance;
+                        unmarshalledObject.CustomDataGroupPresent = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("CustomEndpoints/member", targetDepth))
                     {
                         if (unmarshalledObject.CustomEndpoints == null)
@@ -225,6 +232,20 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.DBClusterArn = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("DBClusterGroupIdentifier", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.DBClusterGroupIdentifier = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("DBClusterGroupUpgradeWave", targetDepth))
+                    {
+                        var unmarshaller = NullableIntUnmarshaller.Instance;
+                        unmarshalledObject.DBClusterGroupUpgradeWave = unmarshaller.Unmarshall(context);
                         continue;
                     }
 
@@ -282,6 +303,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.DBSystemId = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("DataGroupDomainIdentifier", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.DataGroupDomainIdentifier = unmarshaller.Unmarshall(context);
                         continue;
                     }
 

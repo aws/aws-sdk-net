@@ -1675,6 +1675,218 @@ namespace Amazon.Budgets
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Describes the spend of a budget for the budget's current period. Use this operation
+        /// with a budget that uses the <c>PublicOnDemandCost</c> or <c>EstimatedContractedCost</c>
+        /// metric.
+        /// 
+        ///  
+        /// <para>
+        /// By default, the response has one row for each budget limit. If the budget has <c>BudgetLimitDimensions</c>,
+        /// set <c>GroupBy</c> to the budget's <c>SpendAttributions</c> key to get one row for
+        /// each principal instead. Use <c>FilterExpression</c> to return only some principals.
+        /// Rows are sorted by spend, from highest to lowest.
+        /// </para>
+        ///  
+        /// <para>
+        /// Results are paginated. Use the <c>NextToken</c> parameter to retrieve additional results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeBudgetSpend service method.</param>
+        /// <returns>The response from the DescribeBudgetSpend service method, as returned by Budgets.</returns>
+        /// <exception cref="Amazon.Budgets.Model.AccessDeniedException">
+        /// You are not authorized to use this operation with the given parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ExpiredNextTokenException">
+        /// The pagination token expired.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InternalErrorException">
+        /// An error on the server occurred during the processing of your request. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidNextTokenException">
+        /// The pagination token is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidParameterException">
+        /// An error on the client occurred. Typically, the cause is an invalid input value.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.NotFoundException">
+        /// We can’t locate the resource that you specified.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ThrottlingException">
+        /// The number of API requests has exceeded the maximum allowed API request throttling
+        /// limit for the account.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/budgets-2016-10-20/DescribeBudgetSpend">REST API Reference for DescribeBudgetSpend Operation</seealso>
+        public virtual DescribeBudgetSpendResponse DescribeBudgetSpend(DescribeBudgetSpendRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeBudgetSpendRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeBudgetSpendResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeBudgetSpendResponse>(request, options);
+        }
+#else
+        internal virtual DescribeBudgetSpendResponse DescribeBudgetSpend(DescribeBudgetSpendRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeBudgetSpendRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeBudgetSpendResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeBudgetSpendResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the spend of a budget for the budget's current period. Use this operation
+        /// with a budget that uses the <c>PublicOnDemandCost</c> or <c>EstimatedContractedCost</c>
+        /// metric.
+        /// 
+        ///  
+        /// <para>
+        /// By default, the response has one row for each budget limit. If the budget has <c>BudgetLimitDimensions</c>,
+        /// set <c>GroupBy</c> to the budget's <c>SpendAttributions</c> key to get one row for
+        /// each principal instead. Use <c>FilterExpression</c> to return only some principals.
+        /// Rows are sorted by spend, from highest to lowest.
+        /// </para>
+        ///  
+        /// <para>
+        /// Results are paginated. Use the <c>NextToken</c> parameter to retrieve additional results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeBudgetSpend service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeBudgetSpend service method, as returned by Budgets.</returns>
+        /// <exception cref="Amazon.Budgets.Model.AccessDeniedException">
+        /// You are not authorized to use this operation with the given parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ExpiredNextTokenException">
+        /// The pagination token expired.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InternalErrorException">
+        /// An error on the server occurred during the processing of your request. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidNextTokenException">
+        /// The pagination token is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidParameterException">
+        /// An error on the client occurred. Typically, the cause is an invalid input value.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.NotFoundException">
+        /// We can’t locate the resource that you specified.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ThrottlingException">
+        /// The number of API requests has exceeded the maximum allowed API request throttling
+        /// limit for the account.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/budgets-2016-10-20/DescribeBudgetSpend">REST API Reference for DescribeBudgetSpend Operation</seealso>
+        public virtual Task<DescribeBudgetSpendResponse> DescribeBudgetSpendAsync(DescribeBudgetSpendRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeBudgetSpendRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeBudgetSpendResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeBudgetSpendResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Describes one principal's spend in each user-based budget in the account, for each
+        /// budget's current period. A user-based budget uses the <c>PublicOnDemandCost</c> or
+        /// <c>EstimatedContractedCost</c> metric.
+        /// 
+        ///  
+        /// <para>
+        /// Results are paginated. Use the <c>NextToken</c> parameter to retrieve additional results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeBudgetSpendForPrincipal service method.</param>
+        /// <returns>The response from the DescribeBudgetSpendForPrincipal service method, as returned by Budgets.</returns>
+        /// <exception cref="Amazon.Budgets.Model.AccessDeniedException">
+        /// You are not authorized to use this operation with the given parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ExpiredNextTokenException">
+        /// The pagination token expired.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InternalErrorException">
+        /// An error on the server occurred during the processing of your request. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidNextTokenException">
+        /// The pagination token is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidParameterException">
+        /// An error on the client occurred. Typically, the cause is an invalid input value.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ThrottlingException">
+        /// The number of API requests has exceeded the maximum allowed API request throttling
+        /// limit for the account.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/budgets-2016-10-20/DescribeBudgetSpendForPrincipal">REST API Reference for DescribeBudgetSpendForPrincipal Operation</seealso>
+        public virtual DescribeBudgetSpendForPrincipalResponse DescribeBudgetSpendForPrincipal(DescribeBudgetSpendForPrincipalRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeBudgetSpendForPrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeBudgetSpendForPrincipalResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeBudgetSpendForPrincipalResponse>(request, options);
+        }
+#else
+        internal virtual DescribeBudgetSpendForPrincipalResponse DescribeBudgetSpendForPrincipal(DescribeBudgetSpendForPrincipalRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeBudgetSpendForPrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeBudgetSpendForPrincipalResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeBudgetSpendForPrincipalResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes one principal's spend in each user-based budget in the account, for each
+        /// budget's current period. A user-based budget uses the <c>PublicOnDemandCost</c> or
+        /// <c>EstimatedContractedCost</c> metric.
+        /// 
+        ///  
+        /// <para>
+        /// Results are paginated. Use the <c>NextToken</c> parameter to retrieve additional results.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeBudgetSpendForPrincipal service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeBudgetSpendForPrincipal service method, as returned by Budgets.</returns>
+        /// <exception cref="Amazon.Budgets.Model.AccessDeniedException">
+        /// You are not authorized to use this operation with the given parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ExpiredNextTokenException">
+        /// The pagination token expired.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InternalErrorException">
+        /// An error on the server occurred during the processing of your request. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidNextTokenException">
+        /// The pagination token is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.InvalidParameterException">
+        /// An error on the client occurred. Typically, the cause is an invalid input value.
+        /// </exception>
+        /// <exception cref="Amazon.Budgets.Model.ThrottlingException">
+        /// The number of API requests has exceeded the maximum allowed API request throttling
+        /// limit for the account.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/budgets-2016-10-20/DescribeBudgetSpendForPrincipal">REST API Reference for DescribeBudgetSpendForPrincipal Operation</seealso>
+        public virtual Task<DescribeBudgetSpendForPrincipalResponse> DescribeBudgetSpendForPrincipalAsync(DescribeBudgetSpendForPrincipalRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeBudgetSpendForPrincipalRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeBudgetSpendForPrincipalResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeBudgetSpendForPrincipalResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the budgets that are associated with an account.
         /// 
         ///  <important> 

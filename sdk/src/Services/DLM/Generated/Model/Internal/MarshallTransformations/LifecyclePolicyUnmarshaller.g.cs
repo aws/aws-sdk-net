@@ -95,6 +95,13 @@ namespace Amazon.DLM.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("PolicyClass", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.PolicyClass = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("PolicyDetails", targetDepth, ref reader))
                 {
                     var unmarshaller = PolicyDetailsUnmarshaller.Instance;

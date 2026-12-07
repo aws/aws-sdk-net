@@ -79,7 +79,7 @@ namespace Amazon.CertificateManager.Endpoints
         }
 
         /// <summary>
-        /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+        /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
         /// </summary>
         public string ServiceType
         {

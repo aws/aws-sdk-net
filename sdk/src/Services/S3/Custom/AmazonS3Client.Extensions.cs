@@ -344,6 +344,16 @@ namespace Amazon.S3
 
             if (getPreSignedUrlRequest.IsSetVersionId())
                 request.AddSubResource("versionId", S3Transforms.ToStringValue(getPreSignedUrlRequest.VersionId));
+            // A GET that carries both UploadId and PartNumber identifies a part of an in-progress
+            // multipart upload, which S3 exposes through the GetPart operation. GetPart is routed on
+            // the valueless "part" query marker, so the marker is added here to make the url usable;
+            // without it S3 rejects the request. The same pair on other verbs belongs to UploadPart
+            // (PUT) or AbortMultipartUpload (DELETE) and must not carry the marker. Note "part" is
+            // distinct from the "partNumber" parameter added just below, despite being a prefix of it.
+            if (getPreSignedUrlRequest.Verb == HttpVerb.GET
+                && getPreSignedUrlRequest.IsSetUploadId()
+                && getPreSignedUrlRequest.IsSetPartNumber())
+                request.AddSubResource("part");
             if (getPreSignedUrlRequest.IsSetUploadId())
                 request.AddSubResource("uploadId", S3Transforms.ToStringValue(getPreSignedUrlRequest.UploadId));
             if (getPreSignedUrlRequest.IsSetPartNumber())
@@ -509,18 +519,24 @@ namespace Amazon.S3
 
         private static long GetSecondsUntilExpiration(IClientConfig config, GetPreSignedUrlRequest request, SignatureVersion signatureVersion)
         {
-            DateTime baselineTime;
+            var expires = request.Expires.GetValueOrDefault().ToUniversalTime();
             if (signatureVersion == SignatureVersion.SigV2)
             {
-                baselineTime = AWSSDKUtils.EPOCH_START;
+                return Convert.ToInt64((expires - AWSSDKUtils.EPOCH_START).TotalSeconds);
             }
-            else // SigV4 or SigV4a
+
+            var parameters = new ServiceOperationEndpointParameters(request);
+            var endpoint = config.DetermineServiceOperationEndpoint(parameters);
+            var seconds = Convert.ToInt64((expires - CorrectClockSkew.GetCorrectedUtcNowForEndpoint(endpoint.URL, config)).TotalSeconds);
+            var secondsOnCallersClock = Convert.ToInt64((expires - AWSSDKUtils.CorrectedUtcNow).TotalSeconds);
+
+            // Expires comes from the caller's clock. If it is within the limit there, the recorded clock skew must not push it over.
+            if (secondsOnCallersClock <= AWS4PreSignedUrlSigner.MaxAWS4PreSignedUrlExpiry && seconds > AWS4PreSignedUrlSigner.MaxAWS4PreSignedUrlExpiry)
             {
-                var parameters = new ServiceOperationEndpointParameters(request);
-                var endpoint = config.DetermineServiceOperationEndpoint(parameters);
-                baselineTime = CorrectClockSkew.GetCorrectedUtcNowForEndpoint(endpoint.URL);
+                return secondsOnCallersClock;
             }
-            return Convert.ToInt64((request.Expires.GetValueOrDefault().ToUniversalTime() - baselineTime).TotalSeconds);
+
+            return seconds;
         }
 
         internal static void CleanupRequest(AmazonWebServiceRequest request)
@@ -557,13 +573,13 @@ namespace Amazon.S3
         #endregion
         internal void ConfigureProxy(HttpWebRequest httpRequest)
         {
-#if BCL
+#if NETFRAMEWORK
             if (!string.IsNullOrEmpty(Config.ProxyHost) && Config.ProxyPort != -1)
             {
                 WebProxy proxy = new WebProxy(Config.ProxyHost, Config.ProxyPort);
                 httpRequest.Proxy = proxy;
             }
-#elif NETSTANDARD
+#else
             httpRequest.Proxy = Config.GetWebProxy();
 #endif
             if (httpRequest.Proxy != null && Config.ProxyCredentials != null)

@@ -54,13 +54,11 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(StartQueryExecutionRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.StartQueryExecution";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
             request.HttpMethod = "POST";
 
-            request.ResourcePath = "/";
+            request.ResourcePath = "/query-executions";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -89,6 +87,11 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
                 marshaller.Marshall(publicRequest.EngineConfiguration, context);
 
                 context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetEngineVersion())
+            {
+                context.Writer.WritePropertyName("EngineVersion");
+                context.Writer.WriteStringValue(publicRequest.EngineVersion);
             }
             if (publicRequest.IsSetExecutionParameters())
             {

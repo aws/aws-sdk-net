@@ -70,6 +70,16 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetAccessControlConfiguration())
+            {
+                context.Writer.WritePropertyName("AccessControlConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AccessControlConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.AccessControlConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetAccountDefaultStatus())
             {
                 context.Writer.WritePropertyName("AccountDefaultStatus");

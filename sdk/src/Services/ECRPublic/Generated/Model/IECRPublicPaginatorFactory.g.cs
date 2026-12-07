@@ -33,6 +33,30 @@ namespace Amazon.ECRPublic.Model
     public interface IECRPublicPaginatorFactory
     {
         /// <summary>
+        /// Paginator for DescribeEntitledImageTags operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeEntitledImageTagsPaginator DescribeEntitledImageTags(DescribeEntitledImageTagsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeEntitledImages operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeEntitledImagesPaginator DescribeEntitledImages(DescribeEntitledImagesRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeEntitledRepositories operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeEntitledRepositoriesPaginator DescribeEntitledRepositories(DescribeEntitledRepositoriesRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeImageScanFindings operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeImageScanFindingsPaginator DescribeImageScanFindings(DescribeImageScanFindingsRequest request);
+
+        /// <summary>
         /// Paginator for DescribeImageTags operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -45,6 +69,12 @@ namespace Amazon.ECRPublic.Model
         IDescribeImagesPaginator DescribeImages(DescribeImagesRequest request);
 
         /// <summary>
+        /// Paginator for DescribePremiumRepositories operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribePremiumRepositoriesPaginator DescribePremiumRepositories(DescribePremiumRepositoriesRequest request);
+
+        /// <summary>
         /// Paginator for DescribeRegistries operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -55,5 +85,11 @@ namespace Amazon.ECRPublic.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IDescribeRepositoriesPaginator DescribeRepositories(DescribeRepositoriesRequest request);
+
+        /// <summary>
+        /// Paginator for ListPublisherReports operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPublisherReportsPaginator ListPublisherReports(ListPublisherReportsRequest request);
     }
 }

@@ -54,10 +54,11 @@ namespace Amazon.WAFV2
     /// <para>
     /// WAF is a web application firewall that lets you monitor the HTTP and HTTPS requests
     /// that are forwarded to a protected resource. Protected resource types include Amazon
-    /// CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, AppSync
-    /// GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, and
-    /// Amazon Web Services Verified Access instance. WAF also lets you control access to
-    /// your content, to protect the Amazon Web Services resource that WAF is monitoring.
+    /// CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, Elastic
+    /// Load Balancing for Envoy proxy, AppSync GraphQL API, Amazon Cognito user pool, App
+    /// Runner service, Amplify application, Amazon Web Services Amplify Gen 3 application,
+    /// and Amazon Web Services Verified Access instance. WAF also lets you control access
+    /// to your content, to protect the Amazon Web Services resource that WAF is monitoring.
     /// Based on conditions that you specify, such as the IP addresses that requests originate
     /// from or the values of query strings, the protected resource responds to requests with
     /// either the requested content, an HTTP 403 status code (Forbidden), or with a custom
@@ -78,9 +79,9 @@ namespace Amazon.WAFV2
     ///  <ul> <li> 
     /// <para>
     /// For regional resources, you can use any of the endpoints in the list. A regional application
-    /// can be an Application Load Balancer (ALB), an Amazon API Gateway REST API, an AppSync
-    /// GraphQL API, an Amazon Cognito user pool, an App Runner service, or an Amazon Web
-    /// Services Verified Access instance. 
+    /// can be an Application Load Balancer (ALB), an Elastic Load Balancing for Envoy proxy,
+    /// an Amazon API Gateway REST API, an AppSync GraphQL API, an Amazon Cognito user pool,
+    /// an App Runner service, or an Amazon Web Services Verified Access instance. 
     /// </para>
     ///  </li> <li> 
     /// <para>
@@ -1095,9 +1096,10 @@ namespace Amazon.WAFV2
         /// the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>,
         /// and managed rule group. You can associate a web ACL with one or more Amazon Web Services
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
-        /// API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito
-        /// user pool, App Runner service, Amplify application, Amazon Web Services Verified Access
-        /// instance, and Amazon Bedrock AgentCore Gateway. 
+        /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
+        /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateWebACL service method.</param>
@@ -1217,9 +1219,10 @@ namespace Amazon.WAFV2
         /// the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>,
         /// and managed rule group. You can associate a web ACL with one or more Amazon Web Services
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
-        /// API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito
-        /// user pool, App Runner service, Amplify application, Amazon Web Services Verified Access
-        /// instance, and Amazon Bedrock AgentCore Gateway. 
+        /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
+        /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateWebACL service method.</param>
@@ -3034,6 +3037,212 @@ namespace Amazon.WAFV2
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetDecryptedAPIKey">REST API Reference for GetDecryptedAPIKey Operation</seealso>
         Task<GetDecryptedAPIKeyResponse> GetDecryptedAPIKeyAsync(GetDecryptedAPIKeyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the details of the specified event for the specified web ACL, including
+        /// the event actors that are associated with the event and the event timeline. Currently,
+        /// this operation supports API Security Amazon Web Services Managed Rules.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetEvent service method.</param>
+        /// <returns>The response from the GetEvent service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFNonexistentItemException">
+        /// WAF couldn’t perform the operation because your resource doesn't exist. If you've
+        /// just created a resource that you're using in this operation, you might just need to
+        /// wait a few minutes. It can take from a few seconds to a number of minutes for changes
+        /// to propagate.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEvent">REST API Reference for GetEvent Operation</seealso>
+        GetEventResponse GetEvent(GetEventRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the details of the specified event for the specified web ACL, including
+        /// the event actors that are associated with the event and the event timeline. Currently,
+        /// this operation supports API Security Amazon Web Services Managed Rules.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetEvent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetEvent service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFNonexistentItemException">
+        /// WAF couldn’t perform the operation because your resource doesn't exist. If you've
+        /// just created a resource that you're using in this operation, you might just need to
+        /// wait a few minutes. It can take from a few seconds to a number of minutes for changes
+        /// to propagate.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEvent">REST API Reference for GetEvent Operation</seealso>
+        Task<GetEventResponse> GetEventAsync(GetEventRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the details of the specified event actor. An event actor is a client that
+        /// is associated with one or more events. The details include the latest observed attributes
+        /// of the event actor, the events that it's associated with, and the history of changes
+        /// to its attributes. Currently, this operation supports API Security Amazon Web Services
+        /// Managed Rules.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetEventActor service method.</param>
+        /// <returns>The response from the GetEventActor service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFNonexistentItemException">
+        /// WAF couldn’t perform the operation because your resource doesn't exist. If you've
+        /// just created a resource that you're using in this operation, you might just need to
+        /// wait a few minutes. It can take from a few seconds to a number of minutes for changes
+        /// to propagate.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEventActor">REST API Reference for GetEventActor Operation</seealso>
+        GetEventActorResponse GetEventActor(GetEventActorRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the details of the specified event actor. An event actor is a client that
+        /// is associated with one or more events. The details include the latest observed attributes
+        /// of the event actor, the events that it's associated with, and the history of changes
+        /// to its attributes. Currently, this operation supports API Security Amazon Web Services
+        /// Managed Rules.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetEventActor service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetEventActor service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFNonexistentItemException">
+        /// WAF couldn’t perform the operation because your resource doesn't exist. If you've
+        /// just created a resource that you're using in this operation, you might just need to
+        /// wait a few minutes. It can take from a few seconds to a number of minutes for changes
+        /// to propagate.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/GetEventActor">REST API Reference for GetEventActor Operation</seealso>
+        Task<GetEventActorResponse> GetEventActorAsync(GetEventActorRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -5020,6 +5229,343 @@ namespace Amazon.WAFV2
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListAvailableManagedRuleGroups">REST API Reference for ListAvailableManagedRuleGroups Operation</seealso>
         Task<ListAvailableManagedRuleGroupsResponse> ListAvailableManagedRuleGroupsAsync(ListAvailableManagedRuleGroupsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a paginated list of the event actors in your account that are associated
+        /// with events in the specified time window. An event actor is a client that is associated
+        /// with one or more events. The operation returns up to the top 100 event actors by event
+        /// count. Results are paginated. Use the <c>NextMarker</c> value from the response to
+        /// retrieve the next batch of results. Currently, this operation supports API Security
+        /// Amazon Web Services Managed Rules.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListEventActors service method.</param>
+        /// <returns>The response from the ListEventActors service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventActors">REST API Reference for ListEventActors Operation</seealso>
+        ListEventActorsResponse ListEventActors(ListEventActorsRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of the event actors in your account that are associated
+        /// with events in the specified time window. An event actor is a client that is associated
+        /// with one or more events. The operation returns up to the top 100 event actors by event
+        /// count. Results are paginated. Use the <c>NextMarker</c> value from the response to
+        /// retrieve the next batch of results. Currently, this operation supports API Security
+        /// Amazon Web Services Managed Rules.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListEventActors service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListEventActors service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventActors">REST API Reference for ListEventActors Operation</seealso>
+        Task<ListEventActorsResponse> ListEventActorsAsync(ListEventActorsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a paginated list of event summaries for your account. Use this operation
+        /// to monitor and investigate potential threats to the resources that your web ACLs protect.
+        /// Results are paginated. Use the <c>NextMarker</c> value from the response to retrieve
+        /// the next batch of results. Currently, this operation supports API Security Amazon
+        /// Web Services Managed Rules.
+        /// 
+        ///  
+        /// <para>
+        /// You can filter the results by time window, event category, resource, and API pattern,
+        /// and sort them by start time, end time, or confidence.
+        /// </para>
+        ///  
+        /// <para>
+        /// To retrieve the events for a single web ACL, use <a>ListEventsByWebACL</a>. To retrieve
+        /// the full details of a single event, use <a>GetEvent</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListEvents service method.</param>
+        /// <returns>The response from the ListEvents service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEvents">REST API Reference for ListEvents Operation</seealso>
+        ListEventsResponse ListEvents(ListEventsRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of event summaries for your account. Use this operation
+        /// to monitor and investigate potential threats to the resources that your web ACLs protect.
+        /// Results are paginated. Use the <c>NextMarker</c> value from the response to retrieve
+        /// the next batch of results. Currently, this operation supports API Security Amazon
+        /// Web Services Managed Rules.
+        /// 
+        ///  
+        /// <para>
+        /// You can filter the results by time window, event category, resource, and API pattern,
+        /// and sort them by start time, end time, or confidence.
+        /// </para>
+        ///  
+        /// <para>
+        /// To retrieve the events for a single web ACL, use <a>ListEventsByWebACL</a>. To retrieve
+        /// the full details of a single event, use <a>GetEvent</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListEvents service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListEvents service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEvents">REST API Reference for ListEvents Operation</seealso>
+        Task<ListEventsResponse> ListEventsAsync(ListEventsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a paginated list of event summaries for the specified web ACL. Use this
+        /// operation to monitor and investigate potential threats to the resources that the web
+        /// ACL protects. Results are paginated. Use the <c>NextMarker</c> value from the response
+        /// to retrieve the next batch of results. Currently, this operation supports API Security
+        /// Amazon Web Services Managed Rules.
+        /// 
+        ///  
+        /// <para>
+        /// You can filter the results by time window, event category, resource, and API pattern,
+        /// and sort them by start time, end time, or confidence.
+        /// </para>
+        ///  
+        /// <para>
+        /// To retrieve the events for all of the web ACLs in your account, use <a>ListEvents</a>.
+        /// To retrieve the full details of a single event, use <a>GetEvent</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListEventsByWebACL service method.</param>
+        /// <returns>The response from the ListEventsByWebACL service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFNonexistentItemException">
+        /// WAF couldn’t perform the operation because your resource doesn't exist. If you've
+        /// just created a resource that you're using in this operation, you might just need to
+        /// wait a few minutes. It can take from a few seconds to a number of minutes for changes
+        /// to propagate.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventsByWebACL">REST API Reference for ListEventsByWebACL Operation</seealso>
+        ListEventsByWebACLResponse ListEventsByWebACL(ListEventsByWebACLRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of event summaries for the specified web ACL. Use this
+        /// operation to monitor and investigate potential threats to the resources that the web
+        /// ACL protects. Results are paginated. Use the <c>NextMarker</c> value from the response
+        /// to retrieve the next batch of results. Currently, this operation supports API Security
+        /// Amazon Web Services Managed Rules.
+        /// 
+        ///  
+        /// <para>
+        /// You can filter the results by time window, event category, resource, and API pattern,
+        /// and sort them by start time, end time, or confidence.
+        /// </para>
+        ///  
+        /// <para>
+        /// To retrieve the events for all of the web ACLs in your account, use <a>ListEvents</a>.
+        /// To retrieve the full details of a single event, use <a>GetEvent</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListEventsByWebACL service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListEventsByWebACL service method, as returned by WAFV2.</returns>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInternalErrorException">
+        /// Your request is valid, but WAF couldn’t perform the operation because of a system
+        /// problem. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidOperationException">
+        /// The operation isn't valid.
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFInvalidParameterException">
+        /// The operation failed because WAF didn't recognize a parameter in the request. For
+        /// example: 
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// You specified a parameter name or value that isn't valid.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your nested statement isn't valid. You might have tried to nest a statement that can’t
+        /// be nested. 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You tried to update a <c>WebACL</c> with a <c>DefaultAction</c> that isn't among the
+        /// types available at <a>DefaultAction</a>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Your request references an ARN that is malformed, or corresponds to a resource with
+        /// which a web ACL can't be associated.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.WAFV2.Model.WAFNonexistentItemException">
+        /// WAF couldn’t perform the operation because your resource doesn't exist. If you've
+        /// just created a resource that you're using in this operation, you might just need to
+        /// wait a few minutes. It can take from a few seconds to a number of minutes for changes
+        /// to propagate.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/wafv2-2019-07-29/ListEventsByWebACL">REST API Reference for ListEventsByWebACL Operation</seealso>
+        Task<ListEventsByWebACLResponse> ListEventsByWebACLAsync(ListEventsByWebACLRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -7961,9 +8507,10 @@ namespace Amazon.WAFV2
         /// the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>,
         /// and managed rule group. You can associate a web ACL with one or more Amazon Web Services
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
-        /// API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito
-        /// user pool, App Runner service, Amplify application, Amazon Web Services Verified Access
-        /// instance, and Amazon Bedrock AgentCore Gateway. 
+        /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
+        /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         ///  
         /// <para>
@@ -8138,9 +8685,10 @@ namespace Amazon.WAFV2
         /// the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>,
         /// and managed rule group. You can associate a web ACL with one or more Amazon Web Services
         /// resources to protect. The resource types include Amazon CloudFront distribution, Amazon
-        /// API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito
-        /// user pool, App Runner service, Amplify application, Amazon Web Services Verified Access
-        /// instance, and Amazon Bedrock AgentCore Gateway. 
+        /// API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy
+        /// proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
+        /// application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+        /// Access instance, and Amazon Bedrock AgentCore Gateway. 
         /// </para>
         ///  
         /// <para>

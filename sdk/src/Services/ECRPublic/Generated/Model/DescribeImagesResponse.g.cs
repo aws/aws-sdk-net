@@ -37,7 +37,7 @@ namespace Amazon.ECRPublic.Model
         /// <summary>
         /// Gets and sets the property ImageDetails. 
         /// <para>
-        /// A list of <a>ImageDetail</a> objects that contain data about the image.
+        /// A list of <c>ImageDetail</c> objects that contain data about the image.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

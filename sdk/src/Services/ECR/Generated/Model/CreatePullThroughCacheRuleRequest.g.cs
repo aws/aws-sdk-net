@@ -42,7 +42,8 @@ namespace Amazon.ECR.Model
         /// Gets and sets the property CredentialArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that
-        /// identifies the credentials to authenticate to the upstream registry.
+        /// identifies the credentials to authenticate to the upstream registry. You can't use
+        /// this parameter with the Amazon ECR Public Premium upstream registry.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 50, Max = 612)]
@@ -56,9 +57,15 @@ namespace Amazon.ECR.Model
         /// <summary>
         /// Gets and sets the property CustomRoleArn. 
         /// <para>
-        /// Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate
-        /// to the ECR upstream registry. This role must be in the same account as the registry
-        /// that you are configuring.
+        /// The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate
+        /// to the upstream registry. This role must be in the same account as the registry that
+        /// you are configuring.
+        /// </para>
+        ///  
+        /// <para>
+        /// For an Amazon ECR Public Premium upstream registry, specify this role together with
+        /// <c>upstreamRoleArn</c>. If you specify neither role, Amazon ECR uses its service-linked
+        /// role.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 2048)]
@@ -135,6 +142,11 @@ namespace Amazon.ECR.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// Amazon ECR Public Premium (<c>ecr-public-premium</c>) – <c>ecr-premium.aws.com</c>,
+        /// the registry endpoint for Amazon ECR Public Premium images
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// Docker Hub (<c>docker-hub</c>) – <c>registry-1.docker.io</c> 
         /// </para>
         ///  </li> <li> 
@@ -183,5 +195,22 @@ namespace Amazon.ECR.Model
         /// Checks to see if the UpstreamRepositoryPrefix property is set.
         /// </summary>
         internal bool IsSetUpstreamRepositoryPrefix() => this.UpstreamRepositoryPrefix != null;
+
+        /// <summary>
+        /// Gets and sets the property UpstreamRoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the IAM role in the <c>aws</c> partition that Amazon
+        /// ECR assumes through <c>customRoleArn</c> to authenticate to the Amazon ECR Public
+        /// Premium upstream registry. You can use this parameter only for the Amazon ECR Public
+        /// Premium upstream registry, and it requires <c>customRoleArn</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 2048)]
+        public string UpstreamRoleArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UpstreamRoleArn property is set.
+        /// </summary>
+        internal bool IsSetUpstreamRoleArn() => this.UpstreamRoleArn != null;
     }
 }

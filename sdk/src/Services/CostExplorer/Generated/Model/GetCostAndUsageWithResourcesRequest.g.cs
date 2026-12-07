@@ -77,8 +77,8 @@ namespace Amazon.CostExplorer.Model
         ///  
         /// <para>
         /// The <c>GetCostAndUsageWithResources</c> operation requires that you either group by
-        /// or filter by a <c>ResourceId</c>. It requires the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// <c>"SERVICE = Amazon Elastic Compute Cloud - Compute"</c> in the filter.
+        /// or filter by a <c>ResourceId</c>. Resource-level data is available for the services
+        /// that you opt in to in Cost Management Console preferences.
         /// </para>
         ///  
         /// <para>
@@ -156,8 +156,15 @@ namespace Amazon.CostExplorer.Model
         ///  
         /// <para>
         /// Valid values are <c>AmortizedCost</c>, <c>BlendedCost</c>, <c>NetAmortizedCost</c>,
-        /// <c>NetUnblendedCost</c>, <c>NormalizedUsageAmount</c>, <c>UnblendedCost</c>, and <c>UsageQuantity</c>.
-        /// 
+        /// <c>NetUnblendedCost</c>, <c>NormalizedUsageAmount</c>, <c>UnblendedCost</c>, <c>UsageQuantity</c>,
+        /// <c>BilledCost</c>, <c>ContractedCost</c>, <c>ListCost</c>, <c>PublicEquivalentBilledCost</c>,
+        /// and <c>PublicOnDemandCost</c>. 
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>BilledCost</c>, <c>ContractedCost</c>, <c>ListCost</c>, <c>PublicEquivalentBilledCost</c>,
+        /// and <c>PublicOnDemandCost</c> are cost analytics metrics. They use the same definitions
+        /// as the cost analytics columns in Cost and Usage Report (CUR) 2.0.
         /// </para>
         ///  <note> 
         /// <para>

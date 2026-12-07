@@ -80,6 +80,11 @@ namespace Amazon.ECRPublic.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("repositoryName");
                 context.Writer.WriteStringValue(publicRequest.RepositoryName);
             }
+            if (publicRequest.IsSetRepositoryType())
+            {
+                context.Writer.WritePropertyName("repositoryType");
+                context.Writer.WriteStringValue(publicRequest.RepositoryType);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

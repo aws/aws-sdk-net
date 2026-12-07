@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(UpdateDataCatalogRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.UpdateDataCatalog";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "PATCH";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetName())
+            {
+                throw new AmazonAthenaException("Request object does not have required field Name set");
+            }
+            request.AddPathResource("{Name}", StringUtils.FromString(publicRequest.Name));
+
+            request.ResourcePath = "/data-catalogs/{Name}";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -74,11 +78,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("Description");
                 context.Writer.WriteStringValue(publicRequest.Description);
-            }
-            if (publicRequest.IsSetName())
-            {
-                context.Writer.WritePropertyName("Name");
-                context.Writer.WriteStringValue(publicRequest.Name);
             }
             if (publicRequest.IsSetParameters())
             {

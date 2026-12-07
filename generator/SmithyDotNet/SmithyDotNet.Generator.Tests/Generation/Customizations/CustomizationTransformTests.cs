@@ -25,7 +25,7 @@ public class CustomizationTransformTests
     {
         var model = Model();
         CustomizationTransform.Apply(model, customizations);
-        CustomizationTransform.Validate(model, customizations);
+        CustomizationValidator.Validate(model, customizations);
     }
 
     private static StructureShape Structure(SmithyModel model, string name) =>
@@ -172,6 +172,17 @@ public class CustomizationTransformTests
         Assert.Contains(expectedInMessage, ex.Message);
     }
 
+    // S3's C2J layout (CopySourceIfModifiedSince renamed, its getter keyed by ModifiedSinceDate) must be rekeyed.
+    [Fact]
+    public void ShapeModifiers_InjectedAccessorKeyedByTheNewName_Throws()
+    {
+        var customizations = TestCustomizations.Rename("Bucket", "name", "Title");
+        TestCustomizations.Modify("Title", new PropertyModifier { InjectPropertyGetter = ["get { return this._title; }"] }, customizations.ShapeModifiers["Bucket"]);
+
+        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
+        Assert.Contains("shapeModifiers['Bucket'] modifies member 'Title', which the shape does not have", ex.Message);
+    }
+
     [Fact]
     public void ShapeModifiers_TwoMembersRenamedToOneName_Throws()
     {
@@ -239,7 +250,102 @@ public class CustomizationTransformTests
         Assert.Contains("excludes member 'missing', which the shape does not have", ex.Message);
     }
 
-    // operationModifiers and paginators
+    // Action's READ has the wire value "read".
+    [Fact]
+    public void ShapeModifiers_OnEnum_ExcludesAndInjectsValues()
+    {
+        var inject = new Dictionary<string, PropertyInjector>();
+        inject["write"] = new PropertyInjector();
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["Action"] = new ShapeModifier { Exclude = ["read"], Inject = [inject] };
+
+        Assert.Equal(["write"], Assert.IsType<EnumShape>(Apply(customizations).Shapes["com.example#Action"]).Members.Keys);
+    }
+
+    // inject
+
+    // S3's CopyObjectRequest.DestinationKey and GetBucketCorsOutput.Configuration: the original is excluded first, and its
+    // binding stays behind, as C2J reads only the original's XML name and endpoint parameter.
+    [Fact]
+    public void Inject_OriginalMember_TakesItsXmlNameAndContextParam()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Inject("BucketId", new PropertyInjector { Shape = "Text", OriginalMember = "id" });
+        TestCustomizations.Inject("Configuration", new PropertyInjector { Shape = "BucketConfig", OriginalMember = "config" }, modifier);
+        modifier.Exclude.AddRange(["id", "config"]);
+        customizations.ShapeModifiers["PutBucketRequest"] = modifier;
+
+        var request = Structure(Apply(customizations), "PutBucketRequest");
+
+        Assert.Equal("Id", request.Members["BucketId"].GetContextParam()?.Name);
+        Assert.False(request.Members["BucketId"].IsHttpLabel());
+        Assert.Equal("CreateBucketConfiguration", request.Members["Configuration"].GetXmlName());
+    }
+
+    // S3's CopyObjectRequest.SourceBucket and Headers.
+    [Fact]
+    public void Inject_HeaderLocation_BindsAHeader()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Inject("Source", new PropertyInjector { Shape = "Text", Location = "header" });
+        TestCustomizations.Inject("Named", new PropertyInjector { Shape = "Text", Location = "header", LocationName = "x-named" }, modifier);
+        TestCustomizations.Inject("Headers", new PropertyInjector { Shape = "NameValueMap", Location = "header" }, modifier);
+        customizations.ShapeModifiers["PutBucketRequest"] = modifier;
+
+        var request = Structure(Apply(customizations), "PutBucketRequest");
+
+        Assert.Equal("Source", request.Members["Source"].GetHttpHeader());
+        Assert.Equal("x-named", request.Members["Named"].GetHttpHeader());
+        Assert.Null(request.Members["Named"].GetXmlName());
+        Assert.Equal("", request.Members["Headers"].GetHttpPrefixHeaders());
+    }
+
+    // S3's entry: the copy is a body member of the output, not its payload.
+    [Fact]
+    public void Inject_OutsideOriginalMember_CopiesThatMemberWithoutItsPayload()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Inject("Configuration", new PropertyInjector
+        {
+            Shape = "BucketLifecycleConfiguration",
+            OriginalMemberIsOutsideContainingShape = true,
+            OutsideOriginalMember = "PutBucketLifecycleConfigurationRequest,LifecycleConfiguration",
+        });
+        modifier.Exclude.Add("Rules");
+        customizations.ShapeModifiers["GetBucketLifecycleConfigurationOutput"] = modifier;
+
+        var output = Structure(Apply(customizations), "GetBucketLifecycleConfigurationOutput");
+
+        var configuration = Assert.Single(output.Members).Value;
+        Assert.Equal("com.example#BucketLifecycleConfiguration", configuration.Target.AbsoluteName);
+        Assert.Equal("LifecycleConfiguration", configuration.GetXmlName());
+        Assert.False(configuration.IsHttpPayload());
+    }
+
+    [Theory]
+    [InlineData("uri", null, false, null, "with location 'uri'; only 'header' is supported")]
+    [InlineData(null, "missing", false, null, "with originalMember 'missing', which the shape does not exclude")]
+    [InlineData(null, null, true, null, "sets only one of originalMemberIsOutsideContainingShape and outsideOriginalMember")]
+    [InlineData(null, "id", true, "PutBucketRequest,config", "sets both originalMember and outsideOriginalMember")]
+    [InlineData(null, null, true, "PutBucketRequest,missing", "copies outsideOriginalMember 'PutBucketRequest,missing', which is not a 'ShapeName,MemberName' of a structure")]
+    [InlineData(null, null, true, "PutBucketRequest,config", "names shape 'Text', but outsideOriginalMember 'PutBucketRequest,config' targets 'BucketConfig'")]
+    public void Inject_Invalid_Throws(string? location, string? originalMember, bool outside, string? outsideMember, string expectedInMessage)
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["PutBucketRequest"] = TestCustomizations.Inject("Injected", new PropertyInjector
+        {
+            Shape = "Text",
+            Location = location,
+            OriginalMember = originalMember,
+            OriginalMemberIsOutsideContainingShape = outside,
+            OutsideOriginalMember = outsideMember,
+        });
+
+        var ex = Assert.Throws<GeneratorException>(() => Apply(customizations));
+        Assert.Contains($"shapeModifiers['PutBucketRequest'] injects 'Injected' {expectedInMessage}", ex.Message);
+    }
+
+    // operationModifiers
 
     // ListBuckets is bound to the service; TagBucket and DeleteBucket are a resource's instance and collection operations.
     [Theory]
@@ -295,6 +401,40 @@ public class CustomizationTransformTests
         Assert.Contains(expectedInMessage, ex.Message);
     }
 
+    // C2J appends each entry and a space to the modeled text; an operation's documentation replaces it.
+    [Fact]
+    public void DocumentationHooks_SetTheDocumentationTrait()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["Bucket"] = new ShapeModifier { ShapeDocumentation = ["First.", "<para>Second.</para>"] };
+        customizations.OperationModifiers["ListBuckets"] = new OperationModifier { Documentation = "Lists the buckets." };
+
+        var model = Apply(customizations);
+
+        Assert.Equal("<p>A bucket.</p>First. <para>Second.</para> ", Structure(model, "Bucket").GetDocumentation());
+        Assert.Equal("Lists the buckets.", model.Shapes["com.example#ListBuckets"]?.GetDocumentation());
+    }
+
+    [Theory]
+    [InlineData("shapeDocumentation", "Bucket", "shapeModifiers['Bucket'] sets an empty shapeDocumentation.")]
+    [InlineData("shapeDocumentation", "*", "shapeModifiers['*'] only supports modify.")]
+    [InlineData("documentation", "ListBuckets", "operationModifiers['ListBuckets'] sets an empty documentation.")]
+    public void DocumentationHooks_Invalid_Throw(string hook, string key, string expectedMessage)
+    {
+        var customizations = new CustomizationsModel();
+        if (hook == "documentation")
+        {
+            customizations.OperationModifiers[key] = new OperationModifier { Documentation = " " };
+        }
+        else
+        {
+            customizations.ShapeModifiers[key] = new ShapeModifier { ShapeDocumentation = key == "*" ? ["Text."] : [] };
+        }
+
+        var ex = Assert.Throws<GeneratorException>(() => Apply(customizations));
+        Assert.Equal(expectedMessage, ex.Message);
+    }
+
     [Theory]
     [InlineData("ListBuckets", " ", "name must be a new, non-empty name")]
     [InlineData("ListBuckets", "ListBuckets", "name must be a new, non-empty name")]
@@ -305,141 +445,6 @@ public class CustomizationTransformTests
         customizations.OperationModifiers[operation] = new OperationModifier { Name = name };
 
         var ex = Assert.Throws<GeneratorException>(() => Apply(customizations));
-        Assert.Contains(expectedInMessage, ex.Message);
-    }
-
-    [Fact]
-    public void Paginators_OnNonOperation_Throws()
-    {
-        var customizations = new CustomizationsModel();
-        customizations.Paginators["Bucket"] = new PaginatorCustomization();
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains("not an operation", ex.Message);
-    }
-
-    // emitIsSetProperties
-
-    [Theory]
-    [InlineData("NoSuchShape", "name", "emitIsSetProperties['NoSuchShape'] does not match any shape")]
-    [InlineData("LegacyId", "x", "only structures and unions")]
-    [InlineData("Bucket", "noSuchMember", "emitIsSetProperties['Bucket'] lists member 'noSuchMember', which the shape does not have")]
-    // Members match by exact emitted name, so the modeled 'name' is not found as 'Name'.
-    [InlineData("Bucket", "Name", "lists member 'Name', which the shape does not have")]
-    public void EmitIsSetProperties_Invalid_Throws(string shape, string member, string expectedInMessage)
-    {
-        var customizations = new CustomizationsModel();
-        customizations.EmitIsSetProperties[shape] = [member];
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains(expectedInMessage, ex.Message);
-    }
-
-    // C2J checks emitIsSetProperties against Shape.Members, whose names are already the emitted ones, so a
-    // renamed member is listed under its new name and the modeled one is stale.
-    [Fact]
-    public void EmitIsSetProperties_RenamedMemberListedByModeledName_Throws()
-    {
-        var customizations = TestCustomizations.Rename("Bucket", "name", "BucketName");
-        customizations.EmitIsSetProperties["Bucket"] = ["name"];
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains("lists member 'name', which the shape does not have", ex.Message);
-    }
-
-    // dataTypeSwap
-
-    [Theory]
-    [InlineData("missing", "int?", null, "swaps member 'missing', which the shape does not have")]
-    // `required` only checks the JSON key is present, so a blank Type reaches Validate.
-    [InlineData("name", " ", null, "without a 'Type'")]
-    [InlineData("name", "List<string>", true, "isFlattened")]
-    public void DataTypeSwap_Invalid_Throws(string member, string type, bool? isFlattened, string expectedInMessage)
-    {
-        var customizations = new CustomizationsModel();
-        customizations.DataTypeSwaps["Bucket"] = new Dictionary<string, DataTypeSwap> { [member] = new DataTypeSwap { Type = type, IsFlattened = isFlattened } };
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains(expectedInMessage, ex.Message);
-    }
-
-    // convenience hooks (noArgOverloads / simpleMethods / simpleConstructors)
-
-    [Fact]
-    public void NoArgOverloads_OnNonOperation_Throws()
-    {
-        var customizations = new CustomizationsModel { NoArgOverloads = ["Bucket"] };
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains("noArgOverloads['Bucket'] targets a shape that is not an operation", ex.Message);
-    }
-
-    // C2J keys these by the operation's C# name, so S3's simpleMethods list PutBucket, not CreateBucket.
-    [Fact]
-    public void ConvenienceHooks_OnRenamedOperation_KeyByCSharpName()
-    {
-        var simpleMethods = new SimpleMethodsCustomization();
-        simpleMethods.Operations["ListAllBuckets"] = new SimpleMethodForms();
-        var simpleConstructors = new SimpleConstructorsCustomization();
-        simpleConstructors.Constructors["ListAllBucketsRequest"] = new SimpleConstructorForms();
-        var customizations = new CustomizationsModel { NoArgOverloads = ["ListAllBuckets"], SimpleMethods = simpleMethods, SimpleConstructors = simpleConstructors };
-        customizations.OperationModifiers["ListBuckets"] = new OperationModifier { Name = "ListAllBuckets" };
-        ApplyAndValidate(customizations);
-
-        simpleMethods.Operations["ListBuckets"] = new SimpleMethodForms();
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains("simpleMethods['ListBuckets'] names a renamed operation by its modeled name; use 'ListAllBuckets'", ex.Message);
-    }
-
-    [Fact]
-    public void SimpleMethods_OnStaleOperation_Throws()
-    {
-        var customizations = new CustomizationsModel { SimpleMethods = new SimpleMethodsCustomization { Operations = { ["Ghost"] = new SimpleMethodForms() } } };
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains("simpleMethods['Ghost'] does not match any shape", ex.Message);
-    }
-
-    [Fact]
-    public void SimpleConstructors_OnStaleClass_Throws()
-    {
-        var customizations = new CustomizationsModel { SimpleConstructors = new SimpleConstructorsCustomization { Constructors = { ["Ghost"] = new SimpleConstructorForms() } } };
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains("simpleConstructors['Ghost'] does not match any shape", ex.Message);
-    }
-
-    [Fact]
-    public void SimpleConstructors_OnExistingStructure_Validates()
-    {
-        var customizations = new CustomizationsModel { SimpleConstructors = new SimpleConstructorsCustomization { Constructors = { ["Bucket"] = new SimpleConstructorForms() } } };
-
-        // Existence check passes; no throw.
-        ApplyAndValidate(customizations);
-    }
-
-    // A shared customizations file serves every API version; a key that is a structure in one version can be a
-    // map/list here. A present-but-non-structure key is tolerated (the writers skip it), unlike a stale one.
-    [Fact]
-    public void SimpleConstructors_OnPresentNonStructure_Tolerated()
-    {
-        var customizations = new CustomizationsModel { SimpleConstructors = new SimpleConstructorsCustomization { Constructors = { ["LegacyId"] = new SimpleConstructorForms() } } };
-
-        ApplyAndValidate(customizations);
-    }
-
-    // generateUnmarshaller
-
-    [Theory]
-    [InlineData("NoSuchShape", "generateUnmarshaller['NoSuchShape'] does not match any shape")]
-    [InlineData("LegacyId", "generateUnmarshaller['LegacyId'] targets a shape that is not a structure")]
-    [InlineData("Dup", "generateUnmarshaller['Dup'] matches more than one shape")]
-    public void GenerateUnmarshaller_Invalid_Throws(string shape, string expectedInMessage)
-    {
-        var customizations = new CustomizationsModel();
-        customizations.GenerateUnmarshaller.Add(shape);
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
         Assert.Contains(expectedInMessage, ex.Message);
     }
 
@@ -488,60 +493,34 @@ public class CustomizationTransformTests
         Assert.Contains(expectedInMessage, ex.Message);
     }
 
-    // excludeShapes, excludeMembers
+    // mergedEnums
 
-    [Theory]
-    [InlineData("NoSuchShape", "excludeShapes['NoSuchShape'] does not match any shape")]
-    [InlineData("Dup", "excludeShapes['Dup'] matches more than one shape")]
-    [InlineData("LegacyId", "excludeShapes['LegacyId'] targets a shape that is not a structure or enum")]
-    [InlineData("AccessDenied", "excludeShapes['AccessDenied'] targets a shape that is not a structure or enum, or is an error")]
-    [InlineData("BucketPage", "excludeShapes['BucketPage'] targets a shape that is not a structure or enum, or is an error or an @input/@output structure")]
-    public void ExcludeShapes_Invalid_Throws(string shape, string expectedInMessage)
+    private static CustomizationsModel Merge(string source, string target)
     {
         var customizations = new CustomizationsModel();
-        customizations.ExcludeShapes.Add(shape);
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains(expectedInMessage, ex.Message);
+        customizations.MergedEnums[source] = target;
+        return customizations;
     }
 
-    // S3's NotificationConfiguration: GetBucketNotificationConfiguration's output without @output, and a member target.
     [Fact]
-    public void ExcludeShapes_OutputWithoutTraitThatAMemberTargets_Validates()
+    public void MergedEnums_AddsValuesTheTargetLacks()
     {
-        var customizations = new CustomizationsModel();
-        customizations.ExcludeShapes.Add("Chunk");
+        var model = Apply(Merge("ObjectStorageClass", "StorageClass"));
 
-        ApplyAndValidate(customizations);
+        var target = Assert.IsType<EnumShape>(model.Shapes["com.example#StorageClass"]);
+        Assert.Equal(["STANDARD", "GLACIER"], target.Members.Values.Select(member => member.GetEnumValue()));
     }
 
     [Theory]
-    [InlineData("NoSuchShape", "name", "excludeMembers['NoSuchShape'] does not match any shape")]
-    [InlineData("LegacyId", "name", "excludeMembers['LegacyId'] targets a shape that is not a structure")]
-    [InlineData("Bucket", "missing", "excludeMembers['Bucket'] lists member 'missing', which the shape does not have")]
-    public void ExcludeMembers_Invalid_Throws(string shape, string member, string expectedInMessage)
+    [InlineData("Grant", "StorageClass", "mergedEnums['Grant'] merges a shape that is not an enum, or into one")]
+    [InlineData("ObjectStorageClass", "Grant", "mergedEnums['ObjectStorageClass'] merges a shape that is not an enum, or into one")]
+    [InlineData("ObjectStorageClass", "NoSuchShape", "mergedEnums['ObjectStorageClass'] mergeInto 'NoSuchShape' does not match any shape")]
+    [InlineData("Taken", "Taken", "mergedEnums['Taken'] merges into 'Taken', which is itself merged")]
+    [InlineData("ActionAlias", "Action", "mergedEnums['ActionAlias'] adds member 'READ', which 'Action' has with a different value")]
+    public void MergedEnums_Invalid_Throws(string source, string target, string expectedInMessage)
     {
-        var customizations = new CustomizationsModel();
-        customizations.ExcludeMembers[shape] = [member];
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
+        var ex = Assert.Throws<GeneratorException>(() => Apply(Merge(source, target)));
         Assert.Contains(expectedInMessage, ex.Message);
-    }
-
-    // skipUriPropertyValidation
-
-    [Theory]
-    // PermissionInput's action is an @httpLabel, so this fails on the name rather than on a model with no labels.
-    [InlineData("Missing")]
-    // Bucket's name is a member but not an @httpLabel.
-    [InlineData("Name")]
-    public void SkipUriPropertyValidation_NotALabelProperty_Throws(string propertyName)
-    {
-        var customizations = new CustomizationsModel();
-        customizations.SkipUriPropertyValidation.Add(propertyName);
-
-        var ex = Assert.Throws<GeneratorException>(() => ApplyAndValidate(customizations));
-        Assert.Contains($"skipUriPropertyValidation['{propertyName}'] is not the property of any @httpLabel member.", ex.Message);
     }
 
     // EC2-only hooks; the fixture's PutValue, AttributeValue, SpotSpec and Spec copy EC2's shapes.
@@ -611,6 +590,8 @@ public class CustomizationTransformTests
     [InlineData("unwrappedMapValue", "substitutes a key or value of map 'com.example#NameValueMap'")]
     [InlineData("sentByRequest", "which a request already sends")]
     [InlineData("oldNameRename", "changes the emitted 'Spec' class")]
+    [InlineData("oldNameExclusion", "modifies a substituted shape, which only supports modify and inject")]
+    [InlineData("oldNameInjectIsSet", "changes the emitted 'Spec' class")]
     [InlineData("oldNameInject", "does not inject as 'IdList'")]
     [InlineData("newNameOnly", "sets an inject, locationName or customMarshall on 'Groups' that shapeModifiers['SpotSpec'] does not mirror")]
     [InlineData("differentLocationName", "sets an inject, locationName or customMarshall on 'Groups' that shapeModifiers['SpotSpec'] does not mirror")]
@@ -661,6 +642,14 @@ public class CustomizationTransformTests
             case "oldNameRename":
                 customizations.ShapeSubstitutions["SpotSpec"] = new ShapeSubstitution { EmitAsShape = "Spec" };
                 customizations.ShapeModifiers["SpotSpec"] = TestCustomizations.RenameMember("Kind", "Type");
+                break;
+            case "oldNameExclusion":
+                customizations.ShapeSubstitutions["SpotSpec"] = new ShapeSubstitution { EmitAsShape = "Spec" };
+                customizations.ShapeModifiers["SpotSpec"] = new ShapeModifier { ExcludeFromUnmarshalling = ["Kind"] };
+                break;
+            case "oldNameInjectIsSet":
+                customizations.ShapeSubstitutions["SpotSpec"] = new ShapeSubstitution { EmitAsShape = "Spec" };
+                customizations.ShapeModifiers["SpotSpec"] = TestCustomizations.Modify("Kind", new PropertyModifier { InjectIsSet = ["return true;"] });
                 break;
             case "oldNameInject":
                 customizations.ShapeSubstitutions["SpotSpec"] = new ShapeSubstitution { EmitAsShape = "Spec" };

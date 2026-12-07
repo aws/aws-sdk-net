@@ -89,9 +89,9 @@ namespace Amazon.EC2.Model
         /// Gets and sets the property Iops. 
         /// <para>
         /// The number of I/O operations per second (IOPS) to provision for the volume copy. Required
-        /// for <c>io1</c> and <c>io2</c> volumes. Optional for <c>gp3</c> volumes. Omit for all
-        /// other volume types. Full provisioned IOPS performance can be achieved only once the
-        /// volume copy is fully initialized. 
+        /// for <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes. Optional for <c>gp3</c> and <c>gp3a</c>
+        /// volumes. Omit for all other volume types. Full provisioned IOPS performance can be
+        /// achieved only once the volume copy is fully initialized. 
         /// </para>
         ///  
         /// <para>
@@ -103,11 +103,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// gp3a: <c>1,000 - 80,000</c> IOPS. Default: <c>3,000</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// io1: <c>100 - 64,000</c> IOPS
         /// </para>
         ///  </li> <li> 
         /// <para>
         /// io2: <c>100 - 256,000</c> IOPS
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// io2a: <c>100 - 256,000</c> IOPS
         /// </para>
         ///  </li> </ul> <note> 
         /// <para>
@@ -146,8 +154,8 @@ namespace Amazon.EC2.Model
         /// <para>
         /// Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable
         /// Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability
-        /// Zone simultaneously. Supported with <c>io1</c> and <c>io2</c> volumes only. For more
-        /// information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
+        /// Zone simultaneously. Supported with <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes
+        /// only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
         /// Amazon EBS Multi-Attach</a>.
         /// </para>
         /// </summary>
@@ -179,11 +187,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// gp3a: <c>65,536</c> GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// io1: <c>16,384</c> GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
         /// io2: <c>65,536</c> GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// io2a: <c>65,536</c> GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -239,8 +255,8 @@ namespace Amazon.EC2.Model
         /// Gets and sets the property Throughput. 
         /// <para>
         /// The throughput to provision for the volume copy, in MiB/s. Supported for <c>gp3</c>
-        /// volumes only. Omit for all other volume types. Full provisioned throughput performance
-        /// can be achieved only once the volume copy is fully initialized.
+        /// and <c>gp3a</c> volumes only. Omit for all other volume types. Full provisioned throughput
+        /// performance can be achieved only once the volume copy is fully initialized.
         /// </para>
         ///  
         /// <para>

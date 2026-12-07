@@ -389,6 +389,19 @@ namespace Amazon.RDS.Model
         internal bool IsSetCrossAccountClone() => this.CrossAccountClone.HasValue;
 
         /// <summary>
+        /// Gets and sets the property CustomDataGroupPresent. 
+        /// <para>
+        /// Specifies whether the DB cluster contains data groups that you created.
+        /// </para>
+        /// </summary>
+        public bool? CustomDataGroupPresent { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CustomDataGroupPresent property is set.
+        /// </summary>
+        internal bool IsSetCustomDataGroupPresent() => this.CustomDataGroupPresent.HasValue;
+
+        /// <summary>
         /// Gets and sets the property CustomEndpoints. 
         /// <para>
         /// The custom endpoints associated with the DB cluster.
@@ -419,6 +432,43 @@ namespace Amazon.RDS.Model
         /// Checks to see if the DBClusterArn property is set.
         /// </summary>
         internal bool IsSetDBClusterArn() => this.DBClusterArn != null;
+
+        /// <summary>
+        /// Gets and sets the property DBClusterGroupIdentifier. 
+        /// <para>
+        /// The identifier of the DB cluster group that the DB cluster belongs to.
+        /// </para>
+        ///  
+        /// <para>
+        /// This value is returned only for a DB cluster that belongs to a DB cluster group.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 63)]
+        public string DBClusterGroupIdentifier { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DBClusterGroupIdentifier property is set.
+        /// </summary>
+        internal bool IsSetDBClusterGroupIdentifier() => this.DBClusterGroupIdentifier != null;
+
+        /// <summary>
+        /// Gets and sets the property DBClusterGroupUpgradeWave. 
+        /// <para>
+        /// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group
+        /// is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order
+        /// of wave number.
+        /// </para>
+        ///  
+        /// <para>
+        /// This value is returned only for a DB cluster that belongs to a DB cluster group.
+        /// </para>
+        /// </summary>
+        public int? DBClusterGroupUpgradeWave { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DBClusterGroupUpgradeWave property is set.
+        /// </summary>
+        internal bool IsSetDBClusterGroupUpgradeWave() => this.DBClusterGroupUpgradeWave.HasValue;
 
         /// <summary>
         /// Gets and sets the property DBClusterIdentifier. 
@@ -528,6 +578,21 @@ namespace Amazon.RDS.Model
         /// Checks to see if the DBSystemId property is set.
         /// </summary>
         internal bool IsSetDBSystemId() => this.DBSystemId != null;
+
+        /// <summary>
+        /// Gets and sets the property DataGroupDomainIdentifier. 
+        /// <para>
+        /// The identifier of the data group domain of the DB cluster. You can move data groups
+        /// only between DB clusters in the same data group domain.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 26, Max = 26)]
+        public string DataGroupDomainIdentifier { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataGroupDomainIdentifier property is set.
+        /// </summary>
+        internal bool IsSetDataGroupDomainIdentifier() => this.DataGroupDomainIdentifier != null;
 
         /// <summary>
         /// Gets and sets the property DatabaseInsightsMode. 
@@ -850,8 +915,7 @@ namespace Amazon.RDS.Model
         /// </para>
         ///  
         /// <para>
-        /// This setting is applicable only for Aurora PostgreSQL clusters created through express
-        /// configuration.
+        /// Valid for Cluster Type: Aurora PostgreSQL DB clusters only
         /// </para>
         /// </summary>
         public bool? InternetAccessGatewayEnabled { get; set; }
@@ -1495,12 +1559,12 @@ namespace Amazon.RDS.Model
         /// <summary>
         /// Gets and sets the property VPCNetworkingEnabled. 
         /// <para>
-        /// Indicates whether the DB cluster uses VPC-based networking.
+        /// Indicates whether the DB cluster uses VPC-based networking. The value is <c>false</c>
+        /// only for an Aurora PostgreSQL DB cluster without VPC networking.
         /// </para>
         ///  
         /// <para>
-        /// This setting is applicable only for Aurora PostgreSQL clusters created through express
-        /// configuration.
+        /// Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         /// </para>
         /// </summary>
         public bool? VPCNetworkingEnabled { get; set; }

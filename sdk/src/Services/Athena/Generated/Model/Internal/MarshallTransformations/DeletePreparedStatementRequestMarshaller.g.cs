@@ -54,38 +54,22 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(DeletePreparedStatementRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.DeletePreparedStatement";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "DELETE";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
-            if (publicRequest.IsSetStatementName())
+            if (!publicRequest.IsSetStatementName())
             {
-                context.Writer.WritePropertyName("StatementName");
-                context.Writer.WriteStringValue(publicRequest.StatementName);
+                throw new AmazonAthenaException("Request object does not have required field StatementName set");
             }
-            if (publicRequest.IsSetWorkGroup())
-            {
-                context.Writer.WritePropertyName("WorkGroup");
-                context.Writer.WriteStringValue(publicRequest.WorkGroup);
-            }
+            request.AddPathResource("{StatementName}", StringUtils.FromString(publicRequest.StatementName));
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            if (!publicRequest.IsSetWorkGroup())
+            {
+                throw new AmazonAthenaException("Request object does not have required field WorkGroup set");
+            }
+            request.AddPathResource("{WorkGroup}", StringUtils.FromString(publicRequest.WorkGroup));
+
+            request.ResourcePath = "/workgroups/{WorkGroup}/prepared-statements/{StatementName}";
 
             return request;
         }

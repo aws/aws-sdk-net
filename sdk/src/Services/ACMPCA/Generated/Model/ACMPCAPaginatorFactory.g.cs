@@ -41,6 +41,22 @@ namespace Amazon.ACMPCA.Model
         }
 
         /// <summary>
+        /// Paginator for ListCertificateAuthorityAssociations operation
+        /// </summary>
+        public IListCertificateAuthorityAssociationsPaginator ListCertificateAuthorityAssociations(ListCertificateAuthorityAssociationsRequest request)
+        {
+            return new ListCertificateAuthorityAssociationsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListCertificateAuthorityReplicas operation
+        /// </summary>
+        public IListCertificateAuthorityReplicasPaginator ListCertificateAuthorityReplicas(ListCertificateAuthorityReplicasRequest request)
+        {
+            return new ListCertificateAuthorityReplicasPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListPermissions operation
         /// </summary>
         public IListPermissionsPaginator ListPermissions(ListPermissionsRequest request)

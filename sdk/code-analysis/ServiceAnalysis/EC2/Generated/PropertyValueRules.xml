@@ -420,17 +420,17 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamExternalResourceVerificationTokensRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamInternetRegistryAssociationsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamPoliciesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
@@ -440,37 +440,37 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamPoolsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamPrefixListResolverTargetsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamPrefixListResolversRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamResourceDiscoveriesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamResourceDiscoveryAssociationsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamScopesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.DescribeIpamsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
@@ -650,6 +650,21 @@
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeSecondaryNetworkAclAssociationsRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeSecondaryNetworkAclEntriesRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeSecondaryNetworkAclsRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EC2.Model.DescribeSecondaryNetworksRequest.MaxResults</property>
     <min>5</min>
     <max>1000</max>
@@ -820,6 +835,46 @@
     <max>200</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRoutesRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewaysRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.DescribeVirtualEdgeNetworkRouteServerPeersRequest.MaxResults</property>
+    <min>5</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EC2.Model.DescribeVpcBlockPublicAccessExclusionsRequest.MaxResults</property>
     <min>5</min>
     <max>1000</max>
@@ -924,42 +979,42 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamDiscoveredAccountsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamDiscoveredPublicAddressesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamDiscoveredResourceCidrsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamDiscoveredRoutesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamInternetRegistryAssociationAsnsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamInternetRegistryAssociationCidrsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamPolicyAllocationRulesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamPolicyOrganizationTargetsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
@@ -969,47 +1024,47 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamPoolCidrsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamPrefixListResolverRulesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamPrefixListResolverVersionEntriesRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamPrefixListResolverVersionsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamResourceCidrsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamRouteOriginAuthorizationsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamRouteProtectionFindingsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamRoutingPolicyRegistrationDeltasRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.GetIpamRoutingPolicyRegistrationsRequest.MaxResults</property>
-    <min>5</min>
+    <min>1</min>
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
@@ -1656,6 +1711,11 @@
     <property>Amazon.EC2.Model.ModifyVerifiedAccessEndpointRdsOptions.Port</property>
     <min>1</min>
     <max>65535</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EC2.Model.MultiAvailabilityZoneStatusDetails.CatchupProgress</property>
+    <min>0</min>
+    <max>100</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EC2.Model.NetworkInsightsAccessScope.NetworkInsightsAccessScopeArn</property>

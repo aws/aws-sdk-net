@@ -110,6 +110,16 @@ namespace Amazon.CustomerProfiles.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetIntentFilterDefinition())
+            {
+                context.Writer.WritePropertyName("IntentFilterDefinition");
+                context.Writer.WriteStartObject();
+
+                var marshaller = IntentFilterDefinitionMarshaller.Instance;
+                marshaller.Marshall(publicRequest.IntentFilterDefinition, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetObjectTypeName())
             {
                 context.Writer.WritePropertyName("ObjectTypeName");

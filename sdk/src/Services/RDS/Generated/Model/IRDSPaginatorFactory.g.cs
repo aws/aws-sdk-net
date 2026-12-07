@@ -39,6 +39,12 @@ namespace Amazon.RDS.Model
         IDescribeBlueGreenDeploymentsPaginator DescribeBlueGreenDeployments(DescribeBlueGreenDeploymentsRequest request);
 
         /// <summary>
+        /// Paginator for DescribeBranches operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeBranchesPaginator DescribeBranches(DescribeBranchesRequest request);
+
+        /// <summary>
         /// Paginator for DescribeCertificates operation
         /// </summary>
         [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
@@ -69,6 +75,30 @@ namespace Amazon.RDS.Model
         IDescribeDBClusterEndpointsPaginator DescribeDBClusterEndpoints(DescribeDBClusterEndpointsRequest request);
 
         /// <summary>
+        /// Paginator for DescribeDBClusterGroupAutomatedBackupMembers operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDBClusterGroupAutomatedBackupMembersPaginator DescribeDBClusterGroupAutomatedBackupMembers(DescribeDBClusterGroupAutomatedBackupMembersRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterGroupAutomatedBackups operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDBClusterGroupAutomatedBackupsPaginator DescribeDBClusterGroupAutomatedBackups(DescribeDBClusterGroupAutomatedBackupsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterGroupSnapshots operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDBClusterGroupSnapshotsPaginator DescribeDBClusterGroupSnapshots(DescribeDBClusterGroupSnapshotsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterGroups operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDBClusterGroupsPaginator DescribeDBClusterGroups(DescribeDBClusterGroupsRequest request);
+
+        /// <summary>
         /// Paginator for DescribeDBClusterParameterGroups operation
         /// </summary>
         [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
@@ -79,6 +109,12 @@ namespace Amazon.RDS.Model
         /// </summary>
         [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
         IDescribeDBClusterParametersPaginator DescribeDBClusterParameters(DescribeDBClusterParametersRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterSnapshotDataGroups operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDBClusterSnapshotDataGroupsPaginator DescribeDBClusterSnapshotDataGroups(DescribeDBClusterSnapshotDataGroupsRequest request);
 
         /// <summary>
         /// Paginator for DescribeDBClusterSnapshots operation
@@ -187,6 +223,18 @@ namespace Amazon.RDS.Model
         /// </summary>
         [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
         IDescribeDBSubnetGroupsPaginator DescribeDBSubnetGroups(DescribeDBSubnetGroupsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeDataGroupRestoreWindows operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDataGroupRestoreWindowsPaginator DescribeDataGroupRestoreWindows(DescribeDataGroupRestoreWindowsRequest request);
+
+        /// <summary>
+        /// Paginator for DescribeDataGroups operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxRecords", OutputToken = ["Marker"])]
+        IDescribeDataGroupsPaginator DescribeDataGroups(DescribeDataGroupsRequest request);
 
         /// <summary>
         /// Paginator for DescribeEngineDefaultClusterParameters operation

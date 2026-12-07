@@ -3862,6 +3862,52 @@ namespace Amazon.BedrockAgent
     }
 
     /// <summary>
+    /// Constants used for properties of type UserContextModeForRetrieval.
+    /// </summary>
+    public class UserContextModeForRetrieval : ConstantClass
+    {
+        /// <summary>
+        /// Constant API_INPUT_ONLY for UserContextModeForRetrieval
+        /// </summary>
+        public static readonly UserContextModeForRetrieval API_INPUT_ONLY = new UserContextModeForRetrieval("API_INPUT_ONLY");
+
+        /// <summary>
+        /// Constant IDENTITY_ENHANCED_SESSION for UserContextModeForRetrieval
+        /// </summary>
+        public static readonly UserContextModeForRetrieval IDENTITY_ENHANCED_SESSION = new UserContextModeForRetrieval("IDENTITY_ENHANCED_SESSION");
+
+        /// <summary>
+        /// Constant IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT for UserContextModeForRetrieval
+        /// </summary>
+        public static readonly UserContextModeForRetrieval IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT = new UserContextModeForRetrieval("IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT");
+
+        /// <summary>
+        /// Constructs a custom UserContextModeForRetrieval for a value not among the defined constants.
+        /// </summary>
+        public UserContextModeForRetrieval(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static UserContextModeForRetrieval FindValue(string value)
+        {
+            return FindValue<UserContextModeForRetrieval>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator UserContextModeForRetrieval(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type VectorSearchRerankingConfigurationType.
     /// </summary>
     public class VectorSearchRerankingConfigurationType : ConstantClass

@@ -36,6 +36,19 @@ namespace Amazon.Continuum.Model
     public partial class PatchDelivery
     {
         /// <summary>
+        /// Gets and sets the property ChangeRequest. The pull request (GitHub) or merge request
+        /// (GitLab) this patch was delivered as, as Continuum last read it from the provider.
+        /// Absent until Continuum first reads it, and for deliveries that are not a pull or merge
+        /// request.
+        /// </summary>
+        public DeliveredChangeRequest ChangeRequest { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ChangeRequest property is set.
+        /// </summary>
+        internal bool IsSetChangeRequest() => this.ChangeRequest != null;
+
+        /// <summary>
         /// Gets and sets the property Status. How far delivery to the destination has progressed.
         /// </summary>
         [AWSProperty(Required = true)]

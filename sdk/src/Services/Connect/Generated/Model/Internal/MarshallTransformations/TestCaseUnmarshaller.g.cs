@@ -123,6 +123,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("SyntheticCustomerConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = SyntheticCustomerConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.SyntheticCustomerConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Tags", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonDictionaryUnmarshaller<string, string, StringUnmarshaller, StringUnmarshaller>(StringUnmarshaller.Instance, StringUnmarshaller.Instance);

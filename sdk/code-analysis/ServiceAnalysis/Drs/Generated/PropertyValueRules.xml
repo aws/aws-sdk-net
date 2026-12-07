@@ -1140,7 +1140,7 @@
     <property>Amazon.Drs.Model.DataReplicationInfo.StagingAvailabilityZone</property>
     <min>0</min>
     <max>255</max>
-    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]$</pattern>
+    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Drs.Model.DataReplicationInfo.StagingOutpostArn</property>
@@ -1510,7 +1510,7 @@
     <property>Amazon.Drs.Model.RecoveryInstance.OriginAvailabilityZone</property>
     <min>0</min>
     <max>255</max>
-    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]$</pattern>
+    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Drs.Model.RecoveryInstance.PointInTimeSnapshotDateTime</property>
@@ -1557,7 +1557,7 @@
     <property>Amazon.Drs.Model.RecoveryInstanceDataReplicationInfo.StagingAvailabilityZone</property>
     <min>0</min>
     <max>255</max>
-    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]$</pattern>
+    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Drs.Model.RecoveryInstanceDataReplicationInfo.StagingOutpostArn</property>
@@ -1598,8 +1598,8 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Drs.Model.RecoveryInstanceDisk.EbsVolumeID</property>
-    <min>10</min>
-    <max>19</max>
+    <min>12</min>
+    <max>21</max>
     <pattern>^vol-([0-9a-fA-F]{8}|[0-9a-fA-F]{17})$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -1955,7 +1955,7 @@
     <property>Amazon.Drs.Model.SourceCloudProperties.OriginAvailabilityZone</property>
     <min>0</min>
     <max>255</max>
-    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]$</pattern>
+    <pattern>^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Drs.Model.SourceCloudProperties.OriginRegion</property>

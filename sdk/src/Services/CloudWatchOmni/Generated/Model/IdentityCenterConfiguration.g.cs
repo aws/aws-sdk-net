@@ -35,6 +35,17 @@ namespace Amazon.CloudWatchOmni.Model
     public partial class IdentityCenterConfiguration
     {
         /// <summary>
+        /// Gets and sets the property CrossRegionConfiguration. Cross-Region Identity Center
+        /// access for Spaces in this domain.
+        /// </summary>
+        public IdentityCenterCrossRegionConfiguration CrossRegionConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CrossRegionConfiguration property is set.
+        /// </summary>
+        internal bool IsSetCrossRegionConfiguration() => this.CrossRegionConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property IdentityCenterInstanceArn. Identity Center instance ARN
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]

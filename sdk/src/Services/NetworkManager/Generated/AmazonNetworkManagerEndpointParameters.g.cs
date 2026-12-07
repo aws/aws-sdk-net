@@ -43,6 +43,15 @@ namespace Amazon.NetworkManager.Endpoints
         }
 
         /// <summary>
+        /// The AWS region used to dispatch the request.
+        /// </summary>
+        public string Region
+        {
+            get => (string)this["Region"];
+            set => this["Region"] = value;
+        }
+
+        /// <summary>
         /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
         /// </summary>
         public bool? UseDualStack
@@ -70,12 +79,30 @@ namespace Amazon.NetworkManager.Endpoints
         }
 
         /// <summary>
-        /// The AWS region used to dispatch the request.
+        /// Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.
         /// </summary>
-        public string Region
+        public bool? NetworkAgentRegional
         {
-            get => (string)this["Region"];
-            set => this["Region"] = value;
+            get => (bool?)this["NetworkAgentRegional"];
+            set => this["NetworkAgentRegional"] = value;
+        }
+
+        /// <summary>
+        /// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING
+        /// </summary>
+        public string OperationType
+        {
+            get => (string)this["OperationType"];
+            set => this["OperationType"] = value;
+        }
+
+        /// <summary>
+        /// The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.
+        /// </summary>
+        public string ResourceARN
+        {
+            get => (string)this["ResourceARN"];
+            set => this["ResourceARN"] = value;
         }
     }
 }

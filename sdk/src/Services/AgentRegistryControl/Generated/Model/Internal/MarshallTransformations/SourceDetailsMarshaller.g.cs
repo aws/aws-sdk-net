@@ -66,6 +66,39 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+
+            if (requestObject.IsSetDevopsAgentAgentSpace())
+            {
+                context.Writer.WritePropertyName("devopsAgentAgentSpace");
+                context.Writer.WriteStartObject();
+
+                var marshaller = DevOpsAgentAgentSpaceSourceDetailsMarshaller.Instance;
+                marshaller.Marshall(requestObject.DevopsAgentAgentSpace, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetEksDeployment())
+            {
+                context.Writer.WritePropertyName("eksDeployment");
+                context.Writer.WriteStartObject();
+
+                var marshaller = EksDeploymentSourceDetailsMarshaller.Instance;
+                marshaller.Marshall(requestObject.EksDeployment, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetQuickAgent())
+            {
+                context.Writer.WritePropertyName("quickAgent");
+                context.Writer.WriteStartObject();
+
+                var marshaller = QuickAgentSourceDetailsMarshaller.Instance;
+                marshaller.Marshall(requestObject.QuickAgent, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

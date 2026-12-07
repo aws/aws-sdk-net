@@ -40,6 +40,7 @@ namespace Amazon.Wickr.Model
         /// Indicates whether the user can be verified through a custom invite code.
         /// </para>
         /// </summary>
+        [Obsolete("Invite code fields are no longer returned in UpdateUser responses.")]
         public bool? CodeValidation { get; set; }
 
         /// <summary>
@@ -67,6 +68,7 @@ namespace Amazon.Wickr.Model
         /// The updated invite code for the user, if applicable.
         /// </para>
         /// </summary>
+        [Obsolete("Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.")]
         public string InviteCode { get; set; }
 
         /// <summary>
@@ -80,6 +82,7 @@ namespace Amazon.Wickr.Model
         /// The expiration time of the user's invite code, specified in epoch seconds.
         /// </para>
         /// </summary>
+        [Obsolete("Invite code fields are no longer returned in UpdateUser responses.")]
         public int? InviteExpiration { get; set; }
 
         /// <summary>

@@ -62,5 +62,47 @@ namespace Amazon.AgentRegistryControl.Model
         /// Checks to see if the AgentcoreRuntime property is set.
         /// </summary>
         internal bool IsSetAgentcoreRuntime() => this.AgentcoreRuntime != null;
+
+        /// <summary>
+        /// Gets and sets the property DevopsAgentAgentSpace. 
+        /// <para>
+        /// The source details for a registry record that was auto-detected from an Amazon Web
+        /// Services DevOps Agent agent space. Populated when the source type is <c>AWS::DevOpsAgent::AgentSpace</c>.
+        /// </para>
+        /// </summary>
+        public DevOpsAgentAgentSpaceSourceDetails DevopsAgentAgentSpace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DevopsAgentAgentSpace property is set.
+        /// </summary>
+        internal bool IsSetDevopsAgentAgentSpace() => this.DevopsAgentAgentSpace != null;
+
+        /// <summary>
+        /// Gets and sets the property EksDeployment. 
+        /// <para>
+        /// The source details for a registry record that was auto-detected from an Amazon Elastic
+        /// Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is <c>AWS::EKS::Deployment</c>.
+        /// </para>
+        /// </summary>
+        public EksDeploymentSourceDetails EksDeployment { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EksDeployment property is set.
+        /// </summary>
+        internal bool IsSetEksDeployment() => this.EksDeployment != null;
+
+        /// <summary>
+        /// Gets and sets the property QuickAgent. 
+        /// <para>
+        /// The source details for a registry record that was auto-detected from an Amazon Quick
+        /// agent. Populated when the source type is <c>AWS::QuickSight::Agent</c>.
+        /// </para>
+        /// </summary>
+        public QuickAgentSourceDetails QuickAgent { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuickAgent property is set.
+        /// </summary>
+        internal bool IsSetQuickAgent() => this.QuickAgent != null;
     }
 }

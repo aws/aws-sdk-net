@@ -434,6 +434,83 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates an AWS account with a network scope as a principal. The network scope must
+        /// be in the <c>AVAILABLE</c> state, and the account can't already be a principal of
+        /// the network scope in any state. To associate a principal again, disassociate it and
+        /// wait until <c>ListNetworkScopePrincipals</c> no longer returns it. The principal is
+        /// returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateNetworkScopePrincipal service method.</param>
+        /// <returns>The response from the AssociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal">REST API Reference for AssociateNetworkScopePrincipal Operation</seealso>
+        AssociateNetworkScopePrincipalResponse AssociateNetworkScopePrincipal(AssociateNetworkScopePrincipalRequest request);
+#endif
+
+        /// <summary>
+        /// Associates an AWS account with a network scope as a principal. The network scope must
+        /// be in the <c>AVAILABLE</c> state, and the account can't already be a principal of
+        /// the network scope in any state. To associate a principal again, disassociate it and
+        /// wait until <c>ListNetworkScopePrincipals</c> no longer returns it. The principal is
+        /// returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateNetworkScopePrincipal service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal">REST API Reference for AssociateNetworkScopePrincipal Operation</seealso>
+        Task<AssociateNetworkScopePrincipalResponse> AssociateNetworkScopePrincipalAsync(AssociateNetworkScopePrincipalRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Associates a transit gateway Connect peer with a device, and optionally, with a link.
         /// If you specify a link, it must be associated with the specified device. 
         /// 
@@ -1187,6 +1264,81 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a network scope for AWS Ops Agent for networking. A network scope defines
+        /// the AWS accounts and Regions that AWS Ops Agent for networking analyzes.
+        /// 
+        ///  
+        /// <para>
+        /// The network scope starts in the <c>PENDING</c> state and moves to <c>AVAILABLE</c>
+        /// when it's ready, or to <c>FAILED</c> if a prerequisite is missing. To associate accounts
+        /// with it, call <c>AssociateNetworkScopePrincipal</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateNetworkScope service method.</param>
+        /// <returns>The response from the CreateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope">REST API Reference for CreateNetworkScope Operation</seealso>
+        CreateNetworkScopeResponse CreateNetworkScope(CreateNetworkScopeRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a network scope for AWS Ops Agent for networking. A network scope defines
+        /// the AWS accounts and Regions that AWS Ops Agent for networking analyzes.
+        /// 
+        ///  
+        /// <para>
+        /// The network scope starts in the <c>PENDING</c> state and moves to <c>AVAILABLE</c>
+        /// when it's ready, or to <c>FAILED</c> if a prerequisite is missing. To associate accounts
+        /// with it, call <c>AssociateNetworkScopePrincipal</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope">REST API Reference for CreateNetworkScope Operation</seealso>
+        Task<CreateNetworkScopeResponse> CreateNetworkScopeAsync(CreateNetworkScopeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a new site in a global network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateSite service method.</param>
@@ -1310,6 +1462,263 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSiteToSiteVpnAttachment">REST API Reference for CreateSiteToSiteVpnAttachment Operation</seealso>
         Task<CreateSiteToSiteVpnAttachmentResponse> CreateSiteToSiteVpnAttachmentAsync(CreateSiteToSiteVpnAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from
+        /// your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network
+        /// through a third-party Security Service Edge (SSE) provider for inspection, policy
+        /// enforcement, and internet egress.
+        /// 
+        ///  
+        /// <para>
+        /// You can create one SSE connect for each SSE provider in your account. The SSE provider
+        /// must be available in each Amazon Web Services Region that you specify. To find these
+        /// Regions, use <a>ListSSERegions</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnect service method.</param>
+        /// <returns>The response from the CreateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect">REST API Reference for CreateSseConnect Operation</seealso>
+        CreateSseConnectResponse CreateSseConnect(CreateSseConnectRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from
+        /// your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network
+        /// through a third-party Security Service Edge (SSE) provider for inspection, policy
+        /// enforcement, and internet egress.
+        /// 
+        ///  
+        /// <para>
+        /// You can create one SSE connect for each SSE provider in your account. The SSE provider
+        /// must be available in each Amazon Web Services Region that you specify. To find these
+        /// Regions, use <a>ListSSERegions</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect">REST API Reference for CreateSseConnect Operation</seealso>
+        Task<CreateSseConnectResponse> CreateSseConnectAsync(CreateSseConnectRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core
+        /// network uses a single attachment to an SSE connect for all Regions, so you don't specify
+        /// an edge location. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// The attachment propagates default routes (<c>0.0.0.0/0</c> and <c>::/0</c>) toward
+        /// your core network. To send traffic to the SSE provider, place the attachment in a
+        /// network function group and use a <c>send-to</c> segment action in your core network
+        /// policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectAttachment service method.</param>
+        /// <returns>The response from the CreateSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment">REST API Reference for CreateSseConnectAttachment Operation</seealso>
+        CreateSseConnectAttachmentResponse CreateSseConnectAttachment(CreateSseConnectAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core
+        /// network uses a single attachment to an SSE connect for all Regions, so you don't specify
+        /// an edge location. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// The attachment propagates default routes (<c>0.0.0.0/0</c> and <c>::/0</c>) toward
+        /// your core network. To send traffic to the SSE provider, place the attachment in a
+        /// network function group and use a <c>send-to</c> segment action in your core network
+        /// policy.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment">REST API Reference for CreateSseConnectAttachment Operation</seealso>
+        Task<CreateSseConnectAttachmentResponse> CreateSseConnectAttachmentAsync(CreateSseConnectAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a transit gateway. The attachment
+        /// is in the Region of the transit gateway, which doesn't need to be one of the Regions
+        /// of the SSE connect. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// If another account owns the transit gateway, the attachment is in the <c>PENDING_ATTACHMENT_ACCEPTANCE</c>
+        /// state until the transit gateway owner accepts it. You can't change the transit gateway
+        /// of an attachment.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectTransitGatewayAttachment service method.</param>
+        /// <returns>The response from the CreateSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment">REST API Reference for CreateSseConnectTransitGatewayAttachment Operation</seealso>
+        CreateSseConnectTransitGatewayAttachmentResponse CreateSseConnectTransitGatewayAttachment(CreateSseConnectTransitGatewayAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an attachment between an SSE connect and a transit gateway. The attachment
+        /// is in the Region of the transit gateway, which doesn't need to be one of the Regions
+        /// of the SSE connect. The SSE connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// If another account owns the transit gateway, the attachment is in the <c>PENDING_ATTACHMENT_ACCEPTANCE</c>
+        /// state until the transit gateway owner accepts it. You can't change the transit gateway
+        /// of an attachment.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSseConnectTransitGatewayAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ServiceQuotaExceededException">
+        /// A service limit was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment">REST API Reference for CreateSseConnectTransitGatewayAttachment Operation</seealso>
+        Task<CreateSseConnectTransitGatewayAttachmentResponse> CreateSseConnectTransitGatewayAttachmentAsync(CreateSseConnectTransitGatewayAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2100,6 +2509,77 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a network scope. You can delete a network scope that is in the <c>AVAILABLE</c>,
+        /// <c>UPDATING</c>, or <c>FAILED</c> state. The response returns the network scope in
+        /// the <c>DELETING</c> state. <c>GetNetworkScope</c> and <c>ListNetworkScopes</c> return
+        /// the network scope while it's being deleted and for 2 hours after it's deleted. This
+        /// operation is idempotent: if the network scope is already <c>DELETING</c>, or it became
+        /// <c>DELETED</c> less than 2 hours ago, the operation returns it unchanged. After that,
+        /// the operation returns <c>ResourceNotFoundException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteNetworkScope service method.</param>
+        /// <returns>The response from the DeleteNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope">REST API Reference for DeleteNetworkScope Operation</seealso>
+        DeleteNetworkScopeResponse DeleteNetworkScope(DeleteNetworkScopeRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a network scope. You can delete a network scope that is in the <c>AVAILABLE</c>,
+        /// <c>UPDATING</c>, or <c>FAILED</c> state. The response returns the network scope in
+        /// the <c>DELETING</c> state. <c>GetNetworkScope</c> and <c>ListNetworkScopes</c> return
+        /// the network scope while it's being deleted and for 2 hours after it's deleted. This
+        /// operation is idempotent: if the network scope is already <c>DELETING</c>, or it became
+        /// <c>DELETED</c> less than 2 hours ago, the operation returns it unchanged. After that,
+        /// the operation returns <c>ResourceNotFoundException</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope">REST API Reference for DeleteNetworkScope Operation</seealso>
+        Task<DeleteNetworkScopeResponse> DeleteNetworkScopeAsync(DeleteNetworkScopeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes an existing peering connection.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeletePeering service method.</param>
@@ -2270,6 +2750,146 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSite">REST API Reference for DeleteSite Operation</seealso>
         Task<DeleteSiteResponse> DeleteSiteAsync(DeleteSiteRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an SSE connect. You must delete all attachments of the SSE connect before
+        /// you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE
+        /// provider.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnect service method.</param>
+        /// <returns>The response from the DeleteSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect">REST API Reference for DeleteSseConnect Operation</seealso>
+        DeleteSseConnectResponse DeleteSseConnect(DeleteSseConnectRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an SSE connect. You must delete all attachments of the SSE connect before
+        /// you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE
+        /// provider.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect">REST API Reference for DeleteSseConnect Operation</seealso>
+        Task<DeleteSseConnectResponse> DeleteSseConnectAsync(DeleteSseConnectRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an SSE connect transit gateway attachment. Before you delete the attachment,
+        /// update the transit gateway route tables that direct traffic to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnectTransitGatewayAttachment service method.</param>
+        /// <returns>The response from the DeleteSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment">REST API Reference for DeleteSseConnectTransitGatewayAttachment Operation</seealso>
+        DeleteSseConnectTransitGatewayAttachmentResponse DeleteSseConnectTransitGatewayAttachment(DeleteSseConnectTransitGatewayAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an SSE connect transit gateway attachment. Before you delete the attachment,
+        /// update the transit gateway route tables that direct traffic to it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSseConnectTransitGatewayAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment">REST API Reference for DeleteSseConnectTransitGatewayAttachment Operation</seealso>
+        Task<DeleteSseConnectTransitGatewayAttachmentResponse> DeleteSseConnectTransitGatewayAttachmentAsync(DeleteSseConnectTransitGatewayAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2630,6 +3250,77 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateLink">REST API Reference for DisassociateLink Operation</seealso>
         Task<DisassociateLinkResponse> DisassociateLinkAsync(DisassociateLinkRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Disassociates a principal from a network scope. The network scope must be in the <c>AVAILABLE</c>
+        /// state. This operation is idempotent: if the principal is already <c>DISASSOCIATING</c>,
+        /// the operation returns it unchanged. When the removal is complete, the principal is
+        /// deleted, and later requests return <c>ResourceNotFoundException</c>. The principal
+        /// is returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateNetworkScopePrincipal service method.</param>
+        /// <returns>The response from the DisassociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal">REST API Reference for DisassociateNetworkScopePrincipal Operation</seealso>
+        DisassociateNetworkScopePrincipalResponse DisassociateNetworkScopePrincipal(DisassociateNetworkScopePrincipalRequest request);
+#endif
+
+        /// <summary>
+        /// Disassociates a principal from a network scope. The network scope must be in the <c>AVAILABLE</c>
+        /// state. This operation is idempotent: if the principal is already <c>DISASSOCIATING</c>,
+        /// the operation returns it unchanged. When the removal is complete, the principal is
+        /// deleted, and later requests return <c>ResourceNotFoundException</c>. The principal
+        /// is returned in a transitional state. To track it, call <c>ListNetworkScopePrincipals</c>.
+        /// An association becomes <c>ASSOCIATED</c> or <c>FAILED</c>. A disassociated principal
+        /// is removed and is no longer returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateNetworkScopePrincipal service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateNetworkScopePrincipal service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal">REST API Reference for DisassociateNetworkScopePrincipal Operation</seealso>
+        Task<DisassociateNetworkScopePrincipalResponse> DisassociateNetworkScopePrincipalAsync(DisassociateNetworkScopePrincipalRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3815,6 +4506,57 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about a network scope.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetNetworkScope service method.</param>
+        /// <returns>The response from the GetNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope">REST API Reference for GetNetworkScope Operation</seealso>
+        GetNetworkScopeResponse GetNetworkScope(GetNetworkScopeRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about a network scope.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope">REST API Reference for GetNetworkScope Operation</seealso>
+        Task<GetNetworkScopeResponse> GetNetworkScopeAsync(GetNetworkScopeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Gets the network telemetry of the specified global network.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetNetworkTelemetry service method.</param>
@@ -4061,6 +4803,220 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSites">REST API Reference for GetSites Operation</seealso>
         Task<GetSitesResponse> GetSitesAsync(GetSitesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about an SSE connect, including its state, link status, Regions,
+        /// and peer health.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnect service method.</param>
+        /// <returns>The response from the GetSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect">REST API Reference for GetSseConnect Operation</seealso>
+        GetSseConnectResponse GetSseConnect(GetSseConnectRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about an SSE connect, including its state, link status, Regions,
+        /// and peer health.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect">REST API Reference for GetSseConnect Operation</seealso>
+        Task<GetSseConnectResponse> GetSseConnectAsync(GetSseConnectRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about an attachment between an SSE connect and a Cloud WAN core
+        /// network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectAttachment service method.</param>
+        /// <returns>The response from the GetSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment">REST API Reference for GetSseConnectAttachment Operation</seealso>
+        GetSseConnectAttachmentResponse GetSseConnectAttachment(GetSseConnectAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about an attachment between an SSE connect and a Cloud WAN core
+        /// network.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnectAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment">REST API Reference for GetSseConnectAttachment Operation</seealso>
+        Task<GetSseConnectAttachmentResponse> GetSseConnectAttachmentAsync(GetSseConnectAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the routes of an SSE connect in a Region. You can filter the routes by destination
+        /// CIDR block or by route destination. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectRoutes service method.</param>
+        /// <returns>The response from the GetSseConnectRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes">REST API Reference for GetSseConnectRoutes Operation</seealso>
+        GetSseConnectRoutesResponse GetSseConnectRoutes(GetSseConnectRoutesRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the routes of an SSE connect in a Region. You can filter the routes by destination
+        /// CIDR block or by route destination. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnectRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes">REST API Reference for GetSseConnectRoutes Operation</seealso>
+        Task<GetSseConnectRoutesResponse> GetSseConnectRoutesAsync(GetSseConnectRoutesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about an SSE connect transit gateway attachment, including the
+        /// ID of the underlying transit gateway attachment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectTransitGatewayAttachment service method.</param>
+        /// <returns>The response from the GetSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment">REST API Reference for GetSseConnectTransitGatewayAttachment Operation</seealso>
+        GetSseConnectTransitGatewayAttachmentResponse GetSseConnectTransitGatewayAttachment(GetSseConnectTransitGatewayAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Returns information about an SSE connect transit gateway attachment, including the
+        /// ID of the underlying transit gateway attachment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSseConnectTransitGatewayAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSseConnectTransitGatewayAttachment service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment">REST API Reference for GetSseConnectTransitGatewayAttachment Operation</seealso>
+        Task<GetSseConnectTransitGatewayAttachmentResponse> GetSseConnectTransitGatewayAttachmentAsync(GetSseConnectTransitGatewayAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4737,6 +5693,75 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the routes that a core network policy version produces in a segment or network
+        /// function group at an edge location. Each route shows how it changes compared to the
+        /// current routes of the core network.
+        /// 
+        ///  
+        /// <para>
+        /// Before you call this operation, use <c>StartCoreNetworkPolicyDryRun</c> to start a
+        /// dry run of the policy version, and wait for the dry run to reach the <c>AVAILABLE</c>
+        /// state.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCoreNetworkDryRunRoutes service method.</param>
+        /// <returns>The response from the ListCoreNetworkDryRunRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes">REST API Reference for ListCoreNetworkDryRunRoutes Operation</seealso>
+        ListCoreNetworkDryRunRoutesResponse ListCoreNetworkDryRunRoutes(ListCoreNetworkDryRunRoutesRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the routes that a core network policy version produces in a segment or network
+        /// function group at an edge location. Each route shows how it changes compared to the
+        /// current routes of the core network.
+        /// 
+        ///  
+        /// <para>
+        /// Before you call this operation, use <c>StartCoreNetworkPolicyDryRun</c> to start a
+        /// dry run of the policy version, and wait for the dry run to reach the <c>AVAILABLE</c>
+        /// state.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCoreNetworkDryRunRoutes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCoreNetworkDryRunRoutes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes">REST API Reference for ListCoreNetworkDryRunRoutes Operation</seealso>
+        Task<ListCoreNetworkDryRunRoutesResponse> ListCoreNetworkDryRunRoutesAsync(ListCoreNetworkDryRunRoutesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of core network policy versions.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCoreNetworkPolicyVersions service method.</param>
@@ -4935,6 +5960,106 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the principals associated with a network scope. Results are paginated. To get
+        /// the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopePrincipals service method.</param>
+        /// <returns>The response from the ListNetworkScopePrincipals service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals">REST API Reference for ListNetworkScopePrincipals Operation</seealso>
+        ListNetworkScopePrincipalsResponse ListNetworkScopePrincipals(ListNetworkScopePrincipalsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the principals associated with a network scope. Results are paginated. To get
+        /// the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopePrincipals service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListNetworkScopePrincipals service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals">REST API Reference for ListNetworkScopePrincipals Operation</seealso>
+        Task<ListNetworkScopePrincipalsResponse> ListNetworkScopePrincipalsAsync(ListNetworkScopePrincipalsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the network scopes owned by your AWS account in the current Region. Results
+        /// are paginated. To get the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopes service method.</param>
+        /// <returns>The response from the ListNetworkScopes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes">REST API Reference for ListNetworkScopes Operation</seealso>
+        ListNetworkScopesResponse ListNetworkScopes(ListNetworkScopesRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the network scopes owned by your AWS account in the current Region. Results
+        /// are paginated. To get the next page of results, use <c>NextToken</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListNetworkScopes service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListNetworkScopes service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes">REST API Reference for ListNetworkScopes Operation</seealso>
+        Task<ListNetworkScopesResponse> ListNetworkScopesAsync(ListNetworkScopesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Gets the status of the Service Linked Role (SLR) deployment for the accounts in a
         /// given Amazon Web Services Organization.
         /// </summary>
@@ -5000,6 +6125,157 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListPeerings">REST API Reference for ListPeerings Operation</seealso>
         Task<ListPeeringsResponse> ListPeeringsAsync(ListPeeringsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the Regions where an SSE provider is available. You can specify these Regions
+        /// when you create or update an SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSSERegions service method.</param>
+        /// <returns>The response from the ListSSERegions service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions">REST API Reference for ListSSERegions Operation</seealso>
+        ListSSERegionsResponse ListSSERegions(ListSSERegionsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the Regions where an SSE provider is available. You can specify these Regions
+        /// when you create or update an SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSSERegions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSSERegions service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions">REST API Reference for ListSSERegions Operation</seealso>
+        Task<ListSSERegionsResponse> ListSSERegionsAsync(ListSSERegionsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the SSE connect transit gateway attachments in your account. You can return
+        /// only the attachments of a specific SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnectTransitGatewayAttachments service method.</param>
+        /// <returns>The response from the ListSseConnectTransitGatewayAttachments service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments">REST API Reference for ListSseConnectTransitGatewayAttachments Operation</seealso>
+        ListSseConnectTransitGatewayAttachmentsResponse ListSseConnectTransitGatewayAttachments(ListSseConnectTransitGatewayAttachmentsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the SSE connect transit gateway attachments in your account. You can return
+        /// only the attachments of a specific SSE connect. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnectTransitGatewayAttachments service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSseConnectTransitGatewayAttachments service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments">REST API Reference for ListSseConnectTransitGatewayAttachments Operation</seealso>
+        Task<ListSseConnectTransitGatewayAttachmentsResponse> ListSseConnectTransitGatewayAttachmentsAsync(ListSseConnectTransitGatewayAttachmentsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the SSE connects in your account. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnects service method.</param>
+        /// <returns>The response from the ListSseConnects service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects">REST API Reference for ListSseConnects Operation</seealso>
+        ListSseConnectsResponse ListSseConnects(ListSseConnectsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the SSE connects in your account. Results are paginated. Use the <c>NextToken</c>
+        /// parameter to retrieve additional results.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSseConnects service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSseConnects service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects">REST API Reference for ListSseConnects Operation</seealso>
+        Task<ListSseConnectsResponse> ListSseConnectsAsync(ListSseConnectsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -5498,6 +6774,85 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/RestoreCoreNetworkPolicyVersion">REST API Reference for RestoreCoreNetworkPolicyVersion Operation</seealso>
         Task<RestoreCoreNetworkPolicyVersionResponse> RestoreCoreNetworkPolicyVersionAsync(RestoreCoreNetworkPolicyVersionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a dry run of a core network policy version. A dry run calculates the routes
+        /// that the policy version produces, without applying the policy version to your core
+        /// network. Use <c>ListCoreNetworkDryRunRoutes</c> to compare these routes to the current
+        /// routes of your core network.
+        /// 
+        ///  
+        /// <para>
+        /// The dry run is in the <c>PENDING</c> state when it starts, and changes to <c>AVAILABLE</c>
+        /// when its results are ready. To check the state of a dry run, call <c>GetCoreNetworkPolicy</c>
+        /// and check the <c>DryRunState</c> of the policy version.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartCoreNetworkPolicyDryRun service method.</param>
+        /// <returns>The response from the StartCoreNetworkPolicyDryRun service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun">REST API Reference for StartCoreNetworkPolicyDryRun Operation</seealso>
+        StartCoreNetworkPolicyDryRunResponse StartCoreNetworkPolicyDryRun(StartCoreNetworkPolicyDryRunRequest request);
+#endif
+
+        /// <summary>
+        /// Starts a dry run of a core network policy version. A dry run calculates the routes
+        /// that the policy version produces, without applying the policy version to your core
+        /// network. Use <c>ListCoreNetworkDryRunRoutes</c> to compare these routes to the current
+        /// routes of your core network.
+        /// 
+        ///  
+        /// <para>
+        /// The dry run is in the <c>PENDING</c> state when it starts, and changes to <c>AVAILABLE</c>
+        /// when its results are ready. To check the state of a dry run, call <c>GetCoreNetworkPolicy</c>
+        /// and check the <c>DryRunState</c> of the policy version.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartCoreNetworkPolicyDryRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartCoreNetworkPolicyDryRun service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun">REST API Reference for StartCoreNetworkPolicyDryRun Operation</seealso>
+        Task<StartCoreNetworkPolicyDryRunResponse> StartCoreNetworkPolicyDryRunAsync(StartCoreNetworkPolicyDryRunRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -6330,6 +7685,83 @@ namespace Amazon.NetworkManager
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Updates the name or the Regions of a network scope. You must specify at least one
+        /// of <c>Name</c> or <c>NetworkScopeRegions</c>. The network scope must be in the <c>AVAILABLE</c>
+        /// state. You can't change the access mode of a network scope.
+        /// 
+        ///  
+        /// <para>
+        /// A change to the Regions takes effect asynchronously, and the network scope is in the
+        /// <c>UPDATING</c> state until the change is complete. A change to the name only takes
+        /// effect immediately.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateNetworkScope service method.</param>
+        /// <returns>The response from the UpdateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope">REST API Reference for UpdateNetworkScope Operation</seealso>
+        UpdateNetworkScopeResponse UpdateNetworkScope(UpdateNetworkScopeRequest request);
+#endif
+
+        /// <summary>
+        /// Updates the name or the Regions of a network scope. You must specify at least one
+        /// of <c>Name</c> or <c>NetworkScopeRegions</c>. The network scope must be in the <c>AVAILABLE</c>
+        /// state. You can't change the access mode of a network scope.
+        /// 
+        ///  
+        /// <para>
+        /// A change to the Regions takes effect asynchronously, and the network scope is in the
+        /// <c>UPDATING</c> state until the change is complete. A change to the name only takes
+        /// effect immediately.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateNetworkScope service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateNetworkScope service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope">REST API Reference for UpdateNetworkScope Operation</seealso>
+        Task<UpdateNetworkScopeResponse> UpdateNetworkScopeAsync(UpdateNetworkScopeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Updates the information for an existing site. To remove information for any of the
         /// parameters, specify an empty string.
         /// </summary>
@@ -6388,6 +7820,89 @@ namespace Amazon.NetworkManager
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSite">REST API Reference for UpdateSite Operation</seealso>
         Task<UpdateSiteResponse> UpdateSiteAsync(UpdateSiteRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the description or the Regions of an SSE connect. Specify at least one of
+        /// <c>Description</c> or <c>SseRegions</c>. You can't change the SSE provider. The SSE
+        /// connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// You can't remove a Region while a core network is attached to the SSE connect in that
+        /// Region. Update the core network attachment first.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSseConnect service method.</param>
+        /// <returns>The response from the UpdateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect">REST API Reference for UpdateSseConnect Operation</seealso>
+        UpdateSseConnectResponse UpdateSseConnect(UpdateSseConnectRequest request);
+#endif
+
+        /// <summary>
+        /// Updates the description or the Regions of an SSE connect. Specify at least one of
+        /// <c>Description</c> or <c>SseRegions</c>. You can't change the SSE provider. The SSE
+        /// connect must be in the <c>AVAILABLE</c> state.
+        /// 
+        ///  
+        /// <para>
+        /// You can't remove a Region while a core network is attached to the SSE connect in that
+        /// Region. Update the core network attachment first.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSseConnect service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSseConnect service method, as returned by NetworkManager.</returns>
+        /// <exception cref="Amazon.NetworkManager.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ConflictException">
+        /// There was a conflict processing the request. Updating or deleting the resource can
+        /// cause an inconsistent state.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.DryRunOperationException">
+        /// You have the required permissions. You specified the <c>DryRun</c> parameter, so the
+        /// request didn't run.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.InternalServerException">
+        /// The request has failed due to an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ResourceNotFoundException">
+        /// The specified resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.NetworkManager.Model.ValidationException">
+        /// The input fails to satisfy the constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect">REST API Reference for UpdateSseConnect Operation</seealso>
+        Task<UpdateSseConnectResponse> UpdateSseConnectAsync(UpdateSseConnectRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

@@ -38,21 +38,5 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
         {
             ChecksumUtils.SetChecksumData(defaultRequest);
         }
-
-        void InventoryFilterCustomMarshall(PutBucketInventoryConfigurationRequest publicRequest, XmlWriter xmlWriter)
-        {
-            var inventoryConfiguration = publicRequest.InventoryConfiguration;
-            if (inventoryConfiguration.IsSetInventoryFilter())
-            {
-                xmlWriter.WriteStartElement("Filter");
-                var predicate = inventoryConfiguration.InventoryFilter.InventoryFilterPredicate;
-                predicate.Accept(new InventoryPredicateVisitor(xmlWriter));
-                xmlWriter.WriteEndElement();
-            }
-        }
-        void CustomIsEnabledMarshall(PutBucketInventoryConfigurationRequest publicRequest, XmlWriter xmlWriter)
-        {
-            xmlWriter.WriteElementString("IsEnabled", StringUtils.FromBool(publicRequest.InventoryConfiguration.IsEnabled.GetValueOrDefault()));
-        }
     }
 }

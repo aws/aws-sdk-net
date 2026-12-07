@@ -71,6 +71,20 @@ namespace Amazon.DLM.Model
         internal bool IsSetDescription() => this.Description != null;
 
         /// <summary>
+        /// Gets and sets the property PolicyClass. 
+        /// <para>
+        /// The class of the lifecycle policy. Returned only for policies that have a class. Currently,
+        /// the only value returned is <c>MULTI_AVAILABILITY_ZONE_POLICY</c>.
+        /// </para>
+        /// </summary>
+        public PolicyClassValues PolicyClass { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PolicyClass property is set.
+        /// </summary>
+        internal bool IsSetPolicyClass() => this.PolicyClass != null;
+
+        /// <summary>
         /// Gets and sets the property PolicyId. 
         /// <para>
         /// The identifier of the lifecycle policy.

@@ -295,6 +295,33 @@
     <pattern>^\S+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Athena.Model.GetQueryResultStreamRequest.QueryExecutionId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.GetQueryResultStreamRequest.Range</property>
+    <min>0</min>
+    <max>256</max>
+    <pattern>^bytes=[0-9]+-[0-9]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.GetQueryResultStreamResponse.AcceptRanges</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.GetQueryResultStreamResponse.ContentRange</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.GetQueryResultStreamResponse.ContentType</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Athena.Model.GetQueryResultsRequest.MaxResults</property>
     <min>1</min>
     <max>1000</max>
@@ -800,6 +827,11 @@
     <max>128</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Athena.Model.StartQueryExecutionRequest.EngineVersion</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Athena.Model.StartQueryExecutionRequest.QueryString</property>
     <min>1</min>
     <max>262144</max>
@@ -1113,6 +1145,50 @@
     <max>4096</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityContext.Id</property>
+    <min>38</min>
+    <max>38</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityContext.SourceQueryExecutionId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityContext.SourceWorkGroup</property>
+    <pattern>^[a-zA-Z0-9._-]{1,128}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityResult.Id</property>
+    <min>38</min>
+    <max>38</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityResult.ResultSummary</property>
+    <min>0</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityResult.SourceQueryExecutionId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityResult.TargetQuery</property>
+    <min>1</min>
+    <max>262144</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.CompatibilityResult.TargetQueryExecutionId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Athena.Model.CustomerContentEncryptionConfiguration.KmsKey</property>
     <min>1</min>
     <max>2048</max>
@@ -1231,6 +1307,22 @@
   <property-value-rule>
     <property>Amazon.Athena.Model.NamedQuery.WorkGroup</property>
     <pattern>^[a-zA-Z0-9._-]{1,128}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.NamedQueryCompatibilityResult.Id</property>
+    <min>38</min>
+    <max>38</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.NamedQueryCompatibilityResult.ResultSummary</property>
+    <min>0</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Athena.Model.NamedQueryCompatibilityResult.TargetQuery</property>
+    <min>1</min>
+    <max>262144</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Athena.Model.NotebookMetadata.Name</property>

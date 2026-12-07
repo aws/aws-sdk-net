@@ -515,6 +515,33 @@ namespace Amazon.RDS.Model
         internal bool IsSetSupportsCertificateRotationWithoutRestart() => this.SupportsCertificateRotationWithoutRestart.HasValue;
 
         /// <summary>
+        /// Gets and sets the property SupportsDBClusterGroup. 
+        /// <para>
+        /// Indicates whether you can add DB clusters that run this DB engine version to a DB
+        /// cluster group.
+        /// </para>
+        /// </summary>
+        public bool? SupportsDBClusterGroup { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SupportsDBClusterGroup property is set.
+        /// </summary>
+        internal bool IsSetSupportsDBClusterGroup() => this.SupportsDBClusterGroup.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property SupportsDataGroups. 
+        /// <para>
+        /// Specifies whether the DB engine version supports data groups.
+        /// </para>
+        /// </summary>
+        public bool? SupportsDataGroups { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SupportsDataGroups property is set.
+        /// </summary>
+        internal bool IsSetSupportsDataGroups() => this.SupportsDataGroups.HasValue;
+
+        /// <summary>
         /// Gets and sets the property SupportsGlobalDatabases. 
         /// <para>
         /// Indicates whether you can use Aurora global databases with a specific DB engine version.

@@ -1,6 +1,37 @@
 <?xml version="1.0" encoding="utf-16"?>
 <property-value-rules>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentRequest.ClientToken</property>
+    <min>33</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentRequest.PartnerCallbackResult</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentRequest.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AuthorizePaymentIntentRequest.UserId</property>
+    <max>120</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.BatchCreateMemoryRecordsRequest.MemoryId</property>
     <min>12</min>
     <pattern>^(arn:(aws|aws-cn|aws-us-gov):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:memory/)?[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$</pattern>
@@ -14,6 +45,58 @@
     <property>Amazon.BedrockAgentCore.Model.BatchUpdateMemoryRecordsRequest.MemoryId</property>
     <min>12</min>
     <pattern>^(arn:(aws|aws-cn|aws-us-gov):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:memory/)?[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CancelPaymentIntentRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CancelPaymentIntentRequest.ClientToken</property>
+    <min>33</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CancelPaymentIntentRequest.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CancelPaymentIntentRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CancelPaymentIntentRequest.UserId</property>
+    <max>120</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CapturePaymentIntentRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CapturePaymentIntentRequest.ClientToken</property>
+    <min>33</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CapturePaymentIntentRequest.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CapturePaymentIntentRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CapturePaymentIntentRequest.UserId</property>
+    <max>120</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.CompleteResourceTokenAuthRequest.SessionUri</property>
@@ -59,6 +142,52 @@
     <pattern>^[a-zA-Z][a-zA-Z0-9_]{0,47}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlRequest.ClientToken</property>
+    <min>33</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlRequest.ParentOrigin</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlRequest.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlRequest.UserId</property>
+    <max>120</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlResponse.BuyerApprovalUrl</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlResponse.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreateBuyerApprovalUrlResponse.PaymentIntentVersion</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.CreateEventRequest.ActorId</property>
     <min>1</min>
     <max>255</max>
@@ -89,7 +218,7 @@
     <property>Amazon.BedrockAgentCore.Model.CreatePaymentInstrumentRequest.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.CreatePaymentInstrumentRequest.PaymentManagerArn</property>
@@ -99,6 +228,32 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.CreatePaymentInstrumentRequest.UserId</property>
+    <max>120</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreatePaymentIntentRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreatePaymentIntentRequest.ClientToken</property>
+    <min>33</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreatePaymentIntentRequest.PaymentConnectorId</property>
+    <min>12</min>
+    <max>211</max>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreatePaymentIntentRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.CreatePaymentIntentRequest.UserId</property>
     <max>120</max>
   </property-value-rule>
   <property-value-rule>
@@ -232,13 +387,13 @@
     <property>Amazon.BedrockAgentCore.Model.DeletePaymentInstrumentRequest.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.DeletePaymentInstrumentRequest.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.DeletePaymentInstrumentRequest.PaymentManagerArn</property>
@@ -490,13 +645,13 @@
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentRequest.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentRequest.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentRequest.PaymentManagerArn</property>
@@ -516,13 +671,13 @@
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentBalanceRequest.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentBalanceRequest.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentBalanceRequest.PaymentManagerArn</property>
@@ -537,8 +692,28 @@
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.GetPaymentInstrumentBalanceResponse.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.GetPaymentIntentRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.GetPaymentIntentRequest.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.GetPaymentIntentRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.GetPaymentIntentRequest.UserId</property>
+    <max>120</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.GetPaymentSessionRequest.AgentName</property>
@@ -723,6 +898,55 @@
     <min>1</min>
     <max>100</max>
     <pattern>^[a-zA-Z0-9][a-zA-Z0-9-_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentRequest.AgentName</property>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentRequest.ClientToken</property>
+    <min>33</min>
+    <max>256</max>
+    <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentRequest.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentRequest.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentRequest.UserId</property>
+    <max>120</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentResponse.PartnerIntentReference</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentResponse.PaymentConnectorId</property>
+    <min>12</min>
+    <max>211</max>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentResponse.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.InitiatePaymentIntentResponse.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.InvokeAgentRuntimeRequest.Accept</property>
@@ -1093,7 +1317,7 @@
     <property>Amazon.BedrockAgentCore.Model.ListPaymentInstrumentsRequest.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.ListPaymentInstrumentsRequest.PaymentManagerArn</property>
@@ -1177,8 +1401,8 @@
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.ProcessPaymentRequest.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.ProcessPaymentRequest.PaymentManagerArn</property>
@@ -1199,8 +1423,8 @@
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.ProcessPaymentResponse.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.ProcessPaymentResponse.PaymentManagerArn</property>
@@ -1689,9 +1913,32 @@
     <max>200</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.Amount.Value</property>
+    <min>1</min>
+    <max>40</max>
+    <pattern>^-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,18})?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.AutomationStream.StreamEndpoint</property>
     <min>10</min>
     <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AwsBillingX402PaymentInput.Version</property>
+    <min>1</min>
+    <max>10</max>
+    <pattern>^[0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AwsBillingX402PaymentOutput.PaymentToken</property>
+    <min>1</min>
+    <max>65536</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.AwsBillingX402PaymentOutput.Version</property>
+    <min>1</min>
+    <max>10</max>
+    <pattern>^[0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.BasicAuth.SecretArn</property>
@@ -1743,6 +1990,17 @@
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.BrowserSessionSummary.SessionId</property>
     <pattern>^[0-9a-zA-Z]{1,40}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.Capture.CaptureId</property>
+    <min>23</min>
+    <max>23</max>
+    <pattern>^capture-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.Capture.PartnerCaptureReference</property>
+    <min>1</min>
+    <max>512</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.CloudWatchLogsFilter.Key</property>
@@ -1877,6 +2135,16 @@
     <min>1</min>
     <max>19</max>
     <pattern>^(DRAFT|[0-9]{1,19})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.DpopJwk.X</property>
+    <min>43</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.DpopJwk.Y</property>
+    <min>43</min>
+    <max>128</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.EfsConfiguration.AccessPointArn</property>
@@ -2447,6 +2715,16 @@
     <pattern>^[a-zA-Z0-9][a-zA-Z0-9-_]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.Merchant.Name</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.Merchant.Website</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.MetadataValue.StringValue</property>
     <min>0</min>
     <max>256</max>
@@ -2533,16 +2811,25 @@
     <pattern>^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:online-evaluation-config\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PayPalTokenResponseOutput.BearerToken</property>
+    <min>1</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PayPalTokenResponseOutput.Scope</property>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrument.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrument.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrument.PaymentManagerArn</property>
@@ -2558,13 +2845,13 @@
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrumentSummary.PaymentConnectorId</property>
     <min>12</min>
     <max>211</max>
-    <pattern>^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$</pattern>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrumentSummary.PaymentInstrumentId</property>
     <min>34</min>
-    <max>34</max>
-    <pattern>^payment-instrument-[0-9a-zA-Z-]{15}$</pattern>
+    <max>35</max>
+    <pattern>^(payment-instrument-[0-9a-zA-Z-]{15}|aws\.agentcorepayments\.awsbilling\.v1)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrumentSummary.PaymentManagerArn</property>
@@ -2575,6 +2862,63 @@
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentInstrumentSummary.UserId</property>
     <max>120</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntent.PartnerAuthorizationReference</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntent.PartnerIntentReference</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntent.PaymentConnectorId</property>
+    <min>12</min>
+    <max>211</max>
+    <pattern>^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntent.PaymentIntentId</property>
+    <min>30</min>
+    <max>30</max>
+    <pattern>^payment-intent-[0-9a-zA-Z-]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntent.PaymentManagerArn</property>
+    <min>66</min>
+    <max>2048</max>
+    <pattern>^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntent.Version</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntentAmount.Value</property>
+    <min>1</min>
+    <max>40</max>
+    <pattern>^-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,18})?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntentCheckoutDetails.ReferenceId</property>
+    <min>1</min>
+    <max>127</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentIntentCheckoutDetails.ReturnUrl</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentLineItem.Quantity</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.PaymentLineItem.Sku</property>
+    <min>1</min>
+    <max>256</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.PaymentSession.PaymentManagerArn</property>
@@ -2832,6 +3176,17 @@
     <max>8192</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.StripeTokenResponseOutput.BearerToken</property>
+    <min>1</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.StripeTokenResponseOutput.PublishableKey</property>
+    <min>1</min>
+    <max>512</max>
+    <pattern>^pk_(live|test)_[A-Za-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.BedrockAgentCore.Model.SubscriptionRequiredException.ProductName</property>
     <min>1</min>
     <max>256</max>
@@ -2981,5 +3336,11 @@
     <property>Amazon.BedrockAgentCore.Model.ViewPort.Width</property>
     <min>320</min>
     <max>3840</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.BedrockAgentCore.Model.WebSearchUserLocation.Country</property>
+    <min>2</min>
+    <max>2</max>
+    <pattern>^[A-Za-z]{2}$</pattern>
   </property-value-rule>
 </property-value-rules>

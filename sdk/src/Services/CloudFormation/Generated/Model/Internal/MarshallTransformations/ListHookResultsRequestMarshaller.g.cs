@@ -53,6 +53,10 @@ namespace Amazon.CloudFormation.Model.Internal.MarshallTransformations
             request.Parameters.Add("Action", "ListHookResults");
             request.Parameters.Add("Version", "2010-05-15");
 
+            if (publicRequest.IsSetHookCategory())
+            {
+                request.Parameters.Add("HookCategory", StringUtils.FromString(publicRequest.HookCategory));
+            }
             if (publicRequest.IsSetNextToken())
             {
                 request.Parameters.Add("NextToken", StringUtils.FromString(publicRequest.NextToken));

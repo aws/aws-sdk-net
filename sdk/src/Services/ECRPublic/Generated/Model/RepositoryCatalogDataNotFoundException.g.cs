@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// The repository catalog data doesn't exist.
+    /// The repository catalog data doesn't exist. Use <c>PutRepositoryCatalogData</c> or
+    /// <c>PutPremiumRepositoryCatalogData</c> to set the catalog data for the repository.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

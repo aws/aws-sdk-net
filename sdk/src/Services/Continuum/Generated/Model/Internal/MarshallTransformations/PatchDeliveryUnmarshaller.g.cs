@@ -53,6 +53,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("changeRequest", targetDepth, ref reader))
+                {
+                    var unmarshaller = DeliveredChangeRequestUnmarshaller.Instance;
+                    unmarshalledObject.ChangeRequest = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("status", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

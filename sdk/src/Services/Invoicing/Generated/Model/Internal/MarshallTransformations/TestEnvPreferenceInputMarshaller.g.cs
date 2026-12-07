@@ -57,6 +57,12 @@ namespace Amazon.Invoicing.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.BuyerIdentifier);
             }
 
+            if (requestObject.IsSetEinvoiceDeliveryEmail())
+            {
+                context.Writer.WritePropertyName("EinvoiceDeliveryEmail");
+                context.Writer.WriteStringValue(requestObject.EinvoiceDeliveryEmail);
+            }
+
             if (requestObject.IsSetProcurementPortalInstanceEndpoint())
             {
                 context.Writer.WritePropertyName("ProcurementPortalInstanceEndpoint");

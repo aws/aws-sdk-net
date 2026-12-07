@@ -45,6 +45,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetACPAgents())
+            {
+                context.Writer.WritePropertyName("ACPAgents");
+                context.Writer.WriteStringValue(requestObject.ACPAgents);
+            }
+
+            if (requestObject.IsSetAWSEventsCentralAction())
+            {
+                context.Writer.WritePropertyName("AWSEventsCentralAction");
+                context.Writer.WriteStringValue(requestObject.AWSEventsCentralAction);
+            }
+
             if (requestObject.IsSetAccessAppsNativeDataStore())
             {
                 context.Writer.WritePropertyName("AccessAppsNativeDataStore");
@@ -103,6 +115,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("AmazonSThreeAction");
                 context.Writer.WriteStringValue(requestObject.AmazonSThreeAction);
+            }
+
+            if (requestObject.IsSetAmazonSellingPartnerAction())
+            {
+                context.Writer.WritePropertyName("AmazonSellingPartnerAction");
+                context.Writer.WriteStringValue(requestObject.AmazonSellingPartnerAction);
+            }
+
+            if (requestObject.IsSetAmplitudeAction())
+            {
+                context.Writer.WritePropertyName("AmplitudeAction");
+                context.Writer.WriteStringValue(requestObject.AmplitudeAction);
             }
 
             if (requestObject.IsSetAnalysis())
@@ -177,6 +201,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.BoxKnowledgeBase);
             }
 
+            if (requestObject.IsSetBriefing())
+            {
+                context.Writer.WritePropertyName("Briefing");
+                context.Writer.WriteStringValue(requestObject.Briefing);
+            }
+
+            if (requestObject.IsSetBrowserAutomation())
+            {
+                context.Writer.WritePropertyName("BrowserAutomation");
+                context.Writer.WriteStringValue(requestObject.BrowserAutomation);
+            }
+
             if (requestObject.IsSetBuildCalculatedFieldWithQ())
             {
                 context.Writer.WritePropertyName("BuildCalculatedFieldWithQ");
@@ -195,6 +231,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ChatAgent);
             }
 
+            if (requestObject.IsSetChatNotifications())
+            {
+                context.Writer.WritePropertyName("ChatNotifications");
+                context.Writer.WriteStringValue(requestObject.ChatNotifications);
+            }
+
             if (requestObject.IsSetCiscoWebexMeetingsAction())
             {
                 context.Writer.WritePropertyName("CiscoWebexMeetingsAction");
@@ -205,6 +247,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CiscoWebexVidcastAction");
                 context.Writer.WriteStringValue(requestObject.CiscoWebexVidcastAction);
+            }
+
+            if (requestObject.IsSetClioAction())
+            {
+                context.Writer.WritePropertyName("ClioAction");
+                context.Writer.WriteStringValue(requestObject.ClioAction);
+            }
+
+            if (requestObject.IsSetCodeExecution())
+            {
+                context.Writer.WritePropertyName("CodeExecution");
+                context.Writer.WriteStringValue(requestObject.CodeExecution);
             }
 
             if (requestObject.IsSetComprehendAction())
@@ -235,6 +289,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAdobeAnalyticsDataSource");
                 context.Writer.WriteStringValue(requestObject.CreateAdobeAnalyticsDataSource);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateAWSEventsCentralAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateAWSEventsCentralAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateAWSEventsCentralAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateAdobeAction())
@@ -271,6 +331,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAndUpdateAmazonSThreeAction");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateAmazonSThreeAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateAmazonSellingPartnerAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateAmazonSellingPartnerAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateAmazonSellingPartnerAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateAmplitudeAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateAmplitudeAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateAmplitudeAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateApps())
@@ -315,6 +387,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateBoxKnowledgeBase);
             }
 
+            if (requestObject.IsSetCreateAndUpdateBrandKit())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateBrandKit");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateBrandKit);
+            }
+
             if (requestObject.IsSetCreateAndUpdateCanvaAgentAction())
             {
                 context.Writer.WritePropertyName("CreateAndUpdateCanvaAgentAction");
@@ -331,6 +409,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAndUpdateCiscoWebexVidcastAction");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateCiscoWebexVidcastAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateClioAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateClioAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateClioAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateComprehendAction())
@@ -375,6 +459,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateDatasets);
             }
 
+            if (requestObject.IsSetCreateAndUpdateDocusignAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateDocusignAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateDocusignAction);
+            }
+
             if (requestObject.IsSetCreateAndUpdateDropboxAction())
             {
                 context.Writer.WritePropertyName("CreateAndUpdateDropboxAction");
@@ -385,6 +475,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAndUpdateDunAndBradstreetAction");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateDunAndBradstreetAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateEpiqAIAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateEpiqAIAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateEpiqAIAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateFactSetAction())
@@ -483,6 +579,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateHGInsightsAction);
             }
 
+            if (requestObject.IsSetCreateAndUpdateHarveyLegalAIAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateHarveyLegalAIAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateHarveyLegalAIAction);
+            }
+
             if (requestObject.IsSetCreateAndUpdateHubspotAction())
             {
                 context.Writer.WritePropertyName("CreateAndUpdateHubspotAction");
@@ -499,6 +601,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAndUpdateIDCKnowledgeBase");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateIDCKnowledgeBase);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateInformaticaCatalogDiscoveryAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateInformaticaCatalogDiscoveryAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateInformaticaCatalogDiscoveryAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateInformaticaDataExplorerAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateInformaticaDataExplorerAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateInformaticaDataExplorerAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateIntercomAction())
@@ -519,10 +633,22 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateKnowledgeBases);
             }
 
+            if (requestObject.IsSetCreateAndUpdateLegoraAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateLegoraAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateLegoraAction);
+            }
+
             if (requestObject.IsSetCreateAndUpdateLinearAction())
             {
                 context.Writer.WritePropertyName("CreateAndUpdateLinearAction");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateLinearAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateLocalMCPAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateLocalMCPAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateLocalMCPAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateMCPAction())
@@ -543,6 +669,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateMSTeamsAction);
             }
 
+            if (requestObject.IsSetCreateAndUpdateMetaAdsAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateMetaAdsAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateMetaAdsAction);
+            }
+
             if (requestObject.IsSetCreateAndUpdateMondayAction())
             {
                 context.Writer.WritePropertyName("CreateAndUpdateMondayAction");
@@ -553,6 +685,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAndUpdateMoodysAction");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateMoodysAction);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateNetDocumentsAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateNetDocumentsAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateNetDocumentsAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateNewRelicAction())
@@ -711,6 +849,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateSnowFlakeAction);
             }
 
+            if (requestObject.IsSetCreateAndUpdateTableauAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateTableauAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateTableauAction);
+            }
+
             if (requestObject.IsSetCreateAndUpdateTextractAction())
             {
                 context.Writer.WritePropertyName("CreateAndUpdateTextractAction");
@@ -727,6 +871,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("CreateAndUpdateThresholdAlerts");
                 context.Writer.WriteStringValue(requestObject.CreateAndUpdateThresholdAlerts);
+            }
+
+            if (requestObject.IsSetCreateAndUpdateVeriskAction())
+            {
+                context.Writer.WritePropertyName("CreateAndUpdateVeriskAction");
+                context.Writer.WriteStringValue(requestObject.CreateAndUpdateVeriskAction);
             }
 
             if (requestObject.IsSetCreateAndUpdateVisierAgentAction())
@@ -1095,6 +1245,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.DocumentDbDataSource);
             }
 
+            if (requestObject.IsSetDocusignAction())
+            {
+                context.Writer.WritePropertyName("DocusignAction");
+                context.Writer.WriteStringValue(requestObject.DocusignAction);
+            }
+
             if (requestObject.IsSetDremioDataSource())
             {
                 context.Writer.WritePropertyName("DremioDataSource");
@@ -1123,6 +1279,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("EditVisualWithQ");
                 context.Writer.WriteStringValue(requestObject.EditVisualWithQ);
+            }
+
+            if (requestObject.IsSetEngramBuilder())
+            {
+                context.Writer.WritePropertyName("EngramBuilder");
+                context.Writer.WriteStringValue(requestObject.EngramBuilder);
+            }
+
+            if (requestObject.IsSetEpiqAIAction())
+            {
+                context.Writer.WritePropertyName("EpiqAIAction");
+                context.Writer.WriteStringValue(requestObject.EpiqAIAction);
             }
 
             if (requestObject.IsSetExasolDataSource())
@@ -1311,6 +1479,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.HGInsightsAction);
             }
 
+            if (requestObject.IsSetHarveyLegalAIAction())
+            {
+                context.Writer.WritePropertyName("HarveyLegalAIAction");
+                context.Writer.WriteStringValue(requestObject.HarveyLegalAIAction);
+            }
+
             if (requestObject.IsSetHubspotAction())
             {
                 context.Writer.WritePropertyName("HubspotAction");
@@ -1329,6 +1503,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.IDCKnowledgeBase);
             }
 
+            if (requestObject.IsSetImageGeneration())
+            {
+                context.Writer.WritePropertyName("ImageGeneration");
+                context.Writer.WriteStringValue(requestObject.ImageGeneration);
+            }
+
             if (requestObject.IsSetImpalaDataSource())
             {
                 context.Writer.WritePropertyName("ImpalaDataSource");
@@ -1345,6 +1525,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("IncludeContentInScheduledReportsEmail");
                 context.Writer.WriteStringValue(requestObject.IncludeContentInScheduledReportsEmail);
+            }
+
+            if (requestObject.IsSetInformaticaCatalogDiscoveryAction())
+            {
+                context.Writer.WritePropertyName("InformaticaCatalogDiscoveryAction");
+                context.Writer.WriteStringValue(requestObject.InformaticaCatalogDiscoveryAction);
+            }
+
+            if (requestObject.IsSetInformaticaDataExplorerAction())
+            {
+                context.Writer.WritePropertyName("InformaticaDataExplorerAction");
+                context.Writer.WriteStringValue(requestObject.InformaticaDataExplorerAction);
             }
 
             if (requestObject.IsSetIntercomAction())
@@ -1377,10 +1569,28 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.KnowledgeBase);
             }
 
+            if (requestObject.IsSetKnowledgeMemory())
+            {
+                context.Writer.WritePropertyName("KnowledgeMemory");
+                context.Writer.WriteStringValue(requestObject.KnowledgeMemory);
+            }
+
+            if (requestObject.IsSetLegoraAction())
+            {
+                context.Writer.WritePropertyName("LegoraAction");
+                context.Writer.WriteStringValue(requestObject.LegoraAction);
+            }
+
             if (requestObject.IsSetLinearAction())
             {
                 context.Writer.WritePropertyName("LinearAction");
                 context.Writer.WriteStringValue(requestObject.LinearAction);
+            }
+
+            if (requestObject.IsSetLocalMCPAction())
+            {
+                context.Writer.WritePropertyName("LocalMCPAction");
+                context.Writer.WriteStringValue(requestObject.LocalMCPAction);
             }
 
             if (requestObject.IsSetMCPAction())
@@ -1407,10 +1617,22 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ManageSharedFolders);
             }
 
+            if (requestObject.IsSetManageTriggers())
+            {
+                context.Writer.WritePropertyName("ManageTriggers");
+                context.Writer.WriteStringValue(requestObject.ManageTriggers);
+            }
+
             if (requestObject.IsSetMariaDbDataSource())
             {
                 context.Writer.WritePropertyName("MariaDbDataSource");
                 context.Writer.WriteStringValue(requestObject.MariaDbDataSource);
+            }
+
+            if (requestObject.IsSetMetaAdsAction())
+            {
+                context.Writer.WritePropertyName("MetaAdsAction");
+                context.Writer.WriteStringValue(requestObject.MetaAdsAction);
             }
 
             if (requestObject.IsSetMondayAction())
@@ -1441,6 +1663,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("MySqlDataSource");
                 context.Writer.WriteStringValue(requestObject.MySqlDataSource);
+            }
+
+            if (requestObject.IsSetNetDocumentsAction())
+            {
+                context.Writer.WritePropertyName("NetDocumentsAction");
+                context.Writer.WriteStringValue(requestObject.NetDocumentsAction);
             }
 
             if (requestObject.IsSetNewRelicAction())
@@ -1515,6 +1743,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.PerformFlowUiTask);
             }
 
+            if (requestObject.IsSetPlugin())
+            {
+                context.Writer.WritePropertyName("Plugin");
+                context.Writer.WriteStringValue(requestObject.Plugin);
+            }
+
             if (requestObject.IsSetPostgreSqlDataSource())
             {
                 context.Writer.WritePropertyName("PostgreSqlDataSource");
@@ -1551,6 +1785,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.QuickBooksAction);
             }
 
+            if (requestObject.IsSetQuickDesktop())
+            {
+                context.Writer.WritePropertyName("QuickDesktop");
+                context.Writer.WriteStringValue(requestObject.QuickDesktop);
+            }
+
             if (requestObject.IsSetQuickEventTrigger())
             {
                 context.Writer.WritePropertyName("QuickEventTrigger");
@@ -1579,6 +1819,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("RedshiftManualDataSource");
                 context.Writer.WriteStringValue(requestObject.RedshiftManualDataSource);
+            }
+
+            if (requestObject.IsSetRemoteManagedBrowserAutomation())
+            {
+                context.Writer.WritePropertyName("RemoteManagedBrowserAutomation");
+                context.Writer.WriteStringValue(requestObject.RemoteManagedBrowserAutomation);
             }
 
             if (requestObject.IsSetRenameSharedFolders())
@@ -1707,6 +1953,30 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ServiceNowDataSource);
             }
 
+            if (requestObject.IsSetSetChatAgentDefaultInstall())
+            {
+                context.Writer.WritePropertyName("SetChatAgentDefaultInstall");
+                context.Writer.WriteStringValue(requestObject.SetChatAgentDefaultInstall);
+            }
+
+            if (requestObject.IsSetSetSkillDefaultInstall())
+            {
+                context.Writer.WritePropertyName("SetSkillDefaultInstall");
+                context.Writer.WriteStringValue(requestObject.SetSkillDefaultInstall);
+            }
+
+            if (requestObject.IsSetSetSkillDefaultInstallForNamespace())
+            {
+                context.Writer.WritePropertyName("SetSkillDefaultInstallForNamespace");
+                context.Writer.WriteStringValue(requestObject.SetSkillDefaultInstallForNamespace);
+            }
+
+            if (requestObject.IsSetShareAWSEventsCentralAction())
+            {
+                context.Writer.WritePropertyName("ShareAWSEventsCentralAction");
+                context.Writer.WriteStringValue(requestObject.ShareAWSEventsCentralAction);
+            }
+
             if (requestObject.IsSetShareAdobeAction())
             {
                 context.Writer.WritePropertyName("ShareAdobeAction");
@@ -1747,6 +2017,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("ShareAmazonSThreeAction");
                 context.Writer.WriteStringValue(requestObject.ShareAmazonSThreeAction);
+            }
+
+            if (requestObject.IsSetShareAmazonSellingPartnerAction())
+            {
+                context.Writer.WritePropertyName("ShareAmazonSellingPartnerAction");
+                context.Writer.WriteStringValue(requestObject.ShareAmazonSellingPartnerAction);
+            }
+
+            if (requestObject.IsSetShareAmplitudeAction())
+            {
+                context.Writer.WritePropertyName("ShareAmplitudeAction");
+                context.Writer.WriteStringValue(requestObject.ShareAmplitudeAction);
             }
 
             if (requestObject.IsSetShareAnalyses())
@@ -1833,6 +2115,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareCiscoWebexVidcastAction);
             }
 
+            if (requestObject.IsSetShareClioAction())
+            {
+                context.Writer.WritePropertyName("ShareClioAction");
+                context.Writer.WriteStringValue(requestObject.ShareClioAction);
+            }
+
             if (requestObject.IsSetShareComprehendAction())
             {
                 context.Writer.WritePropertyName("ShareComprehendAction");
@@ -1899,6 +2187,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareDocumentDbDataSource);
             }
 
+            if (requestObject.IsSetShareDocusignAction())
+            {
+                context.Writer.WritePropertyName("ShareDocusignAction");
+                context.Writer.WriteStringValue(requestObject.ShareDocusignAction);
+            }
+
             if (requestObject.IsSetShareDremioDataSource())
             {
                 context.Writer.WritePropertyName("ShareDremioDataSource");
@@ -1923,6 +2217,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareDynamoDbDataSource);
             }
 
+            if (requestObject.IsSetShareEpiqAIAction())
+            {
+                context.Writer.WritePropertyName("ShareEpiqAIAction");
+                context.Writer.WriteStringValue(requestObject.ShareEpiqAIAction);
+            }
+
             if (requestObject.IsSetShareExasolDataSource())
             {
                 context.Writer.WritePropertyName("ShareExasolDataSource");
@@ -1945,6 +2245,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("ShareFileDataSource");
                 context.Writer.WriteStringValue(requestObject.ShareFileDataSource);
+            }
+
+            if (requestObject.IsSetShareFlows())
+            {
+                context.Writer.WritePropertyName("ShareFlows");
+                context.Writer.WriteStringValue(requestObject.ShareFlows);
+            }
+
+            if (requestObject.IsSetShareFlowsWithNamespace())
+            {
+                context.Writer.WritePropertyName("ShareFlowsWithNamespace");
+                context.Writer.WriteStringValue(requestObject.ShareFlowsWithNamespace);
             }
 
             if (requestObject.IsSetShareGenericHTTPAction())
@@ -2055,6 +2367,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareHGInsightsAction);
             }
 
+            if (requestObject.IsSetShareHarveyLegalAIAction())
+            {
+                context.Writer.WritePropertyName("ShareHarveyLegalAIAction");
+                context.Writer.WriteStringValue(requestObject.ShareHarveyLegalAIAction);
+            }
+
             if (requestObject.IsSetShareHubspotAction())
             {
                 context.Writer.WritePropertyName("ShareHubspotAction");
@@ -2079,6 +2397,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareImpalaDataSource);
             }
 
+            if (requestObject.IsSetShareInformaticaCatalogDiscoveryAction())
+            {
+                context.Writer.WritePropertyName("ShareInformaticaCatalogDiscoveryAction");
+                context.Writer.WriteStringValue(requestObject.ShareInformaticaCatalogDiscoveryAction);
+            }
+
+            if (requestObject.IsSetShareInformaticaDataExplorerAction())
+            {
+                context.Writer.WritePropertyName("ShareInformaticaDataExplorerAction");
+                context.Writer.WriteStringValue(requestObject.ShareInformaticaDataExplorerAction);
+            }
+
             if (requestObject.IsSetShareIntercomAction())
             {
                 context.Writer.WritePropertyName("ShareIntercomAction");
@@ -2101,6 +2431,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("ShareKnowledgeBases");
                 context.Writer.WriteStringValue(requestObject.ShareKnowledgeBases);
+            }
+
+            if (requestObject.IsSetShareLegoraAction())
+            {
+                context.Writer.WritePropertyName("ShareLegoraAction");
+                context.Writer.WriteStringValue(requestObject.ShareLegoraAction);
             }
 
             if (requestObject.IsSetShareLinearAction())
@@ -2133,6 +2469,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareMariaDbDataSource);
             }
 
+            if (requestObject.IsSetShareMetaAdsAction())
+            {
+                context.Writer.WritePropertyName("ShareMetaAdsAction");
+                context.Writer.WriteStringValue(requestObject.ShareMetaAdsAction);
+            }
+
             if (requestObject.IsSetShareMondayAction())
             {
                 context.Writer.WritePropertyName("ShareMondayAction");
@@ -2161,6 +2503,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("ShareMySqlDataSource");
                 context.Writer.WriteStringValue(requestObject.ShareMySqlDataSource);
+            }
+
+            if (requestObject.IsSetShareNetDocumentsAction())
+            {
+                context.Writer.WritePropertyName("ShareNetDocumentsAction");
+                context.Writer.WriteStringValue(requestObject.ShareNetDocumentsAction);
             }
 
             if (requestObject.IsSetShareNewRelicAction())
@@ -2227,6 +2575,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("SharePayPalDataSource");
                 context.Writer.WriteStringValue(requestObject.SharePayPalDataSource);
+            }
+
+            if (requestObject.IsSetSharePlugin())
+            {
+                context.Writer.WritePropertyName("SharePlugin");
+                context.Writer.WriteStringValue(requestObject.SharePlugin);
             }
 
             if (requestObject.IsSetSharePointAction())
@@ -2403,6 +2757,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareShopifyAction);
             }
 
+            if (requestObject.IsSetShareSkill())
+            {
+                context.Writer.WritePropertyName("ShareSkill");
+                context.Writer.WriteStringValue(requestObject.ShareSkill);
+            }
+
+            if (requestObject.IsSetShareSkillWithNamespace())
+            {
+                context.Writer.WritePropertyName("ShareSkillWithNamespace");
+                context.Writer.WriteStringValue(requestObject.ShareSkillWithNamespace);
+            }
+
             if (requestObject.IsSetShareSlackAction())
             {
                 context.Writer.WritePropertyName("ShareSlackAction");
@@ -2457,6 +2823,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.ShareStarburstDataSource);
             }
 
+            if (requestObject.IsSetShareTableauAction())
+            {
+                context.Writer.WritePropertyName("ShareTableauAction");
+                context.Writer.WriteStringValue(requestObject.ShareTableauAction);
+            }
+
             if (requestObject.IsSetShareTeradataDataSource())
             {
                 context.Writer.WritePropertyName("ShareTeradataDataSource");
@@ -2485,6 +2857,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("ShareTwitterDataSource");
                 context.Writer.WriteStringValue(requestObject.ShareTwitterDataSource);
+            }
+
+            if (requestObject.IsSetShareVeriskAction())
+            {
+                context.Writer.WritePropertyName("ShareVeriskAction");
+                context.Writer.WriteStringValue(requestObject.ShareVeriskAction);
             }
 
             if (requestObject.IsSetShareVisierAgentAction())
@@ -2533,6 +2911,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("ShopifyAction");
                 context.Writer.WriteStringValue(requestObject.ShopifyAction);
+            }
+
+            if (requestObject.IsSetSkill())
+            {
+                context.Writer.WritePropertyName("Skill");
+                context.Writer.WriteStringValue(requestObject.Skill);
             }
 
             if (requestObject.IsSetSlackAction())
@@ -2599,6 +2983,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("SubscribeDashboardEmailReports");
                 context.Writer.WriteStringValue(requestObject.SubscribeDashboardEmailReports);
+            }
+
+            if (requestObject.IsSetTableauAction())
+            {
+                context.Writer.WritePropertyName("TableauAction");
+                context.Writer.WriteStringValue(requestObject.TableauAction);
+            }
+
+            if (requestObject.IsSetTaskManagement())
+            {
+                context.Writer.WritePropertyName("TaskManagement");
+                context.Writer.WriteStringValue(requestObject.TaskManagement);
             }
 
             if (requestObject.IsSetTeradataDataSource())
@@ -2913,6 +3309,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UpdateTwitterDataSource);
             }
 
+            if (requestObject.IsSetUseAWSEventsCentralAction())
+            {
+                context.Writer.WritePropertyName("UseAWSEventsCentralAction");
+                context.Writer.WriteStringValue(requestObject.UseAWSEventsCentralAction);
+            }
+
             if (requestObject.IsSetUseAdobeAction())
             {
                 context.Writer.WritePropertyName("UseAdobeAction");
@@ -2953,6 +3355,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("UseAmazonSThreeAction");
                 context.Writer.WriteStringValue(requestObject.UseAmazonSThreeAction);
+            }
+
+            if (requestObject.IsSetUseAmazonSellingPartnerAction())
+            {
+                context.Writer.WritePropertyName("UseAmazonSellingPartnerAction");
+                context.Writer.WriteStringValue(requestObject.UseAmazonSellingPartnerAction);
+            }
+
+            if (requestObject.IsSetUseAmplitudeAction())
+            {
+                context.Writer.WritePropertyName("UseAmplitudeAction");
+                context.Writer.WriteStringValue(requestObject.UseAmplitudeAction);
             }
 
             if (requestObject.IsSetUseAsanaAction())
@@ -3021,6 +3435,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseCiscoWebexVidcastAction);
             }
 
+            if (requestObject.IsSetUseClioAction())
+            {
+                context.Writer.WritePropertyName("UseClioAction");
+                context.Writer.WriteStringValue(requestObject.UseClioAction);
+            }
+
             if (requestObject.IsSetUseComprehendAction())
             {
                 context.Writer.WritePropertyName("UseComprehendAction");
@@ -3045,6 +3465,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseConfluenceKnowledgeBase);
             }
 
+            if (requestObject.IsSetUseDocusignAction())
+            {
+                context.Writer.WritePropertyName("UseDocusignAction");
+                context.Writer.WriteStringValue(requestObject.UseDocusignAction);
+            }
+
             if (requestObject.IsSetUseDropboxAction())
             {
                 context.Writer.WritePropertyName("UseDropboxAction");
@@ -3055,6 +3481,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("UseDunAndBradstreetAction");
                 context.Writer.WriteStringValue(requestObject.UseDunAndBradstreetAction);
+            }
+
+            if (requestObject.IsSetUseEpiqAIAction())
+            {
+                context.Writer.WritePropertyName("UseEpiqAIAction");
+                context.Writer.WriteStringValue(requestObject.UseEpiqAIAction);
             }
 
             if (requestObject.IsSetUseExcelAddInExtension())
@@ -3159,6 +3591,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseHGInsightsAction);
             }
 
+            if (requestObject.IsSetUseHarveyLegalAIAction())
+            {
+                context.Writer.WritePropertyName("UseHarveyLegalAIAction");
+                context.Writer.WriteStringValue(requestObject.UseHarveyLegalAIAction);
+            }
+
             if (requestObject.IsSetUseHubspotAction())
             {
                 context.Writer.WritePropertyName("UseHubspotAction");
@@ -3177,6 +3615,18 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseIDCKnowledgeBase);
             }
 
+            if (requestObject.IsSetUseInformaticaCatalogDiscoveryAction())
+            {
+                context.Writer.WritePropertyName("UseInformaticaCatalogDiscoveryAction");
+                context.Writer.WriteStringValue(requestObject.UseInformaticaCatalogDiscoveryAction);
+            }
+
+            if (requestObject.IsSetUseInformaticaDataExplorerAction())
+            {
+                context.Writer.WritePropertyName("UseInformaticaDataExplorerAction");
+                context.Writer.WriteStringValue(requestObject.UseInformaticaDataExplorerAction);
+            }
+
             if (requestObject.IsSetUseIntercomAction())
             {
                 context.Writer.WritePropertyName("UseIntercomAction");
@@ -3189,10 +3639,22 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseJiraAction);
             }
 
+            if (requestObject.IsSetUseLegoraAction())
+            {
+                context.Writer.WritePropertyName("UseLegoraAction");
+                context.Writer.WriteStringValue(requestObject.UseLegoraAction);
+            }
+
             if (requestObject.IsSetUseLinearAction())
             {
                 context.Writer.WritePropertyName("UseLinearAction");
                 context.Writer.WriteStringValue(requestObject.UseLinearAction);
+            }
+
+            if (requestObject.IsSetUseLocalMCPAction())
+            {
+                context.Writer.WritePropertyName("UseLocalMCPAction");
+                context.Writer.WriteStringValue(requestObject.UseLocalMCPAction);
             }
 
             if (requestObject.IsSetUseMCPAction())
@@ -3213,6 +3675,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseMSTeamsAction);
             }
 
+            if (requestObject.IsSetUseMetaAdsAction())
+            {
+                context.Writer.WritePropertyName("UseMetaAdsAction");
+                context.Writer.WriteStringValue(requestObject.UseMetaAdsAction);
+            }
+
             if (requestObject.IsSetUseMondayAction())
             {
                 context.Writer.WritePropertyName("UseMondayAction");
@@ -3223,6 +3691,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("UseMoodysAction");
                 context.Writer.WriteStringValue(requestObject.UseMoodysAction);
+            }
+
+            if (requestObject.IsSetUseNetDocumentsAction())
+            {
+                context.Writer.WritePropertyName("UseNetDocumentsAction");
+                context.Writer.WriteStringValue(requestObject.UseNetDocumentsAction);
             }
 
             if (requestObject.IsSetUseNewRelicAction())
@@ -3381,6 +3855,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseSlackAction);
             }
 
+            if (requestObject.IsSetUseSmartApprovals())
+            {
+                context.Writer.WritePropertyName("UseSmartApprovals");
+                context.Writer.WriteStringValue(requestObject.UseSmartApprovals);
+            }
+
             if (requestObject.IsSetUseSmartsheetAction())
             {
                 context.Writer.WritePropertyName("UseSmartsheetAction");
@@ -3393,16 +3873,34 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.UseSnowFlakeAction);
             }
 
+            if (requestObject.IsSetUseTableauAction())
+            {
+                context.Writer.WritePropertyName("UseTableauAction");
+                context.Writer.WriteStringValue(requestObject.UseTableauAction);
+            }
+
             if (requestObject.IsSetUseTextractAction())
             {
                 context.Writer.WritePropertyName("UseTextractAction");
                 context.Writer.WriteStringValue(requestObject.UseTextractAction);
             }
 
+            if (requestObject.IsSetUseVeriskAction())
+            {
+                context.Writer.WritePropertyName("UseVeriskAction");
+                context.Writer.WriteStringValue(requestObject.UseVeriskAction);
+            }
+
             if (requestObject.IsSetUseVisierAgentAction())
             {
                 context.Writer.WritePropertyName("UseVisierAgentAction");
                 context.Writer.WriteStringValue(requestObject.UseVisierAgentAction);
+            }
+
+            if (requestObject.IsSetUseVoiceMode())
+            {
+                context.Writer.WritePropertyName("UseVoiceMode");
+                context.Writer.WriteStringValue(requestObject.UseVoiceMode);
             }
 
             if (requestObject.IsSetUseWebCrawlerKnowledgeBase())
@@ -3445,6 +3943,12 @@ namespace Amazon.QuickSight.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("UseZoomInfoAction");
                 context.Writer.WriteStringValue(requestObject.UseZoomInfoAction);
+            }
+
+            if (requestObject.IsSetVeriskAction())
+            {
+                context.Writer.WritePropertyName("VeriskAction");
+                context.Writer.WriteStringValue(requestObject.VeriskAction);
             }
 
             if (requestObject.IsSetViewAccountSPICECapacity())

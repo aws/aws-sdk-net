@@ -62,6 +62,11 @@ namespace Amazon.DLM.Model.Internal.MarshallTransformations
                 request.Parameters.Add("defaultPolicyType", StringUtils.FromString(publicRequest.DefaultPolicyType));
             }
 
+            if (publicRequest.IsSetPolicyClass())
+            {
+                request.Parameters.Add("policyClass", StringUtils.FromString(publicRequest.PolicyClass));
+            }
+
             if (publicRequest.IsSetPolicyIds())
             {
                 request.ParameterCollection.Add("policyIds", publicRequest.PolicyIds);

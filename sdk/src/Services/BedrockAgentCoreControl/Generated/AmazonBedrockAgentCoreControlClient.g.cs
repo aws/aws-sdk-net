@@ -2756,6 +2756,9 @@ namespace Amazon.BedrockAgentCoreControl
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.InternalServerException">
         /// This exception is thrown if there was an unexpected error during processing of request
         /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ResourceNotFoundException">
+        /// This exception is thrown when a resource referenced by the operation does not exist
+        /// </exception>
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ServiceQuotaExceededException">
         /// This exception is thrown when a request is made beyond the service quota
         /// </exception>
@@ -2807,6 +2810,9 @@ namespace Amazon.BedrockAgentCoreControl
         /// </exception>
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.InternalServerException">
         /// This exception is thrown if there was an unexpected error during processing of request
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ResourceNotFoundException">
+        /// This exception is thrown when a resource referenced by the operation does not exist
         /// </exception>
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ServiceQuotaExceededException">
         /// This exception is thrown when a request is made beyond the service quota
@@ -14520,6 +14526,9 @@ namespace Amazon.BedrockAgentCoreControl
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ResourceNotFoundException">
         /// This exception is thrown when a resource referenced by the operation does not exist
         /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ServiceQuotaExceededException">
+        /// This exception is thrown when a request is made beyond the service quota
+        /// </exception>
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ThrottlingException">
         /// This exception is thrown when the number of requests exceeds the limit
         /// </exception>
@@ -14568,6 +14577,9 @@ namespace Amazon.BedrockAgentCoreControl
         /// </exception>
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ResourceNotFoundException">
         /// This exception is thrown when a resource referenced by the operation does not exist
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ServiceQuotaExceededException">
+        /// This exception is thrown when a request is made beyond the service quota
         /// </exception>
         /// <exception cref="Amazon.BedrockAgentCoreControl.Model.ThrottlingException">
         /// This exception is thrown when the number of requests exceeds the limit

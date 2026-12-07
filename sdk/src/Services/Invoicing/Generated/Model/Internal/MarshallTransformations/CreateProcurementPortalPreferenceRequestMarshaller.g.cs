@@ -105,6 +105,11 @@ namespace Amazon.Invoicing.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+            if (publicRequest.IsSetEinvoiceDeliveryEmail())
+            {
+                context.Writer.WritePropertyName("EinvoiceDeliveryEmail");
+                context.Writer.WriteStringValue(publicRequest.EinvoiceDeliveryEmail);
+            }
             if (publicRequest.IsSetEinvoiceDeliveryEnabled())
             {
                 context.Writer.WritePropertyName("EinvoiceDeliveryEnabled");

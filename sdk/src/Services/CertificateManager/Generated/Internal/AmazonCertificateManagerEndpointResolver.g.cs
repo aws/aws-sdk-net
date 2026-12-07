@@ -126,6 +126,16 @@ namespace Amazon.CertificateManager.Internal
                 result.ServiceType = "ACM";
                 return result;
             }
+            if (requestContext.RequestName == "DeleteMemberCertificateRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
+            if (requestContext.RequestName == "DeleteMemberCertificateAuthorityRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
             if (requestContext.RequestName == "DescribeAcmeAccountRequest")
             {
                 result.ServiceType = "ACM-ACME";
@@ -171,6 +181,16 @@ namespace Amazon.CertificateManager.Internal
                 result.ServiceType = "ACM";
                 return result;
             }
+            if (requestContext.RequestName == "GetInventoryConfigurationRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
+            if (requestContext.RequestName == "GetInventoryInsightsRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
             if (requestContext.RequestName == "ImportCertificateRequest")
             {
                 result.ServiceType = "ACM";
@@ -206,6 +226,21 @@ namespace Amazon.CertificateManager.Internal
                 result.ServiceType = "ACM";
                 return result;
             }
+            if (requestContext.RequestName == "ListInventoryFindingsRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
+            if (requestContext.RequestName == "ListInventoryRelatedResourcesRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
+            if (requestContext.RequestName == "ListInventoryUsagesRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
             if (requestContext.RequestName == "ListTagsForCertificateRequest")
             {
                 result.ServiceType = "ACM";
@@ -221,6 +256,11 @@ namespace Amazon.CertificateManager.Internal
                 result.ServiceType = "ACM";
                 return result;
             }
+            if (requestContext.RequestName == "PutInventoryConfigurationRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
             if (requestContext.RequestName == "RemoveTagsFromCertificateRequest")
             {
                 result.ServiceType = "ACM";
@@ -231,6 +271,11 @@ namespace Amazon.CertificateManager.Internal
                 result.ServiceType = "ACM";
                 return result;
             }
+            if (requestContext.RequestName == "RenewMemberCertificateRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
             if (requestContext.RequestName == "RequestCertificateRequest")
             {
                 result.ServiceType = "ACM";
@@ -239,6 +284,11 @@ namespace Amazon.CertificateManager.Internal
             if (requestContext.RequestName == "ResendValidationEmailRequest")
             {
                 result.ServiceType = "ACM";
+                return result;
+            }
+            if (requestContext.RequestName == "RestoreMemberCertificateAuthorityRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
                 return result;
             }
             if (requestContext.RequestName == "RevokeAcmeAccountRequest")
@@ -256,9 +306,24 @@ namespace Amazon.CertificateManager.Internal
                 result.ServiceType = "ACM";
                 return result;
             }
+            if (requestContext.RequestName == "RevokeMemberCertificateRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
+            if (requestContext.RequestName == "RevokeMemberIssuedCertificateRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
             if (requestContext.RequestName == "SearchCertificatesRequest")
             {
                 result.ServiceType = "ACM";
+                return result;
+            }
+            if (requestContext.RequestName == "SearchInventoryRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
                 return result;
             }
             if (requestContext.RequestName == "TagResourceRequest")
@@ -284,6 +349,16 @@ namespace Amazon.CertificateManager.Internal
             if (requestContext.RequestName == "UpdateCertificateOptionsRequest")
             {
                 result.ServiceType = "ACM";
+                return result;
+            }
+            if (requestContext.RequestName == "UpdateMemberCertificateAuthorityRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
+                return result;
+            }
+            if (requestContext.RequestName == "UpdateMemberCertificateOptionsRequest")
+            {
+                result.ServiceType = "ACM-INVENTORY";
                 return result;
             }
 

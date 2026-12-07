@@ -36,6 +36,21 @@ namespace Amazon.ECRPublic.Model
     public partial class PutRegistryCatalogDataRequest : AmazonECRPublicRequest
     {
         /// <summary>
+        /// Gets and sets the property Description. 
+        /// <para>
+        /// A description of the public registry. This description is shown in the Amazon ECR
+        /// Public Gallery.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 1024)]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Description property is set.
+        /// </summary>
+        internal bool IsSetDescription() => this.Description != null;
+
+        /// <summary>
         /// Gets and sets the property DisplayName. 
         /// <para>
         /// The display name for a public registry. The display name is shown as the repository
@@ -55,5 +70,20 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the DisplayName property is set.
         /// </summary>
         internal bool IsSetDisplayName() => this.DisplayName != null;
+
+        /// <summary>
+        /// Gets and sets the property LogoImageBlob. 
+        /// <para>
+        /// The base64-encoded logo image for the public registry. This logo is shown in the Amazon
+        /// ECR Public Gallery.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 512000)]
+        public MemoryStream LogoImageBlob { get; set; }
+
+        /// <summary>
+        /// Checks to see if the LogoImageBlob property is set.
+        /// </summary>
+        internal bool IsSetLogoImageBlob() => this.LogoImageBlob != null;
     }
 }

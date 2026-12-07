@@ -8310,6 +8310,21 @@
     <max>128</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Connect.Model.ScenarioKnownInput.InputName</property>
+    <min>1</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.ScenarioKnownInput.InputValue</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.ScenarioStopConditions.MaxTurns</property>
+    <min>1</min>
+    <max>50</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Connect.Model.SearchableContactAttributesCriteria.Key</property>
     <min>1</min>
     <max>100</max>
@@ -8417,6 +8432,46 @@
     <property>Amazon.Connect.Model.SuccessfulRequest.RequestIdentifier</property>
     <min>0</min>
     <max>80</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerPersona.DomainKnowledge</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerPersona.Language</property>
+    <min>0</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerPersona.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerPersona.Voice</property>
+    <min>0</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerScenario.ExpectedOutcome</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerScenario.Goal</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerScenario.InitialQuery</property>
+    <min>0</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.SyntheticCustomerScenario.Name</property>
+    <min>1</min>
+    <max>256</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.TagSearchCondition.TagKey</property>
@@ -8881,6 +8936,31 @@
   <property-value-rule>
     <property>Amazon.Connect.Model.VoiceCallEntryPointParameters.SourcePhoneNumber</property>
     <pattern>^\\+[1-9]\\d{1,14}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.VoicemailAnalysisReference.Name</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.VoicemailAnalysisReference.Value</property>
+    <min>0</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.VoicemailInfo.NumberOfVoicemails</property>
+    <min>1</min>
+    <max>3</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.VoicemailRecordingReference.Name</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Connect.Model.VoicemailRecordingReference.Value</property>
+    <min>0</min>
+    <max>4096</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Connect.Model.WebNotificationContent.ViewArn</property>

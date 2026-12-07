@@ -81,11 +81,43 @@ namespace Amazon.CertificateManager.Model
         }
 
         /// <summary>
+        /// Paginator for ListInventoryFindings operation
+        /// </summary>
+        public IListInventoryFindingsPaginator ListInventoryFindings(ListInventoryFindingsRequest request)
+        {
+            return new ListInventoryFindingsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListInventoryRelatedResources operation
+        /// </summary>
+        public IListInventoryRelatedResourcesPaginator ListInventoryRelatedResources(ListInventoryRelatedResourcesRequest request)
+        {
+            return new ListInventoryRelatedResourcesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListInventoryUsages operation
+        /// </summary>
+        public IListInventoryUsagesPaginator ListInventoryUsages(ListInventoryUsagesRequest request)
+        {
+            return new ListInventoryUsagesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for SearchCertificates operation
         /// </summary>
         public ISearchCertificatesPaginator SearchCertificates(SearchCertificatesRequest request)
         {
             return new SearchCertificatesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for SearchInventory operation
+        /// </summary>
+        public ISearchInventoryPaginator SearchInventory(SearchInventoryRequest request)
+        {
+            return new SearchInventoryPaginator(this.client, request);
         }
     }
 }

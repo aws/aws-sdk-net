@@ -10,8 +10,11 @@
         { "target": "com.example#GetThingStream" },
         { "target": "com.example#PutPayload" },
         { "target": "com.example#GetPayload" },
+        { "target": "com.example#GetLocation" },
+        { "target": "com.example#GetWebsite" },
         { "target": "com.example#PutChecksummedThing" },
         { "target": "com.example#GetChecksummedThing" },
+        { "target": "com.example#PutChecksummedBlob" },
         { "target": "com.example#AccountOp" },
         { "target": "com.example#RegionOp" },
         { "target": "com.example#GetItem" },
@@ -40,6 +43,8 @@
         "id":      { "target": "smithy.api#String", "traits": { "smithy.api#httpLabel": {}, "smithy.api#required": {} } },
         "filter":  { "target": "smithy.api#String", "traits": { "smithy.api#httpQuery": "filter" } },
         "trace":   { "target": "smithy.api#String", "traits": { "smithy.api#httpHeader": "x-trace" } },
+        "meta":    { "target": "com.example#LabelMap", "traits": { "smithy.api#httpPrefixHeaders": "x-meta-" } },
+        "extra":   { "target": "com.example#LabelMap", "traits": { "smithy.api#httpQueryParams": {} } },
         "region":  { "target": "smithy.api#String", "traits": { "smithy.api#xmlAttribute": {} } },
         "name":    { "target": "smithy.api#String", "traits": { "smithy.api#xmlName": "ThingName" } },
         "count":   { "target": "smithy.api#Integer" },
@@ -90,7 +95,8 @@
     "com.example#GetThingResponse": {
       "type": "structure",
       "members": {
-        "arn": { "target": "smithy.api#String" }
+        "arn": { "target": "smithy.api#String" },
+        "meta": { "target": "com.example#LabelMap", "traits": { "smithy.api#httpPrefixHeaders": "x-meta-" } }
       }
     },
 
@@ -137,6 +143,39 @@
         "note": { "target": "smithy.api#String" }
       }
     },
+    "com.example#GetLocation": {
+      "type": "operation",
+      "input": { "target": "smithy.api#Unit" },
+      "output": { "target": "com.example#GetLocationResponse" },
+      "traits": {
+        "aws.customizations#s3UnwrappedXmlOutput": {},
+        "smithy.api#http": { "uri": "/location", "method": "GET" }
+      }
+    },
+    "com.example#GetLocationResponse": {
+      "type": "structure",
+      "members": {
+        "location": { "target": "smithy.api#String" }
+      }
+    },
+    "com.example#GetWebsite": {
+      "type": "operation",
+      "input": { "target": "smithy.api#Unit" },
+      "output": { "target": "com.example#GetWebsiteResponse" },
+      "traits": { "smithy.api#http": { "uri": "/website", "method": "GET" } }
+    },
+    "com.example#GetWebsiteResponse": {
+      "type": "structure",
+      "members": {
+        "ErrorDocument": { "target": "com.example#ErrorDocument" }
+      }
+    },
+    "com.example#ErrorDocument": {
+      "type": "structure",
+      "members": {
+        "Key": { "target": "smithy.api#String" }
+      }
+    },
 
     "com.example#PutChecksummedThing": {
       "type": "operation",
@@ -153,21 +192,43 @@
       "output": { "target": "smithy.api#Unit" },
       "traits": {
         "smithy.api#http": { "uri": "/checksummed/{id}", "method": "GET" },
-        "aws.protocols#httpChecksum": { "requestChecksumRequired": true }
+        "aws.protocols#httpChecksum": { "requestChecksumRequired": true, "requestValidationModeMember": "checksumMode", "responseAlgorithms": ["CRC32"] }
+      }
+    },
+    "com.example#PutChecksummedBlob": {
+      "type": "operation",
+      "input": { "target": "com.example#PutChecksummedBlobRequest" },
+      "output": { "target": "smithy.api#Unit" },
+      "traits": {
+        "smithy.api#http": { "uri": "/checksummed-blob", "method": "PUT" },
+        "aws.protocols#httpChecksum": { "requestChecksumRequired": true, "requestAlgorithmMember": "checksumAlgorithm" }
+      }
+    },
+    "com.example#PutChecksummedBlobRequest": {
+      "type": "structure",
+      "members": {
+        "checksumAlgorithm": { "target": "com.example#ChecksumAlgorithm", "traits": { "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm" } },
+        "body": { "target": "com.example#StreamingBlob", "traits": { "smithy.api#httpPayload": {} } }
       }
     },
     "com.example#GetChecksummedThingRequest": {
       "type": "structure",
       "members": {
-        "id": { "target": "smithy.api#String", "traits": { "smithy.api#httpLabel": {}, "smithy.api#required": {} } }
+        "id": { "target": "smithy.api#String", "traits": { "smithy.api#httpLabel": {}, "smithy.api#required": {} } },
+        "checksumMode": { "target": "smithy.api#String", "traits": { "smithy.api#httpHeader": "x-amz-checksum-mode" } }
       }
     },
     "com.example#PutChecksummedThingRequest": {
       "type": "structure",
       "members": {
         "checksumAlgorithm": { "target": "com.example#ChecksumAlgorithm", "traits": { "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm" } },
+        "algorithms": { "target": "com.example#ChecksumAlgorithmList", "traits": { "smithy.api#httpHeader": "x-algorithms" } },
         "details": { "target": "com.example#NestedThing", "traits": { "smithy.api#httpPayload": {} } }
       }
+    },
+    "com.example#ChecksumAlgorithmList": {
+      "type": "list",
+      "member": { "target": "com.example#ChecksumAlgorithm" }
     },
     "com.example#ChecksumAlgorithm": {
       "type": "enum",

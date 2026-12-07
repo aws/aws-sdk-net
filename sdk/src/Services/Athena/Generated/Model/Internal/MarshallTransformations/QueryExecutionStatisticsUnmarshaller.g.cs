@@ -67,6 +67,13 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("DpuConsumedInMillis", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableLongUnmarshaller.Instance;
+                    unmarshalledObject.DpuConsumedInMillis = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("DpuCount", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDoubleUnmarshaller.Instance;

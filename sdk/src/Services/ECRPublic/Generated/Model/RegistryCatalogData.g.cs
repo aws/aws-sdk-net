@@ -35,6 +35,20 @@ namespace Amazon.ECRPublic.Model
     public partial class RegistryCatalogData
     {
         /// <summary>
+        /// Gets and sets the property Description. 
+        /// <para>
+        /// The description of the public registry.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 1024)]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Description property is set.
+        /// </summary>
+        internal bool IsSetDescription() => this.Description != null;
+
+        /// <summary>
         /// Gets and sets the property DisplayName. 
         /// <para>
         /// The display name for a public registry. This appears on the Amazon ECR Public Gallery.
@@ -52,5 +66,19 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the DisplayName property is set.
         /// </summary>
         internal bool IsSetDisplayName() => this.DisplayName != null;
+
+        /// <summary>
+        /// Gets and sets the property LogoUrl. 
+        /// <para>
+        /// The URL of the logo for the public registry.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 2048)]
+        public string LogoUrl { get; set; }
+
+        /// <summary>
+        /// Checks to see if the LogoUrl property is set.
+        /// </summary>
+        internal bool IsSetLogoUrl() => this.LogoUrl != null;
     }
 }

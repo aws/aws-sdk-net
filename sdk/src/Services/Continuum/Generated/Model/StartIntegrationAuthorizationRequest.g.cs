@@ -31,19 +31,16 @@ namespace Amazon.Continuum.Model
 {
     /// <summary>
     /// Container for the parameters to the StartIntegrationAuthorization operation. Starts
-    /// an OAuth authorization for a new integration and returns the values the caller sends
-    /// to the provider's authorization endpoint. The authorization belongs to the calling
-    /// AWS account, can be redeemed once by CreateIntegration from that same account, and
-    /// expires after ten minutes.
+    /// an OAuth authorization for a new Continuum integration. Returns a server-stored OAuth
+    /// `state` nonce and the PKCE code challenge for the matching code verifier HoFES retains.
+    /// The caller sends the state and code challenge to the provider's authorize endpoint;
+    /// CreateIntegration redeems the authorization code with the matching state.
     /// </summary>
     public partial class StartIntegrationAuthorizationRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property Name. The name the integration will be created with. When
-        /// specified, the request fails with ConflictException if an integration with this name
-        /// already exists in the account, before the caller leaves for the provider. The name
-        /// is only checked: it is not reserved, stored, or authorized. CreateIntegration requires
-        /// its own name, checks it again, and may use a different one.
+        /// Gets and sets the property Name. Optional name the resulting integration will be created
+        /// with. When set, the service pre-reserves the name against the forwarded customer account.
         /// </summary>
         [AWSProperty(Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -54,8 +51,7 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property ProviderType. The provider to authorize. Only GITHUB is
-        /// supported.
+        /// Gets and sets the property ProviderType. Provider to authorize.
         /// </summary>
         [AWSProperty(Required = true)]
         public IntegrationAuthorizationProviderType ProviderType { get; set; }

@@ -409,22 +409,27 @@ namespace Amazon.SecurityToken
         /// The web identity token that was passed is expired or is not valid. Get a new identity
         /// token from the identity provider and then retry the request.
         /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidContextAssertionException">
+        /// The request was rejected because the context assertion that was provided is invalid.
+        /// This can happen if the context assertion supplied in the <c>ProvidedContexts</c> parameter
+        /// is malformed, has expired, or does not match a trusted context provider.
+        /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.MalformedPolicyDocumentException">
         /// The request was rejected because the policy document was malformed. The error message
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -594,22 +599,27 @@ namespace Amazon.SecurityToken
         /// The web identity token that was passed is expired or is not valid. Get a new identity
         /// token from the identity provider and then retry the request.
         /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidContextAssertionException">
+        /// The request was rejected because the context assertion that was provided is invalid.
+        /// This can happen if the context assertion supplied in the <c>ProvidedContexts</c> parameter
+        /// is malformed, has expired, or does not match a trusted context provider.
+        /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.MalformedPolicyDocumentException">
         /// The request was rejected because the policy document was malformed. The error message
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -740,15 +750,7 @@ namespace Amazon.SecurityToken
         /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length">IAM
         /// and STS Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// An Amazon Web Services conversion compresses the passed inline session policy, managed
-        /// policy ARNs, and session tags into a packed binary format that has a separate limit.
-        /// Your request can fail for this limit even if your plaintext meets the other requirements.
-        /// The <c>PackedPolicySize</c> response element indicates by percentage how close the
-        /// policies and tags for your request are to the upper size limit.
-        /// </para>
-        ///  </note> 
+        ///  
         /// <para>
         /// You can pass a session tag with the same key as a tag that is attached to the role.
         /// When you do, session tags override the role's tags with the same key.
@@ -830,17 +832,17 @@ namespace Amazon.SecurityToken
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -980,15 +982,7 @@ namespace Amazon.SecurityToken
         /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length">IAM
         /// and STS Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// An Amazon Web Services conversion compresses the passed inline session policy, managed
-        /// policy ARNs, and session tags into a packed binary format that has a separate limit.
-        /// Your request can fail for this limit even if your plaintext meets the other requirements.
-        /// The <c>PackedPolicySize</c> response element indicates by percentage how close the
-        /// policies and tags for your request are to the upper size limit.
-        /// </para>
-        ///  </note> 
+        ///  
         /// <para>
         /// You can pass a session tag with the same key as a tag that is attached to the role.
         /// When you do, session tags override the role's tags with the same key.
@@ -1073,17 +1067,17 @@ namespace Amazon.SecurityToken
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -1205,15 +1199,7 @@ namespace Amazon.SecurityToken
         /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length">IAM
         /// and STS Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// An Amazon Web Services conversion compresses the passed inline session policy, managed
-        /// policy ARNs, and session tags into a packed binary format that has a separate limit.
-        /// Your request can fail for this limit even if your plaintext meets the other requirements.
-        /// The <c>PackedPolicySize</c> response element indicates by percentage how close the
-        /// policies and tags for your request are to the upper size limit.
-        /// </para>
-        ///  </note> 
+        ///  
         /// <para>
         /// You can pass a session tag with the same key as a tag that is attached to the role.
         /// When you do, the session tag overrides the role tag with the same key.
@@ -1305,17 +1291,17 @@ namespace Amazon.SecurityToken
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -1446,15 +1432,7 @@ namespace Amazon.SecurityToken
         /// see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length">IAM
         /// and STS Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
-        ///  <note> 
-        /// <para>
-        /// An Amazon Web Services conversion compresses the passed inline session policy, managed
-        /// policy ARNs, and session tags into a packed binary format that has a separate limit.
-        /// Your request can fail for this limit even if your plaintext meets the other requirements.
-        /// The <c>PackedPolicySize</c> response element indicates by percentage how close the
-        /// policies and tags for your request are to the upper size limit.
-        /// </para>
-        ///  </note> 
+        ///  
         /// <para>
         /// You can pass a session tag with the same key as a tag that is attached to the role.
         /// When you do, the session tag overrides the role tag with the same key.
@@ -1549,17 +1527,17 @@ namespace Amazon.SecurityToken
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -2027,6 +2005,216 @@ namespace Amazon.SecurityToken
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload
+        /// identity of the calling session. Your workload can use the certificate to prove its
+        /// identity to peers, for example in mutual TLS (mTLS). The X.509 signer of the workload
+        /// identity provider that issued the workload identity of the session signs the certificate
+        /// in the Amazon Web Services Region that you send the request to.
+        /// 
+        ///  
+        /// <para>
+        /// You can call <c>GetCertificate</c> only with temporary credentials for a role session
+        /// that has a workload identity, and the workload identity provider must use the SPIFFE
+        /// naming scheme. You can't call it with long-term IAM user credentials or with federated
+        /// user credentials from <a>GetFederationToken</a>. Amazon Web Services STS denies the
+        /// request if the calling session doesn't have a workload identity. Amazon Web Services
+        /// STS also denies the request if the workload identity template or provider of the session
+        /// no longer exists.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services STS takes the identity in the certificate from the calling session,
+        /// not from the request. Amazon Web Services STS uses only the public key from the certificate
+        /// signing request (CSR) that you provide. The certificate chain in the response can
+        /// include the root certificate authority (CA) certificate, so don't use it as a source
+        /// of trust anchors. To verify certificates that Amazon Web Services STS issues, get
+        /// trust anchors only from <a>GetTrustBundles</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To call <c>GetCertificate</c>, you must have permission for the <c>sts:GetCertificate</c>
+        /// action. Because Amazon Web Services STS issues the certificate on your behalf, you
+        /// must also have permission for the <c>acm-pca:IssueCertificate</c> and <c>acm-pca:GetCertificate</c>
+        /// actions on the certificate authority (CA) that the signer of the workload identity
+        /// provider uses.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services STS returns some errors from Amazon Web Services Private CA to
+        /// you. If Amazon Web Services Private CA denies the request, the request fails with
+        /// an access denied error. Check your permissions on the CA. If the account that owns
+        /// the CA has exceeded its Amazon Web Services Private CA quota for issuing certificates,
+        /// the request fails with a throttling error. Check the quotas for Amazon Web Services
+        /// Private CA in that account.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>GetCertificate</c> API is not available on the STS global endpoint. Send requests
+        /// to an STS endpoint in an Amazon Web Services Region.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCertificate service method.</param>
+        /// <returns>The response from the GetCertificate service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.MalformedCertificateSigningRequestException">
+        /// The certificate signing request (CSR) isn't valid. The CSR is blank, isn't a valid
+        /// PEM-encoded PKCS #10 request, has a signature that doesn't verify, or uses a key type
+        /// or key size that the signer doesn't support. Correct the CSR and then retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.RegionalSignerUnavailableException">
+        /// The workload identity provider has a signer of the requested type, but no signer in
+        /// the Amazon Web Services Region that you sent the request to can sign it right now.
+        /// This can happen for the following reasons:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// The signer isn't active yet. A newly added signer doesn't start signing until its
+        /// scheduled start time. Retry the request after that time.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The certificate authority (CA) that the signer uses for <c>GetCertificate</c> can't
+        /// issue certificates in this Region, for example because you disabled the CA, it expired,
+        /// or it doesn't exist in this Region. Make sure that the signing CA is active and properly
+        /// configured, or ask your administrator to check its status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The account that owns the workload identity provider for <c>GetCertificate</c> isn't
+        /// active. For example, the account is suspended or closed.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.SignerNotConfiguredException">
+        /// The workload identity provider for the calling session doesn't have a signer for the
+        /// type of credential that you requested. To call <c>GetCertificate</c>, the provider
+        /// must have an X.509 signer. To call <c>GetWebIdentityToken</c> with a <c>TokenType</c>
+        /// of <c>JWT_SVID</c>, the provider must have a JWT signer. Add a signer of that type
+        /// to the provider, or ask your administrator to add one, and then retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificate">REST API Reference for GetCertificate Operation</seealso>
+        public virtual GetCertificateResponse GetCertificate(GetCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<GetCertificateResponse>(request, options);
+        }
+#else
+        internal virtual GetCertificateResponse GetCertificate(GetCertificateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCertificateResponseUnmarshaller.Instance;
+
+            return Invoke<GetCertificateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload
+        /// identity of the calling session. Your workload can use the certificate to prove its
+        /// identity to peers, for example in mutual TLS (mTLS). The X.509 signer of the workload
+        /// identity provider that issued the workload identity of the session signs the certificate
+        /// in the Amazon Web Services Region that you send the request to.
+        /// 
+        ///  
+        /// <para>
+        /// You can call <c>GetCertificate</c> only with temporary credentials for a role session
+        /// that has a workload identity, and the workload identity provider must use the SPIFFE
+        /// naming scheme. You can't call it with long-term IAM user credentials or with federated
+        /// user credentials from <a>GetFederationToken</a>. Amazon Web Services STS denies the
+        /// request if the calling session doesn't have a workload identity. Amazon Web Services
+        /// STS also denies the request if the workload identity template or provider of the session
+        /// no longer exists.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services STS takes the identity in the certificate from the calling session,
+        /// not from the request. Amazon Web Services STS uses only the public key from the certificate
+        /// signing request (CSR) that you provide. The certificate chain in the response can
+        /// include the root certificate authority (CA) certificate, so don't use it as a source
+        /// of trust anchors. To verify certificates that Amazon Web Services STS issues, get
+        /// trust anchors only from <a>GetTrustBundles</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To call <c>GetCertificate</c>, you must have permission for the <c>sts:GetCertificate</c>
+        /// action. Because Amazon Web Services STS issues the certificate on your behalf, you
+        /// must also have permission for the <c>acm-pca:IssueCertificate</c> and <c>acm-pca:GetCertificate</c>
+        /// actions on the certificate authority (CA) that the signer of the workload identity
+        /// provider uses.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services STS returns some errors from Amazon Web Services Private CA to
+        /// you. If Amazon Web Services Private CA denies the request, the request fails with
+        /// an access denied error. Check your permissions on the CA. If the account that owns
+        /// the CA has exceeded its Amazon Web Services Private CA quota for issuing certificates,
+        /// the request fails with a throttling error. Check the quotas for Amazon Web Services
+        /// Private CA in that account.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>GetCertificate</c> API is not available on the STS global endpoint. Send requests
+        /// to an STS endpoint in an Amazon Web Services Region.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetCertificate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetCertificate service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.MalformedCertificateSigningRequestException">
+        /// The certificate signing request (CSR) isn't valid. The CSR is blank, isn't a valid
+        /// PEM-encoded PKCS #10 request, has a signature that doesn't verify, or uses a key type
+        /// or key size that the signer doesn't support. Correct the CSR and then retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.RegionalSignerUnavailableException">
+        /// The workload identity provider has a signer of the requested type, but no signer in
+        /// the Amazon Web Services Region that you sent the request to can sign it right now.
+        /// This can happen for the following reasons:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// The signer isn't active yet. A newly added signer doesn't start signing until its
+        /// scheduled start time. Retry the request after that time.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The certificate authority (CA) that the signer uses for <c>GetCertificate</c> can't
+        /// issue certificates in this Region, for example because you disabled the CA, it expired,
+        /// or it doesn't exist in this Region. Make sure that the signing CA is active and properly
+        /// configured, or ask your administrator to check its status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The account that owns the workload identity provider for <c>GetCertificate</c> isn't
+        /// active. For example, the account is suspended or closed.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.SignerNotConfiguredException">
+        /// The workload identity provider for the calling session doesn't have a signer for the
+        /// type of credential that you requested. To call <c>GetCertificate</c>, the provider
+        /// must have an X.509 signer. To call <c>GetWebIdentityToken</c> with a <c>TokenType</c>
+        /// of <c>JWT_SVID</c>, the provider must have a JWT signer. Add a signer of that type
+        /// to the provider, or ask your administrator to add one, and then retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificate">REST API Reference for GetCertificate Operation</seealso>
+        public virtual Task<GetCertificateResponse> GetCertificateAsync(GetCertificateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetCertificateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetCertificateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetCertificateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Exchanges a trade-in token for temporary Amazon Web Services credentials with the
         /// permissions associated with the assumed principal. This operation allows you to obtain
         /// credentials for a specific principal based on a trade-in token, enabling delegation
@@ -2039,17 +2227,17 @@ namespace Amazon.SecurityToken
         /// for credentials. Request a new token and retry the operation.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -2095,17 +2283,17 @@ namespace Amazon.SecurityToken
         /// for credentials. Request a new token and retry the operation.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -2186,7 +2374,8 @@ namespace Amazon.SecurityToken
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// You cannot call any STS operations except <c>GetCallerIdentity</c>.
+        /// You cannot call any STS operations except <c>GetCallerIdentity</c>, <c>GetScopedCredentials</c>,
+        /// or <c>GetDelegatedAccessToken</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2262,17 +2451,17 @@ namespace Amazon.SecurityToken
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -2362,7 +2551,8 @@ namespace Amazon.SecurityToken
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// You cannot call any STS operations except <c>GetCallerIdentity</c>.
+        /// You cannot call any STS operations except <c>GetCallerIdentity</c>, <c>GetScopedCredentials</c>,
+        /// or <c>GetDelegatedAccessToken</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2441,17 +2631,17 @@ namespace Amazon.SecurityToken
         /// describes the specific error.
         /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
-        /// The request was rejected because the total packed size of the session policies and
-        /// session tags combined was too large. An Amazon Web Services conversion compresses
-        /// the session policy document, session policy ARNs, and session tags into a packed binary
-        /// format that has a separate limit. The error message indicates by percentage how close
-        /// the policies and tags are to the upper size limit. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
         /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// You could receive this error even though you meet other defined session policy and
-        /// session tag limits. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
         /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
         /// </para>
         /// </exception>
@@ -2469,6 +2659,168 @@ namespace Amazon.SecurityToken
             options.ResponseUnmarshaller = GetFederationTokenResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetFederationTokenResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns a set of temporary security credentials that are scoped down from the caller's
+        /// existing temporary security credentials. <c>GetScopedCredentials</c> preserves the
+        /// caller's identity while narrowing the permissions and optionally shortening the session
+        /// lifetime.
+        /// 
+        ///  
+        /// <para>
+        /// For a comparison of <c>GetScopedCredentials</c> with the other API operations that
+        /// produce temporary security credentials, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html">Requesting
+        /// Temporary Security Credentials</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html">Compare
+        /// STS credentials</a> in the IAM User Guide.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Credential requirements</b> 
+        /// </para>
+        ///  
+        /// <para>
+        /// You can only call <c>GetScopedCredentials</c> with temporary security credentials,
+        /// for example, credentials from an assumed role or a federated session. You cannot call
+        /// it with IAM user credentials or root credentials. If you want to scope down IAM user
+        /// credentials, first call <c>GetSessionToken</c> to get temporary security credentials,
+        /// and then call <c>GetScopedCredentials</c> with those credentials.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>GetScopedCredentials</c> API is not available on the STS Global endpoint.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScopedCredentials service method.</param>
+        /// <returns>The response from the GetScopedCredentials service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.InsufficientSessionLifetimeException">
+        /// The request was rejected because the requested <c>DurationSeconds</c> is greater than
+        /// the remaining lifetime of the calling session. <c>GetScopedCredentials</c> cannot
+        /// extend a session beyond its original expiration. Request a duration that is less than
+        /// or equal to the calling session's remaining lifetime, or omit <c>DurationSeconds</c>
+        /// to inherit it.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidSubjectCredentialsException">
+        /// The request was rejected because the session used to call <c>GetScopedCredentials</c>
+        /// is not a valid session. The calling session's credentials could not be validated or
+        /// resolved.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetScopedCredentials">REST API Reference for GetScopedCredentials Operation</seealso>
+        public virtual GetScopedCredentialsResponse GetScopedCredentials(GetScopedCredentialsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetScopedCredentialsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetScopedCredentialsResponseUnmarshaller.Instance;
+
+            return Invoke<GetScopedCredentialsResponse>(request, options);
+        }
+#else
+        internal virtual GetScopedCredentialsResponse GetScopedCredentials(GetScopedCredentialsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetScopedCredentialsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetScopedCredentialsResponseUnmarshaller.Instance;
+
+            return Invoke<GetScopedCredentialsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns a set of temporary security credentials that are scoped down from the caller's
+        /// existing temporary security credentials. <c>GetScopedCredentials</c> preserves the
+        /// caller's identity while narrowing the permissions and optionally shortening the session
+        /// lifetime.
+        /// 
+        ///  
+        /// <para>
+        /// For a comparison of <c>GetScopedCredentials</c> with the other API operations that
+        /// produce temporary security credentials, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html">Requesting
+        /// Temporary Security Credentials</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html">Compare
+        /// STS credentials</a> in the IAM User Guide.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>Credential requirements</b> 
+        /// </para>
+        ///  
+        /// <para>
+        /// You can only call <c>GetScopedCredentials</c> with temporary security credentials,
+        /// for example, credentials from an assumed role or a federated session. You cannot call
+        /// it with IAM user credentials or root credentials. If you want to scope down IAM user
+        /// credentials, first call <c>GetSessionToken</c> to get temporary security credentials,
+        /// and then call <c>GetScopedCredentials</c> with those credentials.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>GetScopedCredentials</c> API is not available on the STS Global endpoint.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScopedCredentials service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetScopedCredentials service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.InsufficientSessionLifetimeException">
+        /// The request was rejected because the requested <c>DurationSeconds</c> is greater than
+        /// the remaining lifetime of the calling session. <c>GetScopedCredentials</c> cannot
+        /// extend a session beyond its original expiration. Request a duration that is less than
+        /// or equal to the calling session's remaining lifetime, or omit <c>DurationSeconds</c>
+        /// to inherit it.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidSubjectCredentialsException">
+        /// The request was rejected because the session used to call <c>GetScopedCredentials</c>
+        /// is not a valid session. The calling session's credentials could not be validated or
+        /// resolved.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.MalformedPolicyDocumentException">
+        /// The request was rejected because the policy document was malformed. The error message
+        /// describes the specific error.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.PackedPolicyTooLargeException">
+        /// The request was rejected because the session token exceeded the maximum allowed size.
+        /// The error message reports the session token size and the maximum allowed size, both
+        /// in bytes. Session policies and session tags add to the session token size. For more
+        /// information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing
+        /// Session Tags in STS</a> in the <i>IAM User Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// You might receive this error even though you meet the individual session policy and
+        /// session tag limits. Monitor <c>SessionTokenUtilization</c> to track how close the
+        /// session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM
+        /// and STS Entity Character Limits</a> in the <i>IAM User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetScopedCredentials">REST API Reference for GetScopedCredentials Operation</seealso>
+        public virtual Task<GetScopedCredentialsResponse> GetScopedCredentialsAsync(GetScopedCredentialsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetScopedCredentialsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetScopedCredentialsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetScopedCredentialsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -2525,7 +2877,8 @@ namespace Amazon.SecurityToken
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c> or <c>GetCallerIdentity</c>.
+        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c>, <c>GetCallerIdentity</c>,
+        /// <c>GetScopedCredentials</c>, <c>GetWebIdentityToken</c>, or <c>GetDelegatedAccessToken</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2631,7 +2984,8 @@ namespace Amazon.SecurityToken
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c> or <c>GetCallerIdentity</c>.
+        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c>, <c>GetCallerIdentity</c>,
+        /// <c>GetScopedCredentials</c>, <c>GetWebIdentityToken</c>, or <c>GetDelegatedAccessToken</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2731,7 +3085,8 @@ namespace Amazon.SecurityToken
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c> or <c>GetCallerIdentity</c>.
+        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c>, <c>GetCallerIdentity</c>,
+        /// <c>GetScopedCredentials</c>, <c>GetWebIdentityToken</c>, or <c>GetDelegatedAccessToken</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2828,7 +3183,8 @@ namespace Amazon.SecurityToken
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c> or <c>GetCallerIdentity</c>.
+        /// You cannot call any STS API <i>except</i> <c>AssumeRole</c>, <c>GetCallerIdentity</c>,
+        /// <c>GetScopedCredentials</c>, <c>GetWebIdentityToken</c>, or <c>GetDelegatedAccessToken</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -2871,11 +3227,167 @@ namespace Amazon.SecurityToken
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services
-        /// identity. The returned JWT can be used to authenticate with external services that
-        /// support OIDC discovery. The token is signed by Amazon Web Services STS and can be
-        /// publicly verified using the verification keys published at the issuer's JWKS endpoint.
+        /// Returns the trust bundles for a workload identity provider. Relying parties use a
+        /// trust bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider.
+        /// For more information, see <a>GetCertificate</a> and <a>GetWebIdentityToken</a>.
         /// 
+        ///  
+        /// <para>
+        /// A trust bundle contains the public keys that the provider currently publishes. Amazon
+        /// Web Services STS publishes the key of a new signer before the signer starts signing.
+        /// After a signer stops signing, Amazon Web Services STS continues to publish its key
+        /// for at least as long as any certificate or token that it signed is valid. Get the
+        /// trust bundle again at the interval in its <c>spiffe_refresh_hint</c> value, and trust
+        /// every key that it contains. If the provider has no signers, the trust bundle contains
+        /// no keys.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can get the trust bundles for a provider that your account owns. For a provider
+        /// that an organization owns, you can get its trust bundles from any account in that
+        /// organization. If you specify a provider that doesn't exist or that is outside that
+        /// scope, the request fails with <c>ResourceNotFoundException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can call <c>GetTrustBundles</c> with long-term or temporary credentials. You must
+        /// have permission for the <c>sts:GetTrustBundles</c> action. The action doesn't support
+        /// resource-level permissions.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>GetTrustBundles</c> API is not available on the STS global endpoint. Send requests
+        /// to an STS endpoint in an Amazon Web Services Region.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetTrustBundles service method.</param>
+        /// <returns>The response from the GetTrustBundles service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.ResourceNotFoundException">
+        /// The specified resource doesn't exist, or you don't have access to it. Verify that
+        /// the resource identifier is correct and that you have permission to access the resource.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundles">REST API Reference for GetTrustBundles Operation</seealso>
+        public virtual GetTrustBundlesResponse GetTrustBundles(GetTrustBundlesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetTrustBundlesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetTrustBundlesResponseUnmarshaller.Instance;
+
+            return Invoke<GetTrustBundlesResponse>(request, options);
+        }
+#else
+        internal virtual GetTrustBundlesResponse GetTrustBundles(GetTrustBundlesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetTrustBundlesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetTrustBundlesResponseUnmarshaller.Instance;
+
+            return Invoke<GetTrustBundlesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the trust bundles for a workload identity provider. Relying parties use a
+        /// trust bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider.
+        /// For more information, see <a>GetCertificate</a> and <a>GetWebIdentityToken</a>.
+        /// 
+        ///  
+        /// <para>
+        /// A trust bundle contains the public keys that the provider currently publishes. Amazon
+        /// Web Services STS publishes the key of a new signer before the signer starts signing.
+        /// After a signer stops signing, Amazon Web Services STS continues to publish its key
+        /// for at least as long as any certificate or token that it signed is valid. Get the
+        /// trust bundle again at the interval in its <c>spiffe_refresh_hint</c> value, and trust
+        /// every key that it contains. If the provider has no signers, the trust bundle contains
+        /// no keys.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can get the trust bundles for a provider that your account owns. For a provider
+        /// that an organization owns, you can get its trust bundles from any account in that
+        /// organization. If you specify a provider that doesn't exist or that is outside that
+        /// scope, the request fails with <c>ResourceNotFoundException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can call <c>GetTrustBundles</c> with long-term or temporary credentials. You must
+        /// have permission for the <c>sts:GetTrustBundles</c> action. The action doesn't support
+        /// resource-level permissions.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>GetTrustBundles</c> API is not available on the STS global endpoint. Send requests
+        /// to an STS endpoint in an Amazon Web Services Region.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetTrustBundles service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetTrustBundles service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.ResourceNotFoundException">
+        /// The specified resource doesn't exist, or you don't have access to it. Verify that
+        /// the resource identifier is correct and that you have permission to access the resource.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundles">REST API Reference for GetTrustBundles Operation</seealso>
+        public virtual Task<GetTrustBundlesResponse> GetTrustBundlesAsync(GetTrustBundlesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetTrustBundlesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetTrustBundlesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetTrustBundlesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services
+        /// identity or, if you set <c>SubjectMode</c> to <c>OriginIdentity</c>, the human user
+        /// or workload on whose behalf the calling session acts. The returned JWT can be used
+        /// to authenticate with external services that support OIDC discovery. The token is signed
+        /// by Amazon Web Services STS and can be publicly verified using the verification keys
+        /// published at the issuer's JWKS endpoint.
+        /// 
+        ///  
+        /// <para>
+        /// For a token of type <c>AWSIdentity</c> (the default), the <c>sub</c> (subject) claim
+        /// contains the identity that <c>SubjectMode</c> selects. Whichever subject mode you
+        /// use, the <c>principal_id</c> claim under the <c>https://sts.amazonaws.com/</c> namespace
+        /// contains the ARN of the principal that requested the token, when that principal has
+        /// an ARN. For a role session, this is the ARN of the role.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you set <c>TokenType</c> to <c>JWT_SVID</c>, Amazon Web Services STS instead returns
+        /// a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of
+        /// the calling session. You can request a JWT-SVID only with temporary credentials for
+        /// a role session that has a workload identity, and the workload identity provider must
+        /// use the SPIFFE naming scheme. Amazon Web Services STS sets the <c>sub</c> claim to
+        /// the SPIFFE ID of the workload and the <c>iss</c> claim from the workload identity
+        /// provider, and signs the token with the JWT signer of the provider.
+        /// </para>
+        ///  
+        /// <para>
+        /// A JWT-SVID contains only the <c>sub</c>, <c>aud</c>, <c>iss</c>, <c>iat</c>, <c>exp</c>,
+        /// and <c>jti</c> claims. You must specify exactly one audience for a JWT-SVID, and you
+        /// can't specify <c>Tags</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>iss</c> claim of a JWT-SVID identifies a public issuer endpoint that publishes
+        /// OpenID Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider.
+        /// Services that verify the token (relying parties) can verify a JWT-SVID through standard
+        /// OIDC discovery from the <c>iss</c> value, in the same way as a token of type <c>AWSIdentity</c>.
+        /// They can also verify it with the trust bundle that <a>GetTrustBundles</a> returns.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>TokenType</c> is mutually exclusive with <c>SubjectMode</c> and <c>Scope</c>.
+        /// If you specify <c>TokenType</c>, with either value, you can't also specify <c>SubjectMode</c>
+        /// or <c>Scope</c>.
+        /// </para>
         ///  <note> 
         /// <para>
         /// The <c>GetWebIdentityToken</c> API is not available on the STS Global endpoint.
@@ -2894,10 +3406,41 @@ namespace Amazon.SecurityToken
         /// this feature, you must first enable it through the Amazon Web Services Management
         /// Console or API.
         /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.RegionalSignerUnavailableException">
+        /// The workload identity provider has a signer of the requested type, but no signer in
+        /// the Amazon Web Services Region that you sent the request to can sign it right now.
+        /// This can happen for the following reasons:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// The signer isn't active yet. A newly added signer doesn't start signing until its
+        /// scheduled start time. Retry the request after that time.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The certificate authority (CA) that the signer uses for <c>GetCertificate</c> can't
+        /// issue certificates in this Region, for example because you disabled the CA, it expired,
+        /// or it doesn't exist in this Region. Make sure that the signing CA is active and properly
+        /// configured, or ask your administrator to check its status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The account that owns the workload identity provider for <c>GetCertificate</c> isn't
+        /// active. For example, the account is suspended or closed.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.SessionDurationEscalationException">
         /// The requested token duration would extend the session beyond its original expiration
         /// time. You cannot use this operation to extend the lifetime of a session beyond what
         /// was granted when the session was originally created.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.SignerNotConfiguredException">
+        /// The workload identity provider for the calling session doesn't have a signer for the
+        /// type of credential that you requested. To call <c>GetCertificate</c>, the provider
+        /// must have an X.509 signer. To call <c>GetWebIdentityToken</c> with a <c>TokenType</c>
+        /// of <c>JWT_SVID</c>, the provider must have a JWT signer. Add a signer of that type
+        /// to the provider, or ask your administrator to add one, and then retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetWebIdentityToken">REST API Reference for GetWebIdentityToken Operation</seealso>
         public virtual GetWebIdentityTokenResponse GetWebIdentityToken(GetWebIdentityTokenRequest request)
@@ -2921,10 +3464,50 @@ namespace Amazon.SecurityToken
 
         /// <summary>
         /// Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services
-        /// identity. The returned JWT can be used to authenticate with external services that
-        /// support OIDC discovery. The token is signed by Amazon Web Services STS and can be
-        /// publicly verified using the verification keys published at the issuer's JWKS endpoint.
+        /// identity or, if you set <c>SubjectMode</c> to <c>OriginIdentity</c>, the human user
+        /// or workload on whose behalf the calling session acts. The returned JWT can be used
+        /// to authenticate with external services that support OIDC discovery. The token is signed
+        /// by Amazon Web Services STS and can be publicly verified using the verification keys
+        /// published at the issuer's JWKS endpoint.
         /// 
+        ///  
+        /// <para>
+        /// For a token of type <c>AWSIdentity</c> (the default), the <c>sub</c> (subject) claim
+        /// contains the identity that <c>SubjectMode</c> selects. Whichever subject mode you
+        /// use, the <c>principal_id</c> claim under the <c>https://sts.amazonaws.com/</c> namespace
+        /// contains the ARN of the principal that requested the token, when that principal has
+        /// an ARN. For a role session, this is the ARN of the role.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you set <c>TokenType</c> to <c>JWT_SVID</c>, Amazon Web Services STS instead returns
+        /// a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of
+        /// the calling session. You can request a JWT-SVID only with temporary credentials for
+        /// a role session that has a workload identity, and the workload identity provider must
+        /// use the SPIFFE naming scheme. Amazon Web Services STS sets the <c>sub</c> claim to
+        /// the SPIFFE ID of the workload and the <c>iss</c> claim from the workload identity
+        /// provider, and signs the token with the JWT signer of the provider.
+        /// </para>
+        ///  
+        /// <para>
+        /// A JWT-SVID contains only the <c>sub</c>, <c>aud</c>, <c>iss</c>, <c>iat</c>, <c>exp</c>,
+        /// and <c>jti</c> claims. You must specify exactly one audience for a JWT-SVID, and you
+        /// can't specify <c>Tags</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>iss</c> claim of a JWT-SVID identifies a public issuer endpoint that publishes
+        /// OpenID Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider.
+        /// Services that verify the token (relying parties) can verify a JWT-SVID through standard
+        /// OIDC discovery from the <c>iss</c> value, in the same way as a token of type <c>AWSIdentity</c>.
+        /// They can also verify it with the trust bundle that <a>GetTrustBundles</a> returns.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>TokenType</c> is mutually exclusive with <c>SubjectMode</c> and <c>Scope</c>.
+        /// If you specify <c>TokenType</c>, with either value, you can't also specify <c>SubjectMode</c>
+        /// or <c>Scope</c>.
+        /// </para>
         ///  <note> 
         /// <para>
         /// The <c>GetWebIdentityToken</c> API is not available on the STS Global endpoint.
@@ -2946,10 +3529,41 @@ namespace Amazon.SecurityToken
         /// this feature, you must first enable it through the Amazon Web Services Management
         /// Console or API.
         /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.RegionalSignerUnavailableException">
+        /// The workload identity provider has a signer of the requested type, but no signer in
+        /// the Amazon Web Services Region that you sent the request to can sign it right now.
+        /// This can happen for the following reasons:
+        /// 
+        ///  <ul> <li> 
+        /// <para>
+        /// The signer isn't active yet. A newly added signer doesn't start signing until its
+        /// scheduled start time. Retry the request after that time.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The certificate authority (CA) that the signer uses for <c>GetCertificate</c> can't
+        /// issue certificates in this Region, for example because you disabled the CA, it expired,
+        /// or it doesn't exist in this Region. Make sure that the signing CA is active and properly
+        /// configured, or ask your administrator to check its status.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The account that owns the workload identity provider for <c>GetCertificate</c> isn't
+        /// active. For example, the account is suspended or closed.
+        /// </para>
+        ///  </li> </ul>
+        /// </exception>
         /// <exception cref="Amazon.SecurityToken.Model.SessionDurationEscalationException">
         /// The requested token duration would extend the session beyond its original expiration
         /// time. You cannot use this operation to extend the lifetime of a session beyond what
         /// was granted when the session was originally created.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.SignerNotConfiguredException">
+        /// The workload identity provider for the calling session doesn't have a signer for the
+        /// type of credential that you requested. To call <c>GetCertificate</c>, the provider
+        /// must have an X.509 signer. To call <c>GetWebIdentityToken</c> with a <c>TokenType</c>
+        /// of <c>JWT_SVID</c>, the provider must have a JWT signer. Add a signer of that type
+        /// to the provider, or ask your administrator to add one, and then retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetWebIdentityToken">REST API Reference for GetWebIdentityToken Operation</seealso>
         public virtual Task<GetWebIdentityTokenResponse> GetWebIdentityTokenAsync(GetWebIdentityTokenRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2959,6 +3573,162 @@ namespace Amazon.SecurityToken
             options.ResponseUnmarshaller = GetWebIdentityTokenResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetWebIdentityTokenResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Issues a workload identity context for a workload that an Amazon Web Services service
+        /// runs for you. The service passes the context to <a>AssumeRole</a> in <c>ProvidedContexts</c>
+        /// to get temporary security credentials for the workload. The resulting role session
+        /// has the workload identity. If the workload identity provider uses the SPIFFE naming
+        /// scheme, your workload can then call <a>GetCertificate</a>, or <a>GetWebIdentityToken</a>
+        /// with a <c>TokenType</c> of <c>JWT_SVID</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Amazon Web Services services that run workloads call this operation with their own
+        /// service credentials. You don't call it yourself. The service describes the workload
+        /// in an attestation document, and names a workload identity template in <c>WorkloadIdentityTemplateArn</c>.
+        /// Amazon Web Services STS builds the identity of the workload from the template and
+        /// the attested values.
+        /// </para>
+        ///  
+        /// <para>
+        /// The service must also name the account and the resource that it acts for, which Amazon
+        /// Web Services STS makes available as the <c>aws:SourceAccount</c> and <c>aws:SourceArn</c>
+        /// condition keys. For a template that an account owns, the source account must be that
+        /// account. For one that an organization owns, the source account must be a member of
+        /// that organization.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services STS issues the context only if the template has an attestation
+        /// policy, and that policy allows the calling service to issue it for the attested values.
+        /// The attestation policy sees each attested value as a condition key whose name begins
+        /// with <c>aws:WorkloadAttestation/aws/</c>. If the policy doesn't allow the request,
+        /// or the template doesn't exist, the request fails with <c>AccessDenied</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// A context can be redeemed only by the service that requested it, with the same source
+        /// account and source ARN, only for the role in <c>TargetRoleArn</c>, and only until
+        /// <c>Expiration</c>. The role session that <c>AssumeRole</c> returns ends no later than
+        /// <c>SessionExpiration</c>. The trust policy of the role must allow the <c>sts:AssumeRole</c>
+        /// action for the calling service.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>IssueWorkloadIdentityContext</c> API is not available on the STS global endpoint
+        /// or in every partition. Send requests to an STS endpoint in an Amazon Web Services
+        /// Region where the API is available.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the IssueWorkloadIdentityContext service method.</param>
+        /// <returns>The response from the IssueWorkloadIdentityContext service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidAttestationDocumentException">
+        /// Amazon Web Services STS can't use the attestation document in the request. The <c>reason</c>
+        /// member says why. Correct the attestation document and then retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidWorkloadIdentityConfigurationException">
+        /// Amazon Web Services STS can't issue a workload identity context because the workload
+        /// identity template or workload identity provider has a configuration that Amazon Web
+        /// Services STS can't use, or that doesn't work with the values in the request. The <c>reason</c>
+        /// member says why. Ask the administrator of the resource to correct it, and then retry
+        /// the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContext">REST API Reference for IssueWorkloadIdentityContext Operation</seealso>
+        public virtual IssueWorkloadIdentityContextResponse IssueWorkloadIdentityContext(IssueWorkloadIdentityContextRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = IssueWorkloadIdentityContextRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = IssueWorkloadIdentityContextResponseUnmarshaller.Instance;
+
+            return Invoke<IssueWorkloadIdentityContextResponse>(request, options);
+        }
+#else
+        internal virtual IssueWorkloadIdentityContextResponse IssueWorkloadIdentityContext(IssueWorkloadIdentityContextRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = IssueWorkloadIdentityContextRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = IssueWorkloadIdentityContextResponseUnmarshaller.Instance;
+
+            return Invoke<IssueWorkloadIdentityContextResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Issues a workload identity context for a workload that an Amazon Web Services service
+        /// runs for you. The service passes the context to <a>AssumeRole</a> in <c>ProvidedContexts</c>
+        /// to get temporary security credentials for the workload. The resulting role session
+        /// has the workload identity. If the workload identity provider uses the SPIFFE naming
+        /// scheme, your workload can then call <a>GetCertificate</a>, or <a>GetWebIdentityToken</a>
+        /// with a <c>TokenType</c> of <c>JWT_SVID</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Amazon Web Services services that run workloads call this operation with their own
+        /// service credentials. You don't call it yourself. The service describes the workload
+        /// in an attestation document, and names a workload identity template in <c>WorkloadIdentityTemplateArn</c>.
+        /// Amazon Web Services STS builds the identity of the workload from the template and
+        /// the attested values.
+        /// </para>
+        ///  
+        /// <para>
+        /// The service must also name the account and the resource that it acts for, which Amazon
+        /// Web Services STS makes available as the <c>aws:SourceAccount</c> and <c>aws:SourceArn</c>
+        /// condition keys. For a template that an account owns, the source account must be that
+        /// account. For one that an organization owns, the source account must be a member of
+        /// that organization.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services STS issues the context only if the template has an attestation
+        /// policy, and that policy allows the calling service to issue it for the attested values.
+        /// The attestation policy sees each attested value as a condition key whose name begins
+        /// with <c>aws:WorkloadAttestation/aws/</c>. If the policy doesn't allow the request,
+        /// or the template doesn't exist, the request fails with <c>AccessDenied</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// A context can be redeemed only by the service that requested it, with the same source
+        /// account and source ARN, only for the role in <c>TargetRoleArn</c>, and only until
+        /// <c>Expiration</c>. The role session that <c>AssumeRole</c> returns ends no later than
+        /// <c>SessionExpiration</c>. The trust policy of the role must allow the <c>sts:AssumeRole</c>
+        /// action for the calling service.
+        /// </para>
+        ///  <note> 
+        /// <para>
+        /// The <c>IssueWorkloadIdentityContext</c> API is not available on the STS global endpoint
+        /// or in every partition. Send requests to an STS endpoint in an Amazon Web Services
+        /// Region where the API is available.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the IssueWorkloadIdentityContext service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the IssueWorkloadIdentityContext service method, as returned by SecurityTokenService.</returns>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidAttestationDocumentException">
+        /// Amazon Web Services STS can't use the attestation document in the request. The <c>reason</c>
+        /// member says why. Correct the attestation document and then retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityToken.Model.InvalidWorkloadIdentityConfigurationException">
+        /// Amazon Web Services STS can't issue a workload identity context because the workload
+        /// identity template or workload identity provider has a configuration that Amazon Web
+        /// Services STS can't use, or that doesn't work with the values in the request. The <c>reason</c>
+        /// member says why. Ask the administrator of the resource to correct it, and then retry
+        /// the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContext">REST API Reference for IssueWorkloadIdentityContext Operation</seealso>
+        public virtual Task<IssueWorkloadIdentityContextResponse> IssueWorkloadIdentityContextAsync(IssueWorkloadIdentityContextRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = IssueWorkloadIdentityContextRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = IssueWorkloadIdentityContextResponseUnmarshaller.Instance;
+
+            return InvokeAsync<IssueWorkloadIdentityContextResponse>(request, options, cancellationToken);
         }
 
         /// <summary>

@@ -173,4 +173,45 @@ namespace Amazon.S3Files
             return FindValue(value);
         }
     }
+
+    /// <summary>
+    /// Constants used for properties of type NetworkOrigin.
+    /// </summary>
+    public class NetworkOrigin : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_NETWORK for NetworkOrigin
+        /// </summary>
+        public static readonly NetworkOrigin AWS_NETWORK = new NetworkOrigin("AWS_NETWORK");
+
+        /// <summary>
+        /// Constant EXTERNAL_NETWORK for NetworkOrigin
+        /// </summary>
+        public static readonly NetworkOrigin EXTERNAL_NETWORK = new NetworkOrigin("EXTERNAL_NETWORK");
+
+        /// <summary>
+        /// Constructs a custom NetworkOrigin for a value not among the defined constants.
+        /// </summary>
+        public NetworkOrigin(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NetworkOrigin FindValue(string value)
+        {
+            return FindValue<NetworkOrigin>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NetworkOrigin(string value)
+        {
+            return FindValue(value);
+        }
+    }
 }

@@ -105,8 +105,18 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property Protocol. 
         /// <para>
-        /// The communication protocol to use for e-invoice delivery.
+        /// The communication protocol to use for e-invoice delivery. The value depends on the
+        /// portal:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// For Zip, use Universal Business Language (<c>UBL</c>).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For all other procurement portals, use commerce eXtensible Markup Language (cXML).
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public Protocol Protocol { get; set; }

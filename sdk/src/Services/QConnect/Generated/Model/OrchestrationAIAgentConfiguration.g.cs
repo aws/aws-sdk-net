@@ -50,6 +50,19 @@ namespace Amazon.QConnect.Model
         internal bool IsSetConnectInstanceArn() => this.ConnectInstanceArn != null;
 
         /// <summary>
+        /// Gets and sets the property ContextConfiguration. 
+        /// <para>
+        /// The context sources that are hydrated before the reasoning loop runs.
+        /// </para>
+        /// </summary>
+        public ContextConfiguration ContextConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContextConfiguration property is set.
+        /// </summary>
+        internal bool IsSetContextConfiguration() => this.ContextConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property InputSchemas. 
         /// <para>
         /// The JSON schemas that define the structure of the structured data input accepted by

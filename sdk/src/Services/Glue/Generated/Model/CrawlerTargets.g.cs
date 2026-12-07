@@ -149,6 +149,25 @@ namespace Amazon.Glue.Model
         internal bool IsSetJdbcTargets() => this.JdbcTargets != null && (this.JdbcTargets.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property LineageTargets. 
+        /// <para>
+        /// Specifies lineage targets.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<LineageTarget> LineageTargets { get; set; } = AWSConfigs.InitializeCollections ? new List<LineageTarget>() : null;
+
+        /// <summary>
+        /// Checks to see if the LineageTargets property is set.
+        /// </summary>
+        internal bool IsSetLineageTargets() => this.LineageTargets != null && (this.LineageTargets.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property MongoDBTargets. 
         /// <para>
         /// Specifies Amazon DocumentDB or MongoDB targets.

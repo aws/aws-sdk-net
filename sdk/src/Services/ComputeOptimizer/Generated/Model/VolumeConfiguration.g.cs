@@ -123,11 +123,12 @@ namespace Amazon.ComputeOptimizer.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// General Purpose SSD <c>gp2</c> and <c>gp3</c> 
+        /// General Purpose SSD <c>gp2</c>, <c>gp3</c>, and <c>gp3a</c> 
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// Provisioned IOPS SSD <c>io1</c>, <c>io2</c>, and <c>io2 Block Express</c> 
+        /// Provisioned IOPS SSD <c>io1</c>, <c>io2</c>, <c>io2 Block Express</c>, and <c>io2a</c>
+        /// 
         /// </para>
         ///  </li> <li> 
         /// <para>

@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The request is not authorized. Verify that your credentials and request signature
-    /// are valid and that you have permission to perform this action.
+    /// You don't have permission to perform this action. Verify that your IAM policy includes
+    /// the required permissions.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

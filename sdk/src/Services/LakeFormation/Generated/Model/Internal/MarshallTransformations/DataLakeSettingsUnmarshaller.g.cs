@@ -102,6 +102,13 @@ namespace Amazon.LakeFormation.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("IdpSettings", targetDepth, ref reader))
+                {
+                    var unmarshaller = IdpSettingsUnmarshaller.Instance;
+                    unmarshalledObject.IdpSettings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Parameters", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonDictionaryUnmarshaller<string, string, StringUnmarshaller, StringUnmarshaller>(StringUnmarshaller.Instance, StringUnmarshaller.Instance);

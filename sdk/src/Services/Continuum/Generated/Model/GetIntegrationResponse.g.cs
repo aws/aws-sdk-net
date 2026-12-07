@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetIntegrationResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the integration was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the integration was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property IntegrationArn. The ARN of the integration.
+        /// Gets and sets the property IntegrationArn. 
+        /// <para>
+        /// The ARN of the integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string IntegrationArn { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationArn() => this.IntegrationArn != null;
 
         /// <summary>
-        /// Gets and sets the property IntegrationId. The unique identifier of the integration.
+        /// Gets and sets the property IntegrationId. 
+        /// <para>
+        /// The unique identifier of the integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IntegrationId { get; set; }
@@ -68,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationId() => this.IntegrationId != null;
 
         /// <summary>
-        /// Gets and sets the property IntegrationType. The immutable provider type for the integration.
+        /// Gets and sets the property IntegrationType. 
+        /// <para>
+        /// The immutable provider type for the integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IntegrationType IntegrationType { get; set; }
@@ -79,7 +91,22 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationType() => this.IntegrationType != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The name of the integration.
+        /// Gets and sets the property KmsKeyId. Customer managed KMS key ID, if the integration
+        /// was created with one.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 2048)]
+        public string KmsKeyId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the KmsKeyId property is set.
+        /// </summary>
+        internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
+
+        /// <summary>
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -90,7 +117,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property ProviderDetails. Provider-specific details for the integration.
+        /// Gets and sets the property ProviderDetails. 
+        /// <para>
+        /// Provider-specific details for the integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ProviderDetails ProviderDetails { get; set; }
@@ -101,8 +131,27 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProviderDetails() => this.ProviderDetails != null;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. The timestamp when the integration was last
-        /// updated.
+        /// Gets and sets the property Tags. The tags on the integration.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 53)]
+        public Dictionary<string, string> Tags { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Tags property is set.
+        /// </summary>
+        internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp when the integration was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }

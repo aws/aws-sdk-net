@@ -39,10 +39,22 @@ namespace Amazon.SageMaker.Model
         ICreateHubContentPresignedUrlsPaginator CreateHubContentPresignedUrls(CreateHubContentPresignedUrlsRequest request);
 
         /// <summary>
+        /// Paginator for DescribeResourceAssociations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IDescribeResourceAssociationsPaginator DescribeResourceAssociations(DescribeResourceAssociationsRequest request);
+
+        /// <summary>
         /// Paginator for DescribeTrainingPlanExtensionHistory operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IDescribeTrainingPlanExtensionHistoryPaginator DescribeTrainingPlanExtensionHistory(DescribeTrainingPlanExtensionHistoryRequest request);
+
+        /// <summary>
+        /// Paginator for GetCapacityReservationUsage operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IGetCapacityReservationUsagePaginator GetCapacityReservationUsage(GetCapacityReservationUsageRequest request);
 
         /// <summary>
         /// Paginator for ListAIBenchmarkJobs operation
@@ -111,10 +123,22 @@ namespace Amazon.SageMaker.Model
         IListAutoMLJobsPaginator ListAutoMLJobs(ListAutoMLJobsRequest request);
 
         /// <summary>
+        /// Paginator for ListCandidates operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCandidatesPaginator ListCandidates(ListCandidatesRequest request);
+
+        /// <summary>
         /// Paginator for ListCandidatesForAutoMLJob operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListCandidatesForAutoMLJobPaginator ListCandidatesForAutoMLJob(ListCandidatesForAutoMLJobRequest request);
+
+        /// <summary>
+        /// Paginator for ListCapacityReservations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCapacityReservationsPaginator ListCapacityReservations(ListCapacityReservationsRequest request);
 
         /// <summary>
         /// Paginator for ListClusterEvents operation
@@ -249,6 +273,12 @@ namespace Amazon.SageMaker.Model
         IListFlowDefinitionsPaginator ListFlowDefinitions(ListFlowDefinitionsRequest request);
 
         /// <summary>
+        /// Paginator for ListGlobalInferenceGateways operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListGlobalInferenceGatewaysPaginator ListGlobalInferenceGateways(ListGlobalInferenceGatewaysRequest request);
+
+        /// <summary>
         /// Paginator for ListHumanTaskUis operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -283,6 +313,12 @@ namespace Amazon.SageMaker.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListInferenceExperimentsPaginator ListInferenceExperiments(ListInferenceExperimentsRequest request);
+
+        /// <summary>
+        /// Paginator for ListInferenceGateways operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListInferenceGatewaysPaginator ListInferenceGateways(ListInferenceGatewaysRequest request);
 
         /// <summary>
         /// Paginator for ListInferenceRecommendationsJobSteps operation
@@ -325,6 +361,12 @@ namespace Amazon.SageMaker.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListLabelingJobsForWorkteamPaginator ListLabelingJobsForWorkteam(ListLabelingJobsForWorkteamRequest request);
+
+        /// <summary>
+        /// Paginator for ListLeaderboards operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListLeaderboardsPaginator ListLeaderboards(ListLeaderboardsRequest request);
 
         /// <summary>
         /// Paginator for ListLineageGroups operation
@@ -379,6 +421,18 @@ namespace Amazon.SageMaker.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListModelMetadataPaginator ListModelMetadata(ListModelMetadataRequest request);
+
+        /// <summary>
+        /// Paginator for ListModelMonitorConfigs operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListModelMonitorConfigsPaginator ListModelMonitorConfigs(ListModelMonitorConfigsRequest request);
+
+        /// <summary>
+        /// Paginator for ListModelMonitorExecutions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListModelMonitorExecutionsPaginator ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request);
 
         /// <summary>
         /// Paginator for ListModelPackageGroups operation

@@ -60,6 +60,12 @@ namespace Amazon.S3Control.Model
         /// associated with your Identity Center instance. If the grant includes an application
         /// ARN, the grantee can only access the S3 data through this application. 
         /// </para>
+        ///  
+        /// <para>
+        /// Grants with an application ARN match only users who sign in through an IAM Identity
+        /// Center instance that uses the legacy experience, not the simplified experience for
+        /// trusted identity propagation.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 10, Max = 1224)]
         public string ApplicationArn { get; set; }

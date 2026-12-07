@@ -13,6 +13,7 @@
         "retryPolicyRequestList": true,
         "customPropertyValueRules": true,
         "endpointResolverPartial": true,
+        "partialEnumsAndPaginators": true,
         "endpointResolvedLabel": "Bucket",
         "keepGreedyLabelLeadingSlash": true,
         "requiredLabelServiceExceptionOperations": ["CreateSession", "GetObjectAttributes", "GetBucketAcl", "PutObjectAcl", "GetObjectAcl", "PutBucketAcl", "CreateBucketMetadataConfiguration", "GetBucketMetadataConfiguration", "DeleteBucketMetadataConfiguration"]
@@ -56,137 +57,143 @@
         "CompleteMultipartUploadRequest": {
             "modify":[
                 {
-                    "IfMatch": {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._ifMatch);"]}
+                    "IfMatch": {"injectIsSet":["return !string.IsNullOrEmpty(this._ifMatch);"]}
                 },
                 {
-                    "ExpectedBucketOwner": {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner": {"injectIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "IfNoneMatch": {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._ifNoneMatch);"]}
+                    "IfNoneMatch": {"injectIsSet":["return !string.IsNullOrEmpty(this._ifNoneMatch);"]}
                 },
                 {
                     "Parts":{"emitPropertyName":"PartETags"}
                 }
             ],
-            "injectXmlMarshallCodeInPayload":[
+            "injectMarshallCodeInPayload":[
                 "SortPartsList(publicRequest);"
             ]
         },
         "CopyObjectRequest": {
             "modify": [
                 {
-                    "Bucket": { "emitPropertyName": "DestinationBucket" }
-                },
-                {
-                    "DestinationBucket":{
-                        "injectXmlIsSet":[
+                    "Bucket": {
+                        "emitPropertyName": "DestinationBucket",
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._destinationBucket);"
                         ]
                     }
                 },
                 {
                     "DestinationKey":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._destinationKey);"
                         ]
                     }
                 },
                 {
                     "ExpectedBucketOwner":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._expectedBucketOwner);"
                         ]
                     }
                 },
                 {
                     "ExpectedSourceBucketOwner":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._expectedSourceBucketOwner);"
                         ]
                     }
                 },
                 {
                     "SourceBucket":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._sourceBucket);"
                         ],
-                        "injectXmlMarshallCode": [
+                        "injectMarshallCode": [
                             "request.Headers.Add(Amazon.Util.HeaderKeys.XAmzCopySourceHeader, ConstructCopySourceHeaderValue(publicRequest.SourceBucket, publicRequest.SourceKey, publicRequest.SourceVersionId));"
                         ]
                     }
                 },
                 {
                     "SourceKey":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._sourceKey);"
                         ]
                     }
                 },
                 {
                     "SourceVersionId":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._sourceVersionId);"
                         ]
                     }
                 },
                 {
-                    "ACL": {"emitPropertyName": "CannedACL"}
-                },
-                {
-                    "CannedACL":{
-                        "injectXmlIsSet":[
+                    "ACL": {
+                        "emitPropertyName": "CannedACL",
+                        "injectIsSet":[
                             "return _cannedACL != null && _cannedACL != S3CannedACL.NoACL;"
                         ]
                     }
                 },
                 {
-                    "CopySourceIfModifiedSince": {"emitPropertyName": "ModifiedSinceDate"}
-                },
-                {
-                    "ModifiedSinceDate":{
-                        "injectXmlPropertyGetter":[
+                    "CopySourceIfModifiedSince": {
+                        "emitPropertyName": "ModifiedSinceDate",
+                        "injectPropertyGetter":[
                             "get { return this._modifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"
                         ]
                     }
                 },
                 {
-                    "CopySourceIfUnmodifiedSince": {"emitPropertyName": "UnmodifiedSinceDate"}
-                },
-                {
-                    "UnmodifiedSinceDate":{
-                        "injectXmlPropertyGetter":[
+                    "CopySourceIfUnmodifiedSince": {
+                        "emitPropertyName": "UnmodifiedSinceDate",
+                        "injectPropertyGetter":[
                             "get { return this._unmodifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"
                         ]
                     }
                 },
                 {
-                    "SSECustomerAlgorithm" : {"emitPropertyName": "ServerSideEncryptionCustomerMethod"}
+                    "SSECustomerAlgorithm" : {
+                        "emitPropertyName": "ServerSideEncryptionCustomerMethod",
+                        "injectIsSet":[
+                            "return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != ServerSideEncryptionCustomerMethod.None;"
+                        ]
+                    }
                 },
                 {
-                    "SSECustomerKey" : { "emitPropertyName" : "ServerSideEncryptionCustomerProvidedKey" }
+                    "SSECustomerKey" : {
+                        "emitPropertyName" : "ServerSideEncryptionCustomerProvidedKey",
+                        "injectIsSet":[
+                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"
+                        ],
+                        "injectMarshallCode": [
+                            "CustomServerSideEncryptionCustomerProvidedKeyMarshalling(request, publicRequest);"
+                        ]
+                    }
                 },
                 {
-                    "SSECustomerKeyMD5" : {"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5"}
+                    "SSECustomerKeyMD5" : {
+                        "emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5",
+                        "injectIsSet":[
+                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"
+                        ]
+                    }
                 },
                 {
-                    "CopySourceSSECustomerAlgorithm" : {"emitPropertyName" : "CopySourceServerSideEncryptionCustomerMethod"}
-                },
-                {
-                    "CopySourceServerSideEncryptionCustomerMethod":{
-                        "injectXmlIsSet":[
+                    "CopySourceSSECustomerAlgorithm" : {
+                        "emitPropertyName" : "CopySourceServerSideEncryptionCustomerMethod",
+                        "injectIsSet":[
                             "return this._copySourceServerSideEncryptionCustomerMethod != null && this._copySourceServerSideEncryptionCustomerMethod != ServerSideEncryptionCustomerMethod.None;"
                         ]
                     }
                 },
                 {
-                    "CopySourceSSECustomerKey" : {"emitPropertyName" : "CopySourceServerSideEncryptionCustomerProvidedKey"}
-                },
-                {
-                    "CopySourceServerSideEncryptionCustomerProvidedKey":{
-                        "injectXmlIsSet":[
+                    "CopySourceSSECustomerKey" : {
+                        "emitPropertyName" : "CopySourceServerSideEncryptionCustomerProvidedKey",
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._copySourceServerSideEncryptionCustomerProvidedKey);"
                         ],
-                        "injectXmlMarshallCode": [
+                        "injectMarshallCode": [
                             "request.Headers.Add(Amazon.Util.HeaderKeys.XAmzCopySourceSSECustomerKeyHeader, publicRequest.CopySourceServerSideEncryptionCustomerProvidedKey);",
                             "if(publicRequest.IsSetCopySourceServerSideEncryptionCustomerProvidedKeyMD5())",
                             "    request.Headers.Add(Amazon.Util.HeaderKeys.XAmzCopySourceSSECustomerKeyMD5Header, publicRequest.CopySourceServerSideEncryptionCustomerProvidedKeyMD5);",
@@ -196,98 +203,62 @@
                     }
                 },
                 {
-                    "CopySourceSSECustomerKeyMD5" : {"emitPropertyName":"CopySourceServerSideEncryptionCustomerProvidedKeyMD5"}
-                },
-                {
-                    "CopySourceServerSideEncryptionCustomerProvidedKeyMD5":{
-                        "injectXmlIsSet":[
+                    "CopySourceSSECustomerKeyMD5" : {
+                        "emitPropertyName":"CopySourceServerSideEncryptionCustomerProvidedKeyMD5",
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._copySourceServerSideEncryptionCustomerProvidedKeyMD5);"
                         ]
                     }
                 },
                 {
-                    "CopySourceIfMatch" : {"emitPropertyName" : "ETagToMatch"}
-                },
-                {
-                    "CopySourceIfNoneMatch" : {"emitPropertyName" : "ETagToNotMatch"}
-                },
-                {
-                    "ServerSideEncryption" : {"emitPropertyName" : "ServerSideEncryptionMethod"}
-                },
-                {
-                    "ServerSideEncryptionMethod":{
-                        "injectXmlIsSet":[
-                            "return this._serverSideEncryptionMethod != null && this._serverSideEncryptionMethod != ServerSideEncryptionMethod.None;"
-                        ]
-                    }
-                },
-                {
-                    "ServerSideEncryptionCustomerMethod":{
-                        "injectXmlIsSet":[
-                            "return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != ServerSideEncryptionCustomerMethod.None;"
-                        ]
-                    }
-                },
-                {
-                    "ServerSideEncryptionCustomerProvidedKey":{
-                        "injectXmlIsSet":[
-                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"
-                        ],
-                        "injectXmlMarshallCode": [
-                            "CustomServerSideEncryptionCustomerProvidedKeyMarshalling(request, publicRequest);"
-                        ]
-                    }
-                },
-                {
-                    "ServerSideEncryptionCustomerProvidedKeyMD5":{
-                        "injectXmlIsSet":[
-                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"
-                        ]
-                    }
-                },
-                {
-                    "ServerSideEncryptionKeyManagementServiceKeyId":{
-                        "injectXmlIsSet":[
-                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"
-                        ]
-                    }
-                },
-                {
-                    "SSEKMSEncryptionContext" : {"emitPropertyName":"ServerSideEncryptionKeyManagementServiceEncryptionContext"}
-                },
-                {
-                    "ServerSideEncryptionKeyManagementServiceEncryptionContext":{
-                        "injectXmlIsSet":[
-                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceEncryptionContext);"
-                        ]
-                    }
-                },
-                {
-                    "ETagToMatch":{
-                        "injectXmlIsSet":[
+                    "CopySourceIfMatch" : {
+                        "emitPropertyName" : "ETagToMatch",
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._eTagToMatch);"
                         ]
                     }
                 },
                 {
-                    "ETagToNotMatch":{
-                        "injectXmlIsSet":[
+                    "CopySourceIfNoneMatch" : {
+                        "emitPropertyName" : "ETagToNotMatch",
+                        "injectIsSet":[
                             "return !System.String.IsNullOrEmpty(this._eTagToNotMatch);"
                         ]
                     }
                 },
                 {
-                    "SSEKMSKeyId" : {"emitPropertyName" : "ServerSideEncryptionKeyManagementServiceKeyId"}
+                    "ServerSideEncryption" : {
+                        "emitPropertyName" : "ServerSideEncryptionMethod",
+                        "injectIsSet":[
+                            "return this._serverSideEncryptionMethod != null && this._serverSideEncryptionMethod != ServerSideEncryptionMethod.None;"
+                        ]
+                    }
+                },
+                {
+                    "SSEKMSEncryptionContext" : {
+                        "emitPropertyName":"ServerSideEncryptionKeyManagementServiceEncryptionContext",
+                        "injectIsSet":[
+                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceEncryptionContext);"
+                        ]
+                    }
+                },
+                {
+                    "SSEKMSKeyId" : {
+                        "emitPropertyName" : "ServerSideEncryptionKeyManagementServiceKeyId",
+                        "injectIsSet":[
+                            "return !System.String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"
+                        ]
+                    }
                 },
                 {
                     "Tagging" : {"emitPropertyName" : "TagSet"}
                 },
                 {
                     "ContentType":{
-                        "injectXmlPropertyGetter":[
+                        "injectPropertyGetter":[
                             "get { return this.Headers.ContentType; }"
                         ],
-                        "injectXmlPropertySetter":[
+                        "injectPropertySetter":[
                             "set { this.Headers.ContentType = value; }"
                         ],
                         "skipPrivateMember" : true,
@@ -296,7 +267,7 @@
                 },
                 {
                     "Metadata":{
-                        "injectXmlPropertyGetter":[
+                        "injectPropertyGetter":[
                             "get {",
                             "    if (this._metadata == null) this._metadata = new MetadataCollection();",
                             "    return this._metadata;",
@@ -307,13 +278,13 @@
                 {
                     "Headers":{
                         "skipXmlIsSet" : true,
-                        "injectXmlPropertyGetter":[
+                        "injectPropertyGetter":[
                             "get {",
                             "    if (this._headers == null) this._headers = new HeadersCollection();",
                             "    return this._headers;",
                             "}"
                         ],
-                        "injectXmlMarshallCode": [
+                        "injectMarshallCode": [
                             "CustomHeadersMarshalling(request, publicRequest);"
                         ]
                     }
@@ -321,21 +292,21 @@
                 {
                     "MetadataDirective":{
                         "skipXmlIsSet" : true,
-                        "injectXmlMarshallCode": [
+                        "injectMarshallCode": [
                             "request.Headers.Add(Amazon.Util.HeaderKeys.XAmzMetadataDirectiveHeader, S3Transforms.ToStringValue(publicRequest.MetadataDirective.ToString()));"
                         ]
                     }
                 },
                 {
                     "BucketKeyEnabled":{
-                        "injectXmlMarshallCode": [
+                        "injectMarshallCode": [
                             "request.Headers.Add(Util.S3Constants.AmzHeaderBucketKeyEnabled, S3Transforms.ToStringValue(publicRequest.BucketKeyEnabled.Value));"
                         ]
                     }
                 },
                 {
                     "TaggingDirective": {
-                        "injectXmlMarshallCode": [
+                        "injectMarshallCode": [
                             "CustomTaggingDirectiveMarshalling(request, publicRequest);"
                         ]
                     }
@@ -410,15 +381,15 @@
                 {
                     "Expiration": 
                     {
-                        "injectXmlUnmarshallCode": [
+                        "injectUnmarshallCode": [
                             "if (context.ResponseData.IsHeaderPresent(\"x-amz-expiration\"))",
-                            "   response.Expiration = new Expiration(context.ResponseData.GetHeaderValue(\"x-amz-expiration\"));"
+                            "   unmarshalledObject.Expiration = new Expiration(context.ResponseData.GetHeaderValue(\"x-amz-expiration\"));"
                         ]
                     }
                 }
             ]
         },
-        "ReplicationDestination" : {
+        "Destination" : {
             "modify": [
                 {
                     "Account" : {"emitPropertyName": "AccountId"}
@@ -466,20 +437,19 @@
                 },
                 {
                     "Status":{
-                          "injectXmlPrivateMemberAssignment" :[
+                          "injectPrivateMemberAssignment" :[
                             "private LifecycleRuleStatus _status = LifecycleRuleStatus.Disabled;"
                         ],
-                        "injectXmlMarshallCode":[
-                            "CustomStatusMarshalling(xmlWriter, publicRequestConfigurationRulesValue);"
+                        "injectMarshallCode":[
+                            "CustomStatusMarshalling(context.Writer, requestObject);"
                         ]
                     }
                 },
                 {
                     "Filter": 
                     {
-                        "skipContextTestExpressionUnmarshallingLogic" : true,
-                        "injectXmlUnmarshallCode": ["FilterCustomUnmarshall(context, unmarshalledObject);"],
-                        "injectXmlMarshallCode": ["FilterCustomMarshall(publicRequestConfigurationRulesValue, xmlWriter);"]
+                        "injectUnmarshallCode": ["FilterCustomUnmarshall(context, unmarshalledObject);"],
+                        "injectMarshallCode": ["FilterCustomMarshall(requestObject, context.Writer);"]
                     }
                 }
             ]
@@ -494,7 +464,7 @@
         "PutBucketTaggingRequest": {
             "modify":[
                 {
-                    "ExpectedBucketOwner" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner" :{"injectIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -529,31 +499,25 @@
             ],
             "modify":[
                 {
-                    "ACL": {"emitPropertyName": "CannedACL"}
+                    "ACL": {
+                        "emitPropertyName": "CannedACL",
+                        "injectIsSet":[
+                            "return _cannedACL != null && _cannedACL != S3CannedACL.NoACL;"
+                        ]
+                    }
                 },
                 {
                     "CreateBucketConfiguration" : {
-                        "emitPropertyName" : "PutBucketConfiguration"
-                    }
-
-                },
-                {
-                    "PutBucketConfiguration":{
-                        "injectXmlMarshallCode":[
+                        "emitPropertyName" : "PutBucketConfiguration",
+                        "injectMarshallCode":[
                             "if (regionCode == null)",
                             "    xmlWriter.WriteStartElement(\"CreateBucketConfiguration\", \"http://s3.amazonaws.com/doc/2006-03-01/\");"
                         ]
                     }
-                },
-                {
-                    "CannedACL":{
-                        "injectXmlIsSet":[
-                            "return _cannedACL != null && _cannedACL != S3CannedACL.NoACL;"
-                        ]
-                    }
+
                 }
             ],
-            "injectXmlMarshallCodeInPayload":[
+            "injectMarshallCodeInPayload":[
                 "string regionCode = CustomRegionHandling(xmlWriter, publicRequest);"
             ],
             "excludeFromMarshalling":[
@@ -576,12 +540,8 @@
             "modify":[
                 {
                     "ACL": {
-                         "emitPropertyName": "CannedACL"
-                    }
-                },
-                {
-                    "CannedACL":{
-                          "injectXmlIsSet" :[
+                         "emitPropertyName": "CannedACL",
+                         "injectIsSet" :[
                             "return _cannedACL != null && _cannedACL != S3CannedACL.NoACL;"
                         ]
                     }
@@ -606,11 +566,9 @@
                     "Tagging" : {"emitPropertyName" : "TagSet"}
                 },
                 {
-                    "ServerSideEncryption" : {"emitPropertyName" : "ServerSideEncryptionMethod"}
-                },
-                {
-                    "ServerSideEncryptionMethod":{
-                        "injectXmlIsSet":[
+                    "ServerSideEncryption" : {
+                        "emitPropertyName" : "ServerSideEncryptionMethod",
+                        "injectIsSet":[
                             "return this._serverSideEncryptionMethod != null && this._serverSideEncryptionMethod != ServerSideEncryptionMethod.None;"
                         ]
                     }
@@ -640,10 +598,10 @@
                 }
             ]
         },
-        "PutBucketConfiguration":{
+        "CreateBucketConfiguration":{
             "modify":[
                 {
-                    "BucketName" : {"emitPropertyName" : "BucketInfo"}
+                    "Bucket" : {"emitPropertyName" : "BucketInfo"}
                 }
             ]
         },
@@ -657,7 +615,7 @@
                 }
             ]
         },
-        "S3Bucket":{
+        "Bucket":{
             "modify":[
                 {
                     "Name" : {"emitPropertyName": "BucketName"}
@@ -776,18 +734,18 @@
                 "SourceVersionId"
             ]
         },
-        "S3Grantee":{
+        "Grantee":{
             "modify":[
                 {
                     "ID": {"emitPropertyName": "CanonicalUser"}
                 },
                 {
                     "Type":{
-                        "injectXmlPropertyGetter":[
+                        "injectPropertyGetter":[
                             "get { return GranteeTypeGetter();}"
                         ],
                         "skipSetter" : true,
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return Type != null;"
                         ],
                         "skipPrivateMember" : true
@@ -835,7 +793,7 @@
             "modify":[
                 {
                     "Configuration" : {
-                        "injectXmlPropertyGetter":[
+                        "injectPropertyGetter":[
                             "get { return this._configuration ?? new LifecycleConfiguration();}"]
                     }
                 }
@@ -843,7 +801,7 @@
             "inject":[
                 {
                     "Configuration" : {
-                        "shape": "LifecycleConfiguration",
+                        "shape": "BucketLifecycleConfiguration",
                         "originalMemberIsOutsideContainingShape":true,
                         "outsideOriginalMember":"PutBucketLifecycleConfigurationRequest,LifecycleConfiguration"
                     }
@@ -886,7 +844,7 @@
                 "This class contains the configuration Amazon S3 uses to figure out what events you want to listen and send the event to an Amazon Lambda cloud function."
             ]
         },
-        "Filter" : {
+        "NotificationConfigurationFilter" : {
             "modify":[
                 {
                     "Key" : { "emitPropertyName" : "S3KeyFilter"}
@@ -896,22 +854,17 @@
         "HeadObjectRequest" : {
             "modify" :[
                 {
-                    "IfModifiedSince" : {"emitPropertyName" : "ModifiedSinceDate"}
-                },
-                {
-                    "IfUnmodifiedSince" : {"emitPropertyName" : "UnmodifiedSinceDate"}
-                },
-                {
-                    "ModifiedSinceDate":
-                    {
-                        "injectXmlPropertyGetter" : [
+                    "IfModifiedSince" : {
+                        "emitPropertyName" : "ModifiedSinceDate",
+                        "injectPropertyGetter" : [
                             "get { return this._modifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"
                         ]
                     }
                 },
                 {
-                    "UnmodifiedSinceDate":{
-                        "injectXmlPropertyGetter" : [
+                    "IfUnmodifiedSince" : {
+                        "emitPropertyName" : "UnmodifiedSinceDate",
+                        "injectPropertyGetter" : [
                             "get { return this._unmodifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"
                         ]
                     }
@@ -976,17 +929,15 @@
                 },
                 {
                     "DeleteMarkers" : {
-                        "skipContextTestExpressionUnmarshallingLogic" : true,
-                        "injectXmlUnmarshallCode" :[
-                            "DeleteItemCustomUnmarshall(context, response);"
+                        "injectUnmarshallCode" :[
+                            "DeleteItemCustomUnmarshall(context, unmarshalledObject);"
                         ]
                     }
                 },
                 {
                     "Versions":{
-                        "skipContextTestExpressionUnmarshallingLogic" : true,
-                        "injectXmlUnmarshallCode" :[
-                            "VersionsItemCustomUnmarshall(context, response);"
+                        "injectUnmarshallCode" :[
+                            "VersionsItemCustomUnmarshall(context, unmarshalledObject);"
                         ]
                     }
                 }      
@@ -996,19 +947,14 @@
             "modify" : [
                 {
                     "Contents" : {
-                        "emitPropertyName" : "S3Objects"
+                        "emitPropertyName" : "S3Objects",
+                        "injectUnmarshallCode":[
+                            "CustomContentsUnmarshall(context, unmarshalledObject);"
+                        ]
                     }
                 },
                 {
                     "EncodingType" : {"emitPropertyName" : "Encoding"}
-                },
-                {
-                    "S3Objects": {
-                        "skipContextTestExpressionUnmarshallingLogic" : true,
-                        "injectXmlUnmarshallCode":[
-                            "CustomContentsUnmarshall(context, response);"
-                        ]
-                    }
                 }
             ]
         },
@@ -1050,7 +996,7 @@
                 },
                 {
                     "ExpectedBucketOwner":{
-                        "injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
+                        "injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
                     }
                 }
             ]
@@ -1060,24 +1006,17 @@
                 {
                     "Filter" : 
                     {
-                        "emitPropertyName" : "MetricsFilter"
-                    }
-                },
-                {
-                    "MetricsFilter":{
-                        "injectXmlMarshallCode": ["MetricsFilterCustomMarshall(publicRequest, xmlWriter);"]
+                        "emitPropertyName" : "MetricsFilter",
+                        "injectMarshallCode": ["MetricsFilterCustomMarshall(requestObject, context.Writer);"],
+                        "injectUnmarshallCode": [
+                            "var predicateList = MetricsPredicateListFilterUnmarshaller.Instance.Unmarshall(context);",
+                            "unmarshalledObject.MetricsFilter = new MetricsFilter();",
+                            "unmarshalledObject.MetricsFilter.MetricsFilterPredicate = predicateList[0];"
+                        ]
                     }
                 },
                 {
                     "Id" : {"emitPropertyName" : "MetricsId"}
-                }
-            ],
-            "predicateListUnmarshallers": [
-                {
-                    "MetricsFilter" :{
-                        "predicateListUnmarshallerName" : "MetricsPredicateListFilterUnmarshaller",
-                        "filterPredicateName": "MetricsFilterPredicate"
-                    }
                 }
             ]
         },
@@ -1088,7 +1027,7 @@
                 },
                 {
                     "ExpectedBucketOwner" :{
-                        "injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
+                        "injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
                     }
                 }
             ]
@@ -1096,39 +1035,30 @@
         "ListBucketMetricsConfigurationsOutput":{
             "modify":[
                 {
-                    "ContinuationToken":{"emitPropertyName":"Token"}
+                    "ContinuationToken":{"emitPropertyName":"Token", "injectIsSet":["return !string.IsNullOrEmpty(this._token);"]}
                 },
                 {
-                    "Token" : {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._token);"]}
-                },
-                {
-                    "NextContinuationToken": {"emitPropertyName": "NextToken"}
-                },
-                {
-                    "NextToken": {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._nextToken);"]}
+                    "NextContinuationToken": {"emitPropertyName": "NextToken", "injectIsSet":["return !string.IsNullOrEmpty(this._nextToken);"]}
                 }
             ]
         },
         "ListBucketMetricsConfigurationsRequest":{
             "modify":[
                 {
-                     "ContinuationToken" : {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._continuationToken);"]}
+                     "ContinuationToken" : {"injectIsSet":["return !string.IsNullOrEmpty(this._continuationToken);"]}
                 },
                 {
-                    "ExpectedBucketOwner" :{"injectXmlIsSet" :["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner" :{"injectIsSet" :["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "DeleteBucketMetricsConfigurationRequest":{
             "modify":[
                 {
-                    "Id":{"emitPropertyName": "MetricsId"}
+                    "Id":{"emitPropertyName": "MetricsId", "injectIsSet":["return !string.IsNullOrEmpty(this._metricsId);"]}
                 },
                 {
-                    "ExpectedBucketOwner" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
-                },
-                {
-                    "MetricsId":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._metricsId);"]}
+                    "ExpectedBucketOwner" :{"injectIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -1136,21 +1066,21 @@
             "modify" :[
                 {
                     "ServerSideEncryption": {
-                        "injectXmlIsSet" :[
+                        "injectIsSet" :[
                             "return this._serverSideEncryption != null && this._serverSideEncryption != ServerSideEncryptionMethod.None;"
                         ]
                     }
                 },
                 {
                     "SSEKMSKeyId":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !string.IsNullOrEmpty(this._ssekmsKeyId);"
                         ]
                     }
                 },
                 {
                     "SSEKMSEncryptionContext":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !string.IsNullOrEmpty(this._ssekmsEncryptionContext);"
                         ]
                     }
@@ -1161,7 +1091,7 @@
             "modify" :[
                 {
                     "ServerSideEncryption": {
-                        "injectXmlIsSet" :[
+                        "injectIsSet" :[
                             "return this._serverSideEncryption != null && this._serverSideEncryption != ServerSideEncryptionMethod.None;"
                         ]
                     }
@@ -1175,7 +1105,7 @@
                 },
                 {
                     "ExpectedBucketOwner":{
-                        "injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
+                        "injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
                     }
                 }
             ]
@@ -1186,19 +1116,14 @@
                     "Id":{"emitPropertyName": "AnalyticsId"}
                 },
                 {
-                    "Filter" :{"emitPropertyName": "AnalyticsFilter"}
-                },
-                {
-                    "AnalyticsFilter" :{
-                        "injectXmlMarshallCode": ["AnalyticsFilterCustomMarshall(publicRequest, xmlWriter);"]
-                    }
-                }
-            ],
-            "predicateListUnmarshallers": [
-                {
-                    "AnalyticsFilter" :{
-                        "predicateListUnmarshallerName" : "AnalyticsPredicateListUnmarshaller",
-                        "filterPredicateName": "AnalyticsFilterPredicate"
+                    "Filter" :{
+                        "emitPropertyName": "AnalyticsFilter",
+                        "injectMarshallCode": ["AnalyticsFilterCustomMarshall(requestObject, context.Writer);"],
+                        "injectUnmarshallCode": [
+                            "var predicateList = AnalyticsPredicateListUnmarshaller.Instance.Unmarshall(context);",
+                            "unmarshalledObject.AnalyticsFilter = new AnalyticsFilter();",
+                            "unmarshalledObject.AnalyticsFilter.AnalyticsFilterPredicate = predicateList[0];"
+                        ]
                     }
                 }
             ]
@@ -1210,7 +1135,7 @@
                 },
                 {
                     "ExpectedBucketOwner":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !String.IsNullOrEmpty(this._expectedBucketOwner);"
                         ]
                     }
@@ -1221,23 +1146,23 @@
             "modify":[
                 {
                     "BucketAccountId" :{
-                        "injectXmlIsSet":["return !String.IsNullOrEmpty(this._bucketAccountId);"]
+                        "injectIsSet":["return !String.IsNullOrEmpty(this._bucketAccountId);"]
                     }
                 },
                 {
-                    "BucketName":{
-                        "injectXmlIsSet": ["return !String.IsNullOrEmpty(this._bucketName);"]
+                    "Bucket":{
+                        "emitPropertyName": "BucketName",
+                        "injectIsSet": ["return !String.IsNullOrEmpty(this._bucketName);"]
                     }
                 },
                 {
                     "Prefix":{
-                         "injectXmlIsSet": ["return !String.IsNullOrEmpty(this._prefix);"]
+                         "injectIsSet": ["return !String.IsNullOrEmpty(this._prefix);"]
                     }
                 },
                 {
                     "Format" :{
-                        "skipContextTestExpressionUnmarshallingLogic" : true,
-                        "injectXmlUnmarshallCode": ["FormatCustomUnmarshall(context, unmarshalledObject);"]
+                        "injectUnmarshallCode": ["FormatCustomUnmarshall(context, unmarshalledObject);"]
                     }
                 }
             ]
@@ -1246,12 +1171,12 @@
             "modify":[
                 {
                     "ContinuationToken":{
-                        "injectXmlIsSet":["return !string.IsNullOrEmpty(this._continuationToken);"]
+                        "injectIsSet":["return !string.IsNullOrEmpty(this._continuationToken);"]
                     }
                 },
                 {
                     "ExpectedBucketOwner" :{
-                        "injectXmlIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]
+                        "injectIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]
                     }
                 }
             ]
@@ -1262,7 +1187,7 @@
                     "Id":{"emitPropertyName":"AnalyticsId"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":[
+                    "ExpectedBucketOwner":{"injectIsSet":[
                         "return !String.IsNullOrEmpty(this._expectedBucketOwner);"
                     ]}
                 }
@@ -1281,19 +1206,14 @@
                     "Id" :{"emitPropertyName":"IntelligentTieringId"}
                 },
                 {
-                    "Filter": {"emitPropertyName": "IntelligentTieringFilter"}
-                },
-                {                   
-                    "IntelligentTieringFilter" :{
-                        "injectXmlMarshallCode": ["IntelligentTieringFilterCustomMarshall(publicRequest, xmlWriter);"]
-                    }
-                }
-            ],
-            "predicateListUnmarshallers": [
-                {
-                    "IntelligentTieringFilter" :{
-                        "predicateListUnmarshallerName" : "IntelligentTieringPredicateListFilterUnmarshaller",
-                        "filterPredicateName": "IntelligentTieringFilterPredicate"
+                    "Filter": {
+                        "emitPropertyName": "IntelligentTieringFilter",
+                        "injectMarshallCode": ["IntelligentTieringFilterCustomMarshall(requestObject, context.Writer);"],
+                        "injectUnmarshallCode": [
+                            "var predicateList = IntelligentTieringPredicateListFilterUnmarshaller.Instance.Unmarshall(context);",
+                            "unmarshalledObject.IntelligentTieringFilter = new IntelligentTieringFilter();",
+                            "unmarshalledObject.IntelligentTieringFilter.IntelligentTieringFilterPredicate = predicateList[0];"
+                        ]
                     }
                 }
             ]
@@ -1309,7 +1229,7 @@
             "modify":[
                 {
                     "ContinuationToken":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return !string.IsNullOrEmpty(this._continuationToken);"
                         ]
                     }
@@ -1320,12 +1240,12 @@
             "modify":[
                 {
                     "ContinuationToken":{
-                        "injectXmlIsSet":[ "return !string.IsNullOrEmpty(this._continuationToken);"]
+                        "injectIsSet":[ "return !string.IsNullOrEmpty(this._continuationToken);"]
                     }
                 },
                 {
                     "NextContinuationToken":{
-                        "injectXmlIsSet":["return !string.IsNullOrEmpty(this._nextContinuationToken);"]
+                        "injectIsSet":["return !string.IsNullOrEmpty(this._nextContinuationToken);"]
                     }
                 }
             ]
@@ -1343,45 +1263,39 @@
                     "Id" :{"emitPropertyName":"InventoryId"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "InventoryConfiguration":{
             "modify":[
                 {
-                    "Filter":{"emitPropertyName":"InventoryFilter"}
+                    "Filter":{"emitPropertyName":"InventoryFilter", "injectMarshallCode":["InventoryFilterCustomMarshall(requestObject, context.Writer);"]}
                 },
                 {
-                    "Id":{"emitPropertyName":"InventoryId"}
-                },
-                {
-                    "InventoryId":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._inventoryId);"]}
+                    "Id":{"emitPropertyName":"InventoryId", "injectIsSet":["return !String.IsNullOrEmpty(this._inventoryId);"]}
                 },
                 {
                     "OptionalFields":{"emitPropertyName": "InventoryOptionalFields"}
                 },
                 {
-                    "InventoryFilter":{"injectXmlMarshallCode":["InventoryFilterCustomMarshall(publicRequest, xmlWriter);"]}
-                },
-                {
-                    "IsEnabled":{"injectXmlMarshallCode":["CustomIsEnabledMarshall(publicRequest, xmlWriter);"]}
+                    "IsEnabled":{"injectMarshallCode":["CustomIsEnabledMarshall(requestObject, context.Writer);"]}
                 }
             ]
         },
         "InventoryS3BucketDestination":{
             "modify":[
                 {
-                    "AccountId":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._accountId);"]}
+                    "AccountId":{"injectIsSet":["return !String.IsNullOrEmpty(this._accountId);"]}
                 },
                 {
-                    "BucketName":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._bucketName);"]}
+                    "Bucket":{"emitPropertyName":"BucketName","injectIsSet":["return !String.IsNullOrEmpty(this._bucketName);"]}
                 },
                 {
                     "Encryption":{"emitPropertyName": "InventoryEncryption"}
                 },
                 {
-                    "Prefix":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._prefix);"]}
+                    "Prefix":{"injectIsSet":["return !String.IsNullOrEmpty(this._prefix);"]}
                 },
                 {
                     "Format":{"emitPropertyName":"InventoryFormat"}
@@ -1394,33 +1308,27 @@
                     "Id":{"emitPropertyName":"InventoryId"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "ListBucketInventoryConfigurationsRequest":{
             "modify":[
                 {
-                    "ContinuationToken":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._continuationToken);"]}
+                    "ContinuationToken":{"injectIsSet":["return !String.IsNullOrEmpty(this._continuationToken);"]}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "ListBucketInventoryConfigurationsOutput":{
             "modify":[
                 {
-                    "ContinuationToken":{"emitPropertyName":"Token"}
+                    "ContinuationToken":{"emitPropertyName":"Token", "injectIsSet":["return !String.IsNullOrEmpty(this._token);"]}
                 },
                 {
-                    "NextContinuationToken":{"emitPropertyName":"NextToken"}
-                },
-                {
-                    "Token":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._token);"]}
-                },
-                {
-                    "NextToken":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._nextToken);"]}
+                    "NextContinuationToken":{"emitPropertyName":"NextToken", "injectIsSet":["return !String.IsNullOrEmpty(this._nextToken);"]}
                 }
             ]
         },
@@ -1430,58 +1338,58 @@
                     "Id":{"emitPropertyName":"InventoryId"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "PutBucketAccelerateConfigurationRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner": {"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner": {"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "PutBucketRequestPaymentRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "CreateBucketMetadataConfigurationRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "ContentMD5":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._contentMD5);"]}
+                    "ContentMD5":{"injectIsSet":["return !String.IsNullOrEmpty(this._contentMD5);"]}
                 },
                 {
-                    "BucketName":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._bucketName);"]}
+                    "Bucket":{"emitPropertyName":"BucketName","injectIsSet":["return !String.IsNullOrEmpty(this._bucketName);"]}
                 }
             ]
         },
         "MetadataTableEncryptionConfiguration":{
             "modify":[
                 {
-                    "KmsKeyArn":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._kmsKeyArn);"]}
+                    "KmsKeyArn":{"injectIsSet":["return !String.IsNullOrEmpty(this._kmsKeyArn);"]}
                 }
             ]
         },
         "GetBucketMetadataConfigurationRequest":{
             "modify":[
                 {
-                    "BucketName":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._bucketName);"]}
+                    "Bucket":{"emitPropertyName":"BucketName","injectIsSet":["return !String.IsNullOrEmpty(this._bucketName);"]}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "DeleteBucketMetadataConfigurationRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -1491,7 +1399,7 @@
                     "EncodingType":{"emitPropertyName":"Encoding"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -1499,17 +1407,12 @@
             "modify":[
                 {
                     "Contents":{
-                        "emitPropertyName":"S3Objects"
+                        "emitPropertyName":"S3Objects",
+                        "injectUnmarshallCode":["ContentsCustomUnmarshall(context, unmarshalledObject);"]
                     }
                 },
                 {
-                    "S3Objects":{
-                        "injectXmlUnmarshallCode":["ContentsCustomUnmarshall(context, response);"],
-                        "skipContextTestExpressionUnmarshallingLogic" : true
-                    }
-                },
-                {
-                    "NextMarker":{"injectXmlPropertyGetter":["get { return NextMarkerCustomGetter(); }"]}
+                    "NextMarker":{"injectPropertyGetter":["get { return NextMarkerCustomGetter(); }"]}
                 },
                 {
                     "EncodingType":{"emitPropertyName":"Encoding"}
@@ -1519,10 +1422,10 @@
         "UpdateBucketMetadataJournalTableConfigurationRequest":{
             "modify":[
                 {
-                    "ContentMD5":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._contentMD5);"]}
+                    "ContentMD5":{"injectIsSet":["return !String.IsNullOrEmpty(this._contentMD5);"]}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
                 
             ]
@@ -1533,7 +1436,7 @@
                     "EncodingType":{"emitPropertyName":"Encoding"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -1541,8 +1444,7 @@
             "modify":[
                 {
                     "CommonPrefixes":{
-                        "injectXmlUnmarshallCode":["CommonPrefixesCustomUnmarshall(context, response);"],
-                        "skipContextTestExpressionUnmarshallingLogic" : true
+                        "injectUnmarshallCode":["CommonPrefixesCustomUnmarshall(context, unmarshalledObject);"]
                     }
                 },
                 {
@@ -1553,35 +1455,35 @@
         "RenameObjectRequest":{
             "modify":[
                 {
-                    "ClientToken" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._clientToken);"]}
+                    "ClientToken" :{"injectIsSet":["return !string.IsNullOrEmpty(this._clientToken);"]}
                 },
                 {
-                    "BucketName" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._bucketName);"]}
+                    "Bucket" :{"emitPropertyName":"BucketName","injectIsSet":["return !string.IsNullOrEmpty(this._bucketName);"]}
                 },
                 {
-                    "Key" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._key);"]}
+                    "Key" :{"injectIsSet":["return !string.IsNullOrEmpty(this._key);"]}
                 },
                 {
-                    "RenameSource" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._renameSource);"]}
+                    "RenameSource" :{"injectIsSet":["return !string.IsNullOrEmpty(this._renameSource);"]}
                 },
                 {
-                    "DestinationIfMatch" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._destinationIfMatch);"]}
+                    "DestinationIfMatch" :{"injectIsSet":["return !string.IsNullOrEmpty(this._destinationIfMatch);"]}
                 },
                 {
-                    "DestinationIfNoneMatch" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._destinationIfNoneMatch);"]}
+                    "DestinationIfNoneMatch" :{"injectIsSet":["return !string.IsNullOrEmpty(this._destinationIfNoneMatch);"]}
                 },
                 {
-                    "SourceIfMatch" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._sourceIfMatch);"]}
+                    "SourceIfMatch" :{"injectIsSet":["return !string.IsNullOrEmpty(this._sourceIfMatch);"]}
                 },
                 {
-                    "SourceIfNoneMatch" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._sourceIfNoneMatch);"]}
+                    "SourceIfNoneMatch" :{"injectIsSet":["return !string.IsNullOrEmpty(this._sourceIfNoneMatch);"]}
                 }
             ]
         },
         "PutBucketOwnershipControlsRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner" :{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner" :{"injectIsSet":["return !string.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -1591,11 +1493,12 @@
                     "Tier": {"emitPropertyName":"RetrievalTier"}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
                     "GlacierJobParameters":{
-                        "emitPropertyName":"Tier"
+                        "emitPropertyName":"Tier",
+                        "injectMarshallCode":["TierCustomMarshall(xmlWriter, publicRequest);"]
                     }
                 },
                 {
@@ -1605,11 +1508,6 @@
         },
         "RestoreRequest":{
             "modify":[
-                {
-                    "GlacierJobParameters":{
-                        "injectXmlMarshallCode":["TierCustomMarshall(xmlWriter, publicRequest);"]
-                    }
-                },
                 {
                     "Type":{"emitPropertyName":"RestoreRequestType"}
                 },
@@ -1622,7 +1520,7 @@
             "modify":[
                 {
                     "CompressionType":{
-                        "injectXmlPrivateMemberAssignment" :["private CompressionType _compressionType = CompressionType.None;"]
+                        "injectPrivateMemberAssignment" :["private CompressionType _compressionType = CompressionType.None;"]
                     }
                 }
                 
@@ -1632,16 +1530,16 @@
             "modify":[
                 {
                     "AccessControlList":{
-                        "injectXmlPrivateMemberAssignment":["private S3AccessControlList _accessControlList;"],
-                        "injectXmlIsSet":["return this._accessControlList != null;"],
-                        "injectXmlMarshallCode":["AccessControlListCustomMarshall(xmlWriter, publicRequest);"]
+                        "injectPrivateMemberAssignment":["private S3AccessControlList _accessControlList;"],
+                        "injectIsSet":["return this._accessControlList != null;"],
+                        "injectMarshallCode":["AccessControlListCustomMarshall(context.Writer, requestObject);"]
                     }
                 },
                 {
                     "UserMetadata":{
-                        "injectXmlPrivateMemberAssignment":["private MetadataCollection _userMetadata;"],
-                        "injectXmlIsSet":["return this._userMetadata != null;"],
-                        "injectXmlMarshallCode":["UserMetadataCustomMarshall(xmlWriter, publicRequest);"]
+                        "injectPrivateMemberAssignment":["private MetadataCollection _userMetadata;"],
+                        "injectIsSet":["return this._userMetadata != null;"],
+                        "injectMarshallCode":["UserMetadataCustomMarshall(context.Writer, requestObject);"]
                     }
                 }
             ]
@@ -1662,7 +1560,7 @@
                     "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId"}
                 },
                 {
-                    "Expiration":{"injectXmlUnmarshallCode":["ExpirationCustomUnmarshall(context, response);"]}
+                    "Expiration":{"injectUnmarshallCode":["ExpirationCustomUnmarshall(context, unmarshalledObject);"]}
                 }
             ]
         },
@@ -1676,18 +1574,16 @@
         "DeleteObjectRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet": ["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet": ["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "IfMatch" : {"injectXmlIsSet":["return !string.IsNullOrEmpty(this._ifMatch);"]}
+                    "IfMatch" : {"injectIsSet":["return !string.IsNullOrEmpty(this._ifMatch);"]}
                 },
                 {
-                    "MFA": {"emitPropertyName": "MfaCodes"}
-                },
-                {
-                    "MfaCodes":{
-                        "injectXmlIsSet": ["return CustomMfaCodesIsSet();"],
-                        "injectXmlMarshallCode" : ["MfaCodesCustomMarshall(request, publicRequest);"]
+                    "MFA": {
+                        "emitPropertyName": "MfaCodes",
+                        "injectIsSet": ["return CustomMfaCodesIsSet();"],
+                        "injectMarshallCode" : ["MfaCodesCustomMarshall(request, publicRequest);"]
                     }
                 }
             ]
@@ -1695,24 +1591,22 @@
         "DeleteObjectOutput":{
             "modify":[
                 {
-                    "DeleteMarker":{"injectXmlUnmarshallCode": ["DeleteMarkerCustomUnmarshall(context, response);"]}
+                    "DeleteMarker":{"injectUnmarshallCode": ["DeleteMarkerCustomUnmarshall(context, unmarshalledObject);"]}
                 }
             ]
         },
         "DeleteObjectsRequest":{
             "modify":[
                 {
-                    "MFA":{"emitPropertyName" :"MfaCodes"}
-                },
-                {
-                    "MfaCodes":{
-                        "injectXmlIsSet": ["return CustomMfaCodesIsSet();"],
-                        "injectXmlMarshallCode" : ["MfaCodesCustomMarshall(request, publicRequest);"]
+                    "MFA":{
+                        "emitPropertyName" :"MfaCodes",
+                        "injectIsSet": ["return CustomMfaCodesIsSet();"],
+                        "injectMarshallCode" : ["MfaCodesCustomMarshall(request, publicRequest);"]
                     }
                 },
                 {
                     "ExpectedBucketOwner":{
-                        "injectXmlIsSet": ["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
+                        "injectIsSet": ["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]
                     }
                 }
             ]
@@ -1736,48 +1630,45 @@
                 }
             ]
         },
-        "KeyVersion" : {
+        "ObjectIdentifier" : {
             "modify":[
                 {
-                    "ETag":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._eTag);"]}
+                    "ETag":{"injectIsSet":["return !String.IsNullOrEmpty(this._eTag);"]}
                 }
             ]
         },
         "DeleteObjectTaggingRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "VersionId":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._versionId);"]}
+                    "VersionId":{"injectIsSet":["return !String.IsNullOrEmpty(this._versionId);"]}
                 }
             ]
         },
         "DeleteObjectTaggingOutput":{
             "modify":[
                 {
-                    "VersionId":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._versionId);"]}
+                    "VersionId":{"injectIsSet":["return !String.IsNullOrEmpty(this._versionId);"]}
                 }
             ]
         },
         "GetBucketLoggingRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "GetBucketLoggingOutput":{
             "modify":[
                 {
-                    "LoggingEnabled":{"emitPropertyName":"BucketLoggingConfig"}
-                },
-                {
-                    "BucketLoggingConfig":{"injectXmlPropertyGetter":["get {return BucketLoggingConfigCustomGetter();}"]}
+                    "LoggingEnabled":{"emitPropertyName":"BucketLoggingConfig", "injectPropertyGetter":["get {return BucketLoggingConfigCustomGetter();}"]}
                 }
             ]
         },
-        "S3BucketLoggingConfig":{
+        "LoggingEnabled":{
             "modify":[
                 {
                     "TargetBucket":{"emitPropertyName":"TargetBucketName"}
@@ -1786,19 +1677,19 @@
                     "TargetGrants":{"emitPropertyName":"Grants"}
                 },
                 {
-                    "TargetPrefix":{"injectXmlMarshallCode":["TargetPrefixCustomMarshall(publicRequest, xmlWriter);"]}
+                    "TargetPrefix":{"injectMarshallCode":["TargetPrefixCustomMarshall(requestObject, context.Writer);"]}
                 }
             ]
         },
         "PutBucketLoggingRequest":{
             "modify":[
                 {
-                    "LoggingEnabled":{"emitPropertyName": "LoggingConfig", "injectXmlIsSet":[
+                    "LoggingEnabled":{"emitPropertyName": "LoggingConfig", "injectIsSet":[
                         "return this._loggingConfig != null && this._loggingConfig.IsSetTargetBucketName();"
                     ]}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
@@ -1812,171 +1703,151 @@
         "GetBucketWebsiteRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner": {"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner": {"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "GetBucketWebsiteOutput":{
             "modify":[
                 {
-                    "ErrorDocument":{"injectXmlUnmarshallCode":["response.WebsiteConfiguration.ErrorDocument = StringUnmarshaller.Instance.Unmarshall(context);"], "skipContextTestExpressionUnmarshallingLogic" : true}
+                    "ErrorDocument":{"injectUnmarshallCode":["unmarshalledObject.WebsiteConfiguration.ErrorDocument = StringUnmarshaller.Instance.Unmarshall(context);"]}
                 },
                 {
-                    "IndexDocument":{"emitPropertyName":"IndexDocumentSuffix"}
-                },
-                {
-                    "IndexDocumentSuffix":{"injectXmlUnmarshallCode":["response.WebsiteConfiguration.IndexDocumentSuffix = StringUnmarshaller.Instance.Unmarshall(context);"],"skipContextTestExpressionUnmarshallingLogic" : true}
+                    "IndexDocument":{"emitPropertyName":"IndexDocumentSuffix", "injectUnmarshallCode":["unmarshalledObject.WebsiteConfiguration.IndexDocumentSuffix = StringUnmarshaller.Instance.Unmarshall(context);"]}
                 },
                 {
                     "RoutingRules":{
-                        "injectXmlUnmarshallCode":["RoutingRuleCustomUnmarshall(response);","response.WebsiteConfiguration.RoutingRules.Add(RoutingRuleUnmarshaller.Instance.Unmarshall(context));"], 
-                        "skipContextTestExpressionUnmarshallingLogic" : true
+                        "injectUnmarshallCode":["RoutingRuleCustomUnmarshall(unmarshalledObject);","unmarshalledObject.WebsiteConfiguration.RoutingRules.Add(RoutingRuleUnmarshaller.Instance.Unmarshall(context));"]
                     }
                 },
                 {
-                    "RedirectAllRequestsTo":{"injectXmlUnmarshallCode":["response.WebsiteConfiguration.RedirectAllRequestsTo = RoutingRuleRedirectUnmarshaller.Instance.Unmarshall(context);"],
-                    "skipContextTestExpressionUnmarshallingLogic":true}
+                    "RedirectAllRequestsTo":{"injectUnmarshallCode":["unmarshalledObject.WebsiteConfiguration.RedirectAllRequestsTo = RoutingRuleRedirectUnmarshaller.Instance.Unmarshall(context);"]}
                 }
             ],
-            "injectXmlUnmarshallResultCode":["response.WebsiteConfiguration = new WebsiteConfiguration();"]
+            "injectUnmarshallResultCode":["unmarshalledObject.WebsiteConfiguration = new WebsiteConfiguration();"]
         },
         "PutBucketWebsiteRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "WebsiteConfiguration":{
             "modify":[
                 {
-                    "ErrorDocument":{"injectXmlMarshallCode":["ErrorDocumentCustomMarshall(publicRequest, xmlWriter);"]}
+                    "ErrorDocument":{"injectMarshallCode":["ErrorDocumentCustomMarshall(requestObject, context.Writer);"]}
                 },
                 {
-                    "IndexDocument":{"emitPropertyName":"IndexDocumentSuffix"}
+                    "IndexDocument":{"emitPropertyName":"IndexDocumentSuffix", "injectMarshallCode":["IndexDocumentSuffixCustomMarshall(requestObject, context.Writer);"]}
                 },
                 {
-                    "IndexDocumentSuffix":{"injectXmlMarshallCode":["IndexDocumentSuffixCustomMarshall(publicRequest, xmlWriter);"]}
+                    "RedirectAllRequestsTo":{"injectMarshallCode":["RedirectAllRequestsToCustomMarshall(requestObject, context.Writer);"]}
                 }
             ]
         },
         "DeleteBucketWebsiteRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "GetObjectTorrentRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "GetObjectOutput":{
             "modify":[
                 {
-                    "Restore":{"emitPropertyName":"RestoreExpiration"}
+                    "Restore":{"emitPropertyName":"RestoreExpiration", "injectUnmarshallCode":["RestoreExpirationCustomUnmarshall(context, unmarshalledObject);"]}
                 },
                 {
-                    "SSECustomerAlgorithm":{"emitPropertyName":"ServerSideEncryptionCustomerMethod"}
+                    "SSECustomerAlgorithm":{"emitPropertyName":"ServerSideEncryptionCustomerMethod", "injectPropertyGetter":["get { return CustomSSECustomerMethodGetter(); }"]}
                 },
                 {
                     "SSECustomerKeyMD5" : {"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5"}
                 },
                 {
-                    "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId"}
+                    "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId", "injectIsSet":[" return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"]}
                 },
                 {
-                    "Metadata":{"injectXmlUnmarshallCode":["MetadataCustomUnmarshall(context, response);"]}
+                    "Metadata":{"injectUnmarshallCode":["MetadataCustomUnmarshall(context, unmarshalledObject);"]}
                 },
                 {
-                    "RestoreExpiration":{"injectXmlUnmarshallCode":["RestoreExpirationCustomUnmarshall(context, response);"]}
-                },
-                {
-                    "DeleteMarker":{"injectXmlUnmarshallCode":[
+                    "DeleteMarker":{"injectUnmarshallCode":[
                         "if (context.ResponseData.IsHeaderPresent(\"x-amz-delete-marker\"))",
-                        "    response.DeleteMarker = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"x-amz-delete-marker\"));"]}
-                },
-                {
-                    "ServerSideEncryptionKeyManagementServiceKeyId":{"injectXmlIsSet":[" return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"]}
-                },
-                {
-                    "ServerSideEncryptionCustomerMethod":{"injectXmlPropertyGetter":["get { return CustomSSECustomerMethodGetter(); }"]}
+                        "    unmarshalledObject.DeleteMarker = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"x-amz-delete-marker\"));"]}
                 },
                 {
                     "ServerSideEncryption" : {"emitPropertyName": "ServerSideEncryptionMethod"}
                 },
                 {
-                    "TagCount": {"injectXmlPropertyGetter":["get { return this._tagCount ?? 0; }"]}
+                    "TagCount": {"injectPropertyGetter":["get { return this._tagCount ?? 0; }"]}
                 },
                 {
-                    "Expiration" : {"injectXmlUnmarshallCode":[
+                    "Expiration" : {"injectUnmarshallCode":[
                         "if (context.ResponseData.IsHeaderPresent(\"x-amz-expiration\"))",
-                        "    response.Expiration = new Expiration(context.ResponseData.GetHeaderValue(\"x-amz-expiration\"));"
+                        "    unmarshalledObject.Expiration = new Expiration(context.ResponseData.GetHeaderValue(\"x-amz-expiration\"));"
                     
                     ]}
                 },
                 {
-                    "ContentDisposition": {"injectXmlUnmarshallCode":[
+                    "ContentDisposition": {"injectUnmarshallCode":[
                     "if (context.ResponseData.IsHeaderPresent(\"Content-Disposition\"))",
-                    "   response.Headers.ContentDisposition = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Disposition\"));"
+                    "   unmarshalledObject.Headers.ContentDisposition = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Disposition\"));"
                     ]}
                 },
                 {
-                    "ContentEncoding":{"injectXmlUnmarshallCode" : [
+                    "ContentEncoding":{"injectUnmarshallCode" : [
                         "if (context.ResponseData.IsHeaderPresent(\"Content-Encoding\"))",
-                        "   response.Headers.ContentEncoding = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Encoding\"));"
+                        "   unmarshalledObject.Headers.ContentEncoding = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Encoding\"));"
                     ]}
                 },
                 {
-                    "ContentLanguage" : {"injectXmlUnmarshallCode": [
+                    "ContentLanguage" : {"injectUnmarshallCode": [
                         "if (context.ResponseData.IsHeaderPresent(\"Content-Language\"))",
-                        "   response.Headers.ContentLanguage = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Language\"));"
+                        "   unmarshalledObject.Headers.ContentLanguage = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Language\"));"
                     ]}
                 },
                 {
-                    "ContentLength": {"injectXmlUnmarshallCode": [
+                    "ContentLength": {"injectUnmarshallCode": [
                         "if (context.ResponseData.IsHeaderPresent(\"Content-Length\"))",
-                        "    response.Headers.ContentLength = long.Parse(context.ResponseData.GetHeaderValue(\"Content-Length\"), CultureInfo.InvariantCulture);"
+                        "    unmarshalledObject.Headers.ContentLength = long.Parse(context.ResponseData.GetHeaderValue(\"Content-Length\"), CultureInfo.InvariantCulture);"
                     ]}
                 },
                 {
-                    "CacheControl": {"injectXmlUnmarshallCode": [
+                    "CacheControl": {"injectUnmarshallCode": [
                         "if (context.ResponseData.IsHeaderPresent(\"Cache-Control\"))",
-                        "   response.Headers.CacheControl = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Cache-Control\"));"
+                        "   unmarshalledObject.Headers.CacheControl = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Cache-Control\"));"
                     ]}
                 },
                 {
-                    "ContentType" : {"injectXmlUnmarshallCode": [
+                    "ContentType" : {"injectUnmarshallCode": [
                         "if (context.ResponseData.IsHeaderPresent(\"Content-Type\"))",
-                        "    response.Headers.ContentType = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Type\"));"
+                        "    unmarshalledObject.Headers.ContentType = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Content-Type\"));"
                     ]}
                 },
                 {
-                    "Expires":{"injectXmlUnmarshallCode":[
+                    "Expires":{"injectUnmarshallCode":[
                         "if (context.ResponseData.IsHeaderPresent(\"Expires\"))",
-                        "    response.ExpiresString = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Expires\"));"]}
+                        "    unmarshalledObject.ExpiresString = S3Transforms.ToString(context.ResponseData.GetHeaderValue(\"Expires\"));"]}
                 }
             ]
         },
         "GetObjectRequest":{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "IfModifiedSince":{"emitPropertyName":"ModifiedSinceDate"}
+                    "IfModifiedSince":{"emitPropertyName":"ModifiedSinceDate", "injectPropertyGetter":["get { return this._modifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"]}
                 },
                 {
-                    "ModifiedSinceDate": {"injectXmlPropertyGetter":["get { return this._modifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"]}
-                },
-                {
-                    "IfUnmodifiedSince": {"emitPropertyName":"UnmodifiedSinceDate"}
-                },
-                {
-                    "UnmodifiedSinceDate":{"injectXmlPropertyGetter":["get { return this._unmodifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"]}
+                    "IfUnmodifiedSince": {"emitPropertyName":"UnmodifiedSinceDate", "injectPropertyGetter":["get { return this._unmodifiedSinceDate ?? DateTime.SpecifyKind(default, DateTimeKind.Utc); }"]}
                 },
                 {
                     "IfMatch": {"emitPropertyName": "EtagToMatch"}
@@ -1985,31 +1856,29 @@
                     "IfNoneMatch" : {"emitPropertyName": "EtagToNotMatch"}
                 },
                 {
-                    "Range" : {"emitPropertyName" : "ByteRange"}
-                },
-                {
-                    "SSECustomerAlgorithm":{"emitPropertyName":"ServerSideEncryptionCustomerMethod"}
-                },
-                {
-                    "SSECustomerKey" : {"emitPropertyName":"ServerSideEncryptionCustomerProvidedKey"}
-                },
-                {
-                    "SSECustomerKeyMD5" :{"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5"}
-                },
-                {
-                    "PartNumber": {"injectXmlPropertySetter":["set { PartNumberCustomSetter(value); }"]}
-                },
-                {
-                    "ServerSideEncryptionCustomerMethod": {"injectXmlIsSet":["return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != Amazon.S3.ServerSideEncryptionCustomerMethod.None;"]}
-                },
-                {
-                    "ServerSideEncryptionCustomerProvidedKey": {
-                        "injectXmlIsSet":["return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"],
-                        "injectXmlMarshallCode":["ServerSideEncryptionCustomerProvidedKeyCustomMarshall(request, publicRequest);"]
+                    "Range" : {
+                        "emitPropertyName" : "ByteRange",
+                        "injectIsSet":["return this._byteRange != null && this._byteRange.FormattedByteRange != null;"],
+                        "injectMarshallCode":[
+                            "request.Headers[\"Range\"] = publicRequest.ByteRange.FormattedByteRange;"
+                        ]
                     }
                 },
                 {
-                    "ServerSideEncryptionCustomerProvidedKeyMD5":{"injectXmlIsSet":[" return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"]}
+                    "SSECustomerAlgorithm":{"emitPropertyName":"ServerSideEncryptionCustomerMethod", "injectIsSet":["return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != Amazon.S3.ServerSideEncryptionCustomerMethod.None;"]}
+                },
+                {
+                    "SSECustomerKey" : {
+                        "emitPropertyName":"ServerSideEncryptionCustomerProvidedKey",
+                        "injectIsSet":["return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"],
+                        "injectMarshallCode":["ServerSideEncryptionCustomerProvidedKeyCustomMarshall(request, publicRequest);"]
+                    }
+                },
+                {
+                    "SSECustomerKeyMD5" :{"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5", "injectIsSet":[" return !System.String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"]}
+                },
+                {
+                    "PartNumber": {"injectPropertySetter":["set { PartNumberCustomSetter(value); }"]}
                 },
                 {
                     "Key":{"additionalDocumentation" : [
@@ -2030,13 +1899,6 @@
                         "</remarks>\n"
                         ]
                     }
-                },
-                {
-                    "ByteRange":{
-                        "injectXmlIsSet":["return this._byteRange != null && this._byteRange.FormattedByteRange != null;"],
-                        "injectXmlMarshallCode":[
-                            "request.Headers[\"Range\"] = publicRequest.ByteRange.FormattedByteRange;"
-                        ]}
                 },
                 {
                     "ChecksumMode":{"additionalDocumentation":["para\n",
@@ -2061,7 +1923,7 @@
             "modify":[
                 {
                     "Metadata" : {
-                        "injectXmlPropertyGetter":[
+                        "injectPropertyGetter":[
                                     "get {",
                                     "    if (this._metadata == null) this._metadata = new MetadataCollection();",
                                     "    return this._metadata;",
@@ -2072,38 +1934,36 @@
                 },
                 {
                     "SSECustomerAlgorithm":{
-                        "injectXmlIsSet":[
+                        "injectIsSet":[
                             "return this._sseCustomerAlgorithm != null && this._sseCustomerAlgorithm != ServerSideEncryptionCustomerMethod.None;"
                         ]
                     }
                 },
                 {
-                    "ServerSideEncryption" : {"emitPropertyName" : "ServerSideEncryptionMethod"}
-                },
-                {
-                    "ServerSideEncryptionMethod":{
-                        "injectXmlIsSet":[
+                    "ServerSideEncryption" : {
+                        "emitPropertyName" : "ServerSideEncryptionMethod",
+                        "injectIsSet":[
                             "return this._serverSideEncryptionMethod != null && this._serverSideEncryptionMethod != ServerSideEncryptionMethod.None;"
                         ]
                     }
                 },
                 {
-                    "RequestToken":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._requestToken);"]}
+                    "RequestToken":{"injectIsSet":["return !string.IsNullOrEmpty(this._requestToken);"]}
                 },
                 {
-                    "RequestRoute":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._requestRoute);"]}
+                    "RequestRoute":{"injectIsSet":["return !string.IsNullOrEmpty(this._requestRoute);"]}
                 },
                 {
-                    "Restore":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._restore);"]}
+                    "Restore":{"injectIsSet":["return !string.IsNullOrEmpty(this._restore);"]}
                 },
                 {
-                    "SSECustomerKeyMD5":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._sseCustomerKeyMD5);"]}
+                    "SSECustomerKeyMD5":{"injectIsSet":["return !string.IsNullOrEmpty(this._sseCustomerKeyMD5);"]}
                 },
                 {
-                    "SSEKMSKeyId":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._ssekmsKeyId);"]}
+                    "SSEKMSKeyId":{"injectIsSet":["return !string.IsNullOrEmpty(this._ssekmsKeyId);"]}
                 },
                 {
-                    "VersionId":{"injectXmlIsSet":["return !string.IsNullOrEmpty(this._versionId);"]}
+                    "VersionId":{"injectIsSet":["return !string.IsNullOrEmpty(this._versionId);"]}
                 }
             ],
             "excludeFromMarshalling":[
@@ -2120,49 +1980,41 @@
                     "Body" : {"emitPropertyName" : "InputStream"}
                 },
                 {
-                    "ContentMD5" : {"emitPropertyName" : "MD5Digest"}
-                },
-                {
-                    "MD5Digest":{
-                        "injectXmlIsSet":[
+                    "ContentMD5" : {
+                        "emitPropertyName" : "MD5Digest",
+                        "injectIsSet":[
                             "return !string.IsNullOrEmpty(this._md5Digest);"
                         ]
                     }
                 },
                 {
-                    "SSECustomerAlgorithm" : {"emitPropertyName" : "ServerSideEncryptionCustomerMethod"}
-                },
-                {
-                    "SSECustomerKey" : {"emitPropertyName" : "ServerSideEncryptionCustomerProvidedKey"}
-                },
-                {
-                    "SSECustomerKeyMD5" : {"emitPropertyName" : "ServerSideEncryptionCustomerProvidedKeyMD5"}
-                },
-                {
-                    "ExpectedBucketOwner":{
-                        "injectXmlIsSet":[
-                            "return !string.IsNullOrEmpty(this._expectedBucketOwner);"
-                        ]
-                    }
-                },
-                {
-                    "ServerSideEncryptionCustomerMethod":{
-                        "injectXmlIsSet":[
+                    "SSECustomerAlgorithm" : {
+                        "emitPropertyName" : "ServerSideEncryptionCustomerMethod",
+                        "injectIsSet":[
                             "return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != ServerSideEncryptionCustomerMethod.None;"
                         ]
                     }
                 },
                 {
-                    "ServerSideEncryptionCustomerProvidedKey":{
-                        "injectXmlIsSet":[
+                    "SSECustomerKey" : {
+                        "emitPropertyName" : "ServerSideEncryptionCustomerProvidedKey",
+                        "injectIsSet":[
                             "return !string.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"
                         ]
                     }
                 },
                 {
-                    "ServerSideEncryptionCustomerProvidedKeyMD5":{
-                        "injectXmlIsSet":[
+                    "SSECustomerKeyMD5" : {
+                        "emitPropertyName" : "ServerSideEncryptionCustomerProvidedKeyMD5",
+                        "injectIsSet":[
                             "return !string.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"
+                        ]
+                    }
+                },
+                {
+                    "ExpectedBucketOwner":{
+                        "injectIsSet":[
+                            "return !string.IsNullOrEmpty(this._expectedBucketOwner);"
                         ]
                     }
                 }
@@ -2196,83 +2048,55 @@
         "PutObjectRequest":{
             "modify":[
                 {
-                    "ACL": {"emitPropertyName":"CannedACL"}
+                    "ACL": {"emitPropertyName":"CannedACL", "injectIsSet":["return this._cannedACL != null && this._cannedACL != S3CannedACL.NoACL;"]}
                 },
                 {
-                    "CannedACL":{"injectXmlIsSet":["return this._cannedACL != null && this._cannedACL != S3CannedACL.NoACL;"]}
+                    "ContentMD5" :{"emitPropertyName":"MD5Digest", "injectIsSet":["return !String.IsNullOrEmpty(this._md5Digest);"]}
                 },
                 {
-                    "ContentMD5" :{"emitPropertyName":"MD5Digest"}
+                    "ServerSideEncryption":{"emitPropertyName":"ServerSideEncryptionMethod", "injectIsSet":["return this._serverSideEncryptionMethod != null && this._serverSideEncryptionMethod != ServerSideEncryptionMethod.None;"]}
                 },
                 {
-                    "MD5Digest":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._md5Digest);"]}
+                    "SSECustomerAlgorithm":{"emitPropertyName":"ServerSideEncryptionCustomerMethod", "injectIsSet":["return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != Amazon.S3.ServerSideEncryptionCustomerMethod.None;"]}
                 },
                 {
-                    "ServerSideEncryption":{"emitPropertyName":"ServerSideEncryptionMethod"}
+                    "SSECustomerKey":{
+                        "emitPropertyName": "ServerSideEncryptionCustomerProvidedKey",
+                        "injectIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"],
+                        "injectMarshallCode":["ServerSideEncryptionCustomerProvidedKeyCustomMarshall(request, publicRequest);"]
+                    }
                 },
                 {
-                    "ServerSideEncryptionMethod":{"injectXmlIsSet":["return this._serverSideEncryptionMethod != null && this._serverSideEncryptionMethod != ServerSideEncryptionMethod.None;"]}
+                    "SSECustomerKeyMD5":{"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5", "injectIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"]}
                 },
                 {
-                    "SSECustomerAlgorithm":{"emitPropertyName":"ServerSideEncryptionCustomerMethod"}
+                    "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId", "injectIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"]}
                 },
                 {
-                    "ServerSideEncryptionCustomerMethod":{"injectXmlIsSet":["return this._serverSideEncryptionCustomerMethod != null && this._serverSideEncryptionCustomerMethod != Amazon.S3.ServerSideEncryptionCustomerMethod.None;"]}
+                    "SSEKMSEncryptionContext":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceEncryptionContext", "injectIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceEncryptionContext);"]}
                 },
                 {
-                    "SSECustomerKey":{"emitPropertyName": "ServerSideEncryptionCustomerProvidedKey"}
+                    "Tagging":{"emitPropertyName":"TagSet", "injectMarshallCode":["request.Headers[\"x-amz-tagging\"] = Amazon.S3.Util.AmazonS3Util.TagSetToQueryString(publicRequest.TagSet);"]}
                 },
                 {
-                    "ServerSideEncryptionCustomerProvidedKey":{
-                        "injectXmlIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKey);"],
-                        "injectXmlMarshallCode":["ServerSideEncryptionCustomerProvidedKeyCustomMarshall(request, publicRequest);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "SSECustomerKeyMD5":{"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5"}
+                    "IfMatch":{"injectIsSet":["return !String.IsNullOrEmpty(this._ifMatch);"]}
                 },
                 {
-                    "ServerSideEncryptionCustomerProvidedKeyMD5":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionCustomerProvidedKeyMD5);"]}
-                },
-                {
-                    "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId"}
-                },
-                {
-                    "ServerSideEncryptionKeyManagementServiceKeyId":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"]}
-                },
-                {
-                    "SSEKMSEncryptionContext":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceEncryptionContext"}
-                },
-                {
-                    "ServerSideEncryptionKeyManagementServiceEncryptionContext":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceEncryptionContext);"]}
-                },
-                {
-                    "Tagging":{"emitPropertyName":"TagSet"}
-                },
-                {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
-                },
-                {
-                    "IfMatch":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._ifMatch);"]}
-                },
-                {
-                    "IfNoneMatch":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._ifNoneMatch);"]}
-                },
-                {
-                    "TagSet":{"injectXmlMarshallCode":["request.Headers[\"x-amz-tagging\"] = Amazon.S3.Util.AmazonS3Util.TagSetToQueryString(publicRequest.TagSet);"]}
+                    "IfNoneMatch":{"injectIsSet":["return !String.IsNullOrEmpty(this._ifNoneMatch);"]}
                 },
                 {
                     "ContentType": {
-                        "injectXmlPropertyGetter":["get { return this.Headers.ContentType; }"],
-                        "injectXmlPropertySetter":["set { this.Headers.ContentType = value; }"],
+                        "injectPropertyGetter":["get { return this.Headers.ContentType; }"],
+                        "injectPropertySetter":["set { this.Headers.ContentType = value; }"],
                         "skipXmlIsSet" : true,
                         "skipPrivateMember" : true
                     }
                 },
                 {
-                    "Body":{"emitPropertyName":"InputStream"}
-                },
-                {
-                    "InputStream":{"additionalDocumentation":["<para>Input stream for the request; content for the request will be read from the stream.</para>"]}
+                    "Body":{"emitPropertyName":"InputStream", "additionalDocumentation":["<para>Input stream for the request; content for the request will be read from the stream.</para>"]}
                 }
             ],
             "exclude":[
@@ -2305,66 +2129,58 @@
                     "SSECustomerKeyMD5":{"emitPropertyName":"ServerSideEncryptionCustomerProvidedKeyMD5"}
                 },
                 {
-                    "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId"}
+                    "SSEKMSKeyId":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceKeyId", "injectIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"]}
                 },
                 {
                     "SSEKMSEncryptionContext":{"emitPropertyName":"ServerSideEncryptionKeyManagementServiceEncryptionContext"}
                 },
                 {
-                    "ServerSideEncryptionKeyManagementServiceKeyId":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._serverSideEncryptionKeyManagementServiceKeyId);"]}
-                },
-                {
-                    "Expiration":{"injectXmlUnmarshallCode":[
+                    "Expiration":{"injectUnmarshallCode":[
                         "if (context.ResponseData.IsHeaderPresent(\"x-amz-expiration\"))",
-                        "   response.Expiration = new Expiration(context.ResponseData.GetHeaderValue(\"x-amz-expiration\"));"]}
+                        "   unmarshalledObject.Expiration = new Expiration(context.ResponseData.GetHeaderValue(\"x-amz-expiration\"));"]}
                 }
             ]
         },
         "UpdateBucketMetadataInventoryTableConfigurationRequest": {
             "modify" :[
                 {
-                    "ContentMD5" : {"injectXmlIsSet":["return !String.IsNullOrEmpty(this._contentMD5);"]}
+                    "ContentMD5" : {"injectIsSet":["return !String.IsNullOrEmpty(this._contentMD5);"]}
                 },
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "GetBucketVersioningRequest" :{
             "modify":[
                 {
-                    "ExpectedBucketOwner":{"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
+                    "ExpectedBucketOwner":{"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 }
             ]
         },
         "GetBucketVersioningOutput":{
             "modify":[
                 {
-                    "MFADelete":{"skipContextTestExpressionUnmarshallingLogic" : true, "injectXmlUnmarshallCode":["response.VersioningConfig.EnableMfaDelete = string.Equals(StringUnmarshaller.GetInstance().Unmarshall(context), \"Enabled\");"]}
+                    "MFADelete":{"injectUnmarshallCode":["unmarshalledObject.VersioningConfig.EnableMfaDelete = string.Equals(StringUnmarshaller.GetInstance().Unmarshall(context), \"Enabled\");"]}
                 },
                 {
-                    "Status":{"skipContextTestExpressionUnmarshallingLogic" : true, "injectXmlUnmarshallCode":[" response.VersioningConfig.Status = StringUnmarshaller.GetInstance().Unmarshall(context);"]}
+                    "Status":{"injectUnmarshallCode":[" unmarshalledObject.VersioningConfig.Status = StringUnmarshaller.GetInstance().Unmarshall(context);"]}
                 }
             ]
         },
         "PutBucketVersioningRequest": {
             "modify": [
                 {
-                    "VersioningConfiguration": { "emitPropertyName": "VersioningConfig" }
+                    "VersioningConfiguration": {"emitPropertyName": "VersioningConfig", "injectPropertyGetter":["get { return this._versioningConfig ?? new S3BucketVersioningConfig(); }"]}
                 },
                 {
-                    "VersioningConfig":{"injectXmlPropertyGetter":["get { return this._versioningConfig ?? new S3BucketVersioningConfig(); }"]}
+                    "ExpectedBucketOwner": {"injectIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
                 },
                 {
-                    "ExpectedBucketOwner": {"injectXmlIsSet":["return !String.IsNullOrEmpty(this._expectedBucketOwner);"]}
-                },
-                {
-                    "MFA":{"emitPropertyName":"MfaCodes"}
-                },
-                {
-                    "MfaCodes":{
-                        "injectXmlIsSet":["return this._mfaCodes != null && !System.String.IsNullOrEmpty(_mfaCodes.SerialNumber) && !System.String.IsNullOrEmpty(_mfaCodes.AuthenticationValue);"],
-                        "injectXmlMarshallCode":["request.Headers[\"x-amz-mfa\"] = publicRequest.MfaCodes.FormattedMfaCodes;"]
+                    "MFA":{
+                        "emitPropertyName":"MfaCodes",
+                        "injectIsSet":["return this._mfaCodes != null && !System.String.IsNullOrEmpty(_mfaCodes.SerialNumber) && !System.String.IsNullOrEmpty(_mfaCodes.AuthenticationValue);"],
+                        "injectMarshallCode":["request.Headers[\"x-amz-mfa\"] = publicRequest.MfaCodes.FormattedMfaCodes;"]
                     }
                 }
             ],
@@ -2372,23 +2188,37 @@
                 "ContentMD5"
             ]
         },
-        "S3BucketVersioningConfig":{
+        "VersioningConfiguration":{
             "modify":[
                 {
-                    "MFADelete": {"emitPropertyName" : "EnableMfaDelete"}
-                },
-                {
-                    "EnableMfaDelete":{
-                        "injectXmlIsSet":["return this._enableMfaDelete.HasValue;"],
-                        "injectXmlMarshallCode":[
-                            "if (publicRequest.VersioningConfig.IsSetEnableMfaDelete())",
-                            "   xmlWriter.WriteElementString(\"MfaDelete\", publicRequest.VersioningConfig.EnableMfaDelete.Value ? \"Enabled\" : \"Disabled\");"]
+                    "MFADelete": {
+                        "emitPropertyName" : "EnableMfaDelete",
+                        "injectIsSet":["return this._enableMfaDelete.HasValue;"],
+                        "injectMarshallCode":[
+                            "if (requestObject.IsSetEnableMfaDelete())",
+                            "   context.Writer.WriteElementString(\"MfaDelete\", requestObject.EnableMfaDelete.Value ? \"Enabled\" : \"Disabled\");"]
                     }
                 },
                 {
                     "Status" : {
-                        "injectXmlIsSet":[" return this._status != null && this._status != VersionStatus.Off;"],
-                        "injectXmlPrivateMemberAssignment":["private VersionStatus _status = \"Off\";"]
+                        "injectIsSet":[" return this._status != null && this._status != VersionStatus.Off;"],
+                        "injectPrivateMemberAssignment":["private VersionStatus _status = \"Off\";"]
+                    }
+                }
+            ]
+        },
+        "Grant":{
+            "modify":[
+                {
+                    "Grantee":{
+                        "injectMarshallCode":[
+                            "if (requestObject.IsSetGrantee())",
+                            "{",
+                            "    context.Writer.WriteStartElement(\"xsi\", \"Grantee\", \"http://www.w3.org/2001/XMLSchema-instance\");",
+                            "    S3GranteeMarshaller.Instance.Marshall(requestObject.Grantee, context);",
+                            "    context.Writer.WriteEndElement();",
+                            "}"
+                        ]
                     }
                 }
             ]
@@ -2422,17 +2252,8 @@
         "UploadPartCopy": {
             "name": "CopyPart"
         },
-        "GetBucketNotification": {
-            "exclude": true
-        },
-        "GetBucketLifecycle": {
-            "exclude": true
-        },
-        "PutBucketLifecycle": {
-            "exclude": true
-        },
-        "PutBucketNotification": {
-            "exclude": true
+        "SelectObjectContent": {
+            "clientMethodOnly": true
         },
         "PutBucketNotificationConfiguration": {
             "name": "PutBucketNotification"
@@ -2449,11 +2270,6 @@
         "GetBucketReplication": {
             "documentation": "Retrieves the replication configuration for the given Amazon S3 bucket."
         },
-        "ListVersions":{
-            "excludeResultKey":[
-                "DeleteMarkers"
-            ]
-        },
         "ListParts":{
             "excludePaginators":true
         },
@@ -2462,6 +2278,22 @@
         },
         "PutObject":{
             "skipChecksumDuringMarshalling": true
+        }
+    },
+    "paginators": {
+        "ListMultipartUploads": {
+            "inputToken": ["KeyMarker", "UploadIdMarker"],
+            "outputToken": ["NextKeyMarker", "NextUploadIdMarker"],
+            "pageSize": "MaxUploads"
+        },
+        "ListObjectVersions": {
+            "inputToken": ["KeyMarker", "VersionIdMarker"],
+            "outputToken": ["NextKeyMarker", "NextVersionIdMarker"],
+            "pageSize": "MaxKeys",
+            "items": ["Versions"]
+        },
+        "ListObjectsV2": {
+            "items": ["Contents"]
         }
     },
     "shapeSubstitutions":{
@@ -2513,9 +2345,6 @@
         "Transition" : {
             "renameShape" : "LifecycleTransition"
         },
-        "Rule" :{
-            "renameShape" : "LifecycleRule"
-        },
         "AccessControlPolicy":{
             "renameShape" : "S3AccessControlList"
         },
@@ -2540,9 +2369,6 @@
         "Encryption":{
             "renameShape":"S3Encryption"
         },
-        "GlacierJobParameters":{
-            "renameShape":"GlacierJobTier"
-        },
         "JSONType":{
             "renameShape":"JsonType"
         },
@@ -2561,9 +2387,7 @@
         "LoggingEnabled":{
             "renameShape":"S3BucketLoggingConfig"
         },
-        "TargetGrant":{
-            "renameShape":"S3Grant"
-        },
+        "TargetGrant":{"emitAsShape": "Grant"},
         "Redirect":{
             "renameShape":"RoutingRuleRedirect"
         },
@@ -2591,9 +2415,19 @@
                 "Type": "string",
                 "Marshaller" : "StringUtils.FromString",
                 "Unmarshaller" : "StringUnmarshaller"
+            },
+            "PartNumberMarker":{
+                "Type" : "int?",
+                "Marshaller" : "StringUtils.FromInt",
+                "Unmarshaller" : "NullableIntUnmarshaller"
+            },
+            "NextPartNumberMarker":{
+                "Type" : "int?",
+                "Marshaller" : "StringUtils.FromInt",
+                "Unmarshaller" : "NullableIntUnmarshaller"
             }
         },
-        "PutBucketConfiguration":{
+        "CreateBucketConfiguration":{
             "LocationConstraint":{
                 "Type": "BucketLocationConstraint",
                 "Marshaller": "StringUtils.FromString",
@@ -2628,7 +2462,7 @@
                 "Unmarshaller": "StringUnmarshaller"
             }
         },
-        "S3Grant":{
+        "Grant":{
             "Permission":{
                 "Type": "S3Permission",
                 "Marshaller": "StringUtils.FromString",
@@ -2722,27 +2556,21 @@
             "Events" : {
                 "Type" : "List<EventType>",
                 "Marshaller" : "StringUtils.FromString",
-                "Unmarshaller" : "StringUnmarshaller",
-                "isFlattened": true,
-                "alternateLocationName": "Event"
+                "Unmarshaller" : "StringUnmarshaller"
             }
         },
         "QueueConfiguration" : {
             "Events" : {
                 "Type" : "List<EventType>",
                 "Marshaller" : "StringUtils.FromString",
-                "Unmarshaller" : "StringUnmarshaller",
-                "isFlattened": true,
-                "alternateLocationName" : "Event"
+                "Unmarshaller" : "StringUnmarshaller"
             }
         },
         "LambdaFunctionConfiguration":{
             "Events" : {
                 "Type" : "List<EventType>",
                 "Marshaller" : "StringUtils.FromString",
-                "Unmarshaller" : "StringUnmarshaller",
-                "isFlattened": true,
-                "alternateLocationName" : "Event"
+                "Unmarshaller" : "StringUnmarshaller"
             }
         },
         "HeadObjectRequest":{
@@ -2757,11 +2585,6 @@
                 "Type" : "Expiration",
                 "Marshaller" :"StringUtils.FromString",
                 "Unmarshaller":"StringUnmarshaller"
-            },
-            "DeleteMarker":{
-                "Type":"string",
-                "Marshaller": "StringUtils.FromString",
-                "Unmarshaller": "StringUnmarshaller"
             }
         },
         "ListObjectsV2Output": {
@@ -2854,7 +2677,7 @@
                 "Unmarshaller": "StringUnmarshaller"
             }
         },
-        "LifecycleRuleNoncurrentVersionTransition":{
+        "NoncurrentVersionTransition":{
             "StorageClass":{
                 "Type": "S3StorageClass",
                 "Marshaller" : "StringUtils.FromString",
@@ -2875,14 +2698,14 @@
                 "Unmarshaller" : "StringUnmarshaller"
             }
         },
-        "LifecycleTransition":{
+        "Transition":{
             "StorageClass":{
                 "Type": "S3StorageClass",
                 "Marshaller" : "StringUtils.FromString",
                 "Unmarshaller" : "StringUnmarshaller"
             }
         },
-        "S3Object":{
+        "Object":{
             "StorageClass":{
                 "Type": "S3StorageClass",
                 "Marshaller" : "StringUtils.FromString",
@@ -2927,7 +2750,7 @@
                 "alternateLocationName":"IndexDocument/Suffix"
             }
         },
-        "RoutingRuleRedirect":{
+        "Redirect":{
             "Protocol":{
                 "Type":"string"
             }
@@ -2969,9 +2792,6 @@
             "Metadata" : {
                 "Type" : "MetadataCollection"
             },
-            "Body" : {
-                "Type" : "Stream"
-            },
             "SSECustomerAlgorithm":{
                 "Type": "ServerSideEncryptionCustomerMethod",
                 "Marshaller": "StringUtils.FromString",
@@ -2988,9 +2808,6 @@
             }
         },
         "UploadPartRequest":{
-            "InputStream" : {
-                "Type" : "Stream"
-            },
             "ServerSideEncryptionCustomerMethod":{
                 "Type": "ServerSideEncryptionCustomerMethod",
                 "Marshaller": "StringUtils.FromString",
@@ -3000,9 +2817,6 @@
         "PutObjectRequest":{
             "TagSet":{
                 "Type":"List<Tag>"
-            },
-            "InputStream":{
-                "Type":"Stream"
             },
             "ServerSideEncryptionCustomerMethod":{
                 "Type":"ServerSideEncryptionCustomerMethod"
@@ -3025,17 +2839,51 @@
                 "Type":"MfaCodes"
             }
         },
-        "S3BucketVersioningConfig":{
+        "VersioningConfiguration":{
             "EnableMfaDelete":{
                 "Type":"bool?"
             },
             "Status" :{
                 "Type": "VersionStatus"
             }
+        },
+        "RestoreObjectRequest": {
+            "Tier": {
+                "Type": "GlacierJobTier"
+            }
+        },
+        "RestoreRequest": {
+            "GlacierJobParameters": {
+                "Type": "GlacierJobTier"
+            }
+        },
+        "GetObjectAttributesParts":{
+            "PartNumberMarker":{
+                "Type" : "int?",
+                "Marshaller" : "StringUtils.FromInt",
+                "Unmarshaller" : "NullableIntUnmarshaller"
+            },
+            "NextPartNumberMarker":{
+                "Type" : "int?",
+                "Marshaller" : "StringUtils.FromInt",
+                "Unmarshaller" : "NullableIntUnmarshaller"
+            }
+        },
+        "GetObjectAttributesRequest":{
+            "PartNumberMarker":{
+                "Type" : "int?",
+                "Marshaller" : "StringUtils.FromInt",
+                "Unmarshaller" : "NullableIntUnmarshaller"
+            }
+        },
+        "PutObjectAnnotationRequest":{
+            "AnnotationPayload":{
+                "Type" : "MemoryStream"
+            }
         }
     },
     "excludeMembers":{
-        "PartDetail":[
+        "Part":[
             "ChecksumCRC32",
             "ChecksumCRC32C",
             "ChecksumCRC64NVME",
@@ -3061,7 +2909,7 @@
             "Events",
             "Filter"
         ],
-        "S3ObjectVersion":[
+        "ObjectVersion":[
             "ChecksumAlgorithm",
             "ChecksumType",
             "ETag",
@@ -3095,40 +2943,17 @@
             "MFADelete"
         ]
     },
-    "unwrapXmlOutput":{
-        "GetBucketLocationOutput": true
-    },
     "inheritAlternateBaseClass":{
-        "PutBucketRequest": {
-            "alternateBaseClass" : "PutWithACLRequest"
-        },
-        "InitiateMultipartUploadRequest":{
-            "alternateBaseClass": "PutWithACLRequest"
-        },
-        "LambdaFunctionConfiguration" : {
-            "alternateBaseClass" : "NotificationConfiguration"
-        },
-        "QueueConfiguration" : {
-            "alternateBaseClass" : "NotificationConfiguration"
-        },
-        "TopicConfiguration": {
-            "alternateBaseClass" : "NotificationConfiguration"
-        },
-        "S3ObjectVersion" :{
-            "alternateBaseClass" : "S3Object"
-        },
-        "PartDetail":{
-            "alternateBaseClass": "PartETag"
-        },
-        "CopyObjectRequest":{
-            "alternateBaseClass": "PutWithACLRequest"
-        },
-        "PartETag":{
-            "alternateBaseClass": "IComparable<PartETag>"
-        },
-        "PutObjectRequest":{
-            "alternateBaseClass" : "PutWithACLRequest"
-        }
+        "CreateBucketRequest": "PutWithACLRequest",
+        "CreateMultipartUploadRequest": "PutWithACLRequest",
+        "LambdaFunctionConfiguration": "NotificationConfiguration",
+        "QueueConfiguration": "NotificationConfiguration",
+        "TopicConfiguration": "NotificationConfiguration",
+        "ObjectVersion": "S3Object",
+        "Part": "PartETag",
+        "CopyObjectRequest": "PutWithACLRequest",
+        "CompletedPart": "IComparable<PartETag>",
+        "PutObjectRequest": "PutWithACLRequest"
     },
     "flattenShapes" : {
         "PutBucketNotificationConfigurationRequest" : [
@@ -3167,7 +2992,7 @@
         "IntelligentTieringFilter",
         "IntelligentTieringAndOperator",
         "InventoryFilter",
-        "GlacierJobTier",
+        "GlacierJobParameters",
         "CompletedMultipartUpload",
         "BucketLoggingStatus",
         "ErrorDocument",

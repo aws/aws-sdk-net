@@ -30,8 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// The specified repository contains images. To delete a repository that contains images,
-    /// you must force the deletion with the <c>force</c> parameter.
+    /// The specified repository contains images. Remove the images from the repository, then
+    /// try again. For a free repository, you can also delete the repository and its images
+    /// with the <c>force</c> parameter of <c>DeleteRepository</c>. <c>DeletePremiumRepository</c>
+    /// doesn't support <c>force</c>.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

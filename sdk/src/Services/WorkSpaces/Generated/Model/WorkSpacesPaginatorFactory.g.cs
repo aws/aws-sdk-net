@@ -79,5 +79,61 @@ namespace Amazon.WorkSpaces.Model
         {
             return new ListAccountLinksPaginator(this.client, request);
         }
+
+        /// <summary>
+        /// Paginator for ListAccountModels operation
+        /// </summary>
+        public IListAccountModelsPaginator ListAccountModels(ListAccountModelsRequest request)
+        {
+            return new ListAccountModelsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListAgentEnforcedPolicies operation
+        /// </summary>
+        public IListAgentEnforcedPoliciesPaginator ListAgentEnforcedPolicies(ListAgentEnforcedPoliciesRequest request)
+        {
+            return new ListAgentEnforcedPoliciesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListAgenticConnectors operation
+        /// </summary>
+        public IListAgenticConnectorsPaginator ListAgenticConnectors(ListAgenticConnectorsRequest request)
+        {
+            return new ListAgenticConnectorsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListAgenticContexts operation
+        /// </summary>
+        public IListAgenticContextsPaginator ListAgenticContexts(ListAgenticContextsRequest request)
+        {
+            return new ListAgenticContextsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListAgenticPersonaConfigurations operation
+        /// </summary>
+        public IListAgenticPersonaConfigurationsPaginator ListAgenticPersonaConfigurations(ListAgenticPersonaConfigurationsRequest request)
+        {
+            return new ListAgenticPersonaConfigurationsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListSupportedModels operation
+        /// </summary>
+        public IListSupportedModelsPaginator ListSupportedModels(ListSupportedModelsRequest request)
+        {
+            return new ListSupportedModelsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListWorkspaceEnforcedPolicies operation
+        /// </summary>
+        public IListWorkspaceEnforcedPoliciesPaginator ListWorkspaceEnforcedPolicies(ListWorkspaceEnforcedPoliciesRequest request)
+        {
+            return new ListWorkspaceEnforcedPoliciesPaginator(this.client, request);
+        }
     }
 }

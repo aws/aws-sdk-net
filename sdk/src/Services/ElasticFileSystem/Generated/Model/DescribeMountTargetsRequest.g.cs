@@ -36,6 +36,7 @@ namespace Amazon.ElasticFileSystem.Model
     /// the response is unspecified. <para> This operation requires permissions for the <c>elasticfilesystem:DescribeMountTargets</c>
     /// action, on either the file system ID that you specify in <c>FileSystemId</c>, or on
     /// the file system of the mount target that you specify in <c>MountTargetId</c>. </para>
+    /// <para> The corresponding CLI command is <c>describe-mount-targets</c>. </para>
     /// </summary>
     public partial class DescribeMountTargetsRequest : AmazonElasticFileSystemRequest
     {

@@ -35,7 +35,7 @@ namespace Amazon.ECRPublic.Model
     /// with Docker version 1.9, the Docker client compresses image layers before pushing
     /// them to a V2 Docker registry. The output of the <c>docker images</c> command shows
     /// the uncompressed image size. Therefore, it might return a larger image size than the
-    /// image sizes that are returned by <a>DescribeImages</a>. </para> </note>
+    /// image sizes that are returned by <c>DescribeImages</c>. </para> </note>
     /// </summary>
     public partial class DescribeImagesRequest : AmazonECRPublicRequest
     {
@@ -125,5 +125,28 @@ namespace Amazon.ECRPublic.Model
         /// Checks to see if the RepositoryName property is set.
         /// </summary>
         internal bool IsSetRepositoryName() => this.RepositoryName != null;
+
+        /// <summary>
+        /// Gets and sets the property RepositoryType. 
+        /// <para>
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses <c>FREE</c>.
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>FREE</c>: A free repository.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>PREMIUM</c>: A premium repository that holds paid content.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public RepositoryType RepositoryType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RepositoryType property is set.
+        /// </summary>
+        internal bool IsSetRepositoryType() => this.RepositoryType != null;
     }
 }

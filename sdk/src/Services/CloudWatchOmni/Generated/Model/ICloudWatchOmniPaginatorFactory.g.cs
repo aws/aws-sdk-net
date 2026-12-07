@@ -63,6 +63,12 @@ namespace Amazon.CloudWatchOmni.Model
         IListAlertsPaginator ListAlerts(ListAlertsRequest request);
 
         /// <summary>
+        /// Paginator for ListAnomalies operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAnomaliesPaginator ListAnomalies(ListAnomaliesRequest request);
+
+        /// <summary>
         /// Paginator for ListDomainAccessGrantsForOrganization operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -75,16 +81,46 @@ namespace Amazon.CloudWatchOmni.Model
         IListDomainsPaginator ListDomains(ListDomainsRequest request);
 
         /// <summary>
+        /// Paginator for ListExperimentRuns operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListExperimentRunsPaginator ListExperimentRuns(ListExperimentRunsRequest request);
+
+        /// <summary>
+        /// Paginator for ListExperiments operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListExperimentsPaginator ListExperiments(ListExperimentsRequest request);
+
+        /// <summary>
         /// Paginator for ListIntegrations operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListIntegrationsPaginator ListIntegrations(ListIntegrationsRequest request);
 
         /// <summary>
+        /// Paginator for ListLookups operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListLookupsPaginator ListLookups(ListLookupsRequest request);
+
+        /// <summary>
+        /// Paginator for ListObservations operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListObservationsPaginator ListObservations(ListObservationsRequest request);
+
+        /// <summary>
         /// Paginator for ListOmniDashboards operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListOmniDashboardsPaginator ListOmniDashboards(ListOmniDashboardsRequest request);
+
+        /// <summary>
+        /// Paginator for ListOmniSlos operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListOmniSlosPaginator ListOmniSlos(ListOmniSlosRequest request);
 
         /// <summary>
         /// Paginator for ListSpaces operation

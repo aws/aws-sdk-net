@@ -98,7 +98,7 @@ namespace Amazon.EC2.Model
         /// The maximum number of results to return in a single call.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 5, Max = 1000)]
+        [AWSProperty(Min = 1, Max = 1000)]
         public int? MaxResults { get; set; }
 
         /// <summary>

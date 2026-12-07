@@ -412,7 +412,14 @@ writer gets swaps by reusing those helpers; an omitted override keeps the modele
 - CBOR body: `WriteInt64({Marshaller}(x))` for the epoch-millis marshaller, else `WriteTextString`; reads use
   `Cbor{Unmarshaller}.Instance` (as C2J). The wire type stays the modeled one, so a swap on a string member
   (the runtime cannot read a text string as another type) or a namespace-qualified name fails loud.
-- A response header swap that names an `Unmarshaller` fails loud (not supported yet).
+- Response headers ignore the swap's `Unmarshaller`, as in C2J.
+- restXml swapped list: the unmarshaller reads each item with `{Unmarshaller}.Instance` (S3's `CommonPrefixes`) and
+  fails loud without one. The marshaller writes a list of scalars as modeled, ignoring its `Marshaller`, as C2J does.
+- restXml swapped structure: both writers fail loud (S3 reads and writes them with injected code). The marshaller also
+  fails loud on a swapped list of structures.
+- A swapped `@httpPrefixHeaders` request member fails loud; send it with `injectMarshallCode` or exclude it with
+  `excludeFromMarshalling` (S3's `Metadata`).
+- A path `alternateLocationName` (S3's `ErrorDocument/Key`) is read at that path; the marshaller fails loud on it.
 
 ## Error Dispatch
 
@@ -500,15 +507,32 @@ Writers and their output are pinned by `RestXmlCodegenTests` and the restXml pro
   (C2J parity), not a JSON reader. A structure `@httpPayload` is matched by its root element name through
   that loop; string/blob/streaming payloads read the raw stream via the shared,
   protocol-aware `MarshallerCommon.WritePayloadUnmarshall`. Header/`@httpResponseCode` reads are the
-  restJson1 emitters. The s3control `allowEmptyResult` customization returns early on a successful empty
+  restJson1 emitters. `aws.customizations#s3UnwrappedXmlOutput` matches at depth 1. The s3control `allowEmptyResult` customization returns early on a successful empty
   body (the loop would otherwise throw); it is rejected at generation time on any non-restXml protocol.
+- **S3 hooks** (restXml only) — `excludeFromMarshalling` / `excludeFromUnmarshalling` list members, by emitted
+  name, that hand-written code sends or reads. `skipXmlIsSet` drops a member's `IsSet`, so its string body element
+  is sent unguarded. `injectMarshallCode` lines replace a member's write, and
+  `injectMarshallCodeInPayload` lines come before the payload's root.
+  `injectUnmarshallCode` lines replace a member's read, `skipXmlTestExpression` drops the `TestExpression` around
+  it, and `injectUnmarshallResultCode` lines are written in `UnmarshallResult`, before the first `context.Read()`.
 - **Errors** — `XmlErrorResponseUnmarshaller` parses the `ErrorResponse/Error/Code` envelope; dispatch is
   on `errorResponse.Code` against the Smithy shape name, same structure as the JSON path. S3 supplies its own
   error handling through `service.customErrorHandling`, whose three parts are all required (a partial set fails at
   load): `responseUnmarshallerBaseClass` (which handles unmodeled errors, so only an operation with modeled errors
   overrides `UnmarshallException`), `errorResponseType` (parsed by `{type}Unmarshaller`; exception unmarshallers
   pass its `Id2`/`AmzCfId`) and `exceptionFactory` (the base's fallback for an unmatched code). Setting it also
-  skips the generated service exception, since the hand-written one takes those ids.
+  skips the generated service exception, since the hand-written one takes those ids. Modeled errors are dispatched
+  only when the body is non-empty: S3's error response falls back to the status text for `Code`, so a body-less
+  HEAD 404 would match HeadObject/HeadBucket's `NotFound` and fail reading XML; C2J returned the factory's exception.
+- **S3 customizations** — `CustomizationTransform` folds these `inject` keys into the model, so the writers
+  above handle them:
+  - `inject.location` (only `header`) binds the member to `@httpHeader(locationName ?? member)`, or a map to
+    `@httpPrefixHeaders(locationName ?? "")`; `locationName` is then not an `@xmlName`.
+  - `inject.originalMember` names an excluded member of the same shape whose `@xmlName` and `@contextParam` the
+    injected member takes, which is all C2J reads from it; its HTTP binding stays behind.
+  - `inject.originalMemberIsOutsideContainingShape` + `outsideOriginalMember` (`"Shape,Member"`) make the injected
+    member a copy of another shape's member, target included (`shape` must name that target as modeled), minus
+    `@httpPayload`, which C2J keeps on the containing shape.
 
 ## awsQueryCompatible
 

@@ -109,6 +109,18 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ElasticFileSystem.Model.CreateMountSessionRequest.FileSystemId</property>
+    <min>0</min>
+    <max>128</max>
+    <pattern>^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ElasticFileSystem.Model.CreateMountSessionResponse.FileSystemId</property>
+    <min>0</min>
+    <max>128</max>
+    <pattern>^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ElasticFileSystem.Model.CreateMountTargetRequest.FileSystemId</property>
     <min>0</min>
     <max>128</max>
@@ -194,7 +206,7 @@
     <property>Amazon.ElasticFileSystem.Model.CreateReplicationConfigurationResponse.SourceFileSystemRegion</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$</pattern>
+    <pattern>^[a-z]{2,4}-((iso[a-z]{0,1}-)|(gov-)|(de-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ElasticFileSystem.Model.CreateTagsRequest.FileSystemId</property>
@@ -644,7 +656,7 @@
     <property>Amazon.ElasticFileSystem.Model.Destination.Region</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$</pattern>
+    <pattern>^[a-z]{2,4}-((iso[a-z]{0,1}-)|(gov-)|(de-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ElasticFileSystem.Model.Destination.RoleArn</property>
@@ -674,7 +686,7 @@
     <property>Amazon.ElasticFileSystem.Model.DestinationToCreate.Region</property>
     <min>1</min>
     <max>64</max>
-    <pattern>^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$</pattern>
+    <pattern>^[a-z]{2,4}-((iso[a-z]{0,1}-)|(gov-)|(de-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ElasticFileSystem.Model.DestinationToCreate.RoleArn</property>
@@ -745,6 +757,22 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ElasticFileSystem.Model.MountSessionEndpoint.Ipv4Address</property>
+    <min>7</min>
+    <max>15</max>
+    <pattern>^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ElasticFileSystem.Model.MountSessionEndpoint.Ipv6Address</property>
+    <min>3</min>
+    <max>39</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ElasticFileSystem.Model.MountSessionEndpoint.MountToken</property>
+    <min>0</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ElasticFileSystem.Model.MountTargetConflictException.ErrorCode</property>
     <min>1</min>
   </property-value-rule>
@@ -804,7 +832,7 @@
     <property>Amazon.ElasticFileSystem.Model.Tag.Key</property>
     <min>1</min>
     <max>128</max>
-    <pattern>^(?![aA]{1}[wW]{1}[sS]{1}:)([\p{L}\p{Z}\p{N}_.:/=+\-@]+)$</pattern>
+    <pattern>^([\p{L}\p{Z}\p{N}_.:/=+\-@]+)$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ElasticFileSystem.Model.Tag.Value</property>

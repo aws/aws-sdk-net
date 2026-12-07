@@ -123,7 +123,7 @@ namespace Amazon.S3.Model
             get { return this.Headers.ContentLanguage; }
             set { this.Headers.ContentLanguage = value; }
         }
-#if BCL
+#if NETFRAMEWORK
 
         /// <summary>
         /// Writes the content of the ResponseStream a file indicated by the filePath argument.
@@ -275,7 +275,6 @@ namespace Amazon.S3.Model
             }
         }
 
-#if BCL || NETSTANDARD
         /// <summary>
         /// Copies data from ResponseStream to destination stream with progress tracking and validation.
         /// Internal method to enable reuse across different download scenarios.
@@ -293,7 +292,7 @@ namespace Amazon.S3.Model
             bool validateSize = true)
         {
             long current = 0;
-#if NETSTANDARD
+#if !NETFRAMEWORK
             Stream stream = this.ResponseStream;
 #else
             Stream stream = new BufferedStream(this.ResponseStream);
@@ -357,7 +356,6 @@ namespace Amazon.S3.Model
                 downloadStream.Dispose();
             }
         }
-#endif
     }
     /// <summary>
     /// Encapsulates the information needed to provide

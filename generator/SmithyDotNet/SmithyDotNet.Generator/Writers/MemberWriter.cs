@@ -1,3 +1,5 @@
+using SmithyDotNet.Generator.Generation;
+
 namespace SmithyDotNet.Generator.Writers;
 
 /// <summary>
@@ -32,7 +34,9 @@ public static class MemberWriter
 
     private static void WriteMember(CodeWriter writer, Member member)
     {
-        var field = member.EmitIsSetProperties ? WriteBackingField(writer, member) : null;
+        var hasAccessor = member.CustomGetter is not null || member.CustomSetter is not null;
+        var hasField = member.EmitIsSetProperties || hasAccessor || member.CustomFieldDeclaration is not null || member.CustomIsSet is not null;
+        var field = hasField && !member.SkipPrivateMember ? WriteBackingField(writer, member, hasAccessor) : null;
 
         writer.WriteLine("/// <summary>");
         var cleanedDoc = DocumentationFormatter.Cleanup($"Gets and sets the property {member.PropertyName}. {member.Documentation}");
@@ -52,6 +56,13 @@ public static class MemberWriter
         }
 
         writer.WriteLine("/// </summary>");
+
+        // Not cleaned up, as in C2J: the entries are already C# doc markup. C2J reads them into a HashSet, so a repeated
+        // entry (S3's GetObjectRequest.Key repeats "<para>\n") ships once.
+        if (member.AdditionalDocumentation is { } additionalDocumentation)
+        {
+            DocumentationFormatter.WriteCommentBlock(writer, string.Concat(additionalDocumentation.Distinct()));
+        }
 
         if (member.Obsolete is string obsolete)
         {
@@ -79,10 +90,21 @@ public static class MemberWriter
         }
 
         var declaration = $"{(member.IsInternal ? "internal" : "public")} {modifier}{member.Type.DotNetType} {member.PropertyName}";
-        if (field is not null)
+        // Without a field (skipPrivateMember), the validator has ensured both accessors are injected or the setter skipped.
+        if (hasAccessor)
+        {
+            writer.OpenBlock(declaration, () =>
+            {
+                writer.WriteLines(member.CustomGetter ?? [$"get {{ return this.{field}; }}"]);
+                if (!member.SkipSetter)
+                {
+                    writer.WriteLines(member.CustomSetter ?? [$"set {{ this.{field} = value; }}"]);
+                }
+            });
+        }
+        else if (field is not null)
         {
             writer.WriteLine($"{declaration} {{ get => this.{field}; set => this.{field} = value; }}");
-            WriteIsSetFlag(writer, member, field);
         }
         else if (member.Type.IsCollection)
         {
@@ -93,25 +115,60 @@ public static class MemberWriter
             writer.WriteLine($"{declaration} {{ get; set; }}");
         }
 
+        if (member.EmitIsSetProperties && field is not null)
+        {
+            WriteIsSetFlag(writer, member, field);
+        }
+
+        if (member.SkipIsSet)
+        {
+            return;
+        }
+
         writer.WriteLine();
         writer.WriteLine("/// <summary>");
         writer.WriteLine($"/// Checks to see if the {member.PropertyName} property is set.");
         writer.WriteLine("/// </summary>");
-        var isSet = field is not null ? $"this.Is{member.PropertyName}Set" : member.IsSetExpression;
+        if (member.CustomIsSet is { } customIsSet)
+        {
+            writer.OpenBlock($"internal bool IsSet{member.PropertyName}()", () => writer.WriteLines(customIsSet));
+            return;
+        }
+
+        // An injected getter may never return null (S3's `?? new LifecycleConfiguration()`), so set-ness reads the field, as in C2J.
+        var isSet = member.EmitIsSetProperties ? $"this.Is{member.PropertyName}Set" : field is not null ? member.IsSetOf(field) : member.IsSetExpression;
         writer.WriteLine($"internal bool IsSet{member.PropertyName}() => {isSet};");
     }
 
-    // The emitIsSetProperties flag's setter passes the value to InternalSDKUtils.SetIsSet by ref, which a
-    // property can't be, so listed members get a backing field instead of an auto-property.
-    private static string WriteBackingField(CodeWriter writer, Member member)
+    // A member gets a backing field when SetIsSet needs it by ref (emitIsSetProperties, named _{Property}) or when
+    // injected accessors, injectIsSet or injectPrivateMemberAssignment refer to it (named _camelCase, as in C2J).
+    private static string WriteBackingField(CodeWriter writer, Member member, bool hasAccessor)
     {
         // SetIsSet only has Nullable<T>/List/Dictionary overloads; anything else would not compile.
-        if (!member.Type.IsNullableValueType && !member.Type.IsCollection)
+        if (member.EmitIsSetProperties && !member.Type.IsNullableValueType && !member.Type.IsCollection)
         {
             throw new GeneratorException($"emitIsSetProperties lists member '{member.PropertyName}', whose type {member.Type.DotNetType} has no InternalSDKUtils.SetIsSet overload.");
         }
 
-        var field = $"_{member.PropertyName}";
+        if (member.CustomFieldDeclaration is not null)
+        {
+            if (member.EventStreamPublisher is not null)
+            {
+                throw new GeneratorException($"injectPrivateMemberAssignment on member '{member.PropertyName}' is not supported: an event-stream publisher has no backing field.");
+            }
+
+            var declaredField = "_" + SdkNaming.ToParameterName(member.PropertyName).TrimStart('@');
+            if (!string.Concat(member.CustomFieldDeclaration).Contains(declaredField))
+            {
+                throw new GeneratorException($"injectPrivateMemberAssignment on member '{member.PropertyName}' has to declare the field {declaredField}.");
+            }
+
+            writer.WriteLines(member.CustomFieldDeclaration);
+            writer.WriteLine();
+            return declaredField;
+        }
+
+        var field = member.EmitIsSetProperties && !hasAccessor ? $"_{member.PropertyName}" : "_" + SdkNaming.ToParameterName(member.PropertyName).TrimStart('@');
         var initializer = member.Type.IsCollection ? $" = AWSConfigs.InitializeCollections ? new {member.Type.DotNetType}() : null" : string.Empty;
         writer.WriteLine($"private {member.Type.DotNetType} {field}{initializer};");
         writer.WriteLine();

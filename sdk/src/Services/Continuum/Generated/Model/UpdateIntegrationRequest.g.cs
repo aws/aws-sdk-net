@@ -30,21 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Container for the parameters to the UpdateIntegration operation. Rotates the credentials
-    /// used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations
-    /// cannot be modified. The integration's name, provider type, and bucket remain fixed.
-    /// The caller must have iam:PassRole permission for the supplied role, including when
-    /// only the external ID changes. Continuum verifies that the role can be assumed with
-    /// the requested external ID and can access the existing bucket before saving both credentials
-    /// atomically. Omitting externalId preserves its current value. Repeating both current
-    /// credentials leaves updatedAt unchanged, but still requires authorization and access
-    /// validation.
+    /// Container for the parameters to the UpdateIntegration operation. Updates a Continuum
+    /// integration. Only S3 integrations can be updated today; GitHub integrations cannot
+    /// be modified. The integration's name, provider type, and bucket remain fixed.
     /// </summary>
     public partial class UpdateIntegrationRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property IntegrationId. The unique identifier of the S3 integration
-        /// to update.
+        /// Gets and sets the property IntegrationId. 
+        /// <para>
+        /// The unique identifier of the S3 integration to update.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IntegrationId { get; set; }
@@ -55,8 +51,8 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationId() => this.IntegrationId != null;
 
         /// <summary>
-        /// Gets and sets the property ProviderConfiguration. The provider-specific changes to
-        /// apply. The member must match the integration's provider type, and only S3 integrations
+        /// Gets and sets the property ProviderConfiguration. Provider-specific changes to apply.
+        /// The union member must match the integration's provider type, and only S3 integrations
         /// can be updated.
         /// </summary>
         [AWSProperty(Required = true)]

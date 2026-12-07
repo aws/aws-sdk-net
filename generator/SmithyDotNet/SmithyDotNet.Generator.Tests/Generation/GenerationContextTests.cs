@@ -126,6 +126,34 @@ public class GenerationContextTests
     }
 
     [Theory]
+    [InlineData("excludeFromMarshalling")]
+    [InlineData("excludeFromUnmarshalling")]
+    [InlineData("skipXmlIsSet")]
+    [InlineData("injectMarshallCode")]
+    [InlineData("injectMarshallCodeInPayload")]
+    [InlineData("injectUnmarshallCode")]
+    [InlineData("injectUnmarshallResultCode")]
+    [InlineData("skipXmlTestExpression")]
+    public void MarshallingExclusionHooks_OutsideRestXml_Throw(string hook)
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["GetThingRequest"] = hook switch
+        {
+            "excludeFromMarshalling" => new ShapeModifier { ExcludeFromMarshalling = ["id"] },
+            "excludeFromUnmarshalling" => new ShapeModifier { ExcludeFromUnmarshalling = ["id"] },
+            "injectMarshallCode" => TestCustomizations.Modify("id", new PropertyModifier { InjectMarshallCode = ["IdMarshall(request, publicRequest);"] }),
+            "injectMarshallCodeInPayload" => new ShapeModifier { InjectMarshallCodeInPayload = ["Sort(publicRequest);"] },
+            "injectUnmarshallCode" => TestCustomizations.Modify("id", new PropertyModifier { InjectUnmarshallCode = ["IdUnmarshall(context, unmarshalledObject);"] }),
+            "injectUnmarshallResultCode" => new ShapeModifier { InjectUnmarshallResultCode = ["Prepare(unmarshalledObject);"] },
+            "skipXmlTestExpression" => new ShapeModifier { SkipXmlTestExpression = ["id"] },
+            _ => TestCustomizations.Modify("id", new PropertyModifier { SkipXmlIsSet = true }),
+        };
+
+        var ex = Assert.Throws<GeneratorException>(() => new GenerationContext(new ServiceIndex(TestModels.Load("Codegen/codegen-model.json")), TestManifests.Example(), customizations: customizations));
+        Assert.Contains("shapeModifiers['GetThingRequest'] sets a marshalling hook that is only supported for restXml.", ex.Message);
+    }
+
+    [Theory]
     [InlineData("Codegen/codegen-model.json")]
     [InlineData("Codegen/rpcv2cbor-model.json")]
     public void FlattenShapes_OutsideRestXml_Throws(string modelPath)
@@ -135,6 +163,16 @@ public class GenerationContextTests
 
         var ex = Assert.Throws<GeneratorException>(() => new GenerationContext(new ServiceIndex(TestModels.Load(modelPath)), TestManifests.Example(), customizations: customizations));
         Assert.Contains("flattenShapes['GetThingRequest'] flattens a payload, which is only supported for restXml.", ex.Message);
+    }
+
+    [Fact]
+    public void OverrideTreatEnumsAsString_OutsideRestXml_Throws()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.OverrideTreatEnumsAsString["StatusList"] = false;
+
+        var ex = Assert.Throws<GeneratorException>(() => new GenerationContext(new ServiceIndex(TestModels.Load("Codegen/codegen-model.json")), TestManifests.Example(), customizations: customizations));
+        Assert.Contains("overrideTreatEnumsAsString['StatusList'] types a list's elements as their enum, which is only supported for restXml.", ex.Message);
     }
 
     [Fact]

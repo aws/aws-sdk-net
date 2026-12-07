@@ -169,7 +169,8 @@ namespace Amazon.Connect.Model
         /// Gets and sets the property Visibility. 
         /// <para>
         /// Controls who can access the workspace. Valid values are: <c>ALL</c> (all users), <c>ASSIGNED</c>
-        /// (only assigned users and routing profiles), and <c>NONE</c> (not visible).
+        /// (only assigned users and routing profiles), <c>PUBLIC</c> (end customers who sign
+        /// in with a customer profile), and <c>NONE</c> (not visible).
         /// </para>
         /// </summary>
         public Visibility Visibility { get; set; }

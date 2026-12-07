@@ -260,25 +260,24 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the AssociateCollector service method.</param>
         /// <returns>The response from the AssociateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociateCollector">REST API Reference for AssociateCollector Operation</seealso>
         public virtual AssociateCollectorResponse AssociateCollector(AssociateCollectorRequest request)
@@ -315,25 +314,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the AssociateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociateCollector">REST API Reference for AssociateCollector Operation</seealso>
         public virtual Task<AssociateCollectorResponse> AssociateCollectorAsync(AssociateCollectorRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -360,25 +358,24 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the CreateCodeFinding service method.</param>
         /// <returns>The response from the CreateCodeFinding service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeFinding">REST API Reference for CreateCodeFinding Operation</seealso>
         public virtual CreateCodeFindingResponse CreateCodeFinding(CreateCodeFindingRequest request)
@@ -417,25 +414,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the CreateCodeFinding service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeFinding">REST API Reference for CreateCodeFinding Operation</seealso>
         public virtual Task<CreateCodeFindingResponse> CreateCodeFindingAsync(CreateCodeFindingRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -464,29 +460,28 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the CreateCodeScan service method.</param>
         /// <returns>The response from the CreateCodeScan service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeScan">REST API Reference for CreateCodeScan Operation</seealso>
         public virtual CreateCodeScanResponse CreateCodeScan(CreateCodeScanRequest request)
@@ -527,29 +522,28 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the CreateCodeScan service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeScan">REST API Reference for CreateCodeScan Operation</seealso>
         public virtual Task<CreateCodeScanResponse> CreateCodeScanAsync(CreateCodeScanRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -570,25 +564,25 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the CreateCollector service method.</param>
         /// <returns>The response from the CreateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCollector">REST API Reference for CreateCollector Operation</seealso>
         public virtual CreateCollectorResponse CreateCollector(CreateCollectorRequest request)
@@ -621,25 +615,25 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the CreateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCollector">REST API Reference for CreateCollector Operation</seealso>
         public virtual Task<CreateCollectorResponse> CreateCollectorAsync(CreateCollectorRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -660,29 +654,28 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the CreateEnvironment service method.</param>
         /// <returns>The response from the CreateEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateEnvironment">REST API Reference for CreateEnvironment Operation</seealso>
         public virtual CreateEnvironmentResponse CreateEnvironment(CreateEnvironmentRequest request)
@@ -715,29 +708,28 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the CreateEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateEnvironment">REST API Reference for CreateEnvironment Operation</seealso>
         public virtual Task<CreateEnvironmentResponse> CreateEnvironmentAsync(CreateEnvironmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -751,44 +743,31 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a new integration with an external source provider. Repeating an identical
-        /// request with the same clientToken returns the original integrationId, integrationArn,
-        /// and createdAt. Token records are retained for eight hours after success or terminal
-        /// failure, including after the integration is deleted; replaying a deleted integration's
-        /// token does not recreate it. An identical request with a retained terminal failure
-        /// returns the recorded error. Reusing a token with different parameters returns ValidationException.
-        /// A fresh token starts a new create attempt; if the name is already owned by another
-        /// integration, ConflictException includes that integration's identifier. An attempt
-        /// still in progress may return ThrottlingException with retryAfterSeconds set to 1;
-        /// retry with the same token and identical parameters. GitHub authorization codes are
-        /// single use. Retry an unresolved attempt with its original token and unchanged parameters
-        /// first. If the service reports a terminal failure, an expired attempt, or a successful
-        /// token exchange whose integration could not be saved, restart GitHub authorization
-        /// with a fresh token and authorization code. The service does not checkpoint provider
-        /// results for recovery by another request.
+        /// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards
+        /// the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateIntegration service method.</param>
         /// <returns>The response from the CreateIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegration">REST API Reference for CreateIntegration Operation</seealso>
         public virtual CreateIntegrationResponse CreateIntegration(CreateIntegrationRequest request)
@@ -811,21 +790,8 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Creates a new integration with an external source provider. Repeating an identical
-        /// request with the same clientToken returns the original integrationId, integrationArn,
-        /// and createdAt. Token records are retained for eight hours after success or terminal
-        /// failure, including after the integration is deleted; replaying a deleted integration's
-        /// token does not recreate it. An identical request with a retained terminal failure
-        /// returns the recorded error. Reusing a token with different parameters returns ValidationException.
-        /// A fresh token starts a new create attempt; if the name is already owned by another
-        /// integration, ConflictException includes that integration's identifier. An attempt
-        /// still in progress may return ThrottlingException with retryAfterSeconds set to 1;
-        /// retry with the same token and identical parameters. GitHub authorization codes are
-        /// single use. Retry an unresolved attempt with its original token and unchanged parameters
-        /// first. If the service reports a terminal failure, an expired attempt, or a successful
-        /// token exchange whose integration could not be saved, restart GitHub authorization
-        /// with a fresh token and authorization code. The service does not checkpoint provider
-        /// results for recovery by another request.
+        /// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards
+        /// the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -833,25 +799,25 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the CreateIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
-        /// The request would exceed a service quota. Review your quota and request an increase
-        /// if needed.
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegration">REST API Reference for CreateIntegration Operation</seealso>
         public virtual Task<CreateIntegrationResponse> CreateIntegrationAsync(CreateIntegrationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -865,6 +831,248 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Evaluates one package against the service-managed malicious-package baseline and the
+        /// calling account's policies, and records an immutable decision. Call it before installing
+        /// a package to learn whether to allow or deny it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePackageDecision service method.</param>
+        /// <returns>The response from the CreatePackageDecision service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePackageDecision">REST API Reference for CreatePackageDecision Operation</seealso>
+        public virtual CreatePackageDecisionResponse CreatePackageDecision(CreatePackageDecisionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePackageDecisionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePackageDecisionResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePackageDecisionResponse>(request, options);
+        }
+#else
+        internal virtual CreatePackageDecisionResponse CreatePackageDecision(CreatePackageDecisionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePackageDecisionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePackageDecisionResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePackageDecisionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Evaluates one package against the service-managed malicious-package baseline and the
+        /// calling account's policies, and records an immutable decision. Call it before installing
+        /// a package to learn whether to allow or deny it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePackageDecision service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreatePackageDecision service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePackageDecision">REST API Reference for CreatePackageDecision Operation</seealso>
+        public virtual Task<CreatePackageDecisionResponse> CreatePackageDecisionAsync(CreatePackageDecisionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePackageDecisionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePackageDecisionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreatePackageDecisionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a Supply Chain policy in the calling account and Region. A policy holds up
+        /// to five deny rules, which CreatePackageDecision evaluates for every package.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSupplyChainPolicy service method.</param>
+        /// <returns>The response from the CreateSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicy">REST API Reference for CreateSupplyChainPolicy Operation</seealso>
+        public virtual CreateSupplyChainPolicyResponse CreateSupplyChainPolicy(CreateSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSupplyChainPolicyResponse>(request, options);
+        }
+#else
+        internal virtual CreateSupplyChainPolicyResponse CreateSupplyChainPolicy(CreateSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSupplyChainPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a Supply Chain policy in the calling account and Region. A policy holds up
+        /// to five deny rules, which CreatePackageDecision evaluates for every package.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSupplyChainPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicy">REST API Reference for CreateSupplyChainPolicy Operation</seealso>
+        public virtual Task<CreateSupplyChainPolicyResponse> CreateSupplyChainPolicyAsync(CreateSupplyChainPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSupplyChainPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a policy exception that suppresses specific rules of one policy, customer-managed
+        /// or service-managed, for packages that match a package identity, until the exception
+        /// expires. An exception never produces an allow decision on its own.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSupplyChainPolicyException service method.</param>
+        /// <returns>The response from the CreateSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyException">REST API Reference for CreateSupplyChainPolicyException Operation</seealso>
+        public virtual CreateSupplyChainPolicyExceptionResponse CreateSupplyChainPolicyException(CreateSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#else
+        internal virtual CreateSupplyChainPolicyExceptionResponse CreateSupplyChainPolicyException(CreateSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<CreateSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a policy exception that suppresses specific rules of one policy, customer-managed
+        /// or service-managed, for packages that match a package identity, until the exception
+        /// expires. An exception never produces an allow decision on its own.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateSupplyChainPolicyException service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyException">REST API Reference for CreateSupplyChainPolicyException Operation</seealso>
+        public virtual Task<CreateSupplyChainPolicyExceptionResponse> CreateSupplyChainPolicyExceptionAsync(CreateSupplyChainPolicyExceptionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION,
         /// then the service removes its schedule, AWS Config service-linked recorder, versioned
         /// S3 bucket, KMS key, and persisted record.
@@ -872,25 +1080,24 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the DeleteCollector service method.</param>
         /// <returns>The response from the DeleteCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteCollector">REST API Reference for DeleteCollector Operation</seealso>
         public virtual DeleteCollectorResponse DeleteCollector(DeleteCollectorRequest request)
@@ -923,25 +1130,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the DeleteCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteCollector">REST API Reference for DeleteCollector Operation</seealso>
         public virtual Task<DeleteCollectorResponse> DeleteCollectorAsync(DeleteCollectorRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -960,25 +1166,24 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the DeleteEnvironment service method.</param>
         /// <returns>The response from the DeleteEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteEnvironment">REST API Reference for DeleteEnvironment Operation</seealso>
         public virtual DeleteEnvironmentResponse DeleteEnvironment(DeleteEnvironmentRequest request)
@@ -1009,25 +1214,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the DeleteEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteEnvironment">REST API Reference for DeleteEnvironment Operation</seealso>
         public virtual Task<DeleteEnvironmentResponse> DeleteEnvironmentAsync(DeleteEnvironmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1041,34 +1245,29 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes an integration and releases its name and account quota. Its retained CreateIntegration
-        /// token receipt can still replay the original result without recreating the integration.
-        /// Shared provider registrations are retained: deleting one integration does not remove
-        /// provider access used by another integration. A fresh GitHub CreateIntegration attempt
-        /// requires a fresh OAuth authorization code and a new clientToken.
+        /// Deletes a Continuum integration owned by the forwarded customer account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegration service method.</param>
         /// <returns>The response from the DeleteIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteIntegration">REST API Reference for DeleteIntegration Operation</seealso>
         public virtual DeleteIntegrationResponse DeleteIntegration(DeleteIntegrationRequest request)
@@ -1091,11 +1290,7 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Deletes an integration and releases its name and account quota. Its retained CreateIntegration
-        /// token receipt can still replay the original result without recreating the integration.
-        /// Shared provider registrations are retained: deleting one integration does not remove
-        /// provider access used by another integration. A fresh GitHub CreateIntegration attempt
-        /// requires a fresh OAuth authorization code and a new clientToken.
+        /// Deletes a Continuum integration owned by the forwarded customer account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -1103,25 +1298,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the DeleteIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteIntegration">REST API Reference for DeleteIntegration Operation</seealso>
         public virtual Task<DeleteIntegrationResponse> DeleteIntegrationAsync(DeleteIntegrationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1135,6 +1329,162 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a policy and every policy exception that references it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSupplyChainPolicy service method.</param>
+        /// <returns>The response from the DeleteSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicy">REST API Reference for DeleteSupplyChainPolicy Operation</seealso>
+        public virtual DeleteSupplyChainPolicyResponse DeleteSupplyChainPolicy(DeleteSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSupplyChainPolicyResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSupplyChainPolicyResponse DeleteSupplyChainPolicy(DeleteSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSupplyChainPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a policy and every policy exception that references it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSupplyChainPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicy">REST API Reference for DeleteSupplyChainPolicy Operation</seealso>
+        public virtual Task<DeleteSupplyChainPolicyResponse> DeleteSupplyChainPolicyAsync(DeleteSupplyChainPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSupplyChainPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a policy exception. Subsequent decisions no longer consider this exception.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSupplyChainPolicyException service method.</param>
+        /// <returns>The response from the DeleteSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicyException">REST API Reference for DeleteSupplyChainPolicyException Operation</seealso>
+        public virtual DeleteSupplyChainPolicyExceptionResponse DeleteSupplyChainPolicyException(DeleteSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#else
+        internal virtual DeleteSupplyChainPolicyExceptionResponse DeleteSupplyChainPolicyException(DeleteSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a policy exception. Subsequent decisions no longer consider this exception.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteSupplyChainPolicyException service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicyException">REST API Reference for DeleteSupplyChainPolicyException Operation</seealso>
+        public virtual Task<DeleteSupplyChainPolicyExceptionResponse> DeleteSupplyChainPolicyExceptionAsync(DeleteSupplyChainPolicyExceptionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Removes one Collector association from this Environment, preserving its other associations.
         /// The stored Collector data-access role is cleared when no Collector associations remain.
         /// The Environment owner must have permission to disassociate. A current Collector access
@@ -1144,21 +1494,21 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the DisassociateCollector service method.</param>
         /// <returns>The response from the DisassociateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DisassociateCollector">REST API Reference for DisassociateCollector Operation</seealso>
         public virtual DisassociateCollectorResponse DisassociateCollector(DisassociateCollectorRequest request)
@@ -1193,21 +1543,21 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the DisassociateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DisassociateCollector">REST API Reference for DisassociateCollector Operation</seealso>
         public virtual Task<DisassociateCollectorResponse> DisassociateCollectorAsync(DisassociateCollectorRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1226,21 +1576,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetCodeFinding service method.</param>
         /// <returns>The response from the GetCodeFinding service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeFinding">REST API Reference for GetCodeFinding Operation</seealso>
         public virtual GetCodeFindingResponse GetCodeFinding(GetCodeFindingRequest request)
@@ -1271,21 +1620,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetCodeFinding service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeFinding">REST API Reference for GetCodeFinding Operation</seealso>
         public virtual Task<GetCodeFindingResponse> GetCodeFindingAsync(GetCodeFindingRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1304,21 +1652,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetCodeIssue service method.</param>
         /// <returns>The response from the GetCodeIssue service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssue">REST API Reference for GetCodeIssue Operation</seealso>
         public virtual GetCodeIssueResponse GetCodeIssue(GetCodeIssueRequest request)
@@ -1349,21 +1696,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetCodeIssue service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssue">REST API Reference for GetCodeIssue Operation</seealso>
         public virtual Task<GetCodeIssueResponse> GetCodeIssueAsync(GetCodeIssueRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1382,21 +1728,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetCodeIssueArtifact service method.</param>
         /// <returns>The response from the GetCodeIssueArtifact service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssueArtifact">REST API Reference for GetCodeIssueArtifact Operation</seealso>
         public virtual GetCodeIssueArtifactResponse GetCodeIssueArtifact(GetCodeIssueArtifactRequest request)
@@ -1427,21 +1772,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetCodeIssueArtifact service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssueArtifact">REST API Reference for GetCodeIssueArtifact Operation</seealso>
         public virtual Task<GetCodeIssueArtifactResponse> GetCodeIssueArtifactAsync(GetCodeIssueArtifactRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1460,21 +1804,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetCodeScan service method.</param>
         /// <returns>The response from the GetCodeScan service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeScan">REST API Reference for GetCodeScan Operation</seealso>
         public virtual GetCodeScanResponse GetCodeScan(GetCodeScanRequest request)
@@ -1505,21 +1848,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetCodeScan service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeScan">REST API Reference for GetCodeScan Operation</seealso>
         public virtual Task<GetCodeScanResponse> GetCodeScanAsync(GetCodeScanRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1538,21 +1880,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetCollector service method.</param>
         /// <returns>The response from the GetCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollector">REST API Reference for GetCollector Operation</seealso>
         public virtual GetCollectorResponse GetCollector(GetCollectorRequest request)
@@ -1583,21 +1924,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollector">REST API Reference for GetCollector Operation</seealso>
         public virtual Task<GetCollectorResponse> GetCollectorAsync(GetCollectorRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1625,17 +1965,17 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetCollectorDataAccessAuthorization service method.</param>
         /// <returns>The response from the GetCollectorDataAccessAuthorization service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollectorDataAccessAuthorization">REST API Reference for GetCollectorDataAccessAuthorization Operation</seealso>
         public virtual GetCollectorDataAccessAuthorizationResponse GetCollectorDataAccessAuthorization(GetCollectorDataAccessAuthorizationRequest request)
@@ -1675,17 +2015,17 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetCollectorDataAccessAuthorization service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollectorDataAccessAuthorization">REST API Reference for GetCollectorDataAccessAuthorization Operation</seealso>
         public virtual Task<GetCollectorDataAccessAuthorizationResponse> GetCollectorDataAccessAuthorizationAsync(GetCollectorDataAccessAuthorizationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1704,21 +2044,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the GetEnvironment service method.</param>
         /// <returns>The response from the GetEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetEnvironment">REST API Reference for GetEnvironment Operation</seealso>
         public virtual GetEnvironmentResponse GetEnvironment(GetEnvironmentRequest request)
@@ -1749,21 +2088,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetEnvironment">REST API Reference for GetEnvironment Operation</seealso>
         public virtual Task<GetEnvironmentResponse> GetEnvironmentAsync(GetEnvironmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1777,26 +2115,25 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Retrieves information about an integration.
+        /// Reads a Continuum integration owned by the forwarded customer account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetIntegration service method.</param>
         /// <returns>The response from the GetIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegration">REST API Reference for GetIntegration Operation</seealso>
         public virtual GetIntegrationResponse GetIntegration(GetIntegrationRequest request)
@@ -1819,7 +2156,7 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Retrieves information about an integration.
+        /// Reads a Continuum integration owned by the forwarded customer account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -1827,21 +2164,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegration">REST API Reference for GetIntegration Operation</seealso>
         public virtual Task<GetIntegrationResponse> GetIntegrationAsync(GetIntegrationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1855,26 +2191,103 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Retrieves the resource policy attached to a Continuum resource.
+        /// Returns one package decision owned by the calling account. Never re-evaluates. Use
+        /// ListDecisionEvidence to read the evidence recorded for the decision.
         /// </summary>
-        /// <param name="request">Container for the necessary parameters to execute the GetResourcePolicy service method.</param>
-        /// <returns>The response from the GetResourcePolicy service method, as returned by Continuum.</returns>
+        /// <param name="request">Container for the necessary parameters to execute the GetPackageDecision service method.</param>
+        /// <returns>The response from the GetPackageDecision service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetPackageDecision">REST API Reference for GetPackageDecision Operation</seealso>
+        public virtual GetPackageDecisionResponse GetPackageDecision(GetPackageDecisionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPackageDecisionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPackageDecisionResponseUnmarshaller.Instance;
+
+            return Invoke<GetPackageDecisionResponse>(request, options);
+        }
+#else
+        internal virtual GetPackageDecisionResponse GetPackageDecision(GetPackageDecisionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPackageDecisionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPackageDecisionResponseUnmarshaller.Instance;
+
+            return Invoke<GetPackageDecisionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns one package decision owned by the calling account. Never re-evaluates. Use
+        /// ListDecisionEvidence to read the evidence recorded for the decision.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPackageDecision service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPackageDecision service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetPackageDecision">REST API Reference for GetPackageDecision Operation</seealso>
+        public virtual Task<GetPackageDecisionResponse> GetPackageDecisionAsync(GetPackageDecisionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPackageDecisionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPackageDecisionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetPackageDecisionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the resource policy attached to a Continuum resource.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResourcePolicy service method.</param>
+        /// <returns>The response from the GetResourcePolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetResourcePolicy">REST API Reference for GetResourcePolicy Operation</seealso>
         public virtual GetResourcePolicyResponse GetResourcePolicy(GetResourcePolicyRequest request)
@@ -1905,21 +2318,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the GetResourcePolicy service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetResourcePolicy">REST API Reference for GetResourcePolicy Operation</seealso>
         public virtual Task<GetResourcePolicyResponse> GetResourcePolicyAsync(GetResourcePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1933,6 +2345,318 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns one read-only policy created and managed by an AWS service, such as the malicious-package
+        /// baseline. You can read a service-managed policy and create policy exceptions for it,
+        /// but you can't change or delete it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSupplyChainManagedPolicy service method.</param>
+        /// <returns>The response from the GetSupplyChainManagedPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainManagedPolicy">REST API Reference for GetSupplyChainManagedPolicy Operation</seealso>
+        public virtual GetSupplyChainManagedPolicyResponse GetSupplyChainManagedPolicy(GetSupplyChainManagedPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainManagedPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainManagedPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetSupplyChainManagedPolicyResponse>(request, options);
+        }
+#else
+        internal virtual GetSupplyChainManagedPolicyResponse GetSupplyChainManagedPolicy(GetSupplyChainManagedPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainManagedPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainManagedPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetSupplyChainManagedPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns one read-only policy created and managed by an AWS service, such as the malicious-package
+        /// baseline. You can read a service-managed policy and create policy exceptions for it,
+        /// but you can't change or delete it.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSupplyChainManagedPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSupplyChainManagedPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainManagedPolicy">REST API Reference for GetSupplyChainManagedPolicy Operation</seealso>
+        public virtual Task<GetSupplyChainManagedPolicyResponse> GetSupplyChainManagedPolicyAsync(GetSupplyChainManagedPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainManagedPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainManagedPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSupplyChainManagedPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns one policy owned by the calling account. The path identifier is the opaque
+        /// ID returned by CreateSupplyChainPolicy.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSupplyChainPolicy service method.</param>
+        /// <returns>The response from the GetSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicy">REST API Reference for GetSupplyChainPolicy Operation</seealso>
+        public virtual GetSupplyChainPolicyResponse GetSupplyChainPolicy(GetSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetSupplyChainPolicyResponse>(request, options);
+        }
+#else
+        internal virtual GetSupplyChainPolicyResponse GetSupplyChainPolicy(GetSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetSupplyChainPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns one policy owned by the calling account. The path identifier is the opaque
+        /// ID returned by CreateSupplyChainPolicy.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSupplyChainPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicy">REST API Reference for GetSupplyChainPolicy Operation</seealso>
+        public virtual Task<GetSupplyChainPolicyResponse> GetSupplyChainPolicyAsync(GetSupplyChainPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSupplyChainPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns one policy exception owned by the calling account, with its status computed
+        /// from expiresAt. The path identifier is the opaque ID returned by CreateSupplyChainPolicyException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSupplyChainPolicyException service method.</param>
+        /// <returns>The response from the GetSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyException">REST API Reference for GetSupplyChainPolicyException Operation</seealso>
+        public virtual GetSupplyChainPolicyExceptionResponse GetSupplyChainPolicyException(GetSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<GetSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#else
+        internal virtual GetSupplyChainPolicyExceptionResponse GetSupplyChainPolicyException(GetSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<GetSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns one policy exception owned by the calling account, with its status computed
+        /// from expiresAt. The path identifier is the opaque ID returned by CreateSupplyChainPolicyException.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetSupplyChainPolicyException service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyException">REST API Reference for GetSupplyChainPolicyException Operation</seealso>
+        public virtual Task<GetSupplyChainPolicyExceptionResponse> GetSupplyChainPolicyExceptionAsync(GetSupplyChainPolicyExceptionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns metadata for one vulnerability ID, such as an ID from MandatoryBaselineEvidence.vulnerabilityIds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetVulnerability service method.</param>
+        /// <returns>The response from the GetVulnerability service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetVulnerability">REST API Reference for GetVulnerability Operation</seealso>
+        public virtual GetVulnerabilityResponse GetVulnerability(GetVulnerabilityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetVulnerabilityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetVulnerabilityResponseUnmarshaller.Instance;
+
+            return Invoke<GetVulnerabilityResponse>(request, options);
+        }
+#else
+        internal virtual GetVulnerabilityResponse GetVulnerability(GetVulnerabilityRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetVulnerabilityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetVulnerabilityResponseUnmarshaller.Instance;
+
+            return Invoke<GetVulnerabilityResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns metadata for one vulnerability ID, such as an ID from MandatoryBaselineEvidence.vulnerabilityIds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetVulnerability service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetVulnerability service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetVulnerability">REST API Reference for GetVulnerability Operation</seealso>
+        public virtual Task<GetVulnerabilityResponse> GetVulnerabilityAsync(GetVulnerabilityRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetVulnerabilityRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetVulnerabilityResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetVulnerabilityResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the Collectors currently associated with one Environment in ascending collectorId
         /// order. Each entry carries the Collector ARN, so a listed association can be passed
         /// straight to DisassociateCollector, including when the Collector belongs to another
@@ -1942,21 +2666,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListAssociatedCollectors service method.</param>
         /// <returns>The response from the ListAssociatedCollectors service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListAssociatedCollectors">REST API Reference for ListAssociatedCollectors Operation</seealso>
         public virtual ListAssociatedCollectorsResponse ListAssociatedCollectors(ListAssociatedCollectorsRequest request)
@@ -1991,21 +2714,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListAssociatedCollectors service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListAssociatedCollectors">REST API Reference for ListAssociatedCollectors Operation</seealso>
         public virtual Task<ListAssociatedCollectorsResponse> ListAssociatedCollectorsAsync(ListAssociatedCollectorsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2026,21 +2748,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListAssociatedEnvironments service method.</param>
         /// <returns>The response from the ListAssociatedEnvironments service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListAssociatedEnvironments">REST API Reference for ListAssociatedEnvironments Operation</seealso>
         public virtual ListAssociatedEnvironmentsResponse ListAssociatedEnvironments(ListAssociatedEnvironmentsRequest request)
@@ -2073,21 +2794,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListAssociatedEnvironments service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListAssociatedEnvironments">REST API Reference for ListAssociatedEnvironments Operation</seealso>
         public virtual Task<ListAssociatedEnvironmentsResponse> ListAssociatedEnvironmentsAsync(ListAssociatedEnvironmentsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2106,21 +2826,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListCodeFindings service method.</param>
         /// <returns>The response from the ListCodeFindings service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeFindings">REST API Reference for ListCodeFindings Operation</seealso>
         public virtual ListCodeFindingsResponse ListCodeFindings(ListCodeFindingsRequest request)
@@ -2151,21 +2870,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListCodeFindings service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeFindings">REST API Reference for ListCodeFindings Operation</seealso>
         public virtual Task<ListCodeFindingsResponse> ListCodeFindingsAsync(ListCodeFindingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2185,21 +2903,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListCodeIssueArtifacts service method.</param>
         /// <returns>The response from the ListCodeIssueArtifacts service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeIssueArtifacts">REST API Reference for ListCodeIssueArtifacts Operation</seealso>
         public virtual ListCodeIssueArtifactsResponse ListCodeIssueArtifacts(ListCodeIssueArtifactsRequest request)
@@ -2231,21 +2948,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListCodeIssueArtifacts service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeIssueArtifacts">REST API Reference for ListCodeIssueArtifacts Operation</seealso>
         public virtual Task<ListCodeIssueArtifactsResponse> ListCodeIssueArtifactsAsync(ListCodeIssueArtifactsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2264,21 +2980,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListCodeIssues service method.</param>
         /// <returns>The response from the ListCodeIssues service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeIssues">REST API Reference for ListCodeIssues Operation</seealso>
         public virtual ListCodeIssuesResponse ListCodeIssues(ListCodeIssuesRequest request)
@@ -2309,21 +3024,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListCodeIssues service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeIssues">REST API Reference for ListCodeIssues Operation</seealso>
         public virtual Task<ListCodeIssuesResponse> ListCodeIssuesAsync(ListCodeIssuesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2342,21 +3056,20 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListCodeScans service method.</param>
         /// <returns>The response from the ListCodeScans service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeScans">REST API Reference for ListCodeScans Operation</seealso>
         public virtual ListCodeScansResponse ListCodeScans(ListCodeScansRequest request)
@@ -2387,21 +3100,20 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListCodeScans service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCodeScans">REST API Reference for ListCodeScans Operation</seealso>
         public virtual Task<ListCodeScansResponse> ListCodeScansAsync(ListCodeScansRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2423,17 +3135,17 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListCollectors service method.</param>
         /// <returns>The response from the ListCollectors service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCollectors">REST API Reference for ListCollectors Operation</seealso>
         public virtual ListCollectorsResponse ListCollectors(ListCollectorsRequest request)
@@ -2467,17 +3179,17 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListCollectors service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCollectors">REST API Reference for ListCollectors Operation</seealso>
         public virtual Task<ListCollectorsResponse> ListCollectorsAsync(ListCollectorsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2491,6 +3203,84 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the immutable evidence recorded for one decision: which baseline, rules, and
+        /// policy exceptions applied to the package. Never re-evaluates.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDecisionEvidence service method.</param>
+        /// <returns>The response from the ListDecisionEvidence service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListDecisionEvidence">REST API Reference for ListDecisionEvidence Operation</seealso>
+        public virtual ListDecisionEvidenceResponse ListDecisionEvidence(ListDecisionEvidenceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListDecisionEvidenceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListDecisionEvidenceResponseUnmarshaller.Instance;
+
+            return Invoke<ListDecisionEvidenceResponse>(request, options);
+        }
+#else
+        internal virtual ListDecisionEvidenceResponse ListDecisionEvidence(ListDecisionEvidenceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListDecisionEvidenceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListDecisionEvidenceResponseUnmarshaller.Instance;
+
+            return Invoke<ListDecisionEvidenceResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the immutable evidence recorded for one decision: which baseline, rules, and
+        /// policy exceptions applied to the package. Never re-evaluates.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDecisionEvidence service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListDecisionEvidence service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListDecisionEvidence">REST API Reference for ListDecisionEvidence Operation</seealso>
+        public virtual Task<ListDecisionEvidenceResponse> ListDecisionEvidenceAsync(ListDecisionEvidenceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListDecisionEvidenceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListDecisionEvidenceResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListDecisionEvidenceResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists all environments in your account in descending environmentId order. This complete-inventory
         /// operation intentionally has no response filters; see the input documentation for the
         /// API standards justification.
@@ -2498,17 +3288,17 @@ namespace Amazon.Continuum
         /// <param name="request">Container for the necessary parameters to execute the ListEnvironments service method.</param>
         /// <returns>The response from the ListEnvironments service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListEnvironments">REST API Reference for ListEnvironments Operation</seealso>
         public virtual ListEnvironmentsResponse ListEnvironments(ListEnvironmentsRequest request)
@@ -2541,17 +3331,17 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListEnvironments service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListEnvironments">REST API Reference for ListEnvironments Operation</seealso>
         public virtual Task<ListEnvironmentsResponse> ListEnvironmentsAsync(ListEnvironmentsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2565,22 +3355,22 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists the integrations in your account in descending integrationId order.
+        /// Lists Continuum integrations owned by the forwarded customer account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListIntegrations service method.</param>
         /// <returns>The response from the ListIntegrations service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrations">REST API Reference for ListIntegrations Operation</seealso>
         public virtual ListIntegrationsResponse ListIntegrations(ListIntegrationsRequest request)
@@ -2603,7 +3393,7 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Lists the integrations in your account in descending integrationId order.
+        /// Lists Continuum integrations owned by the forwarded customer account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListIntegrations service method.</param>
         /// <param name="cancellationToken">
@@ -2611,17 +3401,17 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the ListIntegrations service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrations">REST API Reference for ListIntegrations Operation</seealso>
         public virtual Task<ListIntegrationsResponse> ListIntegrationsAsync(ListIntegrationsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2635,30 +3425,319 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates or replaces the resource policy attached to a Continuum resource.
+        /// Lists the package decisions made for the calling account, newest first by completedAt.
+        /// Decisions are retained for 45 days.
         /// </summary>
-        /// <param name="request">Container for the necessary parameters to execute the PutResourcePolicy service method.</param>
-        /// <returns>The response from the PutResourcePolicy service method, as returned by Continuum.</returns>
+        /// <param name="request">Container for the necessary parameters to execute the ListPackageDecisions service method.</param>
+        /// <returns>The response from the ListPackageDecisions service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
-        /// </exception>
-        /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
-        /// </exception>
-        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPackageDecisions">REST API Reference for ListPackageDecisions Operation</seealso>
+        public virtual ListPackageDecisionsResponse ListPackageDecisions(ListPackageDecisionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPackageDecisionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPackageDecisionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPackageDecisionsResponse>(request, options);
+        }
+#else
+        internal virtual ListPackageDecisionsResponse ListPackageDecisions(ListPackageDecisionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPackageDecisionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPackageDecisionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPackageDecisionsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the package decisions made for the calling account, newest first by completedAt.
+        /// Decisions are retained for 45 days.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPackageDecisions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPackageDecisions service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPackageDecisions">REST API Reference for ListPackageDecisions Operation</seealso>
+        public virtual Task<ListPackageDecisionsResponse> ListPackageDecisionsAsync(ListPackageDecisionsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPackageDecisionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPackageDecisionsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPackageDecisionsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists customer-managed and service-managed policies visible to the calling account
+        /// in the current Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSupplyChainPolicies service method.</param>
+        /// <returns>The response from the ListSupplyChainPolicies service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicies">REST API Reference for ListSupplyChainPolicies Operation</seealso>
+        public virtual ListSupplyChainPoliciesResponse ListSupplyChainPolicies(ListSupplyChainPoliciesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSupplyChainPoliciesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSupplyChainPoliciesResponseUnmarshaller.Instance;
+
+            return Invoke<ListSupplyChainPoliciesResponse>(request, options);
+        }
+#else
+        internal virtual ListSupplyChainPoliciesResponse ListSupplyChainPolicies(ListSupplyChainPoliciesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSupplyChainPoliciesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSupplyChainPoliciesResponseUnmarshaller.Instance;
+
+            return Invoke<ListSupplyChainPoliciesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists customer-managed and service-managed policies visible to the calling account
+        /// in the current Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSupplyChainPolicies service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSupplyChainPolicies service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicies">REST API Reference for ListSupplyChainPolicies Operation</seealso>
+        public virtual Task<ListSupplyChainPoliciesResponse> ListSupplyChainPoliciesAsync(ListSupplyChainPoliciesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSupplyChainPoliciesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSupplyChainPoliciesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListSupplyChainPoliciesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists policy exceptions owned by the calling account in the current Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSupplyChainPolicyExceptions service method.</param>
+        /// <returns>The response from the ListSupplyChainPolicyExceptions service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicyExceptions">REST API Reference for ListSupplyChainPolicyExceptions Operation</seealso>
+        public virtual ListSupplyChainPolicyExceptionsResponse ListSupplyChainPolicyExceptions(ListSupplyChainPolicyExceptionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSupplyChainPolicyExceptionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSupplyChainPolicyExceptionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSupplyChainPolicyExceptionsResponse>(request, options);
+        }
+#else
+        internal virtual ListSupplyChainPolicyExceptionsResponse ListSupplyChainPolicyExceptions(ListSupplyChainPolicyExceptionsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSupplyChainPolicyExceptionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSupplyChainPolicyExceptionsResponseUnmarshaller.Instance;
+
+            return Invoke<ListSupplyChainPolicyExceptionsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists policy exceptions owned by the calling account in the current Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListSupplyChainPolicyExceptions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListSupplyChainPolicyExceptions service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicyExceptions">REST API Reference for ListSupplyChainPolicyExceptions Operation</seealso>
+        public virtual Task<ListSupplyChainPolicyExceptionsResponse> ListSupplyChainPolicyExceptionsAsync(ListSupplyChainPolicyExceptionsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListSupplyChainPolicyExceptionsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListSupplyChainPolicyExceptionsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListSupplyChainPolicyExceptionsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the tags on a Continuum resource.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
+        /// <returns>The response from the ListTagsForResource service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
+        public virtual ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTagsForResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTagsForResourceResponseUnmarshaller.Instance;
+
+            return Invoke<ListTagsForResourceResponse>(request, options);
+        }
+#else
+        internal virtual ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTagsForResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTagsForResourceResponseUnmarshaller.Instance;
+
+            return Invoke<ListTagsForResourceResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the tags on a Continuum resource.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListTagsForResource service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
+        public virtual Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTagsForResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTagsForResourceResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListTagsForResourceResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates or replaces the resource policy attached to a Continuum resource.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutResourcePolicy service method.</param>
+        /// <returns>The response from the PutResourcePolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PutResourcePolicy">REST API Reference for PutResourcePolicy Operation</seealso>
         public virtual PutResourcePolicyResponse PutResourcePolicy(PutResourcePolicyRequest request)
@@ -2689,25 +3768,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the PutResourcePolicy service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PutResourcePolicy">REST API Reference for PutResourcePolicy Operation</seealso>
         public virtual Task<PutResourcePolicyResponse> PutResourcePolicyAsync(PutResourcePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2721,29 +3799,29 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Starts an OAuth authorization for a new integration and returns the values the caller
-        /// sends to the provider's authorization endpoint. The authorization belongs to the calling
-        /// AWS account, can be redeemed once by CreateIntegration from that same account, and
-        /// expires after ten minutes.
+        /// Starts an OAuth authorization for a new Continuum integration. Returns a server-stored
+        /// OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES
+        /// retains. The caller sends the state and code challenge to the provider's authorize
+        /// endpoint; CreateIntegration redeems the authorization code with the matching state.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StartIntegrationAuthorization service method.</param>
         /// <returns>The response from the StartIntegrationAuthorization service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorization">REST API Reference for StartIntegrationAuthorization Operation</seealso>
         public virtual StartIntegrationAuthorizationResponse StartIntegrationAuthorization(StartIntegrationAuthorizationRequest request)
@@ -2766,10 +3844,10 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Starts an OAuth authorization for a new integration and returns the values the caller
-        /// sends to the provider's authorization endpoint. The authorization belongs to the calling
-        /// AWS account, can be redeemed once by CreateIntegration from that same account, and
-        /// expires after ten minutes.
+        /// Starts an OAuth authorization for a new Continuum integration. Returns a server-stored
+        /// OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES
+        /// retains. The caller sends the state and code challenge to the provider's authorize
+        /// endpoint; CreateIntegration redeems the authorization code with the matching state.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StartIntegrationAuthorization service method.</param>
         /// <param name="cancellationToken">
@@ -2777,21 +3855,21 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the StartIntegrationAuthorization service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorization">REST API Reference for StartIntegrationAuthorization Operation</seealso>
         public virtual Task<StartIntegrationAuthorizationResponse> StartIntegrationAuthorizationAsync(StartIntegrationAuthorizationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2805,31 +3883,184 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Adds tags to a Continuum resource, or changes the values of tags that it already has.
+        /// Tags that the request doesn't name stay as they are.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
+        /// <returns>The response from the TagResource service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TagResource">REST API Reference for TagResource Operation</seealso>
+        public virtual TagResourceResponse TagResource(TagResourceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagResourceResponseUnmarshaller.Instance;
+
+            return Invoke<TagResourceResponse>(request, options);
+        }
+#else
+        internal virtual TagResourceResponse TagResource(TagResourceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagResourceResponseUnmarshaller.Instance;
+
+            return Invoke<TagResourceResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Adds tags to a Continuum resource, or changes the values of tags that it already has.
+        /// Tags that the request doesn't name stay as they are.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the TagResource service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TagResource">REST API Reference for TagResource Operation</seealso>
+        public virtual Task<TagResourceResponse> TagResourceAsync(TagResourceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = TagResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = TagResourceResponseUnmarshaller.Instance;
+
+            return InvokeAsync<TagResourceResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes tags from a Continuum resource. A key that the resource doesn't have is ignored.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
+        /// <returns>The response from the UntagResource service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UntagResource">REST API Reference for UntagResource Operation</seealso>
+        public virtual UntagResourceResponse UntagResource(UntagResourceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagResourceResponseUnmarshaller.Instance;
+
+            return Invoke<UntagResourceResponse>(request, options);
+        }
+#else
+        internal virtual UntagResourceResponse UntagResource(UntagResourceRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagResourceResponseUnmarshaller.Instance;
+
+            return Invoke<UntagResourceResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes tags from a Continuum resource. A key that the resource doesn't have is ignored.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UntagResource service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UntagResource">REST API Reference for UntagResource Operation</seealso>
+        public virtual Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UntagResourceRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UntagResourceResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UntagResourceResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Updates the customer-controlled mutable properties of a Collector. Only the name and
         /// Kubernetes cluster IAM role can be changed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateCollector service method.</param>
         /// <returns>The response from the UpdateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateCollector">REST API Reference for UpdateCollector Operation</seealso>
         public virtual UpdateCollectorResponse UpdateCollector(UpdateCollectorRequest request)
@@ -2861,25 +4092,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the UpdateCollector service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateCollector">REST API Reference for UpdateCollector Operation</seealso>
         public virtual Task<UpdateCollectorResponse> UpdateCollectorAsync(UpdateCollectorRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2895,30 +4125,30 @@ namespace Amazon.Continuum
         /// <summary>
         /// Updates the customer-controlled mutable properties of an environment. Only the name,
         /// the environment's S3 integration source and repository selections, its scan frequency,
-        /// its network policy, and its patch creation policy can be changed.
+        /// its network policy, its patch creation policy, its focus mode, and its pentest configuration
+        /// can be changed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateEnvironment service method.</param>
         /// <returns>The response from the UpdateEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironment">REST API Reference for UpdateEnvironment Operation</seealso>
         public virtual UpdateEnvironmentResponse UpdateEnvironment(UpdateEnvironmentRequest request)
@@ -2943,7 +4173,8 @@ namespace Amazon.Continuum
         /// <summary>
         /// Updates the customer-controlled mutable properties of an environment. Only the name,
         /// the environment's S3 integration source and repository selections, its scan frequency,
-        /// its network policy, and its patch creation policy can be changed.
+        /// its network policy, its patch creation policy, its focus mode, and its pentest configuration
+        /// can be changed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateEnvironment service method.</param>
         /// <param name="cancellationToken">
@@ -2951,25 +4182,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the UpdateEnvironment service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironment">REST API Reference for UpdateEnvironment Operation</seealso>
         public virtual Task<UpdateEnvironmentResponse> UpdateEnvironmentAsync(UpdateEnvironmentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2983,37 +4213,31 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can
-        /// be updated; GitHub integrations cannot be modified. The integration's name, provider
-        /// type, and bucket remain fixed. The caller must have iam:PassRole permission for the
-        /// supplied role, including when only the external ID changes. Continuum verifies that
-        /// the role can be assumed with the requested external ID and can access the existing
-        /// bucket before saving both credentials atomically. Omitting externalId preserves its
-        /// current value. Repeating both current credentials leaves updatedAt unchanged, but
-        /// still requires authorization and access validation.
+        /// Updates a Continuum integration. Only S3 integrations can be updated today; GitHub
+        /// integrations cannot be modified. The integration's name, provider type, and bucket
+        /// remain fixed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateIntegration service method.</param>
         /// <returns>The response from the UpdateIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateIntegration">REST API Reference for UpdateIntegration Operation</seealso>
         public virtual UpdateIntegrationResponse UpdateIntegration(UpdateIntegrationRequest request)
@@ -3036,14 +4260,9 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can
-        /// be updated; GitHub integrations cannot be modified. The integration's name, provider
-        /// type, and bucket remain fixed. The caller must have iam:PassRole permission for the
-        /// supplied role, including when only the external ID changes. Continuum verifies that
-        /// the role can be assumed with the requested external ID and can access the existing
-        /// bucket before saving both credentials atomically. Omitting externalId preserves its
-        /// current value. Repeating both current credentials leaves updatedAt unchanged, but
-        /// still requires authorization and access validation.
+        /// Updates a Continuum integration. Only S3 integrations can be updated today; GitHub
+        /// integrations cannot be modified. The integration's name, provider type, and bucket
+        /// remain fixed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -3051,25 +4270,24 @@ namespace Amazon.Continuum
         /// </param>
         /// <returns>The response from the UpdateIntegration service method, as returned by Continuum.</returns>
         /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
-        /// The request is not authorized. Verify that your credentials and request signature
-        /// are valid and that you have permission to perform this action.
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ConflictException">
-        /// The request could not be completed due to a conflict with the current state of the
-        /// resource.
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
-        /// The request couldn't be processed because of an internal server issue. Try again later.
-        /// If the problem persists, contact AWS Support.
+        /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
-        /// The specified resource was not found. Verify that the resource identifier is correct
-        /// and that the resource exists.
+        /// The resource you requested doesn't exist. Check the identifier and try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateIntegration">REST API Reference for UpdateIntegration Operation</seealso>
         public virtual Task<UpdateIntegrationResponse> UpdateIntegrationAsync(UpdateIntegrationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -3079,6 +4297,186 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = UpdateIntegrationResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateIntegrationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates an existing policy. You can change the description, add rules, and change
+        /// rules that have no active policy exception. The name can't be changed, existing rules
+        /// can't be removed, and rules with an active policy exception can't be changed until
+        /// the exception expires or is deleted. The policy's ID, ARN, and tags don't change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSupplyChainPolicy service method.</param>
+        /// <returns>The response from the UpdateSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicy">REST API Reference for UpdateSupplyChainPolicy Operation</seealso>
+        public virtual UpdateSupplyChainPolicyResponse UpdateSupplyChainPolicy(UpdateSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSupplyChainPolicyResponse>(request, options);
+        }
+#else
+        internal virtual UpdateSupplyChainPolicyResponse UpdateSupplyChainPolicy(UpdateSupplyChainPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSupplyChainPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates an existing policy. You can change the description, add rules, and change
+        /// rules that have no active policy exception. The name can't be changed, existing rules
+        /// can't be removed, and rules with an active policy exception can't be changed until
+        /// the exception expires or is deleted. The policy's ID, ARN, and tags don't change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSupplyChainPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSupplyChainPolicy service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicy">REST API Reference for UpdateSupplyChainPolicy Operation</seealso>
+        public virtual Task<UpdateSupplyChainPolicyResponse> UpdateSupplyChainPolicyAsync(UpdateSupplyChainPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSupplyChainPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSupplyChainPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateSupplyChainPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Replaces the mutable fields of an active policy exception: the rules it suppresses,
+        /// the package it applies to, the justification, and the expiry time. The name and the
+        /// referenced policy can't be changed, and an expired exception can't be updated. The
+        /// exception's ID, ARN, and tags don't change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSupplyChainPolicyException service method.</param>
+        /// <returns>The response from the UpdateSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyException">REST API Reference for UpdateSupplyChainPolicyException Operation</seealso>
+        public virtual UpdateSupplyChainPolicyExceptionResponse UpdateSupplyChainPolicyException(UpdateSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#else
+        internal virtual UpdateSupplyChainPolicyExceptionResponse UpdateSupplyChainPolicyException(UpdateSupplyChainPolicyExceptionRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateSupplyChainPolicyExceptionResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Replaces the mutable fields of an active policy exception: the rules it suppresses,
+        /// the package it applies to, the justification, and the expiry time. The name and the
+        /// referenced policy can't be changed, and an expired exception can't be updated. The
+        /// exception's ID, ARN, and tags don't change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSupplyChainPolicyException service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSupplyChainPolicyException service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyException">REST API Reference for UpdateSupplyChainPolicyException Operation</seealso>
+        public virtual Task<UpdateSupplyChainPolicyExceptionResponse> UpdateSupplyChainPolicyExceptionAsync(UpdateSupplyChainPolicyExceptionRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateSupplyChainPolicyExceptionRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
         }
 
         /// <summary>

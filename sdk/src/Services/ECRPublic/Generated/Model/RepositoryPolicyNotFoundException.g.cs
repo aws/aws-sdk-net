@@ -31,7 +31,8 @@ namespace Amazon.ECRPublic.Model
 {
     /// <summary>
     /// The specified repository and registry combination doesn't have an associated repository
-    /// policy.
+    /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+    /// a policy on the repository.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

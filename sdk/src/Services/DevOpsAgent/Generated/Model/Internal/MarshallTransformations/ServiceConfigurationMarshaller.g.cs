@@ -45,6 +45,17 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAgentspace())
+            {
+                context.Writer.WritePropertyName("agentspace");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AgentSpaceConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.Agentspace, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetAws())
             {
                 context.Writer.WritePropertyName("aws");
@@ -272,6 +283,17 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
 
                 var marshaller = SourceAwsConfigurationMarshaller.Instance;
                 marshaller.Marshall(requestObject.SourceAws, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetSourceAwsOrg())
+            {
+                context.Writer.WritePropertyName("sourceAwsOrg");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SourceAwsOrgConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.SourceAwsOrg, context);
 
                 context.Writer.WriteEndObject();
             }

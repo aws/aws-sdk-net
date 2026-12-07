@@ -83,6 +83,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("multiAvailabilityZoneConfiguration", targetDepth))
+                    {
+                        var unmarshaller = MultiAvailabilityZoneVolumeConfigurationUnmarshaller.Instance;
+                        unmarshalledObject.MultiAvailabilityZoneConfiguration = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("operator", targetDepth))
                     {
                         var unmarshaller = OperatorResponseUnmarshaller.Instance;
@@ -94,6 +101,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.Status = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("trimState", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.TrimState = unmarshaller.Unmarshall(context);
                         continue;
                     }
 

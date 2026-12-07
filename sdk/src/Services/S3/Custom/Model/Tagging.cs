@@ -19,9 +19,9 @@ namespace Amazon.S3.Model
             {
                 xmlWriter.WriteStartElement("TagSet");
                 {
-                    if (this._tagSet != null)
+                    if (this.TagSet != null)
                     {
-                        foreach (var tag in _tagSet)
+                        foreach (var tag in TagSet)
                         {
                             tag.Marshall("Tag", xmlWriter);
                         }

@@ -47,6 +47,12 @@
     <pattern>^[a-zA-Z][_a-zA-Z0-9]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Backup.Model.CreateLocalBackupVaultRequest.BackupVaultName</property>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Backup.Model.CreateLocalBackupVaultResponse.BackupVaultName</property>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Backup.Model.CreateLogicallyAirGappedBackupVaultRequest.BackupVaultName</property>
   </property-value-rule>
   <property-value-rule>
@@ -682,6 +688,21 @@
     <min>1</min>
     <max>256</max>
     <pattern>^[a-zA-Z][_a-zA-Z0-9]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Backup.Model.ReportsInS3Configuration.BucketName</property>
+    <min>3</min>
+    <max>63</max>
+    <pattern>^[a-z0-9]+([.\-][a-z0-9]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Backup.Model.ReportsInS3Configuration.ExpectedBucketOwner</property>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Backup.Model.ReportsInS3Configuration.KeyPrefix</property>
+    <min>0</min>
+    <max>200</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Backup.Model.ResourceSelection.ResourceType</property>

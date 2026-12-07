@@ -1632,7 +1632,8 @@
         "REGISTERED",
         "ACTIVATED",
         "THIRD_PARTY",
-        "AWS_TYPES"
+        "AWS_TYPES",
+        "AWS_MANAGED"
       ]
     },
     "CausingEntity":{"type":"string"},
@@ -1997,7 +1998,10 @@
           "shape":"ClientRequestToken",
           "idempotencyToken":true
         },
-        "ManagedExecution":{"shape":"ManagedExecution"}
+        "ManagedExecution":{"shape":"ManagedExecution"},
+        "ExecutionRoleTemplateBody":{"shape":"TemplateBody"},
+        "ExecutionRoleTemplateUrl":{"shape":"TemplateURL"},
+        "StackSetOutputBucket":{"shape":"StackSetOutputBucket"}
       }
     },
     "CreateStackSetOutput":{
@@ -2941,6 +2945,13 @@
         "UnsupportedTarget"
       ]
     },
+    "HookCategory":{
+      "type":"string",
+      "enum":[
+        "MANAGED",
+        "CUSTOM"
+      ]
+    },
     "HookFailureMode":{
       "type":"string",
       "enum":[
@@ -2998,7 +3009,8 @@
         "TargetType":{"shape":"ListHookResultsTargetType"},
         "TargetId":{"shape":"HookResultId"},
         "TypeArn":{"shape":"HookTypeArn"},
-        "HookExecutionTarget":{"shape":"HookResultId"}
+        "HookExecutionTarget":{"shape":"HookResultId"},
+        "HookCategory":{"shape":"HookCategory"}
       }
     },
     "HookStatus":{
@@ -3250,7 +3262,8 @@
         "TargetId":{"shape":"HookResultId"},
         "TypeArn":{"shape":"HookTypeArn"},
         "Status":{"shape":"HookStatus"},
-        "NextToken":{"shape":"NextToken"}
+        "NextToken":{"shape":"NextToken"},
+        "HookCategory":{"shape":"HookCategory"}
       }
     },
     "ListHookResultsOutput":{
@@ -5325,7 +5338,8 @@
         "PermissionModel":{"shape":"PermissionModels"},
         "OrganizationalUnitIds":{"shape":"OrganizationalUnitIdList"},
         "ManagedExecution":{"shape":"ManagedExecution"},
-        "Regions":{"shape":"RegionList"}
+        "Regions":{"shape":"RegionList"},
+        "StackSetOutputBucketPath":{"shape":"StackSetOutputBucketPath"}
       }
     },
     "StackSetARN":{"type":"string"},
@@ -5509,6 +5523,8 @@
       "type":"integer",
       "min":0
     },
+    "StackSetOutputBucket":{"type":"string"},
+    "StackSetOutputBucketPath":{"type":"string"},
     "StackSetStatus":{
       "type":"string",
       "enum":[
@@ -6119,7 +6135,11 @@
         "Accounts":{"shape":"AccountList"},
         "Regions":{"shape":"RegionList"},
         "CallAs":{"shape":"CallAs"},
-        "ManagedExecution":{"shape":"ManagedExecution"}
+        "ManagedExecution":{"shape":"ManagedExecution"},
+        "ExecutionRoleTemplateBody":{"shape":"TemplateBody"},
+        "ExecutionRoleTemplateUrl":{"shape":"TemplateURL"},
+        "UseAdminExecutionRole":{"shape":"UseAdminExecutionRoleNullable"},
+        "StackSetOutputBucket":{"shape":"StackSetOutputBucket"}
       }
     },
     "UpdateStackSetOutput":{
@@ -6146,6 +6166,7 @@
       }
     },
     "Url":{"type":"string"},
+    "UseAdminExecutionRoleNullable":{"type":"boolean"},
     "UsePreviousTemplate":{"type":"boolean"},
     "UsePreviousValue":{"type":"boolean"},
     "ValidateTemplateInput":{

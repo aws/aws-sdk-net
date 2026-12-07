@@ -57,11 +57,35 @@ namespace Amazon.Route53.Model
         }
 
         /// <summary>
+        /// Paginator for ListHealthCheckSources operation
+        /// </summary>
+        public IListHealthCheckSourcesPaginator ListHealthCheckSources(ListHealthCheckSourcesRequest request)
+        {
+            return new ListHealthCheckSourcesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListHealthChecks operation
         /// </summary>
         public IListHealthChecksPaginator ListHealthChecks(ListHealthChecksRequest request)
         {
             return new ListHealthChecksPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListHealthChecksBySource operation
+        /// </summary>
+        public IListHealthChecksBySourcePaginator ListHealthChecksBySource(ListHealthChecksBySourceRequest request)
+        {
+            return new ListHealthChecksBySourcePaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListHostedZoneChangeBatches operation
+        /// </summary>
+        public IListHostedZoneChangeBatchesPaginator ListHostedZoneChangeBatches(ListHostedZoneChangeBatchesRequest request)
+        {
+            return new ListHostedZoneChangeBatchesPaginator(this.client, request);
         }
 
         /// <summary>
@@ -78,6 +102,14 @@ namespace Amazon.Route53.Model
         public IListQueryLoggingConfigsPaginator ListQueryLoggingConfigs(ListQueryLoggingConfigsRequest request)
         {
             return new ListQueryLoggingConfigsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListResourceRecordSetChanges operation
+        /// </summary>
+        public IListResourceRecordSetChangesPaginator ListResourceRecordSetChanges(ListResourceRecordSetChangesRequest request)
+        {
+            return new ListResourceRecordSetChangesPaginator(this.client, request);
         }
 
         /// <summary>

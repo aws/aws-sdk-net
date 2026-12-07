@@ -53,6 +53,13 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("agentspace", targetDepth, ref reader))
+                {
+                    var unmarshaller = AgentSpaceConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.Agentspace = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("aws", targetDepth, ref reader))
                 {
                     var unmarshaller = AWSConfigurationUnmarshaller.Instance;
@@ -197,6 +204,13 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = SourceAwsConfigurationUnmarshaller.Instance;
                     unmarshalledObject.SourceAws = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("sourceAwsOrg", targetDepth, ref reader))
+                {
+                    var unmarshaller = SourceAwsOrgConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.SourceAwsOrg = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

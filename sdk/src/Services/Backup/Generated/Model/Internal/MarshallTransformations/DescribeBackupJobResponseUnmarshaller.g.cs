@@ -178,6 +178,13 @@ namespace Amazon.Backup.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("JobStatusCode", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.JobStatusCode = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("MessageCategory", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

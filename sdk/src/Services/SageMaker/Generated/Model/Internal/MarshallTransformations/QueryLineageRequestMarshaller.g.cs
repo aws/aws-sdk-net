@@ -90,6 +90,11 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("IncludeEdges");
                 context.Writer.WriteBooleanValue(publicRequest.IncludeEdges.Value);
             }
+            if (publicRequest.IsSetIncludeSource())
+            {
+                context.Writer.WritePropertyName("IncludeSource");
+                context.Writer.WriteBooleanValue(publicRequest.IncludeSource.Value);
+            }
             if (publicRequest.IsSetMaxDepth())
             {
                 context.Writer.WritePropertyName("MaxDepth");

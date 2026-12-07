@@ -2262,6 +2262,84 @@ namespace Amazon.Athena
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns query results as a raw binary stream for a single query execution specified
+        /// by <c>QueryExecutionId</c>. Streams the raw result data in Apache Arrow Inter-Process
+        /// Communication (IPC) Stream format without transformation. Use <a>StartQueryExecution</a>
+        /// to run a query.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetQueryResultStream service method.</param>
+        /// <returns>The response from the GetQueryResultStream service method, as returned by Athena.</returns>
+        /// <exception cref="Amazon.Athena.Model.InternalServerException">
+        /// Indicates a platform issue, which may be due to a transient condition or outage.
+        /// </exception>
+        /// <exception cref="Amazon.Athena.Model.InvalidRequestException">
+        /// Indicates that something is wrong with the input to the request. For example, a required
+        /// parameter may be missing or out of range.
+        /// </exception>
+        /// <exception cref="Amazon.Athena.Model.RangeNotSatisfiableException">
+        /// The byte range specified in the <c>Range</c> header cannot be satisfied for the query
+        /// result. Returned with HTTP status code 416.
+        /// </exception>
+        /// <exception cref="Amazon.Athena.Model.TooManyRequestsException">
+        /// Indicates that the request was throttled.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryResultStream">REST API Reference for GetQueryResultStream Operation</seealso>
+        public virtual GetQueryResultStreamResponse GetQueryResultStream(GetQueryResultStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetQueryResultStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetQueryResultStreamResponseUnmarshaller.Instance;
+
+            return Invoke<GetQueryResultStreamResponse>(request, options);
+        }
+#else
+        internal virtual GetQueryResultStreamResponse GetQueryResultStream(GetQueryResultStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetQueryResultStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetQueryResultStreamResponseUnmarshaller.Instance;
+
+            return Invoke<GetQueryResultStreamResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns query results as a raw binary stream for a single query execution specified
+        /// by <c>QueryExecutionId</c>. Streams the raw result data in Apache Arrow Inter-Process
+        /// Communication (IPC) Stream format without transformation. Use <a>StartQueryExecution</a>
+        /// to run a query.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetQueryResultStream service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetQueryResultStream service method, as returned by Athena.</returns>
+        /// <exception cref="Amazon.Athena.Model.InternalServerException">
+        /// Indicates a platform issue, which may be due to a transient condition or outage.
+        /// </exception>
+        /// <exception cref="Amazon.Athena.Model.InvalidRequestException">
+        /// Indicates that something is wrong with the input to the request. For example, a required
+        /// parameter may be missing or out of range.
+        /// </exception>
+        /// <exception cref="Amazon.Athena.Model.RangeNotSatisfiableException">
+        /// The byte range specified in the <c>Range</c> header cannot be satisfied for the query
+        /// result. Returned with HTTP status code 416.
+        /// </exception>
+        /// <exception cref="Amazon.Athena.Model.TooManyRequestsException">
+        /// Indicates that the request was throttled.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryResultStream">REST API Reference for GetQueryResultStream Operation</seealso>
+        public virtual Task<GetQueryResultStreamResponse> GetQueryResultStreamAsync(GetQueryResultStreamRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetQueryResultStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetQueryResultStreamResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetQueryResultStreamResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Streams the results of a single query execution specified by <c>QueryExecutionId</c>
         /// from the Athena query results location in Amazon S3. For more information, see <a
         /// href="https://docs.aws.amazon.com/athena/latest/ug/querying.html">Working with query

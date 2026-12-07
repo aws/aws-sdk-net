@@ -65,6 +65,21 @@
     <max>1024</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.CreateHealthCheckSourceRequest.CallerReference</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.CreateHealthCheckSourceResponse.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.CreateHealthCheckSourceResponse.Location</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.CreateHostedZoneRequest.CallerReference</property>
     <min>1</min>
     <max>128</max>
@@ -239,6 +254,16 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.DeleteHealthCheckSourceRequest.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.DeleteHealthCheckSourceResponse.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.DeleteHostedZoneRequest.Id</property>
     <min>0</min>
     <max>32</max>
@@ -343,12 +368,27 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.GetHealthCheckSourceRequest.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.GetHealthCheckStatusRequest.HealthCheckId</property>
     <min>0</min>
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Route53.Model.GetHostedZoneRequest.Id</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.GetHostedZoneChangeBatchRequest.ChangeId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.GetHostedZoneChangeBatchRequest.HostedZoneId</property>
     <min>0</min>
     <max>32</max>
   </property-value-rule>
@@ -470,6 +510,16 @@
     <max>3</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.ListHealthCheckSourcesRequest.NextToken</property>
+    <min>0</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHealthCheckSourcesResponse.NextToken</property>
+    <min>0</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.ListHealthChecksRequest.Marker</property>
     <min>0</min>
     <max>64</max>
@@ -483,6 +533,58 @@
     <property>Amazon.Route53.Model.ListHealthChecksResponse.NextMarker</property>
     <min>0</min>
     <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHealthChecksBySourceRequest.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHealthChecksBySourceRequest.Marker</property>
+    <min>0</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHealthChecksBySourceResponse.Marker</property>
+    <min>0</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHealthChecksBySourceResponse.NextMarker</property>
+    <min>0</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHostedZoneChangeBatchesRequest.HostedZoneId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHostedZoneChangeBatchesRequest.NextToken</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHostedZoneChangeBatchesRequest.StartAfterChangeId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHostedZoneChangeBatchesRequest.SubmittedAfter</property>
+    <min>0</min>
+    <max>35</max>
+    <pattern>^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHostedZoneChangeBatchesRequest.SubmittedBefore</property>
+    <min>0</min>
+    <max>35</max>
+    <pattern>^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListHostedZoneChangeBatchesResponse.NextToken</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Route53.Model.ListHostedZonesRequest.DelegationSetId</property>
@@ -566,6 +668,38 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Route53.Model.ListQueryLoggingConfigsResponse.NextToken</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListResourceRecordSetChangesRequest.HostedZoneId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListResourceRecordSetChangesRequest.NextToken</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListResourceRecordSetChangesRequest.RecordName</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListResourceRecordSetChangesRequest.SubmittedAfter</property>
+    <min>0</min>
+    <max>35</max>
+    <pattern>^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListResourceRecordSetChangesRequest.SubmittedBefore</property>
+    <min>0</min>
+    <max>35</max>
+    <pattern>^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ListResourceRecordSetChangesResponse.NextToken</property>
     <min>0</min>
     <max>1024</max>
   </property-value-rule>
@@ -797,6 +931,11 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.UpdateHealthCheckRequest.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.UpdateHealthCheckRequest.HealthCheckVersion</property>
     <min>1</min>
   </property-value-rule>
@@ -842,6 +981,11 @@
     <max>32</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.UpdateHostedZoneTierRequest.HostedZoneId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.UpdateTrafficPolicyCommentRequest.Comment</property>
     <min>0</min>
     <max>1024</max>
@@ -877,6 +1021,11 @@
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.AZAffinity.LocationId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.AccountLimit.Value</property>
     <min>1</min>
   </property-value-rule>
@@ -904,6 +1053,30 @@
     <property>Amazon.Route53.Model.ChangeBatch.Comment</property>
     <min>0</min>
     <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ChangeBatchSummary.ChangeCount</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ChangeBatchSummary.ChangeId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ChangeBatchSummary.Comment</property>
+    <min>0</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ChangeBatchSummary.RequestId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ChangeBatchSummary.SubmittedBy</property>
+    <min>1</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Route53.Model.ChangeInfo.Comment</property>
@@ -1128,6 +1301,11 @@
     <max>255</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.HealthCheckConfig.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.HealthCheckConfig.HealthThreshold</property>
     <min>0</min>
     <max>256</max>
@@ -1173,6 +1351,16 @@
     <property>Amazon.Route53.Model.HealthCheckObservation.Region</property>
     <min>1</min>
     <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.HealthCheckSource.HealthCheckSourceId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.HealthCheckSourceConfig.VpcId</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Route53.Model.HostedZone.CallerReference</property>
@@ -1305,6 +1493,21 @@
     <max>255</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Route53.Model.ResourceRecordSetChange.ChangeId</property>
+    <min>0</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ResourceRecordSetChange.RequestId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.ResourceRecordSetChange.SubmittedBy</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Route53.Model.ResourceRecordSetProtection.Comment</property>
     <min>0</min>
     <max>256</max>
@@ -1337,6 +1540,16 @@
   <property-value-rule>
     <property>Amazon.Route53.Model.ReusableDelegationSetLimit.Value</property>
     <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.SubnetConfiguration.AvailabilityZoneId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Route53.Model.SubnetConfiguration.SubnetId</property>
+    <min>1</min>
+    <max>64</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Route53.Model.Tag.Key</property>

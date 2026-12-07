@@ -21,4 +21,100 @@ using Amazon.Runtime;
 
 namespace Amazon.MarketplaceReporting
 {
+    /// <summary>
+    /// Constants used for properties of type DeliveryMethod.
+    /// </summary>
+    public class DeliveryMethod : ConstantClass
+    {
+        /// <summary>
+        /// Constant S3 for DeliveryMethod
+        /// </summary>
+        public static readonly DeliveryMethod S3 = new DeliveryMethod("S3");
+
+        /// <summary>
+        /// Constructs a custom DeliveryMethod for a value not among the defined constants.
+        /// </summary>
+        public DeliveryMethod(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeliveryMethod FindValue(string value)
+        {
+            return FindValue<DeliveryMethod>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeliveryMethod(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DeliveryStatus.
+    /// </summary>
+    public class DeliveryStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Create_Failed for DeliveryStatus
+        /// </summary>
+        public static readonly DeliveryStatus Create_Failed = new DeliveryStatus("Create_Failed");
+
+        /// <summary>
+        /// Constant Created for DeliveryStatus
+        /// </summary>
+        public static readonly DeliveryStatus Created = new DeliveryStatus("Created");
+
+        /// <summary>
+        /// Constant Delete_Failed for DeliveryStatus
+        /// </summary>
+        public static readonly DeliveryStatus Delete_Failed = new DeliveryStatus("Delete_Failed");
+
+        /// <summary>
+        /// Constant Deleted for DeliveryStatus
+        /// </summary>
+        public static readonly DeliveryStatus Deleted = new DeliveryStatus("Deleted");
+
+        /// <summary>
+        /// Constant Initiated for DeliveryStatus
+        /// </summary>
+        public static readonly DeliveryStatus Initiated = new DeliveryStatus("Initiated");
+
+        /// <summary>
+        /// Constant Pending for DeliveryStatus
+        /// </summary>
+        public static readonly DeliveryStatus Pending = new DeliveryStatus("Pending");
+
+        /// <summary>
+        /// Constructs a custom DeliveryStatus for a value not among the defined constants.
+        /// </summary>
+        public DeliveryStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeliveryStatus FindValue(string value)
+        {
+            return FindValue<DeliveryStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeliveryStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
 }

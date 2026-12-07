@@ -2,6 +2,38 @@
 <docs>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.BatchGetOmniSloReport(Amazon.CloudWatchOmni.Model.BatchGetOmniSloReportRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.BatchGetOmniSloReport(Amazon.CloudWatchOmni.Model.BatchGetOmniSloReportRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.BatchGetOmniSloReportRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.BatchGetOmniSloReportResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example reports on three SLOs with a 60-minute burn-rate window. Every report carries the same measuredAt. The first SLO is spending its error budget 2.4 times faster than the pace that would use it up over its 30-day window, and estimatedExhaustionTime is when the remaining budget runs out at that rate. The second is in the NODATA state, so its report has the state and measuredAt but no figures. The third does not exist in the space, so it appears in errors instead of failing the request. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Report on several SLOs" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="BatchGetOmniSloReport-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CompleteExperimentRun(Amazon.CloudWatchOmni.Model.CompleteExperimentRunRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CompleteExperimentRun(Amazon.CloudWatchOmni.Model.CompleteExperimentRunRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CompleteExperimentRunRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CompleteExperimentRunResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example completes a run reported from the caller's code whose 50 cases were all reported. The run has a rule, so it gets a verdict. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Complete a reported run" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CompleteExperimentRun-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateAccessGrant(Amazon.CloudWatchOmni.Model.CreateAccessGrantRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateAccessGrant(Amazon.CloudWatchOmni.Model.CreateAccessGrantRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.CreateAccessGrantRequest" />
@@ -130,6 +162,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateExperiment(Amazon.CloudWatchOmni.Model.CreateExperimentRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateExperiment(Amazon.CloudWatchOmni.Model.CreateExperimentRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateExperimentRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateExperimentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a DATASET experiment that tests an AgentCore Runtime agent. Its runs write their records to the results log group using the execution role. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Create a DATASET experiment for an AgentCore Runtime agent" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateExperiment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateIntegration(Amazon.CloudWatchOmni.Model.CreateIntegrationRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateIntegration(Amazon.CloudWatchOmni.Model.CreateIntegrationRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.CreateIntegrationRequest" />
@@ -141,6 +189,22 @@
           The following example creates an AWS_INTEGRATION named my-aws-integration, authorized by an IAM role. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Create an AWS integration" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateIntegration-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateLookup(Amazon.CloudWatchOmni.Model.CreateLookupRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateLookup(Amazon.CloudWatchOmni.Model.CreateLookupRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateLookupRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateLookupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a lookup table from CSV content. The first CSV record is the header and supplies the column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Create a lookup table" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateLookup-1" />
       </example>
     </value>
   </doc>
@@ -162,6 +226,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateOmniSlo(Amazon.CloudWatchOmni.Model.CreateOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateOmniSlo(Amazon.CloudWatchOmni.Model.CreateOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an SLO that 99.9 percent of checkout API requests succeed over a rolling 30 days, and enters the WARNING state once 75 percent of the error budget is consumed. The good and total queries count events over the range the service substitutes for $__interval. The client token makes a retry return this SLO instead of creating a second one. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Create a request-based SLO" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateOmniSlo-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateOmniSlo(Amazon.CloudWatchOmni.Model.CreateOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateOmniSlo(Amazon.CloudWatchOmni.Model.CreateOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an SLO that judges each 1-minute period good when its p99 latency is at most 300 milliseconds, with a target of 99.9 percent of periods in each calendar week, starting on Monday in the America/New_York time zone. The error budget is counted in periods and restarts at each week boundary. No warning ratio is set, so the SLO is never in the WARNING state. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Create a time-slice SLO over a calendar week" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateOmniSlo-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateOneTimeDeepLinkCode(Amazon.CloudWatchOmni.Model.CreateOneTimeDeepLinkCodeRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateOneTimeDeepLinkCode(Amazon.CloudWatchOmni.Model.CreateOneTimeDeepLinkCodeRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.CreateOneTimeDeepLinkCodeRequest" />
@@ -173,6 +269,22 @@
           The following example creates a one-time deep-link code for a domain that remains valid for 300 seconds and, once used, redirects the browser to the domain's /auth/callback path. Direct the user's browser to the returned deepLinkUrl before it expires; the code can be used only once. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Create a one-time deep-link code" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateOneTimeDeepLinkCode-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.CreateProvisioningRolesForOrganization(Amazon.CloudWatchOmni.Model.CreateProvisioningRolesForOrganizationRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.CreateProvisioningRolesForOrganization(Amazon.CloudWatchOmni.Model.CreateProvisioningRolesForOrganizationRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateProvisioningRolesForOrganizationRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.CreateProvisioningRolesForOrganizationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates the provisioning role, the space data access role, the dataset integration role, and an AgentCore evaluation role in an organization member account. CloudWatchOmniSpaceAccessPolicy is always attached to the space data access role and is not configurable; the example also attaches the optional model inference, DevOps agent, and AWS integration policies to it. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Create the default provisioning role and other roles required to set up an Omni space and enable dataset forwarding in a member account" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="CreateProvisioningRolesForOrganization-1" />
       </example>
     </value>
   </doc>
@@ -306,6 +418,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteExperiment(Amazon.CloudWatchOmni.Model.DeleteExperimentRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteExperiment(Amazon.CloudWatchOmni.Model.DeleteExperimentRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteExperimentRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteExperimentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an experiment that has no RUNNING or STOPPING runs. The response is empty. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Delete an experiment" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="DeleteExperiment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteExperimentRun(Amazon.CloudWatchOmni.Model.DeleteExperimentRunRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteExperimentRun(Amazon.CloudWatchOmni.Model.DeleteExperimentRunRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteExperimentRunRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteExperimentRunResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a reported run that has ended. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Delete a run" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="DeleteExperimentRun-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteIntegration(Amazon.CloudWatchOmni.Model.DeleteIntegrationRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteIntegration(Amazon.CloudWatchOmni.Model.DeleteIntegrationRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.DeleteIntegrationRequest" />
@@ -322,6 +466,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteLookup(Amazon.CloudWatchOmni.Model.DeleteLookupRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteLookup(Amazon.CloudWatchOmni.Model.DeleteLookupRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteLookupRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteLookupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes one specific lookup table by its id. The response body is empty. Queries that join against it fail after it is deleted. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Delete a lookup table" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="DeleteLookup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteOmniDashboard(Amazon.CloudWatchOmni.Model.DeleteOmniDashboardRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteOmniDashboard(Amazon.CloudWatchOmni.Model.DeleteOmniDashboardRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.DeleteOmniDashboardRequest" />
@@ -333,6 +493,38 @@
           The following example removes a dashboard from a space. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Delete a dashboard" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="DeleteOmniDashboard-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteOmniSlo(Amazon.CloudWatchOmni.Model.DeleteOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteOmniSlo(Amazon.CloudWatchOmni.Model.DeleteOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an SLO that no alert references. Deleting an SLO that has already been removed succeeds without error. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Delete an SLO" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="DeleteOmniSlo-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.DeleteOmniSlo(Amazon.CloudWatchOmni.Model.DeleteOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.DeleteOmniSlo(Amazon.CloudWatchOmni.Model.DeleteOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.DeleteOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes an SLO even though alerts reference it. Because force is true, the delete succeeds; without force, it would fail with a ConflictException. The referencing alerts are not changed: they report their noData state until they are deleted or pointed at another SLO. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Delete an SLO that alerts reference" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="DeleteOmniSlo-2" />
       </example>
     </value>
   </doc>
@@ -442,7 +634,7 @@
     <value>
       <example>
         <para>
-          The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+          The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. The metric lists the operations it measures, and the node's operationDetails gives the dimension sets that select each one. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Return metric aggregation metadata" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetContextGraph-2" />
       </example>
@@ -498,6 +690,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetExperiment(Amazon.CloudWatchOmni.Model.GetExperimentRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetExperiment(Amazon.CloudWatchOmni.Model.GetExperimentRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetExperimentRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetExperimentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves an experiment that has three runs. The latest run was reported from a CI build and passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Get an experiment" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetExperiment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetExperimentRun(Amazon.CloudWatchOmni.Model.GetExperimentRunRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetExperimentRun(Amazon.CloudWatchOmni.Model.GetExperimentRunRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetExperimentRunRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetExperimentRunResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns a hosted run that has completed and passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Get a completed hosted run" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetExperimentRun-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetIntegration(Amazon.CloudWatchOmni.Model.GetIntegrationRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetIntegration(Amazon.CloudWatchOmni.Model.GetIntegrationRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.GetIntegrationRequest" />
@@ -530,6 +754,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetLookup(Amazon.CloudWatchOmni.Model.GetLookupRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetLookup(Amazon.CloudWatchOmni.Model.GetLookupRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetLookupRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetLookupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns a lookup table's metadata. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Get a lookup table" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetLookup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetLookupData(Amazon.CloudWatchOmni.Model.GetLookupDataRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetLookupData(Amazon.CloudWatchOmni.Model.GetLookupDataRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetLookupDataRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetLookupDataResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns every row of a lookup table as CSV, led by a header record of the column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Read a lookup table's content" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetLookupData-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetOmniDashboard(Amazon.CloudWatchOmni.Model.GetOmniDashboardRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetOmniDashboard(Amazon.CloudWatchOmni.Model.GetOmniDashboardRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.GetOmniDashboardRequest" />
@@ -541,6 +797,22 @@
           The following example retrieves a dashboard by ID within a space, including its full body. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Get a dashboard" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetOmniDashboard-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.GetOmniSlo(Amazon.CloudWatchOmni.Model.GetOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.GetOmniSlo(Amazon.CloudWatchOmni.Model.GetOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.GetOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves a request-based SLO by its identifier. The state reports the measurement taken when the state last changed: 75.1 percent of the error budget, counted in events, had been consumed, which reached the warning ratio of 0.75, so the SLO entered the WARNING state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Retrieve an SLO" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="GetOmniSlo-1" />
       </example>
     </value>
   </doc>
@@ -674,6 +946,70 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the high-severity anomalies detected in the logs of one service over a one-hour window. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="List high-severity log anomalies for a service" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListAnomalies-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves two anomalies by their IDs, for example the anomalies an observation correlates. An ID that does not exist or that the caller cannot read is left out of the response. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Retrieve anomalies by ID" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListAnomalies-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists trace anomalies for a service. Each occurrence states what it measured and what accounted for the anomalous excess. The error rate carries no statistic because nothing aggregated it in CloudWatch's sense — it is a ratio the detector derived from counts. The shares have different bases and must not be summed across dimensions: a tool share is a share of the anomalous excess, while an error-class share is a share of the total failures. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Read what accounted for a trace anomaly" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListAnomalies-3" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListAnomalies(Amazon.CloudWatchOmni.Model.ListAnomaliesRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListAnomaliesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists metric anomalies. The first states the figure it compared, in the unit CloudWatch published the metric as; a metric occurrence carries no quantity, because the anomaly already names the metric. The second is a presence anomaly: it measures nothing, so it carries no measurement at all, and what it found is in signalDetails instead. Both still state the window their findings cover. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Read a metric anomaly, including one that measures no figure" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListAnomalies-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListDomainAccessGrantsForOrganization(Amazon.CloudWatchOmni.Model.ListDomainAccessGrantsForOrganizationRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListDomainAccessGrantsForOrganization(Amazon.CloudWatchOmni.Model.ListDomainAccessGrantsForOrganizationRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.ListDomainAccessGrantsForOrganizationRequest" />
@@ -706,6 +1042,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListExperimentRuns(Amazon.CloudWatchOmni.Model.ListExperimentRunsRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListExperimentRuns(Amazon.CloudWatchOmni.Model.ListExperimentRunsRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListExperimentRunsRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListExperimentRunsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the runs of an experiment: a run reported from the caller's code and a hosted run, newest first. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="List an experiment's runs" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListExperimentRuns-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListExperiments(Amazon.CloudWatchOmni.Model.ListExperimentsRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListExperiments(Amazon.CloudWatchOmni.Model.ListExperimentsRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListExperimentsRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListExperimentsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the DATASET experiments. One experiment matches, and there are no more pages. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="List DATASET experiments" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListExperiments-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListIntegrations(Amazon.CloudWatchOmni.Model.ListIntegrationsRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListIntegrations(Amazon.CloudWatchOmni.Model.ListIntegrationsRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.ListIntegrationsRequest" />
@@ -722,6 +1090,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListLookups(Amazon.CloudWatchOmni.Model.ListLookupsRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListLookups(Amazon.CloudWatchOmni.Model.ListLookupsRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListLookupsRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListLookupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example returns a page of lookup table summaries. Content is not included. A nextToken is returned when more results are available. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="List the lookup tables in an account and Region" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListLookups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListObservations(Amazon.CloudWatchOmni.Model.ListObservationsRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListObservations(Amazon.CloudWatchOmni.Model.ListObservationsRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListObservationsRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListObservationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists observations, filtered to the HIGH severity in the ACTIVE status, most recently updated first. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="List the most severe open observations" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListObservations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListOmniDashboards(Amazon.CloudWatchOmni.Model.ListOmniDashboardsRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListOmniDashboards(Amazon.CloudWatchOmni.Model.ListOmniDashboardsRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.ListOmniDashboardsRequest" />
@@ -733,6 +1133,22 @@
           The following example lists the first page of dashboards in a space and returns a nextToken to retrieve the next page. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="List dashboards in a space" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListOmniDashboards-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.ListOmniSlos(Amazon.CloudWatchOmni.Model.ListOmniSlosRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.ListOmniSlos(Amazon.CloudWatchOmni.Model.ListOmniSlosRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListOmniSlosRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.ListOmniSlosResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the SLOs in a space whose state is WARNING or CRITICAL, sorted by state with CRITICAL first, two to a page. The response holds a nextToken, so more SLOs match. Each item reports the measurement taken when its state last changed. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="List the SLOs that need attention" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="ListOmniSlos-1" />
       </example>
     </value>
   </doc>
@@ -818,6 +1234,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.PutExperimentRunResults(Amazon.CloudWatchOmni.Model.PutExperimentRunResultsRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.PutExperimentRunResults(Amazon.CloudWatchOmni.Model.PutExperimentRunResultsRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.PutExperimentRunResultsRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.PutExperimentRunResultsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a run reported from the caller's code and reports two cases: one the agent answered, and one where the agent could not be invoked. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Create a reported run and report its first cases" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="PutExperimentRunResults-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.PutIntelligenceConfiguration(Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.PutIntelligenceConfiguration(Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationRequest" />
@@ -834,6 +1266,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.PutIntelligenceConfiguration(Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.PutIntelligenceConfiguration(Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.PutIntelligenceConfigurationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example, for an account that already has Observations enabled, adds a Slack target for HIGH observations of one service and an Amazon SNS target for every observation, and starts automatic investigations for HIGH observations. The service assigns each new target its targetId. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Add notification targets and turn on automatic investigations" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="PutIntelligenceConfiguration-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.SearchPrincipals(Amazon.CloudWatchOmni.Model.SearchPrincipalsRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.SearchPrincipals(Amazon.CloudWatchOmni.Model.SearchPrincipalsRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.SearchPrincipalsRequest" />
@@ -845,6 +1293,22 @@
           The following example searches a domain for principals whose name matches a text query. No nextToken is returned, so there are no more results. To grant access to a result, pass its principalId to CreateAccessGrant with a principalType of IDC_USER for a user or IDC_GROUP for a group. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Search principals by name" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="SearchPrincipals-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.StartExperimentRun(Amazon.CloudWatchOmni.Model.StartExperimentRunRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.StartExperimentRun(Amazon.CloudWatchOmni.Model.StartExperimentRunRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.StartExperimentRunRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.StartExperimentRunResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example starts a hosted run of an experiment against version 3 of an AgentCore dataset, scored with one evaluator and gated on a 90% pass rate. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Start a hosted run" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="StartExperimentRun-1" />
       </example>
     </value>
   </doc>
@@ -882,6 +1346,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.StopExperimentRun(Amazon.CloudWatchOmni.Model.StopExperimentRunRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.StopExperimentRun(Amazon.CloudWatchOmni.Model.StopExperimentRunRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.StopExperimentRunRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.StopExperimentRunResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example stops a run reported from the caller's code after the agent under test became unreachable. The run ends as DID_NOT_FINISH, and cases that were never reported count as not run. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Stop a reported run" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="StopExperimentRun-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.StopTelemetryQuery(Amazon.CloudWatchOmni.Model.StopTelemetryQueryRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.StopTelemetryQuery(Amazon.CloudWatchOmni.Model.StopTelemetryQueryRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.StopTelemetryQueryRequest" />
@@ -909,6 +1389,22 @@
           The following example terminates the specified session. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Stop a telemetry query session" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="StopTelemetryQuerySession-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.SubmitFeedback(Amazon.CloudWatchOmni.Model.SubmitFeedbackRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.SubmitFeedback(Amazon.CloudWatchOmni.Model.SubmitFeedbackRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.SubmitFeedbackRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.SubmitFeedbackResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example sends a free-text comment about an observability finding. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Send free-text feedback" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="SubmitFeedback-1" />
       </example>
     </value>
   </doc>
@@ -978,6 +1474,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.UpdateExperiment(Amazon.CloudWatchOmni.Model.UpdateExperimentRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.UpdateExperiment(Amazon.CloudWatchOmni.Model.UpdateExperimentRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateExperimentRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateExperimentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example makes a completed run the experiment's baseline and changes its description; omitted fields, including the configuration, are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Set an experiment's baseline run and description" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="UpdateExperiment-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.UpdateIntegration(Amazon.CloudWatchOmni.Model.UpdateIntegrationRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.UpdateIntegration(Amazon.CloudWatchOmni.Model.UpdateIntegrationRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.UpdateIntegrationRequest" />
@@ -994,6 +1506,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.UpdateLookup(Amazon.CloudWatchOmni.Model.UpdateLookupRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.UpdateLookup(Amazon.CloudWatchOmni.Model.UpdateLookupRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateLookupRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateLookupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example replaces every row of a lookup table. The omitted description is left unchanged. Call GetLookup to read the table's metadata after the update. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Replace a lookup table's content" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="UpdateLookup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.UpdateOmniDashboard(Amazon.CloudWatchOmni.Model.UpdateOmniDashboardRequest)" />
       <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.UpdateOmniDashboard(Amazon.CloudWatchOmni.Model.UpdateOmniDashboardRequest)" />
       <member name="T:Amazon.CloudWatchOmni.Model.UpdateOmniDashboardRequest" />
@@ -1005,6 +1533,38 @@
           The following example updates only the body of a dashboard; the name and description are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.
         </para>
         <code title="Update a dashboard body" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="UpdateOmniDashboard-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.UpdateOmniSlo(Amazon.CloudWatchOmni.Model.UpdateOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.UpdateOmniSlo(Amazon.CloudWatchOmni.Model.UpdateOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lowers the target of an SLO from 99.9 to 99.5 percent. A supplied objective is replaced whole, so the warning ratio and the time window to keep are sent again. The SLI is not changed, so no new revision starts and the error budget is recomputed from the stored window totals. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Lower the target of an SLO" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="UpdateOmniSlo-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudWatchOmni.IAmazonCloudWatchOmni.UpdateOmniSlo(Amazon.CloudWatchOmni.Model.UpdateOmniSloRequest)" />
+      <member name="M:Amazon.CloudWatchOmni.AmazonCloudWatchOmniClient.UpdateOmniSlo(Amazon.CloudWatchOmni.Model.UpdateOmniSloRequest)" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateOmniSloRequest" />
+      <member name="T:Amazon.CloudWatchOmni.Model.UpdateOmniSloResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example changes the good condition of a time-slice SLI to a p99 latency of at most 250 milliseconds. A supplied SLI is replaced whole, so the period length and the query are sent again. Changing the SLI starts a new revision, and the window totals restart. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+        </para>
+        <code title="Change the SLI of an SLO" source=".\AWSSDKDocSamples\CloudWatchOmni\CloudWatchOmni.GeneratedSamples.cs" region="UpdateOmniSlo-2" />
       </example>
     </value>
   </doc>

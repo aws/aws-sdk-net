@@ -31,11 +31,32 @@ namespace Amazon.SageMaker.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateProject operation. Creates a machine learning
-    /// (ML) project that can contain one or more templates that set up an ML pipeline from
-    /// training to deploying an approved model.
+    /// (ML) project. You can create the following types of projects: <ul> <li> <para> <c>CLASSIC</c>
+    /// - A project that contains one or more templates that set up an ML pipeline from training
+    /// to deploying an approved model. To create a <c>CLASSIC</c> project, specify <c>ServiceCatalogProvisioningDetails</c>
+    /// or <c>TemplateProviders</c>. </para> </li> <li> <para> <c>STANDARD</c> - A project
+    /// that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.
+    /// To create a <c>STANDARD</c> project, specify <c>ProjectConfig</c>. </para> </li> </ul>
+    /// <para> <c>STANDARD</c> projects are available only in the US East (N. Virginia) and
+    /// US West (Oregon) Regions. </para>
     /// </summary>
     public partial class CreateProjectRequest : AmazonSageMakerRequest
     {
+        /// <summary>
+        /// Gets and sets the property ProjectConfig. 
+        /// <para>
+        /// The configuration for a <c>STANDARD</c> project. Specify this to create a <c>STANDARD</c>
+        /// project. You can't specify <c>ProjectConfig</c> together with <c>ServiceCatalogProvisioningDetails</c>
+        /// or <c>TemplateProviders</c>.
+        /// </para>
+        /// </summary>
+        public ProjectConfig ProjectConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ProjectConfig property is set.
+        /// </summary>
+        internal bool IsSetProjectConfig() => this.ProjectConfig != null;
+
         /// <summary>
         /// Gets and sets the property ProjectDescription. 
         /// <para>

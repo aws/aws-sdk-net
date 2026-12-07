@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class UpdateIntegrationResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. When the integration was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// When the integration was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -101,7 +104,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProviderDetails() => this.ProviderDetails != null;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. When the integration was last updated.
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// When the integration was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }

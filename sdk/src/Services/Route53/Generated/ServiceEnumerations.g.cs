@@ -22,6 +22,62 @@ using Amazon.Runtime;
 namespace Amazon.Route53
 {
     /// <summary>
+    /// Constants used for properties of type AZAffinityLocationType.
+    /// </summary>
+    public class AZAffinityLocationType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AvailabilityZone for AZAffinityLocationType
+        /// </summary>
+        public static readonly AZAffinityLocationType AvailabilityZone = new AZAffinityLocationType("AvailabilityZone");
+
+        /// <summary>
+        /// Constant AvailabilityZoneGroup for AZAffinityLocationType
+        /// </summary>
+        public static readonly AZAffinityLocationType AvailabilityZoneGroup = new AZAffinityLocationType("AvailabilityZoneGroup");
+
+        /// <summary>
+        /// Constant Global for AZAffinityLocationType
+        /// </summary>
+        public static readonly AZAffinityLocationType Global = new AZAffinityLocationType("Global");
+
+        /// <summary>
+        /// Constant Partition for AZAffinityLocationType
+        /// </summary>
+        public static readonly AZAffinityLocationType Partition = new AZAffinityLocationType("Partition");
+
+        /// <summary>
+        /// Constant Region for AZAffinityLocationType
+        /// </summary>
+        public static readonly AZAffinityLocationType Region = new AZAffinityLocationType("Region");
+
+        /// <summary>
+        /// Constructs a custom AZAffinityLocationType for a value not among the defined constants.
+        /// </summary>
+        public AZAffinityLocationType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AZAffinityLocationType FindValue(string value)
+        {
+            return FindValue<AZAffinityLocationType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AZAffinityLocationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AcceleratedRecoveryStatus.
     /// </summary>
     public class AcceleratedRecoveryStatus : ConstantClass
@@ -101,6 +157,11 @@ namespace Amazon.Route53
         /// Constant MAX_HEALTH_CHECKS_BY_OWNER for AccountLimitType
         /// </summary>
         public static readonly AccountLimitType MAX_HEALTH_CHECKS_BY_OWNER = new AccountLimitType("MAX_HEALTH_CHECKS_BY_OWNER");
+
+        /// <summary>
+        /// Constant MAX_HEALTH_CHECK_SOURCES_BY_OWNER for AccountLimitType
+        /// </summary>
+        public static readonly AccountLimitType MAX_HEALTH_CHECK_SOURCES_BY_OWNER = new AccountLimitType("MAX_HEALTH_CHECK_SOURCES_BY_OWNER");
 
         /// <summary>
         /// Constant MAX_HOSTED_ZONES_BY_OWNER for AccountLimitType
@@ -189,6 +250,195 @@ namespace Amazon.Route53
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ChangeAction(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ChangeGuardrailName.
+    /// </summary>
+    public class ChangeGuardrailName : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE_DELEGATION_CHECK for ChangeGuardrailName
+        /// </summary>
+        public static readonly ChangeGuardrailName ACTIVE_DELEGATION_CHECK = new ChangeGuardrailName("ACTIVE_DELEGATION_CHECK");
+
+        /// <summary>
+        /// Constant ACTIVE_RECORD_CHECK for ChangeGuardrailName
+        /// </summary>
+        public static readonly ChangeGuardrailName ACTIVE_RECORD_CHECK = new ChangeGuardrailName("ACTIVE_RECORD_CHECK");
+
+        /// <summary>
+        /// Constant ALIAS_TARGET_CHECK for ChangeGuardrailName
+        /// </summary>
+        public static readonly ChangeGuardrailName ALIAS_TARGET_CHECK = new ChangeGuardrailName("ALIAS_TARGET_CHECK");
+
+        /// <summary>
+        /// Constant NS_DELEGATION_AUTHORITY_CHECK for ChangeGuardrailName
+        /// </summary>
+        public static readonly ChangeGuardrailName NS_DELEGATION_AUTHORITY_CHECK = new ChangeGuardrailName("NS_DELEGATION_AUTHORITY_CHECK");
+
+        /// <summary>
+        /// Constant NS_FORMAT_CHECK for ChangeGuardrailName
+        /// </summary>
+        public static readonly ChangeGuardrailName NS_FORMAT_CHECK = new ChangeGuardrailName("NS_FORMAT_CHECK");
+
+        /// <summary>
+        /// Constant NS_OCCLUSION_CHECK for ChangeGuardrailName
+        /// </summary>
+        public static readonly ChangeGuardrailName NS_OCCLUSION_CHECK = new ChangeGuardrailName("NS_OCCLUSION_CHECK");
+
+        /// <summary>
+        /// Constructs a custom ChangeGuardrailName for a value not among the defined constants.
+        /// </summary>
+        public ChangeGuardrailName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChangeGuardrailName FindValue(string value)
+        {
+            return FindValue<ChangeGuardrailName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChangeGuardrailName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ChangeGuardrailStatus.
+    /// </summary>
+    public class ChangeGuardrailStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for ChangeGuardrailStatus
+        /// </summary>
+        public static readonly ChangeGuardrailStatus DISABLED = new ChangeGuardrailStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for ChangeGuardrailStatus
+        /// </summary>
+        public static readonly ChangeGuardrailStatus ENABLED = new ChangeGuardrailStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom ChangeGuardrailStatus for a value not among the defined constants.
+        /// </summary>
+        public ChangeGuardrailStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChangeGuardrailStatus FindValue(string value)
+        {
+            return FindValue<ChangeGuardrailStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChangeGuardrailStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ChangeHistoryOperation.
+    /// </summary>
+    public class ChangeHistoryOperation : ConstantClass
+    {
+        /// <summary>
+        /// Constant ChangeResourceRecordSets for ChangeHistoryOperation
+        /// </summary>
+        public static readonly ChangeHistoryOperation ChangeResourceRecordSets = new ChangeHistoryOperation("ChangeResourceRecordSets");
+
+        /// <summary>
+        /// Constant CreateHostedZone for ChangeHistoryOperation
+        /// </summary>
+        public static readonly ChangeHistoryOperation CreateHostedZone = new ChangeHistoryOperation("CreateHostedZone");
+
+        /// <summary>
+        /// Constant DeleteHostedZone for ChangeHistoryOperation
+        /// </summary>
+        public static readonly ChangeHistoryOperation DeleteHostedZone = new ChangeHistoryOperation("DeleteHostedZone");
+
+        /// <summary>
+        /// Constructs a custom ChangeHistoryOperation for a value not among the defined constants.
+        /// </summary>
+        public ChangeHistoryOperation(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChangeHistoryOperation FindValue(string value)
+        {
+            return FindValue<ChangeHistoryOperation>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChangeHistoryOperation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ChangeHistorySortOrder.
+    /// </summary>
+    public class ChangeHistorySortOrder : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASCENDING for ChangeHistorySortOrder
+        /// </summary>
+        public static readonly ChangeHistorySortOrder ASCENDING = new ChangeHistorySortOrder("ASCENDING");
+
+        /// <summary>
+        /// Constant DESCENDING for ChangeHistorySortOrder
+        /// </summary>
+        public static readonly ChangeHistorySortOrder DESCENDING = new ChangeHistorySortOrder("DESCENDING");
+
+        /// <summary>
+        /// Constructs a custom ChangeHistorySortOrder for a value not among the defined constants.
+        /// </summary>
+        public ChangeHistorySortOrder(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ChangeHistorySortOrder FindValue(string value)
+        {
+            return FindValue<ChangeHistorySortOrder>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ChangeHistorySortOrder(string value)
         {
             return FindValue(value);
         }
@@ -589,6 +839,139 @@ namespace Amazon.Route53
     }
 
     /// <summary>
+    /// Constants used for properties of type EndpointType.
+    /// </summary>
+    public class EndpointType : ConstantClass
+    {
+        /// <summary>
+        /// Constant PRIVATE for EndpointType
+        /// </summary>
+        public static readonly EndpointType PRIVATE = new EndpointType("PRIVATE");
+
+        /// <summary>
+        /// Constant PUBLIC for EndpointType
+        /// </summary>
+        public static readonly EndpointType PUBLIC = new EndpointType("PUBLIC");
+
+        /// <summary>
+        /// Constructs a custom EndpointType for a value not among the defined constants.
+        /// </summary>
+        public EndpointType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EndpointType FindValue(string value)
+        {
+            return FindValue<EndpointType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EndpointType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type FeatureEnablement.
+    /// </summary>
+    public class FeatureEnablement : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for FeatureEnablement
+        /// </summary>
+        public static readonly FeatureEnablement DISABLED = new FeatureEnablement("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for FeatureEnablement
+        /// </summary>
+        public static readonly FeatureEnablement ENABLED = new FeatureEnablement("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom FeatureEnablement for a value not among the defined constants.
+        /// </summary>
+        public FeatureEnablement(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FeatureEnablement FindValue(string value)
+        {
+            return FindValue<FeatureEnablement>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FeatureEnablement(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type FeatureStatus.
+    /// </summary>
+    public class FeatureStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for FeatureStatus
+        /// </summary>
+        public static readonly FeatureStatus DISABLED = new FeatureStatus("DISABLED");
+
+        /// <summary>
+        /// Constant DISABLING for FeatureStatus
+        /// </summary>
+        public static readonly FeatureStatus DISABLING = new FeatureStatus("DISABLING");
+
+        /// <summary>
+        /// Constant ENABLED for FeatureStatus
+        /// </summary>
+        public static readonly FeatureStatus ENABLED = new FeatureStatus("ENABLED");
+
+        /// <summary>
+        /// Constant ENABLING for FeatureStatus
+        /// </summary>
+        public static readonly FeatureStatus ENABLING = new FeatureStatus("ENABLING");
+
+        /// <summary>
+        /// Constructs a custom FeatureStatus for a value not among the defined constants.
+        /// </summary>
+        public FeatureStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FeatureStatus FindValue(string value)
+        {
+            return FindValue<FeatureStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FeatureStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type HealthCheckRegion.
     /// </summary>
     public class HealthCheckRegion : ConstantClass
@@ -654,6 +1037,143 @@ namespace Amazon.Route53
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HealthCheckRegion(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HealthCheckSourceStatus.
+    /// </summary>
+    public class HealthCheckSourceStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CREATE_COMPLETED for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus CREATE_COMPLETED = new HealthCheckSourceStatus("CREATE_COMPLETED");
+
+        /// <summary>
+        /// Constant CREATE_FAILED for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus CREATE_FAILED = new HealthCheckSourceStatus("CREATE_FAILED");
+
+        /// <summary>
+        /// Constant CREATE_IN_PROGRESS for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus CREATE_IN_PROGRESS = new HealthCheckSourceStatus("CREATE_IN_PROGRESS");
+
+        /// <summary>
+        /// Constant CREATE_PENDING for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus CREATE_PENDING = new HealthCheckSourceStatus("CREATE_PENDING");
+
+        /// <summary>
+        /// Constant DELETE_COMPLETED for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus DELETE_COMPLETED = new HealthCheckSourceStatus("DELETE_COMPLETED");
+
+        /// <summary>
+        /// Constant DELETE_FAILED for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus DELETE_FAILED = new HealthCheckSourceStatus("DELETE_FAILED");
+
+        /// <summary>
+        /// Constant DELETE_IN_PROGRESS for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus DELETE_IN_PROGRESS = new HealthCheckSourceStatus("DELETE_IN_PROGRESS");
+
+        /// <summary>
+        /// Constant DELETE_PENDING for HealthCheckSourceStatus
+        /// </summary>
+        public static readonly HealthCheckSourceStatus DELETE_PENDING = new HealthCheckSourceStatus("DELETE_PENDING");
+
+        /// <summary>
+        /// Constructs a custom HealthCheckSourceStatus for a value not among the defined constants.
+        /// </summary>
+        public HealthCheckSourceStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HealthCheckSourceStatus FindValue(string value)
+        {
+            return FindValue<HealthCheckSourceStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HealthCheckSourceStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HealthCheckSourceStatusReasonCode.
+    /// </summary>
+    public class HealthCheckSourceStatusReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant EC2_LIMIT_EXCEEDED for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode EC2_LIMIT_EXCEEDED = new HealthCheckSourceStatusReasonCode("EC2_LIMIT_EXCEEDED");
+
+        /// <summary>
+        /// Constant INSUFFICIENT_SUBNET_IPS for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode INSUFFICIENT_SUBNET_IPS = new HealthCheckSourceStatusReasonCode("INSUFFICIENT_SUBNET_IPS");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode INTERNAL_ERROR = new HealthCheckSourceStatusReasonCode("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant INVALID_CONFIGURATION for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode INVALID_CONFIGURATION = new HealthCheckSourceStatusReasonCode("INVALID_CONFIGURATION");
+
+        /// <summary>
+        /// Constant INVALID_SECURITY_GROUP for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode INVALID_SECURITY_GROUP = new HealthCheckSourceStatusReasonCode("INVALID_SECURITY_GROUP");
+
+        /// <summary>
+        /// Constant INVALID_SUBNET for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode INVALID_SUBNET = new HealthCheckSourceStatusReasonCode("INVALID_SUBNET");
+
+        /// <summary>
+        /// Constant SLR_MISSING_OR_NOT_ASSUMABLE for HealthCheckSourceStatusReasonCode
+        /// </summary>
+        public static readonly HealthCheckSourceStatusReasonCode SLR_MISSING_OR_NOT_ASSUMABLE = new HealthCheckSourceStatusReasonCode("SLR_MISSING_OR_NOT_ASSUMABLE");
+
+        /// <summary>
+        /// Constructs a custom HealthCheckSourceStatusReasonCode for a value not among the defined constants.
+        /// </summary>
+        public HealthCheckSourceStatusReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HealthCheckSourceStatusReasonCode FindValue(string value)
+        {
+            return FindValue<HealthCheckSourceStatusReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HealthCheckSourceStatusReasonCode(string value)
         {
             return FindValue(value);
         }
@@ -766,6 +1286,47 @@ namespace Amazon.Route53
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HostedZoneLimitType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HostedZoneTier.
+    /// </summary>
+    public class HostedZoneTier : ConstantClass
+    {
+        /// <summary>
+        /// Constant ADVANCED for HostedZoneTier
+        /// </summary>
+        public static readonly HostedZoneTier ADVANCED = new HostedZoneTier("ADVANCED");
+
+        /// <summary>
+        /// Constant STANDARD for HostedZoneTier
+        /// </summary>
+        public static readonly HostedZoneTier STANDARD = new HostedZoneTier("STANDARD");
+
+        /// <summary>
+        /// Constructs a custom HostedZoneTier for a value not among the defined constants.
+        /// </summary>
+        public HostedZoneTier(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HostedZoneTier FindValue(string value)
+        {
+            return FindValue<HostedZoneTier>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HostedZoneTier(string value)
         {
             return FindValue(value);
         }
@@ -1388,6 +1949,11 @@ namespace Amazon.Route53
         /// Constant Healthcheck for TagResourceType
         /// </summary>
         public static readonly TagResourceType Healthcheck = new TagResourceType("healthcheck");
+
+        /// <summary>
+        /// Constant Healthchecksource for TagResourceType
+        /// </summary>
+        public static readonly TagResourceType Healthchecksource = new TagResourceType("healthchecksource");
 
         /// <summary>
         /// Constant Hostedzone for TagResourceType

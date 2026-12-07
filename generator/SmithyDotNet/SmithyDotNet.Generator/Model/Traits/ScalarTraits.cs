@@ -29,6 +29,10 @@ public static class ScalarTraits
     /// <remarks><see href="https://smithy.io/2.0/spec/http-bindings.html#httpprefixheaders-trait" /></remarks>
     public static string? GetHttpPrefixHeaders(this Shape shape) => GetStringTrait(shape, "smithy.api#httpPrefixHeaders");
 
+    public static void SetHttpHeader(this Shape shape, string name) => SetStringTrait(shape, "smithy.api#httpHeader", name);
+
+    public static void SetHttpPrefixHeaders(this Shape shape, string prefix) => SetStringTrait(shape, "smithy.api#httpPrefixHeaders", prefix);
+
     /// <remarks><see href="https://smithy.io/2.0/spec/protocol-traits.html#jsonname-trait" /></remarks>
     public static string? GetJsonName(this Shape shape) => GetStringTrait(shape, "smithy.api#jsonName");
 
@@ -56,6 +60,8 @@ public static class ScalarTraits
     /// </summary>
     /// <remarks><see href="https://smithy.io/2.0/spec/simple-types.html#enum" /></remarks>
     public static string? GetEnumValue(this Shape shape) => GetStringTrait(shape, "smithy.api#enumValue");
+
+    public static void SetEnumValue(this Shape shape, string value) => SetStringTrait(shape, "smithy.api#enumValue", value);
 
     /// <remarks><see href="https://smithy.io/2.0/spec/http-bindings.html#httperror-trait" /></remarks>
     public static int? GetHttpError(this Shape shape) =>

@@ -539,6 +539,11 @@ namespace Amazon.ComputeOptimizer
     public class EBSMetricName : ConstantClass
     {
         /// <summary>
+        /// Constant VolumeConsumedBytes for EBSMetricName
+        /// </summary>
+        public static readonly EBSMetricName VolumeConsumedBytes = new EBSMetricName("VolumeConsumedBytes");
+
+        /// <summary>
         /// Constant VolumeIOPSExceeded for EBSMetricName
         /// </summary>
         public static readonly EBSMetricName VolumeIOPSExceeded = new EBSMetricName("VolumeIOPSExceeded");
@@ -1785,6 +1790,11 @@ namespace Amazon.ComputeOptimizer
         /// Constant UtilizationMetricsUserConnectedSum for ExportableIdleField
         /// </summary>
         public static readonly ExportableIdleField UtilizationMetricsUserConnectedSum = new ExportableIdleField("UtilizationMetricsUserConnectedSum");
+
+        /// <summary>
+        /// Constant UtilizationMetricsVolumeConsumedBytesMaximum for ExportableIdleField
+        /// </summary>
+        public static readonly ExportableIdleField UtilizationMetricsVolumeConsumedBytesMaximum = new ExportableIdleField("UtilizationMetricsVolumeConsumedBytesMaximum");
 
         /// <summary>
         /// Constant UtilizationMetricsVolumeReadOpsPerSecondMaximum for ExportableIdleField
@@ -3132,6 +3142,11 @@ namespace Amazon.ComputeOptimizer
         public static readonly ExportableVolumeField Tags = new ExportableVolumeField("Tags");
 
         /// <summary>
+        /// Constant UtilizationMetricsVolumeConsumedBytesMaximum for ExportableVolumeField
+        /// </summary>
+        public static readonly ExportableVolumeField UtilizationMetricsVolumeConsumedBytesMaximum = new ExportableVolumeField("UtilizationMetricsVolumeConsumedBytesMaximum");
+
+        /// <summary>
         /// Constant UtilizationMetricsVolumeIOPSExceededMaximum for ExportableVolumeField
         /// </summary>
         public static readonly ExportableVolumeField UtilizationMetricsVolumeIOPSExceededMaximum = new ExportableVolumeField("UtilizationMetricsVolumeIOPSExceededMaximum");
@@ -3724,6 +3739,11 @@ namespace Amazon.ComputeOptimizer
         /// Constant UserConnected for IdleMetricName
         /// </summary>
         public static readonly IdleMetricName UserConnected = new IdleMetricName("UserConnected");
+
+        /// <summary>
+        /// Constant VolumeConsumedBytes for IdleMetricName
+        /// </summary>
+        public static readonly IdleMetricName VolumeConsumedBytes = new IdleMetricName("VolumeConsumedBytes");
 
         /// <summary>
         /// Constant VolumeReadOpsPerSecond for IdleMetricName

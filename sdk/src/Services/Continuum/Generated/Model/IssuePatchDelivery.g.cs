@@ -79,6 +79,23 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatchCount() => this.PatchCount.HasValue;
 
         /// <summary>
+        /// Gets and sets the property SkippedReasons. Distinct modeled reasons of the skipped
+        /// deliveries, in ascending order. Absent when no skipped delivery has a reason.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<string> SkippedReasons { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the SkippedReasons property is set.
+        /// </summary>
+        internal bool IsSetSkippedReasons() => this.SkippedReasons != null && (this.SkippedReasons.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Status. The overall result, in priority order: FAILED when
         /// any patch's destination delivery failed or exhausted its retries; otherwise PENDING
         /// while any is still in progress; otherwise SUCCEEDED when at least one was delivered;

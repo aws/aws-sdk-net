@@ -62,6 +62,12 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "crossRegionConfiguration":
+                        context.AddPathSegment("CrossRegionConfiguration");
+                        unmarshalledObject.CrossRegionConfiguration = IdentityCenterCrossRegionConfigurationUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "identityCenterInstanceArn":
                         context.AddPathSegment("IdentityCenterInstanceArn");
                         unmarshalledObject.IdentityCenterInstanceArn = CborStringUnmarshaller.Instance.Unmarshall(context);

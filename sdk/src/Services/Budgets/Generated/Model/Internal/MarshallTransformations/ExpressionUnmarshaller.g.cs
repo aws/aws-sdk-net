@@ -74,6 +74,13 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("IdentityCenterAttributes", targetDepth, ref reader))
+                {
+                    var unmarshaller = IdentityCenterAttributeValuesUnmarshaller.Instance;
+                    unmarshalledObject.IdentityCenterAttributes = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Not", targetDepth, ref reader))
                 {
                     var unmarshaller = ExpressionUnmarshaller.Instance;

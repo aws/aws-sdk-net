@@ -69,6 +69,111 @@ namespace Amazon.ACMPCA
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates replicas of an <c>ACTIVE</c> multi-Region private certificate authority (CA)
+        /// in up to 20 Amazon Web Services Regions. Call this operation in the Region of the
+        /// primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA,
+        /// except for the Region, and counts against the CA quota of its Region.
+        /// 
+        ///  
+        /// <para>
+        /// If the request is not valid, for example because the primary CA is not <c>ACTIVE</c>,
+        /// the operation returns an error and creates no replicas.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA processes each Region independently and lists the results
+        /// under <c>Successful</c> or <c>Failed</c>. For more information about failure reasons,
+        /// see <c>FailedReplica</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To use this operation, you must have the <c>acm-pca:CreateCertificateAuthorityReplica</c>
+        /// permission on the primary CA, and the <c>acm-pca:CreateCertificateAuthority</c> permission
+        /// in each replica Region. If you tag the replicas, you must also have the <c>acm-pca:TagCertificateAuthority</c>
+        /// permission in each replica Region. Amazon Web Services Private CA checks <c>acm-pca:CreateCertificateAuthorityReplica</c>
+        /// once for each replica. If any replica is denied, the whole request is denied and Amazon
+        /// Web Services Private CA creates no replicas.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA creates replicas asynchronously. To check the status
+        /// of each replica, use the <c>ListCertificateAuthorityReplicas</c> operation.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchCreateCertificateAuthorityReplica service method.</param>
+        /// <returns>The response from the BatchCreateCertificateAuthorityReplica service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplica">REST API Reference for BatchCreateCertificateAuthorityReplica Operation</seealso>
+        BatchCreateCertificateAuthorityReplicaResponse BatchCreateCertificateAuthorityReplica(BatchCreateCertificateAuthorityReplicaRequest request);
+#endif
+
+        /// <summary>
+        /// Creates replicas of an <c>ACTIVE</c> multi-Region private certificate authority (CA)
+        /// in up to 20 Amazon Web Services Regions. Call this operation in the Region of the
+        /// primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA,
+        /// except for the Region, and counts against the CA quota of its Region.
+        /// 
+        ///  
+        /// <para>
+        /// If the request is not valid, for example because the primary CA is not <c>ACTIVE</c>,
+        /// the operation returns an error and creates no replicas.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA processes each Region independently and lists the results
+        /// under <c>Successful</c> or <c>Failed</c>. For more information about failure reasons,
+        /// see <c>FailedReplica</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To use this operation, you must have the <c>acm-pca:CreateCertificateAuthorityReplica</c>
+        /// permission on the primary CA, and the <c>acm-pca:CreateCertificateAuthority</c> permission
+        /// in each replica Region. If you tag the replicas, you must also have the <c>acm-pca:TagCertificateAuthority</c>
+        /// permission in each replica Region. Amazon Web Services Private CA checks <c>acm-pca:CreateCertificateAuthorityReplica</c>
+        /// once for each replica. If any replica is denied, the whole request is denied and Amazon
+        /// Web Services Private CA creates no replicas.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA creates replicas asynchronously. To check the status
+        /// of each replica, use the <c>ListCertificateAuthorityReplicas</c> operation.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchCreateCertificateAuthorityReplica service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchCreateCertificateAuthorityReplica service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplica">REST API Reference for BatchCreateCertificateAuthorityReplica Operation</seealso>
+        Task<BatchCreateCertificateAuthorityReplicaResponse> BatchCreateCertificateAuthorityReplicaAsync(BatchCreateCertificateAuthorityReplicaRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a root or subordinate private certificate authority (CA). You must specify
         /// the CA configuration, an optional configuration for Online Certificate Status Protocol
         /// (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency
@@ -172,6 +277,71 @@ namespace Amazon.ACMPCA
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates an Amazon Web Services resource with a service-affiliated private certificate
+        /// authority (CA), authorizing the affiliated Amazon Web Services service to use the
+        /// CA to issue certificates for that resource. The association is identified by the private
+        /// CA and the Amazon Resource Name (ARN) of the associated resource. This operation is
+        /// idempotent; associating a resource that is already associated with the private CA
+        /// succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateCertificateAuthorityAssociation service method.</param>
+        /// <returns>The response from the CreateCertificateAuthorityAssociation service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.ConflictException">
+        /// The request was rejected because it conflicts with the current state of the specified
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityAssociation">REST API Reference for CreateCertificateAuthorityAssociation Operation</seealso>
+        CreateCertificateAuthorityAssociationResponse CreateCertificateAuthorityAssociation(CreateCertificateAuthorityAssociationRequest request);
+#endif
+
+        /// <summary>
+        /// Associates an Amazon Web Services resource with a service-affiliated private certificate
+        /// authority (CA), authorizing the affiliated Amazon Web Services service to use the
+        /// CA to issue certificates for that resource. The association is identified by the private
+        /// CA and the Amazon Resource Name (ARN) of the associated resource. This operation is
+        /// idempotent; associating a resource that is already associated with the private CA
+        /// succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateCertificateAuthorityAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateCertificateAuthorityAssociation service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.ConflictException">
+        /// The request was rejected because it conflicts with the current state of the specified
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityAssociation">REST API Reference for CreateCertificateAuthorityAssociation Operation</seealso>
+        Task<CreateCertificateAuthorityAssociationResponse> CreateCertificateAuthorityAssociationAsync(CreateCertificateAuthorityAssociationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates an audit report that lists every time that your CA private key is used to
         /// issue a certificate. The <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html">IssueCertificate</a>
         /// and <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html">RevokeCertificate</a>
@@ -203,6 +373,9 @@ namespace Amazon.ACMPCA
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
         /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
@@ -257,6 +430,9 @@ namespace Amazon.ACMPCA
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
         /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
         /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
         /// </exception>
@@ -272,6 +448,117 @@ namespace Amazon.ACMPCA
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityAuditReport">REST API Reference for CreateCertificateAuthorityAuditReport Operation</seealso>
         Task<CreateCertificateAuthorityAuditReportResponse> CreateCertificateAuthorityAuditReportAsync(CreateCertificateAuthorityAuditReportRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a replica of an <c>ACTIVE</c> multi-Region private certificate authority (CA)
+        /// in the Amazon Web Services Region that you specify. Call this operation in the Region
+        /// of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary
+        /// CA, except for the Region, and counts against the CA quota of its Region. If the Region
+        /// already has a replica, the operation returns a <c>ConflictException</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA creates the replica in its Region with your credentials.
+        /// To use this operation, you must also have the <c>acm-pca:CreateCertificateAuthority</c>
+        /// permission in the replica Region, and the <c>acm-pca:TagCertificateAuthority</c> permission
+        /// there if you tag the replica.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA creates replicas asynchronously. To check the status
+        /// of the replica, use the <c>ListCertificateAuthorityReplicas</c> operation.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateCertificateAuthorityReplica service method.</param>
+        /// <returns>The response from the CreateCertificateAuthorityReplica service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.ConflictException">
+        /// The request was rejected because it conflicts with the current state of the specified
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidTagException">
+        /// The tag associated with the CA is not valid. The invalid argument is contained in
+        /// the message field.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.LimitExceededException">
+        /// An Amazon Web Services Private CA quota has been exceeded. See the exception message
+        /// returned to determine the quota that was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.RequestInProgressException">
+        /// Your request is already in progress.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityReplica">REST API Reference for CreateCertificateAuthorityReplica Operation</seealso>
+        CreateCertificateAuthorityReplicaResponse CreateCertificateAuthorityReplica(CreateCertificateAuthorityReplicaRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a replica of an <c>ACTIVE</c> multi-Region private certificate authority (CA)
+        /// in the Amazon Web Services Region that you specify. Call this operation in the Region
+        /// of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary
+        /// CA, except for the Region, and counts against the CA quota of its Region. If the Region
+        /// already has a replica, the operation returns a <c>ConflictException</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA creates the replica in its Region with your credentials.
+        /// To use this operation, you must also have the <c>acm-pca:CreateCertificateAuthority</c>
+        /// permission in the replica Region, and the <c>acm-pca:TagCertificateAuthority</c> permission
+        /// there if you tag the replica.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon Web Services Private CA creates replicas asynchronously. To check the status
+        /// of the replica, use the <c>ListCertificateAuthorityReplicas</c> operation.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateCertificateAuthorityReplica service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateCertificateAuthorityReplica service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.ConflictException">
+        /// The request was rejected because it conflicts with the current state of the specified
+        /// resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidTagException">
+        /// The tag associated with the CA is not valid. The invalid argument is contained in
+        /// the message field.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.LimitExceededException">
+        /// An Amazon Web Services Private CA quota has been exceeded. See the exception message
+        /// returned to determine the quota that was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.RequestInProgressException">
+        /// Your request is already in progress.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityReplica">REST API Reference for CreateCertificateAuthorityReplica Operation</seealso>
+        Task<CreateCertificateAuthorityReplicaResponse> CreateCertificateAuthorityReplicaAsync(CreateCertificateAuthorityReplicaRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -314,6 +601,9 @@ namespace Amazon.ACMPCA
         /// <returns>The response from the CreatePermission service method, as returned by ACMPCA.</returns>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
         /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
@@ -379,6 +669,9 @@ namespace Amazon.ACMPCA
         /// <returns>The response from the CreatePermission service method, as returned by ACMPCA.</returns>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
         /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
@@ -460,6 +753,9 @@ namespace Amazon.ACMPCA
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
         /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceInUseException">
+        /// The requested resource can not be deleted or modified because it is currently in use.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
         /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
         /// be found.
@@ -530,12 +826,64 @@ namespace Amazon.ACMPCA
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
         /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceInUseException">
+        /// The requested resource can not be deleted or modified because it is currently in use.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
         /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
         /// be found.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DeleteCertificateAuthority">REST API Reference for DeleteCertificateAuthority Operation</seealso>
         Task<DeleteCertificateAuthorityResponse> DeleteCertificateAuthorityAsync(DeleteCertificateAuthorityRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the association between an Amazon Web Services resource and a service-affiliated
+        /// private certificate authority (CA). After the association is removed, the affiliated
+        /// Amazon Web Services service can no longer use the CA to issue certificates for that
+        /// resource. This operation is idempotent; removing an association that does not exist
+        /// succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteCertificateAuthorityAssociation service method.</param>
+        /// <returns>The response from the DeleteCertificateAuthorityAssociation service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DeleteCertificateAuthorityAssociation">REST API Reference for DeleteCertificateAuthorityAssociation Operation</seealso>
+        DeleteCertificateAuthorityAssociationResponse DeleteCertificateAuthorityAssociation(DeleteCertificateAuthorityAssociationRequest request);
+#endif
+
+        /// <summary>
+        /// Removes the association between an Amazon Web Services resource and a service-affiliated
+        /// private certificate authority (CA). After the association is removed, the affiliated
+        /// Amazon Web Services service can no longer use the CA to issue certificates for that
+        /// resource. This operation is idempotent; removing an association that does not exist
+        /// succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteCertificateAuthorityAssociation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteCertificateAuthorityAssociation service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
+        /// The state of the private CA does not allow this action to occur.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DeleteCertificateAuthorityAssociation">REST API Reference for DeleteCertificateAuthorityAssociation Operation</seealso>
+        Task<DeleteCertificateAuthorityAssociationResponse> DeleteCertificateAuthorityAssociationAsync(DeleteCertificateAuthorityAssociationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -722,6 +1070,9 @@ namespace Amazon.ACMPCA
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
         /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
         /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
         /// </exception>
@@ -804,6 +1155,9 @@ namespace Amazon.ACMPCA
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
         /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
@@ -1710,6 +2064,10 @@ namespace Amazon.ACMPCA
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the IssueCertificate service method.</param>
         /// <returns>The response from the IssueCertificate service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.ConflictException">
+        /// The request was rejected because it conflicts with the current state of the specified
+        /// resource.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
         /// One or more of the specified arguments was not valid.
         /// </exception>
@@ -1725,6 +2083,12 @@ namespace Amazon.ACMPCA
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.MalformedCSRException">
         /// The certificate signing request is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.RequestFailedException">
+        /// The request has failed for an unspecified reason.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.RequestInProgressException">
+        /// Your request is already in progress.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
         /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
@@ -1752,6 +2116,10 @@ namespace Amazon.ACMPCA
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the IssueCertificate service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.ConflictException">
+        /// The request was rejected because it conflicts with the current state of the specified
+        /// resource.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
         /// One or more of the specified arguments was not valid.
         /// </exception>
@@ -1767,6 +2135,12 @@ namespace Amazon.ACMPCA
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.MalformedCSRException">
         /// The certificate signing request is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.RequestFailedException">
+        /// The request has failed for an unspecified reason.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.RequestInProgressException">
+        /// Your request is already in progress.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
         /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
@@ -1805,6 +2179,110 @@ namespace Amazon.ACMPCA
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorities">REST API Reference for ListCertificateAuthorities Operation</seealso>
         Task<ListCertificateAuthoritiesResponse> ListCertificateAuthoritiesAsync(ListCertificateAuthoritiesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the resource associations for a service-affiliated private certificate authority
+        /// (CA). Each entry pairs the private CA with an associated Amazon Web Services resource.
+        /// The results can be paginated.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCertificateAuthorityAssociations service method.</param>
+        /// <returns>The response from the ListCertificateAuthorityAssociations service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidNextTokenException">
+        /// The token specified in the <c>NextToken</c> argument is not valid. Use the token returned
+        /// from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityAssociations">REST API Reference for ListCertificateAuthorityAssociations Operation</seealso>
+        ListCertificateAuthorityAssociationsResponse ListCertificateAuthorityAssociations(ListCertificateAuthorityAssociationsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the resource associations for a service-affiliated private certificate authority
+        /// (CA). Each entry pairs the private CA with an associated Amazon Web Services resource.
+        /// The results can be paginated.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCertificateAuthorityAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCertificateAuthorityAssociations service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidNextTokenException">
+        /// The token specified in the <c>NextToken</c> argument is not valid. Use the token returned
+        /// from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityAssociations">REST API Reference for ListCertificateAuthorityAssociations Operation</seealso>
+        Task<ListCertificateAuthorityAssociationsResponse> ListCertificateAuthorityAssociationsAsync(ListCertificateAuthorityAssociationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the replicas of a multi-Region private certificate authority (CA). Call this
+        /// operation in the Region of the primary CA, and specify the ARN of the primary CA.
+        /// The response does not include deleted replicas. We recommend using pagination to ensure
+        /// that the operation returns quickly and successfully. To retrieve additional replicas,
+        /// use the <c>NextToken</c> value from the response in a subsequent request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCertificateAuthorityReplicas service method.</param>
+        /// <returns>The response from the ListCertificateAuthorityReplicas service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidNextTokenException">
+        /// The token specified in the <c>NextToken</c> argument is not valid. Use the token returned
+        /// from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityReplicas">REST API Reference for ListCertificateAuthorityReplicas Operation</seealso>
+        ListCertificateAuthorityReplicasResponse ListCertificateAuthorityReplicas(ListCertificateAuthorityReplicasRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the replicas of a multi-Region private certificate authority (CA). Call this
+        /// operation in the Region of the primary CA, and specify the ARN of the primary CA.
+        /// The response does not include deleted replicas. We recommend using pagination to ensure
+        /// that the operation returns quickly and successfully. To retrieve additional replicas,
+        /// use the <c>NextToken</c> value from the response in a subsequent request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListCertificateAuthorityReplicas service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListCertificateAuthorityReplicas service method, as returned by ACMPCA.</returns>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArgsException">
+        /// One or more of the specified arguments was not valid.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidArnException">
+        /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidNextTokenException">
+        /// The token specified in the <c>NextToken</c> argument is not valid. Use the token returned
+        /// from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.ResourceNotFoundException">
+        /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot
+        /// be found.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityReplicas">REST API Reference for ListCertificateAuthorityReplicas Operation</seealso>
+        Task<ListCertificateAuthorityReplicasResponse> ListCertificateAuthorityReplicasAsync(ListCertificateAuthorityReplicasRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2051,6 +2529,9 @@ namespace Amazon.ACMPCA
         /// about IAM policy and statement structure, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json">Overview
         /// of JSON Policies</a>.
         /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
+        /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.
         /// </exception>
@@ -2132,6 +2613,9 @@ namespace Amazon.ACMPCA
         /// The resource policy is invalid or is missing a required statement. For general information
         /// about IAM policy and statement structure, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json">Overview
         /// of JSON Policies</a>.
+        /// </exception>
+        /// <exception cref="Amazon.ACMPCA.Model.InvalidRequestException">
+        /// The request action cannot be performed or is prohibited.
         /// </exception>
         /// <exception cref="Amazon.ACMPCA.Model.InvalidStateException">
         /// The state of the private CA does not allow this action to occur.

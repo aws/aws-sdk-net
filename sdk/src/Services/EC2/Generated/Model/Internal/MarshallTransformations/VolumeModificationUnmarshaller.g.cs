@@ -90,6 +90,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("originalMultiAvailabilityZoneConfiguration", targetDepth))
+                    {
+                        var unmarshaller = MultiAvailabilityZoneVolumeConfigurationUnmarshaller.Instance;
+                        unmarshalledObject.OriginalMultiAvailabilityZoneConfiguration = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("originalSize", targetDepth))
                     {
                         var unmarshaller = NullableIntUnmarshaller.Instance;
@@ -101,6 +108,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = NullableIntUnmarshaller.Instance;
                         unmarshalledObject.OriginalThroughput = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("originalTrimOnAttach", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.OriginalTrimOnAttach = unmarshaller.Unmarshall(context);
                         continue;
                     }
 
@@ -146,6 +160,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("targetMultiAvailabilityZoneConfiguration", targetDepth))
+                    {
+                        var unmarshaller = MultiAvailabilityZoneVolumeConfigurationUnmarshaller.Instance;
+                        unmarshalledObject.TargetMultiAvailabilityZoneConfiguration = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("targetSize", targetDepth))
                     {
                         var unmarshaller = NullableIntUnmarshaller.Instance;
@@ -157,6 +178,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = NullableIntUnmarshaller.Instance;
                         unmarshalledObject.TargetThroughput = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("targetTrimOnAttach", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.TargetTrimOnAttach = unmarshaller.Unmarshall(context);
                         continue;
                     }
 

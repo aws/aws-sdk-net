@@ -142,6 +142,20 @@ namespace Amazon.EC2.Model
         internal bool IsSetInitializationStatusDetails() => this.InitializationStatusDetails != null;
 
         /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneStatusDetails. 
+        /// <para>
+        /// The status information related to the Multi-Availability Zone volume. Returned only
+        /// for Multi-Availability Zone volumes.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneStatusDetails MultiAvailabilityZoneStatusDetails { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneStatusDetails property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneStatusDetails() => this.MultiAvailabilityZoneStatusDetails != null;
+
+        /// <summary>
         /// Gets and sets the property Operator. 
         /// <para>
         /// The service provider that manages the resource.

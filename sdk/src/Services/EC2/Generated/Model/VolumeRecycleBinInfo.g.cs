@@ -87,6 +87,20 @@ namespace Amazon.EC2.Model
         internal bool IsSetIops() => this.Iops.HasValue;
 
         /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration of the volume when it was sent to the Recycle
+        /// Bin. Returned only for Multi-Availability Zone volumes.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Operator. 
         /// <para>
         /// The service provider that manages the volume.

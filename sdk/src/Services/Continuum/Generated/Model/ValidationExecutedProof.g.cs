@@ -69,5 +69,34 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the Output property is set.
         /// </summary>
         internal bool IsSetOutput() => this.Output != null;
+
+        /// <summary>
+        /// Gets and sets the property ResultMaterials. Runtime before/after states of paths declared
+        /// before the gate. Empty means none declared. Absent: result materials were not recorded.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 32)]
+        public List<ValidationProofResultMaterial> ResultMaterials { get; set; } = AWSConfigs.InitializeCollections ? new List<ValidationProofResultMaterial>() : null;
+
+        /// <summary>
+        /// Checks to see if the ResultMaterials property is set.
+        /// </summary>
+        internal bool IsSetResultMaterials() => this.ResultMaterials != null && (this.ResultMaterials.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property Setting. Agent-declared real boundary, conditions and substitutions.
+        /// Absent: not recorded.
+        /// </summary>
+        public ValidationProofSetting Setting { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Setting property is set.
+        /// </summary>
+        internal bool IsSetSetting() => this.Setting != null;
     }
 }

@@ -1426,6 +1426,11 @@ namespace Amazon.ECR
         public static readonly UpstreamRegistry EcrPublic = new UpstreamRegistry("ecr-public");
 
         /// <summary>
+        /// Constant EcrPublicPremium for UpstreamRegistry
+        /// </summary>
+        public static readonly UpstreamRegistry EcrPublicPremium = new UpstreamRegistry("ecr-public-premium");
+
+        /// <summary>
         /// Constant GithubContainerRegistry for UpstreamRegistry
         /// </summary>
         public static readonly UpstreamRegistry GithubContainerRegistry = new UpstreamRegistry("github-container-registry");

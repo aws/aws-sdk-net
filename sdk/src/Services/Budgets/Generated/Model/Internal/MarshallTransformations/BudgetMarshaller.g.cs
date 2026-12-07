@@ -73,6 +73,22 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetBudgetLimitDimensions())
+            {
+                context.Writer.WritePropertyName("BudgetLimitDimensions");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectBudgetLimitDimensionsListValue in requestObject.BudgetLimitDimensions)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = BudgetLimitDimensionMarshaller.Instance;
+                    marshaller.Marshall(requestObjectBudgetLimitDimensionsListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetBudgetName())
             {
                 context.Writer.WritePropertyName("BudgetName");
@@ -179,6 +195,28 @@ namespace Amazon.Budgets.Model.Internal.MarshallTransformations
 
                     context.Writer.WriteEndObject();
                 }
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetSpendAttributions())
+            {
+                context.Writer.WritePropertyName("SpendAttributions");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectSpendAttributionsListValue in requestObject.SpendAttributions)
+                {
+                    context.Writer.WriteStringValue(requestObjectSpendAttributionsListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
+
+            if (requestObject.IsSetSpendSummary())
+            {
+                context.Writer.WritePropertyName("SpendSummary");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SpendSummaryMarshaller.Instance;
+                marshaller.Marshall(requestObject.SpendSummary, context);
+
                 context.Writer.WriteEndObject();
             }
 

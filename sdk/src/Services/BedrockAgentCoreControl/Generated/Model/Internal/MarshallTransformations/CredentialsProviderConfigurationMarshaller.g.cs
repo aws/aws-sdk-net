@@ -45,6 +45,28 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAmazonPay())
+            {
+                context.Writer.WritePropertyName("amazonPay");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PaymentCredentialProviderConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.AmazonPay, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetAwsBilling())
+            {
+                context.Writer.WritePropertyName("awsBilling");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AwsBillingConnectorConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.AwsBilling, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetCoinbaseCDP())
             {
                 context.Writer.WritePropertyName("coinbaseCDP");
@@ -52,6 +74,28 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
 
                 var marshaller = PaymentCredentialProviderConfigurationMarshaller.Instance;
                 marshaller.Marshall(requestObject.CoinbaseCDP, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetPayPal())
+            {
+                context.Writer.WritePropertyName("payPal");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PaymentCredentialProviderConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.PayPal, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetStripe())
+            {
+                context.Writer.WritePropertyName("stripe");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PaymentCredentialProviderConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.Stripe, context);
 
                 context.Writer.WriteEndObject();
             }

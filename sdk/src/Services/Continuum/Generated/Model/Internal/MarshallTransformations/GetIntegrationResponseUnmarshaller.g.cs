@@ -80,6 +80,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("kmsKeyId", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.KmsKeyId = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("name", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
@@ -91,6 +98,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = ProviderDetailsUnmarshaller.Instance;
                     unmarshalledObject.ProviderDetails = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("tags", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonDictionaryUnmarshaller<string, string, StringUnmarshaller, StringUnmarshaller>(StringUnmarshaller.Instance, StringUnmarshaller.Instance);
+                    unmarshalledObject.Tags = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

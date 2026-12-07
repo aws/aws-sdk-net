@@ -53,10 +53,24 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("command", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.Command = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("proofCode", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<ValidationProofMaterial, ValidationProofMaterialUnmarshaller>(ValidationProofMaterialUnmarshaller.Instance);
                     unmarshalledObject.ProofCode = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("workingDirectory", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.WorkingDirectory = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

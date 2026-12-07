@@ -37832,8 +37832,9 @@ namespace Amazon.Connect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Updates the visibility setting of a workspace, controlling whether it is available
-        /// to all users, assigned users only, or none.
+        /// Updates the visibility setting of a workspace. The setting controls whether the workspace
+        /// is available to all users, only to assigned users and routing profiles, to end customers
+        /// who sign in with a customer profile, or to no one.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateWorkspaceVisibility service method.</param>
         /// <returns>The response from the UpdateWorkspaceVisibility service method, as returned by Connect.</returns>
@@ -37876,8 +37877,9 @@ namespace Amazon.Connect
 #endif
 
         /// <summary>
-        /// Updates the visibility setting of a workspace, controlling whether it is available
-        /// to all users, assigned users only, or none.
+        /// Updates the visibility setting of a workspace. The setting controls whether the workspace
+        /// is available to all users, only to assigned users and routing profiles, to end customers
+        /// who sign in with a customer profile, or to no one.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateWorkspaceVisibility service method.</param>
         /// <param name="cancellationToken">

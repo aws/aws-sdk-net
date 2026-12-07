@@ -163,7 +163,7 @@ namespace Amazon.Glue.Model
         /// that were added, updated, or deleted.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 255)]
+        [AWSProperty(Min = 1, Max = 1024)]
         public string Summary { get; set; }
 
         /// <summary>

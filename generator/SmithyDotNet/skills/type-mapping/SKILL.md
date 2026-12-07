@@ -57,12 +57,11 @@ A member renamed by `emitPropertyName` is named by its new name, as in C2J. Noth
 `MarshallerOverride` / `UnmarshallerOverride` carry the conversion (see marshalling → Data Type Swaps).
 `Target` stays the modeled shape.
 
-`CustomizationTransform` rejects an entry that names no structure member or has a blank `Type`. C2J swaps
-any member, but these are not supported yet: a swap on a non-scalar member, on a payload, response-code,
-prefix-header, query-map, label, host-label, idempotency-token, or event member (the writers would ignore the
-swapped type there), or to a `List<>`/`Dictionary<>` type (C2J then treats the member as a collection).
-The XML-only entry fields `isFlattened` and `alternateLocationName` are rejected until an XML protocol is
-supported.
+`CustomizationValidator` rejects a swap that names no structure member, has no `Type`, or sits on a label, host label, payload or `@httpQueryParams` member (those write the modeled type, so the swap would not compile). The one exception is a request's `@streaming` blob payload swapped to `MemoryStream`, which still assigns to `ContentStream` (S3's `AnnotationPayload` ships as one).
+
+- A list or structure swap, and a path-shaped `alternateLocationName`, are restXml only (see marshalling → Data Type Swaps).
+- A member swapped to a collection gets the `InitializeCollections` default and a count-based `IsSet`. That covers a swapped list or map, and a scalar swapped to `List<>`/`Dictionary<>`, as in C2J.
+- `isFlattened` is not a key (the model's `@xmlFlattened` says it), and a one-segment `alternateLocationName` is rejected (the model's `@xmlName` says it).
 
 ## Substituted and Injected Members (ec2Query)
 
@@ -97,6 +96,10 @@ This matches C2J. Typing an element as its ConstantClass would be a public-API d
 (`Amazon.Lambda.Model.CreateFunctionRequest.Architectures` and friends are `List<string>` in the shipped
 SDK). A paginator's `items` element type follows the same element rules (string for an enum, nullability
 per rule 3), so the flattened enumerable agrees with the `List<T>` property it reads from.
+
+The one exception is `overrideTreatEnumsAsString` (S3, restXml only): a structure member targeting a listed
+`list<Status>` is `List<Status>`, as in C2J. Only the member's type changes; the element descriptor stays `string`, so
+the restXml writers convert through the ConstantClass's implicit operators. Maps are rejected (S3 only lists lists).
 
 ## Constrained Shapes
 

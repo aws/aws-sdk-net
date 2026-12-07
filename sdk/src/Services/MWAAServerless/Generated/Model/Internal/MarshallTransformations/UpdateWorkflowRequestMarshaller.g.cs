@@ -130,6 +130,11 @@ namespace Amazon.MWAAServerless.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetOnBehalfOf())
+            {
+                context.Writer.WritePropertyName("OnBehalfOf");
+                context.Writer.WriteStringValue(publicRequest.OnBehalfOf);
+            }
             if (publicRequest.IsSetRoleArn())
             {
                 context.Writer.WritePropertyName("RoleArn");

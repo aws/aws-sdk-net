@@ -21,8 +21,11 @@ public sealed class UnitTestProjectFileWriter(GenerationContext context)
 
     private UnitTestProjectManifest Settings => context.UnitTestProject ?? throw new GeneratorException("Writing a unit-test project needs the _manifest.json unit-test settings.");
 
-    /// <summary>Writes <c>AWSSDK.UnitTests.{Service}.csproj</c>.</summary>
-    public string Write()
+    /// <summary>
+    /// Writes <c>AWSSDK.UnitTests.{Service}.csproj</c>. <paramref name="embedsResources"/> embeds the hand-written
+    /// tests' <c>Custom/EmbeddedResource</c> files (S3's <c>mapping.json</c>), as C2J does when that folder exists.
+    /// </summary>
+    public string Write(bool embedsResources = false)
     {
         var netStandardSupport = context.Metadata?.NetStandardSupport ?? true;
         var sections = new List<Action<CodeWriter>>
@@ -36,6 +39,10 @@ public sealed class UnitTestProjectFileWriter(GenerationContext context)
             WritePackageReferences,
             w => WriteSystemConfigurationReference(w, netStandardSupport)
         };
+        if (embedsResources)
+        {
+            sections.Add(w => w.OpenXmlBlock("ItemGroup", () => w.WriteLine("""<EmbeddedResource Include="Custom/EmbeddedResource/*"/>""")));
+        }
 
         var writer = new CodeWriter();
         WriteProjectElement(writer, sections);

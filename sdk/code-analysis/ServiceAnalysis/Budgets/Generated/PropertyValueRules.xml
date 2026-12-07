@@ -314,6 +314,58 @@
     <pattern>.*</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendRequest.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^\d{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendRequest.BudgetName</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^(?![^:\\]*/action/|(?i).*&lt;script&gt;.*&lt;/script&gt;.*)[^:\\]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendRequest.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^[A-Za-z0-9+/=_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendResponse.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^[A-Za-z0-9+/=_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendForPrincipalRequest.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^\d{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendForPrincipalRequest.MaxResults</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendForPrincipalRequest.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^[A-Za-z0-9+/=_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.DescribeBudgetSpendForPrincipalResponse.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^[A-Za-z0-9+/=_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Budgets.Model.DescribeBudgetsRequest.AccountId</property>
     <min>12</min>
     <max>12</max>
@@ -553,6 +605,11 @@
     <pattern>^(?![^:\\]*/action/|(?i).*&lt;script&gt;.*&lt;/script&gt;.*)[^:\\]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Budgets.Model.BudgetLimitDimension.Key</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Budgets.Model.BudgetNotificationsForAccount.BudgetName</property>
     <min>1</min>
     <max>100</max>
@@ -571,6 +628,11 @@
     <pattern>^(?![^:\\]*/action/|(?i).*&lt;script&gt;.*&lt;/script&gt;.*)[^:\\]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Budgets.Model.GroupDefinition.Key</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Budgets.Model.HistoricalOptions.BudgetAdjustmentPeriod</property>
     <min>1</min>
     <max>60</max>
@@ -587,9 +649,19 @@
     <pattern>^arn:aws(-eusc|-cn|-us-gov|-iso|-iso-[a-z]{1})?:iam::(\d{12}|aws):policy(\u002F[\u0021-\u007F]+\u002F|\u002F)[\w+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Budgets.Model.Notification.InAlarmCount</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Budgets.Model.Notification.Threshold</property>
     <min>0</min>
     <max>15000000000000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.PerBudgetSpendItem.BudgetName</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^(?![^:\\]*/action/|(?i).*&lt;script&gt;.*&lt;/script&gt;.*)[^:\\]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Budgets.Model.ProductAttributeValues.Key</property>
@@ -624,6 +696,20 @@
     <min>1</min>
     <max>2147483647</max>
     <pattern>.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.SpendPrincipal.Id</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^(([0-9a-f]{10}-)?[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}|arn:aws(-[a-z]+)*:(iam::[0-9]{12}:(root|(role|user)/([\x21-\x7E]{1,510}/)?[A-Za-z0-9+=,.@_-]{1,64})|sts::[0-9]{12}:(assumed-role/[A-Za-z0-9+=,.@_-]{1,64}/[A-Za-z0-9+=,.@_-]{2,64}|federated-user/[A-Za-z0-9+=,.@_-]{2,32})))$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.SpendSummary.LimitsReached</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Budgets.Model.SpendSummary.PrincipalsWithSpend</property>
+    <min>0</min>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Budgets.Model.SsmActionDefinition.Region</property>

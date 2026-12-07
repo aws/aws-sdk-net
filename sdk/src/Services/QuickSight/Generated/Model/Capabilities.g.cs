@@ -35,6 +35,32 @@ namespace Amazon.QuickSight.Model
     public partial class Capabilities
     {
         /// <summary>
+        /// Gets and sets the property ACPAgents. 
+        /// <para>
+        /// The ability to use coding agents.
+        /// </para>
+        /// </summary>
+        public CapabilityState ACPAgents { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ACPAgents property is set.
+        /// </summary>
+        internal bool IsSetACPAgents() => this.ACPAgents != null;
+
+        /// <summary>
+        /// Gets and sets the property AWSEventsCentralAction. 
+        /// <para>
+        /// The ability to perform actions using AWS Events Central connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState AWSEventsCentralAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AWSEventsCentralAction property is set.
+        /// </summary>
+        internal bool IsSetAWSEventsCentralAction() => this.AWSEventsCentralAction != null;
+
+        /// <summary>
         /// Gets and sets the property AccessAppsNativeDataStore. 
         /// <para>
         /// The ability to access the native data store for new and existing apps.
@@ -164,6 +190,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the AmazonSThreeAction property is set.
         /// </summary>
         internal bool IsSetAmazonSThreeAction() => this.AmazonSThreeAction != null;
+
+        /// <summary>
+        /// Gets and sets the property AmazonSellingPartnerAction. 
+        /// <para>
+        /// The ability to perform actions using Amazon Selling Partner connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState AmazonSellingPartnerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AmazonSellingPartnerAction property is set.
+        /// </summary>
+        internal bool IsSetAmazonSellingPartnerAction() => this.AmazonSellingPartnerAction != null;
+
+        /// <summary>
+        /// Gets and sets the property AmplitudeAction. 
+        /// <para>
+        /// The ability to perform actions using Amplitude connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState AmplitudeAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AmplitudeAction property is set.
+        /// </summary>
+        internal bool IsSetAmplitudeAction() => this.AmplitudeAction != null;
 
         /// <summary>
         /// Gets and sets the property Analysis. 
@@ -316,6 +368,32 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetBoxKnowledgeBase() => this.BoxKnowledgeBase != null;
 
         /// <summary>
+        /// Gets and sets the property Briefing. 
+        /// <para>
+        /// The ability to use briefings.
+        /// </para>
+        /// </summary>
+        public CapabilityState Briefing { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Briefing property is set.
+        /// </summary>
+        internal bool IsSetBriefing() => this.Briefing != null;
+
+        /// <summary>
+        /// Gets and sets the property BrowserAutomation. 
+        /// <para>
+        /// The ability to automate browser actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState BrowserAutomation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the BrowserAutomation property is set.
+        /// </summary>
+        internal bool IsSetBrowserAutomation() => this.BrowserAutomation != null;
+
+        /// <summary>
         /// Gets and sets the property BuildCalculatedFieldWithQ. 
         /// <para>
         /// The ability to Build Calculation with AI
@@ -355,6 +433,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetChatAgent() => this.ChatAgent != null;
 
         /// <summary>
+        /// Gets and sets the property ChatNotifications. 
+        /// <para>
+        /// The ability to receive chat notifications.
+        /// </para>
+        /// </summary>
+        public CapabilityState ChatNotifications { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ChatNotifications property is set.
+        /// </summary>
+        internal bool IsSetChatNotifications() => this.ChatNotifications != null;
+
+        /// <summary>
         /// Gets and sets the property CiscoWebexMeetingsAction. 
         /// <para>
         /// The ability to perform actions using Cisco Webex Meetings connectors.
@@ -379,6 +470,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CiscoWebexVidcastAction property is set.
         /// </summary>
         internal bool IsSetCiscoWebexVidcastAction() => this.CiscoWebexVidcastAction != null;
+
+        /// <summary>
+        /// Gets and sets the property ClioAction. 
+        /// <para>
+        /// The ability to perform actions using Clio connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState ClioAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ClioAction property is set.
+        /// </summary>
+        internal bool IsSetClioAction() => this.ClioAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CodeExecution. 
+        /// <para>
+        /// The ability to execute code locally.
+        /// </para>
+        /// </summary>
+        public CapabilityState CodeExecution { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CodeExecution property is set.
+        /// </summary>
+        internal bool IsSetCodeExecution() => this.CodeExecution != null;
 
         /// <summary>
         /// Gets and sets the property ComprehendAction. 
@@ -441,6 +558,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAdobeAnalyticsDataSource property is set.
         /// </summary>
         internal bool IsSetCreateAdobeAnalyticsDataSource() => this.CreateAdobeAnalyticsDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateAWSEventsCentralAction. 
+        /// <para>
+        /// The ability to create and update AWS Events Central actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateAWSEventsCentralAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateAWSEventsCentralAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateAWSEventsCentralAction() => this.CreateAndUpdateAWSEventsCentralAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateAdobeAction. 
@@ -519,6 +649,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateAmazonSThreeAction property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateAmazonSThreeAction() => this.CreateAndUpdateAmazonSThreeAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateAmazonSellingPartnerAction. 
+        /// <para>
+        /// The ability to create and update Amazon Selling Partner actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateAmazonSellingPartnerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateAmazonSellingPartnerAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateAmazonSellingPartnerAction() => this.CreateAndUpdateAmazonSellingPartnerAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateAmplitudeAction. 
+        /// <para>
+        /// The ability to create and update Amplitude actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateAmplitudeAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateAmplitudeAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateAmplitudeAction() => this.CreateAndUpdateAmplitudeAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateApps. 
@@ -606,6 +762,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetCreateAndUpdateBoxKnowledgeBase() => this.CreateAndUpdateBoxKnowledgeBase != null;
 
         /// <summary>
+        /// Gets and sets the property CreateAndUpdateBrandKit. 
+        /// <para>
+        /// The ability to create and update brand kits.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateBrandKit { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateBrandKit property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateBrandKit() => this.CreateAndUpdateBrandKit != null;
+
+        /// <summary>
         /// Gets and sets the property CreateAndUpdateCanvaAgentAction. 
         /// <para>
         /// The ability to create and update Canva Agent actions.
@@ -643,6 +812,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateCiscoWebexVidcastAction property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateCiscoWebexVidcastAction() => this.CreateAndUpdateCiscoWebexVidcastAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateClioAction. 
+        /// <para>
+        /// The ability to create and update Clio actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateClioAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateClioAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateClioAction() => this.CreateAndUpdateClioAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateComprehendAction. 
@@ -733,6 +915,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetCreateAndUpdateDatasets() => this.CreateAndUpdateDatasets != null;
 
         /// <summary>
+        /// Gets and sets the property CreateAndUpdateDocusignAction. 
+        /// <para>
+        /// The ability to create and update Docusign actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateDocusignAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateDocusignAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateDocusignAction() => this.CreateAndUpdateDocusignAction != null;
+
+        /// <summary>
         /// Gets and sets the property CreateAndUpdateDropboxAction. 
         /// <para>
         /// The ability to create and update Dropbox actions.
@@ -757,6 +952,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateDunAndBradstreetAction property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateDunAndBradstreetAction() => this.CreateAndUpdateDunAndBradstreetAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateEpiqAIAction. 
+        /// <para>
+        /// The ability to create and update Epiq AI actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateEpiqAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateEpiqAIAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateEpiqAIAction() => this.CreateAndUpdateEpiqAIAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateFactSetAction. 
@@ -964,6 +1172,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetCreateAndUpdateHGInsightsAction() => this.CreateAndUpdateHGInsightsAction != null;
 
         /// <summary>
+        /// Gets and sets the property CreateAndUpdateHarveyLegalAIAction. 
+        /// <para>
+        /// The ability to create and update Harvey Legal AI actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateHarveyLegalAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateHarveyLegalAIAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateHarveyLegalAIAction() => this.CreateAndUpdateHarveyLegalAIAction != null;
+
+        /// <summary>
         /// Gets and sets the property CreateAndUpdateHubspotAction. 
         /// <para>
         /// The ability to create and update Hubspot actions.
@@ -998,6 +1219,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateIDCKnowledgeBase property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateIDCKnowledgeBase() => this.CreateAndUpdateIDCKnowledgeBase != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateInformaticaCatalogDiscoveryAction. 
+        /// <para>
+        /// The ability to create and update Informatica Catalog Discovery actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateInformaticaCatalogDiscoveryAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateInformaticaCatalogDiscoveryAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateInformaticaCatalogDiscoveryAction() => this.CreateAndUpdateInformaticaCatalogDiscoveryAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateInformaticaDataExplorerAction. 
+        /// <para>
+        /// The ability to create and update Informatica Data Exploration Agent actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateInformaticaDataExplorerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateInformaticaDataExplorerAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateInformaticaDataExplorerAction() => this.CreateAndUpdateInformaticaDataExplorerAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateIntercomAction. 
@@ -1036,6 +1283,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetCreateAndUpdateKnowledgeBases() => this.CreateAndUpdateKnowledgeBases != null;
 
         /// <summary>
+        /// Gets and sets the property CreateAndUpdateLegoraAction. 
+        /// <para>
+        /// The ability to create and update Legora actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateLegoraAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateLegoraAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateLegoraAction() => this.CreateAndUpdateLegoraAction != null;
+
+        /// <summary>
         /// Gets and sets the property CreateAndUpdateLinearAction. 
         /// <para>
         /// The ability to create and update Linear actions.
@@ -1047,6 +1307,21 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateLinearAction property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateLinearAction() => this.CreateAndUpdateLinearAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateLocalMCPAction. 
+        /// <para>
+        /// The ability to create and update local Model Context Protocol (MCP) server configurations.
+        /// Denying this capability does not by itself deny use of previously configured local
+        /// MCP servers.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateLocalMCPAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateLocalMCPAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateLocalMCPAction() => this.CreateAndUpdateLocalMCPAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateMCPAction. 
@@ -1088,6 +1363,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetCreateAndUpdateMSTeamsAction() => this.CreateAndUpdateMSTeamsAction != null;
 
         /// <summary>
+        /// Gets and sets the property CreateAndUpdateMetaAdsAction. 
+        /// <para>
+        /// The ability to create and update Meta Ads actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateMetaAdsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateMetaAdsAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateMetaAdsAction() => this.CreateAndUpdateMetaAdsAction != null;
+
+        /// <summary>
         /// Gets and sets the property CreateAndUpdateMondayAction. 
         /// <para>
         /// The ability to create and update Monday actions.
@@ -1112,6 +1400,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateMoodysAction property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateMoodysAction() => this.CreateAndUpdateMoodysAction != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateNetDocumentsAction. 
+        /// <para>
+        /// The ability to create and update NetDocuments actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateNetDocumentsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateNetDocumentsAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateNetDocumentsAction() => this.CreateAndUpdateNetDocumentsAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateNewRelicAction. 
@@ -1440,6 +1741,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetCreateAndUpdateSnowFlakeAction() => this.CreateAndUpdateSnowFlakeAction != null;
 
         /// <summary>
+        /// Gets and sets the property CreateAndUpdateTableauAction. 
+        /// <para>
+        /// The ability to create and update Tableau actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateTableauAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateTableauAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateTableauAction() => this.CreateAndUpdateTableauAction != null;
+
+        /// <summary>
         /// Gets and sets the property CreateAndUpdateTextractAction. 
         /// <para>
         /// The ability to create and update Textract actions.
@@ -1477,6 +1791,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the CreateAndUpdateThresholdAlerts property is set.
         /// </summary>
         internal bool IsSetCreateAndUpdateThresholdAlerts() => this.CreateAndUpdateThresholdAlerts != null;
+
+        /// <summary>
+        /// Gets and sets the property CreateAndUpdateVeriskAction. 
+        /// <para>
+        /// The ability to create and update Verisk Underwriting Intelligence actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState CreateAndUpdateVeriskAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreateAndUpdateVeriskAction property is set.
+        /// </summary>
+        internal bool IsSetCreateAndUpdateVeriskAction() => this.CreateAndUpdateVeriskAction != null;
 
         /// <summary>
         /// Gets and sets the property CreateAndUpdateVisierAgentAction. 
@@ -2269,6 +2596,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetDocumentDbDataSource() => this.DocumentDbDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property DocusignAction. 
+        /// <para>
+        /// The ability to perform actions using Docusign connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState DocusignAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DocusignAction property is set.
+        /// </summary>
+        internal bool IsSetDocusignAction() => this.DocusignAction != null;
+
+        /// <summary>
         /// Gets and sets the property DremioDataSource. 
         /// <para>
         /// The ability to create, update, and share Dremio data sources.
@@ -2332,6 +2672,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the EditVisualWithQ property is set.
         /// </summary>
         internal bool IsSetEditVisualWithQ() => this.EditVisualWithQ != null;
+
+        /// <summary>
+        /// Gets and sets the property EngramBuilder. 
+        /// <para>
+        /// The ability to build and manage engrams.
+        /// </para>
+        /// </summary>
+        public CapabilityState EngramBuilder { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EngramBuilder property is set.
+        /// </summary>
+        internal bool IsSetEngramBuilder() => this.EngramBuilder != null;
+
+        /// <summary>
+        /// Gets and sets the property EpiqAIAction. 
+        /// <para>
+        /// The ability to perform actions using Epiq AI connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState EpiqAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EpiqAIAction property is set.
+        /// </summary>
+        internal bool IsSetEpiqAIAction() => this.EpiqAIAction != null;
 
         /// <summary>
         /// Gets and sets the property ExasolDataSource. 
@@ -2734,6 +3100,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetHGInsightsAction() => this.HGInsightsAction != null;
 
         /// <summary>
+        /// Gets and sets the property HarveyLegalAIAction. 
+        /// <para>
+        /// The ability to perform actions using Harvey Legal AI connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState HarveyLegalAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the HarveyLegalAIAction property is set.
+        /// </summary>
+        internal bool IsSetHarveyLegalAIAction() => this.HarveyLegalAIAction != null;
+
+        /// <summary>
         /// Gets and sets the property HubspotAction. 
         /// <para>
         /// The ability to perform actions using Hubspot connectors.
@@ -2768,6 +3147,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the IDCKnowledgeBase property is set.
         /// </summary>
         internal bool IsSetIDCKnowledgeBase() => this.IDCKnowledgeBase != null;
+
+        /// <summary>
+        /// Gets and sets the property ImageGeneration. 
+        /// <para>
+        /// The ability to generate images.
+        /// </para>
+        /// </summary>
+        public CapabilityState ImageGeneration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ImageGeneration property is set.
+        /// </summary>
+        internal bool IsSetImageGeneration() => this.ImageGeneration != null;
 
         /// <summary>
         /// Gets and sets the property ImpalaDataSource. 
@@ -2808,6 +3200,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the IncludeContentInScheduledReportsEmail property is set.
         /// </summary>
         internal bool IsSetIncludeContentInScheduledReportsEmail() => this.IncludeContentInScheduledReportsEmail != null;
+
+        /// <summary>
+        /// Gets and sets the property InformaticaCatalogDiscoveryAction. 
+        /// <para>
+        /// The ability to perform actions using Informatica Catalog Discovery connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState InformaticaCatalogDiscoveryAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InformaticaCatalogDiscoveryAction property is set.
+        /// </summary>
+        internal bool IsSetInformaticaCatalogDiscoveryAction() => this.InformaticaCatalogDiscoveryAction != null;
+
+        /// <summary>
+        /// Gets and sets the property InformaticaDataExplorerAction. 
+        /// <para>
+        /// The ability to perform actions using Informatica Data Exploration Agent connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState InformaticaDataExplorerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InformaticaDataExplorerAction property is set.
+        /// </summary>
+        internal bool IsSetInformaticaDataExplorerAction() => this.InformaticaDataExplorerAction != null;
 
         /// <summary>
         /// Gets and sets the property IntercomAction. 
@@ -2875,6 +3293,32 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetKnowledgeBase() => this.KnowledgeBase != null;
 
         /// <summary>
+        /// Gets and sets the property KnowledgeMemory. 
+        /// <para>
+        /// The ability to create and access knowledge memory.
+        /// </para>
+        /// </summary>
+        public CapabilityState KnowledgeMemory { get; set; }
+
+        /// <summary>
+        /// Checks to see if the KnowledgeMemory property is set.
+        /// </summary>
+        internal bool IsSetKnowledgeMemory() => this.KnowledgeMemory != null;
+
+        /// <summary>
+        /// Gets and sets the property LegoraAction. 
+        /// <para>
+        /// The ability to perform actions using Legora connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState LegoraAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the LegoraAction property is set.
+        /// </summary>
+        internal bool IsSetLegoraAction() => this.LegoraAction != null;
+
+        /// <summary>
         /// Gets and sets the property LinearAction. 
         /// <para>
         /// The ability to perform actions using Linear connectors.
@@ -2886,6 +3330,20 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the LinearAction property is set.
         /// </summary>
         internal bool IsSetLinearAction() => this.LinearAction != null;
+
+        /// <summary>
+        /// Gets and sets the property LocalMCPAction. 
+        /// <para>
+        /// The ability to create, update, and use local Model Context Protocol (MCP) actions.
+        /// This capability includes <c>CreateAndUpdateLocalMCPAction</c> and <c>UseLocalMCPAction</c>.
+        /// </para>
+        /// </summary>
+        public CapabilityState LocalMCPAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the LocalMCPAction property is set.
+        /// </summary>
+        internal bool IsSetLocalMCPAction() => this.LocalMCPAction != null;
 
         /// <summary>
         /// Gets and sets the property MCPAction. 
@@ -2947,6 +3405,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetManageSharedFolders() => this.ManageSharedFolders != null;
 
         /// <summary>
+        /// Gets and sets the property ManageTriggers. 
+        /// <para>
+        /// The ability to manage triggers.
+        /// </para>
+        /// </summary>
+        public CapabilityState ManageTriggers { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ManageTriggers property is set.
+        /// </summary>
+        internal bool IsSetManageTriggers() => this.ManageTriggers != null;
+
+        /// <summary>
         /// Gets and sets the property MariaDbDataSource. 
         /// <para>
         /// The ability to create, update, and share MariaDB data sources.
@@ -2958,6 +3429,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the MariaDbDataSource property is set.
         /// </summary>
         internal bool IsSetMariaDbDataSource() => this.MariaDbDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property MetaAdsAction. 
+        /// <para>
+        /// The ability to perform actions using Meta Ads connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState MetaAdsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MetaAdsAction property is set.
+        /// </summary>
+        internal bool IsSetMetaAdsAction() => this.MetaAdsAction != null;
 
         /// <summary>
         /// Gets and sets the property MondayAction. 
@@ -3023,6 +3507,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the MySqlDataSource property is set.
         /// </summary>
         internal bool IsSetMySqlDataSource() => this.MySqlDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property NetDocumentsAction. 
+        /// <para>
+        /// The ability to perform actions using NetDocuments connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState NetDocumentsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NetDocumentsAction property is set.
+        /// </summary>
+        internal bool IsSetNetDocumentsAction() => this.NetDocumentsAction != null;
 
         /// <summary>
         /// Gets and sets the property NewRelicAction. 
@@ -3178,6 +3675,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetPerformFlowUiTask() => this.PerformFlowUiTask != null;
 
         /// <summary>
+        /// Gets and sets the property Plugin. 
+        /// <para>
+        /// The ability to use plugins.
+        /// </para>
+        /// </summary>
+        public CapabilityState Plugin { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Plugin property is set.
+        /// </summary>
+        internal bool IsSetPlugin() => this.Plugin != null;
+
+        /// <summary>
         /// Gets and sets the property PostgreSqlDataSource. 
         /// <para>
         /// The ability to create, update, and share PostgreSQL data sources.
@@ -3253,6 +3763,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetQuickBooksAction() => this.QuickBooksAction != null;
 
         /// <summary>
+        /// Gets and sets the property QuickDesktop. 
+        /// <para>
+        /// The ability to use desktop features.
+        /// </para>
+        /// </summary>
+        public CapabilityState QuickDesktop { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuickDesktop property is set.
+        /// </summary>
+        internal bool IsSetQuickDesktop() => this.QuickDesktop != null;
+
+        /// <summary>
         /// Gets and sets the property QuickEventTrigger. 
         /// <para>
         /// The ability to create, view, edit, delete, and run Quick event triggers for flows
@@ -3318,6 +3841,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the RedshiftManualDataSource property is set.
         /// </summary>
         internal bool IsSetRedshiftManualDataSource() => this.RedshiftManualDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property RemoteManagedBrowserAutomation. 
+        /// <para>
+        /// The ability to automate remote managed browser actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState RemoteManagedBrowserAutomation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RemoteManagedBrowserAutomation property is set.
+        /// </summary>
+        internal bool IsSetRemoteManagedBrowserAutomation() => this.RemoteManagedBrowserAutomation != null;
 
         /// <summary>
         /// Gets and sets the property RenameSharedFolders. 
@@ -3591,6 +4127,58 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetServiceNowDataSource() => this.ServiceNowDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property SetChatAgentDefaultInstall. 
+        /// <para>
+        /// The ability to publish chat agents that are installed by default for other users.
+        /// </para>
+        /// </summary>
+        public CapabilityState SetChatAgentDefaultInstall { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SetChatAgentDefaultInstall property is set.
+        /// </summary>
+        internal bool IsSetSetChatAgentDefaultInstall() => this.SetChatAgentDefaultInstall != null;
+
+        /// <summary>
+        /// Gets and sets the property SetSkillDefaultInstall. 
+        /// <para>
+        /// The ability to publish skills that are installed by default for other users.
+        /// </para>
+        /// </summary>
+        public CapabilityState SetSkillDefaultInstall { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SetSkillDefaultInstall property is set.
+        /// </summary>
+        internal bool IsSetSetSkillDefaultInstall() => this.SetSkillDefaultInstall != null;
+
+        /// <summary>
+        /// Gets and sets the property SetSkillDefaultInstallForNamespace. 
+        /// <para>
+        /// The ability to publish skills that are installed by default for all users in the namespace.
+        /// </para>
+        /// </summary>
+        public CapabilityState SetSkillDefaultInstallForNamespace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SetSkillDefaultInstallForNamespace property is set.
+        /// </summary>
+        internal bool IsSetSetSkillDefaultInstallForNamespace() => this.SetSkillDefaultInstallForNamespace != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareAWSEventsCentralAction. 
+        /// <para>
+        /// The ability to share AWS Events Central actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareAWSEventsCentralAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareAWSEventsCentralAction property is set.
+        /// </summary>
+        internal bool IsSetShareAWSEventsCentralAction() => this.ShareAWSEventsCentralAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareAdobeAction. 
         /// <para>
         /// The ability to share Adobe Marketing Agent actions.
@@ -3680,6 +4268,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the ShareAmazonSThreeAction property is set.
         /// </summary>
         internal bool IsSetShareAmazonSThreeAction() => this.ShareAmazonSThreeAction != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareAmazonSellingPartnerAction. 
+        /// <para>
+        /// The ability to share Amazon Selling Partner actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareAmazonSellingPartnerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareAmazonSellingPartnerAction property is set.
+        /// </summary>
+        internal bool IsSetShareAmazonSellingPartnerAction() => this.ShareAmazonSellingPartnerAction != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareAmplitudeAction. 
+        /// <para>
+        /// The ability to share Amplitude actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareAmplitudeAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareAmplitudeAction property is set.
+        /// </summary>
+        internal bool IsSetShareAmplitudeAction() => this.ShareAmplitudeAction != null;
 
         /// <summary>
         /// Gets and sets the property ShareAnalyses. 
@@ -3858,6 +4472,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareCiscoWebexVidcastAction() => this.ShareCiscoWebexVidcastAction != null;
 
         /// <summary>
+        /// Gets and sets the property ShareClioAction. 
+        /// <para>
+        /// The ability to share Clio actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareClioAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareClioAction property is set.
+        /// </summary>
+        internal bool IsSetShareClioAction() => this.ShareClioAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareComprehendAction. 
         /// <para>
         /// The ability to share Comprehend actions.
@@ -3998,6 +4625,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareDocumentDbDataSource() => this.ShareDocumentDbDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property ShareDocusignAction. 
+        /// <para>
+        /// The ability to share Docusign actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareDocusignAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareDocusignAction property is set.
+        /// </summary>
+        internal bool IsSetShareDocusignAction() => this.ShareDocusignAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareDremioDataSource. 
         /// <para>
         /// The ability to share Dremio data sources.
@@ -4050,6 +4690,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareDynamoDbDataSource() => this.ShareDynamoDbDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property ShareEpiqAIAction. 
+        /// <para>
+        /// The ability to share Epiq AI actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareEpiqAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareEpiqAIAction property is set.
+        /// </summary>
+        internal bool IsSetShareEpiqAIAction() => this.ShareEpiqAIAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareExasolDataSource. 
         /// <para>
         /// The ability to share Exasol data sources.
@@ -4100,6 +4753,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the ShareFileDataSource property is set.
         /// </summary>
         internal bool IsSetShareFileDataSource() => this.ShareFileDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareFlows. 
+        /// <para>
+        /// The ability to share flows.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareFlows { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareFlows property is set.
+        /// </summary>
+        internal bool IsSetShareFlows() => this.ShareFlows != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareFlowsWithNamespace. 
+        /// <para>
+        /// The ability to share flows with all users in the namespace.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareFlowsWithNamespace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareFlowsWithNamespace property is set.
+        /// </summary>
+        internal bool IsSetShareFlowsWithNamespace() => this.ShareFlowsWithNamespace != null;
 
         /// <summary>
         /// Gets and sets the property ShareGenericHTTPAction. 
@@ -4333,6 +5012,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareHGInsightsAction() => this.ShareHGInsightsAction != null;
 
         /// <summary>
+        /// Gets and sets the property ShareHarveyLegalAIAction. 
+        /// <para>
+        /// The ability to share Harvey Legal AI actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareHarveyLegalAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareHarveyLegalAIAction property is set.
+        /// </summary>
+        internal bool IsSetShareHarveyLegalAIAction() => this.ShareHarveyLegalAIAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareHubspotAction. 
         /// <para>
         /// The ability to share Hubspot actions.
@@ -4382,6 +5074,32 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareImpalaDataSource() => this.ShareImpalaDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property ShareInformaticaCatalogDiscoveryAction. 
+        /// <para>
+        /// The ability to share Informatica Catalog Discovery actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareInformaticaCatalogDiscoveryAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareInformaticaCatalogDiscoveryAction property is set.
+        /// </summary>
+        internal bool IsSetShareInformaticaCatalogDiscoveryAction() => this.ShareInformaticaCatalogDiscoveryAction != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareInformaticaDataExplorerAction. 
+        /// <para>
+        /// The ability to share Informatica Data Exploration Agent actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareInformaticaDataExplorerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareInformaticaDataExplorerAction property is set.
+        /// </summary>
+        internal bool IsSetShareInformaticaDataExplorerAction() => this.ShareInformaticaDataExplorerAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareIntercomAction. 
         /// <para>
         /// The ability to share Intercom actions.
@@ -4429,6 +5147,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the ShareKnowledgeBases property is set.
         /// </summary>
         internal bool IsSetShareKnowledgeBases() => this.ShareKnowledgeBases != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareLegoraAction. 
+        /// <para>
+        /// The ability to share Legora actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareLegoraAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareLegoraAction property is set.
+        /// </summary>
+        internal bool IsSetShareLegoraAction() => this.ShareLegoraAction != null;
 
         /// <summary>
         /// Gets and sets the property ShareLinearAction. 
@@ -4496,6 +5227,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareMariaDbDataSource() => this.ShareMariaDbDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property ShareMetaAdsAction. 
+        /// <para>
+        /// The ability to share Meta Ads actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareMetaAdsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareMetaAdsAction property is set.
+        /// </summary>
+        internal bool IsSetShareMetaAdsAction() => this.ShareMetaAdsAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareMondayAction. 
         /// <para>
         /// The ability to share Monday actions.
@@ -4559,6 +5303,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the ShareMySqlDataSource property is set.
         /// </summary>
         internal bool IsSetShareMySqlDataSource() => this.ShareMySqlDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareNetDocumentsAction. 
+        /// <para>
+        /// The ability to share NetDocuments actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareNetDocumentsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareNetDocumentsAction property is set.
+        /// </summary>
+        internal bool IsSetShareNetDocumentsAction() => this.ShareNetDocumentsAction != null;
 
         /// <summary>
         /// Gets and sets the property ShareNewRelicAction. 
@@ -4699,6 +5456,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the SharePayPalDataSource property is set.
         /// </summary>
         internal bool IsSetSharePayPalDataSource() => this.SharePayPalDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property SharePlugin. 
+        /// <para>
+        /// The ability to share plugins.
+        /// </para>
+        /// </summary>
+        public CapabilityState SharePlugin { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SharePlugin property is set.
+        /// </summary>
+        internal bool IsSetSharePlugin() => this.SharePlugin != null;
 
         /// <summary>
         /// Gets and sets the property SharePointAction. 
@@ -5066,6 +5836,32 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareShopifyAction() => this.ShareShopifyAction != null;
 
         /// <summary>
+        /// Gets and sets the property ShareSkill. 
+        /// <para>
+        /// The ability to share skills.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareSkill { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareSkill property is set.
+        /// </summary>
+        internal bool IsSetShareSkill() => this.ShareSkill != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareSkillWithNamespace. 
+        /// <para>
+        /// The ability to share skills with all users in the namespace.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareSkillWithNamespace { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareSkillWithNamespace property is set.
+        /// </summary>
+        internal bool IsSetShareSkillWithNamespace() => this.ShareSkillWithNamespace != null;
+
+        /// <summary>
         /// Gets and sets the property ShareSlackAction. 
         /// <para>
         /// The ability to share Slack actions.
@@ -5183,6 +5979,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetShareStarburstDataSource() => this.ShareStarburstDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property ShareTableauAction. 
+        /// <para>
+        /// The ability to share Tableau actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareTableauAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareTableauAction property is set.
+        /// </summary>
+        internal bool IsSetShareTableauAction() => this.ShareTableauAction != null;
+
+        /// <summary>
         /// Gets and sets the property ShareTeradataDataSource. 
         /// <para>
         /// The ability to share Teradata data sources.
@@ -5246,6 +6055,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the ShareTwitterDataSource property is set.
         /// </summary>
         internal bool IsSetShareTwitterDataSource() => this.ShareTwitterDataSource != null;
+
+        /// <summary>
+        /// Gets and sets the property ShareVeriskAction. 
+        /// <para>
+        /// The ability to share Verisk Underwriting Intelligence actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState ShareVeriskAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ShareVeriskAction property is set.
+        /// </summary>
+        internal bool IsSetShareVeriskAction() => this.ShareVeriskAction != null;
 
         /// <summary>
         /// Gets and sets the property ShareVisierAgentAction. 
@@ -5347,6 +6169,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the ShopifyAction property is set.
         /// </summary>
         internal bool IsSetShopifyAction() => this.ShopifyAction != null;
+
+        /// <summary>
+        /// Gets and sets the property Skill. 
+        /// <para>
+        /// The ability to use skills.
+        /// </para>
+        /// </summary>
+        public CapabilityState Skill { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Skill property is set.
+        /// </summary>
+        internal bool IsSetSkill() => this.Skill != null;
 
         /// <summary>
         /// Gets and sets the property SlackAction. 
@@ -5490,6 +6325,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the SubscribeDashboardEmailReports property is set.
         /// </summary>
         internal bool IsSetSubscribeDashboardEmailReports() => this.SubscribeDashboardEmailReports != null;
+
+        /// <summary>
+        /// Gets and sets the property TableauAction. 
+        /// <para>
+        /// The ability to perform actions using Tableau connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState TableauAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TableauAction property is set.
+        /// </summary>
+        internal bool IsSetTableauAction() => this.TableauAction != null;
+
+        /// <summary>
+        /// Gets and sets the property TaskManagement. 
+        /// <para>
+        /// The ability to manage tasks.
+        /// </para>
+        /// </summary>
+        public CapabilityState TaskManagement { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TaskManagement property is set.
+        /// </summary>
+        internal bool IsSetTaskManagement() => this.TaskManagement != null;
 
         /// <summary>
         /// Gets and sets the property TeradataDataSource. 
@@ -6168,6 +7029,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUpdateTwitterDataSource() => this.UpdateTwitterDataSource != null;
 
         /// <summary>
+        /// Gets and sets the property UseAWSEventsCentralAction. 
+        /// <para>
+        /// The ability to use AWS Events Central actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseAWSEventsCentralAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseAWSEventsCentralAction property is set.
+        /// </summary>
+        internal bool IsSetUseAWSEventsCentralAction() => this.UseAWSEventsCentralAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseAdobeAction. 
         /// <para>
         /// The ability to use Adobe Marketing Agent actions.
@@ -6258,6 +7132,32 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the UseAmazonSThreeAction property is set.
         /// </summary>
         internal bool IsSetUseAmazonSThreeAction() => this.UseAmazonSThreeAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseAmazonSellingPartnerAction. 
+        /// <para>
+        /// The ability to use Amazon Selling Partner actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseAmazonSellingPartnerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseAmazonSellingPartnerAction property is set.
+        /// </summary>
+        internal bool IsSetUseAmazonSellingPartnerAction() => this.UseAmazonSellingPartnerAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseAmplitudeAction. 
+        /// <para>
+        /// The ability to use Amplitude actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseAmplitudeAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseAmplitudeAction property is set.
+        /// </summary>
+        internal bool IsSetUseAmplitudeAction() => this.UseAmplitudeAction != null;
 
         /// <summary>
         /// Gets and sets the property UseAsanaAction. 
@@ -6398,6 +7298,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseCiscoWebexVidcastAction() => this.UseCiscoWebexVidcastAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseClioAction. 
+        /// <para>
+        /// The ability to use Clio actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseClioAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseClioAction property is set.
+        /// </summary>
+        internal bool IsSetUseClioAction() => this.UseClioAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseComprehendAction. 
         /// <para>
         /// The ability to use Comprehend actions.
@@ -6447,6 +7360,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseConfluenceKnowledgeBase() => this.UseConfluenceKnowledgeBase != null;
 
         /// <summary>
+        /// Gets and sets the property UseDocusignAction. 
+        /// <para>
+        /// The ability to use Docusign actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseDocusignAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseDocusignAction property is set.
+        /// </summary>
+        internal bool IsSetUseDocusignAction() => this.UseDocusignAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseDropboxAction. 
         /// <para>
         /// The ability to use Dropbox actions.
@@ -6471,6 +7397,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the UseDunAndBradstreetAction property is set.
         /// </summary>
         internal bool IsSetUseDunAndBradstreetAction() => this.UseDunAndBradstreetAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseEpiqAIAction. 
+        /// <para>
+        /// The ability to use Epiq AI actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseEpiqAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseEpiqAIAction property is set.
+        /// </summary>
+        internal bool IsSetUseEpiqAIAction() => this.UseEpiqAIAction != null;
 
         /// <summary>
         /// Gets and sets the property UseExcelAddInExtension. 
@@ -6691,6 +7630,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseHGInsightsAction() => this.UseHGInsightsAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseHarveyLegalAIAction. 
+        /// <para>
+        /// The ability to use Harvey Legal AI actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseHarveyLegalAIAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseHarveyLegalAIAction property is set.
+        /// </summary>
+        internal bool IsSetUseHarveyLegalAIAction() => this.UseHarveyLegalAIAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseHubspotAction. 
         /// <para>
         /// The ability to use Hubspot actions.
@@ -6727,6 +7679,32 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseIDCKnowledgeBase() => this.UseIDCKnowledgeBase != null;
 
         /// <summary>
+        /// Gets and sets the property UseInformaticaCatalogDiscoveryAction. 
+        /// <para>
+        /// The ability to use Informatica Catalog Discovery actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseInformaticaCatalogDiscoveryAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseInformaticaCatalogDiscoveryAction property is set.
+        /// </summary>
+        internal bool IsSetUseInformaticaCatalogDiscoveryAction() => this.UseInformaticaCatalogDiscoveryAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseInformaticaDataExplorerAction. 
+        /// <para>
+        /// The ability to use Informatica Data Exploration Agent actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseInformaticaDataExplorerAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseInformaticaDataExplorerAction property is set.
+        /// </summary>
+        internal bool IsSetUseInformaticaDataExplorerAction() => this.UseInformaticaDataExplorerAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseIntercomAction. 
         /// <para>
         /// The ability to use Intercom actions.
@@ -6753,6 +7731,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseJiraAction() => this.UseJiraAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseLegoraAction. 
+        /// <para>
+        /// The ability to use Legora actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseLegoraAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseLegoraAction property is set.
+        /// </summary>
+        internal bool IsSetUseLegoraAction() => this.UseLegoraAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseLinearAction. 
         /// <para>
         /// The ability to use Linear actions.
@@ -6764,6 +7755,20 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the UseLinearAction property is set.
         /// </summary>
         internal bool IsSetUseLinearAction() => this.UseLinearAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseLocalMCPAction. 
+        /// <para>
+        /// The ability to start local Model Context Protocol (MCP) servers and use their actions,
+        /// including actions from previously configured local MCP servers.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseLocalMCPAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseLocalMCPAction property is set.
+        /// </summary>
+        internal bool IsSetUseLocalMCPAction() => this.UseLocalMCPAction != null;
 
         /// <summary>
         /// Gets and sets the property UseMCPAction. 
@@ -6805,6 +7810,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseMSTeamsAction() => this.UseMSTeamsAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseMetaAdsAction. 
+        /// <para>
+        /// The ability to use Meta Ads actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseMetaAdsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseMetaAdsAction property is set.
+        /// </summary>
+        internal bool IsSetUseMetaAdsAction() => this.UseMetaAdsAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseMondayAction. 
         /// <para>
         /// The ability to use Monday actions.
@@ -6829,6 +7847,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the UseMoodysAction property is set.
         /// </summary>
         internal bool IsSetUseMoodysAction() => this.UseMoodysAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseNetDocumentsAction. 
+        /// <para>
+        /// The ability to use NetDocuments actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseNetDocumentsAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseNetDocumentsAction property is set.
+        /// </summary>
+        internal bool IsSetUseNetDocumentsAction() => this.UseNetDocumentsAction != null;
 
         /// <summary>
         /// Gets and sets the property UseNewRelicAction. 
@@ -7157,6 +8188,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseSlackAction() => this.UseSlackAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseSmartApprovals. 
+        /// <para>
+        /// The ability to use smart approvals.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseSmartApprovals { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseSmartApprovals property is set.
+        /// </summary>
+        internal bool IsSetUseSmartApprovals() => this.UseSmartApprovals != null;
+
+        /// <summary>
         /// Gets and sets the property UseSmartsheetAction. 
         /// <para>
         /// The ability to use Smartsheet actions.
@@ -7183,6 +8227,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseSnowFlakeAction() => this.UseSnowFlakeAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseTableauAction. 
+        /// <para>
+        /// The ability to use Tableau actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseTableauAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseTableauAction property is set.
+        /// </summary>
+        internal bool IsSetUseTableauAction() => this.UseTableauAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseTextractAction. 
         /// <para>
         /// The ability to use Textract actions.
@@ -7196,6 +8253,19 @@ namespace Amazon.QuickSight.Model
         internal bool IsSetUseTextractAction() => this.UseTextractAction != null;
 
         /// <summary>
+        /// Gets and sets the property UseVeriskAction. 
+        /// <para>
+        /// The ability to use Verisk Underwriting Intelligence actions.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseVeriskAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseVeriskAction property is set.
+        /// </summary>
+        internal bool IsSetUseVeriskAction() => this.UseVeriskAction != null;
+
+        /// <summary>
         /// Gets and sets the property UseVisierAgentAction. 
         /// <para>
         /// The ability to use Visier Agent actions.
@@ -7207,6 +8277,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the UseVisierAgentAction property is set.
         /// </summary>
         internal bool IsSetUseVisierAgentAction() => this.UseVisierAgentAction != null;
+
+        /// <summary>
+        /// Gets and sets the property UseVoiceMode. 
+        /// <para>
+        /// The ability to use voice mode.
+        /// </para>
+        /// </summary>
+        public CapabilityState UseVoiceMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseVoiceMode property is set.
+        /// </summary>
+        internal bool IsSetUseVoiceMode() => this.UseVoiceMode != null;
 
         /// <summary>
         /// Gets and sets the property UseWebCrawlerKnowledgeBase.
@@ -7295,6 +8378,19 @@ namespace Amazon.QuickSight.Model
         /// Checks to see if the UseZoomInfoAction property is set.
         /// </summary>
         internal bool IsSetUseZoomInfoAction() => this.UseZoomInfoAction != null;
+
+        /// <summary>
+        /// Gets and sets the property VeriskAction. 
+        /// <para>
+        /// The ability to perform actions using Verisk Underwriting Intelligence connectors.
+        /// </para>
+        /// </summary>
+        public CapabilityState VeriskAction { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VeriskAction property is set.
+        /// </summary>
+        internal bool IsSetVeriskAction() => this.VeriskAction != null;
 
         /// <summary>
         /// Gets and sets the property ViewAccountSPICECapacity. 

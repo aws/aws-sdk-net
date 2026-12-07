@@ -38,9 +38,9 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// <summary>
         /// Gets and sets the property KmsKeyArn. 
         /// <para>
-        /// Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key that
-        /// you use to encrypt new Agent Insights. This field is required when <c>mode</c> is
-        /// <c>CUSTOMER_MANAGED_KMS</c> and cannot be specified when <c>mode</c> is <c>AWS_OWNED_KMS_KEY</c>.
+        /// Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services
+        /// KMS key that you use to encrypt new Agent Insights. This field is required when <c>mode</c>
+        /// is <c>CUSTOMER_MANAGED_KMS</c> and cannot be specified when <c>mode</c> is <c>AWS_OWNED_KMS_KEY</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]

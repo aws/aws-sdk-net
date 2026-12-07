@@ -53,6 +53,27 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("CompatibilityContext", targetDepth, ref reader))
+                {
+                    var unmarshaller = CompatibilityContextUnmarshaller.Instance;
+                    unmarshalledObject.CompatibilityContext = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("CompatibilityResult", targetDepth, ref reader))
+                {
+                    var unmarshaller = CompatibilityResultUnmarshaller.Instance;
+                    unmarshalledObject.CompatibilityResult = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("EngineConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = EngineConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.EngineConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("EngineVersion", targetDepth, ref reader))
                 {
                     var unmarshaller = EngineVersionUnmarshaller.Instance;

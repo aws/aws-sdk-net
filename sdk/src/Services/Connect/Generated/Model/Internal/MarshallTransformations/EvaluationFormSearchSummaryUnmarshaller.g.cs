@@ -74,6 +74,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("AutomatedParticipantRole", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.AutomatedParticipantRole = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("ContactInteractionType", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

@@ -107,6 +107,17 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.Profile);
             }
 
+            if (requestObject.IsSetVmaskProfile())
+            {
+                context.Writer.WritePropertyName("vmaskProfile");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AbWatermarkingVmaskProfileMarshaller.Instance;
+                marshaller.Marshall(requestObject.VmaskProfile, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetWatermarkIdLength())
             {
                 context.Writer.WritePropertyName("watermarkIdLength");

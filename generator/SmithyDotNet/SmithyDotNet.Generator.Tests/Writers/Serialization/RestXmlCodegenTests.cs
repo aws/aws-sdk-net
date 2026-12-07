@@ -231,6 +231,233 @@ public class RestXmlCodegenTests
         Assert.DoesNotContain("PayloadThingUnmarshaller", source);
     }
 
+    // Listed by emitted name, as in S3's customizations. As in C2J, what the modeled members decide stays: the label,
+    // UseQueryString (S3's UploadPartRequest.PartNumber) and the host prefix.
+    [Fact]
+    public void Request_ExcludeFromMarshalling_SkipsTheMembers()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.RenameMember("trace", "TraceId");
+        modifier.ExcludeFromMarshalling.AddRange(["TraceId", "meta", "filter", "extra", "name", "id"]);
+        customizations.ShapeModifiers["PutThingRequest"] = modifier;
+        customizations.ShapeModifiers["RegionOpRequest"] = new ShapeModifier { ExcludeFromMarshalling = ["region"] };
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var source = RequestMarshaller(context, "PutThing");
+        Assert.DoesNotContain("x-trace", source);
+        Assert.DoesNotContain("x-meta-", source);
+        Assert.DoesNotContain("publicRequest.Filter", source);
+        Assert.DoesNotContain("publicRequest.Extra", source);
+        Assert.DoesNotContain("ThingName", source);
+        Assert.Contains("request.UseQueryString = true;", source);
+        Assert.Contains("""request.AddPathResource("{id}", StringUtils.FromString(publicRequest.Id));""", source);
+
+        var hostLabel = RequestMarshaller(context, "RegionOp");
+        Assert.Contains("var hostPrefixLabels = new", hostLabel);
+        Assert.Contains("""request.HostPrefix = $"{hostPrefixLabels.region}.";""", hostLabel);
+    }
+
+    // As in C2J: an excluded payload keeps the checksum call (S3's UploadPartRequest.InputStream), but with every
+    // body member excluded there is no generated body and no call.
+    [Fact]
+    public void Request_ExcludeFromMarshalling_ChecksumCallFollowsC2J()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["PutChecksummedBlobRequest"] = new ShapeModifier { ExcludeFromMarshalling = ["body"] };
+        customizations.FlattenShapes["PutChecksummedThingRequest"] = ["details"];
+        customizations.ShapeModifiers["PutChecksummedThingRequest"] = new ShapeModifier { ExcludeFromMarshalling = ["note", "nsAttr"] };
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var payload = RequestMarshaller(context, "PutChecksummedBlob");
+        Assert.DoesNotContain("publicRequest.Body", payload);
+        Assert.Contains("ChecksumUtils.SetChecksumData(", payload);
+
+        Assert.DoesNotContain("ChecksumUtils", RequestMarshaller(context, "PutChecksummedThing"));
+    }
+
+    [Fact]
+    public void ExcludeFromUnmarshalling_SkipsTheMemberInResponseAndStructure()
+    {
+        var customizations = new CustomizationsModel();
+        var response = TestCustomizations.RenameMember("created", "CreatedAt");
+        response.ExcludeFromUnmarshalling.AddRange(["thingId", "CreatedAt"]);
+        customizations.ShapeModifiers["PutThingResponse"] = response;
+        customizations.ShapeModifiers["Thing"] = new ShapeModifier { ExcludeFromUnmarshalling = ["arn"] };
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var responseSource = ResponseUnmarshaller(context, "PutThing");
+        Assert.DoesNotContain("x-thing-id", responseSource);
+        Assert.DoesNotContain("""context.TestExpression("created", targetDepth)""", responseSource);
+        Assert.Contains("""if (context.TestExpression("props", targetDepth))""", responseSource);
+
+        var structureSource = new XmlStructureUnmarshallerWriter(context, ModelFileName)
+            .Write(context.Structures[Thing], TestContext.Current.CancellationToken);
+        Assert.DoesNotContain("""context.TestExpression("arn", targetDepth)""", structureSource);
+        Assert.Contains("""if (context.TestExpression("detail", targetDepth))""", structureSource);
+    }
+
+    // S3's UploadPartOutput.PartNumber: as in C2J, no body member left means no UnmarshallResult.
+    [Fact]
+    public void Response_ExcludeFromUnmarshalling_EveryBodyMember_EmitsNoUnmarshallResult()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["PutThingResponse"] = new ShapeModifier { ExcludeFromUnmarshalling = ["created", "data", "things", "props", "nestedProps"] };
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        Assert.DoesNotContain("UnmarshallResult", ResponseUnmarshaller(context, "PutThing"));
+    }
+
+    // S3's GetObjectOutput (a header and Metadata's prefix headers) and GetBucketWebsiteOutput (body members, read into
+    // an object the result code creates).
+    [Fact]
+    public void InjectUnmarshallCode_ReplacesTheMemberRead()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Modify("arn", new PropertyModifier { InjectUnmarshallCode = ["ArnUnmarshall(context, unmarshalledObject);"] });
+        TestCustomizations.Modify("meta", new PropertyModifier { InjectUnmarshallCode = ["MetaUnmarshall(context, unmarshalledObject);"] }, modifier);
+        customizations.ShapeModifiers["GetThingResponse"] = modifier with { InjectUnmarshallResultCode = ["Prepare(unmarshalledObject);"] };
+        customizations.ShapeModifiers["PutThingResponse"] = TestCustomizations.Modify("thingId", new PropertyModifier { InjectUnmarshallCode = ["ThingIdUnmarshall(context, unmarshalledObject);"] });
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var source = ResponseUnmarshaller(context, "GetThing");
+        var beforeLoop = source[..source.IndexOf("while (context.Read())", StringComparison.Ordinal)];
+        Assert.Contains("Prepare(unmarshalledObject);", beforeLoop);
+        Assert.Contains("ArnUnmarshall(context, unmarshalledObject);", source);
+        Assert.DoesNotContain("unmarshalledObject.Arn =", source);
+        Assert.Contains("MetaUnmarshall(context, unmarshalledObject);", source);
+        Assert.DoesNotContain("headersForMeta", source);
+
+        var putThing = ResponseUnmarshaller(context, "PutThing");
+        Assert.Contains("ThingIdUnmarshall(context, unmarshalledObject);", putThing);
+        Assert.DoesNotContain("x-thing-id", putThing);
+    }
+
+    // S3's GetBucketCorsOutput.Configuration.
+    [Fact]
+    public void Response_SkipXmlTestExpression_ReadsTheMemberWithoutMatchingItsName()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["GetThingResponse"] = new ShapeModifier { SkipXmlTestExpression = ["arn"] };
+        var source = ResponseUnmarshaller(TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations), "GetThing");
+        Assert.DoesNotContain("TestExpression", source);
+        Assert.Contains("unmarshalledObject.Arn = unmarshaller.Unmarshall(context);", source);
+        Assert.Contains("continue;", source);
+    }
+
+    // S3's FilterRule.Name, and PutObjectRequest.ContentType: an excluded header, which hand-written code sends.
+    [Fact]
+    public void Request_SkipXmlIsSet_SendsTheElementUnguarded()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Modify("trace", new PropertyModifier { SkipXmlIsSet = true });
+        modifier.ExcludeFromMarshalling.Add("trace");
+        customizations.ShapeModifiers["PutThingRequest"] = TestCustomizations.Modify("name", new PropertyModifier { SkipXmlIsSet = true }, modifier);
+        var source = RequestMarshaller(TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations), "PutThing");
+
+        Assert.DoesNotContain("x-trace", source);
+        Assert.DoesNotContain("publicRequest.IsSetName()", source);
+        Assert.Contains("""context.Writer.WriteElementString("ThingName", StringUtils.FromString(publicRequest.Name));""", source);
+    }
+
+    [Theory]
+    [InlineData("filter", "Filter", false)]
+    [InlineData("trace", "Trace", false)]
+    [InlineData("region", "Region", false)]
+    [InlineData("count", "Count", false)]
+    [InlineData("token", "Token", false)]
+    // An excluded label is still written.
+    [InlineData("id", "Id", true)]
+    public void Request_SkipXmlIsSet_NotAStringElement_Throws(string member, string property, bool excluded)
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Modify(member, new PropertyModifier { SkipXmlIsSet = true });
+        if (excluded)
+        {
+            modifier.ExcludeFromMarshalling.Add(member);
+        }
+
+        customizations.ShapeModifiers["PutThingRequest"] = modifier;
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var ex = Assert.Throws<GeneratorException>(() => RequestMarshaller(context, "PutThing"));
+        Assert.Equal($"shapeModifiers['PutThingRequest'] sets skipXmlIsSet on member '{property}', which is only supported for a string body element.", ex.Message);
+    }
+
+    // S3's Delete.Objects: the flattened target loses its IsSet, the request that takes the member keeps its own.
+    [Fact]
+    public void Request_SkipXmlIsSet_OnAFlattenedTarget_KeepsTheRequestGuard()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.FlattenShapes["PutPayloadRequest"] = ["details"];
+        customizations.ShapeModifiers["NestedThing"] = TestCustomizations.Modify("nsAttr", new PropertyModifier { SkipXmlIsSet = true });
+        var source = RequestMarshaller(TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations), "PutPayload");
+
+        Assert.Contains("if (publicRequest.IsSetNsAttr())", source);
+    }
+
+    // A header keeps its IsSet guard, a body member does not.
+    [Fact]
+    public void InjectMarshallCode_ReplacesTheMemberWrite()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Modify("trace", new PropertyModifier { InjectMarshallCode = ["TraceMarshall(request, publicRequest);"] });
+        TestCustomizations.Modify("meta", new PropertyModifier { SkipXmlIsSet = true, InjectMarshallCode = ["MetaMarshall(request, publicRequest);"] }, modifier);
+        TestCustomizations.Modify("nested", new PropertyModifier { InjectMarshallCode = ["NestedMarshall(publicRequest, xmlWriter);"] }, modifier);
+        customizations.ShapeModifiers["PutThingRequest"] = modifier;
+        var source = RequestMarshaller(TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations), "PutThing");
+
+        Assert.DoesNotContain("x-trace", source);
+        Assert.Contains("if (publicRequest.IsSetTrace())", source);
+        Assert.True(source.IndexOf("if (publicRequest.IsSetTrace())", StringComparison.Ordinal) < source.IndexOf("TraceMarshall(request, publicRequest);", StringComparison.Ordinal));
+        Assert.Contains("MetaMarshall(request, publicRequest);", source);
+        Assert.DoesNotContain("IsSetMeta()", source);
+        Assert.Contains("NestedMarshall(publicRequest, xmlWriter);", source);
+        Assert.DoesNotContain("IsSetNested()", source);
+    }
+
+    [Fact]
+    public void Request_InjectMarshallCodeInPayload_WithoutAnXmlBody_Throws()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["GetThingRequest"] = new ShapeModifier { InjectMarshallCodeInPayload = ["Sort(publicRequest);"] };
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+
+        var ex = Assert.Throws<GeneratorException>(() => RequestMarshaller(context, "GetThing"));
+        Assert.Equal("shapeModifiers['GetThingRequest'] sets injectMarshallCodeInPayload, but the request has no XML body.", ex.Message);
+    }
+
+    // S3's PutBucketRequest.
+    [Fact]
+    public void Request_InjectMarshallCodeInPayload_WritesBeforeTheRootAndItsGuard()
+    {
+        var customizations = new CustomizationsModel();
+        var modifier = TestCustomizations.Modify("details", new PropertyModifier { InjectMarshallCode = ["OpenRoot(xmlWriter, region);"] });
+        customizations.ShapeModifiers["PutPayloadRequest"] = modifier with { InjectMarshallCodeInPayload = ["var region = RegionMarshall(xmlWriter, publicRequest);"] };
+        customizations.ShapeModifiers["PutThingRequest"] = new ShapeModifier { InjectMarshallCodeInPayload = ["Sort(publicRequest);"] };
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+        var source = RequestMarshaller(context, "PutPayload");
+
+        var guard = source.IndexOf("if (publicRequest.IsSetDetails())", StringComparison.Ordinal);
+        Assert.True(source.IndexOf("var region = RegionMarshall(xmlWriter, publicRequest);", StringComparison.Ordinal) < guard);
+        Assert.True(guard < source.IndexOf("OpenRoot(xmlWriter, region);", StringComparison.Ordinal));
+        Assert.DoesNotContain("WriteStartElement", source);
+
+        // S3's CompleteMultipartUploadRequest, whose payload is flattened into body members.
+        var body = RequestMarshaller(context, "PutThing");
+        Assert.Contains("Sort(publicRequest);", body);
+        Assert.True(body.IndexOf("Sort(publicRequest);", StringComparison.Ordinal) < body.IndexOf("""context.Writer.WriteStartElement("PutThingRequest",""", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Response_S3UnwrappedXmlOutput_ReadsTheMemberAtTheRoot()
+    {
+        var source = ResponseUnmarshaller(Context, "GetLocation");
+
+        Assert.Contains("int targetDepth = 1;", source);
+        Assert.DoesNotContain("context.IsStartOfDocument", source);
+        Assert.Contains("""if (context.TestExpression("location", targetDepth))""", source);
+    }
+
     [Fact]
     public void Request_HostPrefix_SkippedWhenHostLabelIsContextParam()
     {
@@ -342,6 +569,17 @@ public class RestXmlCodegenTests
     }
 
     [Fact]
+    public void StructureMarshaller_InjectMarshallCode_ReplacesTheMemberWrite()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["NestedThing"] = TestCustomizations.Modify("note", new PropertyModifier { InjectMarshallCode = ["NoteMarshall(requestObject, context);"] });
+        var source = StructureMarshaller(TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations), NestedThing);
+
+        Assert.Contains("NoteMarshall(requestObject, context);", source);
+        Assert.DoesNotContain("IsSetNote()", source);
+    }
+
+    [Fact]
     public void Response_BodyLoop_HeadersAndStatusCode()
     {
         var source = ResponseUnmarshaller(Context, "PutThing");
@@ -419,6 +657,17 @@ public class RestXmlCodegenTests
         var source = ResponseUnmarshaller(ServiceContext(TestCustomizations.ErrorHandling()), "PutThing");
 
         Assert.Contains("S3ErrorResponse errorResponse = S3ErrorResponseUnmarshaller.Instance.Unmarshall(context);", source);
+    }
+
+    [Fact]
+    public void Response_WithCustomErrorHandling_DispatchesModeledErrorsOnlyWithABody()
+    {
+        var custom = ResponseUnmarshaller(ServiceContext(TestCustomizations.ErrorHandling()), "PutThing");
+        var standard = ResponseUnmarshaller(Context, "PutThing");
+
+        Assert.Contains("if (responseBodyBytes.Length > 0)", custom);
+        Assert.Contains("errorResponse.Code.Equals(", standard);
+        Assert.DoesNotContain("if (responseBodyBytes.Length > 0)", standard);
     }
 
     [Fact]
@@ -509,5 +758,71 @@ public class RestXmlCodegenTests
         var sortedSource = StructureMarshaller(Context, ReorderMe);
         Assert.True(sortedSource.IndexOf("WriteElementString(\"apple\"", StringComparison.Ordinal)
             < sortedSource.IndexOf("WriteElementString(\"zebra\"", StringComparison.Ordinal));
+    }
+
+    private static GenerationContext SwapContext(string shape, string member, DataTypeSwap swap)
+    {
+        var swaps = new Dictionary<string, DataTypeSwap>();
+        swaps[member] = swap;
+        var customizations = new CustomizationsModel();
+        customizations.DataTypeSwaps[shape] = swaps;
+        return TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+    }
+
+    // S3's TopicConfiguration.Events and ListObjectsOutput.CommonPrefixes: the modeled unmarshaller would build a Thing.
+    [Fact]
+    public void Response_SwappedList_ReadsEachItemWithTheSwapUnmarshaller()
+    {
+        var context = SwapContext("PutThingResponse", "things", new DataTypeSwap { Type = "List<string>", Unmarshaller = "ThingArnUnmarshaller" });
+
+        var source = ResponseUnmarshaller(context, "PutThing");
+
+        Assert.Contains("unmarshalledObject.Things = new List<string>();", source);
+        Assert.Contains("var unmarshaller = ThingArnUnmarshaller.Instance;", source);
+        Assert.Contains("unmarshalledObject.Things.Add(unmarshaller.Unmarshall(context));", source);
+    }
+
+    // S3's GetBucketWebsiteOutput.ErrorDocument: a string read from the Key inside <ErrorDocument>.
+    [Fact]
+    public void Response_SwapWithAPath_TestsTheNestedElement()
+    {
+        var context = SwapContext("GetWebsiteResponse", "ErrorDocument", new DataTypeSwap { Type = "string", AlternateLocationName = "ErrorDocument/Key" });
+        context.Customizations.ShapeModifiers["GetWebsiteResponse"] = TestCustomizations.Modify("ErrorDocument", new PropertyModifier { InjectUnmarshallCode = ["ReadErrorDocument(context, unmarshalledObject);"] });
+
+        var source = ResponseUnmarshaller(context, "GetWebsite");
+
+        Assert.Contains("""if (context.TestExpression("ErrorDocument/Key", targetDepth))""", source);
+        Assert.Contains("ReadErrorDocument(context, unmarshalledObject);", source);
+    }
+
+    [Theory]
+    [InlineData("PutThingResponse", "things", "PutThing", "dataTypeSwap swaps list member 'Things' without an Unmarshaller; name one, or read the member with injectUnmarshallCode.")]
+    [InlineData("GetWebsiteResponse", "ErrorDocument", "GetWebsite", "dataTypeSwap swaps structure member 'ErrorDocument'; read it with injectUnmarshallCode.")]
+    public void Response_SwappedListOrStructure_Throws(string shape, string member, string operation, string expectedMessage)
+    {
+        var context = SwapContext(shape, member, new DataTypeSwap { Type = "string" });
+
+        var ex = Assert.Throws<GeneratorException>(() => ResponseUnmarshaller(context, operation));
+        Assert.Equal(expectedMessage, ex.Message);
+    }
+
+    // S3's CopyObjectRequest.Metadata, a MetadataCollection.
+    [Fact]
+    public void Request_SwappedPrefixHeaders_Throws()
+    {
+        var context = SwapContext("PutThingRequest", "meta", new DataTypeSwap { Type = "MetadataCollection" });
+        var ex = Assert.Throws<GeneratorException>(() => RequestMarshaller(context, "PutThing"));
+        Assert.Equal("dataTypeSwap on @httpPrefixHeaders member 'Meta' can't be written; send it with injectMarshallCode or excludeFromMarshalling.", ex.Message);
+    }
+
+    [Theory]
+    [InlineData("nested", "Nested", "string", null)]
+    [InlineData("count", "Count", "int?", "count/value")]
+    public void Request_SwapTheMarshallerCannotWrite_Throws(string member, string property, string type, string? path)
+    {
+        var context = SwapContext("PutThingRequest", member, new DataTypeSwap { Type = type, AlternateLocationName = path });
+
+        var ex = Assert.Throws<GeneratorException>(() => RequestMarshaller(context, "PutThing"));
+        Assert.Equal($"dataTypeSwap on member '{property}' of 'PutThingRequest' swaps a structure or names a path, which the restXml marshaller can't write; write it with injectMarshallCode.", ex.Message);
     }
 }

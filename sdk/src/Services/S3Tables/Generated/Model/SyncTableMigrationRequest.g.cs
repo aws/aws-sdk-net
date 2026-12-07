@@ -34,18 +34,21 @@ namespace Amazon.S3Tables.Model
     /// in the source table since the previous start or sync, such as added and deleted source
     /// objects, into the destination table. The sync runs asynchronously: this operation
     /// returns the migration ID of the sync and its initial state, and you track progress
-    /// with <c>GetTableMigration</c>. <para> A sync uses the source, destination and data
+    /// with <c>GetTableMigration</c>. <para> A sync uses the source, destination, and data
     /// migration settings of the table's migration, and plans the work and writes its reports
     /// in the same way as <c>StartTableMigration</c>. You can sync after a start or sync
-    /// that succeeded, failed or was cancelled, if an earlier start or sync of the table
+    /// that succeeded, failed, or was cancelled, if an earlier start or sync of the table
     /// has a valid plan (<c>hasValidPlan</c>). You can't sync a table while a start or sync
     /// is in progress for it, and you can sync a table until you call <c>CompleteTableMigration</c>
-    /// for it. If a source object that an earlier migration migrated has since been overwritten,
-    /// the sync fails. </para> <dl> <dt>Permissions</dt> <dd> <ul> <li> <para> You must have
-    /// the <c>s3tables:SyncTableMigration</c> permission to use this operation. </para> </li>
-    /// <li> <para> You must have the <c>iam:PassRole</c> permission on the role that you
-    /// specify in <c>roleARN</c>, with a condition that allows passing it to <c>migration.s3tables.amazonaws.com</c>.
-    /// The associated resource is the table. </para> </li> </ul> </dd> </dl>
+    /// for it. </para> <para> If you overwrite a source object after an earlier migration
+    /// migrated it, the sync fails. If no earlier start or sync of the table has a valid
+    /// plan, you can't sync the table. To migrate it again, delete the destination table
+    /// and start a new migration. </para> <dl> <dt>Permissions</dt> <dd> <ul> <li> <para>
+    /// You must have the <c>s3tables:SyncTableMigration</c> permission to use this operation.
+    /// </para> </li> <li> <para> You must have the <c>iam:PassRole</c> permission on the
+    /// role that you specify in <c>roleARN</c>, with a condition that allows passing it to
+    /// <c>migration.s3tables.amazonaws.com</c>. Set the <c>iam:AssociatedResourceArn</c>
+    /// condition key to the table ARN. </para> </li> </ul> </dd> </dl>
     /// </summary>
     public partial class SyncTableMigrationRequest : AmazonS3TablesRequest
     {
@@ -70,11 +73,19 @@ namespace Amazon.S3Tables.Model
         /// Gets and sets the property ReviewMigrationPlan. 
         /// <para>
         /// Specifies whether the sync waits in the <c>pendingReview</c> state, so that you can
-        /// review the compatibility reports before it migrates any data. If <c>true</c>, the
-        /// migration continues when you call <c>UpdateTableMigration</c> with <c>requestedState</c>
-        /// set to <c>queued</c>. If you don't continue or cancel the migration within 30 days,
-        /// the migration fails. The default is <c>false</c>.
+        /// review the compatibility reports before it migrates any data. Valid values:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>true</c> - The sync waits in <c>pendingReview</c> until you call <c>UpdateTableMigration</c>
+        /// with <c>requestedState</c> set to <c>queued</c>. If you don't continue or cancel the
+        /// sync within 30 days, the sync fails with <c>internalError</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>false</c> - The sync continues without waiting for review. This is the default.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public bool? ReviewMigrationPlan { get; set; }
 

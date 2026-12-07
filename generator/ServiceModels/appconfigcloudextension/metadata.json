@@ -1,0 +1,5 @@
+{
+  "active": true,
+  "synopsis": "Initial release of SDK for Cloud Extension support",
+  "generate-client-constructors": true
+}

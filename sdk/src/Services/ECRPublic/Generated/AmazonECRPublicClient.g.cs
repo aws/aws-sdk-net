@@ -258,6 +258,108 @@ namespace Amazon.ECRPublic
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Associates a repository with another repository of a different type in the same public
+        /// registry, so that the Amazon ECR Public Gallery shows them side by side. One repository
+        /// must be <c>FREE</c> and the other must be <c>PREMIUM</c>. Both repositories must already
+        /// exist, and each repository can have at most one associated repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateRepositories service method.</param>
+        /// <returns>The response from the AssociateRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.AssociationAlreadyExistsException">
+        /// One of the specified repositories is already associated with another repository. A
+        /// repository can have only one associated repository. Use <c>DisassociateRepositories</c>
+        /// to remove the existing association, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/AssociateRepositories">REST API Reference for AssociateRepositories Operation</seealso>
+        public virtual AssociateRepositoriesResponse AssociateRepositories(AssociateRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateRepositoriesResponse>(request, options);
+        }
+#else
+        internal virtual AssociateRepositoriesResponse AssociateRepositories(AssociateRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<AssociateRepositoriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Associates a repository with another repository of a different type in the same public
+        /// registry, so that the Amazon ECR Public Gallery shows them side by side. One repository
+        /// must be <c>FREE</c> and the other must be <c>PREMIUM</c>. Both repositories must already
+        /// exist, and each repository can have at most one associated repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateRepositories service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.AssociationAlreadyExistsException">
+        /// One of the specified repositories is already associated with another repository. A
+        /// repository can have only one associated repository. Use <c>DisassociateRepositories</c>
+        /// to remove the existing association, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/AssociateRepositories">REST API Reference for AssociateRepositories Operation</seealso>
+        public virtual Task<AssociateRepositoriesResponse> AssociateRepositoriesAsync(AssociateRepositoriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AssociateRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AssociateRepositoriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AssociateRepositoriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Checks the availability of one or more image layers that are within a repository in
         /// a public registry. When an image is pushed to a repository, each image layer is checked
         /// to verify if it has been uploaded before. If it has been uploaded, then the image
@@ -284,10 +386,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/BatchCheckLayerAvailability">REST API Reference for BatchCheckLayerAvailability Operation</seealso>
         public virtual BatchCheckLayerAvailabilityResponse BatchCheckLayerAvailability(BatchCheckLayerAvailabilityRequest request)
@@ -339,10 +443,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/BatchCheckLayerAvailability">REST API Reference for BatchCheckLayerAvailability Operation</seealso>
         public virtual Task<BatchCheckLayerAvailabilityResponse> BatchCheckLayerAvailabilityAsync(BatchCheckLayerAvailabilityRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -372,6 +478,11 @@ namespace Amazon.ECRPublic
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the BatchDeleteImage service method.</param>
         /// <returns>The response from the BatchDeleteImage service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.DeletionNotAllowedException">
+        /// You can't delete this image directly because the premium repository is no longer in
+        /// the <c>DRAFT</c> state. To remove the image, use <c>SetImageStatus</c> to deprecate
+        /// it.
+        /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
@@ -380,10 +491,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/BatchDeleteImage">REST API Reference for BatchDeleteImage Operation</seealso>
         public virtual BatchDeleteImageResponse BatchDeleteImage(BatchDeleteImageRequest request)
@@ -425,6 +538,11 @@ namespace Amazon.ECRPublic
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the BatchDeleteImage service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.DeletionNotAllowedException">
+        /// You can't delete this image directly because the premium repository is no longer in
+        /// the <c>DRAFT</c> state. To remove the image, use <c>SetImageStatus</c> to deprecate
+        /// it.
+        /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
@@ -433,10 +551,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/BatchDeleteImage">REST API Reference for BatchDeleteImage Operation</seealso>
         public virtual Task<BatchDeleteImageResponse> BatchDeleteImageAsync(BatchDeleteImageRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -493,10 +613,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UploadNotFoundException">
         /// The upload can't be found, or the specified upload ID isn't valid for this repository.
@@ -568,10 +690,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UploadNotFoundException">
         /// The upload can't be found, or the specified upload ID isn't valid for this repository.
@@ -588,8 +712,122 @@ namespace Amazon.ECRPublic
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html">Amazon
-        /// ECR repositories</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+        /// Creates a premium repository in a public registry for paid content that's sold through
+        /// Amazon Web Services Marketplace. Your registry must be verified and have an approved
+        /// custom registry alias; otherwise, the request fails with <c>ValidationException</c>.
+        /// The repository starts in the <c>DRAFT</c> state, and you make it available with <c>SetRepositoryState</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePremiumRepository service method.</param>
+        /// <returns>The response from the CreatePremiumRepository service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidTagParameterException">
+        /// An invalid parameter has been specified. Tag keys can have a maximum character length
+        /// of 128 characters, and tag values can have a maximum length of 256 characters.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryAlreadyExistsException">
+        /// The specified repository already exists in the specified registry. Choose a different
+        /// repository name, or use the existing repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/CreatePremiumRepository">REST API Reference for CreatePremiumRepository Operation</seealso>
+        public virtual CreatePremiumRepositoryResponse CreatePremiumRepository(CreatePremiumRepositoryRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePremiumRepositoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePremiumRepositoryResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePremiumRepositoryResponse>(request, options);
+        }
+#else
+        internal virtual CreatePremiumRepositoryResponse CreatePremiumRepository(CreatePremiumRepositoryRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePremiumRepositoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePremiumRepositoryResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePremiumRepositoryResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a premium repository in a public registry for paid content that's sold through
+        /// Amazon Web Services Marketplace. Your registry must be verified and have an approved
+        /// custom registry alias; otherwise, the request fails with <c>ValidationException</c>.
+        /// The repository starts in the <c>DRAFT</c> state, and you make it available with <c>SetRepositoryState</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePremiumRepository service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreatePremiumRepository service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidTagParameterException">
+        /// An invalid parameter has been specified. Tag keys can have a maximum character length
+        /// of 128 characters, and tag values can have a maximum length of 256 characters.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryAlreadyExistsException">
+        /// The specified repository already exists in the specified registry. Choose a different
+        /// repository name, or use the existing repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/CreatePremiumRepository">REST API Reference for CreatePremiumRepository Operation</seealso>
+        public virtual Task<CreatePremiumRepositoryResponse> CreatePremiumRepositoryAsync(CreatePremiumRepositoryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePremiumRepositoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePremiumRepositoryResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreatePremiumRepositoryResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public
+        /// repositories</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateRepository service method.</param>
         /// <returns>The response from the CreateRepository service method, as returned by ECRPublic.</returns>
@@ -602,21 +840,25 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
         /// The operation didn't succeed because it would have exceeded a service limit for your
-        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon
-        /// ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryAlreadyExistsException">
-        /// The specified repository already exists in the specified registry.
+        /// The specified repository already exists in the specified registry. Choose a different
+        /// repository name, or use the existing repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
-        /// The list of tags on the repository is over the limit. The maximum number of tags that
-        /// can be applied to a repository is 50.
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/CreateRepository">REST API Reference for CreateRepository Operation</seealso>
         public virtual CreateRepositoryResponse CreateRepository(CreateRepositoryRequest request)
@@ -639,8 +881,8 @@ namespace Amazon.ECRPublic
 #endif
 
         /// <summary>
-        /// Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html">Amazon
-        /// ECR repositories</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+        /// Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public
+        /// repositories</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateRepository service method.</param>
         /// <param name="cancellationToken">
@@ -656,21 +898,25 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
         /// The operation didn't succeed because it would have exceeded a service limit for your
-        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon
-        /// ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryAlreadyExistsException">
-        /// The specified repository already exists in the specified registry.
+        /// The specified repository already exists in the specified registry. Choose a different
+        /// repository name, or use the existing repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
-        /// The list of tags on the repository is over the limit. The maximum number of tags that
-        /// can be applied to a repository is 50.
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/CreateRepository">REST API Reference for CreateRepository Operation</seealso>
         public virtual Task<CreateRepositoryResponse> CreateRepositoryAsync(CreateRepositoryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -680,6 +926,206 @@ namespace Amazon.ECRPublic
             options.ResponseUnmarshaller = CreateRepositoryResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateRepositoryResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a premium repository in a public registry. The repository must be empty before
+        /// you can delete it. While the repository is in the <c>DRAFT</c> state, you can remove
+        /// images with <c>BatchDeleteImage</c>; after it leaves the <c>DRAFT</c> state, deprecate
+        /// images with <c>SetImageStatus</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeletePremiumRepository service method.</param>
+        /// <returns>The response from the DeletePremiumRepository service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotEmptyException">
+        /// The specified repository contains images. Remove the images from the repository, then
+        /// try again. For a free repository, you can also delete the repository and its images
+        /// with the <c>force</c> parameter of <c>DeleteRepository</c>. <c>DeletePremiumRepository</c>
+        /// doesn't support <c>force</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeletePremiumRepository">REST API Reference for DeletePremiumRepository Operation</seealso>
+        public virtual DeletePremiumRepositoryResponse DeletePremiumRepository(DeletePremiumRepositoryRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeletePremiumRepositoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeletePremiumRepositoryResponseUnmarshaller.Instance;
+
+            return Invoke<DeletePremiumRepositoryResponse>(request, options);
+        }
+#else
+        internal virtual DeletePremiumRepositoryResponse DeletePremiumRepository(DeletePremiumRepositoryRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeletePremiumRepositoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeletePremiumRepositoryResponseUnmarshaller.Instance;
+
+            return Invoke<DeletePremiumRepositoryResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a premium repository in a public registry. The repository must be empty before
+        /// you can delete it. While the repository is in the <c>DRAFT</c> state, you can remove
+        /// images with <c>BatchDeleteImage</c>; after it leaves the <c>DRAFT</c> state, deprecate
+        /// images with <c>SetImageStatus</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeletePremiumRepository service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeletePremiumRepository service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotEmptyException">
+        /// The specified repository contains images. Remove the images from the repository, then
+        /// try again. For a free repository, you can also delete the repository and its images
+        /// with the <c>force</c> parameter of <c>DeleteRepository</c>. <c>DeletePremiumRepository</c>
+        /// doesn't support <c>force</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeletePremiumRepository">REST API Reference for DeletePremiumRepository Operation</seealso>
+        public virtual Task<DeletePremiumRepositoryResponse> DeletePremiumRepositoryAsync(DeletePremiumRepositoryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeletePremiumRepositoryRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeletePremiumRepositoryResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeletePremiumRepositoryResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes the repository policy that's associated with the specified premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeletePremiumRepositoryPolicy service method.</param>
+        /// <returns>The response from the DeletePremiumRepositoryPolicy service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
+        /// The specified repository and registry combination doesn't have an associated repository
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeletePremiumRepositoryPolicy">REST API Reference for DeletePremiumRepositoryPolicy Operation</seealso>
+        public virtual DeletePremiumRepositoryPolicyResponse DeletePremiumRepositoryPolicy(DeletePremiumRepositoryPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeletePremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeletePremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeletePremiumRepositoryPolicyResponse>(request, options);
+        }
+#else
+        internal virtual DeletePremiumRepositoryPolicyResponse DeletePremiumRepositoryPolicy(DeletePremiumRepositoryPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeletePremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeletePremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeletePremiumRepositoryPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes the repository policy that's associated with the specified premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeletePremiumRepositoryPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeletePremiumRepositoryPolicy service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
+        /// The specified repository and registry combination doesn't have an associated repository
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeletePremiumRepositoryPolicy">REST API Reference for DeletePremiumRepositoryPolicy Operation</seealso>
+        public virtual Task<DeletePremiumRepositoryPolicyResponse> DeletePremiumRepositoryPolicyAsync(DeletePremiumRepositoryPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeletePremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeletePremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeletePremiumRepositoryPolicyResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -694,18 +1140,22 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotEmptyException">
-        /// The specified repository contains images. To delete a repository that contains images,
-        /// you must force the deletion with the <c>force</c> parameter.
+        /// The specified repository contains images. Remove the images from the repository, then
+        /// try again. For a free repository, you can also delete the repository and its images
+        /// with the <c>force</c> parameter of <c>DeleteRepository</c>. <c>DeletePremiumRepository</c>
+        /// doesn't support <c>force</c>.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
         /// The specified repository can't be found. Check the spelling of the specified repository
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeleteRepository">REST API Reference for DeleteRepository Operation</seealso>
         public virtual DeleteRepositoryResponse DeleteRepository(DeleteRepositoryRequest request)
@@ -741,18 +1191,22 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotEmptyException">
-        /// The specified repository contains images. To delete a repository that contains images,
-        /// you must force the deletion with the <c>force</c> parameter.
+        /// The specified repository contains images. Remove the images from the repository, then
+        /// try again. For a free repository, you can also delete the repository and its images
+        /// with the <c>force</c> parameter of <c>DeleteRepository</c>. <c>DeletePremiumRepository</c>
+        /// doesn't support <c>force</c>.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
         /// The specified repository can't be found. Check the spelling of the specified repository
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeleteRepository">REST API Reference for DeleteRepository Operation</seealso>
         public virtual Task<DeleteRepositoryResponse> DeleteRepositoryAsync(DeleteRepositoryRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -779,13 +1233,16 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
         /// The specified repository and registry combination doesn't have an associated repository
-        /// policy.
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeleteRepositoryPolicy">REST API Reference for DeleteRepositoryPolicy Operation</seealso>
         public virtual DeleteRepositoryPolicyResponse DeleteRepositoryPolicy(DeleteRepositoryPolicyRequest request)
@@ -824,13 +1281,16 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
         /// The specified repository and registry combination doesn't have an associated repository
-        /// policy.
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DeleteRepositoryPolicy">REST API Reference for DeleteRepositoryPolicy Operation</seealso>
         public virtual Task<DeleteRepositoryPolicyResponse> DeleteRepositoryPolicyAsync(DeleteRepositoryPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -840,6 +1300,384 @@ namespace Amazon.ECRPublic
             options.ResponseUnmarshaller = DeleteRepositoryPolicyResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteRepositoryPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the image tag details for a premium repository that you're entitled to through
+        /// an Amazon Web Services Marketplace purchase.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeEntitledImageTags service method.</param>
+        /// <returns>The response from the DescribeEntitledImageTags service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.EntitlementNotFoundException">
+        /// You don't have an active Amazon Web Services Marketplace entitlement for the specified
+        /// premium repository, the repository doesn't exist, or the repository isn't available
+        /// yet. Check the registry alias and repository name, and use <c>DescribeEntitledRepositories</c>
+        /// to list the premium repositories that you're entitled to.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledImageTags">REST API Reference for DescribeEntitledImageTags Operation</seealso>
+        public virtual DescribeEntitledImageTagsResponse DescribeEntitledImageTags(DescribeEntitledImageTagsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledImageTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledImageTagsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeEntitledImageTagsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeEntitledImageTagsResponse DescribeEntitledImageTags(DescribeEntitledImageTagsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledImageTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledImageTagsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeEntitledImageTagsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the image tag details for a premium repository that you're entitled to through
+        /// an Amazon Web Services Marketplace purchase.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeEntitledImageTags service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeEntitledImageTags service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.EntitlementNotFoundException">
+        /// You don't have an active Amazon Web Services Marketplace entitlement for the specified
+        /// premium repository, the repository doesn't exist, or the repository isn't available
+        /// yet. Check the registry alias and repository name, and use <c>DescribeEntitledRepositories</c>
+        /// to list the premium repositories that you're entitled to.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledImageTags">REST API Reference for DescribeEntitledImageTags Operation</seealso>
+        public virtual Task<DescribeEntitledImageTagsResponse> DescribeEntitledImageTagsAsync(DescribeEntitledImageTagsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledImageTagsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledImageTagsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeEntitledImageTagsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns metadata about the images in a premium repository that you're entitled to
+        /// through an Amazon Web Services Marketplace purchase.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeEntitledImages service method.</param>
+        /// <returns>The response from the DescribeEntitledImages service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.EntitlementNotFoundException">
+        /// You don't have an active Amazon Web Services Marketplace entitlement for the specified
+        /// premium repository, the repository doesn't exist, or the repository isn't available
+        /// yet. Check the registry alias and repository name, and use <c>DescribeEntitledRepositories</c>
+        /// to list the premium repositories that you're entitled to.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledImages">REST API Reference for DescribeEntitledImages Operation</seealso>
+        public virtual DescribeEntitledImagesResponse DescribeEntitledImages(DescribeEntitledImagesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledImagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledImagesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeEntitledImagesResponse>(request, options);
+        }
+#else
+        internal virtual DescribeEntitledImagesResponse DescribeEntitledImages(DescribeEntitledImagesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledImagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledImagesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeEntitledImagesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns metadata about the images in a premium repository that you're entitled to
+        /// through an Amazon Web Services Marketplace purchase.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeEntitledImages service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeEntitledImages service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.EntitlementNotFoundException">
+        /// You don't have an active Amazon Web Services Marketplace entitlement for the specified
+        /// premium repository, the repository doesn't exist, or the repository isn't available
+        /// yet. Check the registry alias and repository name, and use <c>DescribeEntitledRepositories</c>
+        /// to list the premium repositories that you're entitled to.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledImages">REST API Reference for DescribeEntitledImages Operation</seealso>
+        public virtual Task<DescribeEntitledImagesResponse> DescribeEntitledImagesAsync(DescribeEntitledImagesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledImagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledImagesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeEntitledImagesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the premium repositories that you're entitled to through your active Amazon
+        /// Web Services Marketplace purchases. Amazon ECR looks up your purchases by calling
+        /// the Amazon Web Services Marketplace <c>SearchAgreements</c> operation on your behalf,
+        /// so you need permission for the <c>aws-marketplace:SearchAgreements</c> action in addition
+        /// to <c>ecr-public:DescribeEntitledRepositories</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeEntitledRepositories service method.</param>
+        /// <returns>The response from the DescribeEntitledRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledRepositories">REST API Reference for DescribeEntitledRepositories Operation</seealso>
+        public virtual DescribeEntitledRepositoriesResponse DescribeEntitledRepositories(DescribeEntitledRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeEntitledRepositoriesResponse>(request, options);
+        }
+#else
+        internal virtual DescribeEntitledRepositoriesResponse DescribeEntitledRepositories(DescribeEntitledRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeEntitledRepositoriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the premium repositories that you're entitled to through your active Amazon
+        /// Web Services Marketplace purchases. Amazon ECR looks up your purchases by calling
+        /// the Amazon Web Services Marketplace <c>SearchAgreements</c> operation on your behalf,
+        /// so you need permission for the <c>aws-marketplace:SearchAgreements</c> action in addition
+        /// to <c>ecr-public:DescribeEntitledRepositories</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeEntitledRepositories service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeEntitledRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeEntitledRepositories">REST API Reference for DescribeEntitledRepositories Operation</seealso>
+        public virtual Task<DescribeEntitledRepositoriesResponse> DescribeEntitledRepositoriesAsync(DescribeEntitledRepositoriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeEntitledRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeEntitledRepositoriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeEntitledRepositoriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the scan status and vulnerability findings for an image in a premium repository.
+        /// Images in premium repositories are scanned automatically when they're pushed, and
+        /// are rescanned as new vulnerabilities are published. Image scanning isn't currently
+        /// supported for free repositories.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeImageScanFindings service method.</param>
+        /// <returns>The response from the DescribeImageScanFindings service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ScanNotFoundException">
+        /// The specified image scan can't be found. Make sure that the image has been scanned.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImageScanFindings">REST API Reference for DescribeImageScanFindings Operation</seealso>
+        public virtual DescribeImageScanFindingsResponse DescribeImageScanFindings(DescribeImageScanFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeImageScanFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeImageScanFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeImageScanFindingsResponse>(request, options);
+        }
+#else
+        internal virtual DescribeImageScanFindingsResponse DescribeImageScanFindings(DescribeImageScanFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeImageScanFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeImageScanFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<DescribeImageScanFindingsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the scan status and vulnerability findings for an image in a premium repository.
+        /// Images in premium repositories are scanned automatically when they're pushed, and
+        /// are rescanned as new vulnerabilities are published. Image scanning isn't currently
+        /// supported for free repositories.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribeImageScanFindings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribeImageScanFindings service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ScanNotFoundException">
+        /// The specified image scan can't be found. Make sure that the image has been scanned.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImageScanFindings">REST API Reference for DescribeImageScanFindings Operation</seealso>
+        public virtual Task<DescribeImageScanFindingsResponse> DescribeImageScanFindingsAsync(DescribeImageScanFindingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribeImageScanFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribeImageScanFindingsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribeImageScanFindingsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -856,10 +1694,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImageTags">REST API Reference for DescribeImageTags Operation</seealso>
         public virtual DescribeImageTagsResponse DescribeImageTags(DescribeImageTagsRequest request)
@@ -897,10 +1737,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImageTags">REST API Reference for DescribeImageTags Operation</seealso>
         public virtual Task<DescribeImageTagsResponse> DescribeImageTagsAsync(DescribeImageTagsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -921,14 +1763,17 @@ namespace Amazon.ECRPublic
         /// Beginning with Docker version 1.9, the Docker client compresses image layers before
         /// pushing them to a V2 Docker registry. The output of the <c>docker images</c> command
         /// shows the uncompressed image size. Therefore, it might return a larger image size
-        /// than the image sizes that are returned by <a>DescribeImages</a>.
+        /// than the image sizes that are returned by <c>DescribeImages</c>.
         /// </para>
         ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeImages service method.</param>
         /// <returns>The response from the DescribeImages service method, as returned by ECRPublic.</returns>
         /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
-        /// The image requested doesn't exist in the specified repository.
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
         /// The specified parameter is invalid. Review the available parameters for the API request.
@@ -938,10 +1783,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImages">REST API Reference for DescribeImages Operation</seealso>
         public virtual DescribeImagesResponse DescribeImages(DescribeImagesRequest request)
@@ -971,7 +1818,7 @@ namespace Amazon.ECRPublic
         /// Beginning with Docker version 1.9, the Docker client compresses image layers before
         /// pushing them to a V2 Docker registry. The output of the <c>docker images</c> command
         /// shows the uncompressed image size. Therefore, it might return a larger image size
-        /// than the image sizes that are returned by <a>DescribeImages</a>.
+        /// than the image sizes that are returned by <c>DescribeImages</c>.
         /// </para>
         ///  </note>
         /// </summary>
@@ -981,7 +1828,10 @@ namespace Amazon.ECRPublic
         /// </param>
         /// <returns>The response from the DescribeImages service method, as returned by ECRPublic.</returns>
         /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
-        /// The image requested doesn't exist in the specified repository.
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
         /// The specified parameter is invalid. Review the available parameters for the API request.
@@ -991,10 +1841,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeImages">REST API Reference for DescribeImages Operation</seealso>
         public virtual Task<DescribeImagesResponse> DescribeImagesAsync(DescribeImagesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1008,6 +1860,96 @@ namespace Amazon.ECRPublic
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Describes the premium repositories in a public registry, including their Amazon Web
+        /// Services Marketplace products, associated repositories, and state. Repositories in
+        /// the <c>DRAFT</c>, <c>AVAILABLE</c>, and <c>HIDDEN</c> states are returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribePremiumRepositories service method.</param>
+        /// <returns>The response from the DescribePremiumRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribePremiumRepositories">REST API Reference for DescribePremiumRepositories Operation</seealso>
+        public virtual DescribePremiumRepositoriesResponse DescribePremiumRepositories(DescribePremiumRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribePremiumRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribePremiumRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribePremiumRepositoriesResponse>(request, options);
+        }
+#else
+        internal virtual DescribePremiumRepositoriesResponse DescribePremiumRepositories(DescribePremiumRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribePremiumRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribePremiumRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<DescribePremiumRepositoriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Describes the premium repositories in a public registry, including their Amazon Web
+        /// Services Marketplace products, associated repositories, and state. Repositories in
+        /// the <c>DRAFT</c>, <c>AVAILABLE</c>, and <c>HIDDEN</c> states are returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DescribePremiumRepositories service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DescribePremiumRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribePremiumRepositories">REST API Reference for DescribePremiumRepositories Operation</seealso>
+        public virtual Task<DescribePremiumRepositoriesResponse> DescribePremiumRepositoriesAsync(DescribePremiumRepositoriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DescribePremiumRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DescribePremiumRepositoriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DescribePremiumRepositoriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns details for a public registry.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeRegistries service method.</param>
@@ -1016,10 +1958,12 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeRegistries">REST API Reference for DescribeRegistries Operation</seealso>
         public virtual DescribeRegistriesResponse DescribeRegistries(DescribeRegistriesRequest request)
@@ -1053,10 +1997,12 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeRegistries">REST API Reference for DescribeRegistries Operation</seealso>
         public virtual Task<DescribeRegistriesResponse> DescribeRegistriesAsync(DescribeRegistriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1082,10 +2028,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeRepositories">REST API Reference for DescribeRepositories Operation</seealso>
         public virtual DescribeRepositoriesResponse DescribeRepositories(DescribeRepositoriesRequest request)
@@ -1123,10 +2071,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DescribeRepositories">REST API Reference for DescribeRepositories Operation</seealso>
         public virtual Task<DescribeRepositoriesResponse> DescribeRepositoriesAsync(DescribeRepositoriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1136,6 +2086,104 @@ namespace Amazon.ECRPublic
             options.ResponseUnmarshaller = DescribeRepositoriesResponseUnmarshaller.Instance;
 
             return InvokeAsync<DescribeRepositoriesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Removes the association between two repositories in a public registry. One repository
+        /// must be <c>FREE</c> and the other must be <c>PREMIUM</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateRepositories service method.</param>
+        /// <returns>The response from the DisassociateRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.AssociationNotFoundException">
+        /// The specified repositories aren't associated. Check the repository names and types,
+        /// and use <c>DescribePremiumRepositories</c> or <c>DescribeRepositories</c> to check
+        /// the current association.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DisassociateRepositories">REST API Reference for DisassociateRepositories Operation</seealso>
+        public virtual DisassociateRepositoriesResponse DisassociateRepositories(DisassociateRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateRepositoriesResponse>(request, options);
+        }
+#else
+        internal virtual DisassociateRepositoriesResponse DisassociateRepositories(DisassociateRepositoriesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateRepositoriesResponseUnmarshaller.Instance;
+
+            return Invoke<DisassociateRepositoriesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Removes the association between two repositories in a public registry. One repository
+        /// must be <c>FREE</c> and the other must be <c>PREMIUM</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateRepositories service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateRepositories service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.AssociationNotFoundException">
+        /// The specified repositories aren't associated. Check the repository names and types,
+        /// and use <c>DescribePremiumRepositories</c> or <c>DescribeRepositories</c> to check
+        /// the current association.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/DisassociateRepositories">REST API Reference for DisassociateRepositories Operation</seealso>
+        public virtual Task<DisassociateRepositoriesResponse> DisassociateRepositoriesAsync(DisassociateRepositoriesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisassociateRepositoriesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisassociateRepositoriesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisassociateRepositoriesResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1151,10 +2199,12 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetAuthorizationToken">REST API Reference for GetAuthorizationToken Operation</seealso>
         public virtual GetAuthorizationTokenResponse GetAuthorizationToken(GetAuthorizationTokenRequest request)
@@ -1191,10 +2241,12 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetAuthorizationToken">REST API Reference for GetAuthorizationToken Operation</seealso>
         public virtual Task<GetAuthorizationTokenResponse> GetAuthorizationTokenAsync(GetAuthorizationTokenRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1208,15 +2260,297 @@ namespace Amazon.ECRPublic
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns a URL that you can use to download a publisher report as a compressed CSV
+        /// file. You can download only reports for your own account. Use <c>ListPublisherReports</c>
+        /// to get the report IDs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDownloadUrlForPublisherReport service method.</param>
+        /// <returns>The response from the GetDownloadUrlForPublisherReport service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.PublisherReportNotFoundException">
+        /// The specified publisher report can't be found. Check the report ID, and use <c>ListPublisherReports</c>
+        /// to list the available reports.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetDownloadUrlForPublisherReport">REST API Reference for GetDownloadUrlForPublisherReport Operation</seealso>
+        public virtual GetDownloadUrlForPublisherReportResponse GetDownloadUrlForPublisherReport(GetDownloadUrlForPublisherReportRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetDownloadUrlForPublisherReportRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetDownloadUrlForPublisherReportResponseUnmarshaller.Instance;
+
+            return Invoke<GetDownloadUrlForPublisherReportResponse>(request, options);
+        }
+#else
+        internal virtual GetDownloadUrlForPublisherReportResponse GetDownloadUrlForPublisherReport(GetDownloadUrlForPublisherReportRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetDownloadUrlForPublisherReportRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetDownloadUrlForPublisherReportResponseUnmarshaller.Instance;
+
+            return Invoke<GetDownloadUrlForPublisherReportResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns a URL that you can use to download a publisher report as a compressed CSV
+        /// file. You can download only reports for your own account. Use <c>ListPublisherReports</c>
+        /// to get the report IDs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDownloadUrlForPublisherReport service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetDownloadUrlForPublisherReport service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.PublisherReportNotFoundException">
+        /// The specified publisher report can't be found. Check the report ID, and use <c>ListPublisherReports</c>
+        /// to list the available reports.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetDownloadUrlForPublisherReport">REST API Reference for GetDownloadUrlForPublisherReport Operation</seealso>
+        public virtual Task<GetDownloadUrlForPublisherReportResponse> GetDownloadUrlForPublisherReportAsync(GetDownloadUrlForPublisherReportRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetDownloadUrlForPublisherReportRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetDownloadUrlForPublisherReportResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetDownloadUrlForPublisherReportResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the catalog data that's associated with a premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPremiumRepositoryCatalogData service method.</param>
+        /// <returns>The response from the GetPremiumRepositoryCatalogData service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryCatalogDataNotFoundException">
+        /// The repository catalog data doesn't exist. Use <c>PutRepositoryCatalogData</c> or
+        /// <c>PutPremiumRepositoryCatalogData</c> to set the catalog data for the repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetPremiumRepositoryCatalogData">REST API Reference for GetPremiumRepositoryCatalogData Operation</seealso>
+        public virtual GetPremiumRepositoryCatalogDataResponse GetPremiumRepositoryCatalogData(GetPremiumRepositoryCatalogDataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPremiumRepositoryCatalogDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPremiumRepositoryCatalogDataResponseUnmarshaller.Instance;
+
+            return Invoke<GetPremiumRepositoryCatalogDataResponse>(request, options);
+        }
+#else
+        internal virtual GetPremiumRepositoryCatalogDataResponse GetPremiumRepositoryCatalogData(GetPremiumRepositoryCatalogDataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPremiumRepositoryCatalogDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPremiumRepositoryCatalogDataResponseUnmarshaller.Instance;
+
+            return Invoke<GetPremiumRepositoryCatalogDataResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the catalog data that's associated with a premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPremiumRepositoryCatalogData service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPremiumRepositoryCatalogData service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryCatalogDataNotFoundException">
+        /// The repository catalog data doesn't exist. Use <c>PutRepositoryCatalogData</c> or
+        /// <c>PutPremiumRepositoryCatalogData</c> to set the catalog data for the repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetPremiumRepositoryCatalogData">REST API Reference for GetPremiumRepositoryCatalogData Operation</seealso>
+        public virtual Task<GetPremiumRepositoryCatalogDataResponse> GetPremiumRepositoryCatalogDataAsync(GetPremiumRepositoryCatalogDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPremiumRepositoryCatalogDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPremiumRepositoryCatalogDataResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetPremiumRepositoryCatalogDataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the repository policy for the specified premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPremiumRepositoryPolicy service method.</param>
+        /// <returns>The response from the GetPremiumRepositoryPolicy service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
+        /// The specified repository and registry combination doesn't have an associated repository
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetPremiumRepositoryPolicy">REST API Reference for GetPremiumRepositoryPolicy Operation</seealso>
+        public virtual GetPremiumRepositoryPolicyResponse GetPremiumRepositoryPolicy(GetPremiumRepositoryPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetPremiumRepositoryPolicyResponse>(request, options);
+        }
+#else
+        internal virtual GetPremiumRepositoryPolicyResponse GetPremiumRepositoryPolicy(GetPremiumRepositoryPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetPremiumRepositoryPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the repository policy for the specified premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPremiumRepositoryPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPremiumRepositoryPolicy service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
+        /// The specified repository and registry combination doesn't have an associated repository
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetPremiumRepositoryPolicy">REST API Reference for GetPremiumRepositoryPolicy Operation</seealso>
+        public virtual Task<GetPremiumRepositoryPolicyResponse> GetPremiumRepositoryPolicyAsync(GetPremiumRepositoryPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetPremiumRepositoryPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves catalog metadata for a public registry.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetRegistryCatalogData service method.</param>
         /// <returns>The response from the GetRegistryCatalogData service method, as returned by ECRPublic.</returns>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetRegistryCatalogData">REST API Reference for GetRegistryCatalogData Operation</seealso>
         public virtual GetRegistryCatalogDataResponse GetRegistryCatalogData(GetRegistryCatalogDataRequest request)
@@ -1247,10 +2581,12 @@ namespace Amazon.ECRPublic
         /// </param>
         /// <returns>The response from the GetRegistryCatalogData service method, as returned by ECRPublic.</returns>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetRegistryCatalogData">REST API Reference for GetRegistryCatalogData Operation</seealso>
         public virtual Task<GetRegistryCatalogDataResponse> GetRegistryCatalogDataAsync(GetRegistryCatalogDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1273,17 +2609,20 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryCatalogDataNotFoundException">
-        /// The repository catalog data doesn't exist.
+        /// The repository catalog data doesn't exist. Use <c>PutRepositoryCatalogData</c> or
+        /// <c>PutPremiumRepositoryCatalogData</c> to set the catalog data for the repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
         /// The specified repository can't be found. Check the spelling of the specified repository
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetRepositoryCatalogData">REST API Reference for GetRepositoryCatalogData Operation</seealso>
         public virtual GetRepositoryCatalogDataResponse GetRepositoryCatalogData(GetRepositoryCatalogDataRequest request)
@@ -1318,17 +2657,20 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryCatalogDataNotFoundException">
-        /// The repository catalog data doesn't exist.
+        /// The repository catalog data doesn't exist. Use <c>PutRepositoryCatalogData</c> or
+        /// <c>PutPremiumRepositoryCatalogData</c> to set the catalog data for the repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
         /// The specified repository can't be found. Check the spelling of the specified repository
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetRepositoryCatalogData">REST API Reference for GetRepositoryCatalogData Operation</seealso>
         public virtual Task<GetRepositoryCatalogDataResponse> GetRepositoryCatalogDataAsync(GetRepositoryCatalogDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1355,13 +2697,16 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
         /// The specified repository and registry combination doesn't have an associated repository
-        /// policy.
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetRepositoryPolicy">REST API Reference for GetRepositoryPolicy Operation</seealso>
         public virtual GetRepositoryPolicyResponse GetRepositoryPolicy(GetRepositoryPolicyRequest request)
@@ -1400,13 +2745,16 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RepositoryPolicyNotFoundException">
         /// The specified repository and registry combination doesn't have an associated repository
-        /// policy.
+        /// policy. Use <c>SetRepositoryPolicy</c> or <c>SetPremiumRepositoryPolicy</c> to set
+        /// a policy on the repository.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/GetRepositoryPolicy">REST API Reference for GetRepositoryPolicy Operation</seealso>
         public virtual Task<GetRepositoryPolicyResponse> GetRepositoryPolicyAsync(GetRepositoryPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1449,10 +2797,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/InitiateLayerUpload">REST API Reference for InitiateLayerUpload Operation</seealso>
         public virtual InitiateLayerUploadResponse InitiateLayerUpload(InitiateLayerUploadRequest request)
@@ -1507,10 +2857,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/InitiateLayerUpload">REST API Reference for InitiateLayerUpload Operation</seealso>
         public virtual Task<InitiateLayerUploadResponse> InitiateLayerUploadAsync(InitiateLayerUploadRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1520,6 +2872,88 @@ namespace Amazon.ECRPublic
             options.ResponseUnmarshaller = InitiateLayerUploadResponseUnmarshaller.Instance;
 
             return InvokeAsync<InitiateLayerUploadResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the publisher reports for your public registry that were created in the last
+        /// 365 days. Each report is a compressed CSV file. Reports include images in your premium
+        /// repositories and in free repositories that are associated with a premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPublisherReports service method.</param>
+        /// <returns>The response from the ListPublisherReports service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ListPublisherReports">REST API Reference for ListPublisherReports Operation</seealso>
+        public virtual ListPublisherReportsResponse ListPublisherReports(ListPublisherReportsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPublisherReportsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPublisherReportsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPublisherReportsResponse>(request, options);
+        }
+#else
+        internal virtual ListPublisherReportsResponse ListPublisherReports(ListPublisherReportsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPublisherReportsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPublisherReportsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPublisherReportsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the publisher reports for your public registry that were created in the last
+        /// 365 days. Each report is a compressed CSV file. Reports include images in your premium
+        /// repositories and in free repositories that are associated with a premium repository.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPublisherReports service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPublisherReports service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ListPublisherReports">REST API Reference for ListPublisherReports Operation</seealso>
+        public virtual Task<ListPublisherReportsResponse> ListPublisherReportsAsync(ListPublisherReportsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPublisherReportsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPublisherReportsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPublisherReportsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1536,10 +2970,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         public virtual ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request)
@@ -1577,10 +3013,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         public virtual Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1612,6 +3050,9 @@ namespace Amazon.ECRPublic
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutImage service method.</param>
         /// <returns>The response from the PutImage service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.ConflictException">
+        /// Another operation is in progress on the same resource. Wait and then retry the request.
+        /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ImageAlreadyExistsException">
         /// The specified image has already been pushed, and there were no changes to the manifest
         /// or image tag after the last push.
@@ -1632,8 +3073,9 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
         /// The operation didn't succeed because it would have exceeded a service limit for your
-        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon
-        /// ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ReferencedImagesNotFoundException">
         /// The manifest list is referencing an image that doesn't exist.
@@ -1646,10 +3088,15 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutImage">REST API Reference for PutImage Operation</seealso>
         public virtual PutImageResponse PutImage(PutImageRequest request)
@@ -1693,6 +3140,9 @@ namespace Amazon.ECRPublic
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the PutImage service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.ConflictException">
+        /// Another operation is in progress on the same resource. Wait and then retry the request.
+        /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ImageAlreadyExistsException">
         /// The specified image has already been pushed, and there were no changes to the manifest
         /// or image tag after the last push.
@@ -1713,8 +3163,9 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
         /// The operation didn't succeed because it would have exceeded a service limit for your
-        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon
-        /// ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ReferencedImagesNotFoundException">
         /// The manifest list is referencing an image that doesn't exist.
@@ -1727,10 +3178,15 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutImage">REST API Reference for PutImage Operation</seealso>
         public virtual Task<PutImageResponse> PutImageAsync(PutImageRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1744,6 +3200,202 @@ namespace Amazon.ECRPublic
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Updates the catalog data for a premium repository. Fields that you include replace
+        /// the stored values, and fields that you leave out aren't changed. A premium repository
+        /// is listed in the Amazon ECR Public Gallery when it's <c>AVAILABLE</c> and at least
+        /// one of its Amazon Web Services Marketplace products is public.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutPremiumRepositoryCatalogData service method.</param>
+        /// <returns>The response from the PutPremiumRepositoryCatalogData service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutPremiumRepositoryCatalogData">REST API Reference for PutPremiumRepositoryCatalogData Operation</seealso>
+        public virtual PutPremiumRepositoryCatalogDataResponse PutPremiumRepositoryCatalogData(PutPremiumRepositoryCatalogDataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutPremiumRepositoryCatalogDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutPremiumRepositoryCatalogDataResponseUnmarshaller.Instance;
+
+            return Invoke<PutPremiumRepositoryCatalogDataResponse>(request, options);
+        }
+#else
+        internal virtual PutPremiumRepositoryCatalogDataResponse PutPremiumRepositoryCatalogData(PutPremiumRepositoryCatalogDataRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutPremiumRepositoryCatalogDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutPremiumRepositoryCatalogDataResponseUnmarshaller.Instance;
+
+            return Invoke<PutPremiumRepositoryCatalogDataResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the catalog data for a premium repository. Fields that you include replace
+        /// the stored values, and fields that you leave out aren't changed. A premium repository
+        /// is listed in the Amazon ECR Public Gallery when it's <c>AVAILABLE</c> and at least
+        /// one of its Amazon Web Services Marketplace products is public.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutPremiumRepositoryCatalogData service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutPremiumRepositoryCatalogData service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutPremiumRepositoryCatalogData">REST API Reference for PutPremiumRepositoryCatalogData Operation</seealso>
+        public virtual Task<PutPremiumRepositoryCatalogDataResponse> PutPremiumRepositoryCatalogDataAsync(PutPremiumRepositoryCatalogDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutPremiumRepositoryCatalogDataRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutPremiumRepositoryCatalogDataResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutPremiumRepositoryCatalogDataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Replaces the list of Amazon Web Services Marketplace products for a premium repository.
+        /// You must specify the full list of products, from one to five. To add a product, include
+        /// it with the existing products.
+        /// 
+        ///  
+        /// <para>
+        /// You can remove a product only while the repository is in the <c>DRAFT</c> state. After
+        /// the repository leaves the <c>DRAFT</c> state, you can only add products. A request
+        /// that leaves out an existing product fails with <c>InvalidParameterException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutPremiumRepositoryProducts service method.</param>
+        /// <returns>The response from the PutPremiumRepositoryProducts service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutPremiumRepositoryProducts">REST API Reference for PutPremiumRepositoryProducts Operation</seealso>
+        public virtual PutPremiumRepositoryProductsResponse PutPremiumRepositoryProducts(PutPremiumRepositoryProductsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutPremiumRepositoryProductsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutPremiumRepositoryProductsResponseUnmarshaller.Instance;
+
+            return Invoke<PutPremiumRepositoryProductsResponse>(request, options);
+        }
+#else
+        internal virtual PutPremiumRepositoryProductsResponse PutPremiumRepositoryProducts(PutPremiumRepositoryProductsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutPremiumRepositoryProductsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutPremiumRepositoryProductsResponseUnmarshaller.Instance;
+
+            return Invoke<PutPremiumRepositoryProductsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Replaces the list of Amazon Web Services Marketplace products for a premium repository.
+        /// You must specify the full list of products, from one to five. To add a product, include
+        /// it with the existing products.
+        /// 
+        ///  
+        /// <para>
+        /// You can remove a product only while the repository is in the <c>DRAFT</c> state. After
+        /// the repository leaves the <c>DRAFT</c> state, you can only add products. A request
+        /// that leaves out an existing product fails with <c>InvalidParameterException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutPremiumRepositoryProducts service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutPremiumRepositoryProducts service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutPremiumRepositoryProducts">REST API Reference for PutPremiumRepositoryProducts Operation</seealso>
+        public virtual Task<PutPremiumRepositoryProductsResponse> PutPremiumRepositoryProductsAsync(PutPremiumRepositoryProductsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutPremiumRepositoryProductsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutPremiumRepositoryProductsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutPremiumRepositoryProductsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Create or update the catalog data for a public registry.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutRegistryCatalogData service method.</param>
@@ -1752,10 +3404,12 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutRegistryCatalogData">REST API Reference for PutRegistryCatalogData Operation</seealso>
         public virtual PutRegistryCatalogDataResponse PutRegistryCatalogData(PutRegistryCatalogDataRequest request)
@@ -1789,10 +3443,12 @@ namespace Amazon.ECRPublic
         /// The specified parameter is invalid. Review the available parameters for the API request.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutRegistryCatalogData">REST API Reference for PutRegistryCatalogData Operation</seealso>
         public virtual Task<PutRegistryCatalogDataResponse> PutRegistryCatalogDataAsync(PutRegistryCatalogDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1818,10 +3474,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutRepositoryCatalogData">REST API Reference for PutRepositoryCatalogData Operation</seealso>
         public virtual PutRepositoryCatalogDataResponse PutRepositoryCatalogData(PutRepositoryCatalogDataRequest request)
@@ -1859,10 +3517,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/PutRepositoryCatalogData">REST API Reference for PutRepositoryCatalogData Operation</seealso>
         public virtual Task<PutRepositoryCatalogDataResponse> PutRepositoryCatalogDataAsync(PutRepositoryCatalogDataRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1876,9 +3536,204 @@ namespace Amazon.ECRPublic
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Sets the status of an image in a premium repository to <c>ACTIVE</c> or <c>DEPRECATED</c>.
+        /// When you deprecate an image, Amazon ECR deletes it after the deprecation period ends.
+        /// You can't use this operation while the repository is in the <c>DRAFT</c> state.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SetImageStatus service method.</param>
+        /// <returns>The response from the SetImageStatus service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.ConflictException">
+        /// Another operation is in progress on the same resource. Wait and then retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetImageStatus">REST API Reference for SetImageStatus Operation</seealso>
+        public virtual SetImageStatusResponse SetImageStatus(SetImageStatusRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetImageStatusRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetImageStatusResponseUnmarshaller.Instance;
+
+            return Invoke<SetImageStatusResponse>(request, options);
+        }
+#else
+        internal virtual SetImageStatusResponse SetImageStatus(SetImageStatusRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetImageStatusRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetImageStatusResponseUnmarshaller.Instance;
+
+            return Invoke<SetImageStatusResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Sets the status of an image in a premium repository to <c>ACTIVE</c> or <c>DEPRECATED</c>.
+        /// When you deprecate an image, Amazon ECR deletes it after the deprecation period ends.
+        /// You can't use this operation while the repository is in the <c>DRAFT</c> state.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SetImageStatus service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SetImageStatus service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.ConflictException">
+        /// Another operation is in progress on the same resource. Wait and then retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ImageNotFoundException">
+        /// The image requested doesn't exist in the specified repository. Check the image tag
+        /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+        /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+        /// or <c>DescribeEntitledImageTags</c>.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ValidationException">
+        /// There was an error validating the request. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetImageStatus">REST API Reference for SetImageStatus Operation</seealso>
+        public virtual Task<SetImageStatusResponse> SetImageStatusAsync(SetImageStatusRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetImageStatusRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetImageStatusResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SetImageStatusResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Applies a repository policy to the specified premium repository to control access
+        /// permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+        /// ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User
+        /// Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SetPremiumRepositoryPolicy service method.</param>
+        /// <returns>The response from the SetPremiumRepositoryPolicy service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetPremiumRepositoryPolicy">REST API Reference for SetPremiumRepositoryPolicy Operation</seealso>
+        public virtual SetPremiumRepositoryPolicyResponse SetPremiumRepositoryPolicy(SetPremiumRepositoryPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetPremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetPremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<SetPremiumRepositoryPolicyResponse>(request, options);
+        }
+#else
+        internal virtual SetPremiumRepositoryPolicyResponse SetPremiumRepositoryPolicy(SetPremiumRepositoryPolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetPremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetPremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return Invoke<SetPremiumRepositoryPolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Applies a repository policy to the specified premium repository to control access
+        /// permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+        /// ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User
+        /// Guide</i>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SetPremiumRepositoryPolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SetPremiumRepositoryPolicy service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetPremiumRepositoryPolicy">REST API Reference for SetPremiumRepositoryPolicy Operation</seealso>
+        public virtual Task<SetPremiumRepositoryPolicyResponse> SetPremiumRepositoryPolicyAsync(SetPremiumRepositoryPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetPremiumRepositoryPolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetPremiumRepositoryPolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SetPremiumRepositoryPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Applies a repository policy to the specified public repository to control access permissions.
-        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html">Amazon
-        /// ECR Repository Policies</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+        /// ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User
+        /// Guide</i>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SetRepositoryPolicy service method.</param>
         /// <returns>The response from the SetRepositoryPolicy service method, as returned by ECRPublic.</returns>
@@ -1890,10 +3745,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetRepositoryPolicy">REST API Reference for SetRepositoryPolicy Operation</seealso>
         public virtual SetRepositoryPolicyResponse SetRepositoryPolicy(SetRepositoryPolicyRequest request)
@@ -1917,8 +3774,9 @@ namespace Amazon.ECRPublic
 
         /// <summary>
         /// Applies a repository policy to the specified public repository to control access permissions.
-        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html">Amazon
-        /// ECR Repository Policies</a> in the <i>Amazon Elastic Container Registry User Guide</i>.
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon
+        /// ECR repository policies</a> in the <i>Amazon Elastic Container Registry Public User
+        /// Guide</i>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SetRepositoryPolicy service method.</param>
         /// <param name="cancellationToken">
@@ -1933,10 +3791,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetRepositoryPolicy">REST API Reference for SetRepositoryPolicy Operation</seealso>
         public virtual Task<SetRepositoryPolicyResponse> SetRepositoryPolicyAsync(SetRepositoryPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -1946,6 +3806,98 @@ namespace Amazon.ECRPublic
             options.ResponseUnmarshaller = SetRepositoryPolicyResponseUnmarshaller.Instance;
 
             return InvokeAsync<SetRepositoryPolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets the state of a premium repository. Use the state to control whether the repository
+        /// is shown in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon
+        /// ECR Public Gallery when it's <c>AVAILABLE</c> and at least one of its Amazon Web Services
+        /// Marketplace products is public.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SetRepositoryState service method.</param>
+        /// <returns>The response from the SetRepositoryState service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetRepositoryState">REST API Reference for SetRepositoryState Operation</seealso>
+        public virtual SetRepositoryStateResponse SetRepositoryState(SetRepositoryStateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetRepositoryStateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetRepositoryStateResponseUnmarshaller.Instance;
+
+            return Invoke<SetRepositoryStateResponse>(request, options);
+        }
+#else
+        internal virtual SetRepositoryStateResponse SetRepositoryState(SetRepositoryStateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetRepositoryStateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetRepositoryStateResponseUnmarshaller.Instance;
+
+            return Invoke<SetRepositoryStateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Sets the state of a premium repository. Use the state to control whether the repository
+        /// is shown in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon
+        /// ECR Public Gallery when it's <c>AVAILABLE</c> and at least one of its Amazon Web Services
+        /// Marketplace products is public.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the SetRepositoryState service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the SetRepositoryState service method, as returned by ECRPublic.</returns>
+        /// <exception cref="Amazon.ECRPublic.Model.InvalidParameterException">
+        /// The specified parameter is invalid. Review the available parameters for the API request.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
+        /// The operation didn't succeed because it would have exceeded a service limit for your
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.RepositoryNotFoundException">
+        /// The specified repository can't be found. Check the spelling of the specified repository
+        /// and ensure that you're performing operations on the correct registry.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.ServerException">
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
+        /// </exception>
+        /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/SetRepositoryState">REST API Reference for SetRepositoryState Operation</seealso>
+        public virtual Task<SetRepositoryStateResponse> SetRepositoryStateAsync(SetRepositoryStateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = SetRepositoryStateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = SetRepositoryStateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<SetRepositoryStateResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1969,14 +3921,16 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
-        /// The list of tags on the repository is over the limit. The maximum number of tags that
-        /// can be applied to a repository is 50.
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/TagResource">REST API Reference for TagResource Operation</seealso>
         public virtual TagResourceResponse TagResource(TagResourceRequest request)
@@ -2021,14 +3975,16 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
-        /// The list of tags on the repository is over the limit. The maximum number of tags that
-        /// can be applied to a repository is 50.
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/TagResource">REST API Reference for TagResource Operation</seealso>
         public virtual Task<TagResourceResponse> TagResourceAsync(TagResourceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2058,14 +4014,16 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
-        /// The list of tags on the repository is over the limit. The maximum number of tags that
-        /// can be applied to a repository is 50.
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/UntagResource">REST API Reference for UntagResource Operation</seealso>
         public virtual UntagResourceResponse UntagResource(UntagResourceRequest request)
@@ -2107,14 +4065,16 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.TooManyTagsException">
-        /// The list of tags on the repository is over the limit. The maximum number of tags that
-        /// can be applied to a repository is 50.
+        /// The list of tags on the repository is over the limit. A repository can have up to
+        /// 50 tags. Remove tags with <c>UntagResource</c>, or specify fewer tags, then try again.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ecr-public-2020-10-30/UntagResource">REST API Reference for UntagResource Operation</seealso>
         public virtual Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -2155,8 +4115,9 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
         /// The operation didn't succeed because it would have exceeded a service limit for your
-        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon
-        /// ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RegistryNotFoundException">
         /// The registry doesn't exist.
@@ -2166,10 +4127,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UploadNotFoundException">
         /// The upload can't be found, or the specified upload ID isn't valid for this repository.
@@ -2225,8 +4188,9 @@ namespace Amazon.ECRPublic
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.LimitExceededException">
         /// The operation didn't succeed because it would have exceeded a service limit for your
-        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon
-        /// ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.
+        /// account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon
+        /// ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User
+        /// Guide.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.RegistryNotFoundException">
         /// The registry doesn't exist.
@@ -2236,10 +4200,12 @@ namespace Amazon.ECRPublic
         /// and ensure that you're performing operations on the correct registry.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.ServerException">
-        /// These errors are usually caused by a server-side issue.
+        /// These errors are usually caused by a server-side issue. Retry the request. If it continues
+        /// to fail, contact Amazon Web Services Support.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UnsupportedCommandException">
-        /// The action isn't supported in this Region.
+        /// The action isn't supported in this Region. Check that the action is available in the
+        /// Amazon Web Services Region that you're using, and try again in a supported Region.
         /// </exception>
         /// <exception cref="Amazon.ECRPublic.Model.UploadNotFoundException">
         /// The upload can't be found, or the specified upload ID isn't valid for this repository.

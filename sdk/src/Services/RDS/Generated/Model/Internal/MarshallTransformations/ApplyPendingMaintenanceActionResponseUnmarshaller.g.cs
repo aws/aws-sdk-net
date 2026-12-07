@@ -106,6 +106,10 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
             {
                 using (var contextCopy = new XmlUnmarshallerContext(streamCopy, false, context.ResponseData))
                 {
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidDBClusterGroupState"))
+                    {
+                        return InvalidDBClusterGroupStateExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidDBClusterStateFault"))
                     {
                         return InvalidDBClusterStateExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);

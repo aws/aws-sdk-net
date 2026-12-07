@@ -299,6 +299,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.InternalServerErrorException">
         /// Returned if an error occurred on the server side.
         /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ThroughputLimitExceededException">
         /// Returned if the throughput mode or amount of provisioned throughput can't be changed
         /// because the throughput limit of 1024 MiB/s has been reached.
@@ -429,6 +434,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.InternalServerErrorException">
         /// Returned if an error occurred on the server side.
         /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ThroughputLimitExceededException">
         /// Returned if the throughput mode or amount of provisioned throughput can't be changed
         /// because the throughput limit of 1024 MiB/s has been reached.
@@ -555,6 +565,11 @@ namespace Amazon.ElasticFileSystem
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.InternalServerErrorException">
         /// Returned if an error occurred on the server side.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ThroughputLimitExceededException">
         /// Returned if the throughput mode or amount of provisioned throughput can't be changed
@@ -686,6 +701,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.InternalServerErrorException">
         /// Returned if an error occurred on the server side.
         /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ThroughputLimitExceededException">
         /// Returned if the throughput mode or amount of provisioned throughput can't be changed
         /// because the throughput limit of 1024 MiB/s has been reached.
@@ -699,87 +719,118 @@ namespace Amazon.ElasticFileSystem
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a mount target for a file system. You can then mount the file system on EC2
-        /// instances by using the mount target.
+        /// Creates a mount session for an Amazon EFS file system and returns a set of endpoints
+        /// that you can use to mount the file system. Each endpoint includes an IP address, a
+        /// port, and a mount token that a client presents when it connects to the endpoint.
         /// 
         ///  
         /// <para>
-        /// You can create one mount target in each Availability Zone in your VPC. All EC2 instances
-        /// in a VPC within a given Availability Zone share a single mount target for a given
-        /// file system. If you have multiple subnets in an Availability Zone, you create a mount
-        /// target in one of the subnets. EC2 instances do not need to be in the same subnet as
-        /// the mount target in order to access their file system.
+        /// To create a mount session, the file system's lifecycle state must be <c>available</c>.
+        /// For more information, see <a>DescribeFileSystems</a>.
         /// </para>
         ///  
         /// <para>
-        /// You can create only one mount target for a One Zone file system. You must create that
-        /// mount target in the same Availability Zone in which the file system is located. Use
-        /// the <c>AvailabilityZoneName</c> and <c>AvailabiltyZoneId</c> properties in the <a>DescribeFileSystems</a>
-        /// response object to get this information. Use the <c>subnetId</c> associated with the
-        /// file system's Availability Zone when creating the mount target.
+        /// This operation requires permissions for the <c>elasticfilesystem:CreateMountSession</c>
+        /// action.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateMountSession service method.</param>
+        /// <returns>The response from the CreateMountSession service method, as returned by ElasticFileSystem.</returns>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.BadRequestException">
+        /// Returned if the request is malformed or contains an error such as an invalid parameter
+        /// value or a missing required parameter.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.FileSystemNotFoundException">
+        /// Returned if the specified <c>FileSystemId</c> value doesn't exist in the requester's
+        /// Amazon Web Services account.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.IncorrectFileSystemLifeCycleStateException">
+        /// Returned if the file system's lifecycle state is not "available".
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.InternalServerErrorException">
+        /// Returned if an error occurred on the server side.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/CreateMountSession">REST API Reference for CreateMountSession Operation</seealso>
+        CreateMountSessionResponse CreateMountSession(CreateMountSessionRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a mount session for an Amazon EFS file system and returns a set of endpoints
+        /// that you can use to mount the file system. Each endpoint includes an IP address, a
+        /// port, and a mount token that a client presents when it connects to the endpoint.
+        /// 
+        ///  
+        /// <para>
+        /// To create a mount session, the file system's lifecycle state must be <c>available</c>.
+        /// For more information, see <a>DescribeFileSystems</a>.
         /// </para>
         ///  
         /// <para>
-        /// For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html">Amazon
-        /// EFS: How it Works</a>. 
+        /// This operation requires permissions for the <c>elasticfilesystem:CreateMountSession</c>
+        /// action.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateMountSession service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateMountSession service method, as returned by ElasticFileSystem.</returns>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.BadRequestException">
+        /// Returned if the request is malformed or contains an error such as an invalid parameter
+        /// value or a missing required parameter.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.FileSystemNotFoundException">
+        /// Returned if the specified <c>FileSystemId</c> value doesn't exist in the requester's
+        /// Amazon Web Services account.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.IncorrectFileSystemLifeCycleStateException">
+        /// Returned if the file system's lifecycle state is not "available".
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.InternalServerErrorException">
+        /// Returned if an error occurred on the server side.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/CreateMountSession">REST API Reference for CreateMountSession Operation</seealso>
+        Task<CreateMountSessionResponse> CreateMountSessionAsync(CreateMountSessionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a mount target for a file system. You can then mount the file system on EC2
+        /// instances by using the mount target. For more information about mount targets, see
+        /// <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html">Managing mount
+        /// targets</a>. 
+        /// 
+        ///  
+        /// <para>
+        /// To create a mount target for an EFS file system, the file system's lifecycle state
+        /// must be <c>available</c>. For more information, see <a>DescribeFileSystems</a>.
         /// </para>
         ///  
         /// <para>
-        /// To create a mount target for a file system, the file system's lifecycle state must
-        /// be <c>available</c>. For more information, see <a>DescribeFileSystems</a>.
-        /// </para>
-        ///  
-        /// <para>
-        /// In the request, provide the following:
-        /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// The file system ID for which you are creating the mount target.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// A subnet ID, which determines the following:
-        /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// The VPC in which Amazon EFS creates the mount target
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// The Availability Zone in which Amazon EFS creates the mount target
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// The IP address range from which Amazon EFS selects the IP address of the mount target
-        /// (if you don't specify an IP address in the request)
-        /// </para>
-        ///  </li> </ul> </li> </ul> 
-        /// <para>
-        /// After creating the mount target, Amazon EFS returns a response that includes, a <c>MountTargetId</c>
-        /// and an <c>IpAddress</c>. You use this IP address when mounting the file system in
-        /// an EC2 instance. You can also use the mount target's DNS name when mounting the file
-        /// system. The EC2 instance on which you mount the file system by using the mount target
-        /// can resolve the mount target's DNS name to its IP address. For more information, see
-        /// <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-implementation">How
-        /// it Works: Implementation Overview</a>. 
+        /// After creating the mount target, Amazon EFS returns a response that includes a <c>MountTargetId</c>
+        /// and an IP address (<c>IpAddress</c> or <c>Ipv6Address</c>). You use this IP address
+        /// when mounting the file system in an EC2 instance. You can also use the mount target's
+        /// DNS name when mounting the file system. The EC2 instance on which you mount the file
+        /// system by using the mount target can resolve the mount target's DNS name to its IP
+        /// address. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html">How
+        /// Amazon EFS works</a>. 
         /// </para>
         ///  
         /// <para>
         /// Note that you can create mount targets for a file system in only one VPC, and there
-        /// can be only one mount target per Availability Zone. That is, if the file system already
-        /// has one or more mount targets created for it, the subnet specified in the request
-        /// to add another mount target must meet the following requirements:
+        /// can be only one mount target per Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html">Creating
+        /// mount targets</a>.
         /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// Must belong to the same VPC as the subnets of the existing mount targets
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// Must not be in the same Availability Zone as any of the subnets of the existing mount
-        /// targets
-        /// </para>
-        ///  </li> </ul> 
+        ///  
         /// <para>
         /// If the request satisfies the requirements, Amazon EFS does the following:
         /// </para>
@@ -789,38 +840,24 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// Also creates a new network interface in the subnet as follows:
+        /// Creates a new network interface in the subnet with the folowing:
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// If the request provides an <c>IpAddress</c>, Amazon EFS assigns that IP address to
-        /// the network interface. Otherwise, Amazon EFS assigns a free address in the subnet
-        /// (in the same way that the Amazon EC2 <c>CreateNetworkInterface</c> call does when
-        /// a request does not specify a primary private IP address).
+        /// The description <c>Mount target <i>fsmt-id</i> for file system <i>fs-id</i> </c> where
+        /// <c> <i>fsmt-id</i> </c> is the mount target ID, and <c> <i>fs-id</i> </c> is the <c>FileSystemId</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// If the request provides <c>SecurityGroups</c>, this network interface is associated
-        /// with those security groups. Otherwise, it belongs to the default security group for
-        /// the subnet's VPC.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// Assigns the description <c>Mount target <i>fsmt-id</i> for file system <i>fs-id</i>
-        /// </c> where <c> <i>fsmt-id</i> </c> is the mount target ID, and <c> <i>fs-id</i> </c>
-        /// is the <c>FileSystemId</c>.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// Sets the <c>requesterManaged</c> property of the network interface to <c>true</c>,
-        /// and the <c>requesterId</c> value to <c>EFS</c>.
+        /// The <c>requesterManaged</c> property of the network interface set to <c>true</c>,
+        /// and the <c>requesterId</c> value set to <c>EFS</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// Each Amazon EFS mount target has one corresponding requester-managed EC2 network interface.
-        /// After the network interface is created, Amazon EFS sets the <c>NetworkInterfaceId</c>
-        /// field in the mount target's description to the network interface ID, and the <c>IpAddress</c>
-        /// field to its address. If network interface creation fails, the entire <c>CreateMountTarget</c>
+        /// Each mount target has one corresponding requester-managed EC2 network interface. After
+        /// the network interface is created, Amazon EFS sets the <c>NetworkInterfaceId</c> field
+        /// in the mount target's description to the network interface ID, and the IP address
+        /// to its address. If network interface creation fails, the entire <c>CreateMountTarget</c>
         /// operation fails.
         /// </para>
         ///  </li> </ul> <note> 
@@ -832,16 +869,6 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </note> 
         /// <para>
-        /// We recommend that you create a mount target in each of the Availability Zones. There
-        /// are cost considerations for using a file system in an Availability Zone through a
-        /// mount target created in another Availability Zone. For more information, see <a href="http://aws.amazon.com/efs/pricing/">Amazon
-        /// EFS pricing</a>. In addition, by always using a mount target local to the instance's
-        /// Availability Zone, you eliminate a partial failure scenario. If the Availability Zone
-        /// in which your mount target is created goes down, then you can't access your file system
-        /// through that mount target. 
-        /// </para>
-        ///  
-        /// <para>
         /// This operation requires permissions for the following action on the file system:
         /// </para>
         ///  <ul> <li> 
@@ -850,7 +877,9 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// This operation also requires permissions for the following Amazon EC2 actions:
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs these actions on your behalf by default,
+        /// this operation also requires permissions for the following Amazon EC2 actions:
         /// </para>
         ///  <ul> <li> 
         /// <para>
@@ -869,9 +898,8 @@ namespace Amazon.ElasticFileSystem
         /// <param name="request">Container for the necessary parameters to execute the CreateMountTarget service method.</param>
         /// <returns>The response from the CreateMountTarget service method, as returned by ElasticFileSystem.</returns>
         /// <exception cref="Amazon.ElasticFileSystem.Model.AvailabilityZonesMismatchException">
-        /// Returned if the Availability Zone that was specified for a mount target is different
-        /// from the Availability Zone that was specified for One Zone storage. For more information,
-        /// see <a href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional
+        /// Returned if the Availability Zone that was specified for the mount target is different
+        /// from the file system's Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional
         /// and One Zone storage redundancy</a>.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.BadRequestException">
@@ -889,8 +917,8 @@ namespace Amazon.ElasticFileSystem
         /// Returned if an error occurred on the server side.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.IpAddressInUseException">
-        /// Returned if the request specified an <c>IpAddress</c> that is already in use in the
-        /// subnet.
+        /// Returned if the request specified an IP address (<c>IpAddress</c> or <c>Ipv6Address</c>)
+        /// that is already in use in the subnet.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.MountTargetConflictException">
         /// Returned if the mount target would violate one of the specified restrictions based
@@ -904,8 +932,8 @@ namespace Amazon.ElasticFileSystem
         /// per Region</b> entry in the <b>Network interfaces</b> table).
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.NoFreeAddressesInSubnetException">
-        /// Returned if <c>IpAddress</c> was not specified in the request and there are no free
-        /// IP addresses in the subnet.
+        /// Returned no <c>IpAddress</c> or <c>Ipv6Address</c> was provided in the request and
+        /// there are no free IP addresses in the specified subnet.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.SecurityGroupLimitExceededException">
         /// Returned if the number of <c>SecurityGroups</c> specified in the request is greater
@@ -921,6 +949,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.SubnetNotFoundException">
         /// Returned if there is no subnet with ID <c>SubnetId</c> provided in the request.
         /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.UnsupportedAvailabilityZoneException">
         /// Returned if the requested Amazon EFS functionality is not available in the specified
         /// Availability Zone.
@@ -931,86 +964,32 @@ namespace Amazon.ElasticFileSystem
 
         /// <summary>
         /// Creates a mount target for a file system. You can then mount the file system on EC2
-        /// instances by using the mount target.
+        /// instances by using the mount target. For more information about mount targets, see
+        /// <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html">Managing mount
+        /// targets</a>. 
         /// 
         ///  
         /// <para>
-        /// You can create one mount target in each Availability Zone in your VPC. All EC2 instances
-        /// in a VPC within a given Availability Zone share a single mount target for a given
-        /// file system. If you have multiple subnets in an Availability Zone, you create a mount
-        /// target in one of the subnets. EC2 instances do not need to be in the same subnet as
-        /// the mount target in order to access their file system.
+        /// To create a mount target for an EFS file system, the file system's lifecycle state
+        /// must be <c>available</c>. For more information, see <a>DescribeFileSystems</a>.
         /// </para>
         ///  
         /// <para>
-        /// You can create only one mount target for a One Zone file system. You must create that
-        /// mount target in the same Availability Zone in which the file system is located. Use
-        /// the <c>AvailabilityZoneName</c> and <c>AvailabiltyZoneId</c> properties in the <a>DescribeFileSystems</a>
-        /// response object to get this information. Use the <c>subnetId</c> associated with the
-        /// file system's Availability Zone when creating the mount target.
-        /// </para>
-        ///  
-        /// <para>
-        /// For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html">Amazon
-        /// EFS: How it Works</a>. 
-        /// </para>
-        ///  
-        /// <para>
-        /// To create a mount target for a file system, the file system's lifecycle state must
-        /// be <c>available</c>. For more information, see <a>DescribeFileSystems</a>.
-        /// </para>
-        ///  
-        /// <para>
-        /// In the request, provide the following:
-        /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// The file system ID for which you are creating the mount target.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// A subnet ID, which determines the following:
-        /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// The VPC in which Amazon EFS creates the mount target
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// The Availability Zone in which Amazon EFS creates the mount target
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// The IP address range from which Amazon EFS selects the IP address of the mount target
-        /// (if you don't specify an IP address in the request)
-        /// </para>
-        ///  </li> </ul> </li> </ul> 
-        /// <para>
-        /// After creating the mount target, Amazon EFS returns a response that includes, a <c>MountTargetId</c>
-        /// and an <c>IpAddress</c>. You use this IP address when mounting the file system in
-        /// an EC2 instance. You can also use the mount target's DNS name when mounting the file
-        /// system. The EC2 instance on which you mount the file system by using the mount target
-        /// can resolve the mount target's DNS name to its IP address. For more information, see
-        /// <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-implementation">How
-        /// it Works: Implementation Overview</a>. 
+        /// After creating the mount target, Amazon EFS returns a response that includes a <c>MountTargetId</c>
+        /// and an IP address (<c>IpAddress</c> or <c>Ipv6Address</c>). You use this IP address
+        /// when mounting the file system in an EC2 instance. You can also use the mount target's
+        /// DNS name when mounting the file system. The EC2 instance on which you mount the file
+        /// system by using the mount target can resolve the mount target's DNS name to its IP
+        /// address. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html">How
+        /// Amazon EFS works</a>. 
         /// </para>
         ///  
         /// <para>
         /// Note that you can create mount targets for a file system in only one VPC, and there
-        /// can be only one mount target per Availability Zone. That is, if the file system already
-        /// has one or more mount targets created for it, the subnet specified in the request
-        /// to add another mount target must meet the following requirements:
+        /// can be only one mount target per Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html">Creating
+        /// mount targets</a>.
         /// </para>
-        ///  <ul> <li> 
-        /// <para>
-        /// Must belong to the same VPC as the subnets of the existing mount targets
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// Must not be in the same Availability Zone as any of the subnets of the existing mount
-        /// targets
-        /// </para>
-        ///  </li> </ul> 
+        ///  
         /// <para>
         /// If the request satisfies the requirements, Amazon EFS does the following:
         /// </para>
@@ -1020,38 +999,24 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// Also creates a new network interface in the subnet as follows:
+        /// Creates a new network interface in the subnet with the folowing:
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        /// If the request provides an <c>IpAddress</c>, Amazon EFS assigns that IP address to
-        /// the network interface. Otherwise, Amazon EFS assigns a free address in the subnet
-        /// (in the same way that the Amazon EC2 <c>CreateNetworkInterface</c> call does when
-        /// a request does not specify a primary private IP address).
+        /// The description <c>Mount target <i>fsmt-id</i> for file system <i>fs-id</i> </c> where
+        /// <c> <i>fsmt-id</i> </c> is the mount target ID, and <c> <i>fs-id</i> </c> is the <c>FileSystemId</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// If the request provides <c>SecurityGroups</c>, this network interface is associated
-        /// with those security groups. Otherwise, it belongs to the default security group for
-        /// the subnet's VPC.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// Assigns the description <c>Mount target <i>fsmt-id</i> for file system <i>fs-id</i>
-        /// </c> where <c> <i>fsmt-id</i> </c> is the mount target ID, and <c> <i>fs-id</i> </c>
-        /// is the <c>FileSystemId</c>.
-        /// </para>
-        ///  </li> <li> 
-        /// <para>
-        /// Sets the <c>requesterManaged</c> property of the network interface to <c>true</c>,
-        /// and the <c>requesterId</c> value to <c>EFS</c>.
+        /// The <c>requesterManaged</c> property of the network interface set to <c>true</c>,
+        /// and the <c>requesterId</c> value set to <c>EFS</c>.
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// Each Amazon EFS mount target has one corresponding requester-managed EC2 network interface.
-        /// After the network interface is created, Amazon EFS sets the <c>NetworkInterfaceId</c>
-        /// field in the mount target's description to the network interface ID, and the <c>IpAddress</c>
-        /// field to its address. If network interface creation fails, the entire <c>CreateMountTarget</c>
+        /// Each mount target has one corresponding requester-managed EC2 network interface. After
+        /// the network interface is created, Amazon EFS sets the <c>NetworkInterfaceId</c> field
+        /// in the mount target's description to the network interface ID, and the IP address
+        /// to its address. If network interface creation fails, the entire <c>CreateMountTarget</c>
         /// operation fails.
         /// </para>
         ///  </li> </ul> <note> 
@@ -1063,16 +1028,6 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </note> 
         /// <para>
-        /// We recommend that you create a mount target in each of the Availability Zones. There
-        /// are cost considerations for using a file system in an Availability Zone through a
-        /// mount target created in another Availability Zone. For more information, see <a href="http://aws.amazon.com/efs/pricing/">Amazon
-        /// EFS pricing</a>. In addition, by always using a mount target local to the instance's
-        /// Availability Zone, you eliminate a partial failure scenario. If the Availability Zone
-        /// in which your mount target is created goes down, then you can't access your file system
-        /// through that mount target. 
-        /// </para>
-        ///  
-        /// <para>
         /// This operation requires permissions for the following action on the file system:
         /// </para>
         ///  <ul> <li> 
@@ -1081,7 +1036,9 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// This operation also requires permissions for the following Amazon EC2 actions:
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs these actions on your behalf by default,
+        /// this operation also requires permissions for the following Amazon EC2 actions:
         /// </para>
         ///  <ul> <li> 
         /// <para>
@@ -1103,9 +1060,8 @@ namespace Amazon.ElasticFileSystem
         /// </param>
         /// <returns>The response from the CreateMountTarget service method, as returned by ElasticFileSystem.</returns>
         /// <exception cref="Amazon.ElasticFileSystem.Model.AvailabilityZonesMismatchException">
-        /// Returned if the Availability Zone that was specified for a mount target is different
-        /// from the Availability Zone that was specified for One Zone storage. For more information,
-        /// see <a href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional
+        /// Returned if the Availability Zone that was specified for the mount target is different
+        /// from the file system's Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional
         /// and One Zone storage redundancy</a>.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.BadRequestException">
@@ -1123,8 +1079,8 @@ namespace Amazon.ElasticFileSystem
         /// Returned if an error occurred on the server side.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.IpAddressInUseException">
-        /// Returned if the request specified an <c>IpAddress</c> that is already in use in the
-        /// subnet.
+        /// Returned if the request specified an IP address (<c>IpAddress</c> or <c>Ipv6Address</c>)
+        /// that is already in use in the subnet.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.MountTargetConflictException">
         /// Returned if the mount target would violate one of the specified restrictions based
@@ -1138,8 +1094,8 @@ namespace Amazon.ElasticFileSystem
         /// per Region</b> entry in the <b>Network interfaces</b> table).
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.NoFreeAddressesInSubnetException">
-        /// Returned if <c>IpAddress</c> was not specified in the request and there are no free
-        /// IP addresses in the subnet.
+        /// Returned no <c>IpAddress</c> or <c>Ipv6Address</c> was provided in the request and
+        /// there are no free IP addresses in the specified subnet.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.SecurityGroupLimitExceededException">
         /// Returned if the number of <c>SecurityGroups</c> specified in the request is greater
@@ -1154,6 +1110,11 @@ namespace Amazon.ElasticFileSystem
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.SubnetNotFoundException">
         /// Returned if there is no subnet with ID <c>SubnetId</c> provided in the request.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.UnsupportedAvailabilityZoneException">
         /// Returned if the requested Amazon EFS functionality is not available in the specified
@@ -1799,7 +1760,9 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </note> 
         /// <para>
-        /// The operation also requires permissions for the following Amazon EC2 action on the
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs this action on your behalf by default,
+        /// this operation also requires permissions for the following Amazon EC2 action on the
         /// mount target's network interface:
         /// </para>
         ///  <ul> <li> 
@@ -1824,6 +1787,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.MountTargetNotFoundException">
         /// Returned if there is no mount target with the specified ID found in the caller's Amazon
         /// Web Services account.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DeleteMountTarget">REST API Reference for DeleteMountTarget Operation</seealso>
         DeleteMountTargetResponse DeleteMountTarget(DeleteMountTargetRequest request);
@@ -1859,7 +1827,9 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </note> 
         /// <para>
-        /// The operation also requires permissions for the following Amazon EC2 action on the
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs this action on your behalf by default,
+        /// this operation also requires permissions for the following Amazon EC2 action on the
         /// mount target's network interface:
         /// </para>
         ///  <ul> <li> 
@@ -1887,6 +1857,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.MountTargetNotFoundException">
         /// Returned if there is no mount target with the specified ID found in the caller's Amazon
         /// Web Services account.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DeleteMountTarget">REST API Reference for DeleteMountTarget Operation</seealso>
         Task<DeleteMountTargetResponse> DeleteMountTargetAsync(DeleteMountTargetRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1922,7 +1897,9 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </note> 
         /// <para>
-        /// The operation also requires permissions for the following Amazon EC2 action on the
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs this action on your behalf by default,
+        /// this operation also requires permissions for the following Amazon EC2 action on the
         /// mount target's network interface:
         /// </para>
         ///  <ul> <li> 
@@ -1947,6 +1924,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.MountTargetNotFoundException">
         /// Returned if there is no mount target with the specified ID found in the caller's Amazon
         /// Web Services account.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DeleteMountTarget">REST API Reference for DeleteMountTarget Operation</seealso>
         DeleteMountTargetResponse DeleteMountTarget(string mountTargetId);
@@ -1982,7 +1964,9 @@ namespace Amazon.ElasticFileSystem
         /// </para>
         ///  </note> 
         /// <para>
-        /// The operation also requires permissions for the following Amazon EC2 action on the
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs this action on your behalf by default,
+        /// this operation also requires permissions for the following Amazon EC2 action on the
         /// mount target's network interface:
         /// </para>
         ///  <ul> <li> 
@@ -2010,6 +1994,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.MountTargetNotFoundException">
         /// Returned if there is no mount target with the specified ID found in the caller's Amazon
         /// Web Services account.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DeleteMountTarget">REST API Reference for DeleteMountTarget Operation</seealso>
         Task<DeleteMountTargetResponse> DeleteMountTargetAsync(string mountTargetId, CancellationToken cancellationToken = default(CancellationToken));
@@ -2043,6 +2032,11 @@ namespace Amazon.ElasticFileSystem
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ReplicationNotFoundException">
         /// Returned if the specified file system does not have a replication configuration.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DeleteReplicationConfiguration">REST API Reference for DeleteReplicationConfiguration Operation</seealso>
         DeleteReplicationConfigurationResponse DeleteReplicationConfiguration(DeleteReplicationConfigurationRequest request);
@@ -2079,6 +2073,11 @@ namespace Amazon.ElasticFileSystem
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ReplicationNotFoundException">
         /// Returned if the specified file system does not have a replication configuration.
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DeleteReplicationConfiguration">REST API Reference for DeleteReplicationConfiguration Operation</seealso>
         Task<DeleteReplicationConfigurationResponse> DeleteReplicationConfigurationAsync(DeleteReplicationConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -2274,7 +2273,10 @@ namespace Amazon.ElasticFileSystem
         /// Returned if an error occurred on the server side.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.PolicyNotFoundException">
-        /// Returned if <c>no backup</c> is specified for a One Zone EFS file system.
+        /// Returned if the specified IAM policy or resource policy cannot be located or accessed.
+        /// Depending on the action being performed, the error may also be returned if the default
+        /// file system policy is in effect for the EFS file system or if no backup policy is
+        /// specified.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ValidationException">
         /// Returned if the Backup service is not available in the Amazon Web Services Region
@@ -2304,7 +2306,10 @@ namespace Amazon.ElasticFileSystem
         /// Returned if an error occurred on the server side.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.PolicyNotFoundException">
-        /// Returned if <c>no backup</c> is specified for a One Zone EFS file system.
+        /// Returned if the specified IAM policy or resource policy cannot be located or accessed.
+        /// Depending on the action being performed, the error may also be returned if the default
+        /// file system policy is in effect for the EFS file system or if no backup policy is
+        /// specified.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.ValidationException">
         /// Returned if the Backup service is not available in the Amazon Web Services Region
@@ -2337,7 +2342,10 @@ namespace Amazon.ElasticFileSystem
         /// Returned if an error occurred on the server side.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.PolicyNotFoundException">
-        /// Returned if <c>no backup</c> is specified for a One Zone EFS file system.
+        /// Returned if the specified IAM policy or resource policy cannot be located or accessed.
+        /// Depending on the action being performed, the error may also be returned if the default
+        /// file system policy is in effect for the EFS file system or if no backup policy is
+        /// specified.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DescribeFileSystemPolicy">REST API Reference for DescribeFileSystemPolicy Operation</seealso>
         DescribeFileSystemPolicyResponse DescribeFileSystemPolicy(DescribeFileSystemPolicyRequest request);
@@ -2369,7 +2377,10 @@ namespace Amazon.ElasticFileSystem
         /// Returned if an error occurred on the server side.
         /// </exception>
         /// <exception cref="Amazon.ElasticFileSystem.Model.PolicyNotFoundException">
-        /// Returned if <c>no backup</c> is specified for a One Zone EFS file system.
+        /// Returned if the specified IAM policy or resource policy cannot be located or accessed.
+        /// Depending on the action being performed, the error may also be returned if the default
+        /// file system policy is in effect for the EFS file system or if no backup policy is
+        /// specified.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/DescribeFileSystemPolicy">REST API Reference for DescribeFileSystemPolicy Operation</seealso>
         Task<DescribeFileSystemPolicyResponse> DescribeFileSystemPolicyAsync(DescribeFileSystemPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -2722,6 +2733,10 @@ namespace Amazon.ElasticFileSystem
         /// action, on either the file system ID that you specify in <c>FileSystemId</c>, or on
         /// the file system of the mount target that you specify in <c>MountTargetId</c>.
         /// </para>
+        ///  
+        /// <para>
+        /// The corresponding CLI command is <c>describe-mount-targets</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeMountTargets service method.</param>
         /// <returns>The response from the DescribeMountTargets service method, as returned by ElasticFileSystem.</returns>
@@ -2758,6 +2773,10 @@ namespace Amazon.ElasticFileSystem
         /// This operation requires permissions for the <c>elasticfilesystem:DescribeMountTargets</c>
         /// action, on either the file system ID that you specify in <c>FileSystemId</c>, or on
         /// the file system of the mount target that you specify in <c>MountTargetId</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The corresponding CLI command is <c>describe-mount-targets</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeMountTargets service method.</param>
@@ -2799,6 +2818,10 @@ namespace Amazon.ElasticFileSystem
         /// action, on either the file system ID that you specify in <c>FileSystemId</c>, or on
         /// the file system of the mount target that you specify in <c>MountTargetId</c>.
         /// </para>
+        ///  
+        /// <para>
+        /// The corresponding CLI command is <c>describe-mount-targets</c>.
+        /// </para>
         /// </summary>
         /// <param name="fileSystemId">(Optional) ID of the file system whose mount targets you want to list (String). It must   be included in your request if an <c>AccessPointId</c> or <c>MountTargetId</c> is not included. Accepts either a file system ID or ARN as input.</param>
         /// <returns>The response from the DescribeMountTargets service method, as returned by ElasticFileSystem.</returns>
@@ -2835,6 +2858,10 @@ namespace Amazon.ElasticFileSystem
         /// This operation requires permissions for the <c>elasticfilesystem:DescribeMountTargets</c>
         /// action, on either the file system ID that you specify in <c>FileSystemId</c>, or on
         /// the file system of the mount target that you specify in <c>MountTargetId</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The corresponding CLI command is <c>describe-mount-targets</c>.
         /// </para>
         /// </summary>
         /// <param name="fileSystemId">(Optional) ID of the file system whose mount targets you want to list (String). It must   be included in your request if an <c>AccessPointId</c> or <c>MountTargetId</c> is not included. Accepts either a file system ID or ARN as input.</param>
@@ -3165,7 +3192,9 @@ namespace Amazon.ElasticFileSystem
         ///  </li> <li> 
         /// <para>
         ///  <c>ec2:ModifyNetworkInterfaceAttribute</c> action on the mount target's network interface.
-        /// 
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs this action on your behalf by default,
+        /// you must have this permission. 
         /// </para>
         ///  </li> </ul>
         /// </summary>
@@ -3196,6 +3225,11 @@ namespace Amazon.ElasticFileSystem
         /// Returned if one of the specified security groups doesn't exist in the subnet's virtual
         /// private cloud (VPC).
         /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
+        /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/ModifyMountTargetSecurityGroups">REST API Reference for ModifyMountTargetSecurityGroups Operation</seealso>
         ModifyMountTargetSecurityGroupsResponse ModifyMountTargetSecurityGroups(ModifyMountTargetSecurityGroupsRequest request);
 #endif
@@ -3224,7 +3258,9 @@ namespace Amazon.ElasticFileSystem
         ///  </li> <li> 
         /// <para>
         ///  <c>ec2:ModifyNetworkInterfaceAttribute</c> action on the mount target's network interface.
-        /// 
+        /// Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon
+        /// EFS service-linked role</a>, which performs this action on your behalf by default,
+        /// you must have this permission. 
         /// </para>
         ///  </li> </ul>
         /// </summary>
@@ -3257,6 +3293,11 @@ namespace Amazon.ElasticFileSystem
         /// <exception cref="Amazon.ElasticFileSystem.Model.SecurityGroupNotFoundException">
         /// Returned if one of the specified security groups doesn't exist in the subnet's virtual
         /// private cloud (VPC).
+        /// </exception>
+        /// <exception cref="Amazon.ElasticFileSystem.Model.ThrottlingException">
+        /// Returned when the <c>CreateAccessPoint</c> API action is called too quickly and the
+        /// number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit
+        /// of 120</a>.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/ModifyMountTargetSecurityGroups">REST API Reference for ModifyMountTargetSecurityGroups Operation</seealso>
         Task<ModifyMountTargetSecurityGroupsResponse> ModifyMountTargetSecurityGroupsAsync(ModifyMountTargetSecurityGroupsRequest request, CancellationToken cancellationToken = default(CancellationToken));

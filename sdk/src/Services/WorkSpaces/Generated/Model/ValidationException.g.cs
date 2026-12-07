@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.WorkSpaces.Model
 {
     /// <summary>
-    /// You either haven't provided a <c>TargetAccountId</c> or are using the same value for
-    /// <c>TargetAccountId</c> and <c>SourceAccountId</c>.
+    /// Your request failed validation. Check the error message for the parameter that isn't
+    /// valid.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

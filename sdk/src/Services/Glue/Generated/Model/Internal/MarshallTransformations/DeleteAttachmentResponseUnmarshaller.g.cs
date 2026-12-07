@@ -52,17 +52,24 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
-                if (context.TestExpression("AssetIdentifier", targetDepth, ref reader))
+                if (context.TestExpression("AssetId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
-                    unmarshalledObject.AssetIdentifier = unmarshaller.Unmarshall(context, ref reader);
+                    unmarshalledObject.AssetId = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
-                if (context.TestExpression("ItemIdentifier", targetDepth, ref reader))
+                if (context.TestExpression("AttachmentName", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
-                    unmarshalledObject.ItemIdentifier = unmarshaller.Unmarshall(context, ref reader);
+                    unmarshalledObject.AttachmentName = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("ItemId", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.ItemId = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

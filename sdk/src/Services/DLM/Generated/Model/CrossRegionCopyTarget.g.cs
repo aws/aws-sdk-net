@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DLM.Model
 {
     /// <summary>
-    /// <b>[Default policies only]</b> Specifies a destination Region for cross-Region copy
-    /// actions.
+    /// <b>[Default and MultiAvailabilityZone policies only]</b> Specifies a destination
+    /// Region for cross-Region copy actions.
     /// </summary>
     public partial class CrossRegionCopyTarget
     {

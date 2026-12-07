@@ -104,6 +104,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                                 {
                                     request.Parameters.Add("LaunchTemplateData" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".KmsKeyId", StringUtils.FromString(item1.Ebs.KmsKeyId));
                                 }
+                                if (item1.Ebs.IsSetMultiAvailabilityZoneConfiguration())
+                                {
+                                    if (item1.Ebs.MultiAvailabilityZoneConfiguration.IsSetConfigurationType())
+                                    {
+                                        request.Parameters.Add("LaunchTemplateData" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".ConfigurationType", StringUtils.FromString(item1.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType));
+                                    }
+                                    if (item1.Ebs.MultiAvailabilityZoneConfiguration.IsSetStandbyAvailabilityZones())
+                                    {
+                                        if (item1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones.Count == 0)
+                                        {
+                                            request.Parameters.Add("LaunchTemplateData" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone", "");
+                                        }
+                                        else
+                                        {
+                                            int index4 = 1;
+                                            foreach (var item4 in item1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones)
+                                            {
+                                                if (item4.IsSetAvailabilityZone())
+                                                {
+                                                    request.Parameters.Add("LaunchTemplateData" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index4 + ".AvailabilityZone", StringUtils.FromString(item4.AvailabilityZone));
+                                                }
+                                                if (item4.IsSetAvailabilityZoneId())
+                                                {
+                                                    request.Parameters.Add("LaunchTemplateData" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index4 + ".AvailabilityZoneId", StringUtils.FromString(item4.AvailabilityZoneId));
+                                                }
+                                                index4++;
+                                            }
+                                        }
+                                    }
+                                }
                                 if (item1.Ebs.IsSetSnapshotId())
                                 {
                                     request.Parameters.Add("LaunchTemplateData" + ".BlockDeviceMapping" + "." + index1 + ".Ebs" + ".SnapshotId", StringUtils.FromString(item1.Ebs.SnapshotId));
@@ -968,9 +998,36 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             {
                                 request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".DeviceIndex", StringUtils.FromInt(item1.DeviceIndex.Value));
                             }
+                            if (item1.IsSetEnaQueueCount())
+                            {
+                                request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".EnaQueueCount", StringUtils.FromInt(item1.EnaQueueCount.Value));
+                            }
                             if (item1.IsSetInterfaceType())
                             {
                                 request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".InterfaceType", StringUtils.FromString(item1.InterfaceType));
+                            }
+                            if (item1.IsSetIpv6AddressCount())
+                            {
+                                request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".Ipv6AddressCount", StringUtils.FromInt(item1.Ipv6AddressCount.Value));
+                            }
+                            if (item1.IsSetIpv6Addresses())
+                            {
+                                if (item1.Ipv6Addresses.Count == 0)
+                                {
+                                    request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".Ipv6Address", "");
+                                }
+                                else
+                                {
+                                    int index2 = 1;
+                                    foreach (var item2 in item1.Ipv6Addresses)
+                                    {
+                                        if (item2.IsSetIpv6Address())
+                                        {
+                                            request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".Ipv6Address" + "." + index2 + ".Ipv6Address", StringUtils.FromString(item2.Ipv6Address));
+                                        }
+                                        index2++;
+                                    }
+                                }
                             }
                             if (item1.IsSetNetworkCardIndex())
                             {
@@ -1002,6 +1059,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             if (item1.IsSetSecondarySubnetId())
                             {
                                 request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".SecondarySubnetId", StringUtils.FromString(item1.SecondarySubnetId));
+                            }
+                            if (item1.IsSetVlanMode())
+                            {
+                                request.Parameters.Add("LaunchTemplateData" + ".SecondaryInterface" + "." + index1 + ".VlanMode", StringUtils.FromString(item1.VlanMode));
                             }
                             index1++;
                         }

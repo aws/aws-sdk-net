@@ -55,9 +55,21 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "Certificate":
+                        context.AddPathSegment("Certificate");
+                        unmarshalledObject.Certificate = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "CertificateArn":
                         context.AddPathSegment("CertificateArn");
                         unmarshalledObject.CertificateArn = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "CertificateChain":
+                        context.AddPathSegment("CertificateChain");
+                        unmarshalledObject.CertificateChain = CborStringUnmarshaller.Instance.Unmarshall(context);
                         context.PopPathSegment();
                         break;
 
@@ -87,6 +99,10 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
             {
                 using (var contextCopy = new CborUnmarshallerContext(streamCopy, false, context.ResponseData))
                 {
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("ConflictException"))
+                    {
+                        return ConflictExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidArgsException"))
                     {
                         return InvalidArgsExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
@@ -106,6 +122,14 @@ namespace Amazon.ACMPCA.Model.Internal.MarshallTransformations
                     if (errorResponse.Code != null && errorResponse.Code.Equals("MalformedCSRException"))
                     {
                         return MalformedCSRExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("RequestFailedException"))
+                    {
+                        return RequestFailedExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("RequestInProgressException"))
+                    {
+                        return RequestInProgressExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("ResourceNotFoundException"))
                     {

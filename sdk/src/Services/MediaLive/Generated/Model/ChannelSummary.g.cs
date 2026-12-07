@@ -188,6 +188,18 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetInputSpecification() => this.InputSpecification != null;
 
         /// <summary>
+        /// Gets and sets the property JpegXsInputSpecification. Specification of the JPEG XS
+        /// (TR-07) input for this channel. This field is present only on a channel that ingests
+        /// JPEG XS video. Such a channel uses this specification instead of inputSpecification.
+        /// </summary>
+        public JpegXsInputSpecification JpegXsInputSpecification { get; set; }
+
+        /// <summary>
+        /// Checks to see if the JpegXsInputSpecification property is set.
+        /// </summary>
+        internal bool IsSetJpegXsInputSpecification() => this.JpegXsInputSpecification != null;
+
+        /// <summary>
         /// Gets and sets the property LinkedChannelSettings. Linked Channel Settings for this
         /// channel.
         /// </summary>

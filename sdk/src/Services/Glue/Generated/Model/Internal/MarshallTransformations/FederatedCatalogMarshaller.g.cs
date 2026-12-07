@@ -62,6 +62,17 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("Identifier");
                 context.Writer.WriteStringValue(requestObject.Identifier);
             }
+
+            if (requestObject.IsSetSyncConfiguration())
+            {
+                context.Writer.WritePropertyName("SyncConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SyncConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.SyncConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

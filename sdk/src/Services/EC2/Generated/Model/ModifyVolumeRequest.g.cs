@@ -70,8 +70,8 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property Iops. 
         /// <para>
-        /// The target IOPS rate of the volume. This parameter is valid only for <c>gp3</c>, <c>io1</c>,
-        /// and <c>io2</c> volumes.
+        /// The target IOPS rate of the volume. This parameter is valid only for <c>gp3</c>, <c>gp3a</c>,
+        /// <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes.
         /// </para>
         ///  
         /// <para>
@@ -83,11 +83,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>gp3a</c>: 1,000 - 80,000 IOPS
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>io1</c>: 100 - 64,000 IOPS
         /// </para>
         ///  </li> <li> 
         /// <para>
         ///  <c>io2</c>: 100 - 256,000 IOPS
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>io2a</c>: 100 - 256,000 IOPS
         /// </para>
         ///  </li> </ul> <note> 
         /// <para>
@@ -98,7 +106,8 @@ namespace Amazon.EC2.Model
         ///  </note> 
         /// <para>
         /// Default: The existing value is retained if you keep the same volume type. If you change
-        /// the volume type to <c>io1</c>, <c>io2</c>, or <c>gp3</c>, the default is 3,000.
+        /// the volume type to <c>io1</c>, <c>io2</c>, <c>io2a</c>, <c>gp3</c>, or <c>gp3a</c>,
+        /// the default is 3,000.
         /// </para>
         /// </summary>
         public int? Iops { get; set; }
@@ -114,7 +123,8 @@ namespace Amazon.EC2.Model
         /// Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you
         /// can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">
         /// Nitro-based instances</a> in the same Availability Zone. This parameter is supported
-        /// with <c>io1</c> and <c>io2</c> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
+        /// with <c>io1</c>, <c>io2</c>, and <c>io2a</c> volumes only. For more information, see
+        /// <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
         /// Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.
         /// </para>
         /// </summary>
@@ -124,6 +134,20 @@ namespace Amazon.EC2.Model
         /// Checks to see if the MultiAttachEnabled property is set.
         /// </summary>
         internal bool IsSetMultiAttachEnabled() => this.MultiAttachEnabled.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
+        /// <para>
+        /// The Multi-Availability Zone configuration for the volume. To move the standby replica
+        /// to a different Availability Zone, specify the new standby Availability Zone in <c>StandbyAvailabilityZones</c>.
+        /// </para>
+        /// </summary>
+        public MultiAvailabilityZoneVolumeConfigurationModifyRequest MultiAvailabilityZoneConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiAvailabilityZoneConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiAvailabilityZoneConfiguration() => this.MultiAvailabilityZoneConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property Size. 
@@ -145,11 +169,19 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>gp3a</c>: 1 - 65,536 GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>io1</c>: 4 - 16,384 GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
         ///  <c>io2</c>: 4 - 65,536 GiB
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>io2a</c>: 4 - 65,536 GiB
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -175,12 +207,12 @@ namespace Amazon.EC2.Model
         /// Gets and sets the property Throughput. 
         /// <para>
         /// The target throughput of the volume, in MiB/s. This parameter is valid only for <c>gp3</c>
-        /// volumes. The maximum value is 2,000.
+        /// and <c>gp3a</c> volumes. The maximum value is 2,000.
         /// </para>
         ///  
         /// <para>
-        /// Default: The existing value is retained if the source and target volume type is <c>gp3</c>.
-        /// Otherwise, the default value is 125.
+        /// Default: The existing value is retained if the source and target volume type is <c>gp3</c>
+        /// or <c>gp3a</c>. Otherwise, the default value is 125.
         /// </para>
         ///  
         /// <para>
@@ -193,6 +225,44 @@ namespace Amazon.EC2.Model
         /// Checks to see if the Throughput property is set.
         /// </summary>
         internal bool IsSetThroughput() => this.Throughput.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property TrimOnAttach. 
+        /// <para>
+        /// Specifies whether the volume reports TRIM support to the operating system when the
+        /// volume is attached to an EC2 instance. Amazon EBS applies this intent only when the
+        /// volume attaches to an EC2 instance, and TRIM support on the volume stays the same
+        /// for the life of the attachment. To check whether an attached volume is reporting TRIM
+        /// support, use <c>TrimState</c> in the attachments of the volume using <c>DescribeVolumes</c>.
+        /// Volumes created from a snapshot don't inherit the source volume's setting. For more
+        /// information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon
+        /// EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you use <c>ModifyVolume</c> to change this setting, you must detach and reattach
+        /// the volume to the EC2 instance.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>enabled</c>: The volume reports TRIM support to the operating system.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>disabled</c>: The volume does not report TRIM support to the operating system.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public TrimOnAttach TrimOnAttach { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrimOnAttach property is set.
+        /// </summary>
+        internal bool IsSetTrimOnAttach() => this.TrimOnAttach != null;
 
         /// <summary>
         /// Gets and sets the property VolumeId. 

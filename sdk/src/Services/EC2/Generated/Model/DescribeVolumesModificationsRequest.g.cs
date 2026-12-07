@@ -74,7 +74,7 @@ namespace Amazon.EC2.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>original-volume-type</c> - The original volume type of the volume (standard |
-        /// io1 | io2 | gp2 | sc1 | st1).
+        /// io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -96,7 +96,7 @@ namespace Amazon.EC2.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>target-volume-type</c> - The target volume type of the volume (standard | io1
-        /// | io2 | gp2 | sc1 | st1).
+        /// | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
         /// </para>
         ///  </li> <li> 
         /// <para>

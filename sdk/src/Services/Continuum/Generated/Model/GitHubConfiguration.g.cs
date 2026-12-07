@@ -47,8 +47,8 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAuthorization() => this.Authorization != null;
 
         /// <summary>
-        /// Gets and sets the property OrganizationName. The name of the GitHub organization to
-        /// associate with the integration. If not specified, the integration is associated with
+        /// Gets and sets the property OrganizationName. Optional name of the GitHub organization
+        /// to associate with the integration. If omitted, the integration is associated with
         /// the authenticated user's personal account.
         /// </summary>
         [AWSProperty(Min = 1, Max = 39)]

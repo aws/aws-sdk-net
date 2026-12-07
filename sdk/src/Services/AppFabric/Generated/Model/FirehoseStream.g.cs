@@ -30,14 +30,14 @@ using Amazon.Runtime.Internal;
 namespace Amazon.AppFabric.Model
 {
     /// <summary>
-    /// Contains information about an Amazon Kinesis Data Firehose delivery stream.
+    /// Contains information about an Amazon Data Firehose delivery stream.
     /// </summary>
     public partial class FirehoseStream
     {
         /// <summary>
         /// Gets and sets the property StreamName. 
         /// <para>
-        /// The name of the Amazon Kinesis Data Firehose delivery stream.
+        /// The name of the Amazon Data Firehose delivery stream.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 3, Max = 64)]

@@ -86,7 +86,7 @@ namespace Amazon.S3.Transfer.Internal
                 throw new InvalidOperationException("The Key specified is null or empty!");
             }
             
-#if BCL
+#if NETFRAMEWORK
             if (!_request.IsSetFilePath())
             {
                 throw new InvalidOperationException("The FilePath specified is null or empty!");

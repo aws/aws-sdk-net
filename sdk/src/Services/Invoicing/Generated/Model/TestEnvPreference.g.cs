@@ -64,6 +64,20 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetBuyerIdentifier() => this.BuyerIdentifier != null;
 
         /// <summary>
+        /// Gets and sets the property EinvoiceDeliveryEmail. 
+        /// <para>
+        /// The test environment email address that receives customer invoices for Zip.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 1024)]
+        public string EinvoiceDeliveryEmail { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EinvoiceDeliveryEmail property is set.
+        /// </summary>
+        internal bool IsSetEinvoiceDeliveryEmail() => this.EinvoiceDeliveryEmail != null;
+
+        /// <summary>
         /// Gets and sets the property ProcurementPortalInstanceEndpoint. 
         /// <para>
         /// The endpoint URL where e-invoices are delivered in the test environment.
@@ -124,8 +138,7 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property SupplierIdentifier. 
         /// <para>
-        /// The unique identifier for the supplier in the test environment of the procurement
-        /// portal.
+        /// Specifies the supplier identifier in the test environment of the procurement portal.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1024)]

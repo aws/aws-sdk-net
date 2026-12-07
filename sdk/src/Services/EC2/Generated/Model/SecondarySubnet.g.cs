@@ -80,6 +80,26 @@ namespace Amazon.EC2.Model
         internal bool IsSetIpv4CidrBlockAssociations() => this.Ipv4CidrBlockAssociations != null && (this.Ipv4CidrBlockAssociations.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property Ipv6CidrBlockAssociations. 
+        /// <para>
+        /// Information about the IPv6 CIDR blocks associated with the secondary subnet. This
+        /// value is returned only for secondary subnets in <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<SecondarySubnetIpv6CidrBlockAssociation> Ipv6CidrBlockAssociations { get; set; } = AWSConfigs.InitializeCollections ? new List<SecondarySubnetIpv6CidrBlockAssociation>() : null;
+
+        /// <summary>
+        /// Checks to see if the Ipv6CidrBlockAssociations property is set.
+        /// </summary>
+        internal bool IsSetIpv6CidrBlockAssociations() => this.Ipv6CidrBlockAssociations != null && (this.Ipv6CidrBlockAssociations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property OwnerId. 
         /// <para>
         /// The ID of the Amazon Web Services account that owns the secondary subnet.

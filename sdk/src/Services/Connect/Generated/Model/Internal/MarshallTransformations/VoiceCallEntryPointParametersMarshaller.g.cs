@@ -62,6 +62,17 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("SourcePhoneNumber");
                 context.Writer.WriteStringValue(requestObject.SourcePhoneNumber);
             }
+
+            if (requestObject.IsSetTranscriptionLanguageCodes())
+            {
+                context.Writer.WritePropertyName("TranscriptionLanguageCodes");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectTranscriptionLanguageCodesListValue in requestObject.TranscriptionLanguageCodes)
+                {
+                    context.Writer.WriteStringValue(requestObjectTranscriptionLanguageCodesListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
         }
 
         /// <summary>

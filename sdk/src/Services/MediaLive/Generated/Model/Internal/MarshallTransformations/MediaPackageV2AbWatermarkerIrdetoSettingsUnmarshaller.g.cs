@@ -102,6 +102,13 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("vmaskProfile", targetDepth, ref reader))
+                {
+                    var unmarshaller = AbWatermarkingVmaskProfileUnmarshaller.Instance;
+                    unmarshalledObject.VmaskProfile = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("watermarkIdLength", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

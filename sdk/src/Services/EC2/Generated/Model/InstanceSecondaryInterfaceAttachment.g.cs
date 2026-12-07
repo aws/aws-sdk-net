@@ -91,6 +91,20 @@ namespace Amazon.EC2.Model
         internal bool IsSetDeviceIndex() => this.DeviceIndex.HasValue;
 
         /// <summary>
+        /// Gets and sets the property EnaQueueCount. 
+        /// <para>
+        /// The number of ENA queues for the secondary interface. This value is returned only
+        /// for secondary interfaces in <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public int? EnaQueueCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EnaQueueCount property is set.
+        /// </summary>
+        internal bool IsSetEnaQueueCount() => this.EnaQueueCount.HasValue;
+
+        /// <summary>
         /// Gets and sets the property NetworkCardIndex. 
         /// <para>
         /// The index of the network card.

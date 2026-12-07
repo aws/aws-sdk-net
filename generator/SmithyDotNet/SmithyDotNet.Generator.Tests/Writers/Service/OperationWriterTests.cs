@@ -118,6 +118,20 @@ public class OperationWriterTests
         Assert.Contains("public partial class GetStreamingBlobPayloadRequest : AmazonWebServiceRequest", request);
     }
 
+    // Keyed by the modeled input, and ahead of service.requestBaseClass (S3's PutObjectRequest : PutWithACLRequest).
+    [Fact]
+    public void Request_WithAlternateBaseClass_DerivesFromIt()
+    {
+        var customizations = new CustomizationsModel { Service = new ServiceCustomizations { RequestBaseClass = "AmazonWebServiceRequest" } };
+        customizations.InheritAlternateBaseClass["DoStructurePayloadRequest"] = "PutWithACLRequest";
+        var context = TestModels.Context(TestModels.Load("Codegen/payload-model.json"), customizations);
+        var writer = new OperationWriter(context, "example-2023-01-01.normal.json");
+
+        var request = writer.WriteRequest(context.Operations.Single(o => o.Name == "DoStructurePayload"), TestContext.Current.CancellationToken);
+
+        Assert.Contains("public partial class DoStructurePayloadRequest : PutWithACLRequest", request);
+    }
+
     [Fact]
     public void Request_EmitsClassDocumentation()
     {
@@ -298,6 +312,18 @@ public class OperationWriterTests
     }
 
     [Fact]
+    public void ResponseChecksumMode_WithSkipXmlIsSet_Throws()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["GetChecksummedThingRequest"] = TestCustomizations.Modify("checksumMode", new PropertyModifier { SkipXmlIsSet = true });
+        var context = TestModels.Context(TestModels.Load("Codegen/restxml-model.json"), customizations);
+        var operation = context.Operations.Single(o => o.Name == "GetChecksummedThing");
+
+        var ex = Assert.Throws<GeneratorException>(() => new OperationWriter(context, "example-2023-01-01.normal.json").WriteRequest(operation, TestContext.Current.CancellationToken));
+        Assert.Equal("httpChecksum requestValidationModeMember 'checksumMode' sets skipXmlIsSet, but CoreChecksumMode needs its IsSet method.", ex.Message);
+    }
+
+    [Fact]
     public void Response_OmitsContentLengthMember()
     {
         // AmazonWebServiceResponse already declares ContentLength, so the member is skipped; other members are unaffected.
@@ -334,5 +360,17 @@ public class OperationWriterTests
 
         var request = new OperationWriter(context, "send.json").WriteRequest(context.Operations.Single(o => o.Name == "Send"), TestContext.Current.CancellationToken);
         Assert.Contains("public Func<System.Threading.Tasks.Task<IInputStreamEvent>> InputPublisher { get; set; }", request);
+    }
+
+    [Fact]
+    public void Request_InjectPrivateMemberAssignmentOnEventStreamMember_Throws()
+    {
+        var customizations = new CustomizationsModel();
+        customizations.ShapeModifiers["SendRequest"] = TestCustomizations.Modify("stream", new PropertyModifier { InjectPrivateMemberAssignment = ["private object _stream;"] });
+        var context = TestModels.Context(TestModels.Load("Codegen/EventStreams/event-stream-input-model.json"), customizations);
+        var operation = context.Operations.Single(o => o.Name == "Send");
+
+        var ex = Assert.Throws<GeneratorException>(() => new OperationWriter(context, "send.json").WriteRequest(operation, TestContext.Current.CancellationToken));
+        Assert.Contains("an event-stream publisher has no backing field", ex.Message);
     }
 }

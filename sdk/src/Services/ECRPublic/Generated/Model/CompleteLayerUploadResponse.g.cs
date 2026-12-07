@@ -75,6 +75,19 @@ namespace Amazon.ECRPublic.Model
         internal bool IsSetRepositoryName() => this.RepositoryName != null;
 
         /// <summary>
+        /// Gets and sets the property RepositoryType. 
+        /// <para>
+        /// The type of the repository.
+        /// </para>
+        /// </summary>
+        public RepositoryType RepositoryType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RepositoryType property is set.
+        /// </summary>
+        internal bool IsSetRepositoryType() => this.RepositoryType != null;
+
+        /// <summary>
         /// Gets and sets the property UploadId. 
         /// <para>
         /// The upload ID that's associated with the layer.

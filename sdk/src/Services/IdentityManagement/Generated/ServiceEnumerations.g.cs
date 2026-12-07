@@ -312,6 +312,11 @@ namespace Amazon.IdentityManagement
     public class FeatureType : ConstantClass
     {
         /// <summary>
+        /// Constant OrganizationIamResources for FeatureType
+        /// </summary>
+        public static readonly FeatureType OrganizationIamResources = new FeatureType("OrganizationIamResources");
+
+        /// <summary>
         /// Constant RootCredentialsManagement for FeatureType
         /// </summary>
         public static readonly FeatureType RootCredentialsManagement = new FeatureType("RootCredentialsManagement");
@@ -715,6 +720,83 @@ namespace Amazon.IdentityManagement
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ReportStateType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityResourceScopeType.
+    /// </summary>
+    public class WorkloadIdentityResourceScopeType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCOUNT for WorkloadIdentityResourceScopeType
+        /// </summary>
+        public static readonly WorkloadIdentityResourceScopeType ACCOUNT = new WorkloadIdentityResourceScopeType("ACCOUNT");
+
+        /// <summary>
+        /// Constant ORGANIZATION for WorkloadIdentityResourceScopeType
+        /// </summary>
+        public static readonly WorkloadIdentityResourceScopeType ORGANIZATION = new WorkloadIdentityResourceScopeType("ORGANIZATION");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityResourceScopeType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityResourceScopeType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityResourceScopeType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityResourceScopeType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityResourceScopeType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityTemplateDeletionStatusType.
+    /// </summary>
+    public class WorkloadIdentityTemplateDeletionStatusType : ConstantClass
+    {
+        /// <summary>
+        /// Constant SUCCEEDED for WorkloadIdentityTemplateDeletionStatusType
+        /// </summary>
+        public static readonly WorkloadIdentityTemplateDeletionStatusType SUCCEEDED = new WorkloadIdentityTemplateDeletionStatusType("SUCCEEDED");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityTemplateDeletionStatusType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityTemplateDeletionStatusType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityTemplateDeletionStatusType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityTemplateDeletionStatusType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityTemplateDeletionStatusType(string value)
         {
             return FindValue(value);
         }
@@ -1667,6 +1749,216 @@ namespace Amazon.IdentityManagement
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SummaryStateType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityOutboundSignerDeletionStatusType.
+    /// </summary>
+    public class WorkloadIdentityOutboundSignerDeletionStatusType : ConstantClass
+    {
+        /// <summary>
+        /// Constant SUCCEEDED for WorkloadIdentityOutboundSignerDeletionStatusType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerDeletionStatusType SUCCEEDED = new WorkloadIdentityOutboundSignerDeletionStatusType("SUCCEEDED");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityOutboundSignerDeletionStatusType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityOutboundSignerDeletionStatusType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityOutboundSignerDeletionStatusType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityOutboundSignerDeletionStatusType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityOutboundSignerDeletionStatusType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityOutboundSignerStatusType.
+    /// </summary>
+    public class WorkloadIdentityOutboundSignerStatusType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for WorkloadIdentityOutboundSignerStatusType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerStatusType ACTIVE = new WorkloadIdentityOutboundSignerStatusType("ACTIVE");
+
+        /// <summary>
+        /// Constant INACTIVE for WorkloadIdentityOutboundSignerStatusType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerStatusType INACTIVE = new WorkloadIdentityOutboundSignerStatusType("INACTIVE");
+
+        /// <summary>
+        /// Constant IN_TRANSITION for WorkloadIdentityOutboundSignerStatusType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerStatusType IN_TRANSITION = new WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION");
+
+        /// <summary>
+        /// Constant VALIDATING for WorkloadIdentityOutboundSignerStatusType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerStatusType VALIDATING = new WorkloadIdentityOutboundSignerStatusType("VALIDATING");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityOutboundSignerStatusType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityOutboundSignerStatusType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityOutboundSignerStatusType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityOutboundSignerStatusType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityOutboundSignerStatusType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityOutboundSignerTypeType.
+    /// </summary>
+    public class WorkloadIdentityOutboundSignerTypeType : ConstantClass
+    {
+        /// <summary>
+        /// Constant JWT for WorkloadIdentityOutboundSignerTypeType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerTypeType JWT = new WorkloadIdentityOutboundSignerTypeType("JWT");
+
+        /// <summary>
+        /// Constant X509 for WorkloadIdentityOutboundSignerTypeType
+        /// </summary>
+        public static readonly WorkloadIdentityOutboundSignerTypeType X509 = new WorkloadIdentityOutboundSignerTypeType("X509");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityOutboundSignerTypeType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityOutboundSignerTypeType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityOutboundSignerTypeType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityOutboundSignerTypeType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityOutboundSignerTypeType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityProviderSchemeType.
+    /// </summary>
+    public class WorkloadIdentityProviderSchemeType : ConstantClass
+    {
+        /// <summary>
+        /// Constant NONE for WorkloadIdentityProviderSchemeType
+        /// </summary>
+        public static readonly WorkloadIdentityProviderSchemeType NONE = new WorkloadIdentityProviderSchemeType("NONE");
+
+        /// <summary>
+        /// Constant SPIFFE for WorkloadIdentityProviderSchemeType
+        /// </summary>
+        public static readonly WorkloadIdentityProviderSchemeType SPIFFE = new WorkloadIdentityProviderSchemeType("SPIFFE");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityProviderSchemeType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityProviderSchemeType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityProviderSchemeType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityProviderSchemeType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityProviderSchemeType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type WorkloadIdentityProviderScopeType.
+    /// </summary>
+    public class WorkloadIdentityProviderScopeType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCOUNT for WorkloadIdentityProviderScopeType
+        /// </summary>
+        public static readonly WorkloadIdentityProviderScopeType ACCOUNT = new WorkloadIdentityProviderScopeType("ACCOUNT");
+
+        /// <summary>
+        /// Constant ORGANIZATION for WorkloadIdentityProviderScopeType
+        /// </summary>
+        public static readonly WorkloadIdentityProviderScopeType ORGANIZATION = new WorkloadIdentityProviderScopeType("ORGANIZATION");
+
+        /// <summary>
+        /// Constructs a custom WorkloadIdentityProviderScopeType for a value not among the defined constants.
+        /// </summary>
+        public WorkloadIdentityProviderScopeType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static WorkloadIdentityProviderScopeType FindValue(string value)
+        {
+            return FindValue<WorkloadIdentityProviderScopeType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator WorkloadIdentityProviderScopeType(string value)
         {
             return FindValue(value);
         }

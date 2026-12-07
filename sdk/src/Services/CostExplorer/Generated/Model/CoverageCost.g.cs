@@ -30,14 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CostExplorer.Model
 {
     /// <summary>
-    /// How much it costs to run an instance.
+    /// The cost of the On-Demand Instance usage that reservations didn't cover.
     /// </summary>
     public partial class CoverageCost
     {
         /// <summary>
         /// Gets and sets the property OnDemandCost. 
         /// <para>
-        /// How much an On-Demand Instance costs.
+        /// The cost of the On-Demand Instance usage that reservations didn't cover (the usage
+        /// in <c>OnDemandHours</c>), at public On-Demand rates. It doesn't include Spot usage
+        /// or usage that Savings Plans covered. This isn't your billed cost. It's 0 for usage
+        /// that has no public On-Demand rate.
         /// </para>
         /// </summary>
         public string OnDemandCost { get; set; }

@@ -1,6 +1,42 @@
 <?xml version="1.0" encoding="utf-16"?>
 <property-value-rules>
   <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.CreateDataSubscriptionRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\x21-\x7E]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.CreateDataSubscriptionRequest.DatasetIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1/Dataset/(BilledRevenue_V1|CollectionsAndDisbursements_V1)|Agreement_V1/Dataset/AgreementsAndRenewals_V1|TaxItem_V1/Dataset/Tax_V1|Usage_V1/Dataset/Usage_V1|Marketing_V1/Dataset/(CustomerAgreements_V1|ListingPerformance_V1|SearchPerformance_V1|BuyWithAws_V1))$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.CreateDataSubscriptionRequest.KmsKeyArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-zA-Z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.CreateDataSubscriptionRequest.S3Arn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-zA-Z-]*:s3:::[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.CreateDataSubscriptionResponse.DataSubscriptionIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.DeleteDataSubscriptionRequest.DataSubscriptionIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MarketplaceReporting.Model.GetBuyerDashboardRequest.DashboardIdentifier</property>
     <min>1</min>
     <max>1023</max>
@@ -11,5 +47,84 @@
     <min>1</min>
     <max>1023</max>
     <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(Agreement_V1/Dashboard/AgreementSummary_V1|BillingEvent_V1/Dashboard/CostAnalysis_V1)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.GetDataSubscriptionRequest.DataSubscriptionIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.GetDataSubscriptionResponse.DataSubscriptionIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.GetDataSubscriptionResponse.DatasetIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1/Dataset/(BilledRevenue_V1|CollectionsAndDisbursements_V1)|Agreement_V1/Dataset/AgreementsAndRenewals_V1|TaxItem_V1/Dataset/Tax_V1|Usage_V1/Dataset/Usage_V1|Marketing_V1/Dataset/(CustomerAgreements_V1|ListingPerformance_V1|SearchPerformance_V1|BuyWithAws_V1))$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.GetDataSubscriptionResponse.DeliveryStatusMessage</property>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.GetDataSubscriptionResponse.KmsKeyArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-zA-Z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.GetDataSubscriptionResponse.S3Arn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-zA-Z-]*:s3:::[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.ListDataSubscriptionsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.ListDataSubscriptionsRequest.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.ListDataSubscriptionsResponse.NextToken</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.ListTagsForResourceRequest.ResourceArn</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.TagResourceRequest.ResourceArn</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.UntagResourceRequest.ResourceArn</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.DataSubscriptionSummary.DataSubscriptionIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceReporting.Model.DataSubscriptionSummary.DatasetIdentifier</property>
+    <min>1</min>
+    <max>1023</max>
+    <pattern>^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1/Dataset/(BilledRevenue_V1|CollectionsAndDisbursements_V1)|Agreement_V1/Dataset/AgreementsAndRenewals_V1|TaxItem_V1/Dataset/Tax_V1|Usage_V1/Dataset/Usage_V1|Marketing_V1/Dataset/(CustomerAgreements_V1|ListingPerformance_V1|SearchPerformance_V1|BuyWithAws_V1))$</pattern>
   </property-value-rule>
 </property-value-rules>

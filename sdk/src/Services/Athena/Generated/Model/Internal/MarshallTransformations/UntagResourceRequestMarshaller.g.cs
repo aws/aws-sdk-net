@@ -54,43 +54,28 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(UntagResourceRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.UntagResource";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "DELETE";
 
-            request.ResourcePath = "/";
-#if !NETFRAMEWORK
-            request.ContentStream = new PooledContentStream();
-            using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
-#else
-            using var memoryStream = new MemoryStream();
-            using var writer = new Utf8JsonWriter(memoryStream);
-#endif
-            writer.WriteStartObject();
-            var context = new JsonMarshallerContext(request, writer);
-            if (publicRequest.IsSetResourceARN())
+            if (publicRequest.TagKeys == null)
             {
-                context.Writer.WritePropertyName("ResourceARN");
-                context.Writer.WriteStringValue(publicRequest.ResourceARN);
+                throw new AmazonAthenaException("Request object does not have required field TagKeys set");
             }
+
             if (publicRequest.IsSetTagKeys())
             {
-                context.Writer.WritePropertyName("TagKeys");
-                context.Writer.WriteStartArray();
-                foreach (var publicRequestTagKeysListValue in publicRequest.TagKeys)
-                {
-                    context.Writer.WriteStringValue(publicRequestTagKeysListValue);
-                }
-                context.Writer.WriteEndArray();
+                request.ParameterCollection.Add("TagKeys", publicRequest.TagKeys);
             }
 
-            writer.WriteEndObject();
-            writer.Flush();
-#if NETFRAMEWORK
-            request.Content = memoryStream.ToArray();
-#endif
+            if (!publicRequest.IsSetResourceARN())
+            {
+                throw new AmazonAthenaException("Request object does not have required field ResourceARN set");
+            }
+            request.AddPathResource("{ResourceARN}", StringUtils.FromString(publicRequest.ResourceARN));
+
+            request.ResourcePath = "/tags/{ResourceARN}";
+
+            request.UseQueryString = true;
 
             return request;
         }

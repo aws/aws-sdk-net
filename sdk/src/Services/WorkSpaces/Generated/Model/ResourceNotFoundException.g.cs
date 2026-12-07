@@ -86,6 +86,19 @@ namespace Amazon.WorkSpaces.Model
         /// </summary>
         internal bool IsSetResourceId() => this.ResourceId != null;
 
+        /// <summary>
+        /// Gets and sets the property ResourceType. 
+        /// <para>
+        /// The type of the resource that wasn't found. This field is present only when known.
+        /// </para>
+        /// </summary>
+        public string ResourceType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResourceType property is set.
+        /// </summary>
+        internal bool IsSetResourceType() => this.ResourceType != null;
+
 #if !NETSTANDARD
         /// <summary>
         /// Constructs a new instance of the ResourceNotFoundException class with serialized data.
@@ -98,6 +111,7 @@ namespace Amazon.WorkSpaces.Model
             : base(info, context)
         {
             this.ResourceId = (string)info.GetValue("ResourceId", typeof(string));
+            this.ResourceType = (string)info.GetValue("ResourceType", typeof(string));
         }
 
         /// <summary>
@@ -111,6 +125,7 @@ namespace Amazon.WorkSpaces.Model
         {
             base.GetObjectData(info, context);
             info.AddValue("ResourceId", this.ResourceId);
+            info.AddValue("ResourceType", this.ResourceType);
         }
 #endif
     }

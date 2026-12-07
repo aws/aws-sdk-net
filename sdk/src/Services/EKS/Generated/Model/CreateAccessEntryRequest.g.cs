@@ -124,8 +124,8 @@ namespace Amazon.EKS.Model
         /// <para>
         /// The valid principals differ depending on the type of the access entry in the <c>type</c>
         /// field. For <c>STANDARD</c> access entries, you can use every IAM principal type. For
-        /// nodes (<c>EC2</c> (for EKS Auto Mode), <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>FARGATE_LINUX</c>,
-        /// and <c>HYBRID_LINUX</c>), the only valid ARN is IAM roles. You can't use the STS session
+        /// nodes (<c>EC2</c>, <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>FARGATE_LINUX</c>, and
+        /// <c>HYBRID_LINUX</c>), the only valid ARN is IAM roles. You can't use the STS session
         /// principal type with access entries because this is a temporary principal for each
         /// session and not a permanent identity that can be assigned permissions.
         /// </para>
@@ -170,8 +170,8 @@ namespace Amazon.EKS.Model
         /// Gets and sets the property Type. 
         /// <para>
         /// The type of the new access entry. Valid values are <c>STANDARD</c>, <c>FARGATE_LINUX</c>,
-        /// <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>EC2</c> (for EKS Auto Mode), <c>HYBRID_LINUX</c>,
-        /// and <c>HYPERPOD_LINUX</c>. 
+        /// <c>EC2_LINUX</c>, <c>EC2_WINDOWS</c>, <c>EC2</c>, <c>HYBRID_LINUX</c>, and <c>HYPERPOD_LINUX</c>.
+        /// 
         /// </para>
         ///  
         /// <para>

@@ -53,10 +53,38 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("amazonPay", targetDepth, ref reader))
+                {
+                    var unmarshaller = PaymentCredentialProviderConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.AmazonPay = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("awsBilling", targetDepth, ref reader))
+                {
+                    var unmarshaller = AwsBillingConnectorConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.AwsBilling = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("coinbaseCDP", targetDepth, ref reader))
                 {
                     var unmarshaller = PaymentCredentialProviderConfigurationUnmarshaller.Instance;
                     unmarshalledObject.CoinbaseCDP = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("payPal", targetDepth, ref reader))
+                {
+                    var unmarshaller = PaymentCredentialProviderConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.PayPal = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("stripe", targetDepth, ref reader))
+                {
+                    var unmarshaller = PaymentCredentialProviderConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.Stripe = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

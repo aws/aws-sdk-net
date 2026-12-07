@@ -195,7 +195,8 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
         if (testsOutputPath is not null)
         {
             var unitTestProjectFileWriter = new UnitTestProjectFileWriter(context);
-            EmitUnder(testsOutputPath, writtenTests, Path.Combine("UnitTests", $"AWSSDK.UnitTests.{context.ServiceName}.csproj"), unitTestProjectFileWriter.Write());
+            var embedsResources = Directory.Exists(Path.Combine(testsOutputPath, "UnitTests", "Custom", "EmbeddedResource"));
+            EmitUnder(testsOutputPath, writtenTests, Path.Combine("UnitTests", $"AWSSDK.UnitTests.{context.ServiceName}.csproj"), unitTestProjectFileWriter.Write(embedsResources));
         }
 
         var exceptionWriter = new ExceptionWriter(context, modelFileName);
@@ -253,7 +254,46 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
                 throw new GeneratorException("The service has no @documentation to write nuget-readme.md from.");
             }
 
-            Emit("nuget-readme.md", readme.Length > 0 ? readme : context.Metadata?.Synopsis ?? string.Empty);
+            if (readme.Length == 0)
+            {
+                readme = context.Metadata?.Synopsis ?? string.Empty;
+            }
+
+            var readmeWriter = new CodeWriter();
+            readmeWriter.WriteLine(readme);
+
+            // The getting started example calls the service's first operation. The request is left for
+            // the reader to fill in.
+            if (context.GeneratedOperations.Count > 0)
+            {
+                var exampleOperation = context.GeneratedOperations[0];
+
+                readmeWriter.WriteLine();
+                readmeWriter.WriteLine("## Getting started");
+                readmeWriter.WriteLine();
+                readmeWriter.WriteLine("```csharp");
+                readmeWriter.WriteLine($"using {context.Namespace};");
+                readmeWriter.WriteLine($"using {context.Namespace}.Model;");
+                readmeWriter.WriteLine();
+                readmeWriter.WriteLine($"var client = new {clientName}Client();");
+                readmeWriter.WriteLine($"var response = await client.{exampleOperation.Name}Async(new {exampleOperation.Name}Request");
+                readmeWriter.WriteLine("{");
+                readmeWriter.WriteLine("    // request parameters");
+                readmeWriter.WriteLine("});");
+                readmeWriter.WriteLine("```");
+            }
+
+            // A hand-written Custom/nuget-readme.md goes last, after a horizontal rule.
+            var customReadmePath = Path.Combine(outputPath, "Custom", "nuget-readme.md");
+            if (File.Exists(customReadmePath))
+            {
+                readmeWriter.WriteLine();
+                readmeWriter.WriteLine("---");
+                readmeWriter.WriteLine();
+                readmeWriter.WriteLine(File.ReadAllText(customReadmePath).TrimEnd());
+            }
+
+            Emit("nuget-readme.md", readmeWriter.ToRawString().Trim());
         }
 
         if (standalone is not null)
@@ -418,6 +458,11 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
 
             foreach (var paginatedOp in context.PaginatedOperations)
             {
+                if (context.Customizations.ExcludesPaginators(paginatedOp.Operation.Name))
+                {
+                    continue;
+                }
+
                 Emit(Path.Combine(model, $"I{paginatedOp.Operation.Name}Paginator.g.cs"), paginatorInterfaceWriter.Write(paginatedOp, cancellationToken));
                 Emit(Path.Combine(model, $"{paginatedOp.Operation.Name}Paginator.g.cs"), paginatorClassWriter.Write(paginatedOp, cancellationToken));
             }

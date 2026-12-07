@@ -123,6 +123,12 @@ namespace Amazon.NetworkManager.Model
         IGetSitesPaginator GetSites(GetSitesRequest request);
 
         /// <summary>
+        /// Paginator for GetSseConnectRoutes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IGetSseConnectRoutesPaginator GetSseConnectRoutes(GetSseConnectRoutesRequest request);
+
+        /// <summary>
         /// Paginator for GetTransitGatewayConnectPeerAssociations operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -183,6 +189,12 @@ namespace Amazon.NetworkManager.Model
         IListContextsPaginator ListContexts(ListContextsRequest request);
 
         /// <summary>
+        /// Paginator for ListCoreNetworkDryRunRoutes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListCoreNetworkDryRunRoutesPaginator ListCoreNetworkDryRunRoutes(ListCoreNetworkDryRunRoutesRequest request);
+
+        /// <summary>
         /// Paginator for ListCoreNetworkPolicyVersions operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -207,9 +219,39 @@ namespace Amazon.NetworkManager.Model
         IListCoreNetworksPaginator ListCoreNetworks(ListCoreNetworksRequest request);
 
         /// <summary>
+        /// Paginator for ListNetworkScopePrincipals operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListNetworkScopePrincipalsPaginator ListNetworkScopePrincipals(ListNetworkScopePrincipalsRequest request);
+
+        /// <summary>
+        /// Paginator for ListNetworkScopes operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListNetworkScopesPaginator ListNetworkScopes(ListNetworkScopesRequest request);
+
+        /// <summary>
         /// Paginator for ListPeerings operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListPeeringsPaginator ListPeerings(ListPeeringsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSSERegions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSSERegionsPaginator ListSSERegions(ListSSERegionsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSseConnectTransitGatewayAttachments operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSseConnectTransitGatewayAttachmentsPaginator ListSseConnectTransitGatewayAttachments(ListSseConnectTransitGatewayAttachmentsRequest request);
+
+        /// <summary>
+        /// Paginator for ListSseConnects operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListSseConnectsPaginator ListSseConnects(ListSseConnectsRequest request);
     }
 }

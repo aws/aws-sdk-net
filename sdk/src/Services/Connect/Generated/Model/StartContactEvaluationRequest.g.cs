@@ -83,6 +83,20 @@ namespace Amazon.Connect.Model
         internal bool IsSetContactId() => this.ContactId != null;
 
         /// <summary>
+        /// Gets and sets the property ContactParticipant. 
+        /// <para>
+        /// The target contact participant in this evaluation. Specify this when you need to evaluate
+        /// a particular automated participant, such as an AI agent or an Amazon Lex bot.
+        /// </para>
+        /// </summary>
+        public EvaluationContactParticipant ContactParticipant { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContactParticipant property is set.
+        /// </summary>
+        internal bool IsSetContactParticipant() => this.ContactParticipant != null;
+
+        /// <summary>
         /// Gets and sets the property EvaluationFormId. 
         /// <para>
         /// The unique identifier for the evaluation form.

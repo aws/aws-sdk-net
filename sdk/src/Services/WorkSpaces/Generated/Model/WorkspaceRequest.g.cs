@@ -35,6 +35,60 @@ namespace Amazon.WorkSpaces.Model
     public partial class WorkspaceRequest
     {
         /// <summary>
+        /// Gets and sets the property AgenticPersonaConfigurationId. 
+        /// <para>
+        /// The identifier of the agentic persona configuration to apply when you create the WorkSpace.
+        /// If you omit this field, the service creates the WorkSpace without a persona configuration.
+        /// </para>
+        ///  
+        /// <para>
+        /// The persona configuration must be in your account, and your account must have its
+        /// agentic models set up. The models in the persona configuration must be allowed for
+        /// your account, and its connectors must be activated.
+        /// </para>
+        ///  
+        /// <para>
+        /// The bundle must meet all of these requirements:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// It runs Windows Server 2025.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// It uses the DCV (formerly WSP) protocol.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// It isn't a Bring Your Own License or Bring Your Own Protocol bundle.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// It doesn't use the Value, Standard, or Performance compute type.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If the persona configuration isn't found or your account can't use it, the request
+        /// is listed in <c>FailedRequests</c> with the error code <c>AgenticWorkspaceInvalidPersona</c>,
+        /// and the WorkSpace isn't created. An unsupported bundle is also listed in <c>FailedRequests</c>,
+        /// and the WorkSpace isn't created.
+        /// </para>
+        ///  
+        /// <para>
+        /// A WorkSpace that you create with a persona configuration has the <c>AGENTIC</c> category.
+        /// If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace
+        /// goes to the <c>ERROR</c> state with the error code <c>AgenticConfiguration.PersonaNotFound</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 14, Max = 64)]
+        public string AgenticPersonaConfigurationId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgenticPersonaConfigurationId property is set.
+        /// </summary>
+        internal bool IsSetAgenticPersonaConfigurationId() => this.AgenticPersonaConfigurationId != null;
+
+        /// <summary>
         /// Gets and sets the property BundleId. 
         /// <para>
         /// The identifier of the bundle for the WorkSpace. You can use <a>DescribeWorkspaceBundles</a>

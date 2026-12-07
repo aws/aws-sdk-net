@@ -938,4 +938,10 @@
     <max>64</max>
     <pattern>^[0-9a-z]+$</pattern>
   </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EMRContainers.Model.VirtualCluster.StateDetails</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
 </property-value-rules>

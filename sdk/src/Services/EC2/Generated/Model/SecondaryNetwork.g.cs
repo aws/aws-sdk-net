@@ -35,9 +35,52 @@ namespace Amazon.EC2.Model
     public partial class SecondaryNetwork
     {
         /// <summary>
+        /// Gets and sets the property AvailabilityZone. 
+        /// <para>
+        /// The Availability Zone of the secondary network. This value is returned only for <c>virtual-edge</c>
+        /// secondary networks.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZone { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZone property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZone() => this.AvailabilityZone != null;
+
+        /// <summary>
+        /// Gets and sets the property AvailabilityZoneId. 
+        /// <para>
+        /// The ID of the Availability Zone of the secondary network. This value is returned only
+        /// for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZoneId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZoneId property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZoneId() => this.AvailabilityZoneId != null;
+
+        /// <summary>
+        /// Gets and sets the property DefaultNativeVlan. 
+        /// <para>
+        /// The default native VLAN ID for the secondary network. This value is returned only
+        /// for <c>virtual-edge</c> secondary networks.
+        /// </para>
+        /// </summary>
+        public int? DefaultNativeVlan { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultNativeVlan property is set.
+        /// </summary>
+        internal bool IsSetDefaultNativeVlan() => this.DefaultNativeVlan.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Ipv4CidrBlockAssociations. 
         /// <para>
-        /// Information about the IPv4 CIDR blocks associated with the secondary network.
+        /// Information about the IPv4 CIDR blocks associated with the secondary network. This
+        /// value is returned only for <c>rdma</c> secondary networks.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -149,5 +192,19 @@ namespace Amazon.EC2.Model
         /// Checks to see if the Type property is set.
         /// </summary>
         internal bool IsSetType() => this.Type != null;
+
+        /// <summary>
+        /// Gets and sets the property VlanMode. 
+        /// <para>
+        /// The VLAN mode of the secondary network. This value is returned only for <c>virtual-edge</c>
+        /// secondary networks.
+        /// </para>
+        /// </summary>
+        public SecondaryNetworkVlanMode VlanMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VlanMode property is set.
+        /// </summary>
+        internal bool IsSetVlanMode() => this.VlanMode != null;
     }
 }

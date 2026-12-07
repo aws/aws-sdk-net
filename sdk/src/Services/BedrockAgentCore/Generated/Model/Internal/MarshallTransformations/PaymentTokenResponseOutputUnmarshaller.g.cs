@@ -60,10 +60,24 @@ namespace Amazon.BedrockAgentCore.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("payPalTokenResponse", targetDepth, ref reader))
+                {
+                    var unmarshaller = PayPalTokenResponseOutputUnmarshaller.Instance;
+                    unmarshalledObject.PayPalTokenResponse = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("stripePrivyTokenResponse", targetDepth, ref reader))
                 {
                     var unmarshaller = StripePrivyTokenResponseOutputUnmarshaller.Instance;
                     unmarshalledObject.StripePrivyTokenResponse = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("stripeTokenResponse", targetDepth, ref reader))
+                {
+                    var unmarshaller = StripeTokenResponseOutputUnmarshaller.Instance;
+                    unmarshalledObject.StripeTokenResponse = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

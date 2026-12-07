@@ -30,7 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ElasticFileSystem.Model
 {
     /// <summary>
-    /// Returned if <c>no backup</c> is specified for a One Zone EFS file system.
+    /// Returned if the specified IAM policy or resource policy cannot be located or accessed.
+    /// Depending on the action being performed, the error may also be returned if the default
+    /// file system policy is in effect for the EFS file system or if no backup policy is
+    /// specified.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

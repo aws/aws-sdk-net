@@ -151,6 +151,26 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetCapacityProviderConfiguration() => this.CapacityProviderConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property CpuConfigurations. 
+        /// <para>
+        /// The CPU configurations for the AgentCore Runtime.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 1)]
+        public List<CpuConfiguration> CpuConfigurations { get; set; } = AWSConfigs.InitializeCollections ? new List<CpuConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the CpuConfigurations property is set.
+        /// </summary>
+        internal bool IsSetCpuConfigurations() => this.CpuConfigurations != null && (this.CpuConfigurations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property CreatedAt. 
         /// <para>
         /// The timestamp when the AgentCore Runtime was created.
@@ -327,6 +347,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetProtocolConfiguration() => this.ProtocolConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property QuarantineStatus. 
+        /// <para>
+        /// The quarantine status of the AgentCore Runtime. This field is present only when the
+        /// runtime is quarantined or its quarantine is being applied or lifted. A quarantined
+        /// AgentCore Runtime can't be invoked.
+        /// </para>
+        /// </summary>
+        public AgentRuntimeQuarantineStatus QuarantineStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuarantineStatus property is set.
+        /// </summary>
+        internal bool IsSetQuarantineStatus() => this.QuarantineStatus != null;
+
+        /// <summary>
         /// Gets and sets the property RequestHeaderConfiguration. 
         /// <para>
         /// Configuration for HTTP request headers that will be passed through to the runtime.
@@ -399,5 +434,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the WorkloadIdentityDetails property is set.
         /// </summary>
         internal bool IsSetWorkloadIdentityDetails() => this.WorkloadIdentityDetails != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the workload identity template that the AgentCore
+        /// Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity
+        /// workload identity, so <c>workloadIdentityDetails</c> isn't returned for it.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

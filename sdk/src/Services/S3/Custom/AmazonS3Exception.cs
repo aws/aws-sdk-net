@@ -24,7 +24,7 @@ namespace Amazon.S3
     /// <summary>
     /// Base exception for S3 errors.
     /// </summary>
-#if !NETSTANDARD
+#if NETFRAMEWORK
     [Serializable]
 #endif
     public class AmazonS3Exception : AmazonServiceException
@@ -166,7 +166,7 @@ namespace Amazon.S3
         #endregion
 
 
-#if !NETSTANDARD
+#if NETFRAMEWORK
         /// <summary>
         /// Constructs a new instance of the AmazonS3Exception class with serialized data.
         /// </summary>

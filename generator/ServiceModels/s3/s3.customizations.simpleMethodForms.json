@@ -1,5 +1,4 @@
 {
-    "suppressSimpleMethodExceptionDocs": true,
     "simpleMethods": {
         "operations": {
             "AbortMultipartUpload": {

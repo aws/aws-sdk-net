@@ -48,6 +48,17 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetSloRule())
+            {
+                context.Writer.WriteTextString("sloRule");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = SloRuleMarshaller.Instance;
+                marshaller.Marshall(requestObject.SloRule, context);
+
+                context.Writer.WriteEndMap();
+            }
+
             if (requestObject.IsSetTelemetryRule())
             {
                 context.Writer.WriteTextString("telemetryRule");

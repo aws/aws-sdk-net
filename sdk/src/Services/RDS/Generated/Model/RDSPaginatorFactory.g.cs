@@ -41,6 +41,14 @@ namespace Amazon.RDS.Model
         }
 
         /// <summary>
+        /// Paginator for DescribeBranches operation
+        /// </summary>
+        public IDescribeBranchesPaginator DescribeBranches(DescribeBranchesRequest request)
+        {
+            return new DescribeBranchesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeCertificates operation
         /// </summary>
         public IDescribeCertificatesPaginator DescribeCertificates(DescribeCertificatesRequest request)
@@ -81,6 +89,38 @@ namespace Amazon.RDS.Model
         }
 
         /// <summary>
+        /// Paginator for DescribeDBClusterGroupAutomatedBackupMembers operation
+        /// </summary>
+        public IDescribeDBClusterGroupAutomatedBackupMembersPaginator DescribeDBClusterGroupAutomatedBackupMembers(DescribeDBClusterGroupAutomatedBackupMembersRequest request)
+        {
+            return new DescribeDBClusterGroupAutomatedBackupMembersPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterGroupAutomatedBackups operation
+        /// </summary>
+        public IDescribeDBClusterGroupAutomatedBackupsPaginator DescribeDBClusterGroupAutomatedBackups(DescribeDBClusterGroupAutomatedBackupsRequest request)
+        {
+            return new DescribeDBClusterGroupAutomatedBackupsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterGroupSnapshots operation
+        /// </summary>
+        public IDescribeDBClusterGroupSnapshotsPaginator DescribeDBClusterGroupSnapshots(DescribeDBClusterGroupSnapshotsRequest request)
+        {
+            return new DescribeDBClusterGroupSnapshotsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterGroups operation
+        /// </summary>
+        public IDescribeDBClusterGroupsPaginator DescribeDBClusterGroups(DescribeDBClusterGroupsRequest request)
+        {
+            return new DescribeDBClusterGroupsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeDBClusterParameterGroups operation
         /// </summary>
         public IDescribeDBClusterParameterGroupsPaginator DescribeDBClusterParameterGroups(DescribeDBClusterParameterGroupsRequest request)
@@ -94,6 +134,14 @@ namespace Amazon.RDS.Model
         public IDescribeDBClusterParametersPaginator DescribeDBClusterParameters(DescribeDBClusterParametersRequest request)
         {
             return new DescribeDBClusterParametersPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeDBClusterSnapshotDataGroups operation
+        /// </summary>
+        public IDescribeDBClusterSnapshotDataGroupsPaginator DescribeDBClusterSnapshotDataGroups(DescribeDBClusterSnapshotDataGroupsRequest request)
+        {
+            return new DescribeDBClusterSnapshotDataGroupsPaginator(this.client, request);
         }
 
         /// <summary>
@@ -238,6 +286,22 @@ namespace Amazon.RDS.Model
         public IDescribeDBSubnetGroupsPaginator DescribeDBSubnetGroups(DescribeDBSubnetGroupsRequest request)
         {
             return new DescribeDBSubnetGroupsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeDataGroupRestoreWindows operation
+        /// </summary>
+        public IDescribeDataGroupRestoreWindowsPaginator DescribeDataGroupRestoreWindows(DescribeDataGroupRestoreWindowsRequest request)
+        {
+            return new DescribeDataGroupRestoreWindowsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for DescribeDataGroups operation
+        /// </summary>
+        public IDescribeDataGroupsPaginator DescribeDataGroups(DescribeDataGroupsRequest request)
+        {
+            return new DescribeDataGroupsPaginator(this.client, request);
         }
 
         /// <summary>

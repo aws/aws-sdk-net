@@ -282,6 +282,93 @@ namespace Amazon.Athena
     }
 
     /// <summary>
+    /// Constants used for properties of type CompatibilityConfidence.
+    /// </summary>
+    public class CompatibilityConfidence : ConstantClass
+    {
+        /// <summary>
+        /// Constant NO_TRANSLATION_NEEDED for CompatibilityConfidence
+        /// </summary>
+        public static readonly CompatibilityConfidence NO_TRANSLATION_NEEDED = new CompatibilityConfidence("NO_TRANSLATION_NEEDED");
+
+        /// <summary>
+        /// Constant TRANSLATED_TO_TARGET_DIALECT for CompatibilityConfidence
+        /// </summary>
+        public static readonly CompatibilityConfidence TRANSLATED_TO_TARGET_DIALECT = new CompatibilityConfidence("TRANSLATED_TO_TARGET_DIALECT");
+
+        /// <summary>
+        /// Constant TRANSLATION_NEEDS_HUMAN_REVIEW for CompatibilityConfidence
+        /// </summary>
+        public static readonly CompatibilityConfidence TRANSLATION_NEEDS_HUMAN_REVIEW = new CompatibilityConfidence("TRANSLATION_NEEDS_HUMAN_REVIEW");
+
+        /// <summary>
+        /// Constructs a custom CompatibilityConfidence for a value not among the defined constants.
+        /// </summary>
+        public CompatibilityConfidence(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CompatibilityConfidence FindValue(string value)
+        {
+            return FindValue<CompatibilityConfidence>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CompatibilityConfidence(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type CompatibilityStatus.
+    /// </summary>
+    public class CompatibilityStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for CompatibilityStatus
+        /// </summary>
+        public static readonly CompatibilityStatus FAILED = new CompatibilityStatus("FAILED");
+
+        /// <summary>
+        /// Constant SUCCEEDED for CompatibilityStatus
+        /// </summary>
+        public static readonly CompatibilityStatus SUCCEEDED = new CompatibilityStatus("SUCCEEDED");
+
+        /// <summary>
+        /// Constructs a custom CompatibilityStatus for a value not among the defined constants.
+        /// </summary>
+        public CompatibilityStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CompatibilityStatus FindValue(string value)
+        {
+            return FindValue<CompatibilityStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CompatibilityStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ConnectionType.
     /// </summary>
     public class ConnectionType : ConstantClass

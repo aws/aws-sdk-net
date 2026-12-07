@@ -79,7 +79,9 @@ namespace Amazon.Util.Internal
                 return _root.RegionEndpoint;
             }
 
-            endpoint = GetAuthority(endpoint.ToLower());
+#pragma warning disable CA1308 // Hostnames are compared in lowercase
+            endpoint = GetAuthority(endpoint.ToLowerInvariant());
+#pragma warning restore CA1308
 
             var exactRegion = FindExactRegion(endpoint);
             if (exactRegion != null && exactRegion.UseThisValue)

@@ -147,5 +147,20 @@ namespace Amazon.ECR.Model
         /// Checks to see if the UpstreamRepositoryPrefix property is set.
         /// </summary>
         internal bool IsSetUpstreamRepositoryPrefix() => this.UpstreamRepositoryPrefix != null;
+
+        /// <summary>
+        /// Gets and sets the property UpstreamRoleArn. 
+        /// <para>
+        /// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR
+        /// Public Premium upstream registry.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 2048)]
+        public string UpstreamRoleArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UpstreamRoleArn property is set.
+        /// </summary>
+        internal bool IsSetUpstreamRoleArn() => this.UpstreamRoleArn != null;
     }
 }

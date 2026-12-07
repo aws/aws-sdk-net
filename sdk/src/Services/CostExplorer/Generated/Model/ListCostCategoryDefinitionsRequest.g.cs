@@ -92,7 +92,8 @@ namespace Amazon.CostExplorer.Model
         /// on the latest version. If the filter is present, the result only includes Cost Categories
         /// that supports input resource type. If the filter isn't provided, no filtering is applied.
         /// The valid values are <c>billing:rispgroupsharing</c>, <c>billing:billingview</c>,
-        /// and <c>billing:creditsharing</c>. 
+        /// <c>billing:creditsharing</c>, <c>billing:benefitlevelsharing</c>, and <c>billing:benefitgroupsharing</c>.
+        /// 
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

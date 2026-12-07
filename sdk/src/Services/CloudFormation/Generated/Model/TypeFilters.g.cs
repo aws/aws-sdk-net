@@ -39,20 +39,17 @@ namespace Amazon.CloudFormation.Model
         /// <para>
         /// The category of extensions to return.
         /// </para>
-        ///  <ul> <li> 
+        ///  <dl> <dt> REGISTERED </dt> <dd> 
         /// <para>
-        ///  <c>REGISTERED</c>: Private extensions that have been registered for this account
-        /// and Region.
+        /// Private extensions that have been registered for this account and Region.
         /// </para>
-        ///  </li> <li> 
+        ///  </dd> <dt> ACTIVATED </dt> <dd> 
         /// <para>
-        ///  <c>ACTIVATED</c>: Public extensions that have been activated for this account and
-        /// Region.
+        /// Public extensions that have been activated for this account and Region.
         /// </para>
-        ///  </li> <li> 
+        ///  </dd> <dt> THIRD_PARTY </dt> <dd> 
         /// <para>
-        ///  <c>THIRD_PARTY</c>: Extensions available for use from publishers other than Amazon.
-        /// This includes:
+        /// Extensions available for use from publishers other than Amazon. This includes:
         /// </para>
         ///  <ul> <li> 
         /// <para>
@@ -62,11 +59,16 @@ namespace Amazon.CloudFormation.Model
         /// <para>
         /// Public extensions from publishers other than Amazon, whether activated or not.
         /// </para>
-        ///  </li> </ul> </li> <li> 
+        ///  </li> </ul> </dd> <dt> AWS_TYPES </dt> <dd> 
         /// <para>
-        ///  <c>AWS_TYPES</c>: Extensions available for use from Amazon.
+        /// Extensions available for use from Amazon.
         /// </para>
-        ///  </li> </ul>
+        ///  </dd> <dt> AWS_MANAGED </dt> <dd> 
+        /// <para>
+        /// Hooks managed by Amazon. Use with <c>Type</c> set to <c>HOOK</c> and <c>Visibility</c>
+        /// set to <c>PUBLIC</c>.
+        /// </para>
+        ///  </dd> </dl>
         /// </summary>
         public Category Category { get; set; }
 

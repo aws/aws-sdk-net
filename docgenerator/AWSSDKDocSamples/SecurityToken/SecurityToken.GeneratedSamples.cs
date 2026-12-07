@@ -181,6 +181,26 @@ namespace AWSSDKDocSamples.Amazon.SecurityToken.Generated
             #endregion
         }
 
+        public void SecurityTokenServiceGetCertificate()
+        {
+            #region GetCertificate-1
+
+            var client = new AmazonSecurityTokenServiceClient();
+            var response = client.GetCertificate(new GetCertificateRequest
+            {
+                CertificateSigningRequest = "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----",
+                MaxDurationSeconds = 3600
+            });
+
+            string certificate = response.Certificate;
+            string certificateChain = response.CertificateChain;
+            DateTime? notAfter = response.NotAfter;
+            DateTime? notBefore = response.NotBefore;
+            string subject = response.Subject;
+
+            #endregion
+        }
+
         public void SecurityTokenServiceGetFederationToken()
         {
             #region GetFederationToken-1
@@ -210,6 +230,25 @@ namespace AWSSDKDocSamples.Amazon.SecurityToken.Generated
             #endregion
         }
 
+        public void SecurityTokenServiceGetScopedCredentials()
+        {
+            #region GetScopedCredentials-1
+
+            var client = new AmazonSecurityTokenServiceClient();
+            var response = client.GetScopedCredentials(new GetScopedCredentialsRequest
+            {
+                DurationSeconds = 3600,
+                Policy = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::example-bucket/*\"}]}"
+            });
+
+            Credentials credentials = response.Credentials;
+            int? scopedPoliciesCount = response.ScopedPoliciesCount;
+            ScopedSession sessionInfo = response.SessionInfo;
+            string sourceIdentity = response.SourceIdentity;
+
+            #endregion
+        }
+
         public void SecurityTokenServiceGetSessionToken()
         {
             #region GetSessionToken-1
@@ -223,6 +262,44 @@ namespace AWSSDKDocSamples.Amazon.SecurityToken.Generated
             });
 
             Credentials credentials = response.Credentials;
+
+            #endregion
+        }
+
+        public void SecurityTokenServiceGetTrustBundles()
+        {
+            #region GetTrustBundles-1
+
+            var client = new AmazonSecurityTokenServiceClient();
+            var response = client.GetTrustBundles(new GetTrustBundlesRequest
+            {
+                ProviderArn = "arn:aws:iam::444455556666:workload-identity-provider/provider-id"
+            });
+
+            List<TrustBundleEntry> trustBundles = response.TrustBundles;
+
+            #endregion
+        }
+
+        public void SecurityTokenServiceIssueWorkloadIdentityContext()
+        {
+            #region IssueWorkloadIdentityContext-1
+
+            var client = new AmazonSecurityTokenServiceClient();
+            var response = client.IssueWorkloadIdentityContext(new IssueWorkloadIdentityContextRequest
+            {
+                AttestationDocument = "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}",
+                DurationSeconds = 60,
+                SessionDurationSeconds = 3600,
+                TargetRoleArn = "arn:aws:iam::444455556666:role/checkout-role",
+                WorkloadIdentityTemplateArn = "arn:aws:iam::444455556666:workload-identity-template/checkout"
+            });
+
+            string audience = response.Audience;
+            DateTime? expiration = response.Expiration;
+            ProvidedContext providedContext = response.ProvidedContext;
+            DateTime? sessionExpiration = response.SessionExpiration;
+            string subject = response.Subject;
 
             #endregion
         }

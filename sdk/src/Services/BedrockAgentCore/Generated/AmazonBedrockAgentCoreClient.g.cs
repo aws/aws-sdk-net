@@ -249,6 +249,122 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Authorize a payment intent with its stored payment connector. Completes provider authorization
+        /// and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or
+        /// CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side
+        /// verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory
+        /// server call that produces the authorization/charge-permission. The partnerCallbackResult
+        /// varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required
+        /// - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AuthorizePaymentIntent service method.</param>
+        /// <returns>The response from the AuthorizePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent">REST API Reference for AuthorizePaymentIntent Operation</seealso>
+        public virtual AuthorizePaymentIntentResponse AuthorizePaymentIntent(AuthorizePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AuthorizePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AuthorizePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<AuthorizePaymentIntentResponse>(request, options);
+        }
+#else
+        internal virtual AuthorizePaymentIntentResponse AuthorizePaymentIntent(AuthorizePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AuthorizePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AuthorizePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<AuthorizePaymentIntentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Authorize a payment intent with its stored payment connector. Completes provider authorization
+        /// and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or
+        /// CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side
+        /// verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory
+        /// server call that produces the authorization/charge-permission. The partnerCallbackResult
+        /// varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required
+        /// - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AuthorizePaymentIntent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AuthorizePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent">REST API Reference for AuthorizePaymentIntent Operation</seealso>
+        public virtual Task<AuthorizePaymentIntentResponse> AuthorizePaymentIntentAsync(AuthorizePaymentIntentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = AuthorizePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = AuthorizePaymentIntentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<AuthorizePaymentIntentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates multiple memory records in a single batch operation for the specified memory
         /// with custom content.
         /// </summary>
@@ -547,6 +663,238 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization
+        /// intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization
+        /// released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be
+        /// cancelled. Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelPaymentIntent service method.</param>
+        /// <returns>The response from the CancelPaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent">REST API Reference for CancelPaymentIntent Operation</seealso>
+        public virtual CancelPaymentIntentResponse CancelPaymentIntent(CancelPaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CancelPaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CancelPaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<CancelPaymentIntentResponse>(request, options);
+        }
+#else
+        internal virtual CancelPaymentIntentResponse CancelPaymentIntent(CancelPaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CancelPaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CancelPaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<CancelPaymentIntentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization
+        /// intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization
+        /// released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be
+        /// cancelled. Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelPaymentIntent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CancelPaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent">REST API Reference for CancelPaymentIntent Operation</seealso>
+        public virtual Task<CancelPaymentIntentResponse> CancelPaymentIntentAsync(CancelPaymentIntentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CancelPaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CancelPaymentIntentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CancelPaymentIntentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
+        /// Settles funds held at Authorize using the intent's partnerAuthorizationReference.
+        /// Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
+        /// INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
+        /// If the provider accepts the capture but has not settled it yet (e.g. PayPal capture
+        /// status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
+        /// in the intent's capturedAmount, and the intent status is unchanged. Do not retry with
+        /// a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent
+        /// call first refreshes pending captures, and GetPaymentIntent lists them. Authentication:
+        /// IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CapturePaymentIntent service method.</param>
+        /// <returns>The response from the CapturePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent">REST API Reference for CapturePaymentIntent Operation</seealso>
+        public virtual CapturePaymentIntentResponse CapturePaymentIntent(CapturePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CapturePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CapturePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<CapturePaymentIntentResponse>(request, options);
+        }
+#else
+        internal virtual CapturePaymentIntentResponse CapturePaymentIntent(CapturePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CapturePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CapturePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<CapturePaymentIntentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
+        /// Settles funds held at Authorize using the intent's partnerAuthorizationReference.
+        /// Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
+        /// INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
+        /// If the provider accepts the capture but has not settled it yet (e.g. PayPal capture
+        /// status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
+        /// in the intent's capturedAmount, and the intent status is unchanged. Do not retry with
+        /// a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent
+        /// call first refreshes pending captures, and GetPaymentIntent lists them. Authentication:
+        /// IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CapturePaymentIntent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CapturePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent">REST API Reference for CapturePaymentIntent Operation</seealso>
+        public virtual Task<CapturePaymentIntentResponse> CapturePaymentIntentAsync(CapturePaymentIntentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CapturePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CapturePaymentIntentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CapturePaymentIntentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CompleteResourceTokenAuth service method.</param>
@@ -761,6 +1109,112 @@ namespace Amazon.BedrockAgentCore
             options.ResponseUnmarshaller = CreateABTestResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateABTestResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
+        /// Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBuyerApprovalUrl service method.</param>
+        /// <returns>The response from the CreateBuyerApprovalUrl service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl">REST API Reference for CreateBuyerApprovalUrl Operation</seealso>
+        public virtual CreateBuyerApprovalUrlResponse CreateBuyerApprovalUrl(CreateBuyerApprovalUrlRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateBuyerApprovalUrlRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateBuyerApprovalUrlResponseUnmarshaller.Instance;
+
+            return Invoke<CreateBuyerApprovalUrlResponse>(request, options);
+        }
+#else
+        internal virtual CreateBuyerApprovalUrlResponse CreateBuyerApprovalUrl(CreateBuyerApprovalUrlRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateBuyerApprovalUrlRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateBuyerApprovalUrlResponseUnmarshaller.Instance;
+
+            return Invoke<CreateBuyerApprovalUrlResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
+        /// Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBuyerApprovalUrl service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateBuyerApprovalUrl service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl">REST API Reference for CreateBuyerApprovalUrl Operation</seealso>
+        public virtual Task<CreateBuyerApprovalUrlResponse> CreateBuyerApprovalUrlAsync(CreateBuyerApprovalUrlRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateBuyerApprovalUrlRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateBuyerApprovalUrlResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateBuyerApprovalUrlResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1023,6 +1477,126 @@ namespace Amazon.BedrockAgentCore
             options.ResponseUnmarshaller = CreatePaymentInstrumentResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreatePaymentInstrumentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Create a new payment intent. A payment intent represents a customer's intention to
+        /// make a payment. It captures the checkout details (line items, total amount, return
+        /// URL) and serves as the entry point for the traditional payment flow before a specific
+        /// connector is selected. Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePaymentIntent service method.</param>
+        /// <returns>The response from the CreatePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ServiceQuotaExceededException">
+        /// The exception that occurs when the request would cause a service quota to be exceeded.
+        /// Review your service quotas and either reduce your request rate or request a quota
+        /// increase.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent">REST API Reference for CreatePaymentIntent Operation</seealso>
+        public virtual CreatePaymentIntentResponse CreatePaymentIntent(CreatePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePaymentIntentResponse>(request, options);
+        }
+#else
+        internal virtual CreatePaymentIntentResponse CreatePaymentIntent(CreatePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePaymentIntentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Create a new payment intent. A payment intent represents a customer's intention to
+        /// make a payment. It captures the checkout details (line items, total amount, return
+        /// URL) and serves as the entry point for the traditional payment flow before a specific
+        /// connector is selected. Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePaymentIntent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreatePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ServiceQuotaExceededException">
+        /// The exception that occurs when the request would cause a service quota to be exceeded.
+        /// Review your service quotas and either reduce your request rate or request a quota
+        /// increase.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent">REST API Reference for CreatePaymentIntent Operation</seealso>
+        public virtual Task<CreatePaymentIntentResponse> CreatePaymentIntentAsync(CreatePaymentIntentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePaymentIntentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreatePaymentIntentResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3523,6 +4097,102 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Get a payment intent by ID. Returns the full payment intent record from the database.
+        /// Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPaymentIntent service method.</param>
+        /// <returns>The response from the GetPaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent">REST API Reference for GetPaymentIntent Operation</seealso>
+        public virtual GetPaymentIntentResponse GetPaymentIntent(GetPaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<GetPaymentIntentResponse>(request, options);
+        }
+#else
+        internal virtual GetPaymentIntentResponse GetPaymentIntent(GetPaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<GetPaymentIntentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Get a payment intent by ID. Returns the full payment intent record from the database.
+        /// Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPaymentIntent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent">REST API Reference for GetPaymentIntent Operation</seealso>
+        public virtual Task<GetPaymentIntentResponse> GetPaymentIntentAsync(GetPaymentIntentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPaymentIntentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetPaymentIntentResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Get a payment session.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPaymentSession service method.</param>
@@ -4437,6 +5107,116 @@ namespace Amazon.BedrockAgentCore
             options.ResponseUnmarshaller = IngestDataResponseUnmarshaller.Instance;
 
             return InvokeAsync<IngestDataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Initiate the approved payment intent with its stored payment connector. Creates a
+        /// partner-side payment session only after Buyer Approval is confirmed for the current
+        /// PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded
+        /// by the service. Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the InitiatePaymentIntent service method.</param>
+        /// <returns>The response from the InitiatePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent">REST API Reference for InitiatePaymentIntent Operation</seealso>
+        public virtual InitiatePaymentIntentResponse InitiatePaymentIntent(InitiatePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = InitiatePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = InitiatePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<InitiatePaymentIntentResponse>(request, options);
+        }
+#else
+        internal virtual InitiatePaymentIntentResponse InitiatePaymentIntent(InitiatePaymentIntentRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = InitiatePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = InitiatePaymentIntentResponseUnmarshaller.Instance;
+
+            return Invoke<InitiatePaymentIntentResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Initiate the approved payment intent with its stored payment connector. Creates a
+        /// partner-side payment session only after Buyer Approval is confirmed for the current
+        /// PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded
+        /// by the service. Authentication: IAM or OAuth
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the InitiatePaymentIntent service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the InitiatePaymentIntent service method, as returned by BedrockAgentCore.</returns>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.AccessDeniedException">
+        /// The exception that occurs when you do not have sufficient permissions to perform an
+        /// action. Verify that your IAM policy includes the necessary permissions for the operation
+        /// you are trying to perform.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ConflictException">
+        /// The exception that occurs when the request conflicts with the current state of the
+        /// resource. This can happen when trying to modify a resource that is currently being
+        /// modified by another request, or when trying to create a resource that already exists.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.InternalServerException">
+        /// The exception that occurs when the service encounters an unexpected internal error.
+        /// This is a temporary condition that will resolve itself with retries. We recommend
+        /// implementing exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ResourceNotFoundException">
+        /// The exception that occurs when the specified resource does not exist. This can happen
+        /// when using an invalid identifier or when trying to access a resource that has been
+        /// deleted.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ThrottlingException">
+        /// The exception that occurs when the request was denied due to request throttling. This
+        /// happens when you exceed the allowed request rate for an operation. Reduce the frequency
+        /// of requests or implement exponential backoff retry logic in your application.
+        /// </exception>
+        /// <exception cref="Amazon.BedrockAgentCore.Model.ValidationException">
+        /// The exception that occurs when the input fails to satisfy the constraints specified
+        /// by the service. Check the error message for details about which input parameter is
+        /// invalid and correct your request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent">REST API Reference for InitiatePaymentIntent Operation</seealso>
+        public virtual Task<InitiatePaymentIntentResponse> InitiatePaymentIntentAsync(InitiatePaymentIntentRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = InitiatePaymentIntentRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = InitiatePaymentIntentResponseUnmarshaller.Instance;
+
+            return InvokeAsync<InitiatePaymentIntentResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

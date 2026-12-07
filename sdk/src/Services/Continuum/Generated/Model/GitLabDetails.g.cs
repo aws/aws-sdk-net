@@ -35,9 +35,11 @@ namespace Amazon.Continuum.Model
     public partial class GitLabDetails
     {
         /// <summary>
-        /// Gets and sets the property ExpiresAt. The expiry of the stored access token, for non-rotating
-        /// tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation
-        /// is AUTOMATIC.
+        /// Gets and sets the property ExpiresAt. 
+        /// <para>
+        /// The expiry of the stored access token, for non-rotating tokens only. A rotated token's
+        /// original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.
+        /// </para>
         /// </summary>
         public DateTime? ExpiresAt { get; set; }
 
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExpiresAt() => this.ExpiresAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property InstanceUrl. The HTTPS base URL of the GitLab instance.
+        /// Gets and sets the property InstanceUrl. 
+        /// <para>
+        /// The HTTPS base URL of the GitLab instance.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 9, Max = 2083)]
         public string InstanceUrl { get; set; }
@@ -58,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetInstanceUrl() => this.InstanceUrl != null;
 
         /// <summary>
-        /// Gets and sets the property TargetPath. The group or project path the integration targets.
+        /// Gets and sets the property TargetPath. 
+        /// <para>
+        /// The group or project path the integration targets.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string TargetPath { get; set; }
@@ -69,8 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetTargetPath() => this.TargetPath != null;
 
         /// <summary>
-        /// Gets and sets the property TargetType. Whether the integration targets a group or
-        /// a single project.
+        /// Gets and sets the property TargetType. 
+        /// <para>
+        /// Whether the integration targets a group or a single project.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public GitLabTargetType TargetType { get; set; }
@@ -81,9 +91,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetTargetType() => this.TargetType != null;
 
         /// <summary>
-        /// Gets and sets the property TokenRotation. How the integration's access token is rotated.
-        /// AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted
-        /// in at installation time.
+        /// Gets and sets the property TokenRotation. 
+        /// <para>
+        /// How the integration's access token is rotated. AUTOMATIC only when the pasted token
+        /// had the self-rotate scope and rotation was opted in at installation time.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public GitLabTokenRotation TokenRotation { get; set; }

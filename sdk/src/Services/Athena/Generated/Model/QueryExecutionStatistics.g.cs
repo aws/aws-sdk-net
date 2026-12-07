@@ -68,6 +68,20 @@ namespace Amazon.Athena.Model
         internal bool IsSetDataScannedInBytes() => this.DataScannedInBytes.HasValue;
 
         /// <summary>
+        /// Gets and sets the property DpuConsumedInMillis. 
+        /// <para>
+        /// The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied
+        /// by the time, in milliseconds, that they were used).
+        /// </para>
+        /// </summary>
+        public long? DpuConsumedInMillis { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DpuConsumedInMillis property is set.
+        /// </summary>
+        internal bool IsSetDpuConsumedInMillis() => this.DpuConsumedInMillis.HasValue;
+
+        /// <summary>
         /// Gets and sets the property DpuCount. 
         /// <para>
         /// The number of Data Processing Units (DPUs) that Athena used to run the query.

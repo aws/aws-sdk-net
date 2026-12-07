@@ -268,6 +268,13 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("SupportsDBClusterGroup", targetDepth))
+                    {
+                        var unmarshaller = NullableBoolUnmarshaller.Instance;
+                        unmarshalledObject.SupportsDBClusterGroup = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("SupportsDedicatedLogVolume", targetDepth))
                     {
                         var unmarshaller = NullableBoolUnmarshaller.Instance;

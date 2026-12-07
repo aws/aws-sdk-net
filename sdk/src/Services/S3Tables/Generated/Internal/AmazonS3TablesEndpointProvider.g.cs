@@ -53,11 +53,57 @@ namespace Amazon.S3Tables.Internal
 
             var refs = new Dictionary<string, object>()
             {
-                ["Region"] = parameters["Region"],
                 ["UseDualStack"] = parameters["UseDualStack"],
                 ["UseFIPS"] = parameters["UseFIPS"],
                 ["Endpoint"] = parameters["Endpoint"],
+                ["Region"] = parameters["Region"],
+                ["IsPutRowsEndpoint"] = parameters["IsPutRowsEndpoint"],
+                ["TableResourceArn"] = parameters["TableResourceArn"],
             };
+            if (IsSet(refs["Endpoint"]) && IsSet(refs["IsPutRowsEndpoint"]) && Equals(refs["IsPutRowsEndpoint"], true) && (refs["ParsedEndpoint"] = ParseURL((string)refs["Endpoint"])) != null && (refs["OverrideAuthorityPrefix"] = Substring((string)GetAttr(refs["ParsedEndpoint"], "authority"), 0, 8, false)) != null && Equals(refs["OverrideAuthorityPrefix"], "putrows."))
+            {
+                if (IsSet(refs["TableResourceArn"]) && (refs["ParsedTableResourceArn"] = ParseArn((string)refs["TableResourceArn"])) != null && Equals(GetAttr(refs["ParsedTableResourceArn"], "service"), "s3tables") && (refs["TableResourceAccountId"] = GetAttr(refs["ParsedTableResourceArn"], "accountId")) != null && IsValidHostLabel((string)refs["TableResourceAccountId"], false))
+                {
+                    return new Endpoint(Interpolate(@"{ParsedEndpoint#scheme}://{TableResourceAccountId}.{ParsedEndpoint#authority}{ParsedEndpoint#path}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                }
+                throw new AmazonClientException("The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID");
+            }
+            if (!IsSet(refs["Endpoint"]) && IsSet(refs["IsPutRowsEndpoint"]) && Equals(refs["IsPutRowsEndpoint"], true) && IsSet(refs["Region"]) && (refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
+            {
+                if (IsSet(refs["TableResourceArn"]) && (refs["ParsedTableResourceArn"] = ParseArn((string)refs["TableResourceArn"])) != null && Equals(GetAttr(refs["ParsedTableResourceArn"], "service"), "s3tables") && (refs["TableResourceAccountId"] = GetAttr(refs["ParsedTableResourceArn"], "accountId")) != null && IsValidHostLabel((string)refs["TableResourceAccountId"], false))
+                {
+                    if (!Equals(GetAttr(refs["ParsedTableResourceArn"], "partition"), GetAttr(refs["PartitionResult"], "name")))
+                    {
+                        throw new AmazonClientException(Interpolate(@"The addressed ARN is in partition {ParsedTableResourceArn#partition} but the client resolves to {PartitionResult#name}", refs));
+                    }
+                    if (!Equals(GetAttr(refs["ParsedTableResourceArn"], "region"), Interpolate(@"{Region}", refs)))
+                    {
+                        throw new AmazonClientException(Interpolate(@"The addressed ARN is in region {ParsedTableResourceArn#region} but the client is configured for {Region}", refs));
+                    }
+                    if (Equals(refs["UseFIPS"], true))
+                    {
+                        return new Endpoint(Interpolate(@"https://{TableResourceAccountId}.putrows.s3tables-data-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
+                                                    ""authSchemes"": [
+                                                        {
+                                                            ""name"": ""sigv4"",
+                                                            ""signingName"": ""s3tables"",
+                                                            ""signingRegion"": ""{Region}""
+                                                        }
+                                                    ]
+                                                }", refs), InterpolateJson(@"", refs));
+                    }
+                    return new Endpoint(Interpolate(@"https://{TableResourceAccountId}.putrows.s3tables-data.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
+                                                    ""authSchemes"": [
+                                                        {
+                                                            ""name"": ""sigv4"",
+                                                            ""signingName"": ""s3tables"",
+                                                            ""signingRegion"": ""{Region}""
+                                                        }
+                                                    ]
+                                                }", refs), InterpolateJson(@"", refs));
+                }
+                throw new AmazonClientException("The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID");
+            }
             if (IsSet(refs["Endpoint"]))
             {
                 if (Equals(refs["UseFIPS"], true))
@@ -82,7 +128,7 @@ namespace Amazon.S3Tables.Internal
                         }
                         throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
                     }
-                    if (Equals(refs["UseFIPS"], true))
+                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
                     {
                         if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
                         {
@@ -90,7 +136,7 @@ namespace Amazon.S3Tables.Internal
                         }
                         throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
                     }
-                    if (Equals(refs["UseDualStack"], true))
+                    if (Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
                     {
                         if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
                         {

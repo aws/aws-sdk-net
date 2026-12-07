@@ -96,6 +96,20 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetProjectArn() => this.ProjectArn != null;
 
         /// <summary>
+        /// Gets and sets the property ProjectConfigDetails. 
+        /// <para>
+        /// The configuration of a <c>STANDARD</c> project. Returned only for <c>STANDARD</c>
+        /// projects.
+        /// </para>
+        /// </summary>
+        public ProjectConfigDetails ProjectConfigDetails { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ProjectConfigDetails property is set.
+        /// </summary>
+        internal bool IsSetProjectConfigDetails() => this.ProjectConfigDetails != null;
+
+        /// <summary>
         /// Gets and sets the property ProjectDescription. 
         /// <para>
         /// The description of the project.
@@ -150,6 +164,20 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the ProjectStatus property is set.
         /// </summary>
         internal bool IsSetProjectStatus() => this.ProjectStatus != null;
+
+        /// <summary>
+        /// Gets and sets the property ProjectType. 
+        /// <para>
+        /// The type of the project. If this value is not returned, the project is a <c>CLASSIC</c>
+        /// project.
+        /// </para>
+        /// </summary>
+        public ProjectType ProjectType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ProjectType property is set.
+        /// </summary>
+        internal bool IsSetProjectType() => this.ProjectType != null;
 
         /// <summary>
         /// Gets and sets the property ServiceCatalogProvisionedProductDetails. 

@@ -89,6 +89,13 @@ namespace Amazon.Redshift.Model.Internal.MarshallTransformations
                         unmarshalledObject.AccountAttributes.Add(unmarshaller.Unmarshall(context));
                         continue;
                     }
+
+                    if (context.TestExpression("IdentityConfiguration", targetDepth))
+                    {
+                        var unmarshaller = AccountIdentityConfigurationUnmarshaller.Instance;
+                        unmarshalledObject.IdentityConfiguration = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
                 }
             }
 

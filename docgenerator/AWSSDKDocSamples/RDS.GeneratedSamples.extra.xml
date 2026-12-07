@@ -2,6 +2,22 @@
 <docs>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.AddDBClusterToDBClusterGroup(Amazon.RDS.Model.AddDBClusterToDBClusterGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.AddDBClusterToDBClusterGroup(Amazon.RDS.Model.AddDBClusterToDBClusterGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.AddDBClusterToDBClusterGroupRequest" />
+      <member name="T:Amazon.RDS.Model.AddDBClusterToDBClusterGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example adds a DB cluster to a DB cluster group and assigns it to upgrade wave 2.
+        </para>
+        <code title="To add a DB cluster to a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="AddDBClusterToDBClusterGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.AddRoleToDBCluster(Amazon.RDS.Model.AddRoleToDBClusterRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.AddRoleToDBCluster(Amazon.RDS.Model.AddRoleToDBClusterRequest)" />
       <member name="T:Amazon.RDS.Model.AddRoleToDBClusterRequest" />
@@ -242,6 +258,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateBranch(Amazon.RDS.Model.CreateBranchRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateBranch(Amazon.RDS.Model.CreateBranchRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateBranchRequest" />
+      <member name="T:Amazon.RDS.Model.CreateBranchResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example creates a branch named my-branch of the Aurora PostgreSQL DB cluster my-cluster. Amazon RDS deletes the branch after 24 hours (86400 seconds).
+        </para>
+        <code title="Example&amp;ndash;To create a branch of a DB cluster" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateBranch-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.CreateDBCapacityReservation(Amazon.RDS.Model.CreateDBCapacityReservationRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBCapacityReservation(Amazon.RDS.Model.CreateDBCapacityReservationRequest)" />
       <member name="T:Amazon.RDS.Model.CreateDBCapacityReservationRequest" />
@@ -314,9 +346,57 @@
     <value>
       <example>
         <para>
+          The following example creates an Aurora PostgreSQL DB cluster without VPC networking. The cluster uses internet-based connectivity through an internet access gateway. IAM database authentication is required for this configuration.
+        </para>
+        <code title="To create an Aurora PostgreSQL cluster without VPC networking" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBCluster-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateDBCluster(Amazon.RDS.Model.CreateDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBCluster(Amazon.RDS.Model.CreateDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an Aurora PostgreSQL DB cluster with express configuration and without VPC networking. Express configuration automatically sets default values and creates a writer instance. Express configuration creates the cluster without VPC networking by default, so you don't need to specify EnableVPCNetworking or EnableInternetAccessGateway. The cluster uses internet-based connectivity through an internet access gateway.
+        </para>
+        <code title="To create an Aurora DB cluster with express configuration without VPC networking" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBCluster-5" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateDBCluster(Amazon.RDS.Model.CreateDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBCluster(Amazon.RDS.Model.CreateDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an Aurora PostgreSQL DB cluster with express configuration in the VPC of the DB subnet group named mysubnetgroup. Express configuration uses an internet access gateway by default, so the example turns on VPC networking and turns off the internet access gateway. Aurora creates the DB cluster with an internet access gateway and then moves it into the VPC, so the response shows the VPC networking change under PendingModifiedValues. Call DescribeDBClusters to check when VPCNetworkingEnabled is true.
+        </para>
+        <code title="To create an Aurora DB cluster with express configuration with VPC networking" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBCluster-6" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateDBCluster(Amazon.RDS.Model.CreateDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBCluster(Amazon.RDS.Model.CreateDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
           The following example creates an Aurora PostgreSQL-compatible DB cluster and associates an IAM role for Amazon S3 import in a single call.
         </para>
-        <code title="To create an Aurora DB cluster with an associated IAM role for Amazon S3 import" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBCluster-4" />
+        <code title="To create an Aurora DB cluster with an associated IAM role for Amazon S3 import" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBCluster-7" />
       </example>
     </value>
   </doc>
@@ -333,6 +413,38 @@
           The following example creates a custom DB cluster endpoint and associate it with the specified Aurora DB cluster.
         </para>
         <code title="To create a custom DB cluster endpoint" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBClusterEndpoint-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateDBClusterGroup(Amazon.RDS.Model.CreateDBClusterGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBClusterGroup(Amazon.RDS.Model.CreateDBClusterGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterGroupRequest" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates an Aurora MySQL DB cluster group with routing enabled. Amazon RDS creates a routing endpoint in the specified subnets that applications connect to instead of connecting to each member DB cluster.
+        </para>
+        <code title="To create a DB cluster group with routing enabled" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBClusterGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateDBClusterGroupSnapshot(Amazon.RDS.Model.CreateDBClusterGroupSnapshotRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBClusterGroupSnapshot(Amazon.RDS.Model.CreateDBClusterGroupSnapshotRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterGroupSnapshotRequest" />
+      <member name="T:Amazon.RDS.Model.CreateDBClusterGroupSnapshotResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example creates a manual snapshot of a DB cluster group and its member DB clusters. The response doesn't list the member DB cluster snapshots yet. To see them, use DescribeDBClusterGroupSnapshots.
+        </para>
+        <code title="To create a DB cluster group snapshot" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDBClusterGroupSnapshot-1" />
       </example>
     </value>
   </doc>
@@ -562,6 +674,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DeleteBranch(Amazon.RDS.Model.DeleteBranchRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DeleteBranch(Amazon.RDS.Model.DeleteBranchRequest)" />
+      <member name="T:Amazon.RDS.Model.DeleteBranchRequest" />
+      <member name="T:Amazon.RDS.Model.DeleteBranchResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example deletes the branch my-branch of the DB cluster my-cluster.
+        </para>
+        <code title="Example&amp;ndash;To delete a branch of a DB cluster" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteBranch-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBCluster(Amazon.RDS.Model.DeleteDBClusterRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBCluster(Amazon.RDS.Model.DeleteDBClusterRequest)" />
       <member name="T:Amazon.RDS.Model.DeleteDBClusterRequest" />
@@ -578,6 +706,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBCluster(Amazon.RDS.Model.DeleteDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBCluster(Amazon.RDS.Model.DeleteDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes the Aurora DB cluster named sample-cluster and all of the DB instances in it in a single call.
+        </para>
+        <code title="To delete a DB cluster and all of its DB instances" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteDBCluster-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBClusterEndpoint(Amazon.RDS.Model.DeleteDBClusterEndpointRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBClusterEndpoint(Amazon.RDS.Model.DeleteDBClusterEndpointRequest)" />
       <member name="T:Amazon.RDS.Model.DeleteDBClusterEndpointRequest" />
@@ -589,6 +733,54 @@
           The following example deletes the specified custom DB cluster endpoint.
         </para>
         <code title="To delete a custom DB cluster endpoint" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteDBClusterEndpoint-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBClusterGroup(Amazon.RDS.Model.DeleteDBClusterGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBClusterGroup(Amazon.RDS.Model.DeleteDBClusterGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterGroupRequest" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a DB cluster group that has no member DB clusters and keeps its automated backups.
+        </para>
+        <code title="To delete a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteDBClusterGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBClusterGroupAutomatedBackup(Amazon.RDS.Model.DeleteDBClusterGroupAutomatedBackupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBClusterGroupAutomatedBackup(Amazon.RDS.Model.DeleteDBClusterGroupAutomatedBackupRequest)" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterGroupAutomatedBackupRequest" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterGroupAutomatedBackupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes the automated backups that Amazon RDS kept after you deleted their DB cluster group.
+        </para>
+        <code title="To delete the retained automated backups of a deleted DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteDBClusterGroupAutomatedBackup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBClusterGroupSnapshot(Amazon.RDS.Model.DeleteDBClusterGroupSnapshotRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBClusterGroupSnapshot(Amazon.RDS.Model.DeleteDBClusterGroupSnapshotRequest)" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterGroupSnapshotRequest" />
+      <member name="T:Amazon.RDS.Model.DeleteDBClusterGroupSnapshotResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example deletes a manual DB cluster group snapshot.
+        </para>
+        <code title="To delete a DB cluster group snapshot" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteDBClusterGroupSnapshot-1" />
       </example>
     </value>
   </doc>
@@ -850,6 +1042,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeBranches(Amazon.RDS.Model.DescribeBranchesRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeBranches(Amazon.RDS.Model.DescribeBranchesRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeBranchesRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeBranchesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example describes the branch my-branch of the DB cluster my-cluster.
+        </para>
+        <code title="Example&amp;ndash;To describe a branch of a DB cluster" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeBranches-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.DescribeCertificates(Amazon.RDS.Model.DescribeCertificatesRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.DescribeCertificates(Amazon.RDS.Model.DescribeCertificatesRequest)" />
       <member name="T:Amazon.RDS.Model.DescribeCertificatesRequest" />
@@ -941,6 +1149,70 @@
           The following example retrieves details for the DB cluster endpoints of a single specified DB cluster. Aurora Serverless clusters have only a single endpoint with a type of WRITER.
         </para>
         <code title="To describe DB cluster endpoints of a single DB cluster" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterEndpoints-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDBClusterGroupAutomatedBackupMembers(Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDBClusterGroupAutomatedBackupMembers(Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupMembersResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example lists the DB clusters that were members of a DB cluster group at the specified time, from its automated backups.
+        </para>
+        <code title="To list the member DB clusters of a DB cluster group at a point in time" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterGroupAutomatedBackupMembers-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDBClusterGroupAutomatedBackups(Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDBClusterGroupAutomatedBackups(Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupAutomatedBackupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves the automated backups of a DB cluster group, including the time range you can restore to.
+        </para>
+        <code title="To describe the automated backups of a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterGroupAutomatedBackups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDBClusterGroups(Amazon.RDS.Model.DescribeDBClusterGroupsRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDBClusterGroups(Amazon.RDS.Model.DescribeDBClusterGroupsRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupsRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves the details of a DB cluster group.
+        </para>
+        <code title="To describe a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterGroups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDBClusterGroupSnapshots(Amazon.RDS.Model.DescribeDBClusterGroupSnapshotsRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDBClusterGroupSnapshots(Amazon.RDS.Model.DescribeDBClusterGroupSnapshotsRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupSnapshotsRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterGroupSnapshotsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example retrieves the manual snapshots of a DB cluster group.
+        </para>
+        <code title="To describe the manual snapshots of a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterGroupSnapshots-1" />
       </example>
     </value>
   </doc>
@@ -1586,6 +1858,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.ModifyDBCluster(Amazon.RDS.Model.ModifyDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDBCluster(Amazon.RDS.Model.ModifyDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example modifies an Aurora PostgreSQL DB cluster to disable VPC networking and connect through an internet access gateway instead. The example also turns on IAM database authentication, which a cluster without VPC networking requires. Because Aurora applies the change asynchronously, the response still shows the current networking settings, and PendingModifiedValues shows the new ones. Call DescribeDBClusters to check when VPCNetworkingEnabled is false.
+        </para>
+        <code title="To modify a DB cluster to disable VPC networking" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyDBCluster-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.ModifyDBCluster(Amazon.RDS.Model.ModifyDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDBCluster(Amazon.RDS.Model.ModifyDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example modifies an Aurora PostgreSQL DB cluster that uses an internet access gateway so that it uses VPC networking instead. Aurora moves the DB cluster into the DB subnet group named default, with one security group and the IPV4 network type. Because Aurora applies the change asynchronously, the response still shows the current networking settings, and PendingModifiedValues shows the new ones. Call DescribeDBClusters to check when VPCNetworkingEnabled is true.
+        </para>
+        <code title="To modify a DB cluster to re-enable VPC networking" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyDBCluster-3" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.ModifyDBCluster(Amazon.RDS.Model.ModifyDBClusterRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDBCluster(Amazon.RDS.Model.ModifyDBClusterRequest)" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterRequest" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example moves an Aurora PostgreSQL DB cluster that uses VPC networking to a different VPC. The DB subnet group and the security group belong to the new VPC. EnableVPCNetworking isn't set because the DB cluster already uses VPC networking. Because Aurora applies the move asynchronously, the response still shows the current DB subnet group and security group, and PendingModifiedValues shows the pending networking change. Call DescribeDBClusters to check whether the move has completed.
+        </para>
+        <code title="To move a DB cluster to a different VPC" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyDBCluster-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.ModifyDBClusterEndpoint(Amazon.RDS.Model.ModifyDBClusterEndpointRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDBClusterEndpoint(Amazon.RDS.Model.ModifyDBClusterEndpointRequest)" />
       <member name="T:Amazon.RDS.Model.ModifyDBClusterEndpointRequest" />
@@ -1597,6 +1917,22 @@
           The following example modifies the specified custom DB cluster endpoint.
         </para>
         <code title="To modify a custom DB cluster endpoint" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyDBClusterEndpoint-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.ModifyDBClusterGroup(Amazon.RDS.Model.ModifyDBClusterGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDBClusterGroup(Amazon.RDS.Model.ModifyDBClusterGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterGroupRequest" />
+      <member name="T:Amazon.RDS.Model.ModifyDBClusterGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example changes the backup retention period and the preferred backup window of a DB cluster group.
+        </para>
+        <code title="To change the backup settings of a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyDBClusterGroup-1" />
       </example>
     </value>
   </doc>
@@ -1842,6 +2178,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.RemoveDBClusterFromDBClusterGroup(Amazon.RDS.Model.RemoveDBClusterFromDBClusterGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.RemoveDBClusterFromDBClusterGroup(Amazon.RDS.Model.RemoveDBClusterFromDBClusterGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.RemoveDBClusterFromDBClusterGroupRequest" />
+      <member name="T:Amazon.RDS.Model.RemoveDBClusterFromDBClusterGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example removes a DB cluster from a DB cluster group.
+        </para>
+        <code title="To remove a DB cluster from a DB cluster group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="RemoveDBClusterFromDBClusterGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.RemoveFromGlobalCluster(Amazon.RDS.Model.RemoveFromGlobalClusterRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.RemoveFromGlobalCluster(Amazon.RDS.Model.RemoveFromGlobalClusterRequest)" />
       <member name="T:Amazon.RDS.Model.RemoveFromGlobalClusterRequest" />
@@ -2002,6 +2354,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.RestoreDBClusterGroupFromSnapshot(Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.RestoreDBClusterGroupFromSnapshot(Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest)" />
+      <member name="T:Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotRequest" />
+      <member name="T:Amazon.RDS.Model.RestoreDBClusterGroupFromSnapshotResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example restores a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates one DB cluster for each member DB cluster snapshot.
+        </para>
+        <code title="To restore a DB cluster group from a snapshot" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="RestoreDBClusterGroupFromSnapshot-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.RestoreDBClusterGroupToPointInTime(Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.RestoreDBClusterGroupToPointInTime(Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest)" />
+      <member name="T:Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeRequest" />
+      <member name="T:Amazon.RDS.Model.RestoreDBClusterGroupToPointInTimeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following example restores a new DB cluster group from the automated backups of a source DB cluster group, to the latest restorable time.
+        </para>
+        <code title="To restore a DB cluster group to a point in time" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="RestoreDBClusterGroupToPointInTime-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.RestoreDBClusterToPointInTime(Amazon.RDS.Model.RestoreDBClusterToPointInTimeRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.RestoreDBClusterToPointInTime(Amazon.RDS.Model.RestoreDBClusterToPointInTimeRequest)" />
       <member name="T:Amazon.RDS.Model.RestoreDBClusterToPointInTimeRequest" />
@@ -2061,6 +2445,22 @@
           The following example restores test-instance to a new DB instance named restored-test-instance, as of the specified time.
         </para>
         <code title="To restore a DB instance to a point in time" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="RestoreDBInstanceToPointInTime-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.ResyncIntegration(Amazon.RDS.Model.ResyncIntegrationRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.ResyncIntegration(Amazon.RDS.Model.ResyncIntegrationRequest)" />
+      <member name="T:Amazon.RDS.Model.ResyncIntegrationRequest" />
+      <member name="T:Amazon.RDS.Model.ResyncIntegrationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example resyncs two tables in an integration with Amazon S3 Tables:
+        </para>
+        <code title="Example – To resync tables in an integration" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ResyncIntegration-1" />
       </example>
     </value>
   </doc>

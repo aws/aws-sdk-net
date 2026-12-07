@@ -52,5 +52,20 @@ namespace Amazon.Redshift.Model
         /// Checks to see if the AccountAttributes property is set.
         /// </summary>
         internal bool IsSetAccountAttributes() => this.AccountAttributes != null && (this.AccountAttributes.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property IdentityConfiguration. 
+        /// <para>
+        /// The account-level identity configuration. Account-level settings are the default for
+        /// provisioned clusters and Redshift Serverless namespaces in the Region that don't override
+        /// them.
+        /// </para>
+        /// </summary>
+        public AccountIdentityConfiguration IdentityConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityConfiguration property is set.
+        /// </summary>
+        internal bool IsSetIdentityConfiguration() => this.IdentityConfiguration != null;
     }
 }

@@ -39,8 +39,8 @@ namespace Amazon.DLM.Model
         /// <summary>
         /// Gets and sets the property CopyTags. 
         /// <para>
-        ///  <b>[Default policies only]</b> Indicates whether the policy should copy tags from
-        /// the source resource to the snapshot or AMI.
+        ///  <b>[Default and MultiAvailabilityZone policies only]</b> Indicates whether the policy
+        /// should copy tags from the source resource to the snapshot or AMI.
         /// </para>
         /// </summary>
         public bool? CopyTags { get; set; }
@@ -66,11 +66,32 @@ namespace Amazon.DLM.Model
         internal bool IsSetCreateInterval() => this.CreateInterval.HasValue;
 
         /// <summary>
+        /// Gets and sets the property CrossRegionCopyConfiguration. 
+        /// <para>
+        ///  <b>[MultiAvailabilityZone policies only]</b> Specifies a new <c>CrossRegionCopyConfiguration</c>
+        /// for the policy. The value you specify replaces the existing <c>CrossRegionCopyConfiguration</c>
+        /// on the policy. To stop creating cross-Region copies, specify an empty configuration
+        /// (<c>{}</c>). To leave the existing configuration unchanged, omit this parameter.
+        /// </para>
+        /// </summary>
+        public CrossRegionCopyConfiguration CrossRegionCopyConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CrossRegionCopyConfiguration property is set.
+        /// </summary>
+        internal bool IsSetCrossRegionCopyConfiguration() => this.CrossRegionCopyConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property CrossRegionCopyTargets. 
         /// <para>
         ///  <b>[Default policies only]</b> Specifies destination Regions for snapshot or AMI
         /// copies. You can specify up to 3 destination Regions. If you do not want to create
         /// cross-Region copies, omit this parameter.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <b>[MultiAvailabilityZone policies only]</b> Use <c>CrossRegionCopyConfiguration</c>
+        /// instead.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -104,9 +125,10 @@ namespace Amazon.DLM.Model
         /// <summary>
         /// Gets and sets the property Exclusions. 
         /// <para>
-        ///  <b>[Default policies only]</b> Specifies exclusion parameters for volumes or instances
-        /// for which you do not want to create snapshots or AMIs. The policy will not create
-        /// snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+        ///  <b>[Default and MultiAvailabilityZone policies only]</b> Specifies exclusion parameters
+        /// for volumes or instances for which you do not want to create snapshots or AMIs. The
+        /// policy will not create snapshots or AMIs for target resources that match any of the
+        /// specified exclusion parameters.
         /// </para>
         /// </summary>
         public Exclusions Exclusions { get; set; }

@@ -53,6 +53,13 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("CompatibilityResult", targetDepth, ref reader))
+                {
+                    var unmarshaller = NamedQueryCompatibilityResultUnmarshaller.Instance;
+                    unmarshalledObject.CompatibilityResult = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Database", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

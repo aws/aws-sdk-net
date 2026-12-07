@@ -74,6 +74,13 @@ namespace Amazon.NetworkManager.Model.Internal.MarshallTransformations
                         unmarshalledObject.Reason = unmarshaller.Unmarshall(context, ref reader);
                         continue;
                     }
+
+                    if (context.TestExpression("ReasonCode", targetDepth, ref reader))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.ReasonCode = unmarshaller.Unmarshall(context, ref reader);
+                        continue;
+                    }
                 }
             }
 

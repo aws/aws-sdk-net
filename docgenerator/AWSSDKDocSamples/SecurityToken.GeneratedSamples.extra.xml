@@ -130,6 +130,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.SecurityToken.IAmazonSecurityTokenService.GetCertificate(Amazon.SecurityToken.Model.GetCertificateRequest)" />
+      <member name="M:Amazon.SecurityToken.AmazonSecurityTokenServiceClient.GetCertificate(Amazon.SecurityToken.Model.GetCertificateRequest)" />
+      <member name="T:Amazon.SecurityToken.Model.GetCertificateRequest" />
+      <member name="T:Amazon.SecurityToken.Model.GetCertificateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="To get an X.509 certificate for the workload identity of the calling session" source=".\AWSSDKDocSamples\SecurityToken\SecurityToken.GeneratedSamples.cs" region="GetCertificate-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.SecurityToken.IAmazonSecurityTokenService.GetFederationToken(Amazon.SecurityToken.Model.GetFederationTokenRequest)" />
       <member name="M:Amazon.SecurityToken.AmazonSecurityTokenServiceClient.GetFederationToken(Amazon.SecurityToken.Model.GetFederationTokenRequest)" />
       <member name="T:Amazon.SecurityToken.Model.GetFederationTokenRequest" />
@@ -146,6 +162,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.SecurityToken.IAmazonSecurityTokenService.GetScopedCredentials(Amazon.SecurityToken.Model.GetScopedCredentialsRequest)" />
+      <member name="M:Amazon.SecurityToken.AmazonSecurityTokenServiceClient.GetScopedCredentials(Amazon.SecurityToken.Model.GetScopedCredentialsRequest)" />
+      <member name="T:Amazon.SecurityToken.Model.GetScopedCredentialsRequest" />
+      <member name="T:Amazon.SecurityToken.Model.GetScopedCredentialsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="To scope down existing temporary credentials" source=".\AWSSDKDocSamples\SecurityToken\SecurityToken.GeneratedSamples.cs" region="GetScopedCredentials-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.SecurityToken.IAmazonSecurityTokenService.GetSessionToken(Amazon.SecurityToken.Model.GetSessionTokenRequest)" />
       <member name="M:Amazon.SecurityToken.AmazonSecurityTokenServiceClient.GetSessionToken(Amazon.SecurityToken.Model.GetSessionTokenRequest)" />
       <member name="T:Amazon.SecurityToken.Model.GetSessionTokenRequest" />
@@ -157,6 +189,38 @@
 
         </para>
         <code title="To get temporary credentials for an IAM user or an AWS account" source=".\AWSSDKDocSamples\SecurityToken\SecurityToken.GeneratedSamples.cs" region="GetSessionToken-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityToken.IAmazonSecurityTokenService.GetTrustBundles(Amazon.SecurityToken.Model.GetTrustBundlesRequest)" />
+      <member name="M:Amazon.SecurityToken.AmazonSecurityTokenServiceClient.GetTrustBundles(Amazon.SecurityToken.Model.GetTrustBundlesRequest)" />
+      <member name="T:Amazon.SecurityToken.Model.GetTrustBundlesRequest" />
+      <member name="T:Amazon.SecurityToken.Model.GetTrustBundlesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="To get the trust bundles for a workload identity provider" source=".\AWSSDKDocSamples\SecurityToken\SecurityToken.GeneratedSamples.cs" region="GetTrustBundles-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.SecurityToken.IAmazonSecurityTokenService.IssueWorkloadIdentityContext(Amazon.SecurityToken.Model.IssueWorkloadIdentityContextRequest)" />
+      <member name="M:Amazon.SecurityToken.AmazonSecurityTokenServiceClient.IssueWorkloadIdentityContext(Amazon.SecurityToken.Model.IssueWorkloadIdentityContextRequest)" />
+      <member name="T:Amazon.SecurityToken.Model.IssueWorkloadIdentityContextRequest" />
+      <member name="T:Amazon.SecurityToken.Model.IssueWorkloadIdentityContextResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="To issue a workload identity context for a workload" source=".\AWSSDKDocSamples\SecurityToken\SecurityToken.GeneratedSamples.cs" region="IssueWorkloadIdentityContext-1" />
       </example>
     </value>
   </doc>

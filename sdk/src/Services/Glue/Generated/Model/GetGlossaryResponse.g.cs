@@ -35,6 +35,19 @@ namespace Amazon.Glue.Model
     public partial class GetGlossaryResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp at which the glossary was created.
+        /// </para>
+        /// </summary>
+        public DateTime? CreatedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreatedAt property is set.
+        /// </summary>
+        internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// The description of the glossary.
@@ -54,6 +67,7 @@ namespace Amazon.Glue.Model
         /// The unique identifier of the glossary.
         /// </para>
         /// </summary>
+        [AWSProperty(Min = 1, Max = 36)]
         public string Id { get; set; }
 
         /// <summary>
@@ -74,5 +88,18 @@ namespace Amazon.Glue.Model
         /// Checks to see if the Name property is set.
         /// </summary>
         internal bool IsSetName() => this.Name != null;
+
+        /// <summary>
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp at which the glossary was last updated.
+        /// </para>
+        /// </summary>
+        public DateTime? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UpdatedAt property is set.
+        /// </summary>
+        internal bool IsSetUpdatedAt() => this.UpdatedAt.HasValue;
     }
 }

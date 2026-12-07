@@ -93,6 +93,23 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("name");
                 context.Writer.WriteStringValue(publicRequest.Name);
             }
+            if (publicRequest.IsSetPolicyInformationProviderConfiguration())
+            {
+                context.Writer.WritePropertyName("policyInformationProviderConfiguration");
+                context.Writer.WriteStartObject();
+                foreach (var publicRequestPolicyInformationProviderConfigurationKvp in publicRequest.PolicyInformationProviderConfiguration)
+                {
+                    context.Writer.WritePropertyName(publicRequestPolicyInformationProviderConfigurationKvp.Key);
+                    var publicRequestPolicyInformationProviderConfigurationValue = publicRequestPolicyInformationProviderConfigurationKvp.Value;
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = CreatePolicyInformationProviderConfigurationMarshaller.Instance;
+                    marshaller.Marshall(publicRequestPolicyInformationProviderConfigurationValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("tags");

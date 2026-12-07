@@ -38,6 +38,7 @@ namespace Amazon.S3Tables.Model
         /// Gets and sets the property Strategy. 
         /// <para>
         /// The compaction strategy. The only valid value is <c>binpack</c>, which is the default.
+        /// The request fails if you specify <c>auto</c>, <c>sort</c>, or <c>z-order</c>.
         /// </para>
         /// </summary>
         public IcebergCompactionStrategy Strategy { get; set; }

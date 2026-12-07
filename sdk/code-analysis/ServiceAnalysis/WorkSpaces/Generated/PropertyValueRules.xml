@@ -9,6 +9,16 @@
     <pattern>^link-.{8,24}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateAgentEnforcedPolicyRequest.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateAgentEnforcedPolicyRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AssociateConnectionAliasRequest.AliasId</property>
     <min>13</min>
     <max>68</max>
@@ -28,7 +38,15 @@
     <property>Amazon.WorkSpaces.Model.AssociateIpGroupsRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticConnectorsRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateWorkspaceAgenticContextsRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AssociateWorkspaceApplicationRequest.ApplicationId</property>
@@ -36,6 +54,20 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AssociateWorkspaceApplicationRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateWorkspaceEnforcedPolicyRequest.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateWorkspaceEnforcedPolicyRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AssociateWorkspaceModelsRequest.WorkspaceId</property>
     <pattern>^ws-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -77,6 +109,90 @@
     <pattern>^\d{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\x21-\x7E]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgentEnforcedPolicyRequest.PolicyBody</property>
+    <min>1</min>
+    <max>65536</max>
+    <pattern>^[^\x00-\x08\x0B\x0C\x0E-\x1F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticContextRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\x21-\x7E]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticContextRequest.ContextBody</property>
+    <min>1</min>
+    <max>1048576</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticContextRequest.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticContextRequest.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticContextRequest.TargetFilePath</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(?!\.\.?$)[A-Za-z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticContextResponse.AgenticContextId</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest.AgentEnforcedPolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\x21-\x7E]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationRequest.WorkspaceEnforcedPolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateAgenticPersonaConfigurationResponse.AgenticPersonaConfigurationId</property>
+    <min>14</min>
+    <max>64</max>
+    <pattern>^wsapc-[0-9a-z]{8,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.CreateConnectClientAddInRequest.Name</property>
     <min>1</min>
     <max>64</max>
@@ -86,7 +202,7 @@
     <property>Amazon.WorkSpaces.Model.CreateConnectClientAddInRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.CreateConnectClientAddInRequest.URL</property>
@@ -163,6 +279,23 @@
     <pattern>^wsi-[0-9a-z]{9,63}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\x21-\x7E]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyRequest.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.CreateWorkspaceEnforcedPolicyRequest.PolicyBody</property>
+    <min>1</min>
+    <max>65536</max>
+    <pattern>^[^\x00-\x08\x0B\x0C\x0E-\x1F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.CreateWorkspaceImageRequest.Description</property>
     <min>1</min>
     <max>256</max>
@@ -212,7 +345,7 @@
     <property>Amazon.WorkSpaces.Model.CreateWorkspacesPoolRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.CreateWorkspacesPoolRequest.PoolName</property>
@@ -227,10 +360,28 @@
     <pattern>^link-.{8,24}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DeleteAgentEnforcedPolicyRequest.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DeleteAgenticContextRequest.AgenticContextId</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DeleteAgenticPersonaConfigurationRequest.AgenticPersonaConfigurationId</property>
+    <min>14</min>
+    <max>64</max>
+    <pattern>^wsapc-[0-9a-z]{8,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DeleteClientBrandingRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DeleteConnectClientAddInRequest.AddInId</property>
@@ -242,7 +393,7 @@
     <property>Amazon.WorkSpaces.Model.DeleteConnectClientAddInRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DeleteConnectionAliasRequest.AliasId</property>
@@ -263,6 +414,12 @@
     <pattern>^wsb-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DeleteWorkspaceEnforcedPolicyRequest.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DeleteWorkspaceImageRequest.ImageId</property>
     <pattern>^wsi-[0-9a-z]{9,63}$</pattern>
   </property-value-rule>
@@ -274,7 +431,7 @@
     <property>Amazon.WorkSpaces.Model.DeregisterWorkspaceDirectoryRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DescribeAccountResponse.DedicatedTenancyManagementCidrRange</property>
@@ -336,7 +493,7 @@
     <property>Amazon.WorkSpaces.Model.DescribeClientBrandingRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DescribeConnectClientAddInsRequest.MaxResults</property>
@@ -352,7 +509,7 @@
     <property>Amazon.WorkSpaces.Model.DescribeConnectClientAddInsRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DescribeConnectClientAddInsResponse.NextToken</property>
@@ -535,7 +692,7 @@
     <property>Amazon.WorkSpaces.Model.DescribeWorkspacesRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DescribeWorkspacesRequest.Limit</property>
@@ -620,7 +777,15 @@
     <property>Amazon.WorkSpaces.Model.DisassociateIpGroupsRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticConnectorsRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DisassociateWorkspaceAgenticContextsRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DisassociateWorkspaceApplicationRequest.ApplicationId</property>
@@ -628,6 +793,10 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.DisassociateWorkspaceApplicationRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.DisassociateWorkspaceModelsRequest.WorkspaceId</property>
     <pattern>^ws-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -639,10 +808,20 @@
     <pattern>^\d{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.GetAgenticContextRequest.AgenticContextId</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.GetAgenticWorkspaceConfigurationRequest.WorkspaceId</property>
+    <pattern>^ws-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ImportClientBrandingRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ImportCustomWorkspaceImageRequest.ImageDescription</property>
@@ -702,6 +881,81 @@
     <max>2048</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAccountModelsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAccountModelsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAccountModelsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgentEnforcedPoliciesResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticConnectorsRequest.MaxResults</property>
+    <min>1</min>
+    <max>25</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticConnectorsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticConnectorsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticContextsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticContextsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticContextsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListAgenticPersonaConfigurationsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ListAvailableManagementCidrRangesRequest.ManagementCidrRangeConstraint</property>
     <pattern>^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])(\/(3[0-2]|[1-2][0-9]|[0-9]))$</pattern>
   </property-value-rule>
@@ -717,6 +971,36 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ListAvailableManagementCidrRangesResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListSupportedModelsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListSupportedModelsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListSupportedModelsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ListWorkspaceEnforcedPoliciesResponse.NextToken</property>
     <min>1</min>
     <max>2048</max>
   </property-value-rule>
@@ -744,7 +1028,7 @@
     <property>Amazon.WorkSpaces.Model.ModifyCertificateBasedAuthPropertiesRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifyClientPropertiesRequest.ResourceId</property>
@@ -754,37 +1038,37 @@
     <property>Amazon.WorkSpaces.Model.ModifyEndpointEncryptionModeRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifySamlPropertiesRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifySelfservicePermissionsRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifyStreamingPropertiesRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifyWorkspaceAccessPropertiesRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifyWorkspaceCreationPropertiesRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ModifyWorkspacePropertiesRequest.WorkspaceId</property>
@@ -798,7 +1082,7 @@
     <property>Amazon.WorkSpaces.Model.RegisterWorkspaceDirectoryRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.RegisterWorkspaceDirectoryRequest.IdcInstanceArn</property>
@@ -816,7 +1100,7 @@
     <property>Amazon.WorkSpaces.Model.RegisterWorkspaceDirectoryResponse.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.RejectAccountLinkInvitationRequest.ClientToken</property>
@@ -833,6 +1117,12 @@
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.RevokeIpRulesRequest.GroupId</property>
     <pattern>^wsipg-[0-9a-z]{8,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.StartAgenticAccountSetupRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[\x21-\x7E]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.StartWorkspacesPoolRequest.PoolId</property>
@@ -853,6 +1143,12 @@
     <pattern>^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.UpdateAgenticConnectorActivationStatusRequest.AgenticConnectorId</property>
+    <min>10</min>
+    <max>64</max>
+    <pattern>^wsacn-[0-9a-z]{4,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.UpdateConnectClientAddInRequest.AddInId</property>
     <min>36</min>
     <max>36</max>
@@ -868,7 +1164,7 @@
     <property>Amazon.WorkSpaces.Model.UpdateConnectClientAddInRequest.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.UpdateConnectClientAddInRequest.URL</property>
@@ -916,7 +1212,7 @@
     <property>Amazon.WorkSpaces.Model.UpdateWorkspacesPoolRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.UpdateWorkspacesPoolRequest.PoolId</property>
@@ -938,6 +1234,17 @@
     <pattern>^\d{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AccountModel.ModelId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9][a-z0-9._:-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AccountModel.Name</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.AccountModification.DedicatedTenancyManagementCidrRange</property>
     <pattern>^(^([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.0\.0)(\/(16$))$</pattern>
   </property-value-rule>
@@ -948,6 +1255,320 @@
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ActiveDirectoryConfig.ServiceAccountSecretArn</property>
     <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicy.Id</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicy.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicy.PolicyBody</property>
+    <min>1</min>
+    <max>65536</max>
+    <pattern>^[^\x00-\x08\x0B\x0C\x0E-\x1F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicyAssociation.ErrorMessage</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicyAssociation.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicyError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicyError.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicyListSummary.Id</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicyListSummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicySummary.Id</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentEnforcedPolicySummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentRuntime.Id</property>
+    <min>8</min>
+    <max>64</max>
+    <pattern>^wsart-[0-9a-z]{2,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentRuntime.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentRuntimeError.AgentRuntimeId</property>
+    <min>8</min>
+    <max>64</max>
+    <pattern>^wsart-[0-9a-z]{2,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgentRuntimeError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticAccountSetup.ErrorMessage</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnector.ApiKeySecretArn</property>
+    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnector.Command</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnector.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnector.Id</property>
+    <min>10</min>
+    <max>64</max>
+    <pattern>^wsacn-[0-9a-z]{4,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnector.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnector.Url</property>
+    <min>0</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorError.AgenticConnectorId</property>
+    <min>10</min>
+    <max>64</max>
+    <pattern>^wsacn-[0-9a-z]{4,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorOAuthConfig.AuthorizationUrl</property>
+    <min>0</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorOAuthConfig.ClientId</property>
+    <min>0</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorOAuthConfig.ClientSecretArn</property>
+    <pattern>^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorOAuthConfig.TokenUrl</property>
+    <min>0</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorSummary.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorSummary.Id</property>
+    <min>10</min>
+    <max>64</max>
+    <pattern>^wsacn-[0-9a-z]{4,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticConnectorSummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContext.ContextBody</property>
+    <min>1</min>
+    <max>1048576</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContext.ContextBodySizeBytes</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContext.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContext.Id</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContext.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContext.TargetFilePath</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(?!\.\.?$)[A-Za-z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextError.AgenticContextId</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextMetadata.ContextBodySizeBytes</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextMetadata.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextMetadata.Id</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextMetadata.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextMetadata.TargetFilePath</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(?!\.\.?$)[A-Za-z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextSummary.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextSummary.Id</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticContextSummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfiguration.AgentEnforcedPolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsae-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfiguration.AgentRuntimeId</property>
+    <min>8</min>
+    <max>64</max>
+    <pattern>^wsart-[0-9a-z]{2,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfiguration.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfiguration.Id</property>
+    <min>14</min>
+    <max>64</max>
+    <pattern>^wsapc-[0-9a-z]{8,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfiguration.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfiguration.WorkspaceEnforcedPolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfigurationError.AgenticPersonaConfigurationId</property>
+    <min>14</min>
+    <max>64</max>
+    <pattern>^wsapc-[0-9a-z]{8,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfigurationError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfigurationSummary.Description</property>
+    <min>0</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfigurationSummary.Id</property>
+    <min>14</min>
+    <max>64</max>
+    <pattern>^wsapc-[0-9a-z]{8,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticPersonaConfigurationSummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.AgenticRuntimeState.ErrorMessage</property>
+    <min>1</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ApplicationResourceAssociation.ApplicationId</property>
@@ -1040,7 +1661,7 @@
     <property>Amazon.WorkSpaces.Model.ConnectClientAddIn.ResourceId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.ConnectClientAddIn.URL</property>
@@ -1267,6 +1888,39 @@
     <pattern>^[a-zA-Z0-9-]{1,100}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.Model.ModelId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9][a-z0-9._:-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.Model.Name</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ModelError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ModelError.ModelId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9][a-z0-9._:-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ModelSummary.ModelId</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9][a-z0-9._:-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.ModelSummary.Name</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.NetworkAccessConfiguration.EniId</property>
     <min>1</min>
   </property-value-rule>
@@ -1278,7 +1932,7 @@
     <property>Amazon.WorkSpaces.Model.PendingCreateStandbyWorkspacesRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.PendingCreateStandbyWorkspacesRequest.UserName</property>
@@ -1337,7 +1991,7 @@
     <property>Amazon.WorkSpaces.Model.StandbyWorkspace.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.StandbyWorkspace.PrimaryWorkspaceId</property>
@@ -1423,7 +2077,7 @@
     <property>Amazon.WorkSpaces.Model.Workspace.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.Workspace.Ipv6Address</property>
@@ -1447,6 +2101,45 @@
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.Workspace.WorkspaceName</property>
     <pattern>^[a-zA-Z0-9_()][a-zA-Z0-9_.()-]{1,63}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgentRuntime.Id</property>
+    <min>8</min>
+    <max>64</max>
+    <pattern>^wsart-[0-9a-z]{2,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgentRuntime.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgenticConnector.Id</property>
+    <min>10</min>
+    <max>64</max>
+    <pattern>^wsacn-[0-9a-z]{4,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgenticConnector.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgenticContext.FileName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^(?!\.\.?$)[A-Za-z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgenticContext.Id</property>
+    <min>15</min>
+    <max>64</max>
+    <pattern>^wsactx-[0-9a-z]{8,57}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceAgenticContext.Name</property>
+    <min>1</min>
+    <max>64</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceBundle.BundleId</property>
@@ -1483,7 +2176,7 @@
     <property>Amazon.WorkSpaces.Model.WorkspaceDirectory.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceDirectory.IamRoleId</property>
@@ -1509,6 +2202,67 @@
     <pattern>^(sg-([0-9a-f]{8}|[0-9a-f]{17}))$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicy.Id</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicy.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicy.PolicyBody</property>
+    <min>1</min>
+    <max>65536</max>
+    <pattern>^[^\x00-\x08\x0B\x0C\x0E-\x1F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicyAssociation.ErrorMessage</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicyAssociation.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicyError.Message</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicyError.PolicyId</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicyListSummary.Id</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicyListSummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicySummary.Id</property>
+    <min>13</min>
+    <max>64</max>
+    <pattern>^wsep-[0-9a-z]{8,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceEnforcedPolicySummary.Name</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceImage.Description</property>
     <min>1</min>
     <max>256</max>
@@ -1529,6 +2283,23 @@
     <pattern>^\d{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceModel.Id</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[a-z0-9][a-z0-9._:-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceModel.Name</property>
+    <min>1</min>
+    <max>256</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.WorkSpaces.Model.WorkspaceRequest.AgenticPersonaConfigurationId</property>
+    <min>14</min>
+    <max>64</max>
+    <pattern>^wsapc-[0-9a-z]{8,58}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceRequest.BundleId</property>
     <pattern>^wsb-[0-9a-z]{8,63}$</pattern>
   </property-value-rule>
@@ -1536,7 +2307,7 @@
     <property>Amazon.WorkSpaces.Model.WorkspaceRequest.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspaceRequest.Ipv6Address</property>
@@ -1577,7 +2348,7 @@
     <property>Amazon.WorkSpaces.Model.WorkspacesPool.DirectoryId</property>
     <min>10</min>
     <max>65</max>
-    <pattern>^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$</pattern>
+    <pattern>^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.WorkSpaces.Model.WorkspacesPool.PoolArn</property>

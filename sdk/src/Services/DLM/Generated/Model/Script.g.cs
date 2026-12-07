@@ -143,7 +143,7 @@ namespace Amazon.DLM.Model
         /// Default: 10
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 10, Max = 120)]
+        [AWSProperty(Min = 10, Max = 300)]
         public int? ExecutionTimeout { get; set; }
 
         /// <summary>

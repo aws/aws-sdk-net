@@ -65,6 +65,40 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("MultiAttachEnabled", StringUtils.FromBool(publicRequest.MultiAttachEnabled.Value));
             }
+            if (publicRequest.IsSetMultiAvailabilityZoneConfiguration())
+            {
+                if (publicRequest.MultiAvailabilityZoneConfiguration.IsSetConfigurationType())
+                {
+                    request.Parameters.Add("MultiAvailabilityZoneConfiguration" + ".ConfigurationType", StringUtils.FromString(publicRequest.MultiAvailabilityZoneConfiguration.ConfigurationType));
+                }
+                if (publicRequest.MultiAvailabilityZoneConfiguration.IsSetForceDetachStandby())
+                {
+                    request.Parameters.Add("MultiAvailabilityZoneConfiguration" + ".ForceDetachStandby", StringUtils.FromBool(publicRequest.MultiAvailabilityZoneConfiguration.ForceDetachStandby.Value));
+                }
+                if (publicRequest.MultiAvailabilityZoneConfiguration.IsSetStandbyAvailabilityZones())
+                {
+                    if (publicRequest.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones.Count == 0)
+                    {
+                        request.Parameters.Add("MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone", "");
+                    }
+                    else
+                    {
+                        int index1 = 1;
+                        foreach (var item1 in publicRequest.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZones)
+                        {
+                            if (item1.IsSetAvailabilityZone())
+                            {
+                                request.Parameters.Add("MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index1 + ".AvailabilityZone", StringUtils.FromString(item1.AvailabilityZone));
+                            }
+                            if (item1.IsSetAvailabilityZoneId())
+                            {
+                                request.Parameters.Add("MultiAvailabilityZoneConfiguration" + ".StandbyAvailabilityZone" + "." + index1 + ".AvailabilityZoneId", StringUtils.FromString(item1.AvailabilityZoneId));
+                            }
+                            index1++;
+                        }
+                    }
+                }
+            }
             if (publicRequest.IsSetSize())
             {
                 request.Parameters.Add("Size", StringUtils.FromInt(publicRequest.Size.Value));
@@ -72,6 +106,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             if (publicRequest.IsSetThroughput())
             {
                 request.Parameters.Add("Throughput", StringUtils.FromInt(publicRequest.Throughput.Value));
+            }
+            if (publicRequest.IsSetTrimOnAttach())
+            {
+                request.Parameters.Add("TrimOnAttach", StringUtils.FromString(publicRequest.TrimOnAttach));
             }
             if (publicRequest.IsSetVolumeId())
             {

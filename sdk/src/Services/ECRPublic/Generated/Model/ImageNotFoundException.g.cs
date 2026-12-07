@@ -30,7 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ECRPublic.Model
 {
     /// <summary>
-    /// The image requested doesn't exist in the specified repository.
+    /// The image requested doesn't exist in the specified repository. Check the image tag
+    /// or digest. To list the images in a repository, use <c>DescribeImages</c> or <c>DescribeImageTags</c>,
+    /// or for a premium repository that you're entitled to, <c>DescribeEntitledImages</c>
+    /// or <c>DescribeEntitledImageTags</c>.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

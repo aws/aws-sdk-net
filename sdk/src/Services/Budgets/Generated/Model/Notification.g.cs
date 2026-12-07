@@ -78,6 +78,23 @@ namespace Amazon.Budgets.Model
         internal bool IsSetComparisonOperator() => this.ComparisonOperator != null;
 
         /// <summary>
+        /// Gets and sets the property InAlarmCount. 
+        /// <para>
+        /// The number of budget limits that are at or above the notification threshold in the
+        /// current period. Amazon Web Services Budgets returns this field only for a budget that
+        /// has <c>BudgetLimitDimensions</c> set and uses the <c>PublicOnDemandCost</c> or <c>EstimatedContractedCost</c>
+        /// metric. Amazon Web Services Budgets ignores this field in a request.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0)]
+        public int? InAlarmCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InAlarmCount property is set.
+        /// </summary>
+        internal bool IsSetInAlarmCount() => this.InAlarmCount.HasValue;
+
+        /// <summary>
         /// Gets and sets the property NotificationState. 
         /// <para>
         /// Specifies whether this notification is in alarm. If a budget notification is in the

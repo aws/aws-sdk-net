@@ -82,6 +82,17 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                 context.Writer.WriteBoolean(requestObject.NotificationsEnabled.Value);
             }
 
+            if (requestObject.IsSetSloIds())
+            {
+                context.Writer.WriteTextString("sloIds");
+                context.Writer.WriteStartArray(requestObject.SloIds.Count);
+                foreach (var requestObjectSloIdsListValue in requestObject.SloIds)
+                {
+                    context.Writer.WriteTextString(requestObjectSloIdsListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetStateValue())
             {
                 context.Writer.WriteTextString("stateValue");

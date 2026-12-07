@@ -396,6 +396,11 @@
     <pattern>^[a-z0-9]{32}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MWAAServerless.Model.OnBehalfOfDetails.Subject</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MWAAServerless.Model.S3Location.Bucket</property>
     <min>3</min>
     <max>63</max>

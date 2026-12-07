@@ -362,6 +362,19 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetVolumeEncryptionKey() => this.VolumeEncryptionKey != null;
 
         /// <summary>
+        /// Gets and sets the property WorkspaceCategory. 
+        /// <para>
+        /// The category of the WorkSpace: <c>PERSONAL</c> or <c>AGENTIC</c>.
+        /// </para>
+        /// </summary>
+        public WorkspaceCategory WorkspaceCategory { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkspaceCategory property is set.
+        /// </summary>
+        internal bool IsSetWorkspaceCategory() => this.WorkspaceCategory != null;
+
+        /// <summary>
         /// Gets and sets the property WorkspaceId. 
         /// <para>
         /// The identifier of the WorkSpace.

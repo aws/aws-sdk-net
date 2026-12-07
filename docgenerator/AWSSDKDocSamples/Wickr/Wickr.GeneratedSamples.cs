@@ -954,6 +954,23 @@ namespace AWSSDKDocSamples.Amazon.Wickr.Generated
             #endregion
         }
 
+        public void WickrGetServerlessDataRetentionResources()
+        {
+            #region GetServerlessDataRetentionResources-1
+
+            var client = new AmazonWickrClient();
+            var response = client.GetServerlessDataRetentionResources(new GetServerlessDataRetentionResourcesRequest
+            {
+                NetworkId = "12345678"
+            });
+
+            string kmsKeyArn = response.KmsKeyArn;
+            string passwordRecoveryKmsKeyArn = response.PasswordRecoveryKmsKeyArn;
+            string s3BucketName = response.S3BucketName;
+
+            #endregion
+        }
+
         public void WickrGetUser()
         {
             #region GetUser-1
@@ -1407,6 +1424,24 @@ namespace AWSSDKDocSamples.Amazon.Wickr.Generated
             #endregion
         }
 
+        public void WickrPutServerlessDataRetentionResources()
+        {
+            #region PutServerlessDataRetentionResources-1
+
+            var client = new AmazonWickrClient();
+            var response = client.PutServerlessDataRetentionResources(new PutServerlessDataRetentionResourcesRequest
+            {
+                KmsKeyArn = "arn:aws:kms:us-west-2:123456789012:key/abcdef01-2345-6789-abcd-ef0123456789",
+                NetworkId = "12345678",
+                PasswordRecoveryKmsKeyArn = "arn:aws:kms:us-west-2:123456789012:key/fedcba98-7654-3210-fedc-ba9876543210",
+                S3BucketName = "wickr-dr-bucket-123456789012"
+            });
+
+            string message = response.Message;
+
+            #endregion
+        }
+
         public void WickrRegisterOidcConfig()
         {
             #region RegisterOidcConfig-1
@@ -1615,6 +1650,68 @@ namespace AWSSDKDocSamples.Amazon.Wickr.Generated
                 Provider = "virtru"
             });
 
+
+            #endregion
+        }
+
+        public void WickrRegisterServerlessDataRetentionPortfolio()
+        {
+            #region RegisterServerlessDataRetentionPortfolio-1
+
+            var client = new AmazonWickrClient();
+            var response = client.RegisterServerlessDataRetentionPortfolio(new RegisterServerlessDataRetentionPortfolioRequest
+            {
+                NetworkId = "12345678"
+            });
+
+            string portfolioId = response.PortfolioId;
+
+            #endregion
+        }
+
+        public void WickrStartServerlessDataRetentionBotDevice()
+        {
+            #region StartServerlessDataRetentionBotDevice-1
+
+            var client = new AmazonWickrClient();
+            var response = client.StartServerlessDataRetentionBotDevice(new StartServerlessDataRetentionBotDeviceRequest
+            {
+                NetworkId = "12345678"
+            });
+
+            string message = response.Message;
+
+            #endregion
+        }
+
+        public void WickrStopDataRetentionBotDevice()
+        {
+            #region StopDataRetentionBotDevice-1
+
+            var client = new AmazonWickrClient();
+            var response = client.StopDataRetentionBotDevice(new StopDataRetentionBotDeviceRequest
+            {
+                DataRetentionType = "serverless",
+                NetworkId = "12345678"
+            });
+
+            string message = response.Message;
+
+            #endregion
+        }
+
+        public void WickrStopDataRetentionBotDevice()
+        {
+            #region StopDataRetentionBotDevice-2
+
+            var client = new AmazonWickrClient();
+            var response = client.StopDataRetentionBotDevice(new StopDataRetentionBotDeviceRequest
+            {
+                DataRetentionType = "dockerimage",
+                NetworkId = "12345678"
+            });
+
+            string message = response.Message;
 
             #endregion
         }

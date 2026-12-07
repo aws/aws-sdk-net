@@ -150,6 +150,13 @@ namespace Amazon.EKS.Model.Internal.MarshallTransformations
                     unmarshalledObject.TargetRoleArn = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("workloadIdentityConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = WorkloadIdentityConfigResponseUnmarshaller.Instance;
+                    unmarshalledObject.WorkloadIdentityConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

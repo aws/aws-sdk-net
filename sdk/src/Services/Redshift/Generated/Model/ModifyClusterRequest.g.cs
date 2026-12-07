@@ -385,6 +385,19 @@ namespace Amazon.Redshift.Model
         internal bool IsSetHsmConfigurationIdentifier() => this.HsmConfigurationIdentifier != null;
 
         /// <summary>
+        /// Gets and sets the property IdentityConfiguration. 
+        /// <para>
+        /// The identity configuration for the cluster.
+        /// </para>
+        /// </summary>
+        public IdentityConfiguration IdentityConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentityConfiguration property is set.
+        /// </summary>
+        internal bool IsSetIdentityConfiguration() => this.IdentityConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property IpAddressType. 
         /// <para>
         /// The IP address types that the cluster supports. Possible values are <c>ipv4</c> and
@@ -498,6 +511,12 @@ namespace Amazon.Redshift.Model
         ///  
         /// <para>
         /// You can't use <c>MasterUserPassword</c> if <c>ManageMasterPassword</c> is <c>true</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If your admin user account is locked, this operation also unlocks your account and
+        /// resets the failed-login counter. This option is available only when account lockout
+        /// security is enabled for the cluster.
         /// </para>
         ///  <note> 
         /// <para>

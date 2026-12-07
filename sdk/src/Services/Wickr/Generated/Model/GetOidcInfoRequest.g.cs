@@ -31,17 +31,19 @@ namespace Amazon.Wickr.Model
 {
     /// <summary>
     /// Container for the parameters to the GetOidcInfo operation. Retrieves the OpenID Connect
-    /// (OIDC) configuration for a Wickr network, including SSO settings and optional token
-    /// information if access token parameters are provided.
+    /// (OIDC) configuration for a Wickr network, including SSO settings.
     /// </summary>
     public partial class GetOidcInfoRequest : AmazonWickrRequest
     {
         /// <summary>
         /// Gets and sets the property Certificate. 
         /// <para>
-        /// The CA certificate for secure communication with the OIDC provider (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The CA certificate
+        /// for secure communication with the OIDC provider (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string Certificate { get; set; }
 
         /// <summary>
@@ -52,9 +54,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property ClientId. 
         /// <para>
-        /// The OAuth client ID for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The OAuth client
+        /// ID for retrieving access tokens (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string ClientId { get; set; }
 
         /// <summary>
@@ -65,9 +70,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property ClientSecret. 
         /// <para>
-        /// The OAuth client secret for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The OAuth client
+        /// secret for retrieving access tokens (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         [AWSProperty(Sensitive = true)]
         public string ClientSecret { get; set; }
 
@@ -79,9 +87,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property Code. 
         /// <para>
-        /// The authorization code for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The authorization
+        /// code for retrieving access tokens (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string Code { get; set; }
 
         /// <summary>
@@ -92,9 +103,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property CodeVerifier. 
         /// <para>
-        /// The PKCE code verifier for enhanced security in the OAuth flow (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The PKCE code verifier
+        /// for enhanced security in the OAuth flow (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string CodeVerifier { get; set; }
 
         /// <summary>
@@ -105,9 +119,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property GrantType. 
         /// <para>
-        /// The OAuth grant type for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The OAuth grant type
+        /// for retrieving access tokens (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string GrantType { get; set; }
 
         /// <summary>
@@ -132,9 +149,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property RedirectUri. 
         /// <para>
-        /// The redirect URI for the OAuth flow (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The redirect URI
+        /// for the OAuth flow (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string RedirectUri { get; set; }
 
         /// <summary>
@@ -145,9 +165,12 @@ namespace Amazon.Wickr.Model
         /// <summary>
         /// Gets and sets the property Url. 
         /// <para>
-        /// The URL for the OIDC provider (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC
+        /// token exchange data through <c>GetOidcInfo</c> query parameters. The URL for the OIDC
+        /// provider (optional).
         /// </para>
         /// </summary>
+        [Obsolete("Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.")]
         public string Url { get; set; }
 
         /// <summary>

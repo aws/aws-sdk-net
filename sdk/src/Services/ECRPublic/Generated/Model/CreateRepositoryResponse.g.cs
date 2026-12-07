@@ -35,7 +35,10 @@ namespace Amazon.ECRPublic.Model
     public partial class CreateRepositoryResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CatalogData.
+        /// Gets and sets the property CatalogData. 
+        /// <para>
+        /// The catalog data for the repository that was created.
+        /// </para>
         /// </summary>
         public RepositoryCatalogData CatalogData { get; set; }
 

@@ -610,6 +610,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateSecondaryNetworkAcl(Amazon.EC2.Model.CreateSecondaryNetworkAclRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateSecondaryNetworkAcl(Amazon.EC2.Model.CreateSecondaryNetworkAclRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateSecondaryNetworkAclRequest" />
+      <member name="T:Amazon.EC2.Model.CreateSecondaryNetworkAclResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates an IPv4 secondary network ACL in a secondary network.
+        </para>
+        <code title="To create a secondary network ACL" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateSecondaryNetworkAcl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateSecondaryNetworkAclAssociation(Amazon.EC2.Model.CreateSecondaryNetworkAclAssociationRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateSecondaryNetworkAclAssociation(Amazon.EC2.Model.CreateSecondaryNetworkAclAssociationRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateSecondaryNetworkAclAssociationRequest" />
+      <member name="T:Amazon.EC2.Model.CreateSecondaryNetworkAclAssociationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example associates a secondary network ACL with a secondary subnet.
+        </para>
+        <code title="To associate a secondary network ACL with a secondary subnet" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateSecondaryNetworkAclAssociation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateSecondaryNetworkAclEntries(Amazon.EC2.Model.CreateSecondaryNetworkAclEntriesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateSecondaryNetworkAclEntries(Amazon.EC2.Model.CreateSecondaryNetworkAclEntriesRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateSecondaryNetworkAclEntriesRequest" />
+      <member name="T:Amazon.EC2.Model.CreateSecondaryNetworkAclEntriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates two inbound entries: one that allows HTTPS from anywhere, and one that allows BGP (TCP port 179) from the secondary subnet.
+        </para>
+        <code title="To create entries in a secondary network ACL" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateSecondaryNetworkAclEntries-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.CreateSecondarySubnet(Amazon.EC2.Model.CreateSecondarySubnetRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.CreateSecondarySubnet(Amazon.EC2.Model.CreateSecondarySubnetRequest)" />
       <member name="T:Amazon.EC2.Model.CreateSecondarySubnetRequest" />
@@ -706,6 +754,134 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVirtualEdgeNetworkGateway(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVirtualEdgeNetworkGateway(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates a virtual edge network gateway in a secondary network.
+        </para>
+        <code title="To create a virtual edge network gateway" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVirtualEdgeNetworkGateway-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example allows the virtual edge network gateway to advertise a CIDR block from an IPAM pool to the internet.
+        </para>
+        <code title="To allow a CIDR block from an IPAM pool to be advertised" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVirtualEdgeNetworkGatewayAllowedAdvertisement-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVirtualEdgeNetworkGatewayRoutes(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRoutesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVirtualEdgeNetworkGatewayRoutes(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRoutesRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRoutesRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRoutesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates two routes in a route table. The first sends a public prefix to a secondary interface and announces it to the internet. The second is a default route to the internet.
+        </para>
+        <code title="To create routes in a route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVirtualEdgeNetworkGatewayRoutes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVirtualEdgeNetworkGatewayRouteTable(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVirtualEdgeNetworkGatewayRouteTable(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates an IPv4 route table for a virtual edge network gateway.
+        </para>
+        <code title="To create a virtual edge network gateway route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVirtualEdgeNetworkGatewayRouteTable-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkGatewayRouteTableAssociationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example associates a route table with a secondary subnet, with route propagation enabled and a maximum prefix length of /28.
+        </para>
+        <code title="To associate a route table with a secondary subnet" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVirtualEdgeNetworkGatewayRouteTableAssociation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVirtualEdgeNetworkRouteServerPeer(Amazon.EC2.Model.CreateVirtualEdgeNetworkRouteServerPeerRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVirtualEdgeNetworkRouteServerPeer(Amazon.EC2.Model.CreateVirtualEdgeNetworkRouteServerPeerRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkRouteServerPeerRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVirtualEdgeNetworkRouteServerPeerResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates a route server peer for endpoint-1 (10.0.0.3) that uses BFD. For redundancy, make a second call with RouteServerEndpoint set to endpoint-2.
+        </para>
+        <code title="To create a route server peer" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVirtualEdgeNetworkRouteServerPeer-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports TRIM support to the operating system when it is attached to an instance.
+        </para>
+        <code title="To create a volume that reports TRIM support" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.CreateVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.
+        </para>
+        <code title="To create a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.CreateVolume(Amazon.EC2.Model.CreateVolumeRequest)" />
       <member name="T:Amazon.EC2.Model.CreateVolumeRequest" />
@@ -716,7 +892,7 @@
         <para>
           This example creates a new Provisioned IOPS (SSD) volume with 1000 provisioned IOPS from a snapshot in the Availability Zone ``us-east-1a``.
         </para>
-        <code title="To create a new Provisioned IOPS (SSD) volume from a snapshot" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-1" />
+        <code title="To create a new Provisioned IOPS (SSD) volume from a snapshot" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-3" />
       </example>
     </value>
   </doc>
@@ -732,7 +908,7 @@
         <para>
           This example creates an 80 GiB General Purpose (SSD) volume in the Availability Zone ``us-east-1a``.
         </para>
-        <code title="To create a new volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-2" />
+        <code title="To create a new volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="CreateVolume-4" />
       </example>
     </value>
   </doc>
@@ -995,6 +1171,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteSecondaryNetworkAcl(Amazon.EC2.Model.DeleteSecondaryNetworkAclRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteSecondaryNetworkAcl(Amazon.EC2.Model.DeleteSecondaryNetworkAclRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteSecondaryNetworkAclRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteSecondaryNetworkAclResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes a secondary network ACL.
+        </para>
+        <code title="To delete a secondary network ACL" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteSecondaryNetworkAcl-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteSecondaryNetworkAclAssociation(Amazon.EC2.Model.DeleteSecondaryNetworkAclAssociationRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteSecondaryNetworkAclAssociation(Amazon.EC2.Model.DeleteSecondaryNetworkAclAssociationRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteSecondaryNetworkAclAssociationRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteSecondaryNetworkAclAssociationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes a secondary network ACL association.
+        </para>
+        <code title="To delete a secondary network ACL association" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteSecondaryNetworkAclAssociation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteSecondaryNetworkAclEntries(Amazon.EC2.Model.DeleteSecondaryNetworkAclEntriesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteSecondaryNetworkAclEntries(Amazon.EC2.Model.DeleteSecondaryNetworkAclEntriesRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteSecondaryNetworkAclEntriesRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteSecondaryNetworkAclEntriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes an inbound entry from a secondary network ACL.
+        </para>
+        <code title="To delete an entry from a secondary network ACL" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteSecondaryNetworkAclEntries-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.DeleteSecondarySubnet(Amazon.EC2.Model.DeleteSecondarySubnetRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.DeleteSecondarySubnet(Amazon.EC2.Model.DeleteSecondarySubnetRequest)" />
       <member name="T:Amazon.EC2.Model.DeleteSecondarySubnetRequest" />
@@ -1086,6 +1310,102 @@
           This example deletes the tag Stack=test from the specified image.
         </para>
         <code title="To delete a tag from a resource" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteTags-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteVirtualEdgeNetworkGateway(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteVirtualEdgeNetworkGateway(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes a virtual edge network gateway.
+        </para>
+        <code title="To delete a virtual edge network gateway" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteVirtualEdgeNetworkGateway-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes the allowed advertisement for a CIDR block from a virtual edge network gateway.
+        </para>
+        <code title="To delete an allowed advertisement" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteVirtualEdgeNetworkGatewayRoutes(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRoutesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteVirtualEdgeNetworkGatewayRoutes(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRoutesRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRoutesRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRoutesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes the default route from a route table.
+        </para>
+        <code title="To delete a route from a route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteVirtualEdgeNetworkGatewayRoutes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteVirtualEdgeNetworkGatewayRouteTable(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteVirtualEdgeNetworkGatewayRouteTable(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes a route table.
+        </para>
+        <code title="To delete a virtual edge network gateway route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteVirtualEdgeNetworkGatewayRouteTable-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes a route table association.
+        </para>
+        <code title="To delete a route table association" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteVirtualEdgeNetworkGatewayRouteTableAssociation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DeleteVirtualEdgeNetworkRouteServerPeer(Amazon.EC2.Model.DeleteVirtualEdgeNetworkRouteServerPeerRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DeleteVirtualEdgeNetworkRouteServerPeer(Amazon.EC2.Model.DeleteVirtualEdgeNetworkRouteServerPeerRequest)" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkRouteServerPeerRequest" />
+      <member name="T:Amazon.EC2.Model.DeleteVirtualEdgeNetworkRouteServerPeerResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example deletes a route server peer.
+        </para>
+        <code title="To delete a route server peer" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DeleteVirtualEdgeNetworkRouteServerPeer-1" />
       </example>
     </value>
   </doc>
@@ -1701,6 +2021,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeSecondaryNetworkAclAssociations(Amazon.EC2.Model.DescribeSecondaryNetworkAclAssociationsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeSecondaryNetworkAclAssociations(Amazon.EC2.Model.DescribeSecondaryNetworkAclAssociationsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworkAclAssociationsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworkAclAssociationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the specified secondary network ACL associations.
+        </para>
+        <code title="To describe specified secondary network ACL associations" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeSecondaryNetworkAclAssociations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeSecondaryNetworkAclEntries(Amazon.EC2.Model.DescribeSecondaryNetworkAclEntriesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeSecondaryNetworkAclEntries(Amazon.EC2.Model.DescribeSecondaryNetworkAclEntriesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworkAclEntriesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworkAclEntriesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the entries in the specified secondary network ACL.
+        </para>
+        <code title="To describe the entries in a secondary network ACL" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeSecondaryNetworkAclEntries-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeSecondaryNetworkAcls(Amazon.EC2.Model.DescribeSecondaryNetworkAclsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeSecondaryNetworkAcls(Amazon.EC2.Model.DescribeSecondaryNetworkAclsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworkAclsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworkAclsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the specified secondary network ACLs.
+        </para>
+        <code title="To describe specified secondary network ACLs" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeSecondaryNetworkAcls-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.DescribeSecondaryNetworks(Amazon.EC2.Model.DescribeSecondaryNetworksRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.DescribeSecondaryNetworks(Amazon.EC2.Model.DescribeSecondaryNetworksRequest)" />
       <member name="T:Amazon.EC2.Model.DescribeSecondaryNetworksRequest" />
@@ -1973,6 +2341,134 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the allowed advertisements for the specified virtual edge network gateway.
+        </para>
+        <code title="To describe the allowed advertisements for a virtual edge network gateway" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGatewayRoutes(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRoutesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGatewayRoutes(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRoutesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRoutesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRoutesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the static routes in the specified route table.
+        </para>
+        <code title="To describe the static routes in a route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGatewayRoutes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the specified route table associations.
+        </para>
+        <code title="To describe specified route table associations" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGatewayRouteTableAssociations-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGatewayRouteTableFib(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGatewayRouteTableFib(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableFibResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the FIB of the specified route table, with a route learned from a route server peer and a static default route.
+        </para>
+        <code title="To describe the FIB of a route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGatewayRouteTableFib-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGatewayRouteTableRib(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGatewayRouteTableRib(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTableRibResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the RIB of the specified route table. It contains a route learned from a route server peer and announced to the global network, plus a static default route.
+        </para>
+        <code title="To describe the RIB of a route table" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGatewayRouteTableRib-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGatewayRouteTables(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGatewayRouteTables(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewayRouteTablesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the specified route tables.
+        </para>
+        <code title="To describe specified virtual edge network gateway route tables" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGatewayRouteTables-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkGateways(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewaysRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkGateways(Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewaysRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewaysRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkGatewaysResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the specified virtual edge network gateways.
+        </para>
+        <code title="To describe specified virtual edge network gateways" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkGateways-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVirtualEdgeNetworkRouteServerPeers(Amazon.EC2.Model.DescribeVirtualEdgeNetworkRouteServerPeersRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVirtualEdgeNetworkRouteServerPeers(Amazon.EC2.Model.DescribeVirtualEdgeNetworkRouteServerPeersRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkRouteServerPeersRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVirtualEdgeNetworkRouteServerPeersResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the specified route server peers.
+        </para>
+        <code title="To describe specified route server peers" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVirtualEdgeNetworkRouteServerPeers-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumeAttribute(Amazon.EC2.Model.DescribeVolumeAttributeRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumeAttribute(Amazon.EC2.Model.DescribeVolumeAttributeRequest)" />
       <member name="T:Amazon.EC2.Model.DescribeVolumeAttributeRequest" />
@@ -1997,9 +2493,41 @@
     <value>
       <example>
         <para>
+          This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.
+        </para>
+        <code title="To describe the TRIM setting and state of a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.
+        </para>
+        <code title="To describe a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumes(Amazon.EC2.Model.DescribeVolumesRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
           This example describes all of your volumes in the default region.
         </para>
-        <code title="To describe all volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-1" />
+        <code title="To describe all volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-3" />
       </example>
     </value>
   </doc>
@@ -2015,7 +2543,71 @@
         <para>
           This example describes all volumes that are both attached to the instance with the ID i-1234567890abcdef0 and set to delete when the instance terminates.
         </para>
-        <code title="To describe volumes that are attached to a specific instance" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-2" />
+        <code title="To describe volumes that are attached to a specific instance" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumes-4" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.
+        </para>
+        <code title="To describe a modification of the TRIM setting of a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumesModifications-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumesModifications(Amazon.EC2.Model.DescribeVolumesModificationsRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumesModificationsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+        </para>
+        <code title="To describe a modification of a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumesModifications-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.
+        </para>
+        <code title="To describe the status of a Multi-AZ volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DescribeVolumeStatus(Amazon.EC2.Model.DescribeVolumeStatusRequest)" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusRequest" />
+      <member name="T:Amazon.EC2.Model.DescribeVolumeStatusResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.
+        </para>
+        <code title="To describe the status of a Multi-AZ volume that is catching up" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-2" />
       </example>
     </value>
   </doc>
@@ -2031,7 +2623,7 @@
         <para>
           This example describes the status for the volume ``vol-1234567890abcdef0``.
         </para>
-        <code title="To describe the status of a single volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-1" />
+        <code title="To describe the status of a single volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-3" />
       </example>
     </value>
   </doc>
@@ -2047,7 +2639,7 @@
         <para>
           This example describes the status for all volumes that are impaired. In this example output, there are no impaired volumes.
         </para>
-        <code title="To describe the status of impaired volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-2" />
+        <code title="To describe the status of impaired volumes" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DescribeVolumeStatus-4" />
       </example>
     </value>
   </doc>
@@ -2544,6 +3136,54 @@
           This example modifies the specified subnet so that all instances launched into this subnet are assigned a public IP address.
         </para>
         <code title="To change a subnet's public IP addressing behavior" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifySubnetAttribute-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting applies the next time the volume is attached to an instance.
+        </para>
+        <code title="To change the TRIM setting of a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifyVolume-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+        </para>
+        <code title="To move the standby replica of a Multi-AZ volume to a different Availability Zone" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifyVolume-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.ModifyVolume(Amazon.EC2.Model.ModifyVolumeRequest)" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeRequest" />
+      <member name="T:Amazon.EC2.Model.ModifyVolumeResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example force-detaches the volume from that instance as part of the move.
+        </para>
+        <code title="To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="ModifyVolume-3" />
       </example>
     </value>
   </doc>

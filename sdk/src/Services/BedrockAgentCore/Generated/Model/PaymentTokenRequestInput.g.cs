@@ -48,6 +48,17 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCoinbaseCdpTokenRequest() => this.CoinbaseCdpTokenRequest != null;
 
         /// <summary>
+        /// Gets and sets the property PayPalTokenRequest. Request for a short-lived PayPal OAuth2
+        /// access token.
+        /// </summary>
+        public PayPalTokenRequestInput PayPalTokenRequest { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PayPalTokenRequest property is set.
+        /// </summary>
+        internal bool IsSetPayPalTokenRequest() => this.PayPalTokenRequest != null;
+
+        /// <summary>
         /// Gets and sets the property StripePrivyTokenRequest. 
         /// <para>
         /// The Stripe Privy token request.
@@ -59,5 +70,16 @@ namespace Amazon.BedrockAgentCore.Model
         /// Checks to see if the StripePrivyTokenRequest property is set.
         /// </summary>
         internal bool IsSetStripePrivyTokenRequest() => this.StripePrivyTokenRequest != null;
+
+        /// <summary>
+        /// Gets and sets the property StripeTokenRequest. Request for the Stripe restricted key
+        /// that the credential provider stores.
+        /// </summary>
+        public StripeTokenRequestInput StripeTokenRequest { get; set; }
+
+        /// <summary>
+        /// Checks to see if the StripeTokenRequest property is set.
+        /// </summary>
+        internal bool IsSetStripeTokenRequest() => this.StripeTokenRequest != null;
     }
 }

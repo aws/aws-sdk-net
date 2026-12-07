@@ -35,6 +35,20 @@ namespace Amazon.ACMPCA.Model
     public partial class IssueCertificateResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property Certificate. 
+        /// <para>
+        /// The base64 PEM-encoded issued certificate. This field is present only when the <c>ReturnValues</c>
+        /// parameter is <c>CERTIFICATE</c>.
+        /// </para>
+        /// </summary>
+        public string Certificate { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Certificate property is set.
+        /// </summary>
+        internal bool IsSetCertificate() => this.Certificate != null;
+
+        /// <summary>
         /// Gets and sets the property CertificateArn. 
         /// <para>
         /// The Amazon Resource Name (ARN) of the issued certificate and the certificate serial
@@ -53,5 +67,19 @@ namespace Amazon.ACMPCA.Model
         /// Checks to see if the CertificateArn property is set.
         /// </summary>
         internal bool IsSetCertificateArn() => this.CertificateArn != null;
+
+        /// <summary>
+        /// Gets and sets the property CertificateChain. 
+        /// <para>
+        /// The base64 PEM-encoded certificate chain that chains up to the root CA certificate.
+        /// This field is present only when the <c>ReturnValues</c> parameter is <c>CERTIFICATE</c>.
+        /// </para>
+        /// </summary>
+        public string CertificateChain { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CertificateChain property is set.
+        /// </summary>
+        internal bool IsSetCertificateChain() => this.CertificateChain != null;
     }
 }

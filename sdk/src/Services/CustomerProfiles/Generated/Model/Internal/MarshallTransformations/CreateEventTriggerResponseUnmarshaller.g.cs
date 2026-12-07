@@ -87,6 +87,13 @@ namespace Amazon.CustomerProfiles.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("IntentFilterDefinition", targetDepth, ref reader))
+                {
+                    var unmarshaller = IntentFilterDefinitionUnmarshaller.Instance;
+                    unmarshalledObject.IntentFilterDefinition = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("LastUpdatedAt", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;

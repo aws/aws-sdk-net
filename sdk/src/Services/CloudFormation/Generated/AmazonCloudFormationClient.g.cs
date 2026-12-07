@@ -4489,7 +4489,20 @@ namespace Amazon.CloudFormation
         ///  <c>TargetId</c> and <c>TargetType</c>: Returns summaries for a specific Hook invocation
         /// target.
         /// </para>
-        ///  </li> </ul>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>HookCategory</c> only: Returns summaries for the specified category.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>HookCategory</c>, <c>TargetId</c>, and <c>TargetType</c> set to <c>CHANGE_SET</c>:
+        /// Returns summaries for the specified category and change set.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A response can contain no results and a <c>NextToken</c>. Continue calling with <c>NextToken</c>
+        /// until no token is returned.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListHookResults service method.</param>
         /// <returns>The response from the ListHookResults service method, as returned by CloudFormation.</returns>
@@ -4543,7 +4556,20 @@ namespace Amazon.CloudFormation
         ///  <c>TargetId</c> and <c>TargetType</c>: Returns summaries for a specific Hook invocation
         /// target.
         /// </para>
-        ///  </li> </ul>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>HookCategory</c> only: Returns summaries for the specified category.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>HookCategory</c>, <c>TargetId</c>, and <c>TargetType</c> set to <c>CHANGE_SET</c>:
+        /// Returns summaries for the specified category and change set.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A response can contain no results and a <c>NextToken</c>. Continue calling with <c>NextToken</c>
+        /// until no token is returned.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListHookResults service method.</param>
         /// <param name="cancellationToken">

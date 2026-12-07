@@ -77,6 +77,12 @@ namespace Amazon.AgentRegistryControl.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+
+            if (requestObject.IsSetWorkloadIdentityTemplateArn())
+            {
+                context.Writer.WritePropertyName("workloadIdentityTemplateArn");
+                context.Writer.WriteStringValue(requestObject.WorkloadIdentityTemplateArn);
+            }
         }
 
         /// <summary>

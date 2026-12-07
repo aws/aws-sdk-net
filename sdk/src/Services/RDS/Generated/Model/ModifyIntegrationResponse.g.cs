@@ -83,6 +83,20 @@ namespace Amazon.RDS.Model
         internal bool IsSetDataFilter() => this.DataFilter != null;
 
         /// <summary>
+        /// Gets and sets the property DataRules. 
+        /// <para>
+        /// Data rules for the integration, provided as a JSON string.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 2097152)]
+        public string DataRules { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataRules property is set.
+        /// </summary>
+        internal bool IsSetDataRules() => this.DataRules != null;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// A description of the integration.
@@ -95,6 +109,19 @@ namespace Amazon.RDS.Model
         /// Checks to see if the Description property is set.
         /// </summary>
         internal bool IsSetDescription() => this.Description != null;
+
+        /// <summary>
+        /// Gets and sets the property ErrorMessage. 
+        /// <para>
+        /// A message describing any error that occurred for the integration.
+        /// </para>
+        /// </summary>
+        public string ErrorMessage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ErrorMessage property is set.
+        /// </summary>
+        internal bool IsSetErrorMessage() => this.ErrorMessage != null;
 
         /// <summary>
         /// Gets and sets the property Errors. 
@@ -128,6 +155,19 @@ namespace Amazon.RDS.Model
         /// Checks to see if the IntegrationArn property is set.
         /// </summary>
         internal bool IsSetIntegrationArn() => this.IntegrationArn != null;
+
+        /// <summary>
+        /// Gets and sets the property IntegrationCreateTime. 
+        /// <para>
+        /// The time when the integration was created, in Universal Coordinated Time (UTC).
+        /// </para>
+        /// </summary>
+        public DateTime? IntegrationCreateTime { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IntegrationCreateTime property is set.
+        /// </summary>
+        internal bool IsSetIntegrationCreateTime() => this.IntegrationCreateTime.HasValue;
 
         /// <summary>
         /// Gets and sets the property IntegrationName. 
@@ -170,6 +210,21 @@ namespace Amazon.RDS.Model
         /// Checks to see if the SourceArn property is set.
         /// </summary>
         internal bool IsSetSourceArn() => this.SourceArn != null;
+
+        /// <summary>
+        /// Gets and sets the property Statistics. 
+        /// <para>
+        /// Replication statistics for the integration. The service returns this field only for
+        /// integrations with an Amazon S3 Tables target, and only when you describe a single
+        /// integration.
+        /// </para>
+        /// </summary>
+        public IntegrationStatistics Statistics { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Statistics property is set.
+        /// </summary>
+        internal bool IsSetStatistics() => this.Statistics != null;
 
         /// <summary>
         /// Gets and sets the property Status. 

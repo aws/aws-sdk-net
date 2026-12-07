@@ -127,6 +127,27 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
+        /// Gets and sets the property CpuConfigurations. 
+        /// <para>
+        /// The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported
+        /// only with Runtime platform version V2.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 1)]
+        public List<CpuConfiguration> CpuConfigurations { get; set; } = AWSConfigs.InitializeCollections ? new List<CpuConfiguration>() : null;
+
+        /// <summary>
+        /// Checks to see if the CpuConfigurations property is set.
+        /// </summary>
+        internal bool IsSetCpuConfigurations() => this.CpuConfigurations != null && (this.CpuConfigurations.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// The updated description of the AgentCore Runtime.
@@ -309,5 +330,24 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the RoleArn property is set.
         /// </summary>
         internal bool IsSetRoleArn() => this.RoleArn != null;
+
+        /// <summary>
+        /// Gets and sets the property WorkloadIdentityTemplateArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's
+        /// current template. You can change the template only on a runtime that was created with
+        /// one; a runtime created without a template can't have one added. Omit this field to
+        /// keep the runtime's current template. The new template must be in your own account
+        /// or owned by your organization, and you need the <c>iam:PassWorkloadIdentityTemplate</c>
+        /// permission to pass it.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 1011)]
+        public string WorkloadIdentityTemplateArn { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WorkloadIdentityTemplateArn property is set.
+        /// </summary>
+        internal bool IsSetWorkloadIdentityTemplateArn() => this.WorkloadIdentityTemplateArn != null;
     }
 }

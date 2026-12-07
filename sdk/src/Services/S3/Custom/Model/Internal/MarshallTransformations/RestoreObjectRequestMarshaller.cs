@@ -33,14 +33,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
     /// </summary>       
     public partial class RestoreObjectRequestMarshaller : IMarshaller<IRequest, RestoreObjectRequest> ,IMarshaller<IRequest,Amazon.Runtime.AmazonWebServiceRequest>
     {
-        // UserMetadata needs a custom marshall because the model defines usermetadata as a list but the custom code had this as a dictionary. Even though S3 models this as a list
-        // upon closer inspection the list has only two members which are Name and Value, so a dictionary makes more sense here anyways.
-        void UserMetadataCustomMarshall(XmlWriter xmlWriter, RestoreObjectRequest publicRequest)
-        {
-            if (publicRequest.OutputLocation.S3.IsSetUserMetadata())
-                publicRequest.OutputLocation.S3.UserMetadata.Marshall("UserMetadata", xmlWriter);
-        }
-
         // Tier needs a custom marshall because Tier is actually a member of the GlacierJobParameters member on RestoreRequest. But since RestoreRequest has been flattened and moved up to the parent.
         // and Tier is nested inside RestoreRequest, the IsSet method will check RestoreRequest's Tier shape instead of checking it on the top-level RestoreObjectRequest.
         void TierCustomMarshall(XmlWriter xmlWriter, RestoreObjectRequest publicRequest)
@@ -50,17 +42,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
                 xmlWriter.WriteStartElement("GlacierJobParameters");
                     xmlWriter.WriteElementString("Tier", StringUtils.FromString(publicRequest.Tier));
                 xmlWriter.WriteEndElement();
-            }
-        }
-
-        // AccessControlList needs a custom marshall because even though the model defines this as an AccessControlList which is just a list of grants, we created S3AccessControlList which contains
-        // both a list of grants and an Owner shape. S3AccessControlList is shared across different operations as well, and in this specific case, it has its own marshall which only marshalls the 
-        // grants and not the owner.
-        void AccessControlListCustomMarshall(XmlWriter xmlWriter, RestoreObjectRequest publicRequest)
-        {
-            if (publicRequest.OutputLocation.S3.IsSetAccessControlList())
-            {
-                publicRequest.OutputLocation.S3.AccessControlList.Marshall("AccessControlList", xmlWriter);
             }
         }
 

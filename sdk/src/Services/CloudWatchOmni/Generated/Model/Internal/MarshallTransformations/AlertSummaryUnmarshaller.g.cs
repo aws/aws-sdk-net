@@ -98,6 +98,12 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "sloId":
+                        context.AddPathSegment("SloId");
+                        unmarshalledObject.SloId = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "spaceId":
                         context.AddPathSegment("SpaceId");
                         unmarshalledObject.SpaceId = CborStringUnmarshaller.Instance.Unmarshall(context);

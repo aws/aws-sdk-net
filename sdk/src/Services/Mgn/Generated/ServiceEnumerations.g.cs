@@ -3472,6 +3472,11 @@ namespace Amazon.Mgn
         public static readonly VolumeType Gp3 = new VolumeType("gp3");
 
         /// <summary>
+        /// Constant Gp3a for VolumeType
+        /// </summary>
+        public static readonly VolumeType Gp3a = new VolumeType("gp3a");
+
+        /// <summary>
         /// Constant Io1 for VolumeType
         /// </summary>
         public static readonly VolumeType Io1 = new VolumeType("io1");
@@ -3480,6 +3485,11 @@ namespace Amazon.Mgn
         /// Constant Io2 for VolumeType
         /// </summary>
         public static readonly VolumeType Io2 = new VolumeType("io2");
+
+        /// <summary>
+        /// Constant Io2a for VolumeType
+        /// </summary>
+        public static readonly VolumeType Io2a = new VolumeType("io2a");
 
         /// <summary>
         /// Constant Sc1 for VolumeType

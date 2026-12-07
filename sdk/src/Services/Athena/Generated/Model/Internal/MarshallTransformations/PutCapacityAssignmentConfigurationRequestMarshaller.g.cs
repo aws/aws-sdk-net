@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(PutCapacityAssignmentConfigurationRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.PutCapacityAssignmentConfiguration";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "PUT";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetCapacityReservationName())
+            {
+                throw new AmazonAthenaException("Request object does not have required field CapacityReservationName set");
+            }
+            request.AddPathResource("{CapacityReservationName}", StringUtils.FromString(publicRequest.CapacityReservationName));
+
+            request.ResourcePath = "/capacity-reservations/{CapacityReservationName}/assignment-configuration";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -84,11 +88,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
                     context.Writer.WriteEndObject();
                 }
                 context.Writer.WriteEndArray();
-            }
-            if (publicRequest.IsSetCapacityReservationName())
-            {
-                context.Writer.WritePropertyName("CapacityReservationName");
-                context.Writer.WriteStringValue(publicRequest.CapacityReservationName);
             }
 
             writer.WriteEndObject();

@@ -82,6 +82,11 @@ namespace Amazon.Budgets.Model
         ///  <c>MULTI_YEAR_HISTORICAL_DATA_DISABLED</c>: The budget is not being updated. Enable
         /// multi-year historical data in your Cost Management preferences.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>IDENTITY_CENTER_PREFERENCE_CHANGED</c>: The IAM Identity Center instance that
+        /// the budget uses no longer matches the instance in your account's Cost Management preferences.
+        /// </para>
         ///  </li> </ul>
         /// </summary>
         public HealthStatusReason StatusReason { get; set; }

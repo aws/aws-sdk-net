@@ -165,6 +165,98 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type DecisionReason.
+    /// </summary>
+    public class DecisionReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant MALICIOUS_PACKAGE for DecisionReason
+        /// </summary>
+        public static readonly DecisionReason MALICIOUS_PACKAGE = new DecisionReason("MALICIOUS_PACKAGE");
+
+        /// <summary>
+        /// Constant NO_DENY_MATCH for DecisionReason
+        /// </summary>
+        public static readonly DecisionReason NO_DENY_MATCH = new DecisionReason("NO_DENY_MATCH");
+
+        /// <summary>
+        /// Constant POLICY_RULE_MATCHED for DecisionReason
+        /// </summary>
+        public static readonly DecisionReason POLICY_RULE_MATCHED = new DecisionReason("POLICY_RULE_MATCHED");
+
+        /// <summary>
+        /// Constructs a custom DecisionReason for a value not among the defined constants.
+        /// </summary>
+        public DecisionReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DecisionReason FindValue(string value)
+        {
+            return FindValue<DecisionReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DecisionReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DeliveredChangeRequestState.
+    /// </summary>
+    public class DeliveredChangeRequestState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CLOSED for DeliveredChangeRequestState
+        /// </summary>
+        public static readonly DeliveredChangeRequestState CLOSED = new DeliveredChangeRequestState("CLOSED");
+
+        /// <summary>
+        /// Constant MERGED for DeliveredChangeRequestState
+        /// </summary>
+        public static readonly DeliveredChangeRequestState MERGED = new DeliveredChangeRequestState("MERGED");
+
+        /// <summary>
+        /// Constant OPEN for DeliveredChangeRequestState
+        /// </summary>
+        public static readonly DeliveredChangeRequestState OPEN = new DeliveredChangeRequestState("OPEN");
+
+        /// <summary>
+        /// Constructs a custom DeliveredChangeRequestState for a value not among the defined constants.
+        /// </summary>
+        public DeliveredChangeRequestState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeliveredChangeRequestState FindValue(string value)
+        {
+            return FindValue<DeliveredChangeRequestState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeliveredChangeRequestState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DeliveryReason.
     /// </summary>
     public class DeliveryReason : ConstantClass
@@ -280,6 +372,11 @@ namespace Amazon.Continuum
         public static readonly DeliveryReason GITHUB_ACCESS_DENIED = new DeliveryReason("GITHUB_ACCESS_DENIED");
 
         /// <summary>
+        /// Constant GITHUB_ACCESS_LOST for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITHUB_ACCESS_LOST = new DeliveryReason("GITHUB_ACCESS_LOST");
+
+        /// <summary>
         /// Constant GITHUB_BASE_NOT_FOUND for DeliveryReason
         /// </summary>
         public static readonly DeliveryReason GITHUB_BASE_NOT_FOUND = new DeliveryReason("GITHUB_BASE_NOT_FOUND");
@@ -288,6 +385,16 @@ namespace Amazon.Continuum
         /// Constant GITHUB_BRANCH_CONFLICT for DeliveryReason
         /// </summary>
         public static readonly DeliveryReason GITHUB_BRANCH_CONFLICT = new DeliveryReason("GITHUB_BRANCH_CONFLICT");
+
+        /// <summary>
+        /// Constant GITHUB_BRANCH_CREATION_REFUSED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITHUB_BRANCH_CREATION_REFUSED = new DeliveryReason("GITHUB_BRANCH_CREATION_REFUSED");
+
+        /// <summary>
+        /// Constant GITHUB_INSTALLATION_NOT_FOUND for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITHUB_INSTALLATION_NOT_FOUND = new DeliveryReason("GITHUB_INSTALLATION_NOT_FOUND");
 
         /// <summary>
         /// Constant GITHUB_NOT_FOUND for DeliveryReason
@@ -325,6 +432,61 @@ namespace Amazon.Continuum
         public static readonly DeliveryReason GITHUB_RESPONSE_INVALID = new DeliveryReason("GITHUB_RESPONSE_INVALID");
 
         /// <summary>
+        /// Constant GITLAB_ACCESS_DENIED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_ACCESS_DENIED = new DeliveryReason("GITLAB_ACCESS_DENIED");
+
+        /// <summary>
+        /// Constant GITLAB_BASE_NOT_FOUND for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_BASE_NOT_FOUND = new DeliveryReason("GITLAB_BASE_NOT_FOUND");
+
+        /// <summary>
+        /// Constant GITLAB_BRANCH_CONFLICT for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_BRANCH_CONFLICT = new DeliveryReason("GITLAB_BRANCH_CONFLICT");
+
+        /// <summary>
+        /// Constant GITLAB_BRANCH_PROTECTED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_BRANCH_PROTECTED = new DeliveryReason("GITLAB_BRANCH_PROTECTED");
+
+        /// <summary>
+        /// Constant GITLAB_NOT_FOUND for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_NOT_FOUND = new DeliveryReason("GITLAB_NOT_FOUND");
+
+        /// <summary>
+        /// Constant GITLAB_PROJECT_CHANGED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_PROJECT_CHANGED = new DeliveryReason("GITLAB_PROJECT_CHANGED");
+
+        /// <summary>
+        /// Constant GITLAB_PROJECT_NOT_FOUND for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_PROJECT_NOT_FOUND = new DeliveryReason("GITLAB_PROJECT_NOT_FOUND");
+
+        /// <summary>
+        /// Constant GITLAB_RATE_LIMITED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_RATE_LIMITED = new DeliveryReason("GITLAB_RATE_LIMITED");
+
+        /// <summary>
+        /// Constant GITLAB_REQUEST_FAILED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_REQUEST_FAILED = new DeliveryReason("GITLAB_REQUEST_FAILED");
+
+        /// <summary>
+        /// Constant GITLAB_REQUEST_REJECTED for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_REQUEST_REJECTED = new DeliveryReason("GITLAB_REQUEST_REJECTED");
+
+        /// <summary>
+        /// Constant GITLAB_RESPONSE_INVALID for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason GITLAB_RESPONSE_INVALID = new DeliveryReason("GITLAB_RESPONSE_INVALID");
+
+        /// <summary>
         /// Constant GREEN_ATTEMPT_NOT_SUCCESSFUL for DeliveryReason
         /// </summary>
         public static readonly DeliveryReason GREEN_ATTEMPT_NOT_SUCCESSFUL = new DeliveryReason("GREEN_ATTEMPT_NOT_SUCCESSFUL");
@@ -338,6 +500,11 @@ namespace Amazon.Continuum
         /// Constant Github_destination_not_enabled for DeliveryReason
         /// </summary>
         public static readonly DeliveryReason Github_destination_not_enabled = new DeliveryReason("github_destination_not_enabled");
+
+        /// <summary>
+        /// Constant Gitlab_destination_not_enabled for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason Gitlab_destination_not_enabled = new DeliveryReason("gitlab_destination_not_enabled");
 
         /// <summary>
         /// Constant INCOMPLETE_SOURCE_REFERENCE for DeliveryReason
@@ -368,6 +535,11 @@ namespace Amazon.Continuum
         /// Constant INVALID_GITHUB_PROVENANCE for DeliveryReason
         /// </summary>
         public static readonly DeliveryReason INVALID_GITHUB_PROVENANCE = new DeliveryReason("INVALID_GITHUB_PROVENANCE");
+
+        /// <summary>
+        /// Constant INVALID_GITLAB_PROVENANCE for DeliveryReason
+        /// </summary>
+        public static readonly DeliveryReason INVALID_GITLAB_PROVENANCE = new DeliveryReason("INVALID_GITLAB_PROVENANCE");
 
         /// <summary>
         /// Constant INVALID_S3_DESTINATION for DeliveryReason
@@ -657,6 +829,52 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type EnforcementMode.
+    /// </summary>
+    public class EnforcementMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUDIT for EnforcementMode
+        /// </summary>
+        public static readonly EnforcementMode AUDIT = new EnforcementMode("AUDIT");
+
+        /// <summary>
+        /// Constant ENFORCE for EnforcementMode
+        /// </summary>
+        public static readonly EnforcementMode ENFORCE = new EnforcementMode("ENFORCE");
+
+        /// <summary>
+        /// Constant NONE for EnforcementMode
+        /// </summary>
+        public static readonly EnforcementMode NONE = new EnforcementMode("NONE");
+
+        /// <summary>
+        /// Constructs a custom EnforcementMode for a value not among the defined constants.
+        /// </summary>
+        public EnforcementMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EnforcementMode FindValue(string value)
+        {
+            return FindValue<EnforcementMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EnforcementMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EnvironmentStatus.
     /// </summary>
     public class EnvironmentStatus : ConstantClass
@@ -687,6 +905,47 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator EnvironmentStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ExceptionStatus.
+    /// </summary>
+    public class ExceptionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for ExceptionStatus
+        /// </summary>
+        public static readonly ExceptionStatus ACTIVE = new ExceptionStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant EXPIRED for ExceptionStatus
+        /// </summary>
+        public static readonly ExceptionStatus EXPIRED = new ExceptionStatus("EXPIRED");
+
+        /// <summary>
+        /// Constructs a custom ExceptionStatus for a value not among the defined constants.
+        /// </summary>
+        public ExceptionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ExceptionStatus FindValue(string value)
+        {
+            return FindValue<ExceptionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ExceptionStatus(string value)
         {
             return FindValue(value);
         }
@@ -1125,6 +1384,11 @@ namespace Amazon.Continuum
         public static readonly FindingStatus DISCARDED = new FindingStatus("DISCARDED");
 
         /// <summary>
+        /// Constant NOT_PURSUED for FindingStatus
+        /// </summary>
+        public static readonly FindingStatus NOT_PURSUED = new FindingStatus("NOT_PURSUED");
+
+        /// <summary>
         /// Constant SUBMITTED for FindingStatus
         /// </summary>
         public static readonly FindingStatus SUBMITTED = new FindingStatus("SUBMITTED");
@@ -1299,6 +1563,47 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type FocusMode.
+    /// </summary>
+    public class FocusMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPREHENSIVE for FocusMode
+        /// </summary>
+        public static readonly FocusMode COMPREHENSIVE = new FocusMode("COMPREHENSIVE");
+
+        /// <summary>
+        /// Constant FOCUSED for FocusMode
+        /// </summary>
+        public static readonly FocusMode FOCUSED = new FocusMode("FOCUSED");
+
+        /// <summary>
+        /// Constructs a custom FocusMode for a value not among the defined constants.
+        /// </summary>
+        public FocusMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static FocusMode FindValue(string value)
+        {
+            return FindValue<FocusMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator FocusMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type GitLabTargetType.
     /// </summary>
     public class GitLabTargetType : ConstantClass
@@ -1375,6 +1680,62 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator GitLabTokenRotation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type InspectorSeverity.
+    /// </summary>
+    public class InspectorSeverity : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRITICAL for InspectorSeverity
+        /// </summary>
+        public static readonly InspectorSeverity CRITICAL = new InspectorSeverity("CRITICAL");
+
+        /// <summary>
+        /// Constant HIGH for InspectorSeverity
+        /// </summary>
+        public static readonly InspectorSeverity HIGH = new InspectorSeverity("HIGH");
+
+        /// <summary>
+        /// Constant LOW for InspectorSeverity
+        /// </summary>
+        public static readonly InspectorSeverity LOW = new InspectorSeverity("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for InspectorSeverity
+        /// </summary>
+        public static readonly InspectorSeverity MEDIUM = new InspectorSeverity("MEDIUM");
+
+        /// <summary>
+        /// Constant UNTRIAGED for InspectorSeverity
+        /// </summary>
+        public static readonly InspectorSeverity UNTRIAGED = new InspectorSeverity("UNTRIAGED");
+
+        /// <summary>
+        /// Constructs a custom InspectorSeverity for a value not among the defined constants.
+        /// </summary>
+        public InspectorSeverity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static InspectorSeverity FindValue(string value)
+        {
+            return FindValue<InspectorSeverity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator InspectorSeverity(string value)
         {
             return FindValue(value);
         }
@@ -1805,6 +2166,47 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type NotPursuedReason.
+    /// </summary>
+    public class NotPursuedReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant FOCUS_MODE for NotPursuedReason
+        /// </summary>
+        public static readonly NotPursuedReason FOCUS_MODE = new NotPursuedReason("FOCUS_MODE");
+
+        /// <summary>
+        /// Constant ISSUE_BUDGET for NotPursuedReason
+        /// </summary>
+        public static readonly NotPursuedReason ISSUE_BUDGET = new NotPursuedReason("ISSUE_BUDGET");
+
+        /// <summary>
+        /// Constructs a custom NotPursuedReason for a value not among the defined constants.
+        /// </summary>
+        public NotPursuedReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NotPursuedReason FindValue(string value)
+        {
+            return FindValue<NotPursuedReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NotPursuedReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type OAuthCodeChallengeMethod.
     /// </summary>
     public class OAuthCodeChallengeMethod : ConstantClass
@@ -1835,6 +2237,108 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator OAuthCodeChallengeMethod(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Operator.
+    /// </summary>
+    public class Operator : ConstantClass
+    {
+        /// <summary>
+        /// Constant AT_LEAST for Operator
+        /// </summary>
+        public static readonly Operator AT_LEAST = new Operator("AT_LEAST");
+
+        /// <summary>
+        /// Constant EQUALS for Operator
+        /// </summary>
+        public static readonly Operator EQUALS = new Operator("EQUALS");
+
+        /// <summary>
+        /// Constant IN for Operator
+        /// </summary>
+        public static readonly Operator IN = new Operator("IN");
+
+        /// <summary>
+        /// Constant MATCHES for Operator
+        /// </summary>
+        public static readonly Operator MATCHES = new Operator("MATCHES");
+
+        /// <summary>
+        /// Constant NOT_EQUALS for Operator
+        /// </summary>
+        public static readonly Operator NOT_EQUALS = new Operator("NOT_EQUALS");
+
+        /// <summary>
+        /// Constant PRESENT for Operator
+        /// </summary>
+        public static readonly Operator PRESENT = new Operator("PRESENT");
+
+        /// <summary>
+        /// Constructs a custom Operator for a value not among the defined constants.
+        /// </summary>
+        public Operator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Operator FindValue(string value)
+        {
+            return FindValue<Operator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Operator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PackageAction.
+    /// </summary>
+    public class PackageAction : ConstantClass
+    {
+        /// <summary>
+        /// Constant ALLOW for PackageAction
+        /// </summary>
+        public static readonly PackageAction ALLOW = new PackageAction("ALLOW");
+
+        /// <summary>
+        /// Constant DENY for PackageAction
+        /// </summary>
+        public static readonly PackageAction DENY = new PackageAction("DENY");
+
+        /// <summary>
+        /// Constructs a custom PackageAction for a value not among the defined constants.
+        /// </summary>
+        public PackageAction(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PackageAction FindValue(string value)
+        {
+            return FindValue<PackageAction>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PackageAction(string value)
         {
             return FindValue(value);
         }
@@ -1922,6 +2426,47 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator PatchFormat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PolicyEnforcementMode.
+    /// </summary>
+    public class PolicyEnforcementMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUDIT for PolicyEnforcementMode
+        /// </summary>
+        public static readonly PolicyEnforcementMode AUDIT = new PolicyEnforcementMode("AUDIT");
+
+        /// <summary>
+        /// Constant ENFORCE for PolicyEnforcementMode
+        /// </summary>
+        public static readonly PolicyEnforcementMode ENFORCE = new PolicyEnforcementMode("ENFORCE");
+
+        /// <summary>
+        /// Constructs a custom PolicyEnforcementMode for a value not among the defined constants.
+        /// </summary>
+        public PolicyEnforcementMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PolicyEnforcementMode FindValue(string value)
+        {
+            return FindValue<PolicyEnforcementMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PolicyEnforcementMode(string value)
         {
             return FindValue(value);
         }
@@ -2085,6 +2630,57 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ScanStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type Signal.
+    /// </summary>
+    public class Signal : ConstantClass
+    {
+        /// <summary>
+        /// Constant INSPECTOR_SEVERITY for Signal
+        /// </summary>
+        public static readonly Signal INSPECTOR_SEVERITY = new Signal("INSPECTOR_SEVERITY");
+
+        /// <summary>
+        /// Constant KEV for Signal
+        /// </summary>
+        public static readonly Signal KEV = new Signal("KEV");
+
+        /// <summary>
+        /// Constant MALICIOUS for Signal
+        /// </summary>
+        public static readonly Signal MALICIOUS = new Signal("MALICIOUS");
+
+        /// <summary>
+        /// Constant PACKAGE_IDENTITY for Signal
+        /// </summary>
+        public static readonly Signal PACKAGE_IDENTITY = new Signal("PACKAGE_IDENTITY");
+
+        /// <summary>
+        /// Constructs a custom Signal for a value not among the defined constants.
+        /// </summary>
+        public Signal(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static Signal FindValue(string value)
+        {
+            return FindValue<Signal>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator Signal(string value)
         {
             return FindValue(value);
         }
@@ -2514,6 +3110,47 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type SupplyChainPolicyType.
+    /// </summary>
+    public class SupplyChainPolicyType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CUSTOMER_MANAGED for SupplyChainPolicyType
+        /// </summary>
+        public static readonly SupplyChainPolicyType CUSTOMER_MANAGED = new SupplyChainPolicyType("CUSTOMER_MANAGED");
+
+        /// <summary>
+        /// Constant SERVICE_MANAGED for SupplyChainPolicyType
+        /// </summary>
+        public static readonly SupplyChainPolicyType SERVICE_MANAGED = new SupplyChainPolicyType("SERVICE_MANAGED");
+
+        /// <summary>
+        /// Constructs a custom SupplyChainPolicyType for a value not among the defined constants.
+        /// </summary>
+        public SupplyChainPolicyType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SupplyChainPolicyType FindValue(string value)
+        {
+            return FindValue<SupplyChainPolicyType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SupplyChainPolicyType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ValidationConfidenceTier.
     /// </summary>
     public class ValidationConfidenceTier : ConstantClass
@@ -2565,6 +3202,57 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type ValidationProofResultChange.
+    /// </summary>
+    public class ValidationProofResultChange : ConstantClass
+    {
+        /// <summary>
+        /// Constant CREATED for ValidationProofResultChange
+        /// </summary>
+        public static readonly ValidationProofResultChange CREATED = new ValidationProofResultChange("CREATED");
+
+        /// <summary>
+        /// Constant DELETED for ValidationProofResultChange
+        /// </summary>
+        public static readonly ValidationProofResultChange DELETED = new ValidationProofResultChange("DELETED");
+
+        /// <summary>
+        /// Constant MODIFIED for ValidationProofResultChange
+        /// </summary>
+        public static readonly ValidationProofResultChange MODIFIED = new ValidationProofResultChange("MODIFIED");
+
+        /// <summary>
+        /// Constant UNCHANGED for ValidationProofResultChange
+        /// </summary>
+        public static readonly ValidationProofResultChange UNCHANGED = new ValidationProofResultChange("UNCHANGED");
+
+        /// <summary>
+        /// Constructs a custom ValidationProofResultChange for a value not among the defined constants.
+        /// </summary>
+        public ValidationProofResultChange(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ValidationProofResultChange FindValue(string value)
+        {
+            return FindValue<ValidationProofResultChange>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ValidationProofResultChange(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ValidationTerminalStatus.
     /// </summary>
     public class ValidationTerminalStatus : ConstantClass
@@ -2610,6 +3298,133 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ValidationTerminalStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VulnerabilityAnalysisState.
+    /// </summary>
+    public class VulnerabilityAnalysisState : ConstantClass
+    {
+        /// <summary>
+        /// Constant EXPLOITABLE for VulnerabilityAnalysisState
+        /// </summary>
+        public static readonly VulnerabilityAnalysisState EXPLOITABLE = new VulnerabilityAnalysisState("EXPLOITABLE");
+
+        /// <summary>
+        /// Constant FALSE_POSITIVE for VulnerabilityAnalysisState
+        /// </summary>
+        public static readonly VulnerabilityAnalysisState FALSE_POSITIVE = new VulnerabilityAnalysisState("FALSE_POSITIVE");
+
+        /// <summary>
+        /// Constant IN_TRIAGE for VulnerabilityAnalysisState
+        /// </summary>
+        public static readonly VulnerabilityAnalysisState IN_TRIAGE = new VulnerabilityAnalysisState("IN_TRIAGE");
+
+        /// <summary>
+        /// Constant NOT_AFFECTED for VulnerabilityAnalysisState
+        /// </summary>
+        public static readonly VulnerabilityAnalysisState NOT_AFFECTED = new VulnerabilityAnalysisState("NOT_AFFECTED");
+
+        /// <summary>
+        /// Constant RESOLVED for VulnerabilityAnalysisState
+        /// </summary>
+        public static readonly VulnerabilityAnalysisState RESOLVED = new VulnerabilityAnalysisState("RESOLVED");
+
+        /// <summary>
+        /// Constant RESOLVED_WITH_PEDIGREE for VulnerabilityAnalysisState
+        /// </summary>
+        public static readonly VulnerabilityAnalysisState RESOLVED_WITH_PEDIGREE = new VulnerabilityAnalysisState("RESOLVED_WITH_PEDIGREE");
+
+        /// <summary>
+        /// Constructs a custom VulnerabilityAnalysisState for a value not among the defined constants.
+        /// </summary>
+        public VulnerabilityAnalysisState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VulnerabilityAnalysisState FindValue(string value)
+        {
+            return FindValue<VulnerabilityAnalysisState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VulnerabilityAnalysisState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VulnerabilitySeverity.
+    /// </summary>
+    public class VulnerabilitySeverity : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRITICAL for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity CRITICAL = new VulnerabilitySeverity("CRITICAL");
+
+        /// <summary>
+        /// Constant HIGH for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity HIGH = new VulnerabilitySeverity("HIGH");
+
+        /// <summary>
+        /// Constant INFO for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity INFO = new VulnerabilitySeverity("INFO");
+
+        /// <summary>
+        /// Constant LOW for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity LOW = new VulnerabilitySeverity("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity MEDIUM = new VulnerabilitySeverity("MEDIUM");
+
+        /// <summary>
+        /// Constant NONE for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity NONE = new VulnerabilitySeverity("NONE");
+
+        /// <summary>
+        /// Constant UNKNOWN for VulnerabilitySeverity
+        /// </summary>
+        public static readonly VulnerabilitySeverity UNKNOWN = new VulnerabilitySeverity("UNKNOWN");
+
+        /// <summary>
+        /// Constructs a custom VulnerabilitySeverity for a value not among the defined constants.
+        /// </summary>
+        public VulnerabilitySeverity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VulnerabilitySeverity FindValue(string value)
+        {
+            return FindValue<VulnerabilitySeverity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VulnerabilitySeverity(string value)
         {
             return FindValue(value);
         }

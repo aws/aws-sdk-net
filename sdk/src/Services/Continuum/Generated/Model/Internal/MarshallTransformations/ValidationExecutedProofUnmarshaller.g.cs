@@ -73,6 +73,20 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     unmarshalledObject.Output = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("resultMaterials", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<ValidationProofResultMaterial, ValidationProofResultMaterialUnmarshaller>(ValidationProofResultMaterialUnmarshaller.Instance);
+                    unmarshalledObject.ResultMaterials = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("setting", targetDepth, ref reader))
+                {
+                    var unmarshaller = ValidationProofSettingUnmarshaller.Instance;
+                    unmarshalledObject.Setting = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

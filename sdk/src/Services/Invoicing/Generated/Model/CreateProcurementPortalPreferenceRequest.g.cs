@@ -104,6 +104,20 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetContacts() => this.Contacts != null && (this.Contacts.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property EinvoiceDeliveryEmail. 
+        /// <para>
+        /// The production email address that receives customer invoices for Zip.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 1024)]
+        public string EinvoiceDeliveryEmail { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EinvoiceDeliveryEmail property is set.
+        /// </summary>
+        internal bool IsSetEinvoiceDeliveryEmail() => this.EinvoiceDeliveryEmail != null;
+
+        /// <summary>
         /// Gets and sets the property EinvoiceDeliveryEnabled. 
         /// <para>
         /// Indicates whether e-invoice delivery is enabled for this procurement portal preference.
@@ -133,7 +147,11 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetEinvoiceDeliveryPreference() => this.EinvoiceDeliveryPreference != null;
 
         /// <summary>
-        /// Gets and sets the property MarketplacePunchOutEnabled. Defaults to false if not provided.
+        /// Gets and sets the property MarketplacePunchOutEnabled. 
+        /// <para>
+        /// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement
+        /// portal connection. The default value is false.
+        /// </para>
         /// </summary>
         public bool? MarketplacePunchOutEnabled { get; set; }
 
@@ -143,8 +161,11 @@ namespace Amazon.Invoicing.Model
         internal bool IsSetMarketplacePunchOutEnabled() => this.MarketplacePunchOutEnabled.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MarketplacePunchOutPreference. Required for Coupa when
-        /// MarketplacePunchOutEnabled is true.
+        /// Gets and sets the property MarketplacePunchOutPreference. 
+        /// <para>
+        /// The configuration for Amazon Web Services Marketplace PunchOut. This member is required
+        /// for Coupa when <c>MarketplacePunchOutEnabled</c> is <c>true</c>.
+        /// </para>
         /// </summary>
         public MarketplacePunchOutPreference MarketplacePunchOutPreference { get; set; }
 
@@ -260,8 +281,20 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property SupplierIdentifier. 
         /// <para>
-        /// The unique identifier for the supplier in the procurement portal.
+        /// Specifies the supplier identifier in the procurement portal. The value depends on
+        /// the portal:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// For Coupa, specify a free-form value.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For all other portals, call <c>ListProcurementPortals</c> to get the portal identifier,
+        /// and then call <c>ListProcurementPortalSuppliers</c>. Use the exact <c>SupplierIdentifier</c>
+        /// that the operation returns for the appropriate environment.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1024)]
         public string SupplierIdentifier { get; set; }

@@ -92,6 +92,12 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "identityCenterConfiguration":
+                        context.AddPathSegment("IdentityCenterConfiguration");
+                        unmarshalledObject.IdentityCenterConfiguration = SpaceIdentityCenterConfigurationUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "name":
                         context.AddPathSegment("Name");
                         unmarshalledObject.Name = CborStringUnmarshaller.Instance.Unmarshall(context);

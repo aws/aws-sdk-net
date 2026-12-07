@@ -69,10 +69,35 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("enaQueueCount", targetDepth))
+                    {
+                        var unmarshaller = NullableIntUnmarshaller.Instance;
+                        unmarshalledObject.EnaQueueCount = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("interfaceType", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.InterfaceType = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("ipv6AddressCount", targetDepth))
+                    {
+                        var unmarshaller = NullableIntUnmarshaller.Instance;
+                        unmarshalledObject.Ipv6AddressCount = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("ipv6AddressSet/item", targetDepth))
+                    {
+                        if (unmarshalledObject.Ipv6Addresses == null)
+                        {
+                            unmarshalledObject.Ipv6Addresses = new List<LaunchTemplateSecondaryInterfaceIpv6Address>();
+                        }
+                        var unmarshaller = LaunchTemplateSecondaryInterfaceIpv6AddressUnmarshaller.Instance;
+                        unmarshalledObject.Ipv6Addresses.Add(unmarshaller.Unmarshall(context));
                         continue;
                     }
 
@@ -105,6 +130,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                     {
                         var unmarshaller = StringUnmarshaller.Instance;
                         unmarshalledObject.SecondarySubnetId = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
+                    if (context.TestExpression("vlanMode", targetDepth))
+                    {
+                        var unmarshaller = StringUnmarshaller.Instance;
+                        unmarshalledObject.VlanMode = unmarshaller.Unmarshall(context);
                         continue;
                     }
                 }

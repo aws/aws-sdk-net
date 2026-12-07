@@ -65,6 +65,26 @@ namespace Amazon.DLM.Model
         internal bool IsSetDefaultPolicyType() => this.DefaultPolicyType != null;
 
         /// <summary>
+        /// Gets and sets the property PolicyClass. 
+        /// <para>
+        /// Specifies the class of policies to get. A policy's class defines its overall behavior,
+        /// including target selection, cadence, and retention. Currently, the only supported
+        /// value is:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MULTI_AVAILABILITY_ZONE_POLICY</c> - To get only the MultiAvailabilityZone policy.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public PolicyClassValues PolicyClass { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PolicyClass property is set.
+        /// </summary>
+        internal bool IsSetPolicyClass() => this.PolicyClass != null;
+
+        /// <summary>
         /// Gets and sets the property PolicyIds. 
         /// <para>
         /// The identifiers of the data lifecycle policies.

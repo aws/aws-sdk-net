@@ -63,7 +63,13 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property ResourceArn. 
         /// <para>
-        ///  The unique identifier for an associated resource. 
+        ///  The unique identifier for an associated resource. For benefit level sharing, the
+        /// ARN is <c>arn:aws:billing::&lt;accountId&gt;:benefitlevelsharing/<ri|sp>/&lt;benefitId&gt;/<prioritized|restricted></c>
+        /// or <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitlevelsharing/credit/&lt;creditId&gt;</c>.
+        /// For a Reserved Instance, <c>&lt;accountId&gt;</c> is the management account. For a
+        /// Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing,
+        /// the ARN is <c>arn:aws:billing::&lt;payerAccountId&gt;:benefitgroupsharing/<risp|credit>/&lt;payerAccountId&gt;</c>.
+        /// 
         /// </para>
         /// </summary>
         [AWSProperty(Min = 20, Max = 2048)]

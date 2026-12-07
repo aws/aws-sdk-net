@@ -88,6 +88,13 @@ namespace Amazon.Backup.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("LocalBackupConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = LocalBackupConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.LocalBackupConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("RecoveryPointTags", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonDictionaryUnmarshaller<string, string, StringUnmarshaller, StringUnmarshaller>(StringUnmarshaller.Instance, StringUnmarshaller.Instance);

@@ -141,7 +141,10 @@ namespace Amazon.S3.Internal
             var deleteBucketRequest = request as DeleteBucketRequest;
             if (deleteBucketRequest != null)
             {
-                if (deleteBucketRequest.UseClientRegion && !deleteBucketRequest.IsSetBucketRegion())
+                // The region determined here ends up overriding the signing region, so it's skipped
+                // when the client was configured with an explicit AuthenticationRegion.
+                var useClientRegion = deleteBucketRequest.UseClientRegion && string.IsNullOrEmpty(config.AuthenticationRegion);
+                if (useClientRegion && !deleteBucketRequest.IsSetBucketRegion())
                 {
                     var regionCode = DetermineBucketRegionCode(config, request);
                     if (regionCode == S3Constants.REGION_US_EAST_1)

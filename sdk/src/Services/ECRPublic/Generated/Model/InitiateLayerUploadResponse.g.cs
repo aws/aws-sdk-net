@@ -51,8 +51,8 @@ namespace Amazon.ECRPublic.Model
         /// <summary>
         /// Gets and sets the property UploadId. 
         /// <para>
-        /// The upload ID for the layer upload. This parameter is passed to further <a>UploadLayerPart</a>
-        /// and <a>CompleteLayerUpload</a> operations.
+        /// The upload ID for the layer upload. This parameter is passed to further <c>UploadLayerPart</c>
+        /// and <c>CompleteLayerUpload</c> operations.
         /// </para>
         /// </summary>
         public string UploadId { get; set; }

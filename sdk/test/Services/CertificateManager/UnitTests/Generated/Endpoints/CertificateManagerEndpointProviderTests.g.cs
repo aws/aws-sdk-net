@@ -708,5 +708,136 @@ namespace AWSSDK_DotNet.UnitTests.Endpoints
             });
             Assert.AreEqual(@"FIPS endpoints are not available for ACME operations", exception.Message);
         }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY standard endpoint for us-east-1")]
+        public void ACMINVENTORY_standard_endpoint_for_useast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-east-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory.us-east-1.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY standard endpoint for us-west-2")]
+        public void ACMINVENTORY_standard_endpoint_for_uswest2_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-west-2";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory.us-west-2.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY with DualStack enabled for us-east-1")]
+        public void ACMINVENTORY_with_DualStack_enabled_for_useast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-east-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = true;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory.us-east-1.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY FIPS endpoint for us-east-1")]
+        public void ACMINVENTORY_FIPS_endpoint_for_useast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-east-1";
+            parameters["UseFIPS"] = true;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory-fips.us-east-1.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY FIPS with DualStack enabled for us-east-1")]
+        public void ACMINVENTORY_FIPS_with_DualStack_enabled_for_useast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-east-1";
+            parameters["UseFIPS"] = true;
+            parameters["UseDualStack"] = true;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory-fips.us-east-1.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY custom endpoint")]
+        public void ACMINVENTORY_custom_endpoint_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-east-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            parameters["Endpoint"] = "https://custom.example.com";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://custom.example.com", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY standard endpoint for us-gov-west-1")]
+        public void ACMINVENTORY_standard_endpoint_for_usgovwest1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-gov-west-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory.us-gov-west-1.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY standard endpoint for cn-north-1")]
+        public void ACMINVENTORY_standard_endpoint_for_cnnorth1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "cn-north-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY FIPS endpoint for us-gov-west-1")]
+        public void ACMINVENTORY_FIPS_endpoint_for_usgovwest1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-gov-west-1";
+            parameters["UseFIPS"] = true;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory-fips.us-gov-west-1.api.aws", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-INVENTORY standard endpoint for us-iso-east-1")]
+        public void ACMINVENTORY_standard_endpoint_for_usisoeast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-iso-east-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-INVENTORY";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-inventory.us-iso-east-1.api.aws.ic.gov", endpoint.URL);
+        }
     }
 }

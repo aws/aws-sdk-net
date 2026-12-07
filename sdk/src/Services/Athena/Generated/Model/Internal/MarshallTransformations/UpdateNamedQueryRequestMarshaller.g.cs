@@ -54,13 +54,17 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
         public IRequest Marshall(UpdateNamedQueryRequest publicRequest)
         {
             IRequest request = new DefaultRequest(publicRequest, "Amazon.Athena");
-            string target = "AmazonAthena.UpdateNamedQuery";
-            request.Headers["X-Amz-Target"] = target;
-            request.Headers["Content-Type"] = "application/x-amz-json-1.1";
+            request.Headers["Content-Type"] = "application/json";
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2017-05-18";
-            request.HttpMethod = "POST";
+            request.HttpMethod = "PATCH";
 
-            request.ResourcePath = "/";
+            if (!publicRequest.IsSetNamedQueryId())
+            {
+                throw new AmazonAthenaException("Request object does not have required field NamedQueryId set");
+            }
+            request.AddPathResource("{NamedQueryId}", StringUtils.FromString(publicRequest.NamedQueryId));
+
+            request.ResourcePath = "/named-queries/{NamedQueryId}";
 #if !NETFRAMEWORK
             request.ContentStream = new PooledContentStream();
             using var writer = new Utf8JsonWriter(((PooledContentStream)request.ContentStream).BufferWriter);
@@ -79,11 +83,6 @@ namespace Amazon.Athena.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("Name");
                 context.Writer.WriteStringValue(publicRequest.Name);
-            }
-            if (publicRequest.IsSetNamedQueryId())
-            {
-                context.Writer.WritePropertyName("NamedQueryId");
-                context.Writer.WriteStringValue(publicRequest.NamedQueryId);
             }
             if (publicRequest.IsSetQueryString())
             {

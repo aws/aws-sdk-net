@@ -92,6 +92,12 @@ namespace Amazon.CloudWatchOmni.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "operations":
+                        context.AddPathSegment("Operations");
+                        unmarshalledObject.Operations = new CborListUnmarshaller<string, CborStringUnmarshaller>(CborStringUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "preferredStat":
                         context.AddPathSegment("PreferredStat");
                         unmarshalledObject.PreferredStat = CborStringUnmarshaller.Instance.Unmarshall(context);

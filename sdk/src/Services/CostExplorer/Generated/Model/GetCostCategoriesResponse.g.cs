@@ -110,7 +110,10 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property TotalSize. 
         /// <para>
-        /// The total number of objects.
+        /// The total number of objects. When you specify <c>SortBy</c>, <c>TotalSize</c> equals
+        /// <c>ReturnSize</c>: the number of values that Cost Explorer returns after it applies
+        /// the <c>MaxResults</c> limit, not the number of values that match the request. Without
+        /// <c>SortBy</c>, <c>TotalSize</c> can be greater than <c>ReturnSize</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

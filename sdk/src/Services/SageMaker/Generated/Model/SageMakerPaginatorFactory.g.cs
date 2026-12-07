@@ -41,11 +41,27 @@ namespace Amazon.SageMaker.Model
         }
 
         /// <summary>
+        /// Paginator for DescribeResourceAssociations operation
+        /// </summary>
+        public IDescribeResourceAssociationsPaginator DescribeResourceAssociations(DescribeResourceAssociationsRequest request)
+        {
+            return new DescribeResourceAssociationsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for DescribeTrainingPlanExtensionHistory operation
         /// </summary>
         public IDescribeTrainingPlanExtensionHistoryPaginator DescribeTrainingPlanExtensionHistory(DescribeTrainingPlanExtensionHistoryRequest request)
         {
             return new DescribeTrainingPlanExtensionHistoryPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for GetCapacityReservationUsage operation
+        /// </summary>
+        public IGetCapacityReservationUsagePaginator GetCapacityReservationUsage(GetCapacityReservationUsageRequest request)
+        {
+            return new GetCapacityReservationUsagePaginator(this.client, request);
         }
 
         /// <summary>
@@ -137,11 +153,27 @@ namespace Amazon.SageMaker.Model
         }
 
         /// <summary>
+        /// Paginator for ListCandidates operation
+        /// </summary>
+        public IListCandidatesPaginator ListCandidates(ListCandidatesRequest request)
+        {
+            return new ListCandidatesPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListCandidatesForAutoMLJob operation
         /// </summary>
         public IListCandidatesForAutoMLJobPaginator ListCandidatesForAutoMLJob(ListCandidatesForAutoMLJobRequest request)
         {
             return new ListCandidatesForAutoMLJobPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListCapacityReservations operation
+        /// </summary>
+        public IListCapacityReservationsPaginator ListCapacityReservations(ListCapacityReservationsRequest request)
+        {
+            return new ListCapacityReservationsPaginator(this.client, request);
         }
 
         /// <summary>
@@ -321,6 +353,14 @@ namespace Amazon.SageMaker.Model
         }
 
         /// <summary>
+        /// Paginator for ListGlobalInferenceGateways operation
+        /// </summary>
+        public IListGlobalInferenceGatewaysPaginator ListGlobalInferenceGateways(ListGlobalInferenceGatewaysRequest request)
+        {
+            return new ListGlobalInferenceGatewaysPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListHumanTaskUis operation
         /// </summary>
         public IListHumanTaskUisPaginator ListHumanTaskUis(ListHumanTaskUisRequest request)
@@ -366,6 +406,14 @@ namespace Amazon.SageMaker.Model
         public IListInferenceExperimentsPaginator ListInferenceExperiments(ListInferenceExperimentsRequest request)
         {
             return new ListInferenceExperimentsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListInferenceGateways operation
+        /// </summary>
+        public IListInferenceGatewaysPaginator ListInferenceGateways(ListInferenceGatewaysRequest request)
+        {
+            return new ListInferenceGatewaysPaginator(this.client, request);
         }
 
         /// <summary>
@@ -422,6 +470,14 @@ namespace Amazon.SageMaker.Model
         public IListLabelingJobsForWorkteamPaginator ListLabelingJobsForWorkteam(ListLabelingJobsForWorkteamRequest request)
         {
             return new ListLabelingJobsForWorkteamPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListLeaderboards operation
+        /// </summary>
+        public IListLeaderboardsPaginator ListLeaderboards(ListLeaderboardsRequest request)
+        {
+            return new ListLeaderboardsPaginator(this.client, request);
         }
 
         /// <summary>
@@ -494,6 +550,22 @@ namespace Amazon.SageMaker.Model
         public IListModelMetadataPaginator ListModelMetadata(ListModelMetadataRequest request)
         {
             return new ListModelMetadataPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListModelMonitorConfigs operation
+        /// </summary>
+        public IListModelMonitorConfigsPaginator ListModelMonitorConfigs(ListModelMonitorConfigsRequest request)
+        {
+            return new ListModelMonitorConfigsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListModelMonitorExecutions operation
+        /// </summary>
+        public IListModelMonitorExecutionsPaginator ListModelMonitorExecutions(ListModelMonitorExecutionsRequest request)
+        {
+            return new ListModelMonitorExecutionsPaginator(this.client, request);
         }
 
         /// <summary>

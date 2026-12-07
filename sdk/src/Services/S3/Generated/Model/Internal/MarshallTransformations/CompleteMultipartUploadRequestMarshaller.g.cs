@@ -1,0 +1,234 @@
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License").
+ * You may not use this file except in compliance with the License.
+ * A copy of the License is located at
+ * 
+ *  http://aws.amazon.com/apache2.0
+ * 
+ * or in the "license" file accompanying this file. This file is distributed
+ * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+ * express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+
+/*
+ * Do not modify this file. This file is generated from the smithy.json service model.
+ */
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Xml;
+using Amazon.Runtime;
+using Amazon.Runtime.Internal;
+using Amazon.Runtime.Internal.Transform;
+using Amazon.Runtime.Internal.Util;
+
+using Amazon.S3.Model;
+#pragma warning disable CS0612,CS0618
+
+namespace Amazon.S3.Model.Internal.MarshallTransformations
+{
+    /// <summary>
+    /// CompleteMultipartUpload Request Marshaller
+    /// </summary>
+    public partial class CompleteMultipartUploadRequestMarshaller : IMarshaller<IRequest, CompleteMultipartUploadRequest>, IMarshaller<IRequest, AmazonWebServiceRequest>
+    {
+        /// <summary>
+        /// Marshall the request object to the HTTP request.
+        /// </summary>
+        public IRequest Marshall(AmazonWebServiceRequest input)
+        {
+            return this.Marshall((CompleteMultipartUploadRequest)input);
+        }
+
+        /// <summary>
+        /// Marshall the request object to the HTTP request.
+        /// </summary>
+        public IRequest Marshall(CompleteMultipartUploadRequest publicRequest)
+        {
+            var request = new DefaultRequest(publicRequest, "Amazon.S3");
+            PreMarshallCustomization(request, publicRequest);
+            request.HttpMethod = "POST";
+
+            if (publicRequest.IsSetChecksumCRC32())
+            {
+                request.Headers["x-amz-checksum-crc32"] = publicRequest.ChecksumCRC32;
+            }
+
+            if (publicRequest.IsSetChecksumCRC32C())
+            {
+                request.Headers["x-amz-checksum-crc32c"] = publicRequest.ChecksumCRC32C;
+            }
+
+            if (publicRequest.IsSetChecksumCRC64NVME())
+            {
+                request.Headers["x-amz-checksum-crc64nvme"] = publicRequest.ChecksumCRC64NVME;
+            }
+
+            if (publicRequest.IsSetChecksumMD5())
+            {
+                request.Headers["x-amz-checksum-md5"] = publicRequest.ChecksumMD5;
+            }
+
+            if (publicRequest.IsSetChecksumSHA1())
+            {
+                request.Headers["x-amz-checksum-sha1"] = publicRequest.ChecksumSHA1;
+            }
+
+            if (publicRequest.IsSetChecksumSHA256())
+            {
+                request.Headers["x-amz-checksum-sha256"] = publicRequest.ChecksumSHA256;
+            }
+
+            if (publicRequest.IsSetChecksumSHA512())
+            {
+                request.Headers["x-amz-checksum-sha512"] = publicRequest.ChecksumSHA512;
+            }
+
+            if (publicRequest.IsSetChecksumType())
+            {
+                request.Headers["x-amz-checksum-type"] = publicRequest.ChecksumType;
+            }
+
+            if (publicRequest.IsSetChecksumXXHASH128())
+            {
+                request.Headers["x-amz-checksum-xxhash128"] = publicRequest.ChecksumXXHASH128;
+            }
+
+            if (publicRequest.IsSetChecksumXXHASH3())
+            {
+                request.Headers["x-amz-checksum-xxhash3"] = publicRequest.ChecksumXXHASH3;
+            }
+
+            if (publicRequest.IsSetChecksumXXHASH64())
+            {
+                request.Headers["x-amz-checksum-xxhash64"] = publicRequest.ChecksumXXHASH64;
+            }
+
+            if (publicRequest.IsSetExpectedBucketOwner())
+            {
+                request.Headers["x-amz-expected-bucket-owner"] = publicRequest.ExpectedBucketOwner;
+            }
+
+            if (publicRequest.IsSetIfMatch())
+            {
+                request.Headers["If-Match"] = publicRequest.IfMatch;
+            }
+
+            if (publicRequest.IsSetIfNoneMatch())
+            {
+                request.Headers["If-None-Match"] = publicRequest.IfNoneMatch;
+            }
+
+            if (publicRequest.IsSetMpuObjectSize())
+            {
+                request.Headers["x-amz-mp-object-size"] = StringUtils.FromLong(publicRequest.MpuObjectSize.Value);
+            }
+
+            if (publicRequest.IsSetRequestPayer())
+            {
+                request.Headers["x-amz-request-payer"] = publicRequest.RequestPayer;
+            }
+
+            if (publicRequest.IsSetSSECustomerAlgorithm())
+            {
+                request.Headers["x-amz-server-side-encryption-customer-algorithm"] = publicRequest.SSECustomerAlgorithm;
+            }
+
+            if (publicRequest.IsSetSSECustomerKey())
+            {
+                request.Headers["x-amz-server-side-encryption-customer-key"] = publicRequest.SSECustomerKey;
+            }
+
+            if (publicRequest.IsSetSSECustomerKeyMD5())
+            {
+                request.Headers["x-amz-server-side-encryption-customer-key-MD5"] = publicRequest.SSECustomerKeyMD5;
+            }
+
+            if (string.IsNullOrEmpty(publicRequest.BucketName))
+            {
+                throw new System.ArgumentException("BucketName is a required property and must be set before making this call.", "CompleteMultipartUploadRequest.BucketName");
+            }
+            if (string.IsNullOrEmpty(publicRequest.Key))
+            {
+                throw new System.ArgumentException("Key is a required property and must be set before making this call.", "CompleteMultipartUploadRequest.Key");
+            }
+            request.AddPathResource("{Key+}", StringUtils.FromString(publicRequest.Key));
+
+            request.ResourcePath = "/{Key+}";
+
+            if (string.IsNullOrEmpty(publicRequest.UploadId))
+            {
+                throw new AmazonS3Exception("Request object does not have required field UploadId set");
+            }
+
+            if (publicRequest.IsSetUploadId())
+            {
+                request.Parameters.Add("uploadId", StringUtils.FromString(publicRequest.UploadId));
+            }
+
+#if !NETFRAMEWORK
+            request.ContentStream = new PooledContentStream();
+            var bufferTextWriter = new XMLEncodedBufferTextWriter(((PooledContentStream)request.ContentStream).BufferWriter);
+            using (var xmlWriter = XmlWriter.Create(bufferTextWriter, new XmlWriterSettings() { Encoding = System.Text.Encoding.UTF8, OmitXmlDeclaration = true, NewLineHandling = NewLineHandling.Entitize }))
+            {
+#else
+            var stringWriter = new XMLEncodedStringWriter(CultureInfo.InvariantCulture);
+            using (var xmlWriter = XmlWriter.Create(stringWriter, new XmlWriterSettings() { Encoding = System.Text.Encoding.UTF8, OmitXmlDeclaration = true, NewLineHandling = NewLineHandling.Entitize }))
+            {
+#endif
+                var context = new XmlMarshallerContext(request, xmlWriter);
+                SortPartsList(publicRequest);
+                context.Writer.WriteStartElement("CompleteMultipartUpload", "http://s3.amazonaws.com/doc/2006-03-01/");
+                if (publicRequest.IsSetPartETags())
+                {
+                    var publicRequestPartETags = publicRequest.PartETags;
+                    foreach (var publicRequestPartETagsValue in publicRequestPartETags)
+                    {
+                        if (publicRequestPartETagsValue != null)
+                        {
+                            context.Writer.WriteStartElement("Part");
+                            PartETagMarshaller.Instance.Marshall(publicRequestPartETagsValue, context);
+                            context.Writer.WriteEndElement();
+                        }
+                    }
+                }
+                context.Writer.WriteEndElement();
+            }
+            try
+            {
+#if NETFRAMEWORK
+                string content = stringWriter.ToString();
+                request.Content = System.Text.Encoding.UTF8.GetBytes(content);
+#endif
+                request.Headers["Content-Type"] = "application/xml";
+                request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2006-03-01";
+            }
+            catch (EncoderFallbackException e)
+            {
+                throw new AmazonServiceException("Unable to marshall request to XML", e);
+            }
+
+            PostMarshallCustomization(request, publicRequest);
+            request.UseQueryString = true;
+
+            return request;
+        }
+
+        private static readonly CompleteMultipartUploadRequestMarshaller _instance = new();
+
+        internal static CompleteMultipartUploadRequestMarshaller GetInstance() => _instance;
+
+        /// <summary>
+        /// Gets the singleton.
+        /// </summary>
+        public static CompleteMultipartUploadRequestMarshaller Instance => _instance;
+
+        partial void PostMarshallCustomization(DefaultRequest defaultRequest, CompleteMultipartUploadRequest publicRequest);
+        partial void PreMarshallCustomization(DefaultRequest defaultRequest, CompleteMultipartUploadRequest publicRequest);
+    }
+}

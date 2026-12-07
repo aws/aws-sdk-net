@@ -52,6 +52,20 @@ namespace Amazon.Wickr.Model
         internal bool IsSetAccessLevel() => this.AccessLevel != null;
 
         /// <summary>
+        /// Gets and sets the property ClientToken. A unique token used to make CreateNetwork
+        /// idempotent. Requests using the same token and identical parameters return the original
+        /// result for eight hours; reusing the token with different parameters returns a validation
+        /// error.
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 64)]
+        public string ClientToken { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ClientToken property is set.
+        /// </summary>
+        internal bool IsSetClientToken() => this.ClientToken != null;
+
+        /// <summary>
         /// Gets and sets the property EnablePremiumFreeTrial. 
         /// <para>
         /// Specifies whether to enable a premium free trial for the network. It is optional and
@@ -93,5 +107,26 @@ namespace Amazon.Wickr.Model
         /// Checks to see if the NetworkName property is set.
         /// </summary>
         internal bool IsSetNetworkName() => this.NetworkName != null;
+
+        /// <summary>
+        /// Gets and sets the property Tags. 
+        /// <para>
+        /// The tag key-value pairs to apply to the network when it is created. If you don't specify
+        /// tags, the network is created without any.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 50)]
+        public Dictionary<string, string> Tags { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Tags property is set.
+        /// </summary>
+        internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

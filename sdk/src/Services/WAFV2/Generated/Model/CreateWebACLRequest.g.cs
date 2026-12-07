@@ -39,8 +39,9 @@ namespace Amazon.WAFV2.Model
     /// a combination of the types <a>Rule</a>, <a>RuleGroup</a>, and managed rule group.
     /// You can associate a web ACL with one or more Amazon Web Services resources to protect.
     /// The resource types include Amazon CloudFront distribution, Amazon API Gateway REST
-    /// API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito user pool, App
-    /// Runner service, Amplify application, Amazon Web Services Verified Access instance,
+    /// API, Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync GraphQL
+    /// API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web
+    /// Services Amplify Gen 3 application, Amazon Web Services Verified Access instance,
     /// and Amazon Bedrock AgentCore Gateway. </para>
     /// </summary>
     public partial class CreateWebACLRequest : AmazonWAFV2Request
@@ -83,9 +84,11 @@ namespace Amazon.WAFV2.Model
         ///  
         /// <para>
         /// Use this to customize the maximum size of the request body that your protected resources
-        /// forward to WAF for inspection. You can customize this setting for CloudFront, API
-        /// Gateway, Amazon Cognito, App Runner, or Verified Access resources. The default setting
-        /// is 16 KB (16,384 bytes). 
+        /// forward to WAF for inspection. You can customize this setting for Application Load
+        /// Balancer, CloudFront, API Gateway, Amazon Cognito, App Runner, Verified Access, or
+        /// Elastic Load Balancing for Envoy resources. The default setting is 8 KB (8,192 bytes)
+        /// for Application Load Balancer and 16 KB (16,384 bytes) for the other resource types.
+        /// 
         /// </para>
         ///  <note> 
         /// <para>
@@ -95,7 +98,7 @@ namespace Amazon.WAFV2.Model
         /// </para>
         ///  </note> 
         /// <para>
-        /// For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).
+        /// For AppSync, the limit is fixed at 8 KB (8,192 bytes).
         /// </para>
         ///  
         /// <para>
@@ -297,7 +300,8 @@ namespace Amazon.WAFV2.Model
         /// Gets and sets the property Scope. 
         /// <para>
         /// Specifies whether this is for a global resource type, such as a Amazon CloudFront
-        /// distribution. For an Amplify application, use <c>CLOUDFRONT</c>.
+        /// distribution. For an Amplify or Amazon Web Services Amplify Gen 3 application, use
+        /// <c>CLOUDFRONT</c>.
         /// </para>
         ///  
         /// <para>
