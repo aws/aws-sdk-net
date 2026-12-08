@@ -1145,6 +1145,41 @@ namespace AWSSDK.UnitTests
                 "ten further calls must not contact STS: this is the throttling in issue #4313");
         }
 
+        /// <summary>
+        /// A background refresh is an advisory refresh. If it starts only after the credentials have moved into the
+        /// mandatory window or expired, the refresh it would make is the caller's blocking one, so it must leave it
+        /// to the caller rather than contacting the source and arming the backoff before the caller gets there.
+        /// Credentials born inside their advisory window dispatch a background refresh on their first call, so this
+        /// race is reachable whenever short-lived credentials are moved toward expiry soon after they are fetched.
+        /// </summary>
+        [TestMethod]
+        [DataRow(4.5)] // mandatory window
+        [DataRow(6.0)] // expired
+        public void BackgroundRefreshThatStartsAfterTheAdvisoryPhase_LeavesTheRefreshToTheCaller(double minutes)
+        {
+            var creds = NewCreds(TimeSpan.FromMinutes(5));
+            creds.GetCredentials(); // initial fetch: attempt 1
+
+            using (var release = new ManualResetEventSlim(false))
+            {
+                creds._backgroundRefreshStartingHookForTests = () => release.Wait(GateTimeout);
+                creds.GetCredentials(); // advisory phase: dispatches a background refresh, held at its start
+
+                SetNow(minutes);
+                creds.FailNextNRefreshes(100);
+                release.Set();
+                WaitUntilIdle(creds);
+            }
+            creds._backgroundRefreshStartingHookForTests = null;
+            var attemptsBeforeCaller = creds.AttemptCount;
+
+            creds.GetCredentials();
+
+            Assert.AreEqual(1, attemptsBeforeCaller,
+                "the background refresh must not contact the source once the credentials are past the advisory phase");
+            Assert.AreEqual(2, creds.AttemptCount, "the caller makes the blocking refresh attempt itself");
+        }
+
         [TestMethod] // An advisory instant strictly before 'now' is clamped to now, never left in the past.
         public void AdvisoryWindow_BornInsideAdvisoryWindow_StrictlyPast_ClampsToNow()
         {

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License").
@@ -78,14 +78,28 @@ namespace Amazon.Runtime.Internal
         /// <summary>
         /// Returns <c>true</c> when <paramref name="exception"/> is a service exception with an invalid credential
         /// error code (<c>ExpiredToken</c>/<c>ExpiredTokenException</c>) that the operation does not model (see
-        /// <see cref="IsModeledError"/>), and the request was signed with refreshing
-        /// credentials that support invalidation (see <see cref="RefreshingAWSCredentials.SupportsInvalidationOnAuthFailure"/>).
-        /// Such an error is retryable: the pipeline invalidates the rejected credentials and the retry is re-signed
-        /// with credentials resolved again. For any other identity the error is left to the retry policy.
+        /// <see cref="IsModeledError"/>). Such an error is retryable whatever credentials signed the request: the
+        /// retry is re-signed with credentials resolved again, and for credentials that support invalidation the
+        /// pipeline has already marked the rejected ones expired, so the retry gets refreshed credentials.
+        /// <para />
+        /// The retry does not depend on the credential type. The Retry specification states its condition at the SDK
+        /// level -- the SDK supports invalidation and resolves the identity for each attempt -- and the SDKs agreed to
+        /// retry these errors for every credential type, bounded by the retry quota and the maximum attempts. For
+        /// credentials that cannot be invalidated, such as static credentials, the retry is likely to be rejected
+        /// again.
         /// </summary>
         internal static bool IsInvalidCredentialError(IExecutionContext executionContext, Exception exception)
         {
-            return TryGetRejectedCredentials(executionContext, exception, out _, out _);
+            return executionContext != null && IsUnmodeledInvalidCredentialError(exception);
+        }
+
+        // An invalid credential error code that the called operation does not model.
+        private static bool IsUnmodeledInvalidCredentialError(Exception exception)
+        {
+            return exception is AmazonServiceException ase &&
+                !string.IsNullOrEmpty(ase.ErrorCode) &&
+                InvalidatingErrorCodes.Contains(ase.ErrorCode) &&
+                !IsModeledError(ase);
         }
 
         /// <summary>
@@ -108,13 +122,7 @@ namespace Amazon.Runtime.Internal
             refreshingCredentials = null;
             used = null;
 
-            if (executionContext == null)
-                return false;
-            if (!(exception is AmazonServiceException ase))
-                return false;
-            if (string.IsNullOrEmpty(ase.ErrorCode) || !InvalidatingErrorCodes.Contains(ase.ErrorCode))
-                return false;
-            if (IsModeledError(ase))
+            if (executionContext == null || !IsUnmodeledInvalidCredentialError(exception))
                 return false;
 
             var requestContext = executionContext.RequestContext;

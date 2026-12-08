@@ -533,9 +533,11 @@ namespace Amazon.Runtime
         #endregion
 
         /// <summary>
-        /// Invalid credential errors (ExpiredToken/ExpiredTokenException) are retryable only for credentials that support
-        /// invalidation. <see cref="RetryHandler"/> has already invalidated the credentials that signed the request,
-        /// so the request is marked unsigned and the retry resolves credentials again, obtaining the refreshed ones.
+        /// Invalid credential errors (ExpiredToken/ExpiredTokenException) that the operation does not model are retryable
+        /// for every credential type. The request is marked unsigned so the retry resolves credentials again. For
+        /// credentials that support invalidation <see cref="RetryHandler"/> has already invalidated the ones that
+        /// signed the request, so the retry obtains refreshed credentials; for others, such as static credentials, it
+        /// is likely to be rejected again.
         /// These retries consume retry quota and count toward the maximum attempts like other retryable errors.
         /// <para />
         /// The refresh backoff is deliberately not consulted here. While a backoff is active the retry resolves the

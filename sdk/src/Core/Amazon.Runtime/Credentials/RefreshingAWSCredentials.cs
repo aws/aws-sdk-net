@@ -1166,7 +1166,13 @@ namespace Amazon.Runtime
                     if (state == null)
                         return;
                     var phase = ClassifyState(state);
-                    if ((phase == RefreshPhase.Valid && !proactive) || GetLiveCachedError() != null || IsRefreshRateLimited())
+                    // An advisory refresh runs only while the credentials are still in the advisory phase. If this task
+                    // starts after they have reached the mandatory window or expired, the refresh it would make is the
+                    // caller's blocking one: contacting the source here would arm the backoff before the caller gets
+                    // there, so the caller would make no refresh attempt at all. Leave it to the caller. Credentials
+                    // born inside their advisory window dispatch this task on their first call, which makes the case
+                    // reachable whenever such credentials are moved toward expiry soon after they are fetched.
+                    if ((phase != RefreshPhase.Advisory && !proactive) || GetLiveCachedError() != null || IsRefreshRateLimited())
                         return;
                     // Repeat the dispatch conditions from TriggerBackgroundRefreshIfNeeded. They were evaluated on a
                     // lock-free read of the caller's state, and the state can have been replaced since: another

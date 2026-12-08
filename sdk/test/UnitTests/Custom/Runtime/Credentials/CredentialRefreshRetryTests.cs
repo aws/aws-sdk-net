@@ -322,15 +322,17 @@ namespace AWSSDK.UnitTests
         [DataRow("ExpiredToken", true)]
         [DataRow("ExpiredTokenException", false)]
         [DataRow("ExpiredTokenException", true)]
-        public async Task OutOfScopeRefreshingCredentials_NotInvalidatedAndNotRetried(string errorCode, bool useAsync)
+        public async Task OutOfScopeRefreshingCredentials_RetriedButNotInvalidated(string errorCode, bool useAsync)
         {
+            // The SDKs agreed to retry these errors for every credential type, bounded by the retry quota and the
+            // maximum attempts. Invalidation still applies only to credentials that support it.
             var creds = new RetryTestCredentials(new TestClock(), inScope: false);
             var initial = creds.GetCredentials();
             var scenario = BuildScenario(creds, attempt => Rejection(errorCode));
 
             var thrown = await InvokeAsync(scenario, useAsync);
 
-            Assert.AreEqual(1, scenario.Transport.Attempts);
+            Assert.AreEqual(MaxRetries + 1, scenario.Transport.Attempts, "retried up to the maximum attempts");
             Assert.AreSame(scenario.Transport.LastThrown, thrown);
             Assert.AreSame(initial, creds.GetCredentials(), "out-of-scope credentials must not be invalidated");
             Assert.AreEqual(1, creds.GenerateCount);
@@ -341,24 +343,28 @@ namespace AWSSDK.UnitTests
         [DataRow("Basic", "ExpiredToken", true)]
         [DataRow("Session", "ExpiredTokenException", false)]
         [DataRow("Session", "ExpiredTokenException", true)]
-        public async Task NonRefreshingCredentials_NotRetried(string identityKind, string errorCode, bool useAsync)
+        public async Task NonRefreshingCredentials_Retried(string identityKind, string errorCode, bool useAsync)
         {
+            // Static credentials cannot be invalidated, so every retry sends the same keys and is rejected again. The
+            // retry is still made, as the SDKs agreed, and the caller receives the same service error afterwards.
             var scenario = BuildScenario(CreateNonRefreshingIdentity(identityKind), attempt => Rejection(errorCode));
 
             var thrown = await InvokeAsync(scenario, useAsync);
 
-            Assert.AreEqual(1, scenario.Transport.Attempts);
+            Assert.AreEqual(MaxRetries + 1, scenario.Transport.Attempts, "retried up to the maximum attempts");
+            Assert.AreEqual(1, scenario.Transport.SentAccessKeys.Distinct().Count(), "every attempt sends the same keys");
             Assert.AreSame(scenario.Transport.LastThrown, thrown);
         }
 
-        // A customer retry policy that retries ExpiredToken keeps working exactly as before for identities without
-        // invalidation support: the request is retried with the original signature and nothing is invalidated.
+        // A customer retry policy that retries ExpiredToken keeps working for identities without invalidation support:
+        // the request is retried up to the maximum attempts and nothing is invalidated. Each retry is now re-signed,
+        // because the SDK retries these errors itself and resolves credentials again for the retry.
         [TestMethod]
         [DataRow("OutOfScopeRefreshing", false)]
         [DataRow("OutOfScopeRefreshing", true)]
         [DataRow("Basic", false)]
         [DataRow("Basic", true)]
-        public async Task CustomPolicyRetryingExpiredToken_IdentityWithoutInvalidation_RetriedAsBefore(string identityKind, bool useAsync)
+        public async Task CustomPolicyRetryingExpiredToken_IdentityWithoutInvalidation_RetriedAndNotInvalidated(string identityKind, bool useAsync)
         {
             var outOfScope = new RetryTestCredentials(new TestClock(), inScope: false);
             var identity = identityKind == "OutOfScopeRefreshing" ? outOfScope : CreateNonRefreshingIdentity(identityKind);
@@ -368,7 +374,7 @@ namespace AWSSDK.UnitTests
             var thrown = await InvokeAsync(scenario, useAsync);
 
             Assert.AreEqual(MaxRetries + 1, scenario.Transport.Attempts, "the customer policy's retries are honored");
-            Assert.AreEqual(1, scenario.Signer.SignCount, "retries are not re-signed, as before");
+            Assert.AreEqual(MaxRetries + 1, scenario.Signer.SignCount, "each attempt is signed with credentials resolved again");
             Assert.AreEqual(1, scenario.Transport.SentAccessKeys.Distinct().Count());
             Assert.AreSame(scenario.Transport.LastThrown, thrown);
             if (identity == outOfScope)
@@ -428,7 +434,7 @@ namespace AWSSDK.UnitTests
         #region Classification
 
         [TestMethod]
-        public void IsInvalidCredentialError_RequiresExactCodeAndInScopeSigningCredentials()
+        public void IsInvalidCredentialError_RequiresExactUnmodeledCode_WhateverTheCredentials()
         {
             var inScope = new RetryTestCredentials(new TestClock());
             var outOfScope = new RetryTestCredentials(new TestClock(), inScope: false);
@@ -454,10 +460,12 @@ namespace AWSSDK.UnitTests
             Assert.IsTrue(Classify(inScope, used, new Amazon.SecurityToken.AmazonSecurityTokenServiceException("expired", ErrorType.Sender, "ExpiredToken", "req", HttpStatusCode.Forbidden)));
             Assert.IsFalse(Classify(inScope, used, ModeledStsExpiredTokenException()));
 
-            // The signing credentials must be known, and the identity must support invalidation.
-            Assert.IsFalse(Classify(inScope, null, Rejection("ExpiredToken")));
-            Assert.IsFalse(Classify(outOfScope, outOfScope.GetCredentials(), Rejection("ExpiredToken")));
-            Assert.IsFalse(Classify(new BasicAWSCredentials("AKIA_BASIC", "secret"), used, Rejection("ExpiredToken")));
+            // The retry does not depend on the credential type: the SDKs agreed to retry these errors for every
+            // credential type, bounded by the retry quota and the maximum attempts. Only invalidation is limited to
+            // credentials that support it.
+            Assert.IsTrue(Classify(inScope, null, Rejection("ExpiredToken")));
+            Assert.IsTrue(Classify(outOfScope, outOfScope.GetCredentials(), Rejection("ExpiredToken")));
+            Assert.IsTrue(Classify(new BasicAWSCredentials("AKIA_BASIC", "secret"), used, Rejection("ExpiredToken")));
         }
 
         private static bool Classify(BaseIdentity identity, ImmutableCredentials used, Exception exception)
