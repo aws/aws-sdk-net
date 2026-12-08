@@ -107,6 +107,23 @@
     <pattern>^arn:aws:invoicing::[0-9]{12}:procurement-portal-preference/[-a-zA-Z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Invoicing.Model.GetEinvoiceDocumentRequest.EinvoiceId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Invoicing.Model.GetEinvoiceDocumentResponse.Document</property>
+    <min>1</min>
+    <max>10485760</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Invoicing.Model.GetEinvoiceDocumentResponse.EinvoiceId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^\S+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Invoicing.Model.GetInvoicePDFRequest.InvoiceId</property>
     <min>0</min>
     <max>1024</max>

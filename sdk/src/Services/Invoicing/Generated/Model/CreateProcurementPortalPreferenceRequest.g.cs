@@ -36,13 +36,23 @@ namespace Amazon.Invoicing.Model
     /// (Betas and Previews).</b> </i> <para> Creates a procurement portal preference configuration
     /// for e-invoice delivery and purchase order retrieval. This preference defines how invoices
     /// are delivered to a procurement portal and how purchase orders are retrieved. </para>
+    /// <para> A <c>CUSTOM</c> preference doesn't connect to a procurement portal. When Amazon
+    /// Web Services issues an e-invoice that matches the preference, Amazon Web Services
+    /// sends an <c>Einvoice Issued</c> event to the default Amazon EventBridge event bus
+    /// in your account in the US East (N. Virginia) Region. A <c>CUSTOM</c> preference supports
+    /// e-invoice delivery only. Some required members don't apply to <c>CUSTOM</c> and take
+    /// placeholder values, as described for each member. A <c>CUSTOM</c> preference doesn't
+    /// support Marketplace PunchOut. If you set <c>MarketplacePunchOutEnabled</c> to <c>true</c>
+    /// or specify <c>MarketplacePunchOutPreference</c>, the request fails with a <c>ValidationException</c>.
+    /// </para>
     /// </summary>
     public partial class CreateProcurementPortalPreferenceRequest : AmazonInvoicingRequest
     {
         /// <summary>
         /// Gets and sets the property BuyerDomain. 
         /// <para>
-        /// The domain identifier for the buyer in the procurement portal.
+        /// The domain identifier for the buyer in the procurement portal. For a <c>CUSTOM</c>
+        /// preference, this is a placeholder. Set it to <c>NetworkID</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -56,7 +66,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property BuyerIdentifier. 
         /// <para>
-        /// The unique identifier for the buyer in the procurement portal. 
+        /// The unique identifier for the buyer in the procurement portal. For a <c>CUSTOM</c>
+        /// preference, specify a label of your choice, without spaces.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1024)]
@@ -86,7 +97,9 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property Contacts. 
         /// <para>
         /// List of contact information for portal administrators and technical contacts responsible
-        /// for the e-invoice integration.
+        /// for the e-invoice integration. Specify exactly one contact when <c>EinvoiceDeliveryEnabled</c>
+        /// or <c>PurchaseOrderRetrievalEnabled</c> is <c>true</c>, for every procurement portal
+        /// except <c>CUSTOM</c>. For a <c>CUSTOM</c> preference, omit this member.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -95,7 +108,7 @@ namespace Amazon.Invoicing.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 1)]
+        [AWSProperty(Min = 0, Max = 1)]
         public List<Contact> Contacts { get; set; } = AWSConfigs.InitializeCollections ? new List<Contact>() : null;
 
         /// <summary>
@@ -121,7 +134,8 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property EinvoiceDeliveryEnabled. 
         /// <para>
         /// Indicates whether e-invoice delivery is enabled for this procurement portal preference.
-        /// Set to true to enable e-invoice delivery, false to disable.
+        /// Set to true to enable e-invoice delivery, false to disable. A <c>CUSTOM</c> preference
+        /// sends events only when this is <c>true</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -178,7 +192,7 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property ProcurementPortalInstanceEndpoint. 
         /// <para>
         /// The endpoint URL where e-invoices will be delivered to the procurement portal. Must
-        /// be a valid HTTPS URL.
+        /// be a valid HTTPS URL. Not supported for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 1024)]
@@ -192,8 +206,23 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property ProcurementPortalName. 
         /// <para>
-        /// The name of the procurement portal.
+        /// The name of the procurement portal. Valid values:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>SAP_BUSINESS_NETWORK</c>: Deliver e-invoices to SAP Business Network.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>COUPA</c>: Deliver e-invoices to Coupa.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CUSTOM</c>: Receive an Amazon EventBridge event for each matching e-invoice instead
+        /// of delivering e-invoices to a procurement portal. After you create the preference,
+        /// Amazon Web Services sends one test event with the e-invoice ID <c>TEST-EINVOICE</c>.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public ProcurementPortalName ProcurementPortalName { get; set; }
@@ -207,7 +236,8 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property ProcurementPortalSharedSecret. 
         /// <para>
         /// The shared secret or authentication credential used to establish secure communication
-        /// with the procurement portal. This value must be encrypted at rest.
+        /// with the procurement portal. This value must be encrypted at rest. Not supported for
+        /// a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 0, Max = 1024)]
@@ -222,7 +252,8 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property PurchaseOrderRetrievalEnabled. 
         /// <para>
         /// Indicates whether purchase order retrieval is enabled for this procurement portal
-        /// preference. Set to true to enable PO retrieval, false to disable.
+        /// preference. Set to true to enable PO retrieval, false to disable. Must be <c>false</c>
+        /// for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -267,7 +298,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property SupplierDomain. 
         /// <para>
-        /// The domain identifier for the supplier in the procurement portal.
+        /// The domain identifier for the supplier in the procurement portal. For a <c>CUSTOM</c>
+        /// preference, this is a placeholder. Set it to <c>NetworkID</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -290,6 +322,10 @@ namespace Amazon.Invoicing.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For <c>CUSTOM</c>, this is a placeholder. Set it to <c>AWS</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For all other portals, call <c>ListProcurementPortals</c> to get the portal identifier,
         /// and then call <c>ListProcurementPortalSuppliers</c>. Use the exact <c>SupplierIdentifier</c>
         /// that the operation returns for the appropriate environment.
@@ -309,6 +345,7 @@ namespace Amazon.Invoicing.Model
         /// <para>
         /// Configuration settings for the test environment of the procurement portal. Includes
         /// test credentials and endpoints that are used for validation before production deployment.
+        /// Not supported for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         public TestEnvPreferenceInput TestEnvPreference { get; set; }

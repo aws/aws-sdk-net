@@ -38,7 +38,10 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property ConnectionTestingMethod. 
         /// <para>
-        /// The method to use for testing the connection to the procurement portal.
+        /// The method to use for testing the connection to the procurement portal. For a <c>CUSTOM</c>
+        /// preference, this is a placeholder. Set it to <c>PROD_ENV_DOLLAR_TEST</c>; <c>TEST_ENV_REPLAY_TEST</c>
+        /// isn't supported. Amazon Web Services sends one test event with the e-invoice ID <c>TEST-EINVOICE</c>
+        /// instead.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -66,7 +69,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property EinvoiceDeliveryAttachmentTypes. 
         /// <para>
-        /// The types of attachments to include with the e-invoice delivery.
+        /// The types of attachments to include with the e-invoice delivery. Not supported for
+        /// a <c>CUSTOM</c> preference.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -85,7 +89,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property EinvoiceDeliveryDocumentTypes. 
         /// <para>
-        /// The types of e-invoice documents to be delivered.
+        /// The types of e-invoice documents to be delivered. A <c>CUSTOM</c> preference doesn't
+        /// support <c>AWS_REQUEST_FOR_PAYMENT</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -114,6 +119,10 @@ namespace Amazon.Invoicing.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For <c>CUSTOM</c>, this is a placeholder. Set it to <c>CXML</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For all other procurement portals, use commerce eXtensible Markup Language (cXML).
         /// </para>
         ///  </li> </ul>
@@ -129,7 +138,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property PurchaseOrderDataSources. 
         /// <para>
-        /// The sources of purchase order data to use for e-invoice generation and delivery.
+        /// The sources of purchase order data to use for e-invoice generation and delivery. A
+        /// <c>CUSTOM</c> preference doesn't support an entry for <c>AWS_REQUEST_FOR_PAYMENT</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

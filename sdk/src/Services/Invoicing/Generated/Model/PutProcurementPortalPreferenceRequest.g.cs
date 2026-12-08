@@ -58,6 +58,9 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property Contacts. 
         /// <para>
         /// Updated list of contact information for portal administrators and technical contacts.
+        /// Specify exactly one contact when <c>EinvoiceDeliveryEnabled</c> or <c>PurchaseOrderRetrievalEnabled</c>
+        /// is <c>true</c>, for every procurement portal except <c>CUSTOM</c>. For a <c>CUSTOM</c>
+        /// preference, omit this member.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -66,7 +69,7 @@ namespace Amazon.Invoicing.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 1)]
+        [AWSProperty(Min = 0, Max = 1)]
         public List<Contact> Contacts { get; set; } = AWSConfigs.InitializeCollections ? new List<Contact>() : null;
 
         /// <summary>
@@ -135,7 +138,7 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property ProcurementPortalInstanceEndpoint. 
         /// <para>
         /// The updated endpoint URL where e-invoices will be delivered to the procurement portal.
-        /// Must be a valid HTTPS URL.
+        /// Must be a valid HTTPS URL. Not supported for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 1024)]
@@ -164,7 +167,7 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property ProcurementPortalSharedSecret. 
         /// <para>
         /// The updated shared secret or authentication credential for the procurement portal.
-        /// This value must be encrypted at rest.
+        /// This value must be encrypted at rest. Not supported for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 0, Max = 1024)]
@@ -179,7 +182,7 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property PurchaseOrderRetrievalEnabled. 
         /// <para>
         /// Updated flag indicating whether purchase order retrieval is enabled for this procurement
-        /// portal preference.
+        /// portal preference. Must be <c>false</c> for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -204,6 +207,7 @@ namespace Amazon.Invoicing.Model
         /// Gets and sets the property TestEnvPreference. 
         /// <para>
         /// Updated configuration settings for the test environment of the procurement portal.
+        /// Not supported for a <c>CUSTOM</c> preference.
         /// </para>
         /// </summary>
         public TestEnvPreferenceInput TestEnvPreference { get; set; }
