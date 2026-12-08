@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.Startups.IAmazonStartups.GetSpendSummary(Amazon.Startups.Model.GetSpendSummaryRequest)" />
+      <member name="M:Amazon.Startups.AmazonStartupsClient.GetSpendSummary(Amazon.Startups.Model.GetSpendSummaryRequest)" />
+      <member name="T:Amazon.Startups.Model.GetSpendSummaryRequest" />
+      <member name="T:Amazon.Startups.Model.GetSpendSummaryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Successful usage and output" source=".\AWSSDKDocSamples\Startups\Startups.GeneratedSamples.cs" region="GetSpendSummary-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Startups.IAmazonStartups.GetSpendSummary(Amazon.Startups.Model.GetSpendSummaryRequest)" />
+      <member name="M:Amazon.Startups.AmazonStartupsClient.GetSpendSummary(Amazon.Startups.Model.GetSpendSummaryRequest)" />
+      <member name="T:Amazon.Startups.Model.GetSpendSummaryRequest" />
+      <member name="T:Amazon.Startups.Model.GetSpendSummaryResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Each section is resolved independently, so a failure in one section is reported in place of its result while the others still succeed
+        </para>
+        <code title="Partial failure" source=".\AWSSDKDocSamples\Startups\Startups.GeneratedSamples.cs" region="GetSpendSummary-2" />
+      </example>
+    </value>
+  </doc>
+</docs>
