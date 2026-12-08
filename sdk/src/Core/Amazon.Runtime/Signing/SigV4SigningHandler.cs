@@ -119,6 +119,24 @@ namespace Amazon.Runtime.Signing
                 InnerHandler = innerHandler;
         }
 
+        private readonly object _innerHandlerLock = new object();
+
+        // Locked so concurrent first sends don't both assign InnerHandler: DelegatingHandler throws
+        // if it is set after a send has started.
+        private void EnsureInnerHandler()
+        {
+            if (InnerHandler == null)
+            {
+                lock (_innerHandlerLock)
+                {
+                    if (InnerHandler == null)
+                    {
+                        InnerHandler = CreateDefaultInnerHandler();
+                    }
+                }
+            }
+        }
+
         // The inner handler must not auto-follow redirects: a followed redirect is replayed below this handler
         // (unsigned for the new host) and would be rejected, so the default transport disables it. On .NET Core
         // 2.1+ SocketsHttpHandler is the modern transport; earlier targets have only HttpClientHandler.
@@ -137,8 +155,7 @@ namespace Amazon.Runtime.Signing
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             ValidateRequest(request);
-            if (InnerHandler == null)
-                InnerHandler = CreateDefaultInnerHandler();
+            EnsureInnerHandler();
 
             var parameters = ResolveParameters(request);
             var signingRequest = await BuildSigningRequestAsync(request, parameters, cancellationToken).ConfigureAwait(false);
@@ -159,8 +176,7 @@ namespace Amazon.Runtime.Signing
         protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             ValidateRequest(request);
-            if (InnerHandler == null)
-                InnerHandler = CreateDefaultInnerHandler();
+            EnsureInnerHandler();
 
             var parameters = ResolveParameters(request);
             var signingRequest = BuildSigningRequest(request, parameters, cancellationToken);
