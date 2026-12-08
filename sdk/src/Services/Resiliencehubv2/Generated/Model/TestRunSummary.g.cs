@@ -76,6 +76,19 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetErrorMessage() => this.ErrorMessage != null;
 
         /// <summary>
+        /// Gets and sets the property ReasonCode. 
+        /// <para>
+        /// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+        /// </para>
+        /// </summary>
+        public TestRunReasonCode ReasonCode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ReasonCode property is set.
+        /// </summary>
+        internal bool IsSetReasonCode() => this.ReasonCode != null;
+
+        /// <summary>
         /// Gets and sets the property ServiceArn. 
         /// <para>
         /// The ARN of the service the test run belongs to.

@@ -129,6 +129,14 @@ namespace Amazon.Resiliencehubv2.Model
         }
 
         /// <summary>
+        /// Paginator for ListServiceScoreEvents operation
+        /// </summary>
+        public IListServiceScoreEventsPaginator ListServiceScoreEvents(ListServiceScoreEventsRequest request)
+        {
+            return new ListServiceScoreEventsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListServiceTopologyEdges operation
         /// </summary>
         public IListServiceTopologyEdgesPaginator ListServiceTopologyEdges(ListServiceTopologyEdgesRequest request)

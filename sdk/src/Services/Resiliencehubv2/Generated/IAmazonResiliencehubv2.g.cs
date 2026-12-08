@@ -1258,6 +1258,98 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves the resilience score of a service, or previews it under a proposed scoring
+        /// configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResilienceScore service method.</param>
+        /// <returns>The response from the GetResilienceScore service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">REST API Reference for GetResilienceScore Operation</seealso>
+        GetResilienceScoreResponse GetResilienceScore(GetResilienceScoreRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the resilience score of a service, or previews it under a proposed scoring
+        /// configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResilienceScore service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetResilienceScore service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">REST API Reference for GetResilienceScore Operation</seealso>
+        Task<GetResilienceScoreResponse> GetResilienceScoreAsync(GetResilienceScoreRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the active resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScoringConfiguration service method.</param>
+        /// <returns>The response from the GetScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">REST API Reference for GetScoringConfiguration Operation</seealso>
+        GetScoringConfigurationResponse GetScoringConfiguration(GetScoringConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the active resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScoringConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">REST API Reference for GetScoringConfiguration Operation</seealso>
+        Task<GetScoringConfigurationResponse> GetScoringConfigurationAsync(GetScoringConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves a service by ARN.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetService service method.</param>
@@ -2198,6 +2290,51 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists score events for a service.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListServiceScoreEvents service method.</param>
+        /// <returns>The response from the ListServiceScoreEvents service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">REST API Reference for ListServiceScoreEvents Operation</seealso>
+        ListServiceScoreEventsResponse ListServiceScoreEvents(ListServiceScoreEventsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists score events for a service.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListServiceScoreEvents service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListServiceScoreEvents service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">REST API Reference for ListServiceScoreEvents Operation</seealso>
+        Task<ListServiceScoreEventsResponse> ListServiceScoreEventsAsync(ListServiceScoreEventsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists topology edges for a service.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListServiceTopologyEdges service method.</param>
@@ -2823,6 +2960,45 @@ namespace Amazon.Resiliencehubv2
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListUserJourneys">REST API Reference for ListUserJourneys Operation</seealso>
         Task<ListUserJourneysResponse> ListUserJourneysAsync(ListUserJourneysRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets the resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutScoringConfiguration service method.</param>
+        /// <returns>The response from the PutScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">REST API Reference for PutScoringConfiguration Operation</seealso>
+        PutScoringConfigurationResponse PutScoringConfiguration(PutScoringConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Sets the resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutScoringConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">REST API Reference for PutScoringConfiguration Operation</seealso>
+        Task<PutScoringConfigurationResponse> PutScoringConfigurationAsync(PutScoringConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

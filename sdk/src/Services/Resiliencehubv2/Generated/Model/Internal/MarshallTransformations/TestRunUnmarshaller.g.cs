@@ -130,6 +130,13 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("reasonCode", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.ReasonCode = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("regionSwitchExecutionId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

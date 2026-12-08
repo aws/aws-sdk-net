@@ -1994,6 +1994,144 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves the resilience score of a service, or previews it under a proposed scoring
+        /// configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResilienceScore service method.</param>
+        /// <returns>The response from the GetResilienceScore service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">REST API Reference for GetResilienceScore Operation</seealso>
+        public virtual GetResilienceScoreResponse GetResilienceScore(GetResilienceScoreRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetResilienceScoreRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetResilienceScoreResponseUnmarshaller.Instance;
+
+            return Invoke<GetResilienceScoreResponse>(request, options);
+        }
+#else
+        internal virtual GetResilienceScoreResponse GetResilienceScore(GetResilienceScoreRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetResilienceScoreRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetResilienceScoreResponseUnmarshaller.Instance;
+
+            return Invoke<GetResilienceScoreResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the resilience score of a service, or previews it under a proposed scoring
+        /// configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResilienceScore service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetResilienceScore service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">REST API Reference for GetResilienceScore Operation</seealso>
+        public virtual Task<GetResilienceScoreResponse> GetResilienceScoreAsync(GetResilienceScoreRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetResilienceScoreRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetResilienceScoreResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetResilienceScoreResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the active resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScoringConfiguration service method.</param>
+        /// <returns>The response from the GetScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">REST API Reference for GetScoringConfiguration Operation</seealso>
+        public virtual GetScoringConfigurationResponse GetScoringConfiguration(GetScoringConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetScoringConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetScoringConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<GetScoringConfigurationResponse>(request, options);
+        }
+#else
+        internal virtual GetScoringConfigurationResponse GetScoringConfiguration(GetScoringConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetScoringConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetScoringConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<GetScoringConfigurationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the active resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScoringConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">REST API Reference for GetScoringConfiguration Operation</seealso>
+        public virtual Task<GetScoringConfigurationResponse> GetScoringConfigurationAsync(GetScoringConfigurationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetScoringConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetScoringConfigurationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetScoringConfigurationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves a service by ARN.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetService service method.</param>
@@ -3394,6 +3532,74 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists score events for a service.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListServiceScoreEvents service method.</param>
+        /// <returns>The response from the ListServiceScoreEvents service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">REST API Reference for ListServiceScoreEvents Operation</seealso>
+        public virtual ListServiceScoreEventsResponse ListServiceScoreEvents(ListServiceScoreEventsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListServiceScoreEventsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListServiceScoreEventsResponseUnmarshaller.Instance;
+
+            return Invoke<ListServiceScoreEventsResponse>(request, options);
+        }
+#else
+        internal virtual ListServiceScoreEventsResponse ListServiceScoreEvents(ListServiceScoreEventsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListServiceScoreEventsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListServiceScoreEventsResponseUnmarshaller.Instance;
+
+            return Invoke<ListServiceScoreEventsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists score events for a service.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListServiceScoreEvents service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListServiceScoreEvents service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">REST API Reference for ListServiceScoreEvents Operation</seealso>
+        public virtual Task<ListServiceScoreEventsResponse> ListServiceScoreEventsAsync(ListServiceScoreEventsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListServiceScoreEventsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListServiceScoreEventsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListServiceScoreEventsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists topology edges for a service.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListServiceTopologyEdges service method.</param>
@@ -4340,6 +4546,68 @@ namespace Amazon.Resiliencehubv2
             options.ResponseUnmarshaller = ListUserJourneysResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListUserJourneysResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets the resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutScoringConfiguration service method.</param>
+        /// <returns>The response from the PutScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">REST API Reference for PutScoringConfiguration Operation</seealso>
+        public virtual PutScoringConfigurationResponse PutScoringConfiguration(PutScoringConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutScoringConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutScoringConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<PutScoringConfigurationResponse>(request, options);
+        }
+#else
+        internal virtual PutScoringConfigurationResponse PutScoringConfiguration(PutScoringConfigurationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutScoringConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutScoringConfigurationResponseUnmarshaller.Instance;
+
+            return Invoke<PutScoringConfigurationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Sets the resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutScoringConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">REST API Reference for PutScoringConfiguration Operation</seealso>
+        public virtual Task<PutScoringConfigurationResponse> PutScoringConfigurationAsync(PutScoringConfigurationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutScoringConfigurationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutScoringConfigurationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutScoringConfigurationResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

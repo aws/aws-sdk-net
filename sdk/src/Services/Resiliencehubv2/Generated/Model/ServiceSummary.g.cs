@@ -249,6 +249,19 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetRegions() => this.Regions != null && (this.Regions.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property ResilienceScore. 
+        /// <para>
+        /// The resilience score of the service, without its signals.
+        /// </para>
+        /// </summary>
+        public ResilienceScoreSummary ResilienceScore { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResilienceScore property is set.
+        /// </summary>
+        internal bool IsSetResilienceScore() => this.ResilienceScore != null;
+
+        /// <summary>
         /// Gets and sets the property ResolvedFindingsCount. 
         /// <para>
         /// The number of resolved findings.

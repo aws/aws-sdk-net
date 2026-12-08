@@ -967,6 +967,47 @@ namespace Amazon.Resiliencehubv2
     }
 
     /// <summary>
+    /// Constants used for properties of type EnablementStatus.
+    /// </summary>
+    public class EnablementStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for EnablementStatus
+        /// </summary>
+        public static readonly EnablementStatus DISABLED = new EnablementStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for EnablementStatus
+        /// </summary>
+        public static readonly EnablementStatus ENABLED = new EnablementStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom EnablementStatus for a value not among the defined constants.
+        /// </summary>
+        public EnablementStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EnablementStatus FindValue(string value)
+        {
+            return FindValue<EnablementStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EnablementStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type FailureCategory.
     /// </summary>
     public class FailureCategory : ConstantClass
@@ -1875,6 +1916,231 @@ namespace Amazon.Resiliencehubv2
     }
 
     /// <summary>
+    /// Constants used for properties of type ScoreBand.
+    /// </summary>
+    public class ScoreBand : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAIR for ScoreBand
+        /// </summary>
+        public static readonly ScoreBand FAIR = new ScoreBand("FAIR");
+
+        /// <summary>
+        /// Constant GOOD for ScoreBand
+        /// </summary>
+        public static readonly ScoreBand GOOD = new ScoreBand("GOOD");
+
+        /// <summary>
+        /// Constant NEEDS_ATTENTION for ScoreBand
+        /// </summary>
+        public static readonly ScoreBand NEEDS_ATTENTION = new ScoreBand("NEEDS_ATTENTION");
+
+        /// <summary>
+        /// Constructs a custom ScoreBand for a value not among the defined constants.
+        /// </summary>
+        public ScoreBand(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoreBand FindValue(string value)
+        {
+            return FindValue<ScoreBand>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoreBand(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ScoreSignalName.
+    /// </summary>
+    public class ScoreSignalName : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILURE_MODE_ASSESSMENT_RECENCY for ScoreSignalName
+        /// </summary>
+        public static readonly ScoreSignalName FAILURE_MODE_ASSESSMENT_RECENCY = new ScoreSignalName("FAILURE_MODE_ASSESSMENT_RECENCY");
+
+        /// <summary>
+        /// Constant FAILURE_MODE_FINDING_RESOLUTION_RATE for ScoreSignalName
+        /// </summary>
+        public static readonly ScoreSignalName FAILURE_MODE_FINDING_RESOLUTION_RATE = new ScoreSignalName("FAILURE_MODE_FINDING_RESOLUTION_RATE");
+
+        /// <summary>
+        /// Constant FAILURE_MODE_FINDING_SEVERITY for ScoreSignalName
+        /// </summary>
+        public static readonly ScoreSignalName FAILURE_MODE_FINDING_SEVERITY = new ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY");
+
+        /// <summary>
+        /// Constant POLICY_ACHIEVABILITY for ScoreSignalName
+        /// </summary>
+        public static readonly ScoreSignalName POLICY_ACHIEVABILITY = new ScoreSignalName("POLICY_ACHIEVABILITY");
+
+        /// <summary>
+        /// Constant TEST_RUN_SUCCESS_RATE for ScoreSignalName
+        /// </summary>
+        public static readonly ScoreSignalName TEST_RUN_SUCCESS_RATE = new ScoreSignalName("TEST_RUN_SUCCESS_RATE");
+
+        /// <summary>
+        /// Constructs a custom ScoreSignalName for a value not among the defined constants.
+        /// </summary>
+        public ScoreSignalName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoreSignalName FindValue(string value)
+        {
+            return FindValue<ScoreSignalName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoreSignalName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ScoreSignalStatus.
+    /// </summary>
+    public class ScoreSignalStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant INSUFFICIENT_DATA for ScoreSignalStatus
+        /// </summary>
+        public static readonly ScoreSignalStatus INSUFFICIENT_DATA = new ScoreSignalStatus("INSUFFICIENT_DATA");
+
+        /// <summary>
+        /// Constant SCORED for ScoreSignalStatus
+        /// </summary>
+        public static readonly ScoreSignalStatus SCORED = new ScoreSignalStatus("SCORED");
+
+        /// <summary>
+        /// Constructs a custom ScoreSignalStatus for a value not among the defined constants.
+        /// </summary>
+        public ScoreSignalStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoreSignalStatus FindValue(string value)
+        {
+            return FindValue<ScoreSignalStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoreSignalStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ScoringConfigurationScope.
+    /// </summary>
+    public class ScoringConfigurationScope : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCOUNT for ScoringConfigurationScope
+        /// </summary>
+        public static readonly ScoringConfigurationScope ACCOUNT = new ScoringConfigurationScope("ACCOUNT");
+
+        /// <summary>
+        /// Constant ORG_STANDARD for ScoringConfigurationScope
+        /// </summary>
+        public static readonly ScoringConfigurationScope ORG_STANDARD = new ScoringConfigurationScope("ORG_STANDARD");
+
+        /// <summary>
+        /// Constructs a custom ScoringConfigurationScope for a value not among the defined constants.
+        /// </summary>
+        public ScoringConfigurationScope(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoringConfigurationScope FindValue(string value)
+        {
+            return FindValue<ScoringConfigurationScope>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoringConfigurationScope(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ScoringConfigurationSource.
+    /// </summary>
+    public class ScoringConfigurationSource : ConstantClass
+    {
+        /// <summary>
+        /// Constant ORG for ScoringConfigurationSource
+        /// </summary>
+        public static readonly ScoringConfigurationSource ORG = new ScoringConfigurationSource("ORG");
+
+        /// <summary>
+        /// Constant SELF for ScoringConfigurationSource
+        /// </summary>
+        public static readonly ScoringConfigurationSource SELF = new ScoringConfigurationSource("SELF");
+
+        /// <summary>
+        /// Constructs a custom ScoringConfigurationSource for a value not among the defined constants.
+        /// </summary>
+        public ScoringConfigurationSource(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ScoringConfigurationSource FindValue(string value)
+        {
+            return FindValue<ScoringConfigurationSource>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ScoringConfigurationSource(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ServiceEventType.
     /// </summary>
     public class ServiceEventType : ConstantClass
@@ -2083,6 +2349,62 @@ namespace Amazon.Resiliencehubv2
     }
 
     /// <summary>
+    /// Constants used for properties of type ServiceScoreEventType.
+    /// </summary>
+    public class ServiceScoreEventType : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILURE_MODE_ASSESSMENT_COMPLETED for ServiceScoreEventType
+        /// </summary>
+        public static readonly ServiceScoreEventType FAILURE_MODE_ASSESSMENT_COMPLETED = new ServiceScoreEventType("FAILURE_MODE_ASSESSMENT_COMPLETED");
+
+        /// <summary>
+        /// Constant FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED for ServiceScoreEventType
+        /// </summary>
+        public static readonly ServiceScoreEventType FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED = new ServiceScoreEventType("FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED");
+
+        /// <summary>
+        /// Constant FAILURE_MODE_FINDING_CHANGED for ServiceScoreEventType
+        /// </summary>
+        public static readonly ServiceScoreEventType FAILURE_MODE_FINDING_CHANGED = new ServiceScoreEventType("FAILURE_MODE_FINDING_CHANGED");
+
+        /// <summary>
+        /// Constant SCORING_CONFIGURATION_CHANGED for ServiceScoreEventType
+        /// </summary>
+        public static readonly ServiceScoreEventType SCORING_CONFIGURATION_CHANGED = new ServiceScoreEventType("SCORING_CONFIGURATION_CHANGED");
+
+        /// <summary>
+        /// Constant TEST_RUN_COMPLETED for ServiceScoreEventType
+        /// </summary>
+        public static readonly ServiceScoreEventType TEST_RUN_COMPLETED = new ServiceScoreEventType("TEST_RUN_COMPLETED");
+
+        /// <summary>
+        /// Constructs a custom ServiceScoreEventType for a value not among the defined constants.
+        /// </summary>
+        public ServiceScoreEventType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ServiceScoreEventType FindValue(string value)
+        {
+            return FindValue<ServiceScoreEventType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ServiceScoreEventType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SortOrder.
     /// </summary>
     public class SortOrder : ConstantClass
@@ -2282,6 +2604,87 @@ namespace Amazon.Resiliencehubv2
     }
 
     /// <summary>
+    /// Constants used for properties of type TestRunReasonCode.
+    /// </summary>
+    public class TestRunReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant INTERNAL_ERROR for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode INTERNAL_ERROR = new TestRunReasonCode("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant INVALID_CONFIGURATION for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode INVALID_CONFIGURATION = new TestRunReasonCode("INVALID_CONFIGURATION");
+
+        /// <summary>
+        /// Constant PERMISSION_DENIED for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode PERMISSION_DENIED = new TestRunReasonCode("PERMISSION_DENIED");
+
+        /// <summary>
+        /// Constant POLICY_NOT_CONFIGURED for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode POLICY_NOT_CONFIGURED = new TestRunReasonCode("POLICY_NOT_CONFIGURED");
+
+        /// <summary>
+        /// Constant POLICY_RTO_MISMATCH for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode POLICY_RTO_MISMATCH = new TestRunReasonCode("POLICY_RTO_MISMATCH");
+
+        /// <summary>
+        /// Constant QUOTA_EXCEEDED for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode QUOTA_EXCEEDED = new TestRunReasonCode("QUOTA_EXCEEDED");
+
+        /// <summary>
+        /// Constant STOP_CONDITION_NOT_OK for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode STOP_CONDITION_NOT_OK = new TestRunReasonCode("STOP_CONDITION_NOT_OK");
+
+        /// <summary>
+        /// Constant SUCCESS_CRITERIA_NOT_MET for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode SUCCESS_CRITERIA_NOT_MET = new TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET");
+
+        /// <summary>
+        /// Constant TARGET_NOT_FOUND for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode TARGET_NOT_FOUND = new TestRunReasonCode("TARGET_NOT_FOUND");
+
+        /// <summary>
+        /// Constant TIMEOUT for TestRunReasonCode
+        /// </summary>
+        public static readonly TestRunReasonCode TIMEOUT = new TestRunReasonCode("TIMEOUT");
+
+        /// <summary>
+        /// Constructs a custom TestRunReasonCode for a value not among the defined constants.
+        /// </summary>
+        public TestRunReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TestRunReasonCode FindValue(string value)
+        {
+            return FindValue<TestRunReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TestRunReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TestRunSourceEventErrorCode.
     /// </summary>
     public class TestRunSourceEventErrorCode : ConstantClass
@@ -2413,6 +2816,11 @@ namespace Amazon.Resiliencehubv2
         /// Constant FAILED for TestRunStatus
         /// </summary>
         public static readonly TestRunStatus FAILED = new TestRunStatus("FAILED");
+
+        /// <summary>
+        /// Constant FAILED_TO_COMPLETE for TestRunStatus
+        /// </summary>
+        public static readonly TestRunStatus FAILED_TO_COMPLETE = new TestRunStatus("FAILED_TO_COMPLETE");
 
         /// <summary>
         /// Constant INITIALIZING for TestRunStatus
