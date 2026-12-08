@@ -495,6 +495,33 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
+        public void MaxNumericConversionDigitsCannotGoBelowTheSpecificationMinimum()
+        {
+            var config = new MockClientConfig();
+            Assert.AreEqual(SpecificationDigitLimit, config.MaxNumericConversionDigits);
+
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = SpecificationDigitLimit - 1);
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = 0);
+
+            config.MaxNumericConversionDigits = SpecificationDigitLimit;
+            config.MaxNumericConversionDigits = 1_000_000;
+            Assert.AreEqual(1_000_000, config.MaxNumericConversionDigits);
+        }
+
+        /// <summary>
+        /// A request marshalled outside the pipeline, such as when presigning, has no client to take the limit
+        /// from and keeps the default.
+        /// </summary>
+        [TestMethod]
+        public void RequestOverloadsUseTheDefaultLimitOutsideThePipeline()
+        {
+            var tooMany = BigInteger.Parse(Nines(SpecificationDigitLimit + 1), NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.FromBigInteger(tooMany, (Amazon.Runtime.Internal.IRequest)null));
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.FromBigDecimal(new BigDecimal(tooMany, 0), (Amazon.Runtime.Internal.IRequest)null));
+        }
+
+        [TestMethod]
         public void UnmarshallerContextDefaultsToTheSpecificationDigitLimit()
         {
             var stream = Utils.CreateStreamFromString("[1]");

@@ -147,7 +147,7 @@ namespace Amazon.Extensions.NETCore.Setup
         /// <summary>
         /// Gets or sets the maximum number of decimal digits the SDK will convert when reading or writing a
         /// modeled bigInteger or the coefficient of a bigDecimal. The default is 4,300. Raise this value to read
-        /// or send larger numbers.
+        /// or send larger numbers; it cannot be set below 4,300.
         /// </summary>
         public int? MaxNumericConversionDigits { get; set; }
 

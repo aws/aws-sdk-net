@@ -16,6 +16,7 @@
 using System;
 using System.Globalization;
 using System.Numerics;
+using Amazon.Runtime.Internal;
 
 namespace Amazon.Runtime.Internal.Util
 {
@@ -35,6 +36,15 @@ namespace Amazon.Runtime.Internal.Util
         /// SDK to support. Matches CPython's integer string conversion limit.
         /// </summary>
         internal const int DefaultMaxNumericConversionDigits = 4300;
+
+        /// <summary>
+        /// The conversion digit limit that applies while marshalling <paramref name="request"/>: the client's
+        /// configured value when the request went through the pipeline, otherwise the default.
+        /// </summary>
+        internal static int For(IRequest request)
+        {
+            return request?.OriginalRequest?.MaxNumericConversionDigits ?? DefaultMaxNumericConversionDigits;
+        }
 
         // 10^limit is the smallest magnitude with more than "limit" digits, so a magnitude below it fits.
         // Building it costs a fraction of a millisecond, so the most recent one is cached: callers pass the

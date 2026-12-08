@@ -254,9 +254,9 @@ namespace Microsoft.Extensions.Configuration
                     {
                         throw new ArgumentException($"Invalid integer value for {nameof(DefaultClientConfig.MaxNumericConversionDigits)}.");
                     }
-                    if (maxNumericConversionDigits <= 0)
+                    if (maxNumericConversionDigits < 4300)
                     {
-                        throw new ArgumentException($"Invalid integer value for {nameof(DefaultClientConfig.MaxNumericConversionDigits)}. Value must be positive.");
+                        throw new ArgumentException($"Invalid integer value for {nameof(DefaultClientConfig.MaxNumericConversionDigits)}. Value cannot be less than 4300.");
                     }
 
                     options.DefaultClientConfig.MaxNumericConversionDigits = maxNumericConversionDigits;

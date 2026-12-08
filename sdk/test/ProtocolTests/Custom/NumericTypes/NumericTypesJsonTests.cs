@@ -274,6 +274,39 @@ namespace AWSSDK.ProtocolTests.NumericTypes
             Assert.AreEqual(expected, actual.BigIntegerValue);
         }
 
+        /// <summary>
+        /// The per-client limit also governs the request path: a 5,000 digit bigInteger cannot be sent with the
+        /// 4,300 digit default, and is sent once MaxNumericConversionDigits is raised on that client.
+        /// </summary>
+        [TestMethod]
+        [TestCategory("ProtocolTest")]
+        [TestCategory("RequestTest")]
+        public async Task RestJson_RequestPathUsesThePerClientDigitLimit()
+        {
+            var value = System.Numerics.BigInteger.Parse(new string('9', 5000), CultureInfo.InvariantCulture);
+            RestJsonSvc.Model.BodyNumbersRequest NewRequest() => new RestJsonSvc.Model.BodyNumbersRequest { BigIntegerValue = value };
+
+            var defaultConfig = new RestJsonSvc.AmazonNumericTypesRestJsonConfig { ServiceURL = MockHttpClientUtils.TestServiceUrl, MaxErrorRetry = 0 };
+            using var defaultClient = new RestJsonSvc.AmazonNumericTypesRestJsonClient(MockHttpClientUtils.TestCredentials, defaultConfig);
+            MockHttpClientUtils.InjectMockHttp(defaultClient, JsonResponse("{}", "application/json"));
+
+            var failure = await CaptureExceptionAsync(() => defaultClient.BodyNumbersAsync(NewRequest())).ConfigureAwait(false);
+            Assert.IsNotNull(failure);
+            Assert.IsTrue(failure is OverflowException || failure.InnerException is OverflowException,
+                $"Expected the digit limit to reject the request, but got {failure.GetType().Name}.");
+
+            var raisedConfig = new RestJsonSvc.AmazonNumericTypesRestJsonConfig
+            {
+                ServiceURL = MockHttpClientUtils.TestServiceUrl,
+                MaxErrorRetry = 0,
+                MaxNumericConversionDigits = 5000,
+            };
+            using var raisedClient = new RestJsonSvc.AmazonNumericTypesRestJsonClient(MockHttpClientUtils.TestCredentials, raisedConfig);
+            MockHttpClientUtils.InjectMockHttp(raisedClient, JsonResponse("{}", "application/json"));
+
+            await raisedClient.BodyNumbersAsync(NewRequest()).ConfigureAwait(false);
+        }
+
         private static MockHttpResponse JsonResponse(string body, string contentType)
         {
             var response = new MockHttpResponse

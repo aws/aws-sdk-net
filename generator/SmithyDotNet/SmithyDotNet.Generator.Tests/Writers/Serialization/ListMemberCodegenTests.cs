@@ -42,7 +42,7 @@ public class ListMemberCodegenTests
         // The Full Numeric Type Support specification types pass their invariant-culture formatter and parser:
         // the untyped FromValueTypeList/ToValueTypeList overloads use the current culture.
         var marshaller = RequestMarshaller;
-        Assert.Contains("""request.ParameterCollection.Add("bigDecimals", publicRequest.BigDecimals.ConvertAll<string>(item => StringUtils.FromBigDecimal(item)));""", marshaller);
+        Assert.Contains("""request.ParameterCollection.Add("bigDecimals", publicRequest.BigDecimals.ConvertAll<string>(item => StringUtils.FromBigDecimal(item, request)));""", marshaller);
         Assert.Contains("""request.Headers["x-shorts"] = StringUtils.FromValueTypeList(publicRequest.Shorts, StringUtils.FromShort);""", marshaller);
         Assert.Contains("""unmarshalledObject.BigIntegerHeader = MultiValueHeaderParser.ToValueTypeList<System.Numerics.BigInteger>(context.ResponseData.GetHeaderValue("x-big-integers"), s => StringUtils.ParseBigInteger(s, context.MaxNumericConversionDigits));""", ResponseUnmarshaller);
     }
