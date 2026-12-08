@@ -23595,6 +23595,52 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type SpaceFeature.
+    /// </summary>
+    public class SpaceFeature : ConstantClass
+    {
+        /// <summary>
+        /// Constant QuickStartTemplates for SpaceFeature
+        /// </summary>
+        public static readonly SpaceFeature QuickStartTemplates = new SpaceFeature("QuickStartTemplates");
+
+        /// <summary>
+        /// Constant RemoteAccess for SpaceFeature
+        /// </summary>
+        public static readonly SpaceFeature RemoteAccess = new SpaceFeature("RemoteAccess");
+
+        /// <summary>
+        /// Constant SharedSpaceCreation for SpaceFeature
+        /// </summary>
+        public static readonly SpaceFeature SharedSpaceCreation = new SpaceFeature("SharedSpaceCreation");
+
+        /// <summary>
+        /// Constructs a custom SpaceFeature for a value not among the defined constants.
+        /// </summary>
+        public SpaceFeature(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SpaceFeature FindValue(string value)
+        {
+            return FindValue<SpaceFeature>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SpaceFeature(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SpaceSortKey.
     /// </summary>
     public class SpaceSortKey : ConstantClass
