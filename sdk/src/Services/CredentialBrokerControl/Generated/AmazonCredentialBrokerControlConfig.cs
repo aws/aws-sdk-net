@@ -32,7 +32,7 @@ namespace Amazon.CredentialBrokerControl
     public partial class AmazonCredentialBrokerControlConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("CredentialBroker Control", "4.1.0.1");
+            InternalSDKUtils.BuildUserAgentString("CredentialBroker Control", "4.1.0.2");
 
         private static readonly AmazonCredentialBrokerControlEndpointResolver EndpointResolver =
             new AmazonCredentialBrokerControlEndpointResolver();

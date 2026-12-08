@@ -1,3 +1,29 @@
+### 4.1.20.0 (2026-12-08 19:08 UTC)
+* ConnectContactLens (4.1.2.0)
+	* Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.
+* Evs (4.1.1.0)
+	* Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.
+* Invoicing (4.1.2.0)
+	* Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+* Lambda (4.1.5.0)
+	* Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
+* MediaLive (4.1.5.0)
+	* AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions.
+* Resiliencehubv2 (4.1.2.0)
+	* AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+* S3 (4.1.4.1)
+	* The NuGet package README now includes TransferUtility and presigned URL examples.
+	* Added null-safety guards to internal endpoint attribute handling in preparation for BDD.
+* S3Tables (4.1.3.0)
+	* Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.
+* SageMaker (4.1.8.0)
+	* Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+* Startups (4.1.0.0)
+	* Initial release of the AWS Startups service
+* Core 4.1.2.0
+	* Added internal runtime support for BDD-based endpoint resolution, including new endpoint standard library functions.
+	* All service and extension packages updated to require new Core
+
 ### 4.1.19.0 (2026-12-07 19:12 UTC)
 * Assurance (4.1.1.0)
 	* Minor formatting updates - no functional change

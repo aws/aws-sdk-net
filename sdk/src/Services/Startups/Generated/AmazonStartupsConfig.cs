@@ -32,7 +32,7 @@ namespace Amazon.Startups
     public partial class AmazonStartupsConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Startups", "4.0");
+            InternalSDKUtils.BuildUserAgentString("Startups", "4.1.0.0");
 
         private static readonly AmazonStartupsEndpointResolver EndpointResolver =
             new AmazonStartupsEndpointResolver();

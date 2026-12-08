@@ -32,7 +32,7 @@ namespace Amazon.PartnerCentralAnalytics
     public partial class AmazonPartnerCentralAnalyticsConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("PartnerCentral Analytics", "4.1.0.0");
+            InternalSDKUtils.BuildUserAgentString("PartnerCentral Analytics", "4.1.0.1");
 
         private static readonly AmazonPartnerCentralAnalyticsEndpointResolver EndpointResolver =
             new AmazonPartnerCentralAnalyticsEndpointResolver();

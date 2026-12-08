@@ -32,7 +32,7 @@ namespace Amazon.CognitoSync
     public partial class AmazonCognitoSyncConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Cognito Sync", "4.1.0.3");
+            InternalSDKUtils.BuildUserAgentString("Cognito Sync", "4.1.0.4");
 
         private static readonly AmazonCognitoSyncEndpointResolver EndpointResolver =
             new AmazonCognitoSyncEndpointResolver();

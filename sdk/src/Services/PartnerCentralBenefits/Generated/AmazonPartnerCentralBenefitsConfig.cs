@@ -32,7 +32,7 @@ namespace Amazon.PartnerCentralBenefits
     public partial class AmazonPartnerCentralBenefitsConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("PartnerCentral Benefits", "4.1.0.3");
+            InternalSDKUtils.BuildUserAgentString("PartnerCentral Benefits", "4.1.0.4");
 
         private static readonly AmazonPartnerCentralBenefitsEndpointResolver EndpointResolver =
             new AmazonPartnerCentralBenefitsEndpointResolver();

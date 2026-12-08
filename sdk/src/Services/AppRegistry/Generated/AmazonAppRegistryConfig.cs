@@ -32,7 +32,7 @@ namespace Amazon.AppRegistry
     public partial class AmazonAppRegistryConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Service Catalog AppRegistry", "4.1.0.3");
+            InternalSDKUtils.BuildUserAgentString("Service Catalog AppRegistry", "4.1.0.4");
 
         private static readonly AmazonAppRegistryEndpointResolver EndpointResolver =
             new AmazonAppRegistryEndpointResolver();
