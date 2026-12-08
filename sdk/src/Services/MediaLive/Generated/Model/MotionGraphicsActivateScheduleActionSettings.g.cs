@@ -47,6 +47,26 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetDuration() => this.Duration.HasValue;
 
         /// <summary>
+        /// Gets and sets the property Overlays. Content to render into each named motion graphics
+        /// overlay configured on the channel. Each entry applies only to the overlay it names.
+        /// The url, username and passwordParam properties of this action apply only to the main
+        /// motion graphic of the channel. The url property is optional only when this list contains
+        /// at least one entry.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<MotionGraphicsOverlayActivateSettings> Overlays { get; set; } = AWSConfigs.InitializeCollections ? new List<MotionGraphicsOverlayActivateSettings>() : null;
+
+        /// <summary>
+        /// Checks to see if the Overlays property is set.
+        /// </summary>
+        internal bool IsSetOverlays() => this.Overlays != null && (this.Overlays.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property PasswordParam. Key used to extract the password from EC2
         /// Parameter store
         /// </summary>

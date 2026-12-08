@@ -60,6 +60,13 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("overlays", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<MotionGraphicsOverlayActivateSettings, MotionGraphicsOverlayActivateSettingsUnmarshaller>(MotionGraphicsOverlayActivateSettingsUnmarshaller.Instance);
+                    unmarshalledObject.Overlays = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("passwordParam", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

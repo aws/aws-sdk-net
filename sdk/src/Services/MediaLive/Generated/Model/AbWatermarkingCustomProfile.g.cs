@@ -74,7 +74,7 @@ namespace Amazon.MediaLive.Model
         /// Gets and sets the property InitialOffset. The initial offset for the first embedded
         /// watermark (in frames). This parameter is used for periodic watermarking only when
         /// frequencyMode is either "periodical" or "frames". The offset value cannot exceed the
-        /// value of the embeddingFrequency parameter. Set this paramter to -1 if there are no
+        /// value of the embeddingFrequency parameter. Set this parameter to -1 if there are no
         /// particular preferences.
         /// </summary>
         public int? InitialOffset { get; set; }
