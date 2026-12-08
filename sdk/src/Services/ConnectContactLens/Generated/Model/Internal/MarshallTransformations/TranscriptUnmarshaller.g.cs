@@ -81,6 +81,20 @@ namespace Amazon.ConnectContactLens.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("InputType", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.InputType = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("InteractionStage", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.InteractionStage = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("IssuesDetected", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<IssueDetected, IssueDetectedUnmarshaller>(IssueDetectedUnmarshaller.Instance);
