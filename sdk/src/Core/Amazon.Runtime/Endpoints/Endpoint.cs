@@ -74,14 +74,74 @@ namespace Amazon.Runtime.Endpoints
         /// </summary>
         public string URL { get; set; }
 
+        private IPropertyBag _attributes;
+        private IReadOnlyList<EndpointAuthScheme> _authSchemes;
+        private bool _authSchemesSynthesized;
+
         /// <summary>
-        /// Custom endpoint attributes
+        /// Custom endpoint attributes. When typed <see cref="AuthSchemes"/> are set, reading this
+        /// builds an "authSchemes" entry in the same shape the rules-based provider produces.
         /// </summary>
-        public IPropertyBag Attributes { get; set; }
+        public IPropertyBag Attributes
+        {
+            get
+            {
+                if (_authSchemes != null && !_authSchemesSynthesized)
+                {
+                    var bag = _attributes ?? new PropertyBag();
+                    if (bag["authSchemes"] == null)
+                    {
+                        var list = new List<object>(_authSchemes.Count);
+                        foreach (var scheme in _authSchemes)
+                        {
+                            list.Add(ToPropertyBag(scheme));
+                        }
+                        bag["authSchemes"] = list;
+                    }
+                    _attributes = bag;
+                    _authSchemesSynthesized = true;
+                }
+                return _attributes;
+            }
+            set
+            {
+                _attributes = value;
+                _authSchemesSynthesized = false;
+            }
+        }
+
+        /// <summary>
+        /// Internal fast-path accessor returning the raw attributes bag, or null when none was set.
+        /// </summary>
+        internal IPropertyBag RawAttributesOrNull => _attributes;
 
         /// <summary>
         /// Custom endpoint headers
         /// </summary>
         public IDictionary<string, IList<string>> Headers { get; set; }
+
+        /// <summary>
+        /// Typed auth schemes resolved by BDD providers. Preferred over Attributes["authSchemes"].
+        /// </summary>
+        public IReadOnlyList<EndpointAuthScheme> AuthSchemes
+        {
+            get => _authSchemes;
+            set
+            {
+                _authSchemes = value;
+                _authSchemesSynthesized = false;
+            }
+        }
+
+        private static PropertyBag ToPropertyBag(EndpointAuthScheme scheme)
+        {
+            var bag = new PropertyBag();
+            bag["name"] = scheme.Name;
+            if (scheme.SigningName != null) bag["signingName"] = scheme.SigningName;
+            if (scheme.SigningRegion != null) bag["signingRegion"] = scheme.SigningRegion;
+            if (scheme.SigningRegionSet != null) bag["signingRegionSet"] = new List<object>(scheme.SigningRegionSet);
+            if (scheme.DisableDoubleEncoding is bool disable) bag["disableDoubleEncoding"] = disable;
+            return bag;
+        }
     }
 }
