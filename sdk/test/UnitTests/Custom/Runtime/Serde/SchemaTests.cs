@@ -225,12 +225,13 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void ScalarSchemaRejectsAggregateTypes()
+        [DataRow(ShapeType.List)]
+        [DataRow(ShapeType.Map)]
+        [DataRow(ShapeType.Structure)]
+        [DataRow(ShapeType.Union)]
+        public void ScalarSchemaRejectsAggregateTypes(ShapeType type)
         {
-            foreach (var type in new[] { ShapeType.List, ShapeType.Map, ShapeType.Structure, ShapeType.Union })
-            {
-                Assert.ThrowsExactly<ArgumentException>(() => new ScalarSchema("X", type), type.ToString());
-            }
+            Assert.ThrowsExactly<ArgumentException>(() => new ScalarSchema("X", type));
         }
 
         [TestMethod]

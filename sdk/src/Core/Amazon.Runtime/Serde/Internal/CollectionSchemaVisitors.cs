@@ -1,0 +1,30 @@
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License").
+ * You may not use this file except in compliance with the License.
+ * A copy of the License is located at
+ *
+ *  http://aws.amazon.com/apache2.0
+ *
+ * or in the "license" file accompanying this file. This file is distributed
+ * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+ * express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+
+
+namespace Amazon.Runtime.Serde.Internal
+{
+    /// <summary>Gets the element type of a <see cref="ListSchema"/>, so a reader can fill the list without boxing.</summary>
+    internal interface IListSchemaVisitor<TResult>
+    {
+        TResult Visit<T>(ListSchema<T> schema);
+    }
+
+    /// <summary>Gets the value type of a <see cref="MapSchema"/>, so a reader can fill the map without boxing.</summary>
+    internal interface IMapSchemaVisitor<TResult>
+    {
+        TResult Visit<TValue>(MapSchema<TValue> schema);
+    }
+}

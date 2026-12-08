@@ -50,6 +50,8 @@ namespace Amazon.Runtime.Serde.Internal
         /// <c>InitializeCollections</c>.
         /// </summary>
         public abstract IList CreatePlain();
+
+        internal abstract TResult Accept<TResult>(IListSchemaVisitor<TResult> visitor);
     }
 
     /// <summary>
@@ -70,5 +72,7 @@ namespace Amazon.Runtime.Serde.Internal
         public override IList Create() => new AlwaysSendList<T>();
 
         public override IList CreatePlain() => new List<T>();
+
+        internal override TResult Accept<TResult>(IListSchemaVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

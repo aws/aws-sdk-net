@@ -1,9 +1,0 @@
-{
-  "core": {
-    "changeLogMessages": [
-      "Added ClientConfig.Protocol and the abstract ClientProtocol in Amazon.Runtime.Serde.Protocols. When a protocol is set and the operation has a schema, the pipeline marshalls requests and reads responses and errors through it. No service sets one yet."
-    ],
-    "type": "minor",
-    "updateMinimum": false
-  }
-}

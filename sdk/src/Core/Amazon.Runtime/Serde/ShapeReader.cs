@@ -26,10 +26,8 @@ namespace Amazon.Runtime.Serde
     /// <summary>
     /// Reads shape values from one wire format. The reader walks the body and calls
     /// <see cref="ISerializableStruct.ReadMember"/> once per non-null member it finds, skipping unknown ones; the
-    /// model answers with the Read method for the member's type. A structure, list or map is created with its
-    /// schema's Create and filled before ReadMember is called, so the model never iterates the wire.
-    /// The model gets an index and a callback, not the wire reader: System.Text.Json's reader is a ref struct and
-    /// cannot cross this interface (see <c>JsonShapeReader</c>), and the model code stays format-neutral.
+    /// model answers with the Read method for the member's type. Structures, lists and maps are filled before
+    /// ReadMember is called, so the model never iterates the wire.
     /// </summary>
     /// <remarks>
     /// Anyone can implement a reader for another format. To keep existing implementations working, a member added after

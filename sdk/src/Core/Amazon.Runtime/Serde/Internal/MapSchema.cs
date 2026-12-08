@@ -62,6 +62,8 @@ namespace Amazon.Runtime.Serde.Internal
         /// <c>InitializeCollections</c>.
         /// </summary>
         public abstract IDictionary CreatePlain();
+
+        internal abstract TResult Accept<TResult>(IMapSchemaVisitor<TResult> visitor);
     }
 
     /// <summary>
@@ -80,5 +82,7 @@ namespace Amazon.Runtime.Serde.Internal
         public override IDictionary Create() => new AlwaysSendDictionary<string, TValue>();
 
         public override IDictionary CreatePlain() => new Dictionary<string, TValue>();
+
+        internal override TResult Accept<TResult>(IMapSchemaVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

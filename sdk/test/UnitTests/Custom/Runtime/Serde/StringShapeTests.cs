@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
+using Amazon.Runtime.Serde;
 using Amazon.Runtime.Serde.Internal;
 using Amazon.Runtime.Serde.Internal.HttpBindings;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -50,46 +51,50 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void NumbersAndTimestampsWriteTheSameTextInEveryCulture()
+        [DataRow("en-US")]
+        [DataRow("de-DE")]
+        [DataRow("fr-FR")]
+        [DataRow("ar-SA")]
+        [DataRow("th-TH")]
+        public void NumbersAndTimestampsWriteTheSameTextInCulture(string culture)
         {
             var timestamp = new DateTime(2019, 12, 16, 23, 48, 18, 500, DateTimeKind.Utc);
-            foreach (var culture in new[] { "en-US", "de-DE", "fr-FR", "ar-SA", "th-TH" })
+            UnderCulture(culture, () =>
             {
-                UnderCulture(culture, () =>
-                {
-                    var writer = new StringShapeWriter(TimestampFormat.HttpDate);
-                    writer.WriteDouble(Plain, -0.25);
-                    Assert.AreEqual("-0.25", writer.Value, culture);
-                    writer.WriteInteger(Plain, 1234567);
-                    Assert.AreEqual("1234567", writer.Value, culture);
-                    writer.WriteTimestamp(When, timestamp);
-                    Assert.AreEqual("Mon, 16 Dec 2019 23:48:18 GMT", writer.Value, culture);
+                var writer = new StringShapeWriter(TimestampFormat.HttpDate);
+                writer.WriteDouble(Plain, -0.25);
+                Assert.AreEqual("-0.25", writer.Value);
+                writer.WriteInteger(Plain, 1234567);
+                Assert.AreEqual("1234567", writer.Value);
+                writer.WriteTimestamp(When, timestamp);
+                Assert.AreEqual("Mon, 16 Dec 2019 23:48:18 GMT", writer.Value);
 
-                    var iso = new StringShapeWriter(TimestampFormat.DateTime);
-                    iso.WriteTimestamp(When, timestamp);
-                    Assert.AreEqual("2019-12-16T23:48:18.500Z", iso.Value, culture);
-                });
-            }
+                var iso = new StringShapeWriter(TimestampFormat.DateTime);
+                iso.WriteTimestamp(When, timestamp);
+                Assert.AreEqual("2019-12-16T23:48:18.500Z", iso.Value);
+            });
         }
 
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void NumbersAndTimestampsReadTheSameValueInEveryCulture()
+        [DataRow("en-US")]
+        [DataRow("de-DE")]
+        [DataRow("fr-FR")]
+        [DataRow("ar-SA")]
+        [DataRow("th-TH")]
+        public void NumbersAndTimestampsReadTheSameValueInCulture(string culture)
         {
-            foreach (var culture in new[] { "en-US", "de-DE", "fr-FR", "ar-SA", "th-TH" })
+            UnderCulture(culture, () =>
             {
-                UnderCulture(culture, () =>
-                {
-                    var reader = new StringShapeReader(TimestampFormat.HttpDate);
-                    reader.Set("-0.25");
-                    Assert.AreEqual(-0.25, reader.ReadDouble(Plain), culture);
-                    reader.Set("1234567");
-                    Assert.AreEqual(1234567, reader.ReadInteger(Plain), culture);
-                    reader.Set("Mon, 16 Dec 2019 23:48:18 GMT");
-                    Assert.AreEqual(new DateTime(2019, 12, 16, 23, 48, 18, DateTimeKind.Utc), reader.ReadTimestamp(When), culture);
-                });
-            }
+                var reader = new StringShapeReader(TimestampFormat.HttpDate);
+                reader.Set("-0.25");
+                Assert.AreEqual(-0.25, reader.ReadDouble(Plain));
+                reader.Set("1234567");
+                Assert.AreEqual(1234567, reader.ReadInteger(Plain));
+                reader.Set("Mon, 16 Dec 2019 23:48:18 GMT");
+                Assert.AreEqual(new DateTime(2019, 12, 16, 23, 48, 18, DateTimeKind.Utc), reader.ReadTimestamp(When));
+            });
         }
 
         [TestMethod]
@@ -126,7 +131,10 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
-        public void ATimestampListRoundTripsInTheFormatsAHeaderCanHold()
+        [DataRow(TimestampFormat.HttpDate)]
+        [DataRow(TimestampFormat.DateTime)]
+        [DataRow(TimestampFormat.EpochSeconds)]
+        public void ATimestampListRoundTripsInTheFormatsAHeaderCanHold(TimestampFormat format)
         {
             var timestamps = new List<DateTime>
             {
@@ -134,23 +142,20 @@ namespace AWSSDK.UnitTests
                 new DateTime(2020, 1, 2, 3, 4, 5, DateTimeKind.Utc),
             };
 
-            foreach (var format in new[] { TimestampFormat.HttpDate, TimestampFormat.DateTime, TimestampFormat.EpochSeconds })
+            var element = new MemberSchema("member", Prelude.Timestamp) { TimestampFormat = format };
+            var member = new MemberSchema("Times", new ListSchema<DateTime>("TimestampList", element));
+
+            var writer = new StringShapeWriter(TimestampFormat.HttpDate);
+            writer.WriteStartList(member, timestamps.Count);
+            foreach (var timestamp in timestamps)
             {
-                var element = new MemberSchema("member", Prelude.Timestamp) { TimestampFormat = format };
-                var member = new MemberSchema("Times", new ListSchema<DateTime>("TimestampList", element));
-
-                var writer = new StringShapeWriter(TimestampFormat.HttpDate);
-                writer.WriteStartList(member, timestamps.Count);
-                foreach (var timestamp in timestamps)
-                {
-                    writer.WriteTimestamp(element, timestamp);
-                }
-                writer.WriteEndList();
-
-                var reader = new StringShapeReader(TimestampFormat.HttpDate);
-                reader.Set(writer.Value);
-                CollectionAssert.AreEqual(timestamps, reader.ReadList<DateTime>(member), format.ToString());
+                writer.WriteTimestamp(element, timestamp);
             }
+            writer.WriteEndList();
+
+            var reader = new StringShapeReader(TimestampFormat.HttpDate);
+            reader.Set(writer.Value);
+            CollectionAssert.AreEqual(timestamps, reader.ReadList<DateTime>(member));
         }
 
         [TestMethod]

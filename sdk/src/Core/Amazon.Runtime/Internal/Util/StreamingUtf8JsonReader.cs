@@ -68,6 +68,15 @@ namespace Amazon.Runtime.Internal.Util
             return _reader.ValueTextEquals(text.AsSpan());
         }
 
+        /// <summary>
+        /// Compares the UTF-8 encoded text of the current JSON token value to the supplied UTF-8 text, as
+        /// <see cref="ValueTextEquals(string)"/> does, without transcoding.
+        /// </summary>
+        public bool ValueTextEquals(ReadOnlySpan<byte> utf8Text)
+        {
+            return _reader.ValueTextEquals(utf8Text);
+        }
+
         // The TryGet* methods below forward to the underlying Utf8JsonReader without copying it,
         // which reading through the Reader property would do.
 
@@ -273,7 +282,7 @@ namespace Amazon.Runtime.Internal.Util
             return hasMoreData;
         }
 
-        private void ReturnBuffer()
+        internal void ReturnBuffer()
         {
             if (!_bufferReturned)
             {
