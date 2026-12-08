@@ -31,6 +31,22 @@ namespace Amazon.Runtime.Internal
     /// </summary>
     public class BaseEndpointResolver : PipelineHandler
     {
+        private sealed class ParsedEndpointUrl
+        {
+            public ParsedEndpointUrl(string url, Uri uri)
+            {
+                Url = url;
+                Uri = uri;
+            }
+
+            public string Url { get; }
+            public Uri Uri { get; }
+        }
+
+        // The last URL parsed by this resolver. A client resolves the same URL for most requests, so the
+        // Uri is reused instead of parsed again. Published as one reference so concurrent requests see a matching pair.
+        private ParsedEndpointUrl _lastParsedUrl;
+
         public override void InvokeSync(IExecutionContext executionContext)
         {
             PreInvoke(executionContext);
@@ -58,8 +74,9 @@ namespace Amazon.Runtime.Internal
             var config = requestContext.ClientConfig;
 
             var endpoint = GetEndpoint(executionContext, parameters);
-            requestContext.Request.Endpoint = new Uri(endpoint.URL);
-            requestContext.Request.EndpointAttributes = endpoint.Attributes;
+            requestContext.Request.Endpoint = ParseEndpointUrl(endpoint.URL);
+            requestContext.Request.EndpointAttributes = endpoint.RawAttributesOrNull;
+            requestContext.Request.EndpointAuthSchemes = endpoint.AuthSchemes;
 
             // If an explicit ServiceURL was provided, do not manipulate it based on UseHttp
             // This preserves existing behavior prior to 3.7.100
@@ -90,6 +107,19 @@ namespace Amazon.Runtime.Internal
             }
         }
 
+        private Uri ParseEndpointUrl(string url)
+        {
+            var last = _lastParsedUrl;
+            if (last != null && string.Equals(last.Url, url, StringComparison.Ordinal))
+            {
+                return last.Uri;
+            }
+
+            var uri = new Uri(url);
+            _lastParsedUrl = new ParsedEndpointUrl(url, uri);
+            return uri;
+        }
+
         public virtual Endpoint GetEndpoint(IExecutionContext executionContext)
         {
             var requestContext = executionContext.RequestContext;
@@ -108,7 +138,7 @@ namespace Amazon.Runtime.Internal
             // endpoint once in the auth resolver and again here. Rule evaluation is a pure function of
             // the parameters, so the previous result is reused when the parameters have not changed since.
             var cache = requestContext as RequestContext;
-            if (cache != null && cache.ResolvedEndpoint != null && cache.ResolvedEndpointParameters != null && cache.ResolvedEndpointParameters.ContentEquals(parameters))
+            if (cache != null && cache.ResolvedEndpoint != null && cache.ResolvedEndpointParameters != null && cache.ResolvedEndpointParameters.ParametersEqual(parameters))
             {
                 endpoint = cache.ResolvedEndpoint;
                 endpoint.URL = cache.ResolvedEndpointUrl;
@@ -148,83 +178,18 @@ namespace Amazon.Runtime.Internal
         }
 
         private static readonly string[] SupportedAuthSchemas = { "sigv4-s3express", "sigv4", "sigv4a" };
-        private static void SetAuthenticationAndHeaders(IRequest request, Endpoint endpoint)
+        internal static void SetAuthenticationAndHeaders(IRequest request, Endpoint endpoint)
         {
-            if (endpoint.Attributes != null)
+            if (endpoint.AuthSchemes != null)
             {
-                var authSchemes = (IList)endpoint.Attributes["authSchemes"];
+                ApplyTypedAuthSchemes(request, endpoint.AuthSchemes);
+            }
+            else if (endpoint.RawAttributesOrNull != null)
+            {
+                var authSchemes = (IList)endpoint.RawAttributesOrNull["authSchemes"];
                 if (authSchemes != null)
                 {
-                    var schemaFound = false;
-                    var hasMultipleSchemes = authSchemes.Count > 1;
-
-                    foreach (PropertyBag schema in authSchemes)
-                    {
-                        var schemaName = (string)schema["name"];
-                        if (!SupportedAuthSchemas.Contains(schemaName))
-                        {
-                            continue;
-                        }
-
-                        // This check is to protect against the (unlikely) scenario where:
-                        // - The endpoint rules support both SigV4a and SigV4 (in that order)
-                        // - Customer has explicitly requested SigV4 to be used (via the auth scheme preference config option)
-                        // - SigV4a signer can be instantiated
-                        // In the previous logic, this method would always pick SigV4a (as it showed up first in the endpoint rules).
-                        if (request.ChosenAuthScheme != null && request.ChosenAuthScheme.ShortName != schemaName)
-                        {
-                            // We also need to check it's not S3 Express because its name is specific to endpoint rules,
-                            // it'll never be the chosen auth scheme in the request object.
-                            // All the S3 Express rules only contain that single auth scheme.
-                            if (!schemaName.EndsWith("-s3express"))
-                            {
-                                continue;
-                            }
-                        }
-
-                        switch (schemaName)
-                        {
-                            case "sigv4-s3express":
-                            case "sigv4":
-                            {
-                                request.SignatureVersion = SignatureVersion.SigV4;
-
-                                var signingRegion = (string)schema["signingRegion"];
-                                if (!string.IsNullOrEmpty(signingRegion))
-                                {
-                                    request.AuthenticationRegion = signingRegion;
-                                }
-
-                                ApplyCommonSchema(request, schema);
-                                break;
-                            }
-                            case "sigv4a":
-                            {
-                                request.SignatureVersion = SignatureVersion.SigV4a;
-
-                                // The authentication region could be overriden in the auth resolver by the set in the 
-                                // client config (and that must take precedence over the endpoint rules).
-                                if (string.IsNullOrEmpty(request.AuthenticationRegion))
-                                {
-                                    var signingRegions = ((List<object>)schema["signingRegionSet"]).OfType<string>().ToArray();
-                                    var authenticationRegion = string.Join(",", signingRegions);
-                                    if (!string.IsNullOrEmpty(authenticationRegion))
-                                    {
-                                        request.AuthenticationRegion = authenticationRegion;
-                                    }
-                                }
-
-                                ApplyCommonSchema(request, schema);
-                                break;
-                            }
-                        }
-                        schemaFound = true;
-                        break;
-                    }
-                    if (!schemaFound && authSchemes.Count > 0)
-                    {
-                        throw new AmazonClientException("Cannot find supported authentication schema");
-                    }
+                    ApplyBagAuthSchemes(request, authSchemes);
                 }
             }
 
@@ -237,19 +202,110 @@ namespace Amazon.Runtime.Internal
             }
         }
 
-        private static void ApplyCommonSchema(IRequest request, PropertyBag schema)
+        private static void ApplyTypedAuthSchemes(IRequest request, IReadOnlyList<EndpointAuthScheme> schemes)
         {
-            var signingName = (string)schema["signingName"];
-            if (!string.IsNullOrEmpty(signingName))
+            for (var i = 0; i < schemes.Count; i++)
             {
-                request.OverrideSigningServiceName = signingName;
+                if (!ShouldSkipScheme(request, schemes[i].Name))
+                {
+                    ApplyAuthScheme(request, schemes[i]);
+                    return;
+                }
             }
 
-            var disableDoubleEncoding = schema["disableDoubleEncoding"];
-            if (disableDoubleEncoding != null)
+            if (schemes.Count > 0)
             {
-                request.UseDoubleEncoding = !(bool)disableDoubleEncoding;
+                throw new AmazonClientException("Cannot find supported authentication schema");
             }
+        }
+
+        private static void ApplyBagAuthSchemes(IRequest request, IList authSchemes)
+        {
+            foreach (PropertyBag schema in authSchemes)
+            {
+                if (!ShouldSkipScheme(request, (string)schema["name"]))
+                {
+                    ApplyAuthScheme(request, ToAuthScheme(schema));
+                    return;
+                }
+            }
+
+            if (authSchemes.Count > 0)
+            {
+                throw new AmazonClientException("Cannot find supported authentication schema");
+            }
+        }
+
+        private static void ApplyAuthScheme(IRequest request, EndpointAuthScheme scheme)
+        {
+            if (scheme.Name == "sigv4a")
+            {
+                request.SignatureVersion = SignatureVersion.SigV4a;
+
+                // The authentication region could be overriden in the auth resolver by the set in the
+                // client config which must take precedence over the endpoint rules.
+                if (string.IsNullOrEmpty(request.AuthenticationRegion) && scheme.SigningRegionSet != null)
+                {
+                    var authenticationRegion = string.Join(",", scheme.SigningRegionSet);
+                    if (!string.IsNullOrEmpty(authenticationRegion))
+                    {
+                        request.AuthenticationRegion = authenticationRegion;
+                    }
+                }
+            }
+            else
+            {
+                request.SignatureVersion = SignatureVersion.SigV4;
+                if (!string.IsNullOrEmpty(scheme.SigningRegion))
+                {
+                    request.AuthenticationRegion = scheme.SigningRegion;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(scheme.SigningName))
+            {
+                request.OverrideSigningServiceName = scheme.SigningName;
+            }
+            if (scheme.DisableDoubleEncoding is bool disableDoubleEncoding)
+            {
+                request.UseDoubleEncoding = !disableDoubleEncoding;
+            }
+        }
+
+        private static EndpointAuthScheme ToAuthScheme(PropertyBag schema)
+        {
+            return new EndpointAuthScheme(
+                (string)schema["name"],
+                (string)schema["signingName"],
+                (string)schema["signingRegion"],
+                (schema["signingRegionSet"] as List<object>)?.OfType<string>().ToList(),
+                (bool?)schema["disableDoubleEncoding"]);
+        }
+
+        private static bool ShouldSkipScheme(IRequest request, string schemaName)
+        {
+            if (!SupportedAuthSchemas.Contains(schemaName))
+            {
+                return true;
+            }
+
+            // This check is to protect against the (unlikely) scenario where:
+            // - The endpoint rules support both SigV4a and SigV4 (in that order)
+            // - Customer has explicitly requested SigV4 to be used (via the auth scheme preference config option)
+            // - SigV4a signer can be instantiated
+            // In the previous logic, this method would always pick SigV4a (as it showed up first in the endpoint rules).
+            if (request.ChosenAuthScheme != null && request.ChosenAuthScheme.ShortName != schemaName)
+            {
+                // We also need to check it's not S3 Express because its name is specific to endpoint rules,
+                // it'll never be the chosen auth scheme in the request object.
+                // All the S3 Express rules only contain that single auth scheme.
+                if (!schemaName.EndsWith("-s3express"))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
