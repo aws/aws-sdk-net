@@ -172,7 +172,21 @@ namespace Amazon.Runtime.Internal.Util
 
         public static string FromBigInteger(BigInteger value)
         {
-            NumericConversionLimits.EnsureMagnitudeWithinLimit(value, NumericConversionLimits.DefaultMaxNumericConversionDigits);
+            return FromBigInteger(value, NumericConversionLimits.DefaultMaxNumericConversionDigits);
+        }
+
+        /// <summary>
+        /// Converts a <see cref="BigInteger"/> to its decimal text, enforcing the conversion digit limit configured
+        /// on the client that is sending <paramref name="request"/>.
+        /// </summary>
+        public static string FromBigInteger(BigInteger value, IRequest request)
+        {
+            return FromBigInteger(value, NumericConversionLimits.For(request));
+        }
+
+        private static string FromBigInteger(BigInteger value, int maxNumericConversionDigits)
+        {
+            NumericConversionLimits.EnsureMagnitudeWithinLimit(value, maxNumericConversionDigits);
             return value.ToString(CultureInfo.InvariantCulture);
         }
 
@@ -198,6 +212,15 @@ namespace Amazon.Runtime.Internal.Util
         }
 
         /// <summary>
+        /// Writes a <see cref="BigInteger"/> as a JSON number containing all of its digits, enforcing the
+        /// conversion digit limit configured on the client that is sending <paramref name="request"/>.
+        /// </summary>
+        public static void WriteBigIntegerValue(Utf8JsonWriter writer, BigInteger value, IRequest request)
+        {
+            writer.WriteRawValue(FromBigInteger(value, request));
+        }
+
+        /// <summary>
         /// Converts a <see cref="BigDecimal"/> to the decimal text the Full Numeric Type Support specification
         /// requires, keeping every digit and the scale. Plain text is used when the scale is zero or positive and
         /// the value is not very small (1.50 stays "1.50"); otherwise scientific notation is used, because plain
@@ -206,7 +229,21 @@ namespace Amazon.Runtime.Internal.Util
         /// </summary>
         public static string FromBigDecimal(BigDecimal value)
         {
-            NumericConversionLimits.EnsureMagnitudeWithinLimit(value.UnscaledValue, NumericConversionLimits.DefaultMaxNumericConversionDigits);
+            return FromBigDecimal(value, NumericConversionLimits.DefaultMaxNumericConversionDigits);
+        }
+
+        /// <summary>
+        /// Converts a <see cref="BigDecimal"/> to the decimal text the specification requires, enforcing the
+        /// conversion digit limit configured on the client that is sending <paramref name="request"/>.
+        /// </summary>
+        public static string FromBigDecimal(BigDecimal value, IRequest request)
+        {
+            return FromBigDecimal(value, NumericConversionLimits.For(request));
+        }
+
+        private static string FromBigDecimal(BigDecimal value, int maxNumericConversionDigits)
+        {
+            NumericConversionLimits.EnsureMagnitudeWithinLimit(value.UnscaledValue, maxNumericConversionDigits);
             return value.ToString(CultureInfo.InvariantCulture);
         }
 
@@ -229,6 +266,15 @@ namespace Amazon.Runtime.Internal.Util
         {
             // Utf8JsonWriter has no BigDecimal overload, and going through double or decimal would lose digits.
             writer.WriteRawValue(FromBigDecimal(value));
+        }
+
+        /// <summary>
+        /// Writes a <see cref="BigDecimal"/> as a JSON number containing all of its digits, enforcing the
+        /// conversion digit limit configured on the client that is sending <paramref name="request"/>.
+        /// </summary>
+        public static void WriteBigDecimalValue(Utf8JsonWriter writer, BigDecimal value, IRequest request)
+        {
+            writer.WriteRawValue(FromBigDecimal(value, request));
         }
 
         /// <summary>

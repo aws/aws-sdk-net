@@ -46,11 +46,11 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
 
             if (requestObject.IsSetBigDecimalValue())
             {
-                context.Writer.WriteElementString("BigDecimalValue", StringUtils.FromBigDecimal(requestObject.BigDecimalValue.Value));
+                context.Writer.WriteElementString("BigDecimalValue", StringUtils.FromBigDecimal(requestObject.BigDecimalValue.Value, context.Request));
             }
             if (requestObject.IsSetBigIntegerValue())
             {
-                context.Writer.WriteElementString("BigIntegerValue", StringUtils.FromBigInteger(requestObject.BigIntegerValue.Value));
+                context.Writer.WriteElementString("BigIntegerValue", StringUtils.FromBigInteger(requestObject.BigIntegerValue.Value, context.Request));
             }
             if (requestObject.IsSetByteValue())
             {

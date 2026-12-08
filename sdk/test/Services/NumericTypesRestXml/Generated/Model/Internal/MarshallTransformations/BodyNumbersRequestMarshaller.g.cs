@@ -75,7 +75,7 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
                     foreach (var publicRequestBigDecimalListValue in publicRequestBigDecimalList)
                     {
                         context.Writer.WriteStartElement("member");
-                        context.Writer.WriteValue(StringUtils.FromBigDecimal(publicRequestBigDecimalListValue));
+                        context.Writer.WriteValue(StringUtils.FromBigDecimal(publicRequestBigDecimalListValue, context.Request));
                         context.Writer.WriteEndElement();
                     }
                     context.Writer.WriteEndElement();
@@ -87,14 +87,14 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
                     {
                         context.Writer.WriteStartElement("entry");
                         context.Writer.WriteElementString("key", kvp.Key);
-                        context.Writer.WriteElementString("value", StringUtils.FromBigDecimal(kvp.Value));
+                        context.Writer.WriteElementString("value", StringUtils.FromBigDecimal(kvp.Value, context.Request));
                         context.Writer.WriteEndElement();
                     }
                     context.Writer.WriteEndElement();
                 }
                 if (publicRequest.IsSetBigDecimalValue())
                 {
-                    context.Writer.WriteElementString("BigDecimalValue", StringUtils.FromBigDecimal(publicRequest.BigDecimalValue.Value));
+                    context.Writer.WriteElementString("BigDecimalValue", StringUtils.FromBigDecimal(publicRequest.BigDecimalValue.Value, context.Request));
                 }
                 if (publicRequest.IsSetBigIntegerList())
                 {
@@ -103,7 +103,7 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
                     foreach (var publicRequestBigIntegerListValue in publicRequestBigIntegerList)
                     {
                         context.Writer.WriteStartElement("member");
-                        context.Writer.WriteValue(StringUtils.FromBigInteger(publicRequestBigIntegerListValue));
+                        context.Writer.WriteValue(StringUtils.FromBigInteger(publicRequestBigIntegerListValue, context.Request));
                         context.Writer.WriteEndElement();
                     }
                     context.Writer.WriteEndElement();
@@ -115,14 +115,14 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
                     {
                         context.Writer.WriteStartElement("entry");
                         context.Writer.WriteElementString("key", kvp.Key);
-                        context.Writer.WriteElementString("value", StringUtils.FromBigInteger(kvp.Value));
+                        context.Writer.WriteElementString("value", StringUtils.FromBigInteger(kvp.Value, context.Request));
                         context.Writer.WriteEndElement();
                     }
                     context.Writer.WriteEndElement();
                 }
                 if (publicRequest.IsSetBigIntegerValue())
                 {
-                    context.Writer.WriteElementString("BigIntegerValue", StringUtils.FromBigInteger(publicRequest.BigIntegerValue.Value));
+                    context.Writer.WriteElementString("BigIntegerValue", StringUtils.FromBigInteger(publicRequest.BigIntegerValue.Value, context.Request));
                 }
                 if (publicRequest.IsSetByteList())
                 {

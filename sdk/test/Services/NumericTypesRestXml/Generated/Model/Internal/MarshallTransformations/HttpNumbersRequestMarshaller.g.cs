@@ -56,22 +56,22 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
 
             if (publicRequest.IsSetHeaderBigDecimal())
             {
-                request.Headers["X-BigDecimal"] = StringUtils.FromBigDecimal(publicRequest.HeaderBigDecimal.Value);
+                request.Headers["X-BigDecimal"] = StringUtils.FromBigDecimal(publicRequest.HeaderBigDecimal.Value, request);
             }
 
             if (publicRequest.IsSetHeaderBigDecimalList())
             {
-                request.Headers["X-BigDecimalList"] = StringUtils.FromValueTypeList(publicRequest.HeaderBigDecimalList, StringUtils.FromBigDecimal);
+                request.Headers["X-BigDecimalList"] = StringUtils.FromValueTypeList(publicRequest.HeaderBigDecimalList, (item => StringUtils.FromBigDecimal(item, request)));
             }
 
             if (publicRequest.IsSetHeaderBigInteger())
             {
-                request.Headers["X-BigInteger"] = StringUtils.FromBigInteger(publicRequest.HeaderBigInteger.Value);
+                request.Headers["X-BigInteger"] = StringUtils.FromBigInteger(publicRequest.HeaderBigInteger.Value, request);
             }
 
             if (publicRequest.IsSetHeaderBigIntegerList())
             {
-                request.Headers["X-BigIntegerList"] = StringUtils.FromValueTypeList(publicRequest.HeaderBigIntegerList, StringUtils.FromBigInteger);
+                request.Headers["X-BigIntegerList"] = StringUtils.FromValueTypeList(publicRequest.HeaderBigIntegerList, (item => StringUtils.FromBigInteger(item, request)));
             }
 
             if (publicRequest.IsSetHeaderByte())
@@ -93,13 +93,13 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
             {
                 throw new AmazonNumericTypesRestXmlException("Request object does not have required field LabelBigDecimal set");
             }
-            request.AddPathResource("{LabelBigDecimal}", StringUtils.FromBigDecimal(publicRequest.LabelBigDecimal.Value));
+            request.AddPathResource("{LabelBigDecimal}", StringUtils.FromBigDecimal(publicRequest.LabelBigDecimal.Value, request));
 
             if (!publicRequest.IsSetLabelBigInteger())
             {
                 throw new AmazonNumericTypesRestXmlException("Request object does not have required field LabelBigInteger set");
             }
-            request.AddPathResource("{LabelBigInteger}", StringUtils.FromBigInteger(publicRequest.LabelBigInteger.Value));
+            request.AddPathResource("{LabelBigInteger}", StringUtils.FromBigInteger(publicRequest.LabelBigInteger.Value, request));
 
             if (!publicRequest.IsSetLabelByte())
             {
@@ -117,22 +117,22 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
 
             if (publicRequest.IsSetQueryBigDecimal())
             {
-                request.Parameters.Add("BigDecimal", StringUtils.FromBigDecimal(publicRequest.QueryBigDecimal.Value));
+                request.Parameters.Add("BigDecimal", StringUtils.FromBigDecimal(publicRequest.QueryBigDecimal.Value, request));
             }
 
             if (publicRequest.IsSetQueryBigDecimalList())
             {
-                request.ParameterCollection.Add("BigDecimalList", publicRequest.QueryBigDecimalList.ConvertAll<string>(item => StringUtils.FromBigDecimal(item)));
+                request.ParameterCollection.Add("BigDecimalList", publicRequest.QueryBigDecimalList.ConvertAll<string>(item => StringUtils.FromBigDecimal(item, request)));
             }
 
             if (publicRequest.IsSetQueryBigInteger())
             {
-                request.Parameters.Add("BigInteger", StringUtils.FromBigInteger(publicRequest.QueryBigInteger.Value));
+                request.Parameters.Add("BigInteger", StringUtils.FromBigInteger(publicRequest.QueryBigInteger.Value, request));
             }
 
             if (publicRequest.IsSetQueryBigIntegerList())
             {
-                request.ParameterCollection.Add("BigIntegerList", publicRequest.QueryBigIntegerList.ConvertAll<string>(item => StringUtils.FromBigInteger(item)));
+                request.ParameterCollection.Add("BigIntegerList", publicRequest.QueryBigIntegerList.ConvertAll<string>(item => StringUtils.FromBigInteger(item, request)));
             }
 
             if (publicRequest.IsSetQueryByte())

@@ -676,15 +676,17 @@ namespace Amazon.Runtime
         /// Converting between decimal text and a binary integer costs more than linear time per digit, so this
         /// limit bounds the work a single value can cause. A value needing more digits fails with an
         /// <see cref="System.OverflowException"/> rather than being expanded. Raise this value to read or send
-        /// larger numbers. Lowering it below the default reduces the range of values the SDK can handle.
+        /// larger numbers; it cannot be set below the 4,300 digits the SDK is required to support.
         /// </summary>
         public int MaxNumericConversionDigits
         {
             get { return this.maxNumericConversionDigits; }
             set
             {
-                if (value <= 0)
-                    throw new ArgumentOutOfRangeException(nameof(value), "MaxNumericConversionDigits must be a positive integer.");
+                if (value < NumericConversionLimits.DefaultMaxNumericConversionDigits)
+                    throw new ArgumentOutOfRangeException(nameof(value),
+                        "MaxNumericConversionDigits cannot be less than " +
+                        NumericConversionLimits.DefaultMaxNumericConversionDigits + ", the number of digits the SDK is required to support.");
 
                 this.maxNumericConversionDigits = value;
             }

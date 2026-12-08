@@ -69,19 +69,19 @@ public class ScalarMemberCodegenTests
         // go through the runtime helper, which writes every digit.
         Assert.Contains("context.Writer.WriteNumberValue(publicRequest.ByteValue.Value);", _requestMarshaller);
         Assert.Contains("context.Writer.WriteNumberValue(publicRequest.ShortValue.Value);", _requestMarshaller);
-        Assert.Contains("StringUtils.WriteBigIntegerValue(context.Writer, publicRequest.BigIntegerValue.Value);", _requestMarshaller);
-        Assert.Contains("StringUtils.WriteBigDecimalValue(context.Writer, publicRequest.BigDecimalValue.Value);", _requestMarshaller);
-        Assert.Contains("StringUtils.WriteBigDecimalValue(context.Writer, publicRequestBigDecimalListListValue);", _requestMarshaller);
-        Assert.Contains("StringUtils.WriteBigIntegerValue(context.Writer, publicRequestBigIntegerMapValue);", _requestMarshaller);
+        Assert.Contains("StringUtils.WriteBigIntegerValue(context.Writer, publicRequest.BigIntegerValue.Value, context.Request);", _requestMarshaller);
+        Assert.Contains("StringUtils.WriteBigDecimalValue(context.Writer, publicRequest.BigDecimalValue.Value, context.Request);", _requestMarshaller);
+        Assert.Contains("StringUtils.WriteBigDecimalValue(context.Writer, publicRequestBigDecimalListListValue, context.Request);", _requestMarshaller);
+        Assert.Contains("StringUtils.WriteBigIntegerValue(context.Writer, publicRequestBigIntegerMapValue, context.Request);", _requestMarshaller);
         Assert.Contains("context.Writer.WriteNumberValue(publicRequestShortMapValue);", _requestMarshaller);
-        Assert.Contains("StringUtils.WriteBigIntegerValue(context.Writer, publicRequestSparseBigIntegerListListValue.Value);", _requestMarshaller);
+        Assert.Contains("StringUtils.WriteBigIntegerValue(context.Writer, publicRequestSparseBigIntegerListListValue.Value, context.Request);", _requestMarshaller);
     }
 
     [Fact]
     public void RequestMarshaller_NumericTypeHttpBindings_UseInvariantStringConversions()
     {
         Assert.Contains("""request.Parameters.Add("byte", StringUtils.FromSByte(publicRequest.QueryByte.Value));""", _requestMarshaller);
-        Assert.Contains("""request.Headers["x-big-integer"] = StringUtils.FromBigInteger(publicRequest.HeaderBigInteger.Value);""", _requestMarshaller);
+        Assert.Contains("""request.Headers["x-big-integer"] = StringUtils.FromBigInteger(publicRequest.HeaderBigInteger.Value, request);""", _requestMarshaller);
         Assert.Contains("""request.AddPathResource("{labelShort}", StringUtils.FromShort(publicRequest.LabelShort.Value));""", _requestMarshaller);
     }
 

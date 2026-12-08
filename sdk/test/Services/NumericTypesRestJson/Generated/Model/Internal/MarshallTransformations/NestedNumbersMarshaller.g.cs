@@ -48,13 +48,13 @@ namespace Amazon.NumericTypesRestJson.Model.Internal.MarshallTransformations
             if (requestObject.IsSetBigDecimalValue())
             {
                 context.Writer.WritePropertyName("BigDecimalValue");
-                StringUtils.WriteBigDecimalValue(context.Writer, requestObject.BigDecimalValue.Value);
+                StringUtils.WriteBigDecimalValue(context.Writer, requestObject.BigDecimalValue.Value, context.Request);
             }
 
             if (requestObject.IsSetBigIntegerValue())
             {
                 context.Writer.WritePropertyName("BigIntegerValue");
-                StringUtils.WriteBigIntegerValue(context.Writer, requestObject.BigIntegerValue.Value);
+                StringUtils.WriteBigIntegerValue(context.Writer, requestObject.BigIntegerValue.Value, context.Request);
             }
 
             if (requestObject.IsSetByteValue())
