@@ -91,7 +91,8 @@ namespace Amazon.Runtime.Signing
         /// <param name="region">The default signing region.</param>
         /// <param name="service">The default signing service name, e.g. "execute-api".</param>
         /// <param name="innerHandler">
-        /// The inner handler that sends the signed request. When null, a default transport handler is used.
+        /// The inner handler that sends the signed request. When null, a default transport handler is created
+        /// on first send unless <see cref="DelegatingHandler.InnerHandler"/> has been assigned by then.
         /// </param>
         public SigV4SigningHandler(AWSCredentials credentials, RegionEndpoint region, string service, HttpMessageHandler innerHandler = null)
             : this(BuildParameters(credentials, region, service), innerHandler)
@@ -104,14 +105,18 @@ namespace Amazon.Runtime.Signing
         /// </summary>
         /// <param name="parameters">The default signing parameters.</param>
         /// <param name="innerHandler">
-        /// The inner handler that sends the signed request. When null, a default transport handler is used.
+        /// The inner handler that sends the signed request. When null, a default transport handler is created
+        /// on first send unless <see cref="DelegatingHandler.InnerHandler"/> has been assigned by then.
         /// </param>
         public SigV4SigningHandler(AWSSigV4Parameters parameters, HttpMessageHandler innerHandler = null)
-            : base(innerHandler ?? CreateDefaultInnerHandler())
         {
             _parameters = parameters ?? throw new ArgumentNullException(nameof(parameters));
             if (string.IsNullOrEmpty(_parameters.Service))
                 throw new ArgumentException("Service must be set.", nameof(parameters));
+
+            // Left unset otherwise: IHttpClientFactory rejects an added handler whose InnerHandler is set.
+            if (innerHandler != null)
+                InnerHandler = innerHandler;
         }
 
         // The inner handler must not auto-follow redirects: a followed redirect is replayed below this handler
@@ -132,6 +137,8 @@ namespace Amazon.Runtime.Signing
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             ValidateRequest(request);
+            if (InnerHandler == null)
+                InnerHandler = CreateDefaultInnerHandler();
 
             var parameters = ResolveParameters(request);
             var signingRequest = await BuildSigningRequestAsync(request, parameters, cancellationToken).ConfigureAwait(false);
@@ -152,6 +159,8 @@ namespace Amazon.Runtime.Signing
         protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             ValidateRequest(request);
+            if (InnerHandler == null)
+                InnerHandler = CreateDefaultInnerHandler();
 
             var parameters = ResolveParameters(request);
             var signingRequest = BuildSigningRequest(request, parameters, cancellationToken);
