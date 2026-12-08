@@ -962,6 +962,47 @@ namespace Amazon.S3Tables
     }
 
     /// <summary>
+    /// Constants used for properties of type ReplicationMetricsStatus.
+    /// </summary>
+    public class ReplicationMetricsStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for ReplicationMetricsStatus
+        /// </summary>
+        public static readonly ReplicationMetricsStatus Disabled = new ReplicationMetricsStatus("disabled");
+
+        /// <summary>
+        /// Constant Enabled for ReplicationMetricsStatus
+        /// </summary>
+        public static readonly ReplicationMetricsStatus Enabled = new ReplicationMetricsStatus("enabled");
+
+        /// <summary>
+        /// Constructs a custom ReplicationMetricsStatus for a value not among the defined constants.
+        /// </summary>
+        public ReplicationMetricsStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ReplicationMetricsStatus FindValue(string value)
+        {
+            return FindValue<ReplicationMetricsStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ReplicationMetricsStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ReplicationStatus.
     /// </summary>
     public class ReplicationStatus : ConstantClass

@@ -4950,7 +4950,7 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// The maximum number of rows in a payload is 500,000. If the payload contains more rows,
+        /// The maximum number of rows in a payload is 100,000. If the payload contains more rows,
         /// the request fails with a <c>BadRequestException</c> error.
         /// </para>
         ///  </li> <li> 
@@ -5049,7 +5049,7 @@ namespace Amazon.S3Tables
         /// </para>
         ///  </li> <li> 
         /// <para>
-        /// The maximum number of rows in a payload is 500,000. If the payload contains more rows,
+        /// The maximum number of rows in a payload is 100,000. If the payload contains more rows,
         /// the request fails with a <c>BadRequestException</c> error.
         /// </para>
         ///  </li> <li> 
