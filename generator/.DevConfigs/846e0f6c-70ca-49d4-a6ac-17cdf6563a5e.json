@@ -1,0 +1,9 @@
+{
+  "core": {
+    "updateMinimum": false,
+    "type": "patch",
+    "changeLogMessages": [
+      "Fixed `SigV4SigningHandler` throwing `InvalidOperationException` when added to an `IHttpClientFactory` client with `AddHttpMessageHandler`. The default transport handler is now created on first send instead of in the constructor. Fixes #4619."
+    ]
+  }
+}
