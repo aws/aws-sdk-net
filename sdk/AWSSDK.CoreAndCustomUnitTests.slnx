@@ -26,7 +26,6 @@
     <Project Path="src/Services/SimpleNotificationService/AWSSDK.SimpleNotificationService.NetStandard.csproj" />
   </Folder>
   <Folder Name="/UnitTests/">
-    <Project Path="../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="test/UnitTests/AWSSDK.UnitTests.Core.csproj" />
   </Folder>
