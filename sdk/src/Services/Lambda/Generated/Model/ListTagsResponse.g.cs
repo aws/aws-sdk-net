@@ -37,7 +37,7 @@ namespace Amazon.Lambda.Model
         /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
-        /// The function's tags.
+        /// The resource's tags.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

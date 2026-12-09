@@ -31,14 +31,16 @@ namespace Amazon.Lambda.Model
 {
     /// <summary>
     /// Container for the parameters to the TagResource operation. Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-    /// to a function, event source mapping, or code signing configuration.
+    /// to a function, event source mapping, code signing configuration, capacity provider,
+    /// network connector, customer-managed runtime, or layer.
     /// </summary>
     public partial class TagResourceRequest : AmazonLambdaRequest
     {
         /// <summary>
         /// Gets and sets the property Resource. 
         /// <para>
-        /// The resource's Amazon Resource Name (ARN).
+        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags
+        /// to versions or aliases, for example function versions or function aliases.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 10000)]

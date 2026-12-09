@@ -1263,6 +1263,75 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. You can add a description and tags to the layer. You can use tags
+        /// with attribute-based access control (ABAC) to control access to the layer and its
+        /// versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
+        /// permissions based on attributes with ABAC authorization</a>. To add a version to the
+        /// layer, use <a>PublishLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
+        /// to check when the <c>State</c> is <c>Active</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLayer service method.</param>
+        /// <returns>The response from the CreateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer">REST API Reference for CreateLayer Operation</seealso>
+        CreateLayerResponse CreateLayer(CreateLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. You can add a description and tags to the layer. You can use tags
+        /// with attribute-based access control (ABAC) to control access to the layer and its
+        /// versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
+        /// permissions based on attributes with ABAC authorization</a>. To add a version to the
+        /// layer, use <a>PublishLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
+        /// to check when the <c>State</c> is <c>Active</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer">REST API Reference for CreateLayer Operation</seealso>
+        Task<CreateLayerResponse> CreateLayerAsync(CreateLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteAlias service method.</param>
@@ -1959,6 +2028,77 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteFunctionUrlConfig">REST API Reference for DeleteFunctionUrlConfig Operation</seealso>
         Task<DeleteFunctionUrlConfigResponse> DeleteFunctionUrlConfigAsync(DeleteFunctionUrlConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource and all of its versions. Lambda also deletes the permissions of
+        /// each version and the tags of the layer.
+        /// 
+        ///  
+        /// <para>
+        /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
+        /// can't recover a deleted layer. If the layer name has versions but no layer resource,
+        /// <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLayer service method.</param>
+        /// <returns>The response from the DeleteLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer">REST API Reference for DeleteLayer Operation</seealso>
+        DeleteLayerResponse DeleteLayer(DeleteLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource and all of its versions. Lambda also deletes the permissions of
+        /// each version and the tags of the layer.
+        /// 
+        ///  
+        /// <para>
+        /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
+        /// can't recover a deleted layer. If the layer name has versions but no layer resource,
+        /// <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer">REST API Reference for DeleteLayer Operation</seealso>
+        Task<DeleteLayerResponse> DeleteLayerAsync(DeleteLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3180,6 +3320,69 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetFunctionUrlConfig">REST API Reference for GetFunctionUrlConfig Operation</seealso>
         Task<GetFunctionUrlConfigResponse> GetFunctionUrlConfigAsync(GetFunctionUrlConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource, including its state and description. To get information about
+        /// a version of the layer, use <a>GetLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, GetLayer returns <c>ResourceNotFoundException</c>.
+        /// To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLayer service method.</param>
+        /// <returns>The response from the GetLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayer">REST API Reference for GetLayer Operation</seealso>
+        GetLayerResponse GetLayer(GetLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource, including its state and description. To get information about
+        /// a version of the layer, use <a>GetLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, GetLayer returns <c>ResourceNotFoundException</c>.
+        /// To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayer">REST API Reference for GetLayer Operation</seealso>
+        Task<GetLayerResponse> GetLayerAsync(GetLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -5134,8 +5337,10 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns a function, event source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>.
-        /// You can also view function tags with <a>GetFunction</a>.
+        /// Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
+        /// of a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer. You can also view function
+        /// tags with <a>GetFunction</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTags service method.</param>
         /// <returns>The response from the ListTags service method, as returned by Lambda.</returns>
@@ -5157,8 +5362,10 @@ namespace Amazon.Lambda
 #endif
 
         /// <summary>
-        /// Returns a function, event source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>.
-        /// You can also view function tags with <a>GetFunction</a>.
+        /// Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
+        /// of a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer. You can also view function
+        /// tags with <a>GetFunction</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTags service method.</param>
         /// <param name="cancellationToken">
@@ -6801,7 +7008,8 @@ namespace Amazon.Lambda
 #if NETFRAMEWORK
         /// <summary>
         /// Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// to a function, event source mapping, or code signing configuration.
+        /// to a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <returns>The response from the TagResource service method, as returned by Lambda.</returns>
@@ -6827,7 +7035,8 @@ namespace Amazon.Lambda
 
         /// <summary>
         /// Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// to a function, event source mapping, or code signing configuration.
+        /// to a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <param name="cancellationToken">
@@ -6856,7 +7065,8 @@ namespace Amazon.Lambda
 #if NETFRAMEWORK
         /// <summary>
         /// Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// from a function, event source mapping, or code signing configuration.
+        /// from a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <returns>The response from the UntagResource service method, as returned by Lambda.</returns>
@@ -6882,7 +7092,8 @@ namespace Amazon.Lambda
 
         /// <summary>
         /// Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// from a function, event source mapping, or code signing configuration.
+        /// from a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <param name="cancellationToken">
@@ -7845,6 +8056,75 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateFunctionUrlConfig">REST API Reference for UpdateFunctionUrlConfig Operation</seealso>
         Task<UpdateFunctionUrlConfigResponse> UpdateFunctionUrlConfigAsync(UpdateFunctionUrlConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the description of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. The layer must be in the <c>Active</c> state. To change the layer's
+        /// tags, use <a>TagResource</a>.
+        /// 
+        ///  
+        /// <para>
+        /// The layer's <c>LastUpdateStatus</c> is <c>InProgress</c> until the update finishes.
+        /// Use <a>GetLayer</a> to check when the <c>LastUpdateStatus</c> is <c>Successful</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateLayer service method.</param>
+        /// <returns>The response from the UpdateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayer">REST API Reference for UpdateLayer Operation</seealso>
+        UpdateLayerResponse UpdateLayer(UpdateLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Updates the description of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. The layer must be in the <c>Active</c> state. To change the layer's
+        /// tags, use <a>TagResource</a>.
+        /// 
+        ///  
+        /// <para>
+        /// The layer's <c>LastUpdateStatus</c> is <c>InProgress</c> until the update finishes.
+        /// Use <a>GetLayer</a> to check when the <c>LastUpdateStatus</c> is <c>Successful</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayer">REST API Reference for UpdateLayer Operation</seealso>
+        Task<UpdateLayerResponse> UpdateLayerAsync(UpdateLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Returns the endpoint that will be used for a particular request.

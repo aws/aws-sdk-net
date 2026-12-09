@@ -77,6 +77,11 @@ namespace Amazon.Lambda.Model.Internal.MarshallTransformations
                 request.Parameters.Add("MaxItems", StringUtils.FromInt(publicRequest.MaxItems.Value));
             }
 
+            if (publicRequest.IsSetStates())
+            {
+                request.ParameterCollection.Add("States", publicRequest.States);
+            }
+
             request.ResourcePath = "/2018-10-31/layers";
 
             request.UseQueryString = true;

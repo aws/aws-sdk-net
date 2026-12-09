@@ -79,7 +79,8 @@ namespace Amazon.Lambda.Model
         /// <summary>
         /// Gets and sets the property LayerName. 
         /// <para>
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer
+        /// name, it is limited to 140 characters in length.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
