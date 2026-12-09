@@ -68,7 +68,7 @@ namespace Amazon.HealthLake.Model
         /// The name of the created profile.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 256)]
+        [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string ProfileName { get; set; }
 
         /// <summary>

@@ -68,7 +68,7 @@ namespace Amazon.HealthLake.Model
         /// The name of the deleted profile.
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 1, Max = 256)]
+        [AWSProperty(Min = 1, Max = 255)]
         public string ProfileName { get; set; }
 
         /// <summary>

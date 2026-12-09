@@ -50,7 +50,7 @@ namespace Amazon.HealthLake.Model
 
         /// <summary>
         /// Gets and sets the property BackupConfiguration. The backup configuration for the data
-        /// store.
+        /// store. Backup is in preview and is available only to allowlisted accounts.
         /// </summary>
         public BackupConfiguration BackupConfiguration { get; set; }
 

@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.HealthLake.Model
 {
     /// <summary>
-    /// Specifies the type and parameters for the restore operation.
+    /// Specifies the type and parameters for the restore operation. Restore is in preview
+    /// and is available only to allowlisted accounts.
     /// </summary>
     public partial class RestoreConfiguration
     {

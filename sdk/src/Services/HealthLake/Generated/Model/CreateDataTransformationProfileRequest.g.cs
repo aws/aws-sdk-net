@@ -87,7 +87,7 @@ namespace Amazon.HealthLake.Model
         /// A name for the data transformation profile.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 256)]
+        [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string ProfileName { get; set; }
 
         /// <summary>

@@ -899,7 +899,7 @@ namespace Amazon.HealthLake
 #if NETFRAMEWORK
         /// <summary>
         /// Restore a backup-enabled data store to a point in time. Creates a new data store from
-        /// the backup.
+        /// the backup. This operation is in preview and is available only to allowlisted accounts.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the RestoreFHIRDatastore service method.</param>
         /// <returns>The response from the RestoreFHIRDatastore service method, as returned by HealthLake.</returns>
@@ -927,7 +927,7 @@ namespace Amazon.HealthLake
 
         /// <summary>
         /// Restore a backup-enabled data store to a point in time. Creates a new data store from
-        /// the backup.
+        /// the backup. This operation is in preview and is available only to allowlisted accounts.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the RestoreFHIRDatastore service method.</param>
         /// <param name="cancellationToken">

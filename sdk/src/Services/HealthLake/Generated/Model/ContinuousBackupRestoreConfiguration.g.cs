@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.HealthLake.Model
 {
     /// <summary>
-    /// Configuration for continuous backup (point-in-time) restore.
+    /// Configuration for continuous backup (point-in-time) restore. Restore is in preview
+    /// and is available only to allowlisted accounts.
     /// </summary>
     public partial class ContinuousBackupRestoreConfiguration
     {
