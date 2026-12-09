@@ -98,6 +98,16 @@ namespace Amazon.Runtime
             /// </summary>
             internal DateTime AdvisoryRefreshAt { get; private set; }
 
+            /// <summary>
+            /// True when the credential source returned these credentials without an expiration. Kept when
+            /// <see cref="WithExpiredAt"/> expires them after a rejection: the credential refresh specification decides
+            /// whether a later response without an expiration can replace them from what the source returned, not from
+            /// the expiration that invalidation set.
+            /// </summary>
+            internal bool ObtainedWithoutExpiration { get; private set; }
+
+            internal void MarkObtainedWithoutExpiration() => ObtainedWithoutExpiration = true;
+
 
             public CredentialsRefreshState() : this(null, default) { }
 
@@ -201,7 +211,10 @@ namespace Amazon.Runtime
             {
                 // The constructor sets Expiration = RawExpiration = AdvisoryRefreshAt = now and leaves
                 // Lifetime at its TimeSpan.Zero default -- exactly the expired-fallback shape we want.
-                return new CredentialsRefreshState(Credentials, now, _timeProvider);
+                return new CredentialsRefreshState(Credentials, now, _timeProvider)
+                {
+                    ObtainedWithoutExpiration = ObtainedWithoutExpiration
+                };
             }
         }
 
@@ -1461,15 +1474,21 @@ namespace Amazon.Runtime
             if (!AcceptsCredentialsWithoutExpiration || !HasMissingExpiration(state))
                 return false;
 
-            // "A refresh response without an expiration is a failed refresh only when the cached credentials have
-            // one." Credentials cached without an expiration are replaced, which is what keeps the pre-existing
-            // fetch-on-every-call behavior going rather than freezing the first such response in the cache.
+            // "A refresh response without an expiration is treated as a failed refresh due to the missing expiration
+            // only when the cached credentials were obtained with an expiration", decided from what the source
+            // returned rather than from the expiration invalidation set. So credentials obtained without one are
+            // replaced, which keeps the pre-existing fetch-on-every-call behavior going, and that includes after a
+            // service rejected them and Invalidate() set their expiration to now: otherwise every later response
+            // without an expiration would be a failed refresh and the SDK would keep signing with the rejected
+            // credentials. A response that returns the rejected key again is still a failed refresh; that check runs
+            // before this one.
             var cached = currentState;
-            if (cached?.Credentials != null && !HasMissingExpiration(cached))
+            if (cached?.Credentials != null && !cached.ObtainedWithoutExpiration && !HasMissingExpiration(cached))
                 return false;
 
             state.CaptureRawExpiration();
             state.FinalizeWindows(TimeSpan.Zero, _timeProvider);
+            state.MarkObtainedWithoutExpiration();
 
             _logger.InfoFormat(
                 "The credential source returned credentials without an expiration. The SDK will use them and resolve " +
@@ -2187,7 +2206,10 @@ namespace Amazon.Runtime
             if (state?.Credentials == null || !IsInvalidatedAccessKeyId(state.Credentials.AccessKey))
                 return;
             var now = _timeProvider.CorrectedUtcNow;
-            if (state.ExpirationUtc <= now)
+            // Credentials obtained without an expiration read as expired but have no expiration to move. They are
+            // expired to now as well, so the backoff drawn next is the 60 to 90 seconds for rejected credentials
+            // rather than the 60 to 600 seconds that a missing expiration otherwise gets.
+            if (state.ExpirationUtc <= now && !state.ObtainedWithoutExpiration && !HasMissingExpiration(state))
                 return; // already expired; nothing to move
 
             // Swap in a new expired state rather than mutating the published one, for the reason WithExpiredAt

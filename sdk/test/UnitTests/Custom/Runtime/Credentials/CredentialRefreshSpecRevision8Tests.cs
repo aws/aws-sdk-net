@@ -543,6 +543,114 @@ namespace AWSSDK.UnitTests
             Assert.IsTrue(draws.All(d => d >= TimeSpan.FromSeconds(60) && d <= TimeSpan.FromSeconds(90)));
         }
 
+        // --------------------------------------------- revision 10: invalidating credentials without an expiration
+
+        // Caches credentials obtained without an expiration, as the EC2 instance metadata providers accept them, and
+        // returns the key the last request was signed with.
+        private static async Task<(ConfigurableExpirationCredentials creds, TestClock clock, ImmutableCredentials signed)>
+            UndatedCredentials()
+        {
+            var clock = new TestClock(T0);
+            var creds = new ConfigurableExpirationCredentials(clock)
+            {
+                Shape = ExpirationShape.Omitted,
+                AcceptsResponsesWithoutAnExpiration = true
+            };
+            await Get(creds, useAsync: true);
+            var signed = await Get(creds, useAsync: true);
+            return (creds, clock, signed);
+        }
+
+        /// <summary>
+        /// Revision 10: invalidation applies to credentials obtained without an expiration, and a refresh response
+        /// without an expiration and with a new access key ID replaces them. Whether a missing expiration fails the
+        /// refresh is decided from what the source returned, not from the expiration invalidation set. Before, the
+        /// cached state had an expiration once invalidated, so every later response without one was a failed refresh
+        /// and the SDK kept signing with the rejected credentials for as long as the process ran.
+        /// </summary>
+        [TestMethod]
+        public async Task UndatedCredentials_Invalidated_ReplacedByANewKeyWithoutAnExpiration()
+        {
+            var (creds, clock, signed) = await UndatedCredentials();
+
+            creds.Invalidate(signed);
+            var served = await Get(creds, useAsync: true);
+
+            Assert.AreNotEqual(signed.AccessKey, served.AccessKey, "the rejected credentials are replaced");
+
+            // Back on the existing behavior for credentials without an expiration: resolved again on the next call.
+            var callsBefore = creds.SourceCalls;
+            await Get(creds, useAsync: true);
+            Assert.AreEqual(callsBefore + 1, creds.SourceCalls);
+        }
+
+        /// <summary>
+        /// Once invalidated, credentials obtained without an expiration follow the refresh failure handling until
+        /// replaced: a response that returns the rejected key again is a failed refresh that keeps the cached
+        /// credentials and applies the 60 to 90 second backoff for credentials with no remaining lifetime.
+        /// </summary>
+        [TestMethod]
+        public async Task UndatedCredentials_Invalidated_SameKeyReturned_IsAFailedRefreshWith60To90sBackoff()
+        {
+            var (creds, clock, signed) = await UndatedCredentials();
+            creds.FixedAccessKey = signed.AccessKey; // the source has not rotated
+
+            creds.Invalidate(signed);
+            var served = await Get(creds, useAsync: true);
+            var callsAfterFailure = creds.SourceCalls;
+
+            Assert.AreEqual(signed.AccessKey, served.AccessKey, "the cached credentials are kept");
+            await Get(creds, useAsync: true);
+            Assert.AreEqual(callsAfterFailure, creds.SourceCalls, "the refresh backoff is in effect");
+            AssertBackoffIs60To90Seconds(creds);
+        }
+
+        /// <summary>
+        /// The same when the source fails outright after the rejection.
+        /// </summary>
+        [TestMethod]
+        public async Task UndatedCredentials_Invalidated_SourceFails_KeepsTheCachedCredentialsWith60To90sBackoff()
+        {
+            var (creds, clock, signed) = await UndatedCredentials();
+            creds.FailSource = true;
+
+            creds.Invalidate(signed);
+            var served = await Get(creds, useAsync: true);
+
+            Assert.AreEqual(signed.AccessKey, served.AccessKey, "the cached credentials are kept");
+            AssertBackoffIs60To90Seconds(creds);
+        }
+
+        /// <summary>
+        /// A rejection recorded while a refresh holds the refresh lock expires the cached credentials when that
+        /// refresh fails, so the backoff is the 60 to 90 seconds for rejected credentials. Credentials obtained without
+        /// an expiration already read as expired, which used to skip that step and leave the 60 to 600 second backoff
+        /// they get before any rejection.
+        /// </summary>
+        [TestMethod]
+        public async Task UndatedCredentials_RejectedWhileARefreshHoldsTheLock_GetThe60To90sBackoff()
+        {
+            var (creds, clock, signed) = await UndatedCredentials();
+            creds.FailSource = true;
+            creds.DuringSourceCall = () =>
+            {
+                creds.DuringSourceCall = null;
+                creds.Invalidate(signed); // the lock is held, so this only records the rejected key
+            };
+
+            var served = await Get(creds, useAsync: true);
+
+            Assert.AreEqual(signed.AccessKey, served.AccessKey, "the cached credentials are kept");
+            AssertBackoffIs60To90Seconds(creds);
+        }
+
+        private static void AssertBackoffIs60To90Seconds(ConfigurableExpirationCredentials creds)
+        {
+            var draws = Enumerable.Range(0, 200).Select(_ => creds.RefreshBackoffGenerator()).ToList();
+            Assert.IsTrue(draws.All(d => d >= TimeSpan.FromSeconds(60) && d <= TimeSpan.FromSeconds(90)),
+                "rejected credentials get the 60-90 s backoff, not the 60-600 s one for credentials without an expiration");
+        }
+
         // --------------------------------------------- SSO fixtures
 
         private const string SsoStartUrl = "https://d-abc123.awsapps.com/start";
@@ -740,6 +848,15 @@ namespace AWSSDK.UnitTests
 
             protected override bool AcceptsCredentialsWithoutExpiration => AcceptsResponsesWithoutAnExpiration;
 
+            /// <summary>When set, every response carries this access key ID, as a source that has not rotated does.</summary>
+            public string FixedAccessKey { get; set; }
+
+            /// <summary>When set, the source call fails with a transient error.</summary>
+            public bool FailSource { get; set; }
+
+            /// <summary>Runs inside the source call, while the refresh holds the refresh lock.</summary>
+            public Action DuringSourceCall { get; set; }
+
             // A subclass may assign currentState itself, so the lifecycle has to tolerate an expiration it never
             // validated.
             public void AssignStateWithExpirationForTest(DateTime expiration) =>
@@ -751,6 +868,9 @@ namespace AWSSDK.UnitTests
             protected override CredentialsRefreshState GenerateNewCredentials()
             {
                 var n = Interlocked.Increment(ref _sourceCalls);
+                DuringSourceCall?.Invoke();
+                if (FailSource)
+                    throw new AmazonServiceException("stub source outage");
                 DateTime expiration;
                 switch (Shape)
                 {
@@ -765,7 +885,7 @@ namespace AWSSDK.UnitTests
                         break;
                 }
                 return new CredentialsRefreshState(
-                    new ImmutableCredentials("AKIA_SHAPE_" + n, "secret", "token_" + n), expiration, _clock);
+                    new ImmutableCredentials(FixedAccessKey ?? "AKIA_SHAPE_" + n, "secret", "token_" + n), expiration, _clock);
             }
 
             protected override Task<CredentialsRefreshState> GenerateNewCredentialsAsync()
