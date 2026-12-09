@@ -124,6 +124,16 @@ namespace Amazon.ElementalInference
         public static readonly DataSourceSport Basketball = new DataSourceSport("basketball");
 
         /// <summary>
+        /// Constant IceHockey for DataSourceSport
+        /// </summary>
+        public static readonly DataSourceSport IceHockey = new DataSourceSport("ice-hockey");
+
+        /// <summary>
+        /// Constant Soccer for DataSourceSport
+        /// </summary>
+        public static readonly DataSourceSport Soccer = new DataSourceSport("soccer");
+
+        /// <summary>
         /// Constructs a custom DataSourceSport for a value not among the defined constants.
         /// </summary>
         public DataSourceSport(string value) : base(value) { }
