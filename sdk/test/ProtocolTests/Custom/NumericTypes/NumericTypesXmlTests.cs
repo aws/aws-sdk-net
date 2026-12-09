@@ -129,6 +129,30 @@ namespace AWSSDK.ProtocolTests.NumericTypes
         [TestMethod]
         [TestCategory("ProtocolTest")]
         [TestCategory("RequestTest")]
+        public void RestXml_HttpBindings_EscapeTheExponentSign()
+        {
+            // The specification's text form writes a negative scale with an exponent, and a literal "+" in a
+            // URI label or query string would be read as a space, so it must be sent as %2B.
+            var request = new RestXmlSvc.Model.HttpNumbersRequest
+            {
+                LabelByte = 1,
+                LabelShort = 1,
+                LabelBigInteger = System.Numerics.BigInteger.One,
+                LabelBigDecimal = BigDecimal("1E+12"),
+                QueryBigDecimal = BigDecimal("1E+12"),
+            };
+            var config = new RestXmlSvc.AmazonNumericTypesRestXmlConfig { ServiceURL = "https://test.com/" };
+
+            var marshalled = ProtocolTestUtils.RunMockRequest(request, new RestXmlSvc.Model.Internal.MarshallTransformations.HttpNumbersRequestMarshaller(), config);
+
+            var uri = AmazonServiceClient.ComposeUrl(marshalled);
+            Assert.AreEqual("/HttpNumbers/1/1/1/1E%2B12", ProtocolTestUtils.GetEncodedResourcePathFromOriginalString(uri));
+            CollectionAssert.Contains(ProtocolTestUtils.GetQuerySegmentsFromOriginalString(uri), "BigDecimal=1E%2B12");
+        }
+
+        [TestMethod]
+        [TestCategory("ProtocolTest")]
+        [TestCategory("RequestTest")]
         public void RestXml_HttpBindings_WriteDecimalText()
         {
             var request = new RestXmlSvc.Model.HttpNumbersRequest
