@@ -247,6 +247,26 @@ namespace Amazon.MailManager
         public static readonly ArchiveStringEmailAttribute FROM = new ArchiveStringEmailAttribute("FROM");
 
         /// <summary>
+        /// Constant IN_REPLY_TO for ArchiveStringEmailAttribute
+        /// </summary>
+        public static readonly ArchiveStringEmailAttribute IN_REPLY_TO = new ArchiveStringEmailAttribute("IN_REPLY_TO");
+
+        /// <summary>
+        /// Constant MESSAGE_ID for ArchiveStringEmailAttribute
+        /// </summary>
+        public static readonly ArchiveStringEmailAttribute MESSAGE_ID = new ArchiveStringEmailAttribute("MESSAGE_ID");
+
+        /// <summary>
+        /// Constant REFERENCES for ArchiveStringEmailAttribute
+        /// </summary>
+        public static readonly ArchiveStringEmailAttribute REFERENCES = new ArchiveStringEmailAttribute("REFERENCES");
+
+        /// <summary>
+        /// Constant REPLY_TO for ArchiveStringEmailAttribute
+        /// </summary>
+        public static readonly ArchiveStringEmailAttribute REPLY_TO = new ArchiveStringEmailAttribute("REPLY_TO");
+
+        /// <summary>
         /// Constant SUBJECT for ArchiveStringEmailAttribute
         /// </summary>
         public static readonly ArchiveStringEmailAttribute SUBJECT = new ArchiveStringEmailAttribute("SUBJECT");
@@ -313,6 +333,98 @@ namespace Amazon.MailManager
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ArchiveStringOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ArchiveThreadLinkState.
+    /// </summary>
+    public class ArchiveThreadLinkState : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONFLICT for ArchiveThreadLinkState
+        /// </summary>
+        public static readonly ArchiveThreadLinkState CONFLICT = new ArchiveThreadLinkState("CONFLICT");
+
+        /// <summary>
+        /// Constant LINKED for ArchiveThreadLinkState
+        /// </summary>
+        public static readonly ArchiveThreadLinkState LINKED = new ArchiveThreadLinkState("LINKED");
+
+        /// <summary>
+        /// Constant ROOT for ArchiveThreadLinkState
+        /// </summary>
+        public static readonly ArchiveThreadLinkState ROOT = new ArchiveThreadLinkState("ROOT");
+
+        /// <summary>
+        /// Constant UNLINKED for ArchiveThreadLinkState
+        /// </summary>
+        public static readonly ArchiveThreadLinkState UNLINKED = new ArchiveThreadLinkState("UNLINKED");
+
+        /// <summary>
+        /// Constructs a custom ArchiveThreadLinkState for a value not among the defined constants.
+        /// </summary>
+        public ArchiveThreadLinkState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ArchiveThreadLinkState FindValue(string value)
+        {
+            return FindValue<ArchiveThreadLinkState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ArchiveThreadLinkState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ArchiveThreadStatus.
+    /// </summary>
+    public class ArchiveThreadStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETE for ArchiveThreadStatus
+        /// </summary>
+        public static readonly ArchiveThreadStatus COMPLETE = new ArchiveThreadStatus("COMPLETE");
+
+        /// <summary>
+        /// Constant TRUNCATED for ArchiveThreadStatus
+        /// </summary>
+        public static readonly ArchiveThreadStatus TRUNCATED = new ArchiveThreadStatus("TRUNCATED");
+
+        /// <summary>
+        /// Constructs a custom ArchiveThreadStatus for a value not among the defined constants.
+        /// </summary>
+        public ArchiveThreadStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ArchiveThreadStatus FindValue(string value)
+        {
+            return FindValue<ArchiveThreadStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ArchiveThreadStatus(string value)
         {
             return FindValue(value);
         }
@@ -1744,6 +1856,42 @@ namespace Amazon.MailManager
     }
 
     /// <summary>
+    /// Constants used for properties of type RuleSetFilterKey.
+    /// </summary>
+    public class RuleSetFilterKey : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONTAINS_ACTION_TYPE for RuleSetFilterKey
+        /// </summary>
+        public static readonly RuleSetFilterKey CONTAINS_ACTION_TYPE = new RuleSetFilterKey("CONTAINS_ACTION_TYPE");
+
+        /// <summary>
+        /// Constructs a custom RuleSetFilterKey for a value not among the defined constants.
+        /// </summary>
+        public RuleSetFilterKey(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RuleSetFilterKey FindValue(string value)
+        {
+            return FindValue<RuleSetFilterKey>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RuleSetFilterKey(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RuleStringEmailAttribute.
     /// </summary>
     public class RuleStringEmailAttribute : ConstantClass
@@ -2223,6 +2371,57 @@ namespace Amazon.MailManager
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator TrustStoreResponseOption(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ValidationExceptionReason.
+    /// </summary>
+    public class ValidationExceptionReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant CANNOT_ACCESS_SECRET for ValidationExceptionReason
+        /// </summary>
+        public static readonly ValidationExceptionReason CANNOT_ACCESS_SECRET = new ValidationExceptionReason("CANNOT_ACCESS_SECRET");
+
+        /// <summary>
+        /// Constant CANNOT_DECRYPT_SECRET for ValidationExceptionReason
+        /// </summary>
+        public static readonly ValidationExceptionReason CANNOT_DECRYPT_SECRET = new ValidationExceptionReason("CANNOT_DECRYPT_SECRET");
+
+        /// <summary>
+        /// Constant SECRET_HAS_INCORRECT_FORMAT for ValidationExceptionReason
+        /// </summary>
+        public static readonly ValidationExceptionReason SECRET_HAS_INCORRECT_FORMAT = new ValidationExceptionReason("SECRET_HAS_INCORRECT_FORMAT");
+
+        /// <summary>
+        /// Constant SECRET_NOT_FOUND for ValidationExceptionReason
+        /// </summary>
+        public static readonly ValidationExceptionReason SECRET_NOT_FOUND = new ValidationExceptionReason("SECRET_NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom ValidationExceptionReason for a value not among the defined constants.
+        /// </summary>
+        public ValidationExceptionReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ValidationExceptionReason FindValue(string value)
+        {
+            return FindValue<ValidationExceptionReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ValidationExceptionReason(string value)
         {
             return FindValue(value);
         }

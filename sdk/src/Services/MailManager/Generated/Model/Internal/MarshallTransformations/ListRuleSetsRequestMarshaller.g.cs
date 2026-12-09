@@ -67,6 +67,18 @@ namespace Amazon.MailManager.Model.Internal.MarshallTransformations
             {
                 writer.WriteStartMap(null);
                 var context = new CborMarshallerContext(request, writer);
+                if (publicRequest.IsSetFilter())
+                {
+                    context.Writer.WriteTextString("Filter");
+                    context.Writer.WriteStartMap(null);
+                    foreach (var publicRequestFilterKvp in publicRequest.Filter)
+                    {
+                        context.Writer.WriteTextString(publicRequestFilterKvp.Key);
+                        var publicRequestFilterValue = publicRequestFilterKvp.Value;
+                        context.Writer.WriteTextString(publicRequestFilterValue);
+                    }
+                    context.Writer.WriteEndMap();
+                }
                 if (publicRequest.IsSetNextToken())
                 {
                     context.Writer.WriteTextString("NextToken");

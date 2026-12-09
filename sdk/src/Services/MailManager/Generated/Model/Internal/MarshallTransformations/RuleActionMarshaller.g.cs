@@ -158,6 +158,17 @@ namespace Amazon.MailManager.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndMap();
             }
 
+            if (requestObject.IsSetReply())
+            {
+                context.Writer.WriteTextString("Reply");
+                context.Writer.WriteStartMap(null);
+
+                var marshaller = ReplyActionMarshaller.Instance;
+                marshaller.Marshall(requestObject.Reply, context);
+
+                context.Writer.WriteEndMap();
+            }
+
             if (requestObject.IsSetSend())
             {
                 context.Writer.WriteTextString("Send");

@@ -70,7 +70,7 @@ namespace Amazon.MailManager.Model
         /// The bucket name of the S3 bucket to write to.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 62)]
+        [AWSProperty(Required = true, Min = 1, Max = 63)]
         public string S3Bucket { get; set; }
 
         /// <summary>

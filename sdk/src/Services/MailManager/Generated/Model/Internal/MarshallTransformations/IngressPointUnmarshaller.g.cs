@@ -80,9 +80,21 @@ namespace Amazon.MailManager.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "RuleSetId":
+                        context.AddPathSegment("RuleSetId");
+                        unmarshalledObject.RuleSetId = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "Status":
                         context.AddPathSegment("Status");
                         unmarshalledObject.Status = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "TrafficPolicyId":
+                        context.AddPathSegment("TrafficPolicyId");
+                        unmarshalledObject.TrafficPolicyId = CborStringUnmarshaller.Instance.Unmarshall(context);
                         context.PopPathSegment();
                         break;
 

@@ -122,6 +122,12 @@ namespace Amazon.MailManager.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "Reply":
+                        context.AddPathSegment("Reply");
+                        unmarshalledObject.Reply = ReplyActionUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "Send":
                         context.AddPathSegment("Send");
                         unmarshalledObject.Send = SendActionUnmarshaller.Instance.Unmarshall(context);

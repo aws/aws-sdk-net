@@ -72,6 +72,40 @@ namespace Amazon.MailManager.Model
         /// </summary>
         public ValidationException(string message, Amazon.Runtime.ErrorType errorType, string errorCode, string requestId, HttpStatusCode statusCode) : base(message, errorType, errorCode, requestId, statusCode) { }
 
+        /// <summary>
+        /// Gets and sets the property Reason. 
+        /// <para>
+        /// The reason that the validation failed. This field is present only when the failure
+        /// has a specific reason. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>SECRET_NOT_FOUND</c> – The secret with the specified Amazon Resource Name (ARN)
+        /// does not exist, or it is in a different Region.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CANNOT_ACCESS_SECRET</c> – The resource policy of the secret does not allow access
+        /// to the secret.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CANNOT_DECRYPT_SECRET</c> – The KMS key of the secret cannot decrypt the secret.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SECRET_HAS_INCORRECT_FORMAT</c> – The content of the secret is in a format that
+        /// Amazon SES does not understand.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public ValidationExceptionReason Reason { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Reason property is set.
+        /// </summary>
+        internal bool IsSetReason() => this.Reason != null;
+
 #if !NETSTANDARD
         /// <summary>
         /// Constructs a new instance of the ValidationException class with serialized data.
@@ -83,6 +117,7 @@ namespace Amazon.MailManager.Model
         protected ValidationException(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
             : base(info, context)
         {
+            this.Reason = (ValidationExceptionReason)info.GetValue("Reason", typeof(ValidationExceptionReason));
         }
 
         /// <summary>
@@ -95,6 +130,7 @@ namespace Amazon.MailManager.Model
         public override void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
         {
             base.GetObjectData(info, context);
+            info.AddValue("Reason", this.Reason);
         }
 #endif
     }

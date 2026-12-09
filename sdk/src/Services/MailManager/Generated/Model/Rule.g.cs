@@ -32,10 +32,11 @@ namespace Amazon.MailManager.Model
     /// <summary>
     /// A rule contains conditions, "unless conditions" and actions. For each envelope recipient
     /// of an email, if all conditions match and none of the "unless conditions" match, then
-    /// all of the actions are executed sequentially. If no conditions are provided, the rule
-    /// always applies and the actions are implicitly executed. If only "unless conditions"
-    /// are provided, the rule applies if the email does not match the evaluation of the "unless
-    /// conditions".
+    /// all of the actions are executed sequentially. Conditions on <c>TO</c> or <c>CC</c>
+    /// check the message headers, which are the same for every recipient; use <c>RECIPIENT</c>
+    /// to evaluate each recipient separately. If no conditions are provided, the rule always
+    /// applies and the actions are implicitly executed. If only "unless conditions" are provided,
+    /// the rule applies if the email does not match the evaluation of the "unless conditions".
     /// </summary>
     public partial class Rule
     {
