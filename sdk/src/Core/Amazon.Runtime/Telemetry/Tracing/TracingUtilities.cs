@@ -84,6 +84,11 @@ namespace Amazon.Runtime.Telemetry.Tracing
         /// <param name="exception">The exception to record.</param>
         public static void CaptureException(this TraceSpan span, Exception exception) 
         {
+            // The no-op span discards everything, so skip building the exception details. Formatting
+            // the stack trace in particular is the largest allocation of a failed request.
+            if (span is NoOpTraceSpan)
+                return;
+
             span.RecordException(exception);
 
             span.SetAttribute(TelemetryConstants.ExceptionTypeAttributeKey, exception.GetType().ToString());

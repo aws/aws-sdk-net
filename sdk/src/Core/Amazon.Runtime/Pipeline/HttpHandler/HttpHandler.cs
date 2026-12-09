@@ -100,9 +100,7 @@ namespace Amazon.Runtime.Internal
                         catch (Exception ex)
                         {
                             CompleteFailedRequest(httpRequest);
-                            // Skip building exception details (including the stack trace) the no-op span discards.
-                            if (!(traceSpan is NoOpTraceSpan))
-                                traceSpan.CaptureException(ex);
+                            traceSpan.CaptureException(ex);
                             throw;
                         }
                     }
@@ -247,9 +245,7 @@ namespace Amazon.Runtime.Internal
                         }
                         catch (Exception e)
                         {
-                            // Skip building exception details (including the stack trace) the no-op span discards.
-                            if (!(traceSpan is NoOpTraceSpan))
-                                traceSpan.CaptureException(e);
+                            traceSpan.CaptureException(e);
                             edi = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e);
                         }
 
