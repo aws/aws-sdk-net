@@ -1795,6 +1795,112 @@ namespace Amazon.CloudFormation
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes the type policy for a private resource type. The type must be in your current
+        /// account and Region. After you delete the policy, other accounts can't use the type.
+        /// Only the management account can call this action. The account must belong to an organization
+        /// in Organizations.
+        /// 
+        ///  
+        /// <para>
+        /// Deleting a type policy doesn't deregister or change the type. The type stays registered
+        /// in your account. The type might have no type policy. In that case, the call still
+        /// succeeds and changes nothing.
+        /// </para>
+        ///  
+        /// <para>
+        /// Before you delete a type policy, check your member accounts. They might have stacks
+        /// that use this type. After you delete the policy, those accounts can't use the type.
+        /// Stack operations that rely on it might fail.
+        /// </para>
+        ///  
+        /// <para>
+        /// CloudFormation records <c>DeleteTypePolicy</c> calls as events in CloudTrail. These
+        /// events appear in the management account. We recommend that you watch them.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more about sharing resource types, see <a>PutTypePolicy</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteTypePolicy service method.</param>
+        /// <returns>The response from the DeleteTypePolicy service method, as returned by CloudFormation.</returns>
+        /// <exception cref="Amazon.CloudFormation.Model.CFNRegistryException">
+        /// An error occurred during a CloudFormation registry operation.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypeNotFoundException">
+        /// The specified extension doesn't exist in the CloudFormation registry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicy">REST API Reference for DeleteTypePolicy Operation</seealso>
+        public virtual DeleteTypePolicyResponse DeleteTypePolicy(DeleteTypePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteTypePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteTypePolicyResponse>(request, options);
+        }
+#else
+        internal virtual DeleteTypePolicyResponse DeleteTypePolicy(DeleteTypePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteTypePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteTypePolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes the type policy for a private resource type. The type must be in your current
+        /// account and Region. After you delete the policy, other accounts can't use the type.
+        /// Only the management account can call this action. The account must belong to an organization
+        /// in Organizations.
+        /// 
+        ///  
+        /// <para>
+        /// Deleting a type policy doesn't deregister or change the type. The type stays registered
+        /// in your account. The type might have no type policy. In that case, the call still
+        /// succeeds and changes nothing.
+        /// </para>
+        ///  
+        /// <para>
+        /// Before you delete a type policy, check your member accounts. They might have stacks
+        /// that use this type. After you delete the policy, those accounts can't use the type.
+        /// Stack operations that rely on it might fail.
+        /// </para>
+        ///  
+        /// <para>
+        /// CloudFormation records <c>DeleteTypePolicy</c> calls as events in CloudTrail. These
+        /// events appear in the management account. We recommend that you watch them.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more about sharing resource types, see <a>PutTypePolicy</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteTypePolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteTypePolicy service method, as returned by CloudFormation.</returns>
+        /// <exception cref="Amazon.CloudFormation.Model.CFNRegistryException">
+        /// An error occurred during a CloudFormation registry operation.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypeNotFoundException">
+        /// The specified extension doesn't exist in the CloudFormation registry.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicy">REST API Reference for DeleteTypePolicy Operation</seealso>
+        public virtual Task<DeleteTypePolicyResponse> DeleteTypePolicyAsync(DeleteTypePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteTypePolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteTypePolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Marks an extension or extension version as <c>DEPRECATED</c> in the CloudFormation
         /// registry, removing it from active use. Deprecated extensions or extension versions
         /// cannot be used in CloudFormation operations.
@@ -4199,6 +4305,94 @@ namespace Amazon.CloudFormation
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the type policy for a private resource type. The type must be in your current
+        /// account and Region. A type policy says which accounts can use the type. Those accounts
+        /// are in your organization. Only the management account can call this action. The account
+        /// must belong to an organization in Organizations.
+        /// 
+        ///  
+        /// <para>
+        /// The type might have no type policy yet. In that case, this action returns a <c>TypePolicyNotFoundException</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more about sharing resource types, see <a>PutTypePolicy</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetTypePolicy service method.</param>
+        /// <returns>The response from the GetTypePolicy service method, as returned by CloudFormation.</returns>
+        /// <exception cref="Amazon.CloudFormation.Model.CFNRegistryException">
+        /// An error occurred during a CloudFormation registry operation.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypeNotFoundException">
+        /// The specified extension doesn't exist in the CloudFormation registry.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypePolicyNotFoundException">
+        /// The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicy">REST API Reference for GetTypePolicy Operation</seealso>
+        public virtual GetTypePolicyResponse GetTypePolicy(GetTypePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetTypePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetTypePolicyResponse>(request, options);
+        }
+#else
+        internal virtual GetTypePolicyResponse GetTypePolicy(GetTypePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetTypePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<GetTypePolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns the type policy for a private resource type. The type must be in your current
+        /// account and Region. A type policy says which accounts can use the type. Those accounts
+        /// are in your organization. Only the management account can call this action. The account
+        /// must belong to an organization in Organizations.
+        /// 
+        ///  
+        /// <para>
+        /// The type might have no type policy yet. In that case, this action returns a <c>TypePolicyNotFoundException</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more about sharing resource types, see <a>PutTypePolicy</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetTypePolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetTypePolicy service method, as returned by CloudFormation.</returns>
+        /// <exception cref="Amazon.CloudFormation.Model.CFNRegistryException">
+        /// An error occurred during a CloudFormation registry operation.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypeNotFoundException">
+        /// The specified extension doesn't exist in the CloudFormation registry.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypePolicyNotFoundException">
+        /// The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicy">REST API Reference for GetTypePolicy Operation</seealso>
+        public virtual Task<GetTypePolicyResponse> GetTypePolicyAsync(GetTypePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetTypePolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetTypePolicyResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Import existing stacks into a new StackSets. Use the stack import operation to import
         /// up to 10 stacks into a new StackSet in the same account as the source stack or in
         /// a different administrator account and Region, by specifying the stack ID of the stack
@@ -5699,6 +5893,286 @@ namespace Amazon.CloudFormation
             options.ResponseUnmarshaller = PublishTypeResponseUnmarshaller.Instance;
 
             return InvokeAsync<PublishTypeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates or replaces the type policy for a private resource type. The type must be
+        /// in your current account and Region. A type policy shares the type with other accounts.
+        /// Those accounts are in your organization in Organizations. Allowed accounts can use
+        /// the type in their templates. They refer to it by its type name. They don't need to
+        /// register or activate it.
+        /// 
+        ///  
+        /// <para>
+        /// You must call this action as the organization's management account. That account must
+        /// own the type. To register the type, use <a>RegisterType</a>. You can share only private
+        /// resource types (<c>RESOURCE</c>). You can't share modules or Hooks. You can't share
+        /// a type with accounts outside the organization. A type policy works only in the Region
+        /// where you create it.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each type has no more than one type policy. If a policy already exists, <c>PutTypePolicy</c>
+        /// replaces it.
+        /// </para>
+        ///  
+        /// <para>
+        /// A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The
+        /// document can be up to 8,192 characters. A type policy must meet the following requirements:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>Version</c> must be <c>2012-10-17</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Effect</c> must be <c>Allow</c> or <c>Deny</c>. An explicit <c>Deny</c> beats
+        /// any <c>Allow</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Action</c> must be exactly <c>cloudformation:DescribeType</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Resource</c> must be the unversioned ARN of the type. Use the ARN in the management
+        /// account and current Region. For example: <c>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</c>.
+        /// Don't add a version ID. Don't add a trailing wildcard such as <c>/*</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Principal</c> must be <c>"*"</c> or an <c>AWS</c> principal. An <c>AWS</c> principal
+        /// lists 1 to 50 account IDs or account root ARNs. A <c>"*"</c> principal must also include
+        /// a <c>Condition</c>. The condition must use <c>aws:PrincipalOrgID</c> or <c>aws:PrincipalOrgPaths</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Condition</c> supports only a few operators and keys. Use <c>StringEquals</c>
+        /// with <c>aws:PrincipalOrgID</c>. Or use <c>ForAnyValue:StringEquals</c> or <c>ForAnyValue:StringLike</c>
+        /// with <c>aws:PrincipalOrgPaths</c>. Condition values must stay in your own organization.
+        /// <c>ForAnyValue:StringEquals</c> matches an account's full path. To cover an organizational
+        /// unit (OU), use <c>ForAnyValue:StringLike</c>. This also covers its child OUs. Use
+        /// a path that ends in <c>/*</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>NotAction</c>, <c>NotResource</c>, and <c>NotPrincipal</c> aren't supported. <c>Sid</c>
+        /// values must be alphanumeric.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A shared type has these security notes:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>Credentials in member accounts</b> – The type's execution role isn't shared. The
+        /// management account set that role. It did so when it registered the type. In a member
+        /// account, the type's handlers need Amazon Web Services credentials. They get them from
+        /// the stack operation's <c>RoleARN</c> parameter. The caller sets this service role.
+        /// Without a <c>RoleARN</c>, the handlers get no credentials. CloudFormation doesn't
+        /// pass the caller's credentials to them. The shared type might call Amazon Web Services
+        /// services. Then the member account must set a <c>RoleARN</c>. That role must grant
+        /// the permissions the type needs.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Handler logs</b> – The management account can set a logging configuration (<c>LoggingConfig</c>).
+        /// It sets this when it registers the type. If it does, CloudFormation sends handler
+        /// logs to the management account's log group. These logs come from stack operations
+        /// in member accounts. They can include resource property values. They can also include
+        /// error messages.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Name precedence</b> – Templates refer to types by name. A member account might
+        /// have its own private type with the same name. A public or Amazon Web Services type
+        /// might also share the name. In either case, CloudFormation uses that type instead of
+        /// the shared type. To prevent this, deny <c>cloudformation:RegisterType</c> for those
+        /// accounts. Use IAM policies or service control policies (SCPs).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Monitoring</b> – CloudFormation records <c>PutTypePolicy</c> and <c>DeleteTypePolicy</c>
+        /// calls as events in CloudTrail. These events appear in the management account. Watch
+        /// them. They track which accounts can use your types.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// To view a type policy, use <a>GetTypePolicy</a>. To stop sharing a type, use <a>DeleteTypePolicy</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or
+        /// the Amazon Web Services China Regions.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutTypePolicy service method.</param>
+        /// <returns>The response from the PutTypePolicy service method, as returned by CloudFormation.</returns>
+        /// <exception cref="Amazon.CloudFormation.Model.CFNRegistryException">
+        /// An error occurred during a CloudFormation registry operation.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypeNotFoundException">
+        /// The specified extension doesn't exist in the CloudFormation registry.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.ValidationException">
+        /// The request isn't valid. For example, the type policy document doesn't meet the requirements
+        /// for <a>PutTypePolicy</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicy">REST API Reference for PutTypePolicy Operation</seealso>
+        public virtual PutTypePolicyResponse PutTypePolicy(PutTypePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutTypePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<PutTypePolicyResponse>(request, options);
+        }
+#else
+        internal virtual PutTypePolicyResponse PutTypePolicy(PutTypePolicyRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutTypePolicyResponseUnmarshaller.Instance;
+
+            return Invoke<PutTypePolicyResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates or replaces the type policy for a private resource type. The type must be
+        /// in your current account and Region. A type policy shares the type with other accounts.
+        /// Those accounts are in your organization in Organizations. Allowed accounts can use
+        /// the type in their templates. They refer to it by its type name. They don't need to
+        /// register or activate it.
+        /// 
+        ///  
+        /// <para>
+        /// You must call this action as the organization's management account. That account must
+        /// own the type. To register the type, use <a>RegisterType</a>. You can share only private
+        /// resource types (<c>RESOURCE</c>). You can't share modules or Hooks. You can't share
+        /// a type with accounts outside the organization. A type policy works only in the Region
+        /// where you create it.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each type has no more than one type policy. If a policy already exists, <c>PutTypePolicy</c>
+        /// replaces it.
+        /// </para>
+        ///  
+        /// <para>
+        /// A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The
+        /// document can be up to 8,192 characters. A type policy must meet the following requirements:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>Version</c> must be <c>2012-10-17</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Effect</c> must be <c>Allow</c> or <c>Deny</c>. An explicit <c>Deny</c> beats
+        /// any <c>Allow</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Action</c> must be exactly <c>cloudformation:DescribeType</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Resource</c> must be the unversioned ARN of the type. Use the ARN in the management
+        /// account and current Region. For example: <c>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</c>.
+        /// Don't add a version ID. Don't add a trailing wildcard such as <c>/*</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Principal</c> must be <c>"*"</c> or an <c>AWS</c> principal. An <c>AWS</c> principal
+        /// lists 1 to 50 account IDs or account root ARNs. A <c>"*"</c> principal must also include
+        /// a <c>Condition</c>. The condition must use <c>aws:PrincipalOrgID</c> or <c>aws:PrincipalOrgPaths</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Condition</c> supports only a few operators and keys. Use <c>StringEquals</c>
+        /// with <c>aws:PrincipalOrgID</c>. Or use <c>ForAnyValue:StringEquals</c> or <c>ForAnyValue:StringLike</c>
+        /// with <c>aws:PrincipalOrgPaths</c>. Condition values must stay in your own organization.
+        /// <c>ForAnyValue:StringEquals</c> matches an account's full path. To cover an organizational
+        /// unit (OU), use <c>ForAnyValue:StringLike</c>. This also covers its child OUs. Use
+        /// a path that ends in <c>/*</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>NotAction</c>, <c>NotResource</c>, and <c>NotPrincipal</c> aren't supported. <c>Sid</c>
+        /// values must be alphanumeric.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// A shared type has these security notes:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <b>Credentials in member accounts</b> – The type's execution role isn't shared. The
+        /// management account set that role. It did so when it registered the type. In a member
+        /// account, the type's handlers need Amazon Web Services credentials. They get them from
+        /// the stack operation's <c>RoleARN</c> parameter. The caller sets this service role.
+        /// Without a <c>RoleARN</c>, the handlers get no credentials. CloudFormation doesn't
+        /// pass the caller's credentials to them. The shared type might call Amazon Web Services
+        /// services. Then the member account must set a <c>RoleARN</c>. That role must grant
+        /// the permissions the type needs.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Handler logs</b> – The management account can set a logging configuration (<c>LoggingConfig</c>).
+        /// It sets this when it registers the type. If it does, CloudFormation sends handler
+        /// logs to the management account's log group. These logs come from stack operations
+        /// in member accounts. They can include resource property values. They can also include
+        /// error messages.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Name precedence</b> – Templates refer to types by name. A member account might
+        /// have its own private type with the same name. A public or Amazon Web Services type
+        /// might also share the name. In either case, CloudFormation uses that type instead of
+        /// the shared type. To prevent this, deny <c>cloudformation:RegisterType</c> for those
+        /// accounts. Use IAM policies or service control policies (SCPs).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Monitoring</b> – CloudFormation records <c>PutTypePolicy</c> and <c>DeleteTypePolicy</c>
+        /// calls as events in CloudTrail. These events appear in the management account. Watch
+        /// them. They track which accounts can use your types.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// To view a type policy, use <a>GetTypePolicy</a>. To stop sharing a type, use <a>DeleteTypePolicy</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or
+        /// the Amazon Web Services China Regions.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutTypePolicy service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutTypePolicy service method, as returned by CloudFormation.</returns>
+        /// <exception cref="Amazon.CloudFormation.Model.CFNRegistryException">
+        /// An error occurred during a CloudFormation registry operation.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.TypeNotFoundException">
+        /// The specified extension doesn't exist in the CloudFormation registry.
+        /// </exception>
+        /// <exception cref="Amazon.CloudFormation.Model.ValidationException">
+        /// The request isn't valid. For example, the type policy document doesn't meet the requirements
+        /// for <a>PutTypePolicy</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicy">REST API Reference for PutTypePolicy Operation</seealso>
+        public virtual Task<PutTypePolicyResponse> PutTypePolicyAsync(PutTypePolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = PutTypePolicyRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = PutTypePolicyResponseUnmarshaller.Instance;
+
+            return InvokeAsync<PutTypePolicyResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

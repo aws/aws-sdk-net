@@ -4473,6 +4473,11 @@ namespace Amazon.CloudFormation
     public class Visibility : ConstantClass
     {
         /// <summary>
+        /// Constant ORG for Visibility
+        /// </summary>
+        public static readonly Visibility ORG = new Visibility("ORG");
+
+        /// <summary>
         /// Constant PRIVATE for Visibility
         /// </summary>
         public static readonly Visibility PRIVATE = new Visibility("PRIVATE");

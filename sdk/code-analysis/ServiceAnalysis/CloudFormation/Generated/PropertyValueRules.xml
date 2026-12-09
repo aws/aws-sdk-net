@@ -256,6 +256,12 @@
     <pattern>^[a-zA-Z0-9][-a-zA-Z0-9]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CloudFormation.Model.DeleteTypePolicyRequest.TypeName</property>
+    <min>10</min>
+    <max>204</max>
+    <pattern>^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CloudFormation.Model.DeregisterTypeRequest.Arn</property>
     <min>0</min>
     <max>1024</max>
@@ -780,6 +786,28 @@
     <max>1024</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.CloudFormation.Model.GetTypePolicyRequest.TypeName</property>
+    <min>10</min>
+    <max>204</max>
+    <pattern>^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CloudFormation.Model.GetTypePolicyResponse.OrganizationId</property>
+    <min>12</min>
+    <max>34</max>
+    <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CloudFormation.Model.GetTypePolicyResponse.OwnerAccountId</property>
+    <min>1</min>
+    <max>12</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CloudFormation.Model.GetTypePolicyResponse.PolicyDocument</property>
+    <min>1</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.CloudFormation.Model.ImportStacksToStackSetRequest.OperationId</property>
     <min>1</min>
     <max>128</max>
@@ -1197,6 +1225,17 @@
     <min>0</min>
     <max>1024</max>
     <pattern>^arn:aws[A-Za-z0-9-]{0,64}:cloudformation:[A-Za-z0-9-]{1,64}:([0-9]{12})?:type/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CloudFormation.Model.PutTypePolicyRequest.PolicyDocument</property>
+    <min>1</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CloudFormation.Model.PutTypePolicyRequest.TypeName</property>
+    <min>10</min>
+    <max>204</max>
+    <pattern>^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CloudFormation.Model.RecordHandlerProgressRequest.BearerToken</property>
