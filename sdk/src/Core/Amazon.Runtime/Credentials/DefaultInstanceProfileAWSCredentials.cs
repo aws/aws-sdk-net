@@ -17,6 +17,7 @@ using Amazon.Runtime.Internal.Util;
 using Amazon.Util;
 using Amazon.Util.Internal;
 using System;
+using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -160,7 +161,7 @@ namespace Amazon.Runtime
         {
             public RefreshingAWSCredentials.CredentialsRefreshState FetchCredentials()
             {
-                var securityCredentials = EC2InstanceMetadata.IAMSecurityCredentials;
+                var securityCredentials = EC2InstanceMetadata.GetIAMSecurityCredentialsOrThrow();
                 if (securityCredentials == null)
                     throw new AmazonServiceException("Unable to get IAM security credentials from EC2 Instance Metadata Service.");
 
@@ -173,7 +174,7 @@ namespace Amazon.Runtime
 
             public async Task<RefreshingAWSCredentials.CredentialsRefreshState> FetchCredentialsAsync()
             {
-                var securityCredentials = await EC2InstanceMetadata.GetIAMSecurityCredentialsAsync().ConfigureAwait(false);
+                var securityCredentials = await EC2InstanceMetadata.GetIAMSecurityCredentialsOrThrowAsync().ConfigureAwait(false);
                 if (securityCredentials == null)
                     throw new AmazonServiceException("Unable to get IAM security credentials from EC2 Instance Metadata Service.");
 
@@ -199,6 +200,14 @@ namespace Amazon.Runtime
                 var metadata = securityCredentials[firstRole];
                 if (metadata == null)
                     throw new AmazonServiceException("Unable to get credentials for role \"" + firstRole + "\" from EC2 Instance Metadata Service.");
+
+                // IMDS reports a failure in the document itself, and an unreadable response becomes a record with
+                // Code "Failed". Neither carries credentials, so raise what it says rather than building credentials
+                // from empty fields, which fails with an ArgumentNullException that hides the source's error.
+                if (!string.Equals(metadata.Code, "Success", StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(metadata.AccessKeyId))
+                    throw new AmazonServiceException(string.Format(CultureInfo.InvariantCulture,
+                        "Unable to get credentials for role \"{0}\" from EC2 Instance Metadata Service: {1}: {2}",
+                        firstRole, metadata.Code, metadata.Message));
 
                 return metadata;
             }
