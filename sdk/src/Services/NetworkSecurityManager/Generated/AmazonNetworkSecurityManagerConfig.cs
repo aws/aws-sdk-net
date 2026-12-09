@@ -32,7 +32,7 @@ namespace Amazon.NetworkSecurityManager
     public partial class AmazonNetworkSecurityManagerConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Network Security Manager", "4.1.1.2");
+            InternalSDKUtils.BuildUserAgentString("Network Security Manager", "4.1.1.3");
 
         private static readonly AmazonNetworkSecurityManagerEndpointResolver EndpointResolver =
             new AmazonNetworkSecurityManagerEndpointResolver();

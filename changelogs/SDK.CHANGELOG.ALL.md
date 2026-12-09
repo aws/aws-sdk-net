@@ -1,3 +1,42 @@
+### 4.1.21.0 (2026-12-09 19:09 UTC)
+* AgentRegistry (4.1.3.0)
+	* Minor formatting changes, no functional change
+* AgentRegistryControl (4.1.4.0)
+	* Minor formatting changes, no functional difference
+* CloudFormation (4.1.5.0)
+	* Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+* Connect (4.1.7.0)
+	* This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+* DataZone (4.1.2.0)
+	* Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.
+* EC2 (4.1.8.0)
+	* Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+* EKS (4.1.2.0)
+	* Adds support for worker node Certificate Authorities (CA) cluster insights.
+* ElasticLoadBalancingV2 (4.1.1.3)
+	* Update documentation for ELB SslPolicies
+* ElementalInference (4.1.3.0)
+	* Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+* HealthLake (4.1.1.0)
+	* Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation
+* IoTSiteWise (4.1.1.0)
+	* Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions.
+* Lambda (4.1.6.0)
+	* Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.
+* MailManager (4.1.1.0)
+	* Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message.
+* MediaTailor (4.1.2.0)
+	* AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on.
+* SecurityIR (4.1.1.0)
+	* Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+* SimpleEmailV2 (4.1.2.0)
+	* Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.
+* Core 4.1.3.0
+	* Added the `System.Formats.Asn1` dependency the managed SigV4a signer needs to the `AWSSDK.Core` NuGet package for .NET Framework 4.7.2 and .NET Standard 2.0.
+	* Fixed `SigV4SigningHandler` throwing `InvalidOperationException` when added to an `IHttpClientFactory` client with `AddHttpMessageHandler`. The default transport handler is now created on first send instead of in the constructor. Fixes #4619.
+	* Fixed the `AWSSDK.Core` NuGet package missing its `System.IO.Hashing` dependency for .NET 11 (https://github.com/aws/aws-sdk-net/issues/4621).
+	* All service and extension packages updated to require new Core
+
 ### 4.1.20.0 (2026-12-08 19:08 UTC)
 * ConnectContactLens (4.1.2.0)
 	* Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.

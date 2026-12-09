@@ -32,7 +32,7 @@ namespace Amazon.Route53RecoveryReadiness
     public partial class AmazonRoute53RecoveryReadinessConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Route53 Recovery Readiness", "4.1.0.4");
+            InternalSDKUtils.BuildUserAgentString("Route53 Recovery Readiness", "4.1.0.5");
 
         private static readonly AmazonRoute53RecoveryReadinessEndpointResolver EndpointResolver =
             new AmazonRoute53RecoveryReadinessEndpointResolver();
