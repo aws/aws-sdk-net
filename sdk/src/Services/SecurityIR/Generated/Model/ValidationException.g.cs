@@ -30,6 +30,13 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SecurityIR.Model
 {
     /// <summary>
+    /// Returned when the request contains invalid parameters.
+    /// 
+    ///  
+    /// <para>
+    /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+    /// type transition.
+    /// </para>
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

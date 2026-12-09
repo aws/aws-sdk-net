@@ -31,15 +31,15 @@ namespace Amazon.SecurityIR.Model
 {
     /// <summary>
     /// Container for the parameters to the CancelMembership operation. Cancels an existing
-    /// membership.
+    /// membership. <note> <para> When you cancel a membership, it will be closed immediately.
+    /// You will lose access to all membership features and services right away. </para> </note>
     /// </summary>
     public partial class CancelMembershipRequest : AmazonSecurityIRRequest
     {
         /// <summary>
         /// Gets and sets the property MembershipId. 
         /// <para>
-        /// Required element used in combination with CancelMembershipRequest to identify the
-        /// membership ID to cancel. 
+        /// The unique identifier of the membership to cancel.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 34)]

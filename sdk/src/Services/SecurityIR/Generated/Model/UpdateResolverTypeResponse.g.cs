@@ -66,6 +66,10 @@ namespace Amazon.SecurityIR.Model
         /// <para>
         /// Response element for UpdateResolver identifying the current resolver of the case.
         /// </para>
+        ///  
+        /// <para>
+        /// This value will be <c>AWS</c> after a successful transition from Self-managed to AWS-supported.
+        /// </para>
         /// </summary>
         public ResolverType ResolverType { get; set; }
 

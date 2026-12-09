@@ -30,15 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SecurityIR.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListInvestigations operation. Investigation performed
-    /// by an agent for a security incident...
+    /// Container for the parameters to the ListInvestigations operation. Lists all investigations
+    /// associated with cases that the requester has access to. Investigations are performed
+    /// by agents to analyze and respond to security incidents.
     /// </summary>
     public partial class ListInvestigationsRequest : AmazonSecurityIRRequest
     {
         /// <summary>
         /// Gets and sets the property CaseId. 
         /// <para>
-        /// Investigation performed by an agent for a security incident per caseID
+        /// Required element that specifies the unique identifier of the case for which to list
+        /// investigations.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 10, Max = 32)]
@@ -52,8 +54,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property MaxResults. 
         /// <para>
-        /// Investigation performed by an agent for a security incident request, returning max
-        /// results
+        /// Optional element for ListInvestigations to limit the number of responses.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 25)]
@@ -67,7 +68,9 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property NextToken. 
         /// <para>
-        /// Investigation performed by an agent for a security incident request
+        /// An optional string that, if supplied, must be copied from the output of a previous
+        /// call to ListInvestigations. When provided in this manner, the API fetches the next
+        /// page of results.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 2000)]

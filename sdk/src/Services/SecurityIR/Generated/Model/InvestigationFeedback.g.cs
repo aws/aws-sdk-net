@@ -30,16 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SecurityIR.Model
 {
     /// <summary>
-    /// Represents user feedback for an investigation result. This structure captures the
-    /// user's evaluation of the investigation's quality, usefulness, and any additional comments.
+    /// Contains user feedback about an investigation action, including ratings and comments
+    /// to help improve investigation quality.
     /// </summary>
     public partial class InvestigationFeedback
     {
         /// <summary>
         /// Gets and sets the property Comment. 
         /// <para>
-        /// Optional user comments providing additional context about the investigation feedback.
-        /// This allows users to explain their rating or provide suggestions for improvement.
+        /// Optional text feedback providing additional details about the usefulness rating or
+        /// suggestions for improvement.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1000)]
@@ -53,8 +53,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property SubmittedAt. 
         /// <para>
-        /// ISO 8601 timestamp when the feedback was submitted. This records when the user provided
-        /// their assessment of the investigation results.
+        /// The timestamp when the feedback was submitted.
         /// </para>
         /// </summary>
         public DateTime? SubmittedAt { get; set; }
@@ -67,8 +66,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Usefulness. 
         /// <para>
-        /// User assessment of the investigation result's quality and helpfulness. This rating
-        /// indicates how valuable the investigation findings were in addressing the case.
+        /// A rating indicating how useful the investigation action was to the user.
         /// </para>
         /// </summary>
         public UsefulnessRating Usefulness { get; set; }

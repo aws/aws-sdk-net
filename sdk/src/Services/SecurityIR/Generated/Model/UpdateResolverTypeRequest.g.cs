@@ -31,8 +31,9 @@ namespace Amazon.SecurityIR.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateResolverType operation. Updates the resolver
-    /// type for a case. <important> <para> This is a one-way action and cannot be reversed.
-    /// </para> </important>
+    /// type for a case. <important> <para> This operation only supports changing a case from
+    /// Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported,
+    /// it cannot be changed back to Self-managed. </para> </important>
     /// </summary>
     public partial class UpdateResolverTypeRequest : AmazonSecurityIRRequest
     {
@@ -54,6 +55,12 @@ namespace Amazon.SecurityIR.Model
         /// Gets and sets the property ResolverType. 
         /// <para>
         /// Required element for UpdateResolverType to identify the new resolver.
+        /// </para>
+        ///  
+        /// <para>
+        /// Valid values are <c>AWS</c> (for AWS-supported) or <c>Self</c> (for Self-managed).
+        /// Note that you can only transition from Self-managed to AWS-supported. Attempting to
+        /// change an AWS-supported case to Self-managed will result in an error.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

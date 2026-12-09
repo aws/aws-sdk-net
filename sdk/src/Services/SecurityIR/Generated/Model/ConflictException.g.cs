@@ -30,6 +30,13 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SecurityIR.Model
 {
     /// <summary>
+    /// Returned when there is a conflict with the current state of the resource.
+    /// 
+    ///  
+    /// <para>
+    /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+    /// case to Self-managed, which is not supported.
+    /// </para>
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

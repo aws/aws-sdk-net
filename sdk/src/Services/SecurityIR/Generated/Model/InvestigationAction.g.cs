@@ -30,17 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SecurityIR.Model
 {
     /// <summary>
-    /// Represents an investigation action performed within a case. This structure captures
-    /// the details of an automated or manual investigation, including its status, results,
-    /// and user feedback.
+    /// Represents a specific action or recommendation generated during a security investigation.
+    /// Investigation actions provide guidance on steps to take in response to security incidents.
     /// </summary>
     public partial class InvestigationAction
     {
         /// <summary>
         /// Gets and sets the property ActionType. 
         /// <para>
-        /// The type of investigation action being performed. This categorizes the investigation
-        /// method or approach used in the case.
+        /// The type or category of the investigation action, indicating the nature of the recommended
+        /// step (e.g., containment, remediation, analysis).
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -54,8 +53,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Content. 
         /// <para>
-        /// Detailed investigation results in rich markdown format. This field contains the comprehensive
-        /// findings, analysis, and conclusions from the investigation.
+        /// Detailed information about the investigation action, including specific steps, context,
+        /// and guidance for implementation.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 5000)]
@@ -69,8 +68,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Feedback. 
         /// <para>
-        /// User feedback for this investigation result. This contains the user's assessment and
-        /// comments about the quality and usefulness of the investigation findings.
+        /// User feedback associated with this investigation action, including usefulness ratings
+        /// and comments.
         /// </para>
         /// </summary>
         public InvestigationFeedback Feedback { get; set; }
@@ -83,8 +82,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property InvestigationId. 
         /// <para>
-        /// The unique identifier for this investigation action. This ID is used to track and
-        /// reference the specific investigation throughout its lifecycle.
+        /// The unique identifier of the investigation to which this action belongs.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -98,8 +96,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property LastUpdated. 
         /// <para>
-        /// ISO 8601 timestamp of the most recent status update. This indicates when the investigation
-        /// was last modified or when its status last changed.
+        /// The timestamp when the investigation action was last modified or updated.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -113,8 +110,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// The current execution status of the investigation. This indicates whether the investigation
-        /// is pending, in progress, completed, or failed.
+        /// The current status of the investigation action (e.g., pending, in progress, completed,
+        /// dismissed).
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -128,8 +125,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Title. 
         /// <para>
-        /// Human-readable summary of the investigation focus. This provides a brief description
-        /// of what the investigation is examining or analyzing.
+        /// A brief, descriptive title summarizing the investigation action.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 200)]

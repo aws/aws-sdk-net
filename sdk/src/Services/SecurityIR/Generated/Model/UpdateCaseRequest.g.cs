@@ -64,7 +64,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property CaseMetadata. 
         /// <para>
-        /// Update the case request with case metadata
+        /// Metadata entries to update for the case. This allows you to modify custom key-value
+        /// pairs associated with the case for organizational and tracking purposes.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
