@@ -50,6 +50,12 @@ namespace Amazon.EKS.Model
         /// Nodes setup that could impair functionality of your cluster or workloads. These are
         /// called configuration insights.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CA_ROTATION</c>: Amazon EKS identifies issues that could impact your ability to
+        /// complete a cluster certificate authority (CA) rotation. These are called CA rotation
+        /// insights.
+        /// </para>
         ///  </li> </ul>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

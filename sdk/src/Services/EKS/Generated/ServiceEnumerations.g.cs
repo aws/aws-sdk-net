@@ -739,6 +739,11 @@ namespace Amazon.EKS
     public class Category : ConstantClass
     {
         /// <summary>
+        /// Constant CA_ROTATION for Category
+        /// </summary>
+        public static readonly Category CA_ROTATION = new Category("CA_ROTATION");
+
+        /// <summary>
         /// Constant MISCONFIGURATION for Category
         /// </summary>
         public static readonly Category MISCONFIGURATION = new Category("MISCONFIGURATION");
