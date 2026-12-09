@@ -92,6 +92,11 @@ namespace Amazon.DataZone.Model.Internal.MarshallTransformations
                 request.Parameters.Add("owningUserId", StringUtils.FromString(publicRequest.OwningUserId));
             }
 
+            if (publicRequest.IsSetRequesterId())
+            {
+                request.Parameters.Add("requesterId", StringUtils.FromString(publicRequest.RequesterId));
+            }
+
             if (publicRequest.IsSetSortBy())
             {
                 request.Parameters.Add("sortBy", StringUtils.FromString(publicRequest.SortBy));

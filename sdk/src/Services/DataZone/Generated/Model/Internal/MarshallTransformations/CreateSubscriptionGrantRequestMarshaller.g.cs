@@ -114,6 +114,26 @@ namespace Amazon.DataZone.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetSubscribedLocation())
+            {
+                context.Writer.WritePropertyName("subscribedLocation");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SubscribedLocationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.SubscribedLocation, context);
+
+                context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetSubscribedPrincipal())
+            {
+                context.Writer.WritePropertyName("subscribedPrincipal");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SubscribedPrincipalInputMarshaller.Instance;
+                marshaller.Marshall(publicRequest.SubscribedPrincipal, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetSubscriptionTargetIdentifier())
             {
                 context.Writer.WritePropertyName("subscriptionTargetIdentifier");

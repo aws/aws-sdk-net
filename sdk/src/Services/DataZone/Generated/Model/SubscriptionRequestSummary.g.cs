@@ -77,6 +77,20 @@ namespace Amazon.DataZone.Model
         internal bool IsSetDecisionComment() => this.DecisionComment != null;
 
         /// <summary>
+        /// Gets and sets the property DefaultSubscribedLocation. 
+        /// <para>
+        /// The default location in which subscription grants for this subscription request are
+        /// fulfilled.
+        /// </para>
+        /// </summary>
+        public SubscribedLocation DefaultSubscribedLocation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultSubscribedLocation property is set.
+        /// </summary>
+        internal bool IsSetDefaultSubscribedLocation() => this.DefaultSubscribedLocation != null;
+
+        /// <summary>
         /// Gets and sets the property DomainId. 
         /// <para>
         /// The identifier of the Amazon DataZone domain in which a subscription request exists.
