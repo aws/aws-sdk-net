@@ -217,6 +217,17 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("ownerOrganizationPathSet/item", targetDepth))
+                    {
+                        if (unmarshalledObject.OwnerOrganizationPaths == null)
+                        {
+                            unmarshalledObject.OwnerOrganizationPaths = new List<OwnerOrganizationPath>();
+                        }
+                        var unmarshaller = OwnerOrganizationPathUnmarshaller.Instance;
+                        unmarshalledObject.OwnerOrganizationPaths.Add(unmarshaller.Unmarshall(context));
+                        continue;
+                    }
+
                     if (context.TestExpression("platform", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

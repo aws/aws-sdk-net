@@ -90,8 +90,7 @@ namespace Amazon.EC2.Model
         /// <summary>
         /// Gets and sets the property MultiAvailabilityZoneConfiguration. 
         /// <para>
-        /// The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability
-        /// Zone volumes.
+        /// Reserved for future use.
         /// </para>
         /// </summary>
         public MultiAvailabilityZoneVolumeConfiguration MultiAvailabilityZoneConfiguration { get; set; }
