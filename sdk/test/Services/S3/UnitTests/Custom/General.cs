@@ -161,5 +161,15 @@ namespace AWSSDK.UnitTests
             Assert.IsTrue(request.ChecksumData.IsRequestChecksumRequired);
             Assert.AreEqual("x-amz-sdk-checksum-algorithm", request.ChecksumData.HeaderName);
         }
+
+        [TestMethod]
+        [TestCategory("S3")]
+        public async System.Threading.Tasks.Task DoesS3BucketExistV2Async_PassesCancellationToken()
+        {
+            using var cts = new System.Threading.CancellationTokenSource();
+            var mock = new Moq.Mock<IAmazonS3>();
+            Assert.IsTrue(await Amazon.S3.Util.AmazonS3Util.DoesS3BucketExistV2Async(mock.Object, "test", cts.Token));
+            mock.Verify(m => m.GetBucketAclAsync(Moq.It.IsAny<GetBucketAclRequest>(), cts.Token), Moq.Times.Once);
+        }
     }
 }
