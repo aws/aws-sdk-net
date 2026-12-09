@@ -3,11 +3,10 @@ using System.Text.Json.Serialization;
 namespace SmithyDotNet.Generator.Generation.ProjectFiles;
 
 /// <summary>
-/// File names of the shared test and generator projects the solutions and test projects reference.
+/// File names of the shared test projects the solutions and test projects reference.
 /// </summary>
 public static class ProjectFileNames
 {
-    public const string GeneratorLib = "ServiceClientGeneratorLib.csproj";
     public const string CommonTest = "AWSSDK.CommonTest.csproj";
     public const string UnitTestsCore = "AWSSDK.UnitTests.Core.csproj";
     public const string UnitTestUtility = "AWSSDK.UnitTestUtilities.csproj";

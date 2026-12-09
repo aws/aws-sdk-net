@@ -61,7 +61,6 @@
 
   <ItemGroup>
     <ProjectReference Include="../Common/AWSSDK.CommonTest.csproj"/>
-    <ProjectReference Include="../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj"/>
   </ItemGroup>
 
   <ItemGroup Condition="$([MSBuild]::GetTargetFrameworkIdentifier('$(TargetFramework)')) != '.NETFramework'">

@@ -9,7 +9,6 @@ using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Net;
 using Amazon.Runtime.Documents;
-using ServiceClientGenerator;
 
 namespace AWSSDK_DotNet.UnitTests.TestTools
 {
@@ -22,31 +21,29 @@ namespace AWSSDK_DotNet.UnitTests.TestTools
     /// </summary>
     public class InstantiateClassGenerator
     {
-        public static T Execute<T>(Operation operation = null)
+        public static T Execute<T>()
             where T : new()
         {
             var type = typeof(T);
-            var result = Execute(type, operation);
+            var result = Execute(type);
             var rootObject = (T)result;
             return rootObject;
         }
 
-        public static object Execute(Type type, Operation operation = null)
+        public static object Execute(Type type)
         {
             var rootObject = Activator.CreateInstance(type);
             TypeCircularReference<Type> tcr = new TypeCircularReference<Type>();
-            InstantiateProperties(tcr, rootObject, operation);
+            InstantiateProperties(tcr, rootObject);
             return rootObject;
         }
 
-        private static void InstantiateProperties(TypeCircularReference<Type> tcr, object owningObject, Operation operation = null)
+        private static void InstantiateProperties(TypeCircularReference<Type> tcr, object owningObject)
         {
             if (owningObject == null)
             {
                 return;
             }
-
-            var hostPrefixMembers = operation == null ? new HashSet<string>() : new HashSet<string>(operation.RequestHostPrefixMembers.Select(x => x.PropertyName));
 
             foreach (var info in owningObject.GetType().GetProperties())
             {
@@ -55,16 +52,11 @@ namespace AWSSDK_DotNet.UnitTests.TestTools
 
                 var type = info.PropertyType;
                 var isString = type == typeof(string);
-                var isHostPrefix = hostPrefixMembers.Contains(info.Name);
 
                 object propertyValue;
                 if (isString && string.Equals(info.Name, "AccountId"))
                 {
                     propertyValue = "0123456789";
-                }
-                else if (isString && isHostPrefix)
-                {
-                    propertyValue = "abc-def";
                 }
                 else
                 {

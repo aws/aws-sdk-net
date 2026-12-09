@@ -12,7 +12,6 @@
     <Project Path="AWSSDK.TranscribeService.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/TranscribeService/UnitTests/AWSSDK.UnitTests.TranscribeService.csproj" />

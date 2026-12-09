@@ -62,7 +62,6 @@ public sealed partial class SdkSolutionFileWriter(string sdkRoot)
                 .Select(file => (name: Path.GetFileNameWithoutExtension(file), relative: Utils.ConvertPathAlt(Path.GetRelativePath(testRoot, file))))
                 .Where(project => IsListedTest(project.name, project.relative))
                 .Select(project => ProjectOf(project.name, $"test/{project.relative}")),
-            new("ServiceClientGeneratorLib", $"../generator/ServiceClientGeneratorLib/{ProjectFileNames.GeneratorLib}", "{7BEE7C44-BE12-43CC-AFB9-B5852A1F43C8}"),
         ];
         Project[] testDependencies = [ProjectOf($"AWSSDK.Extensions.CrtIntegration.{variant}", $"../extensions/src/AWSSDK.Extensions.CrtIntegration/AWSSDK.Extensions.CrtIntegration.{variant}.csproj")];
 

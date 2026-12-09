@@ -20,13 +20,6 @@ Measures the time to resolve endpoints for S3 and Lambda services. Tests increas
 
 These benchmarks are local (no network I/O) and measure pure endpoint resolution performance.
 
-### Marshalling and Unmarshalling Benchmarks (`MarshallAndUnmarshallBenchmarks.cs`)
-Tests serialization and deserialization performance for:
-- JSON protocol (DynamoDB PutItem request/response)
-- XML/Query protocol (EC2 RunInstances request/response)
-
-These benchmarks are local (no network I/O) and use generated sample data.
-
 ### Service API Benchmarks
 Real API call benchmarks for the following services:
 - **S3** (`S3Benchmarks.cs`) — PutObject, GetObject operations
@@ -40,7 +33,7 @@ These benchmarks require AWS credentials and make real API calls.
 
 ## Prerequisites
 
-- .NET 8.0 SDK
+- .NET 10.0 SDK
 - AWS credentials configured (for service API benchmarks)
 - BenchmarkDotNet (included as project dependency)
 
@@ -81,9 +74,6 @@ Use the `--filter` flag to run specific benchmarks:
 # Endpoint resolution only (no AWS credentials needed)
 dotnet run -c Release --project Performance.csproj -- --filter '*EndpointResolution*'
 
-# Marshalling/Unmarshalling only (no AWS credentials needed)
-dotnet run -c Release --project Performance.csproj -- --filter '*Marshall*'
-
 # S3 benchmarks only
 dotnet run -c Release --project Performance.csproj -- --filter '*S3*'
 
@@ -97,4 +87,4 @@ BenchmarkDotNet stores output in `BenchmarkDotNet.Artifacts/results/`. The CSV f
 
 ## Target Framework
 
-This project targets `net8.0` only. The `ServiceClientGenerator` dependency requires .NET 8.0.
+This project targets `net10.0` only (`SdkPerformanceTargets` in `sdk/Directory.Build.props`).

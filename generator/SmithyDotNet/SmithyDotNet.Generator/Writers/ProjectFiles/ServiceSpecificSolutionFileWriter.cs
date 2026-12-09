@@ -41,7 +41,6 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
     {
         writer.WriteXmlBlock("""<Folder Name="/Test/">""", "Folder", () =>
         {
-            writer.WriteLine($"""<Project Path="{Utils.PathCombineAlt(SdkRoot, "..", "generator", "ServiceClientGeneratorLib", ProjectFileNames.GeneratorLib)}" />""");
             writer.WriteLine($"""<Project Path="{Utils.PathCombineAlt(SdkRoot, "test", "Common", ProjectFileNames.CommonTest)}" />""");
             writer.WriteLine($"""<Project Path="{Utils.PathCombineAlt(SdkRoot, "test", "IntegrationTests", ProjectFileNames.IntegrationTestUtility)}" />""");
 
@@ -195,7 +194,7 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
     }
 
     /// <summary>
-    /// Opens a csproj file and recursively collects its non-Core, non-test, non-generator project
+    /// Opens a csproj file and recursively collects its non-Core, non-test project
     /// references into <paramref name="dependencies"/> as slnx-relative paths. Service references
     /// resolve to <c>../{Service}/{file}.csproj</c> and extension references to
     /// <c>../../../../extensions/src/{Extension}/{file}.csproj</c>. Ported from the C2J generator's
@@ -243,11 +242,6 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
             {
                 // Build the relative path to /extensions/src/AWSSDK.Extensions.{Name}/AWSSDK.Extensions.{Name}.<tfm>.csproj
                 dependencies.Add(Utils.PathCombineAlt("..", "..", "..", "..", split[^4], split[^3], split[^2], split[^1]));
-            }
-            // The test utilities and Core test projects also reference the generator, but that's added elsewhere.
-            else if (fileName.Contains("ServiceClientGeneratorLib"))
-            {
-                continue;
             }
             else
             {

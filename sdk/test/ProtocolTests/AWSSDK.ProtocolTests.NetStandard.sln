@@ -5,8 +5,6 @@ VisualStudioVersion = 17.8.34511.84
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AWSSDK.ProtocolTests.Netstandard", "AWSSDK.ProtocolTests.NetStandard.csproj", "{BAA943E4-47A1-48DC-A12E-BEAC91E3B321}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiceClientGeneratorLib", "..\..\..\generator\ServiceClientGeneratorLib\ServiceClientGeneratorLib.csproj", "{A1386505-8B69-4195-BB41-3A917F648BD9}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AWSSDK.Core.Netstandard", "..\..\src\Core\AWSSDK.Core.NetStandard.csproj", "{4665BB6B-6EC0-4914-9C8A-402FFAEC5CE2}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AWSSDK.Extensions.CrtIntegration.Netstandard", "..\..\..\extensions\src\AWSSDK.Extensions.CrtIntegration\AWSSDK.Extensions.CrtIntegration.NetStandard.csproj", "{E1ADD60D-F8AC-46CB-89CF-16579070A698}"
@@ -51,10 +49,6 @@ Global
 		{BAA943E4-47A1-48DC-A12E-BEAC91E3B321}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BAA943E4-47A1-48DC-A12E-BEAC91E3B321}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BAA943E4-47A1-48DC-A12E-BEAC91E3B321}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A1386505-8B69-4195-BB41-3A917F648BD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A1386505-8B69-4195-BB41-3A917F648BD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A1386505-8B69-4195-BB41-3A917F648BD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A1386505-8B69-4195-BB41-3A917F648BD9}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4665BB6B-6EC0-4914-9C8A-402FFAEC5CE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4665BB6B-6EC0-4914-9C8A-402FFAEC5CE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4665BB6B-6EC0-4914-9C8A-402FFAEC5CE2}.Release|Any CPU.ActiveCfg = Release|Any CPU

@@ -23,7 +23,6 @@ using Amazon.Lambda.Model;
 using Amazon.Lambda.Model.Internal.MarshallTransformations;
 using Amazon.Runtime.Internal.Transform;
 using Amazon.Util;
-using ServiceClientGenerator;
 
 using AWSSDK_DotNet.UnitTests.TestTools;
 using Amazon;

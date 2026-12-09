@@ -10,7 +10,6 @@
     <Project Path="AWSSDK.SimpleEmailV2.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/SimpleEmailV2/UnitTests/AWSSDK.UnitTests.SimpleEmailV2.csproj" />

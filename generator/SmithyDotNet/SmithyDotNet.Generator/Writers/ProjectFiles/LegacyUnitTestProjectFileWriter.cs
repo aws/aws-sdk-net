@@ -5,9 +5,9 @@ namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 
 /// <summary>
 /// Emits <c>sdk/test/UnitTests/AWSSDK.UnitTests.{NetFramework|NetStandard}.csproj</c>, which compile every service's
-/// unit tests against that variant, as C2J's <c>UnitTestProjectFileCreator</c> does through its
-/// <c>VS2017ProjectFile.tt</c>. The output matches C2J's (trimmed, tabs as four spaces) apart from line endings, so the
-/// committed files don't change.
+/// unit tests against that variant. Ported from C2J's <c>UnitTestProjectFileCreator</c> and its <c>VS2017ProjectFile.tt</c>
+/// (trimmed, tabs as four spaces), without the C2J generator reference and the MobileAnalytics exclusion, which nothing
+/// needs anymore.
 /// </summary>
 public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest manifest)
 {
@@ -46,7 +46,6 @@ public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest mani
             [
                 $"""<ProjectReference Include="../../src/Core/AWSSDK.Core.{variant}.csproj"/>""",
                 $"""<ProjectReference Include="../Common/{ProjectFileNames.CommonTest}"/>""",
-                $"""<ProjectReference Include="../../../generator/ServiceClientGeneratorLib/{ProjectFileNames.GeneratorLib}"/>""",
                 $"""<ProjectReference Include="../../../extensions/src/AWSSDK.Extensions.CrtIntegration/AWSSDK.Extensions.CrtIntegration.{variant}.csproj"/>""",
                 $"""<ProjectReference Include="../../src/Services/*/*.{variant}.csproj"/>""",
                 $"""<ProjectReference Include="../../test/Services/*/*.{variant}.csproj"/>""",

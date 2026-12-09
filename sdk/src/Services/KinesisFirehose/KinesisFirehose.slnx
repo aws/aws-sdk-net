@@ -10,7 +10,6 @@
     <Project Path="AWSSDK.KinesisFirehose.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/KinesisFirehose/UnitTests/AWSSDK.UnitTests.KinesisFirehose.csproj" />
