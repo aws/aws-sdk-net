@@ -129,17 +129,16 @@ public static class ServiceProjectConfigurations
     };
 }
 
-/// <summary>The packages Core's nuspec depends on per target framework: polyfills for what the framework doesn't ship.</summary>
+/// <summary>The packages Core's nuspec depends on: the ones every target framework needs, plus polyfills for what a framework doesn't ship.</summary>
 public static class CoreNuspecDependencies
 {
-    private static readonly Dictionary<string, PackageRef[]> ByTargetFramework = new()
+    private static readonly PackageRef[] Common = [new("System.IO.Hashing", "11.0.0")];
+
+    private static readonly Dictionary<string, PackageRef[]> Polyfills = new()
     {
-        ["net472"] = [new("System.Buffers", "4.6.1"), new("System.Memory", "4.6.3"), new("System.Text.Json", "8.0.6"), new("System.IO.Hashing", "11.0.0")],
-        ["netstandard2.0"] = [new("Microsoft.Bcl.AsyncInterfaces", "8.0.0"), new("System.Buffers", "4.6.1"), new("System.Memory", "4.6.3"), new("System.Text.Json", "8.0.6"), new("System.IO.Hashing", "11.0.0")],
-        ["net8.0"] = [new("System.IO.Hashing", "11.0.0")],
-        ["net10.0"] = [new("System.IO.Hashing", "11.0.0")],
-        ["ne11.0"] = [new("System.IO.Hashing", "11.0.0")]
+        ["net472"] = [new("System.Buffers", "4.6.1"), new("System.Formats.Asn1", "6.0.1"), new("System.Memory", "4.6.3"), new("System.Text.Json", "8.0.6")],
+        ["netstandard2.0"] = [new("Microsoft.Bcl.AsyncInterfaces", "8.0.0"), new("System.Buffers", "4.6.1"), new("System.Formats.Asn1", "6.0.1"), new("System.Memory", "4.6.3"), new("System.Text.Json", "8.0.6")],
     };
 
-    public static IReadOnlyList<PackageRef> For(string targetFramework) => ByTargetFramework.GetValueOrDefault(targetFramework, []);
+    public static IReadOnlyList<PackageRef> For(string targetFramework) => [.. Polyfills.GetValueOrDefault(targetFramework, []), .. Common];
 }
