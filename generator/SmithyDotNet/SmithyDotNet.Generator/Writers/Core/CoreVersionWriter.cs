@@ -102,7 +102,7 @@ public sealed class CoreVersionWriter(SdkVersionManifest manifest)
             {
                 writer.WriteLine("""<file src="..\..\nuget-content\AWSLogo.png" target="images\" />""");
                 writer.WriteLine("""<file src="README.md" target="README.md" />""");
-                writer.WriteLine("""<file src="..\..\nuget-content\account-management.ps1" target="tools" />""");
+                writer.WriteLine("""<file src="..\..\code-analysis\CoreAnalysis\bin\Release\*.dll" target="analyzers\dotnet\cs" exclude="**\Microsoft.CodeAnalysis.*;**\System.Collections.Immutable.*;**\System.Reflection.Metadata.*;**\System.Composition.*" />""");
                 foreach (var platform in TargetPlatforms.Platforms)
                 {
                     foreach (var extension in new[] { "dll", "xml", "pdb" })
