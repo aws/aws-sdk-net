@@ -2757,6 +2757,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DisableAwsOrganizationsFeature(Amazon.EC2.Model.DisableAwsOrganizationsFeatureRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DisableAwsOrganizationsFeature(Amazon.EC2.Model.DisableAwsOrganizationsFeatureRequest)" />
+      <member name="T:Amazon.EC2.Model.DisableAwsOrganizationsFeatureRequest" />
+      <member name="T:Amazon.EC2.Model.DisableAwsOrganizationsFeatureResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example disables image organization path stamping for the organization in the current Region.
+        </para>
+        <code title="To disable a feature of the EC2 integration with AWS Organizations" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DisableAwsOrganizationsFeature-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.DisableAwsOrganizationsManagement(Amazon.EC2.Model.DisableAwsOrganizationsManagementRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.DisableAwsOrganizationsManagement(Amazon.EC2.Model.DisableAwsOrganizationsManagementRequest)" />
+      <member name="T:Amazon.EC2.Model.DisableAwsOrganizationsManagementRequest" />
+      <member name="T:Amazon.EC2.Model.DisableAwsOrganizationsManagementResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example turns off the Amazon EC2 integration with AWS Organizations for the organization.
+        </para>
+        <code title="To turn off the EC2 integration with AWS Organizations" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="DisableAwsOrganizationsManagement-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.DisableVgwRoutePropagation(Amazon.EC2.Model.DisableVgwRoutePropagationRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.DisableVgwRoutePropagation(Amazon.EC2.Model.DisableVgwRoutePropagationRequest)" />
       <member name="T:Amazon.EC2.Model.DisableVgwRoutePropagationRequest" />
@@ -2853,6 +2885,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.EnableAwsOrganizationsFeature(Amazon.EC2.Model.EnableAwsOrganizationsFeatureRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.EnableAwsOrganizationsFeature(Amazon.EC2.Model.EnableAwsOrganizationsFeatureRequest)" />
+      <member name="T:Amazon.EC2.Model.EnableAwsOrganizationsFeatureRequest" />
+      <member name="T:Amazon.EC2.Model.EnableAwsOrganizationsFeatureResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example enables image organization path stamping for the organization in the current Region.
+        </para>
+        <code title="To enable a feature of the EC2 integration with AWS Organizations" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="EnableAwsOrganizationsFeature-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.EnableAwsOrganizationsManagement(Amazon.EC2.Model.EnableAwsOrganizationsManagementRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.EnableAwsOrganizationsManagement(Amazon.EC2.Model.EnableAwsOrganizationsManagementRequest)" />
+      <member name="T:Amazon.EC2.Model.EnableAwsOrganizationsManagementRequest" />
+      <member name="T:Amazon.EC2.Model.EnableAwsOrganizationsManagementResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example turns on the Amazon EC2 integration with AWS Organizations and enables image organization path stamping in the current Region in the same call.
+        </para>
+        <code title="To turn on the EC2 integration with AWS Organizations and enable a feature" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="EnableAwsOrganizationsManagement-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.EC2.IAmazonEC2.EnableVgwRoutePropagation(Amazon.EC2.Model.EnableVgwRoutePropagationRequest)" />
       <member name="M:Amazon.EC2.AmazonEC2Client.EnableVgwRoutePropagation(Amazon.EC2.Model.EnableVgwRoutePropagationRequest)" />
       <member name="T:Amazon.EC2.Model.EnableVgwRoutePropagationRequest" />
@@ -2880,6 +2944,22 @@
           This example enables I/O on volume ``vol-1234567890abcdef0``.
         </para>
         <code title="To enable I/O for a volume" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="EnableVolumeIO-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.EC2.IAmazonEC2.GetAwsOrganizationsFeatureState(Amazon.EC2.Model.GetAwsOrganizationsFeatureStateRequest)" />
+      <member name="M:Amazon.EC2.AmazonEC2Client.GetAwsOrganizationsFeatureState(Amazon.EC2.Model.GetAwsOrganizationsFeatureStateRequest)" />
+      <member name="T:Amazon.EC2.Model.GetAwsOrganizationsFeatureStateRequest" />
+      <member name="T:Amazon.EC2.Model.GetAwsOrganizationsFeatureStateResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          This example checks whether image organization path stamping is enabled for the organization in the current Region.
+        </para>
+        <code title="To check the state of a feature of the EC2 integration with AWS Organizations" source=".\AWSSDKDocSamples\EC2\EC2.GeneratedSamples.cs" region="GetAwsOrganizationsFeatureState-1" />
       </example>
     </value>
   </doc>

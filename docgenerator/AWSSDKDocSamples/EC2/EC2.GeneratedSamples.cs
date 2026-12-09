@@ -3220,6 +3220,35 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             #endregion
         }
 
+        public void EC2DisableAwsOrganizationsFeature()
+        {
+            #region DisableAwsOrganizationsFeature-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DisableAwsOrganizationsFeature(new DisableAwsOrganizationsFeatureRequest
+            {
+                Feature = "image-organization-path-stamping"
+            });
+
+            bool? @return = response.Return;
+
+            #endregion
+        }
+
+        public void EC2DisableAwsOrganizationsManagement()
+        {
+            #region DisableAwsOrganizationsManagement-1
+
+            var client = new AmazonEC2Client();
+            var response = client.DisableAwsOrganizationsManagement(new DisableAwsOrganizationsManagementRequest
+            {
+            });
+
+            bool? @return = response.Return;
+
+            #endregion
+        }
+
         public void EC2DisableVgwRoutePropagation()
         {
             #region DisableVgwRoutePropagation-1
@@ -3319,6 +3348,38 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
             #endregion
         }
 
+        public void EC2EnableAwsOrganizationsFeature()
+        {
+            #region EnableAwsOrganizationsFeature-1
+
+            var client = new AmazonEC2Client();
+            var response = client.EnableAwsOrganizationsFeature(new EnableAwsOrganizationsFeatureRequest
+            {
+                Feature = "image-organization-path-stamping"
+            });
+
+            bool? @return = response.Return;
+
+            #endregion
+        }
+
+        public void EC2EnableAwsOrganizationsManagement()
+        {
+            #region EnableAwsOrganizationsManagement-1
+
+            var client = new AmazonEC2Client();
+            var response = client.EnableAwsOrganizationsManagement(new EnableAwsOrganizationsManagementRequest
+            {
+                Features = new List<string> {
+                    "image-organization-path-stamping"
+                }
+            });
+
+            bool? @return = response.Return;
+
+            #endregion
+        }
+
         public void EC2EnableVgwRoutePropagation()
         {
             #region EnableVgwRoutePropagation-1
@@ -3344,6 +3405,22 @@ namespace AWSSDKDocSamples.Amazon.EC2.Generated
                 VolumeId = "vol-1234567890abcdef0"
             });
 
+
+            #endregion
+        }
+
+        public void EC2GetAwsOrganizationsFeatureState()
+        {
+            #region GetAwsOrganizationsFeatureState-1
+
+            var client = new AmazonEC2Client();
+            var response = client.GetAwsOrganizationsFeatureState(new GetAwsOrganizationsFeatureStateRequest
+            {
+                Feature = "image-organization-path-stamping"
+            });
+
+            AwsOrganizationsFeature feature = response.Feature;
+            AwsOrganizationsFeatureStateValue state = response.State;
 
             #endregion
         }
