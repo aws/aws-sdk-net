@@ -41,16 +41,21 @@ namespace Amazon.SimpleEmailV2.Model
     /// You can optionally configure the Amazon SES to use a domain that you operate for these
     /// images and links.
     /// </para>
+    ///  
+    /// <para>
+    /// This object also holds the message threading options of the configuration set. You
+    /// must specify <c>CustomRedirectDomain</c>, <c>MessageThreading</c>, or both.
+    /// </para>
     /// </summary>
     public partial class TrackingOptions
     {
         /// <summary>
         /// Gets and sets the property CustomRedirectDomain. 
         /// <para>
-        /// The domain to use for tracking open and click events.
+        /// The domain to use for tracking open and click events. This value is optional when
+        /// you specify <c>MessageThreading</c>.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public string CustomRedirectDomain { get; set; }
 
         /// <summary>
@@ -70,5 +75,21 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the HttpsPolicy property is set.
         /// </summary>
         internal bool IsSetHttpsPolicy() => this.HttpsPolicy != null;
+
+        /// <summary>
+        /// Gets and sets the property MessageThreading. 
+        /// <para>
+        /// An object that defines the message threading options for emails that you send using
+        /// the configuration set. When you enable message threading, Amazon SES API v2 adds a
+        /// <c>Reply-To</c> header and an <c>X-SES-CONVERSATION-ID</c> header to each email. Replies
+        /// from your recipients go to the Mail Manager rule set that you specify.
+        /// </para>
+        /// </summary>
+        public MessageThreading MessageThreading { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MessageThreading property is set.
+        /// </summary>
+        internal bool IsSetMessageThreading() => this.MessageThreading != null;
     }
 }

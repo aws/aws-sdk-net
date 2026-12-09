@@ -64,5 +64,25 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the MessageSecurityOptions property is set.
         /// </summary>
         internal bool IsSetMessageSecurityOptions() => this.MessageSecurityOptions != null;
+
+        /// <summary>
+        /// Gets and sets the property TrackingOptions. 
+        /// <para>
+        /// The tracking options to update for the configuration set. Use the <c>MessageThreading</c>
+        /// member to change the message threading options. You can specify only the message threading
+        /// members that you want to change. Amazon SES API v2 does not change the members that
+        /// you omit.
+        /// </para>
+        ///  
+        /// <para>
+        /// To change the custom tracking domain, use <c>PutConfigurationSetTrackingOptions</c>.
+        /// </para>
+        /// </summary>
+        public TrackingOptions TrackingOptions { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrackingOptions property is set.
+        /// </summary>
+        internal bool IsSetTrackingOptions() => this.TrackingOptions != null;
     }
 }

@@ -83,6 +83,16 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetTrackingOptions())
+            {
+                context.Writer.WritePropertyName("TrackingOptions");
+                context.Writer.WriteStartObject();
+
+                var marshaller = TrackingOptionsMarshaller.Instance;
+                marshaller.Marshall(publicRequest.TrackingOptions, context);
+
+                context.Writer.WriteEndObject();
+            }
 
             writer.WriteEndObject();
             writer.Flush();
