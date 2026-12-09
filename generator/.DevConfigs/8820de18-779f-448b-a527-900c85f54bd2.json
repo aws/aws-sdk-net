@@ -1,0 +1,9 @@
+{
+  "core": {
+    "updateMinimum": true,
+    "type": "patch",
+    "changeLogMessages": [
+      "Fixed the AWSSDK.Core NuGet package missing its System.IO.Hashing dependency for .NET 11 (https://github.com/aws/aws-sdk-net/issues/4621)."
+    ]
+  }
+}
