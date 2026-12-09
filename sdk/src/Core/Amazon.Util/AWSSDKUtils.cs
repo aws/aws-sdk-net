@@ -1994,9 +1994,49 @@ namespace Amazon.Util
 
             // Fast path: scan for the first run of consecutive whitespace or a non-space whitespace character.
             // If none is found the string is already compact.
-            bool prevWasWhiteSpace = false;
             int firstRunIndex = -1;
             int firstNonWhiteSpace = -1;
+#if NET8_0_OR_GREATER
+            // Vectorized form of the loop below; it finds the same index. The first character the loop stops on
+            // is either a whitespace character other than ' ', or the second of two consecutive spaces (any other
+            // pair of consecutive whitespace contains a non-space whitespace character, which is found first).
+            // ' ' is the only whitespace character in the range ' '..'~', so only characters outside that range
+            // need the char.IsWhiteSpace check. A SearchValues<char> of the whitespace characters is not used
+            // because creating it and its first search add several milliseconds to the first call.
+            var dataSpan = data.AsSpan();
+            int stop = dataSpan.IndexOfAnyExceptInRange(SPACE, '~');
+            if (stop >= 0 && !char.IsWhiteSpace(dataSpan[stop]))
+            {
+                // A control or non-ASCII character that is not whitespace. Finish the search one character at a
+                // time, as the loop below does.
+                int i = stop + 1;
+                stop = -1;
+                for (; i < dataLength; i++)
+                {
+                    char c = dataSpan[i];
+                    if (c != SPACE && char.IsWhiteSpace(c))
+                    {
+                        stop = i;
+                        break;
+                    }
+                }
+            }
+
+            int doubleSpace = (stop < 0 ? dataSpan : dataSpan.Slice(0, stop)).IndexOf("  ".AsSpan());
+            if (doubleSpace >= 0)
+            {
+                stop = doubleSpace + 1;
+            }
+
+            if (stop >= 0)
+            {
+                firstRunIndex = stop - 1;
+                // Before the stop index the only whitespace is single spaces, so the first non-whitespace
+                // character is at index 0 or 1, if there is one before the stop index.
+                firstNonWhiteSpace = dataSpan.Slice(0, stop).IndexOfAnyExcept(SPACE);
+            }
+#else
+            bool prevWasWhiteSpace = false;
             for (int i = 0; i < dataLength; i++)
             {
                 char c = data[i];
@@ -2016,6 +2056,7 @@ namespace Amazon.Util
                 }
                 prevWasWhiteSpace = isWS;
             }
+#endif
 
             if (firstRunIndex < 0)
             {
