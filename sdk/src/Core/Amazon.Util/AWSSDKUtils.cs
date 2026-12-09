@@ -2000,8 +2000,28 @@ namespace Amazon.Util
             // Vectorized form of the loop below; it finds the same index. The first character the loop stops on
             // is either a whitespace character other than ' ', or the second of two consecutive spaces (any other
             // pair of consecutive whitespace contains a non-space whitespace character, which is found first).
+            // ' ' is the only whitespace character in the range ' '..'~', so only characters outside that range
+            // need the char.IsWhiteSpace check. A SearchValues<char> of the whitespace characters is not used
+            // because creating it and its first search add several milliseconds to the first call.
             var dataSpan = data.AsSpan();
-            int stop = dataSpan.IndexOfAny(CompressSpacesSearchValues.NonSpaceWhiteSpace);
+            int stop = dataSpan.IndexOfAnyExceptInRange(SPACE, '~');
+            if (stop >= 0 && !char.IsWhiteSpace(dataSpan[stop]))
+            {
+                // A control or non-ASCII character that is not whitespace. Finish the search one character at a
+                // time, as the loop below does.
+                int i = stop + 1;
+                stop = -1;
+                for (; i < dataLength; i++)
+                {
+                    char c = dataSpan[i];
+                    if (c != SPACE && char.IsWhiteSpace(c))
+                    {
+                        stop = i;
+                        break;
+                    }
+                }
+            }
+
             int doubleSpace = (stop < 0 ? dataSpan : dataSpan.Slice(0, stop)).IndexOf("  ".AsSpan());
             if (doubleSpace >= 0)
             {
@@ -2062,25 +2082,6 @@ namespace Amazon.Util
 
             return CompressSpacesSlow(span, trimCorrection);
         }
-
-#if NET8_0_OR_GREATER
-        private static class CompressSpacesSearchValues
-        {
-            /// <summary>Every character for which <see cref="char.IsWhiteSpace(char)"/> is true, except ' '.</summary>
-            internal static readonly SearchValues<char> NonSpaceWhiteSpace = Create();
-
-            private static SearchValues<char> Create()
-            {
-                var chars = new List<char>();
-                for (int c = 0; c <= char.MaxValue; c++)
-                {
-                    if (c != ' ' && char.IsWhiteSpace((char)c))
-                        chars.Add((char)c);
-                }
-                return SearchValues.Create(chars.ToArray());
-            }
-        }
-#endif
 
         private static string CompressSpacesSlow(ReadOnlySpan<char> span, int firstRunIndex)
         {
