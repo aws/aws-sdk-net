@@ -35,6 +35,20 @@ namespace Amazon.IoTSiteWise.Model
     public partial class DescribePipelineResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property ArtifactsPersistenceConfiguration. 
+        /// <para>
+        /// The configured retention period for artifacts from failed executions. This field is
+        /// omitted if the configuration was not set on the pipeline.
+        /// </para>
+        /// </summary>
+        public ArtifactsPersistenceConfiguration ArtifactsPersistenceConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ArtifactsPersistenceConfiguration property is set.
+        /// </summary>
+        internal bool IsSetArtifactsPersistenceConfiguration() => this.ArtifactsPersistenceConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Computations. 
         /// <para>
         /// The list of compute nodes that form the pipeline DAG.

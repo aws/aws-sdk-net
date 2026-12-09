@@ -80,6 +80,16 @@ namespace Amazon.IoTSiteWise.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetArtifactsPersistenceConfiguration())
+            {
+                context.Writer.WritePropertyName("artifactsPersistenceConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ArtifactsPersistenceConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ArtifactsPersistenceConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetComputations())
             {
                 context.Writer.WritePropertyName("computations");

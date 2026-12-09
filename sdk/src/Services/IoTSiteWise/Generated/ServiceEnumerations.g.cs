@@ -129,6 +129,52 @@ namespace Amazon.IoTSiteWise
     }
 
     /// <summary>
+    /// Constants used for properties of type ArtifactsPersistenceStatus.
+    /// </summary>
+    public class ArtifactsPersistenceStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABLE for ArtifactsPersistenceStatus
+        /// </summary>
+        public static readonly ArtifactsPersistenceStatus AVAILABLE = new ArtifactsPersistenceStatus("AVAILABLE");
+
+        /// <summary>
+        /// Constant DELETED for ArtifactsPersistenceStatus
+        /// </summary>
+        public static readonly ArtifactsPersistenceStatus DELETED = new ArtifactsPersistenceStatus("DELETED");
+
+        /// <summary>
+        /// Constant DELETING for ArtifactsPersistenceStatus
+        /// </summary>
+        public static readonly ArtifactsPersistenceStatus DELETING = new ArtifactsPersistenceStatus("DELETING");
+
+        /// <summary>
+        /// Constructs a custom ArtifactsPersistenceStatus for a value not among the defined constants.
+        /// </summary>
+        public ArtifactsPersistenceStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ArtifactsPersistenceStatus FindValue(string value)
+        {
+            return FindValue<ArtifactsPersistenceStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ArtifactsPersistenceStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AssetErrorCode.
     /// </summary>
     public class AssetErrorCode : ConstantClass

@@ -42,6 +42,20 @@ namespace Amazon.IoTSiteWise.Model
     public partial class CreatePipelineRequest : AmazonIoTSiteWiseRequest
     {
         /// <summary>
+        /// Gets and sets the property ArtifactsPersistenceConfiguration. 
+        /// <para>
+        /// Configures how long artifacts from failed executions of this pipeline are retained.
+        /// If omitted, failed execution artifacts are not retained.
+        /// </para>
+        /// </summary>
+        public ArtifactsPersistenceConfiguration ArtifactsPersistenceConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ArtifactsPersistenceConfiguration property is set.
+        /// </summary>
+        internal bool IsSetArtifactsPersistenceConfiguration() => this.ArtifactsPersistenceConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property ClientToken. 
         /// <para>
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of

@@ -90,6 +90,16 @@ namespace Amazon.IoTSiteWise.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("clientToken");
                 context.Writer.WriteStringValue(Guid.NewGuid().ToString());
             }
+            if (publicRequest.IsSetExecutionArtifactsPersistenceConfigurationOverrides())
+            {
+                context.Writer.WritePropertyName("executionArtifactsPersistenceConfigurationOverrides");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ArtifactsPersistenceConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ExecutionArtifactsPersistenceConfigurationOverrides, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetExecutionEnvironmentVariableOverrides())
             {
                 context.Writer.WritePropertyName("executionEnvironmentVariableOverrides");

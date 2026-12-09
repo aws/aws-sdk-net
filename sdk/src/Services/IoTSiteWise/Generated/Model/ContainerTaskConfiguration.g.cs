@@ -174,7 +174,7 @@ namespace Amazon.IoTSiteWise.Model
         /// The timeout in seconds for task execution. Default: 3600 (1 hour).
         /// </para>
         /// </summary>
-        [AWSProperty(Min = 60, Max = 86400)]
+        [AWSProperty(Min = 60)]
         public long? TimeoutSeconds { get; set; }
 
         /// <summary>

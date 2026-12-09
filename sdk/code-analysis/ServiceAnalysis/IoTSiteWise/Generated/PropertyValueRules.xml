@@ -1135,6 +1135,24 @@
     <pattern>^[a-zA-Z0-9_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsRequest.PipelineExecutionId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsRequest.PipelineName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsRequest.WorkspaceName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IoTSiteWise.Model.DeletePortalRequest.ClientToken</property>
     <min>36</min>
     <max>64</max>
@@ -3567,6 +3585,36 @@
     <pattern>^[a-zA-Z0-9_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest.ClientToken</property>
+    <min>36</min>
+    <max>64</max>
+    <pattern>^\S{36,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest.PipelineExecutionId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest.PipelineName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest.WorkspaceName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.RedrivePipelineExecutionResponse.PipelineExecutionId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IoTSiteWise.Model.StartPipelineExecutionRequest.ClientToken</property>
     <min>36</min>
     <max>64</max>
@@ -4178,6 +4226,11 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.ArtifactsPersistenceConfiguration.FailedExecutionRetentionInHours</property>
+    <min>0</min>
+    <max>168</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IoTSiteWise.Model.AssetBindingValueFilter.AssetId</property>
@@ -5055,6 +5108,10 @@
     <pattern>^[a-zA-Z0-9_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IoTSiteWise.Model.ComputeNodeExecutionDetails.AttemptNumber</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IoTSiteWise.Model.ComputeNodeExecutionDetails.ComputeNodeName</property>
     <min>1</min>
     <max>64</max>
@@ -5093,7 +5150,6 @@
   <property-value-rule>
     <property>Amazon.IoTSiteWise.Model.ContainerTaskConfiguration.TimeoutSeconds</property>
     <min>60</min>
-    <max>86400</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.IoTSiteWise.Model.CustomerManagedS3Storage.RoleArn</property>

@@ -52,6 +52,13 @@ namespace Amazon.IoTSiteWise.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("artifactsPersistenceConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = ArtifactsPersistenceConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.ArtifactsPersistenceConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("computations", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<ComputeNode, ComputeNodeUnmarshaller>(ComputeNodeUnmarshaller.Instance);

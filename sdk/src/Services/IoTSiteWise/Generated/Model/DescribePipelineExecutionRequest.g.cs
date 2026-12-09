@@ -33,8 +33,8 @@ namespace Amazon.IoTSiteWise.Model
     /// Container for the parameters to the DescribePipelineExecution operation. Retrieves
     /// detailed information about a specific pipeline execution, including the overall execution
     /// status and the status of each individual compute node. Use this operation to monitor
-    /// execution progress and inspect per-node results, environment variables, and error
-    /// details.
+    /// execution progress and inspect per-node results, environment variables, error details,
+    /// and the lifecycle of retained execution artifacts.
     /// </summary>
     public partial class DescribePipelineExecutionRequest : AmazonIoTSiteWiseRequest
     {
