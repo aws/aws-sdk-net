@@ -116,6 +116,13 @@ namespace Amazon.MediaTailor.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("Scte35Markers", targetDepth, ref reader))
+                {
+                    var unmarshaller = Scte35MarkersUnmarshaller.Instance;
+                    unmarshalledObject.Scte35Markers = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("SourceLocationName", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

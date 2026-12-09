@@ -81,6 +81,15 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MediaTailor.Model.ProgramStartEndMarkers.SegmentationUpid</property>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MediaTailor.Model.ProgramStartEndMarkers.SegmentationUpidType</property>
+    <min>0</min>
+    <max>17</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MediaTailor.Model.YieldOptimizationConfiguration.MinimumUnfilledDuration</property>
     <min>6</min>
     <max>3600</max>
