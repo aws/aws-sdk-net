@@ -39,7 +39,7 @@ namespace Amazon.DSQL.Model
         /// Gets and sets the property Clusters. 
         /// <para>
         /// The set of peered clusters that form the multi-Region cluster configuration. Each
-        /// peered cluster represents a database instance in a different Region.
+        /// peered cluster represents a database instance in a different Amazon Web Services Region.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -58,8 +58,8 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property WitnessRegion. 
         /// <para>
-        /// The Region that serves as the witness region for a multi-Region cluster. The witness
-        /// Region helps maintain cluster consistency and quorum.
+        /// The Amazon Web Services Region that serves as the witness region for a multi-Region
+        /// cluster. The witness Region helps maintain cluster consistency and quorum.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 50)]

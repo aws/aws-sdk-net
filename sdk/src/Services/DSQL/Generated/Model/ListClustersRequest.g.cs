@@ -36,6 +36,21 @@ namespace Amazon.DSQL.Model
     public partial class ListClustersRequest : AmazonDSQLRequest
     {
         /// <summary>
+        /// Gets and sets the property IncludeDeleted. 
+        /// <para>
+        /// Specifies whether to include deleted clusters that you can still recover. If <c>true</c>,
+        /// the list includes deleted clusters whose recovery window hasn't closed. If you omit
+        /// this parameter or specify <c>false</c>, deleted clusters aren't listed.
+        /// </para>
+        /// </summary>
+        public bool? IncludeDeleted { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IncludeDeleted property is set.
+        /// </summary>
+        internal bool IsSetIncludeDeleted() => this.IncludeDeleted.HasValue;
+
+        /// <summary>
         /// Gets and sets the property MaxResults. 
         /// <para>
         /// An optional parameter that specifies the maximum number of results to return. You

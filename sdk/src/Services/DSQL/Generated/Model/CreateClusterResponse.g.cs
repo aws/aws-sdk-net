@@ -51,7 +51,7 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property CreationTime. 
         /// <para>
-        /// The time of when created the cluster.
+        /// The time when Aurora DSQL created the cluster.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -149,6 +149,33 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the MultiRegionProperties property is set.
         /// </summary>
         internal bool IsSetMultiRegionProperties() => this.MultiRegionProperties != null;
+
+        /// <summary>
+        /// Gets and sets the property RecoveryDetails. 
+        /// <para>
+        /// The point-in-time recovery settings of the created cluster.
+        /// </para>
+        /// </summary>
+        public RecoveryDetails RecoveryDetails { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecoveryDetails property is set.
+        /// </summary>
+        internal bool IsSetRecoveryDetails() => this.RecoveryDetails != null;
+
+        /// <summary>
+        /// Gets and sets the property Source. 
+        /// <para>
+        /// The source cluster that you created the cluster from. Absent if you created an empty
+        /// cluster.
+        /// </para>
+        /// </summary>
+        public ClusterSourceDetails Source { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Source property is set.
+        /// </summary>
+        internal bool IsSetSource() => this.Source != null;
 
         /// <summary>
         /// Gets and sets the property Status. 

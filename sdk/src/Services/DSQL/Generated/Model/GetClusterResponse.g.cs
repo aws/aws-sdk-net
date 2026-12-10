@@ -49,6 +49,21 @@ namespace Amazon.DSQL.Model
         internal bool IsSetArn() => this.Arn != null;
 
         /// <summary>
+        /// Gets and sets the property CreationProgressPercent. 
+        /// <para>
+        /// The percentage of the cluster's data restored so far when you create the cluster from
+        /// a source. Present only while a cluster that you create from a source is <c>CREATING</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 100)]
+        public int? CreationProgressPercent { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CreationProgressPercent property is set.
+        /// </summary>
+        internal bool IsSetCreationProgressPercent() => this.CreationProgressPercent.HasValue;
+
+        /// <summary>
         /// Gets and sets the property CreationTime. 
         /// <para>
         /// The time of when the cluster was created.
@@ -75,6 +90,19 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the DeletionProtectionEnabled property is set.
         /// </summary>
         internal bool IsSetDeletionProtectionEnabled() => this.DeletionProtectionEnabled.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property DeletionTime. 
+        /// <para>
+        /// The time when you deleted the cluster. Present only when the status is <c>DELETED</c>.
+        /// </para>
+        /// </summary>
+        public DateTime? DeletionTime { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DeletionTime property is set.
+        /// </summary>
+        internal bool IsSetDeletionTime() => this.DeletionTime.HasValue;
 
         /// <summary>
         /// Gets and sets the property EncryptionDetails. 
@@ -152,6 +180,33 @@ namespace Amazon.DSQL.Model
         internal bool IsSetMultiRegionProperties() => this.MultiRegionProperties != null;
 
         /// <summary>
+        /// Gets and sets the property RecoveryDetails. 
+        /// <para>
+        /// The point-in-time recovery settings and recovery window of the cluster.
+        /// </para>
+        /// </summary>
+        public RecoveryDetails RecoveryDetails { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecoveryDetails property is set.
+        /// </summary>
+        internal bool IsSetRecoveryDetails() => this.RecoveryDetails != null;
+
+        /// <summary>
+        /// Gets and sets the property Source. 
+        /// <para>
+        /// The source cluster that you created the cluster from. Absent if you created an empty
+        /// cluster.
+        /// </para>
+        /// </summary>
+        public ClusterSourceDetails Source { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Source property is set.
+        /// </summary>
+        internal bool IsSetSource() => this.Source != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// The status of the retrieved cluster.
@@ -164,6 +219,20 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status != null;
+
+        /// <summary>
+        /// Gets and sets the property StatusReason. 
+        /// <para>
+        /// The reason that the cluster is in its current status. Present only when the status
+        /// is <c>FAILED</c>.
+        /// </para>
+        /// </summary>
+        public ClusterStatusReason StatusReason { get; set; }
+
+        /// <summary>
+        /// Checks to see if the StatusReason property is set.
+        /// </summary>
+        internal bool IsSetStatusReason() => this.StatusReason != null;
 
         /// <summary>
         /// Gets and sets the property Tags.

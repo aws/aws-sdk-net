@@ -65,7 +65,7 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property CreationTime. 
         /// <para>
-        /// The time when created the stream.
+        /// The time when Aurora DSQL created the stream.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

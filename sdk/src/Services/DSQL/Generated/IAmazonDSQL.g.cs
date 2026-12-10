@@ -37,10 +37,18 @@ namespace Amazon.DSQL
     ///  
     /// <para>
     /// Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads
-    /// of any size. is available in both single-Region and multi-Region configurations, so
-    /// your clusters and databases are always available even if an Availability Zone or an
-    /// Amazon Web Services Region are unavailable. lets you focus on using your data to acquire
-    /// new insights for your business and customers.
+    /// of any size. Aurora DSQL is available in both single-Region and multi-Region configurations,
+    /// so your clusters and databases are always available even if an Availability Zone or
+    /// an Amazon Web Services Region are unavailable. Aurora DSQL lets you focus on using
+    /// your data to acquire new insights for your business and customers.
+    /// </para>
+    ///  
+    /// <para>
+    /// To investigate cluster cost and performance, such as database load, top SQL statements,
+    /// and wait events, use Amazon CloudWatch Database Insights. For more information, see
+    /// <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html">Monitoring
+    /// Aurora DSQL clusters with Aurora DSQL Database Insights</a> in the <i>Aurora DSQL
+    /// User Guide</i>.
     /// </para>
     /// </summary>
     public partial interface IAmazonDSQL : IAmazonService, IDisposable
@@ -107,7 +115,36 @@ namespace Amazon.DSQL
         /// <para>
         /// Each peer cluster: exact ARN of each specified peer cluster
         /// </para>
-        ///  </li> </ul> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> 
+        ///  </li> </ul> </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> 
+        /// <para>
+        /// With this permission, you can set the cluster's recovery period. You need this permission
+        /// in the following cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You create an empty cluster and specify <c>recoveryPeriodInDays</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You create a cluster from a source and the new cluster's recovery period isn't 0 (the
+        /// default). The new cluster's recovery period is the value that you specify. If you
+        /// don't specify <c>recoveryPeriodInDays</c>, the new cluster copies the source cluster's
+        /// recovery period.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c> 
+        /// </para>
+        ///  </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> 
+        /// <para>
+        /// With this permission, you can create a cluster from a source cluster's data. You need
+        /// this permission when you specify <c>source</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Resources: exact ARN of the source cluster
+        /// </para>
+        ///  </dd> <dt>dsql:PutWitnessRegion</dt> <dd> 
         /// <para>
         /// When specifying <c>multiRegionProperties.witnessRegion</c>, permission to set a witness
         /// Region. This permission is checked both in the cluster Region and in the witness Region.
@@ -137,6 +174,9 @@ namespace Amazon.DSQL
         /// </exception>
         /// <exception cref="Amazon.DSQL.Model.InternalServerException">
         /// The request processing has failed because of an unknown error, exception or failure.
+        /// </exception>
+        /// <exception cref="Amazon.DSQL.Model.ResourceNotFoundException">
+        /// The resource could not be found.
         /// </exception>
         /// <exception cref="Amazon.DSQL.Model.ServiceQuotaExceededException">
         /// The service limit was exceeded.
@@ -207,7 +247,36 @@ namespace Amazon.DSQL
         /// <para>
         /// Each peer cluster: exact ARN of each specified peer cluster
         /// </para>
-        ///  </li> </ul> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> 
+        ///  </li> </ul> </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> 
+        /// <para>
+        /// With this permission, you can set the cluster's recovery period. You need this permission
+        /// in the following cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You create an empty cluster and specify <c>recoveryPeriodInDays</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// You create a cluster from a source and the new cluster's recovery period isn't 0 (the
+        /// default). The new cluster's recovery period is the value that you specify. If you
+        /// don't specify <c>recoveryPeriodInDays</c>, the new cluster copies the source cluster's
+        /// recovery period.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c> 
+        /// </para>
+        ///  </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> 
+        /// <para>
+        /// With this permission, you can create a cluster from a source cluster's data. You need
+        /// this permission when you specify <c>source</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Resources: exact ARN of the source cluster
+        /// </para>
+        ///  </dd> <dt>dsql:PutWitnessRegion</dt> <dd> 
         /// <para>
         /// When specifying <c>multiRegionProperties.witnessRegion</c>, permission to set a witness
         /// Region. This permission is checked both in the cluster Region and in the witness Region.
@@ -241,6 +310,9 @@ namespace Amazon.DSQL
         /// <exception cref="Amazon.DSQL.Model.InternalServerException">
         /// The request processing has failed because of an unknown error, exception or failure.
         /// </exception>
+        /// <exception cref="Amazon.DSQL.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
         /// <exception cref="Amazon.DSQL.Model.ServiceQuotaExceededException">
         /// The service limit was exceeded.
         /// </exception>
@@ -255,8 +327,8 @@ namespace Amazon.DSQL
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a new change data capture (CDC) stream for a cluster. The stream captures
-        /// database changes and delivers them to the specified target destination.
+        /// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream
+        /// captures database changes and delivers them to the specified target destination.
         /// 
         ///  
         /// <para>
@@ -272,7 +344,8 @@ namespace Amazon.DSQL
         /// </para>
         ///  </dd> <dt>iam:PassRole</dt> <dd> 
         /// <para>
-        /// Permission to pass the IAM role specified in the target definition to the service.
+        /// Permission to pass the IAM role specified in the target definition to the Aurora DSQL
+        /// service.
         /// </para>
         ///  
         /// <para>
@@ -318,8 +391,8 @@ namespace Amazon.DSQL
 #endif
 
         /// <summary>
-        /// Creates a new change data capture (CDC) stream for a cluster. The stream captures
-        /// database changes and delivers them to the specified target destination.
+        /// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream
+        /// captures database changes and delivers them to the specified target destination.
         /// 
         ///  
         /// <para>
@@ -335,7 +408,8 @@ namespace Amazon.DSQL
         /// </para>
         ///  </dd> <dt>iam:PassRole</dt> <dd> 
         /// <para>
-        /// Permission to pass the IAM role specified in the target definition to the service.
+        /// Permission to pass the IAM role specified in the target definition to the Aurora DSQL
+        /// service.
         /// </para>
         ///  
         /// <para>
@@ -1086,11 +1160,17 @@ namespace Amazon.DSQL
 #if NETFRAMEWORK
         /// <summary>
         /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
-        /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add
-        /// or modify witness Region support and manage peer relationships with clusters in other
-        /// Regions.
+        /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set
+        /// the witness Region and peer clusters of a multi-Region cluster.
         /// 
         ///  <note> 
+        /// <para>
+        ///  <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster
+        /// is in the <c>PENDING_SETUP</c> state. After peering completes, <i>UpdateCluster</i>
+        /// rejects any request that includes <i>multiRegionProperties</i>. To use a different
+        /// witness Region or peer clusters, create a new multi-Region cluster.
+        /// </para>
+        ///  
         /// <para>
         /// Note that updating multi-Region clusters requires additional IAM permissions beyond
         /// those needed for standard cluster updates, as detailed in the Permissions section.
@@ -1102,6 +1182,16 @@ namespace Amazon.DSQL
         ///  <dl> <dt>dsql:UpdateCluster</dt> <dd> 
         /// <para>
         /// Permission to update a DSQL cluster.
+        /// </para>
+        ///  
+        /// <para>
+        /// Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+        /// </c> 
+        /// </para>
+        ///  </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> 
+        /// <para>
+        /// With this permission, you can set the cluster's recovery period. You need this permission
+        /// when you specify <c>recoveryPeriodInDays</c>.
         /// </para>
         ///  
         /// <para>
@@ -1213,11 +1303,17 @@ namespace Amazon.DSQL
 
         /// <summary>
         /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
-        /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add
-        /// or modify witness Region support and manage peer relationships with clusters in other
-        /// Regions.
+        /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set
+        /// the witness Region and peer clusters of a multi-Region cluster.
         /// 
         ///  <note> 
+        /// <para>
+        ///  <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster
+        /// is in the <c>PENDING_SETUP</c> state. After peering completes, <i>UpdateCluster</i>
+        /// rejects any request that includes <i>multiRegionProperties</i>. To use a different
+        /// witness Region or peer clusters, create a new multi-Region cluster.
+        /// </para>
+        ///  
         /// <para>
         /// Note that updating multi-Region clusters requires additional IAM permissions beyond
         /// those needed for standard cluster updates, as detailed in the Permissions section.
@@ -1229,6 +1325,16 @@ namespace Amazon.DSQL
         ///  <dl> <dt>dsql:UpdateCluster</dt> <dd> 
         /// <para>
         /// Permission to update a DSQL cluster.
+        /// </para>
+        ///  
+        /// <para>
+        /// Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+        /// </c> 
+        /// </para>
+        ///  </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> 
+        /// <para>
+        /// With this permission, you can set the cluster's recovery period. You need this permission
+        /// when you specify <c>recoveryPeriodInDays</c>.
         /// </para>
         ///  
         /// <para>
