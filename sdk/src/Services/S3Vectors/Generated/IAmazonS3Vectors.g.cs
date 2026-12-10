@@ -826,6 +826,91 @@ namespace Amazon.S3Vectors
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Gets the server access logging configuration for a vector bucket. To specify the bucket,
+        /// use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+        /// access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User
+        /// Guide</i>.
+        /// 
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3vectors:GetVectorBucketLogging</c> permission to use this operation.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetVectorBucketLogging service method.</param>
+        /// <returns>The response from the GetVectorBucketLogging service method, as returned by S3Vectors.</returns>
+        /// <exception cref="Amazon.S3Vectors.Model.AccessDeniedException">
+        /// Access denied.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.InternalServerException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.NotFoundException">
+        /// The request was rejected because the specified resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.RequestTimeoutException">
+        /// The request timed out. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ServiceUnavailableException">
+        /// The service is unavailable. Wait briefly and retry your request. If it continues to
+        /// fail, increase your waiting time between retries.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.TooManyRequestsException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ValidationException">
+        /// The requested action isn't valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/GetVectorBucketLogging">REST API Reference for GetVectorBucketLogging Operation</seealso>
+        GetVectorBucketLoggingResponse GetVectorBucketLogging(GetVectorBucketLoggingRequest request);
+#endif
+
+        /// <summary>
+        /// Gets the server access logging configuration for a vector bucket. To specify the bucket,
+        /// use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+        /// access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User
+        /// Guide</i>.
+        /// 
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3vectors:GetVectorBucketLogging</c> permission to use this operation.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetVectorBucketLogging service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetVectorBucketLogging service method, as returned by S3Vectors.</returns>
+        /// <exception cref="Amazon.S3Vectors.Model.AccessDeniedException">
+        /// Access denied.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.InternalServerException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.NotFoundException">
+        /// The request was rejected because the specified resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.RequestTimeoutException">
+        /// The request timed out. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ServiceUnavailableException">
+        /// The service is unavailable. Wait briefly and retry your request. If it continues to
+        /// fail, increase your waiting time between retries.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.TooManyRequestsException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ValidationException">
+        /// The requested action isn't valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/GetVectorBucketLogging">REST API Reference for GetVectorBucketLogging Operation</seealso>
+        Task<GetVectorBucketLoggingResponse> GetVectorBucketLoggingAsync(GetVectorBucketLoggingRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Gets details about a vector bucket policy. To specify the bucket, you must use either
         /// the vector bucket name or the vector bucket Amazon Resource Name (ARN). 
         /// 
@@ -1506,6 +1591,165 @@ namespace Amazon.S3Vectors
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketDefaultIndexMode">REST API Reference for PutVectorBucketDefaultIndexMode Operation</seealso>
         Task<PutVectorBucketDefaultIndexModeResponse> PutVectorBucketDefaultIndexModeAsync(PutVectorBucketDefaultIndexModeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets, updates, or removes the server access logging configuration for a vector bucket.
+        /// When logging is enabled, Amazon S3 delivers a record of the requests made to the vector
+        /// bucket and its vector indexes to the target general purpose bucket that you specify.
+        /// To disable logging, call this operation with an empty <c>vectorBucketLoggingStatus</c>.
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+        /// access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User
+        /// Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// To specify the vector bucket, use either the vector bucket name or the vector bucket
+        /// Amazon Resource Name (ARN).
+        /// </para>
+        ///  
+        /// <para>
+        /// When you enable or update logging, <c>PutVectorBucketLogging</c> checks that the target
+        /// bucket is in the same Amazon Web Services Region and owned by the same Amazon Web
+        /// Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption,
+        /// and doesn't have S3 Object Lock enabled. If a check fails, the request returns a <c>ValidationException</c>
+        /// that identifies the failed requirement.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3vectors:PutVectorBucketLogging</c> permission to use this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// To enable or update logging, you also need the <c>s3:ListBucket</c>, <c>s3:GetBucketLocation</c>,
+        /// <c>s3:GetEncryptionConfiguration</c>, and <c>s3:GetBucketObjectLockConfiguration</c>
+        /// permissions on the target bucket. S3 Vectors uses your permissions to check the target
+        /// bucket requirements.
+        /// </para>
+        ///  
+        /// <para>
+        /// To deliver logs, the target bucket must have a bucket policy that grants <c>s3:PutObject</c>
+        /// to the logging service principal (<c>logging.s3.amazonaws.com</c>). If you enable
+        /// logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3
+        /// Vectors API, you must add this bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+        /// access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User
+        /// Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutVectorBucketLogging service method.</param>
+        /// <returns>The response from the PutVectorBucketLogging service method, as returned by S3Vectors.</returns>
+        /// <exception cref="Amazon.S3Vectors.Model.AccessDeniedException">
+        /// Access denied.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ConflictException">
+        /// The request failed because a vector bucket name or a vector index name already exists.
+        /// Vector bucket names must be unique within your Amazon Web Services account for each
+        /// Amazon Web Services Region. Vector index names must be unique within your vector bucket.
+        /// Choose a different vector bucket name or vector index name, and try again.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.InternalServerException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.NotFoundException">
+        /// The request was rejected because the specified resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.RequestTimeoutException">
+        /// The request timed out. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ServiceUnavailableException">
+        /// The service is unavailable. Wait briefly and retry your request. If it continues to
+        /// fail, increase your waiting time between retries.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.TooManyRequestsException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ValidationException">
+        /// The requested action isn't valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketLogging">REST API Reference for PutVectorBucketLogging Operation</seealso>
+        PutVectorBucketLoggingResponse PutVectorBucketLogging(PutVectorBucketLoggingRequest request);
+#endif
+
+        /// <summary>
+        /// Sets, updates, or removes the server access logging configuration for a vector bucket.
+        /// When logging is enabled, Amazon S3 delivers a record of the requests made to the vector
+        /// bucket and its vector indexes to the target general purpose bucket that you specify.
+        /// To disable logging, call this operation with an empty <c>vectorBucketLoggingStatus</c>.
+        /// For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+        /// access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User
+        /// Guide</i>.
+        /// 
+        ///  
+        /// <para>
+        /// To specify the vector bucket, use either the vector bucket name or the vector bucket
+        /// Amazon Resource Name (ARN).
+        /// </para>
+        ///  
+        /// <para>
+        /// When you enable or update logging, <c>PutVectorBucketLogging</c> checks that the target
+        /// bucket is in the same Amazon Web Services Region and owned by the same Amazon Web
+        /// Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption,
+        /// and doesn't have S3 Object Lock enabled. If a check fails, the request returns a <c>ValidationException</c>
+        /// that identifies the failed requirement.
+        /// </para>
+        ///  <dl> <dt>Permissions</dt> <dd> 
+        /// <para>
+        /// You must have the <c>s3vectors:PutVectorBucketLogging</c> permission to use this operation.
+        /// </para>
+        ///  
+        /// <para>
+        /// To enable or update logging, you also need the <c>s3:ListBucket</c>, <c>s3:GetBucketLocation</c>,
+        /// <c>s3:GetEncryptionConfiguration</c>, and <c>s3:GetBucketObjectLockConfiguration</c>
+        /// permissions on the target bucket. S3 Vectors uses your permissions to check the target
+        /// bucket requirements.
+        /// </para>
+        ///  
+        /// <para>
+        /// To deliver logs, the target bucket must have a bucket policy that grants <c>s3:PutObject</c>
+        /// to the logging service principal (<c>logging.s3.amazonaws.com</c>). If you enable
+        /// logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3
+        /// Vectors API, you must add this bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server
+        /// access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User
+        /// Guide</i>.
+        /// </para>
+        ///  </dd> </dl>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutVectorBucketLogging service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutVectorBucketLogging service method, as returned by S3Vectors.</returns>
+        /// <exception cref="Amazon.S3Vectors.Model.AccessDeniedException">
+        /// Access denied.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ConflictException">
+        /// The request failed because a vector bucket name or a vector index name already exists.
+        /// Vector bucket names must be unique within your Amazon Web Services account for each
+        /// Amazon Web Services Region. Vector index names must be unique within your vector bucket.
+        /// Choose a different vector bucket name or vector index name, and try again.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.InternalServerException">
+        /// The request failed due to an internal server error.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.NotFoundException">
+        /// The request was rejected because the specified resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.RequestTimeoutException">
+        /// The request timed out. Retry your request.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ServiceUnavailableException">
+        /// The service is unavailable. Wait briefly and retry your request. If it continues to
+        /// fail, increase your waiting time between retries.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.TooManyRequestsException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.S3Vectors.Model.ValidationException">
+        /// The requested action isn't valid.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketLogging">REST API Reference for PutVectorBucketLogging Operation</seealso>
+        Task<PutVectorBucketLoggingResponse> PutVectorBucketLoggingAsync(PutVectorBucketLoggingRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

@@ -102,6 +102,15 @@
     <max>63</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.S3Vectors.Model.GetVectorBucketLoggingRequest.VectorBucketArn</property>
+    <pattern>^arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Vectors.Model.GetVectorBucketLoggingRequest.VectorBucketName</property>
+    <min>3</min>
+    <max>63</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.S3Vectors.Model.GetVectorBucketPolicyRequest.VectorBucketArn</property>
     <pattern>^arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]$</pattern>
   </property-value-rule>
@@ -222,6 +231,15 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Vectors.Model.PutVectorBucketDefaultIndexModeRequest.VectorBucketName</property>
+    <min>3</min>
+    <max>63</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Vectors.Model.PutVectorBucketLoggingRequest.VectorBucketArn</property>
+    <pattern>^arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Vectors.Model.PutVectorBucketLoggingRequest.VectorBucketName</property>
     <min>3</min>
     <max>63</max>
   </property-value-rule>
@@ -369,6 +387,11 @@
     <property>Amazon.S3Vectors.Model.ListOutputVector.Key</property>
     <min>1</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.S3Vectors.Model.LoggingEnabled.TargetBucket</property>
+    <min>3</min>
+    <max>63</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.S3Vectors.Model.PutInputVector.Key</property>
