@@ -31,7 +31,8 @@ namespace Amazon.Interconnect.Model
 {
     /// <summary>
     /// Container for the parameters to the UntagResource operation. Removes tags from the
-    /// specified resource.
+    /// specified resource. <para> Currently this only supports <a>Connection</a> resources.
+    /// </para>
     /// </summary>
     public partial class UntagResourceRequest : AmazonInterconnectRequest
     {
@@ -39,6 +40,10 @@ namespace Amazon.Interconnect.Model
         /// Gets and sets the property Arn. 
         /// <para>
         /// The ARN of the resource from which the specified tags should be removed.
+        /// </para>
+        ///  
+        /// <para>
+        /// Currently this must be an ARN for a <a>Connection</a> resource.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 59, Max = 150)]

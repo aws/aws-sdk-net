@@ -55,5 +55,13 @@ namespace Amazon.Interconnect.Model
         {
             return new ListEnvironmentsPaginator(this.client, request);
         }
+
+        /// <summary>
+        /// Paginator for ListPartnerAvailabilitySearches operation
+        /// </summary>
+        public IListPartnerAvailabilitySearchesPaginator ListPartnerAvailabilitySearches(ListPartnerAvailabilitySearchesRequest request)
+        {
+            return new ListPartnerAvailabilitySearchesPaginator(this.client, request);
+        }
     }
 }

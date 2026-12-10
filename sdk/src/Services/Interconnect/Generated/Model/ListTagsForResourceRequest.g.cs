@@ -31,14 +31,19 @@ namespace Amazon.Interconnect.Model
 {
     /// <summary>
     /// Container for the parameters to the ListTagsForResource operation. List all current
-    /// tags on the specified resource. Currently this supports <a>Connection</a> resources.
+    /// tags on the specified resource. <para> Currently this only supports <a>Connection</a>
+    /// resources. </para>
     /// </summary>
     public partial class ListTagsForResourceRequest : AmazonInterconnectRequest
     {
         /// <summary>
         /// Gets and sets the property Arn. 
         /// <para>
-        /// The resource ARN for which to list tags. 
+        /// The resource ARN for which to list tags.
+        /// </para>
+        ///  
+        /// <para>
+        /// Currently this must be an ARN for a <a>Connection</a> resource.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 59, Max = 150)]

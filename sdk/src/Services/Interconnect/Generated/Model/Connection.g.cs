@@ -30,15 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// The object describing the provided connectivity from the AWS region to the partner
-    /// location.
+    /// The object describing the provided connectivity from the Amazon Web Services region
+    /// to the partner location.
     /// </summary>
     public partial class Connection
     {
         /// <summary>
         /// Gets and sets the property ActivationKey. 
         /// <para>
-        /// The Activation Key associated to this connection.
+        /// The Activation Key associated to this <a>Connection</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 2048)]
@@ -66,7 +66,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property AttachPoint. 
         /// <para>
-        /// The Attach Point to which the connection should be associated."
+        /// The Attach Point to which the <a>Connection</a> should be associated.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -80,7 +80,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property Bandwidth. 
         /// <para>
-        /// The specific selected bandwidth of this connection.
+        /// The specific selected bandwidth of this <a>Connection</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 8)]
@@ -94,7 +94,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property BillingTier. 
         /// <para>
-        /// The billing tier this connection is currently assigned.
+        /// The billing tier this <a>Connection</a> is currently assigned.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 8)]
@@ -108,7 +108,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
-        /// A descriptive name for the connection.
+        /// A descriptive name for the <a>Connection</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
@@ -122,7 +122,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property EnvironmentId. 
         /// <para>
-        /// The specific <a>Environment</a> this connection is placed upon.
+        /// The specific <a>Environment</a> this <a>Connection</a> is placed upon.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
@@ -192,7 +192,8 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property SharedId. 
         /// <para>
-        /// An identifier used by both AWS and the remote partner to identify the specific connection.
+        /// An identifier used by both Amazon Web Services and the remote partner to identify
+        /// the specific <a>Connection</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 36, Max = 36)]
@@ -212,11 +213,12 @@ namespace Amazon.Interconnect.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>pending</c>: The connection has been accepted and is being provisioned between
-        /// AWS and the Partner.
+        /// Amazon Web Services and the Partner.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>available</c>: The connection has been fully provisioned between AWS and the Partner.
+        ///  <c>available</c>: The connection has been fully provisioned between Amazon Web Services
+        /// and the Partner.
         /// </para>
         ///  </li> <li> 
         /// <para>

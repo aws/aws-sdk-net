@@ -175,6 +175,52 @@ namespace Amazon.Interconnect
     }
 
     /// <summary>
+    /// Constants used for properties of type EstimatedInstallationTimeUnit.
+    /// </summary>
+    public class EstimatedInstallationTimeUnit : ConstantClass
+    {
+        /// <summary>
+        /// Constant BUSINESS_DAYS for EstimatedInstallationTimeUnit
+        /// </summary>
+        public static readonly EstimatedInstallationTimeUnit BUSINESS_DAYS = new EstimatedInstallationTimeUnit("BUSINESS_DAYS");
+
+        /// <summary>
+        /// Constant CALENDAR_DAYS for EstimatedInstallationTimeUnit
+        /// </summary>
+        public static readonly EstimatedInstallationTimeUnit CALENDAR_DAYS = new EstimatedInstallationTimeUnit("CALENDAR_DAYS");
+
+        /// <summary>
+        /// Constant WEEKS for EstimatedInstallationTimeUnit
+        /// </summary>
+        public static readonly EstimatedInstallationTimeUnit WEEKS = new EstimatedInstallationTimeUnit("WEEKS");
+
+        /// <summary>
+        /// Constructs a custom EstimatedInstallationTimeUnit for a value not among the defined constants.
+        /// </summary>
+        public EstimatedInstallationTimeUnit(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EstimatedInstallationTimeUnit FindValue(string value)
+        {
+            return FindValue<EstimatedInstallationTimeUnit>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EstimatedInstallationTimeUnit(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RemoteAccountIdentifierType.
     /// </summary>
     public class RemoteAccountIdentifierType : ConstantClass
@@ -210,6 +256,57 @@ namespace Amazon.Interconnect
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator RemoteAccountIdentifierType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SearchStatus.
+    /// </summary>
+    public class SearchStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETE for SearchStatus
+        /// </summary>
+        public static readonly SearchStatus COMPLETE = new SearchStatus("COMPLETE");
+
+        /// <summary>
+        /// Constant FAILED for SearchStatus
+        /// </summary>
+        public static readonly SearchStatus FAILED = new SearchStatus("FAILED");
+
+        /// <summary>
+        /// Constant PARTIAL for SearchStatus
+        /// </summary>
+        public static readonly SearchStatus PARTIAL = new SearchStatus("PARTIAL");
+
+        /// <summary>
+        /// Constant PENDING for SearchStatus
+        /// </summary>
+        public static readonly SearchStatus PENDING = new SearchStatus("PENDING");
+
+        /// <summary>
+        /// Constructs a custom SearchStatus for a value not among the defined constants.
+        /// </summary>
+        public SearchStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SearchStatus FindValue(string value)
+        {
+            return FindValue<SearchStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SearchStatus(string value)
         {
             return FindValue(value);
         }

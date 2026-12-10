@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListAttachPoints operation. Lists all Attach Points
-    /// the caller has access to that are valid for the specified <a>Environment</a>.
+    /// Container for the parameters to the ListAttachPoints operation. Lists all <a>AttachPoint</a>
+    /// options the caller has access to that are valid for the specified <a>Environment</a>.
     /// </summary>
     public partial class ListAttachPointsRequest : AmazonInterconnectRequest
     {

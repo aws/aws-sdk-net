@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// Defines the logical topology that an AWS Interconnect Connection is created upon.
+    /// Defines the logical topology that an Amazon Web Services Interconnect <a>Connection</a>
+    /// is created upon.
     /// 
     ///  
     /// <para>
     /// Specifically, an Environment defines the partner The remote Cloud Service Provider
     /// of this resource. or The remote Last Mile Provider of this resource. and the region
-    /// or location specification to which an AWS Interconnect Connection can be made.
+    /// or location specification to which an Amazon Web Services Interconnect Connection
+    /// can be made.
     /// </para>
     /// </summary>
     public partial class Environment
