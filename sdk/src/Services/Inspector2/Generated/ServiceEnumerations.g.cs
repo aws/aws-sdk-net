@@ -5736,6 +5736,11 @@ namespace Amazon.Inspector2
         public static readonly Runtime NODEJS_24_X = new Runtime("NODEJS_24_X");
 
         /// <summary>
+        /// Constant NODEJS_26_X for Runtime
+        /// </summary>
+        public static readonly Runtime NODEJS_26_X = new Runtime("NODEJS_26_X");
+
+        /// <summary>
         /// Constant PYTHON_3_10 for Runtime
         /// </summary>
         public static readonly Runtime PYTHON_3_10 = new Runtime("PYTHON_3_10");
