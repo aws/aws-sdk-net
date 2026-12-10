@@ -723,6 +723,85 @@ namespace Amazon.SocialMessaging
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes the business username of a WhatsApp business phone number. Other businesses
+        /// can then claim the username.
+        /// 
+        ///  
+        /// <para>
+        /// If your Amazon Web Services account hasn't accepted the WhatsApp username agreement,
+        /// this operation returns <c>AccessDeniedException</c>. Accept the agreement, and then
+        /// retry the request.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWhatsAppUsername service method.</param>
+        /// <returns>The response from the DeleteWhatsAppUsername service method, as returned by SocialMessaging.</returns>
+        /// <exception cref="Amazon.SocialMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.DependencyException">
+        /// Thrown when performing an action because a dependency would be broken.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InternalServiceException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InvalidParametersException">
+        /// One or more parameters provided to the action are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ResourceNotFoundException">
+        /// The resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ThrottledRequestException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ValidationException">
+        /// The request contains an invalid parameter value.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/DeleteWhatsAppUsername">REST API Reference for DeleteWhatsAppUsername Operation</seealso>
+        DeleteWhatsAppUsernameResponse DeleteWhatsAppUsername(DeleteWhatsAppUsernameRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes the business username of a WhatsApp business phone number. Other businesses
+        /// can then claim the username.
+        /// 
+        ///  
+        /// <para>
+        /// If your Amazon Web Services account hasn't accepted the WhatsApp username agreement,
+        /// this operation returns <c>AccessDeniedException</c>. Accept the agreement, and then
+        /// retry the request.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteWhatsAppUsername service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteWhatsAppUsername service method, as returned by SocialMessaging.</returns>
+        /// <exception cref="Amazon.SocialMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.DependencyException">
+        /// Thrown when performing an action because a dependency would be broken.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InternalServiceException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InvalidParametersException">
+        /// One or more parameters provided to the action are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ResourceNotFoundException">
+        /// The resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ThrottledRequestException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ValidationException">
+        /// The request contains an invalid parameter value.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/DeleteWhatsAppUsername">REST API Reference for DeleteWhatsAppUsername Operation</seealso>
+        Task<DeleteWhatsAppUsernameResponse> DeleteWhatsAppUsernameAsync(DeleteWhatsAppUsernameRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deprecates a published WhatsApp Flow, marking it as no longer recommended for use.
         /// The Flow must be in PUBLISHED status. This is an irreversible operation.
         /// </summary>
@@ -1795,6 +1874,89 @@ namespace Amazon.SocialMessaging
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp
+        /// business phone number. A reserved username is more likely to be approved. To adopt
+        /// one, call <c>UpdateWhatsAppUsername</c>. If a Facebook Page or Instagram account already
+        /// uses a suggested username, you must link your phone number to that account first.
+        /// 
+        ///  
+        /// <para>
+        /// If your Amazon Web Services account hasn't accepted the WhatsApp username agreement,
+        /// this operation returns <c>AccessDeniedException</c>. Accept the agreement, and then
+        /// retry the request.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWhatsAppUsernameSuggestions service method.</param>
+        /// <returns>The response from the ListWhatsAppUsernameSuggestions service method, as returned by SocialMessaging.</returns>
+        /// <exception cref="Amazon.SocialMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.DependencyException">
+        /// Thrown when performing an action because a dependency would be broken.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InternalServiceException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InvalidParametersException">
+        /// One or more parameters provided to the action are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ResourceNotFoundException">
+        /// The resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ThrottledRequestException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ValidationException">
+        /// The request contains an invalid parameter value.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/ListWhatsAppUsernameSuggestions">REST API Reference for ListWhatsAppUsernameSuggestions Operation</seealso>
+        ListWhatsAppUsernameSuggestionsResponse ListWhatsAppUsernameSuggestions(ListWhatsAppUsernameSuggestionsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp
+        /// business phone number. A reserved username is more likely to be approved. To adopt
+        /// one, call <c>UpdateWhatsAppUsername</c>. If a Facebook Page or Instagram account already
+        /// uses a suggested username, you must link your phone number to that account first.
+        /// 
+        ///  
+        /// <para>
+        /// If your Amazon Web Services account hasn't accepted the WhatsApp username agreement,
+        /// this operation returns <c>AccessDeniedException</c>. Accept the agreement, and then
+        /// retry the request.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListWhatsAppUsernameSuggestions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListWhatsAppUsernameSuggestions service method, as returned by SocialMessaging.</returns>
+        /// <exception cref="Amazon.SocialMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.DependencyException">
+        /// Thrown when performing an action because a dependency would be broken.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InternalServiceException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InvalidParametersException">
+        /// One or more parameters provided to the action are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ResourceNotFoundException">
+        /// The resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ThrottledRequestException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ValidationException">
+        /// The request contains an invalid parameter value.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/ListWhatsAppUsernameSuggestions">REST API Reference for ListWhatsAppUsernameSuggestions Operation</seealso>
+        Task<ListWhatsAppUsernameSuggestionsResponse> ListWhatsAppUsernameSuggestionsAsync(ListWhatsAppUsernameSuggestionsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Upload a media file to the WhatsApp service. Only the specified <c>originationPhoneNumberId</c>
         /// has the permissions to send the media file when using <a href="https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_SendWhatsAppMessage.html">SendWhatsAppMessage</a>.
         /// You must use either <c>sourceS3File</c> or <c>sourceS3PresignedUrl</c> for the source.
@@ -2677,6 +2839,85 @@ namespace Amazon.SocialMessaging
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppMessageTemplate">REST API Reference for UpdateWhatsAppMessageTemplate Operation</seealso>
         Task<UpdateWhatsAppMessageTemplateResponse> UpdateWhatsAppMessageTemplateAsync(UpdateWhatsAppMessageTemplateRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Adopts or changes the business username of a WhatsApp business phone number. A phone
+        /// number can have only one username, and usernames are unique across WhatsApp.
+        /// 
+        ///  
+        /// <para>
+        /// If your Amazon Web Services account hasn't accepted the WhatsApp username agreement,
+        /// this operation returns <c>AccessDeniedException</c>. Accept the agreement, and then
+        /// retry the request.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateWhatsAppUsername service method.</param>
+        /// <returns>The response from the UpdateWhatsAppUsername service method, as returned by SocialMessaging.</returns>
+        /// <exception cref="Amazon.SocialMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.DependencyException">
+        /// Thrown when performing an action because a dependency would be broken.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InternalServiceException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InvalidParametersException">
+        /// One or more parameters provided to the action are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ResourceNotFoundException">
+        /// The resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ThrottledRequestException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ValidationException">
+        /// The request contains an invalid parameter value.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppUsername">REST API Reference for UpdateWhatsAppUsername Operation</seealso>
+        UpdateWhatsAppUsernameResponse UpdateWhatsAppUsername(UpdateWhatsAppUsernameRequest request);
+#endif
+
+        /// <summary>
+        /// Adopts or changes the business username of a WhatsApp business phone number. A phone
+        /// number can have only one username, and usernames are unique across WhatsApp.
+        /// 
+        ///  
+        /// <para>
+        /// If your Amazon Web Services account hasn't accepted the WhatsApp username agreement,
+        /// this operation returns <c>AccessDeniedException</c>. Accept the agreement, and then
+        /// retry the request.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateWhatsAppUsername service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateWhatsAppUsername service method, as returned by SocialMessaging.</returns>
+        /// <exception cref="Amazon.SocialMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.DependencyException">
+        /// Thrown when performing an action because a dependency would be broken.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InternalServiceException">
+        /// The request processing has failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.InvalidParametersException">
+        /// One or more parameters provided to the action are not valid.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ResourceNotFoundException">
+        /// The resource was not found.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ThrottledRequestException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.SocialMessaging.Model.ValidationException">
+        /// The request contains an invalid parameter value.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppUsername">REST API Reference for UpdateWhatsAppUsername Operation</seealso>
+        Task<UpdateWhatsAppUsernameResponse> UpdateWhatsAppUsernameAsync(UpdateWhatsAppUsernameRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Returns the endpoint that will be used for a particular request.

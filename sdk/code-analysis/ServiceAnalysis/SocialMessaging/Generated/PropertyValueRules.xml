@@ -138,6 +138,12 @@
     <max>512</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.DeleteWhatsAppUsernameRequest.OriginationPhoneNumberId</property>
+    <min>1</min>
+    <max>115</max>
+    <pattern>.*(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$).*</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SocialMessaging.Model.DeprecateWhatsAppFlowRequest.FlowId</property>
     <min>1</min>
     <max>100</max>
@@ -417,6 +423,12 @@
     <max>600</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.ListWhatsAppUsernameSuggestionsRequest.OriginationPhoneNumberId</property>
+    <min>1</min>
+    <max>115</max>
+    <pattern>.*(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$).*</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SocialMessaging.Model.PostWhatsAppMessageMediaRequest.OriginationPhoneNumberId</property>
     <min>1</min>
     <max>115</max>
@@ -604,6 +616,28 @@
     <property>Amazon.SocialMessaging.Model.UpdateWhatsAppMessageTemplateRequest.TemplateName</property>
     <min>1</min>
     <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.UpdateWhatsAppUsernameRequest.OriginationPhoneNumberId</property>
+    <min>1</min>
+    <max>115</max>
+    <pattern>.*(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$).*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.UpdateWhatsAppUsernameRequest.TransferAction</property>
+    <min>1</min>
+    <max>50</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.UpdateWhatsAppUsernameRequest.Username</property>
+    <min>3</min>
+    <max>35</max>
+    <pattern>^[a-zA-Z0-9._]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.UpdateWhatsAppUsernameResponse.Status</property>
+    <min>1</min>
+    <max>50</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SocialMessaging.Model.LibraryTemplateButtonInput.OtpType</property>
@@ -1048,6 +1082,15 @@
   <property-value-rule>
     <property>Amazon.SocialMessaging.Model.WhatsAppPhoneNumberDetail.QualityRating</property>
     <max>10</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.WhatsAppPhoneNumberDetail.Username</property>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SocialMessaging.Model.WhatsAppPhoneNumberDetail.UsernameStatus</property>
+    <min>1</min>
+    <max>50</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SocialMessaging.Model.WhatsAppPhoneNumberSummary.Arn</property>
