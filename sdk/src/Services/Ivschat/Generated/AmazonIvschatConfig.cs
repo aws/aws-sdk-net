@@ -32,7 +32,7 @@ namespace Amazon.Ivschat
     public partial class AmazonIvschatConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("ivschat", "4.1.0.5");
+            InternalSDKUtils.BuildUserAgentString("ivschat", "4.1.0.6");
 
         private static readonly AmazonIvschatEndpointResolver EndpointResolver =
             new AmazonIvschatEndpointResolver();

@@ -32,7 +32,7 @@ namespace Amazon.Context
     public partial class AmazonContextConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Context", "4.1.0.2");
+            InternalSDKUtils.BuildUserAgentString("Context", "4.1.0.3");
 
         private static readonly AmazonContextEndpointResolver EndpointResolver =
             new AmazonContextEndpointResolver();

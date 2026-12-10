@@ -32,7 +32,7 @@ namespace Amazon.Translate
     public partial class AmazonTranslateConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Translate", "4.1.0.5");
+            InternalSDKUtils.BuildUserAgentString("Translate", "4.1.0.6");
 
         private static readonly AmazonTranslateEndpointResolver EndpointResolver =
             new AmazonTranslateEndpointResolver();

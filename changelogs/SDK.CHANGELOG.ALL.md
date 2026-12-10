@@ -1,3 +1,46 @@
+### 4.1.22.0 (2026-12-10 19:10 UTC)
+* Athena (4.1.3.0)
+	* Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.
+* DSQL (4.1.2.0)
+	* Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days.
+* EC2 (4.1.9.0)
+	* Adding new reserved volume parameters
+* ElasticLoadBalancingV2 (4.1.2.0)
+	* This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager.
+* EndUserMessaging (4.1.1.0)
+	* AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance.
+* Inspector2 (4.1.4.0)
+	* Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x.
+* Interconnect (4.1.1.0)
+	* Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address.
+* LookoutEquipment (Removed)
+	* Amazon Lookout for Equipment has been removed from the SDK because it has been discontinued.
+* MarketplaceAgreement (4.1.3.0)
+	* This release adds invoiceDescription and invoiceId to the AWS Marketplace payment request APIs. Variable payment terms now return paymentRequestApprovalStrategies. GetAgreementRequestApprovalPlans returns the policySource of each buyer approval plan, and organization admins can now call it.
+* MarketplaceDiscovery (4.1.2.0)
+	* GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options.
+* Omics (4.1.2.0)
+	* Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest.
+* OpenSearchService (4.1.2.0)
+	* Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service.
+* PcaConnectorAd (4.1.1.0)
+	* AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions.
+* Proton (Removed)
+	* AWS Proton has been removed from the SDK because it has been discontinued.
+* S3 (4.1.4.3)
+	* Add a `CancellationToken` overload to `AmazonS3Util.DoesS3BucketExistV2Async` (https://github.com/aws/aws-sdk-net/issues/4622).
+* S3Vectors (4.1.2.0)
+	* Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.
+* SimpleEmailV2 (4.1.2.1)
+	* Fixes the CreateExportJob and ListExportJobs examples, adds a UTC time zone to the StartDate and EndDate values, and corrects the CreatedTimestamp value.
+* SocialMessaging (4.1.1.0)
+	* AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username.
+* Extensions.CborProtocol (4.1.0.6)
+	* Update System.Formats.Cbor to 11.0.1 to address CVE-2026-128145.
+* Core 4.1.3.1
+	* Update all service packages to pick up the AWSSDK.Extensions.CborProtocol fix for CVE-2026-128145.
+	* All service and extension packages updated to require new Core
+
 ### 4.1.21.0 (2026-12-09 19:09 UTC)
 * AgentRegistry (4.1.3.0)
 	* Minor formatting changes, no functional change

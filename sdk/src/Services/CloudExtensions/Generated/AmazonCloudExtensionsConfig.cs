@@ -32,7 +32,7 @@ namespace Amazon.CloudExtensions
     public partial class AmazonCloudExtensionsConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("CloudExtensions", "4.1.0.3");
+            InternalSDKUtils.BuildUserAgentString("CloudExtensions", "4.1.0.4");
 
         private static readonly AmazonCloudExtensionsEndpointResolver EndpointResolver =
             new AmazonCloudExtensionsEndpointResolver();

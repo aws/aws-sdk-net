@@ -32,7 +32,7 @@ namespace Amazon.AmplifyGen3
     public partial class AmazonAmplifyGen3Config : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("AmplifyGen3", "4.1.0.2");
+            InternalSDKUtils.BuildUserAgentString("AmplifyGen3", "4.1.0.3");
 
         private static readonly AmazonAmplifyGen3EndpointResolver EndpointResolver =
             new AmazonAmplifyGen3EndpointResolver();

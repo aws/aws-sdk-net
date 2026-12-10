@@ -32,7 +32,7 @@ namespace Amazon.ConnectScheduling
     public partial class AmazonConnectSchedulingConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("ConnectScheduling", "4.1.0.4");
+            InternalSDKUtils.BuildUserAgentString("ConnectScheduling", "4.1.0.5");
 
         private static readonly AmazonConnectSchedulingEndpointResolver EndpointResolver =
             new AmazonConnectSchedulingEndpointResolver();

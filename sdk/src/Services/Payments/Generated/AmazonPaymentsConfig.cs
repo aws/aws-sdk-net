@@ -32,7 +32,7 @@ namespace Amazon.Payments
     public partial class AmazonPaymentsConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Payments", "4.1.0.3");
+            InternalSDKUtils.BuildUserAgentString("Payments", "4.1.0.4");
 
         private static readonly AmazonPaymentsEndpointResolver EndpointResolver =
             new AmazonPaymentsEndpointResolver();

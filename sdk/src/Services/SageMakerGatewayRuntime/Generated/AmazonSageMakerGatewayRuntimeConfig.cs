@@ -32,7 +32,7 @@ namespace Amazon.SageMakerGatewayRuntime
     public partial class AmazonSageMakerGatewayRuntimeConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("SageMaker Gateway Runtime", "4.1.0.3");
+            InternalSDKUtils.BuildUserAgentString("SageMaker Gateway Runtime", "4.1.0.4");
 
         private static readonly AmazonSageMakerGatewayRuntimeEndpointResolver EndpointResolver =
             new AmazonSageMakerGatewayRuntimeEndpointResolver();

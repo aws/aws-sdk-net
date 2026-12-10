@@ -32,7 +32,7 @@ namespace Amazon.LambdaCore
     public partial class AmazonLambdaCoreConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Lambda Core", "4.1.2.4");
+            InternalSDKUtils.BuildUserAgentString("Lambda Core", "4.1.2.5");
 
         private static readonly AmazonLambdaCoreEndpointResolver EndpointResolver =
             new AmazonLambdaCoreEndpointResolver();

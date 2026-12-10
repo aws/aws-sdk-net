@@ -32,7 +32,7 @@ namespace Amazon.EndUserMessaging
     public partial class AmazonEndUserMessagingConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("EndUserMessaging", "4.1.0.5");
+            InternalSDKUtils.BuildUserAgentString("EndUserMessaging", "4.1.1.0");
 
         private static readonly AmazonEndUserMessagingEndpointResolver EndpointResolver =
             new AmazonEndUserMessagingEndpointResolver();
