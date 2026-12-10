@@ -150,6 +150,13 @@ namespace Amazon.ElasticLoadBalancingV2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("QuicCidEncryption", targetDepth))
+                    {
+                        var unmarshaller = QuicCidEncryptionUnmarshaller.Instance;
+                        unmarshalledObject.QuicCidEncryption = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("TargetControlPort", targetDepth))
                     {
                         var unmarshaller = NullableIntUnmarshaller.Instance;

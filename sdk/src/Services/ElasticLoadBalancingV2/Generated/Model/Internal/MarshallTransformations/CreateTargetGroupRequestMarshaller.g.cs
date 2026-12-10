@@ -112,6 +112,10 @@ namespace Amazon.ElasticLoadBalancingV2.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("ProtocolVersion", StringUtils.FromString(publicRequest.ProtocolVersion));
             }
+            if (publicRequest.IsSetQuicCidEncryptionEnabled())
+            {
+                request.Parameters.Add("QuicCidEncryptionEnabled", StringUtils.FromBool(publicRequest.QuicCidEncryptionEnabled.Value));
+            }
             if (publicRequest.IsSetTags())
             {
                 if (publicRequest.Tags.Count == 0)
