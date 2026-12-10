@@ -1752,10 +1752,11 @@ namespace Amazon.MarketplaceAgreement
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Retrieves the approval plans that apply to an agreement request. Only the acceptor
-        /// of the agreement request can call this operation. Each approval plan lists its approval
-        /// levels and the approvers at each level. Pass the <c>planReference</c> of an approval
-        /// plan to <c>StartAgreementApprovals</c> to start an agreement approval for it.
+        /// Retrieves the approval plans that apply to an agreement request. The acceptor, or
+        /// the management account or a delegated administrator of the acceptor's AWS organization,
+        /// can call this operation. Each approval plan lists its approval levels and the approvers
+        /// at each level. Pass the <c>planReference</c> of an approval plan to <c>StartAgreementApprovals</c>
+        /// to start an agreement approval for it.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAgreementRequestApprovalPlans service method.</param>
         /// <returns>The response from the GetAgreementRequestApprovalPlans service method, as returned by MarketplaceAgreement.</returns>
@@ -1795,10 +1796,11 @@ namespace Amazon.MarketplaceAgreement
 #endif
 
         /// <summary>
-        /// Retrieves the approval plans that apply to an agreement request. Only the acceptor
-        /// of the agreement request can call this operation. Each approval plan lists its approval
-        /// levels and the approvers at each level. Pass the <c>planReference</c> of an approval
-        /// plan to <c>StartAgreementApprovals</c> to start an agreement approval for it.
+        /// Retrieves the approval plans that apply to an agreement request. The acceptor, or
+        /// the management account or a delegated administrator of the acceptor's AWS organization,
+        /// can call this operation. Each approval plan lists its approval levels and the approvers
+        /// at each level. Pass the <c>planReference</c> of an approval plan to <c>StartAgreementApprovals</c>
+        /// to start an agreement approval for it.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAgreementRequestApprovalPlans service method.</param>
         /// <param name="cancellationToken">

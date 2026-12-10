@@ -1174,6 +1174,11 @@ namespace Amazon.MarketplaceAgreement
     public class PaymentRequestApprovalStrategy : ConstantClass
     {
         /// <summary>
+        /// Constant AUTO_APPROVE_ON_CREATION for PaymentRequestApprovalStrategy
+        /// </summary>
+        public static readonly PaymentRequestApprovalStrategy AUTO_APPROVE_ON_CREATION = new PaymentRequestApprovalStrategy("AUTO_APPROVE_ON_CREATION");
+
+        /// <summary>
         /// Constant AUTO_APPROVE_ON_EXPIRATION for PaymentRequestApprovalStrategy
         /// </summary>
         public static readonly PaymentRequestApprovalStrategy AUTO_APPROVE_ON_EXPIRATION = new PaymentRequestApprovalStrategy("AUTO_APPROVE_ON_EXPIRATION");

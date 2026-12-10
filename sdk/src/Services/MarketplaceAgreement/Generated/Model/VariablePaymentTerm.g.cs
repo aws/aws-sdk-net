@@ -92,6 +92,28 @@ namespace Amazon.MarketplaceAgreement.Model
         internal bool IsSetMaxTotalChargeAmount() => this.MaxTotalChargeAmount != null;
 
         /// <summary>
+        /// Gets and sets the property PaymentRequestApprovalStrategies. 
+        /// <para>
+        /// The payment request approval strategies that the proposer allows acceptors to select
+        /// when accepting the term. Supported values are <c>AUTO_APPROVE_ON_EXPIRATION</c>, <c>WAIT_FOR_APPROVAL</c>,
+        /// and <c>AUTO_APPROVE_ON_CREATION</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 3)]
+        public List<string> PaymentRequestApprovalStrategies { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the PaymentRequestApprovalStrategies property is set.
+        /// </summary>
+        internal bool IsSetPaymentRequestApprovalStrategies() => this.PaymentRequestApprovalStrategies != null && (this.PaymentRequestApprovalStrategies.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property Type. 
         /// <para>
         /// Type of the term.

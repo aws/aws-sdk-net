@@ -119,6 +119,34 @@ namespace Amazon.MarketplaceAgreement.Model
         internal bool IsSetDescription() => this.Description != null;
 
         /// <summary>
+        /// Gets and sets the property InvoiceDescription. 
+        /// <para>
+        /// The description included on the invoice for the payment request.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 1, Max = 255)]
+        public string InvoiceDescription { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InvoiceDescription property is set.
+        /// </summary>
+        internal bool IsSetInvoiceDescription() => this.InvoiceDescription != null;
+
+        /// <summary>
+        /// Gets and sets the property InvoiceId. 
+        /// <para>
+        /// The unique identifier of the invoice generated for the payment request.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 1024)]
+        public string InvoiceId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InvoiceId property is set.
+        /// </summary>
+        internal bool IsSetInvoiceId() => this.InvoiceId != null;
+
+        /// <summary>
         /// Gets and sets the property Name. 
         /// <para>
         /// The descriptive name of the payment request.

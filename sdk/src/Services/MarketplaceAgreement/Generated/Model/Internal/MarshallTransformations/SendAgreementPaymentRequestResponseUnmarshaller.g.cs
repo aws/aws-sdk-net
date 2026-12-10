@@ -85,6 +85,12 @@ namespace Amazon.MarketplaceAgreement.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "invoiceDescription":
+                        context.AddPathSegment("InvoiceDescription");
+                        unmarshalledObject.InvoiceDescription = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "name":
                         context.AddPathSegment("Name");
                         unmarshalledObject.Name = CborStringUnmarshaller.Instance.Unmarshall(context);
