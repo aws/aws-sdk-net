@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-16"?>
 <property-value-rules>
   <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.CreateAgreementAcceptanceRequest.AgreementName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.CreateBrandProfileRequest.BrandProfileName</property>
     <min>1</min>
     <max>64</max>
@@ -85,6 +91,12 @@
     <pattern>^[\x21-\x7E]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.DeleteAgreementAcceptanceRequest.AcceptanceId</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[A-Za-z0-9_:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.DeleteBrandProfileRequest.BrandProfileId</property>
     <min>1</min>
     <max>256</max>
@@ -128,6 +140,24 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.DeleteNotifyCodeConfigurationRequest.NotifyCodeConfigurationId</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[A-Za-z0-9_:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.GetAgreementRequest.AgreementName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.GetAgreementRequest.AgreementVersion</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.GetAgreementAcceptanceRequest.AcceptanceId</property>
     <min>1</min>
     <max>256</max>
     <pattern>^[A-Za-z0-9_:/-]+$</pattern>
@@ -232,6 +262,40 @@
     <min>1</min>
     <max>256</max>
     <pattern>^[A-Za-z0-9_:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.ListAgreementAcceptancesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.ListAgreementAcceptancesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.ListAgreementAcceptancesResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.ListAgreementsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.ListAgreementsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.ListAgreementsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^.+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.ListBrandProfileAttributesRequest.BrandProfileId</property>
@@ -402,6 +466,18 @@
     <pattern>^arn:[A-Za-z0-9_:/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.UpdateAgreementAcceptanceRequest.AcceptanceId</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[A-Za-z0-9_:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.UpdateAgreementAcceptanceRequest.AcceptedAgreementVersion</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.UpdateBrandProfileRequest.BrandProfileId</property>
     <min>1</min>
     <max>256</max>
@@ -540,6 +616,59 @@
     <pattern>^[A-Za-z0-9_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.Agreement.AgreementName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.Agreement.AgreementUrl</property>
+    <min>1</min>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.Agreement.AgreementVersion</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.AgreementAcceptance.AcceptanceArn</property>
+    <min>20</min>
+    <max>256</max>
+    <pattern>^arn:[A-Za-z0-9_:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.AgreementAcceptance.AcceptanceId</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[A-Za-z0-9_:/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.AgreementAcceptance.AcceptedAgreementVersion</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.AgreementAcceptance.AccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.AgreementAcceptance.AgreementName</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.AgreementAcceptance.HomeRegion</property>
+    <min>1</min>
+    <max>32</max>
+    <pattern>^[a-z0-9-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.BrandProfileAttributeInput.AttachmentBody</property>
     <min>1</min>
     <max>5242880</max>
@@ -624,6 +753,12 @@
     <property>Amazon.EndUserMessaging.Model.CodeConfigurationParameters.ValidityPeriodMinutes</property>
     <min>1</min>
     <max>60</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.EndUserMessaging.Model.Filter.Name</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^[A-Za-z0-9._-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.EndUserMessaging.Model.JobResource.ResourceArn</property>

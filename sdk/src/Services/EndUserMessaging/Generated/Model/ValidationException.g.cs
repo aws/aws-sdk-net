@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.EndUserMessaging.Model
 {
     /// <summary>
-    /// A standard error for input validation failures. This should be thrown by services
-    /// when a member of the input structure falls outside of the modeled or documented constraints.
+    /// The input fails to satisfy the constraints specified by the service. Check your request
+    /// parameters and retry the request.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]
@@ -74,9 +74,11 @@ namespace Amazon.EndUserMessaging.Model
         public ValidationException(string message, Amazon.Runtime.ErrorType errorType, string errorCode, string requestId, HttpStatusCode statusCode) : base(message, errorType, errorCode, requestId, statusCode) { }
 
         /// <summary>
-        /// Gets and sets the property FieldList. A list of specific failures encountered while
-        /// validating the input. A member can appear in this list more than once if it failed
-        /// to satisfy multiple constraints.
+        /// Gets and sets the property FieldList. 
+        /// <para>
+        /// A list of the specific failures that were found while validating the input. A member
+        /// can appear in the list more than once if it failed to satisfy multiple constraints.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

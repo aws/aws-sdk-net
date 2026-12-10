@@ -22,6 +22,98 @@ using Amazon.Runtime;
 namespace Amazon.EndUserMessaging
 {
     /// <summary>
+    /// Constants used for properties of type AcceptanceStatus.
+    /// </summary>
+    public class AcceptanceStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCEPTED for AcceptanceStatus
+        /// </summary>
+        public static readonly AcceptanceStatus ACCEPTED = new AcceptanceStatus("ACCEPTED");
+
+        /// <summary>
+        /// Constant REVOKED for AcceptanceStatus
+        /// </summary>
+        public static readonly AcceptanceStatus REVOKED = new AcceptanceStatus("REVOKED");
+
+        /// <summary>
+        /// Constant WITHDRAWN for AcceptanceStatus
+        /// </summary>
+        public static readonly AcceptanceStatus WITHDRAWN = new AcceptanceStatus("WITHDRAWN");
+
+        /// <summary>
+        /// Constructs a custom AcceptanceStatus for a value not among the defined constants.
+        /// </summary>
+        public AcceptanceStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AcceptanceStatus FindValue(string value)
+        {
+            return FindValue<AcceptanceStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AcceptanceStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AgreementStatus.
+    /// </summary>
+    public class AgreementStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for AgreementStatus
+        /// </summary>
+        public static readonly AgreementStatus ACTIVE = new AgreementStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant ARCHIVED for AgreementStatus
+        /// </summary>
+        public static readonly AgreementStatus ARCHIVED = new AgreementStatus("ARCHIVED");
+
+        /// <summary>
+        /// Constant INACTIVE for AgreementStatus
+        /// </summary>
+        public static readonly AgreementStatus INACTIVE = new AgreementStatus("INACTIVE");
+
+        /// <summary>
+        /// Constructs a custom AgreementStatus for a value not among the defined constants.
+        /// </summary>
+        public AgreementStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AgreementStatus FindValue(string value)
+        {
+            return FindValue<AgreementStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AgreementStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type BrandProfileAttributeType.
     /// </summary>
     public class BrandProfileAttributeType : ConstantClass

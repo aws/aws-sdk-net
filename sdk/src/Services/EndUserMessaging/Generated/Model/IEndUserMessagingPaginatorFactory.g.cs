@@ -33,6 +33,18 @@ namespace Amazon.EndUserMessaging.Model
     public interface IEndUserMessagingPaginatorFactory
     {
         /// <summary>
+        /// Paginator for ListAgreementAcceptances operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAgreementAcceptancesPaginator ListAgreementAcceptances(ListAgreementAcceptancesRequest request);
+
+        /// <summary>
+        /// Paginator for ListAgreements operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListAgreementsPaginator ListAgreements(ListAgreementsRequest request);
+
+        /// <summary>
         /// Paginator for ListBrandProfileAttributes operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

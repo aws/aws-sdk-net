@@ -43,6 +43,69 @@ namespace Amazon.EndUserMessaging
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Accepts an agreement for your account. An account has at most one agreement acceptance
+        /// for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance
+        /// to accept again. If AWS revoked your acceptance, you can't create a new one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgreementAcceptance service method.</param>
+        /// <returns>The response from the CreateAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota for your account.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateAgreementAcceptance">REST API Reference for CreateAgreementAcceptance Operation</seealso>
+        CreateAgreementAcceptanceResponse CreateAgreementAcceptance(CreateAgreementAcceptanceRequest request);
+#endif
+
+        /// <summary>
+        /// Accepts an agreement for your account. An account has at most one agreement acceptance
+        /// for each agreement, in any status. If you withdrew an acceptance, use UpdateAgreementAcceptance
+        /// to accept again. If AWS revoked your acceptance, you can't create a new one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateAgreementAcceptance service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota for your account.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateAgreementAcceptance">REST API Reference for CreateAgreementAcceptance Operation</seealso>
+        Task<CreateAgreementAcceptanceResponse> CreateAgreementAcceptanceAsync(CreateAgreementAcceptanceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a brand profile. A brand profile is a lightweight container that holds your
         /// brand identity information as flexible attributes. After you create a brand profile,
         /// use the CreateBrandProfileAttributes operation to add company information, addresses,
@@ -66,8 +129,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateBrandProfile">REST API Reference for CreateBrandProfile Operation</seealso>
         CreateBrandProfileResponse CreateBrandProfile(CreateBrandProfileRequest request);
@@ -100,8 +163,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateBrandProfile">REST API Reference for CreateBrandProfile Operation</seealso>
         Task<CreateBrandProfileResponse> CreateBrandProfileAsync(CreateBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -135,8 +198,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateBrandProfileAttributes">REST API Reference for CreateBrandProfileAttributes Operation</seealso>
         CreateBrandProfileAttributesResponse CreateBrandProfileAttributes(CreateBrandProfileAttributesRequest request);
@@ -173,8 +236,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateBrandProfileAttributes">REST API Reference for CreateBrandProfileAttributes Operation</seealso>
         Task<CreateBrandProfileAttributesResponse> CreateBrandProfileAttributesAsync(CreateBrandProfileAttributesRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -206,8 +269,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateBrandProfileFromRegistration">REST API Reference for CreateBrandProfileFromRegistration Operation</seealso>
         CreateBrandProfileFromRegistrationResponse CreateBrandProfileFromRegistration(CreateBrandProfileFromRegistrationRequest request);
@@ -242,8 +305,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateBrandProfileFromRegistration">REST API Reference for CreateBrandProfileFromRegistration Operation</seealso>
         Task<CreateBrandProfileFromRegistrationResponse> CreateBrandProfileFromRegistrationAsync(CreateBrandProfileFromRegistrationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -272,8 +335,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateNotifyCodeConfiguration">REST API Reference for CreateNotifyCodeConfiguration Operation</seealso>
         CreateNotifyCodeConfigurationResponse CreateNotifyCodeConfiguration(CreateNotifyCodeConfigurationRequest request);
@@ -305,8 +368,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateNotifyCodeConfiguration">REST API Reference for CreateNotifyCodeConfiguration Operation</seealso>
         Task<CreateNotifyCodeConfigurationResponse> CreateNotifyCodeConfigurationAsync(CreateNotifyCodeConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -336,8 +399,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateRegistrationsFromBrandProfile">REST API Reference for CreateRegistrationsFromBrandProfile Operation</seealso>
         CreateRegistrationsFromBrandProfileResponse CreateRegistrationsFromBrandProfile(CreateRegistrationsFromBrandProfileRequest request);
@@ -370,11 +433,72 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateRegistrationsFromBrandProfile">REST API Reference for CreateRegistrationsFromBrandProfile Operation</seealso>
         Task<CreateRegistrationsFromBrandProfileResponse> CreateRegistrationsFromBrandProfileAsync(CreateRegistrationsFromBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID.
+        /// You can't delete an agreement acceptance while its status is REVOKED. To withdraw
+        /// your acceptance but keep the record visible, use UpdateAgreementAcceptance with an
+        /// acceptanceStatus of WITHDRAWN.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgreementAcceptance service method.</param>
+        /// <returns>The response from the DeleteAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ResourceNotFoundException">
+        /// The request references a resource that does not exist. Verify that the resource identifier
+        /// is correct and try your request again.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteAgreementAcceptance">REST API Reference for DeleteAgreementAcceptance Operation</seealso>
+        DeleteAgreementAcceptanceResponse DeleteAgreementAcceptance(DeleteAgreementAcceptanceRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID.
+        /// You can't delete an agreement acceptance while its status is REVOKED. To withdraw
+        /// your acceptance but keep the record visible, use UpdateAgreementAcceptance with an
+        /// acceptanceStatus of WITHDRAWN.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteAgreementAcceptance service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ResourceNotFoundException">
+        /// The request references a resource that does not exist. Verify that the resource identifier
+        /// is correct and try your request again.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteAgreementAcceptance">REST API Reference for DeleteAgreementAcceptance Operation</seealso>
+        Task<DeleteAgreementAcceptanceResponse> DeleteAgreementAcceptanceAsync(DeleteAgreementAcceptanceRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -401,8 +525,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteBrandProfile">REST API Reference for DeleteBrandProfile Operation</seealso>
         DeleteBrandProfileResponse DeleteBrandProfile(DeleteBrandProfileRequest request);
@@ -435,8 +559,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteBrandProfile">REST API Reference for DeleteBrandProfile Operation</seealso>
         Task<DeleteBrandProfileResponse> DeleteBrandProfileAsync(DeleteBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -465,8 +589,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteBrandProfileAttribute">REST API Reference for DeleteBrandProfileAttribute Operation</seealso>
         DeleteBrandProfileAttributeResponse DeleteBrandProfileAttribute(DeleteBrandProfileAttributeRequest request);
@@ -498,8 +622,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteBrandProfileAttribute">REST API Reference for DeleteBrandProfileAttribute Operation</seealso>
         Task<DeleteBrandProfileAttributeResponse> DeleteBrandProfileAttributeAsync(DeleteBrandProfileAttributeRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -528,8 +652,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteNotifyCodeConfiguration">REST API Reference for DeleteNotifyCodeConfiguration Operation</seealso>
         DeleteNotifyCodeConfigurationResponse DeleteNotifyCodeConfiguration(DeleteNotifyCodeConfigurationRequest request);
@@ -561,11 +685,117 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteNotifyCodeConfiguration">REST API Reference for DeleteNotifyCodeConfiguration Operation</seealso>
         Task<DeleteNotifyCodeConfigurationResponse> DeleteNotifyCodeConfigurationAsync(DeleteNotifyCodeConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves an agreement, including a presigned URL for its document. If the agreement
+        /// name or version doesn't exist, the operation returns a ValidationException. The operation
+        /// also returns agreements that aren't active, so that you can preview upcoming features.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgreement service method.</param>
+        /// <returns>The response from the GetAgreement service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreement">REST API Reference for GetAgreement Operation</seealso>
+        GetAgreementResponse GetAgreement(GetAgreementRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves an agreement, including a presigned URL for its document. If the agreement
+        /// name or version doesn't exist, the operation returns a ValidationException. The operation
+        /// also returns agreements that aren't active, so that you can preview upcoming features.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgreement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetAgreement service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreement">REST API Reference for GetAgreement Operation</seealso>
+        Task<GetAgreementResponse> GetAgreementAsync(GetAgreementRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves an agreement acceptance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgreementAcceptance service method.</param>
+        /// <returns>The response from the GetAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ResourceNotFoundException">
+        /// The request references a resource that does not exist. Verify that the resource identifier
+        /// is correct and try your request again.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementAcceptance">REST API Reference for GetAgreementAcceptance Operation</seealso>
+        GetAgreementAcceptanceResponse GetAgreementAcceptance(GetAgreementAcceptanceRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves an agreement acceptance.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAgreementAcceptance service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ResourceNotFoundException">
+        /// The request references a resource that does not exist. Verify that the resource identifier
+        /// is correct and try your request again.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementAcceptance">REST API Reference for GetAgreementAcceptance Operation</seealso>
+        Task<GetAgreementAcceptanceResponse> GetAgreementAcceptanceAsync(GetAgreementAcceptanceRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -589,8 +819,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetBrandProfile">REST API Reference for GetBrandProfile Operation</seealso>
         GetBrandProfileResponse GetBrandProfile(GetBrandProfileRequest request);
@@ -620,8 +850,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetBrandProfile">REST API Reference for GetBrandProfile Operation</seealso>
         Task<GetBrandProfileResponse> GetBrandProfileAsync(GetBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -646,8 +876,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetBrandProfileAttribute">REST API Reference for GetBrandProfileAttribute Operation</seealso>
         GetBrandProfileAttributeResponse GetBrandProfileAttribute(GetBrandProfileAttributeRequest request);
@@ -675,8 +905,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetBrandProfileAttribute">REST API Reference for GetBrandProfileAttribute Operation</seealso>
         Task<GetBrandProfileAttributeResponse> GetBrandProfileAttributeAsync(GetBrandProfileAttributeRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -702,8 +932,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetJob">REST API Reference for GetJob Operation</seealso>
         GetJobResponse GetJob(GetJobRequest request);
@@ -732,8 +962,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetJob">REST API Reference for GetJob Operation</seealso>
         Task<GetJobResponse> GetJobAsync(GetJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -758,8 +988,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetNotifyCodeConfiguration">REST API Reference for GetNotifyCodeConfiguration Operation</seealso>
         GetNotifyCodeConfigurationResponse GetNotifyCodeConfiguration(GetNotifyCodeConfigurationRequest request);
@@ -787,11 +1017,115 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetNotifyCodeConfiguration">REST API Reference for GetNotifyCodeConfiguration Operation</seealso>
         Task<GetNotifyCodeConfigurationResponse> GetNotifyCodeConfigurationAsync(GetNotifyCodeConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a paginated list of the agreement acceptances in your account. The response
+        /// doesn't include the agreements. Use the nextToken parameter to retrieve additional
+        /// results. You can filter by the agreementName and acceptanceStatus names.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgreementAcceptances service method.</param>
+        /// <returns>The response from the ListAgreementAcceptances service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementAcceptances">REST API Reference for ListAgreementAcceptances Operation</seealso>
+        ListAgreementAcceptancesResponse ListAgreementAcceptances(ListAgreementAcceptancesRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of the agreement acceptances in your account. The response
+        /// doesn't include the agreements. Use the nextToken parameter to retrieve additional
+        /// results. You can filter by the agreementName and acceptanceStatus names.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgreementAcceptances service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAgreementAcceptances service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementAcceptances">REST API Reference for ListAgreementAcceptances Operation</seealso>
+        Task<ListAgreementAcceptancesResponse> ListAgreementAcceptancesAsync(ListAgreementAcceptancesRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves a paginated list of agreements. The response doesn't include the agreementUrl
+        /// of each agreement. To retrieve the document, use GetAgreement. Use the nextToken parameter
+        /// to retrieve additional results. You can filter by the agreementName and agreementStatus
+        /// names.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgreements service method.</param>
+        /// <returns>The response from the ListAgreements service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreements">REST API Reference for ListAgreements Operation</seealso>
+        ListAgreementsResponse ListAgreements(ListAgreementsRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves a paginated list of agreements. The response doesn't include the agreementUrl
+        /// of each agreement. To retrieve the document, use GetAgreement. Use the nextToken parameter
+        /// to retrieve additional results. You can filter by the agreementName and agreementStatus
+        /// names.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListAgreements service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListAgreements service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreements">REST API Reference for ListAgreements Operation</seealso>
+        Task<ListAgreementsResponse> ListAgreementsAsync(ListAgreementsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -813,8 +1147,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListBrandProfileAttributes">REST API Reference for ListBrandProfileAttributes Operation</seealso>
         ListBrandProfileAttributesResponse ListBrandProfileAttributes(ListBrandProfileAttributesRequest request);
@@ -842,8 +1176,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListBrandProfileAttributes">REST API Reference for ListBrandProfileAttributes Operation</seealso>
         Task<ListBrandProfileAttributesResponse> ListBrandProfileAttributesAsync(ListBrandProfileAttributesRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -865,8 +1199,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListBrandProfiles">REST API Reference for ListBrandProfiles Operation</seealso>
         ListBrandProfilesResponse ListBrandProfiles(ListBrandProfilesRequest request);
@@ -891,8 +1225,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListBrandProfiles">REST API Reference for ListBrandProfiles Operation</seealso>
         Task<ListBrandProfilesResponse> ListBrandProfilesAsync(ListBrandProfilesRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -914,8 +1248,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListJobs">REST API Reference for ListJobs Operation</seealso>
         ListJobsResponse ListJobs(ListJobsRequest request);
@@ -940,8 +1274,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListJobs">REST API Reference for ListJobs Operation</seealso>
         Task<ListJobsResponse> ListJobsAsync(ListJobsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -962,8 +1296,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListNotifyCodeConfigurations">REST API Reference for ListNotifyCodeConfigurations Operation</seealso>
         ListNotifyCodeConfigurationsResponse ListNotifyCodeConfigurations(ListNotifyCodeConfigurationsRequest request);
@@ -987,8 +1321,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListNotifyCodeConfigurations">REST API Reference for ListNotifyCodeConfigurations Operation</seealso>
         Task<ListNotifyCodeConfigurationsResponse> ListNotifyCodeConfigurationsAsync(ListNotifyCodeConfigurationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1014,8 +1348,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListRegistrationsFromBrandProfile">REST API Reference for ListRegistrationsFromBrandProfile Operation</seealso>
         ListRegistrationsFromBrandProfileResponse ListRegistrationsFromBrandProfile(ListRegistrationsFromBrandProfileRequest request);
@@ -1044,8 +1378,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListRegistrationsFromBrandProfile">REST API Reference for ListRegistrationsFromBrandProfile Operation</seealso>
         Task<ListRegistrationsFromBrandProfileResponse> ListRegistrationsFromBrandProfileAsync(ListRegistrationsFromBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1070,8 +1404,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request);
@@ -1099,8 +1433,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1134,8 +1468,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/SendNotifyCodeVerification">REST API Reference for SendNotifyCodeVerification Operation</seealso>
         SendNotifyCodeVerificationResponse SendNotifyCodeVerification(SendNotifyCodeVerificationRequest request);
@@ -1172,8 +1506,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/SendNotifyCodeVerification">REST API Reference for SendNotifyCodeVerification Operation</seealso>
         Task<SendNotifyCodeVerificationResponse> SendNotifyCodeVerificationAsync(SendNotifyCodeVerificationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1201,8 +1535,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/TagResource">REST API Reference for TagResource Operation</seealso>
         TagResourceResponse TagResource(TagResourceRequest request);
@@ -1233,8 +1567,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/TagResource">REST API Reference for TagResource Operation</seealso>
         Task<TagResourceResponse> TagResourceAsync(TagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1259,8 +1593,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UntagResource">REST API Reference for UntagResource Operation</seealso>
         UntagResourceResponse UntagResource(UntagResourceRequest request);
@@ -1288,11 +1622,76 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UntagResource">REST API Reference for UntagResource Operation</seealso>
         Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the
+        /// latest version of the agreement. You can't update an agreement acceptance while its
+        /// status is REVOKED.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAgreementAcceptance service method.</param>
+        /// <returns>The response from the UpdateAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ResourceNotFoundException">
+        /// The request references a resource that does not exist. Verify that the resource identifier
+        /// is correct and try your request again.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateAgreementAcceptance">REST API Reference for UpdateAgreementAcceptance Operation</seealso>
+        UpdateAgreementAcceptanceResponse UpdateAgreementAcceptance(UpdateAgreementAcceptanceRequest request);
+#endif
+
+        /// <summary>
+        /// Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts the
+        /// latest version of the agreement. You can't update an agreement acceptance while its
+        /// status is REVOKED.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateAgreementAcceptance service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateAgreementAcceptance service method, as returned by EndUserMessaging.</returns>
+        /// <exception cref="Amazon.EndUserMessaging.Model.AccessDeniedException">
+        /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ConflictException">
+        /// The request conflicts with the current state of the resource.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.InternalServerException">
+        /// An unexpected error occurred during the processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ResourceNotFoundException">
+        /// The request references a resource that does not exist. Verify that the resource identifier
+        /// is correct and try your request again.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ThrottlingException">
+        /// The request was denied because it exceeded the allowed request rate.
+        /// </exception>
+        /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateAgreementAcceptance">REST API Reference for UpdateAgreementAcceptance Operation</seealso>
+        Task<UpdateAgreementAcceptanceResponse> UpdateAgreementAcceptanceAsync(UpdateAgreementAcceptanceRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -1318,8 +1717,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateBrandProfile">REST API Reference for UpdateBrandProfile Operation</seealso>
         UpdateBrandProfileResponse UpdateBrandProfile(UpdateBrandProfileRequest request);
@@ -1351,8 +1750,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateBrandProfile">REST API Reference for UpdateBrandProfile Operation</seealso>
         Task<UpdateBrandProfileResponse> UpdateBrandProfileAsync(UpdateBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1380,8 +1779,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateBrandProfileAttribute">REST API Reference for UpdateBrandProfileAttribute Operation</seealso>
         UpdateBrandProfileAttributeResponse UpdateBrandProfileAttribute(UpdateBrandProfileAttributeRequest request);
@@ -1412,8 +1811,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateBrandProfileAttribute">REST API Reference for UpdateBrandProfileAttribute Operation</seealso>
         Task<UpdateBrandProfileAttributeResponse> UpdateBrandProfileAttributeAsync(UpdateBrandProfileAttributeRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1443,8 +1842,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateBrandProfileFromRegistration">REST API Reference for UpdateBrandProfileFromRegistration Operation</seealso>
         UpdateBrandProfileFromRegistrationResponse UpdateBrandProfileFromRegistration(UpdateBrandProfileFromRegistrationRequest request);
@@ -1477,8 +1876,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateBrandProfileFromRegistration">REST API Reference for UpdateBrandProfileFromRegistration Operation</seealso>
         Task<UpdateBrandProfileFromRegistrationResponse> UpdateBrandProfileFromRegistrationAsync(UpdateBrandProfileFromRegistrationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1508,8 +1907,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateNotifyCodeConfiguration">REST API Reference for UpdateNotifyCodeConfiguration Operation</seealso>
         UpdateNotifyCodeConfigurationResponse UpdateNotifyCodeConfiguration(UpdateNotifyCodeConfigurationRequest request);
@@ -1542,8 +1941,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateNotifyCodeConfiguration">REST API Reference for UpdateNotifyCodeConfiguration Operation</seealso>
         Task<UpdateNotifyCodeConfigurationResponse> UpdateNotifyCodeConfigurationAsync(UpdateNotifyCodeConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1572,8 +1971,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateRegistrationsFromBrandProfile">REST API Reference for UpdateRegistrationsFromBrandProfile Operation</seealso>
         UpdateRegistrationsFromBrandProfileResponse UpdateRegistrationsFromBrandProfile(UpdateRegistrationsFromBrandProfileRequest request);
@@ -1605,8 +2004,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateRegistrationsFromBrandProfile">REST API Reference for UpdateRegistrationsFromBrandProfile Operation</seealso>
         Task<UpdateRegistrationsFromBrandProfileResponse> UpdateRegistrationsFromBrandProfileAsync(UpdateRegistrationsFromBrandProfileRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1629,8 +2028,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ValidateNotifyCodeVerification">REST API Reference for ValidateNotifyCodeVerification Operation</seealso>
         ValidateNotifyCodeVerificationResponse ValidateNotifyCodeVerification(ValidateNotifyCodeVerificationRequest request);
@@ -1656,8 +2055,8 @@ namespace Amazon.EndUserMessaging
         /// The request was denied because it exceeded the allowed request rate.
         /// </exception>
         /// <exception cref="Amazon.EndUserMessaging.Model.ValidationException">
-        /// A standard error for input validation failures. This should be thrown by services
-        /// when a member of the input structure falls outside of the modeled or documented constraints.
+        /// The input fails to satisfy the constraints specified by the service. Check your request
+        /// parameters and retry the request.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ValidateNotifyCodeVerification">REST API Reference for ValidateNotifyCodeVerification Operation</seealso>
         Task<ValidateNotifyCodeVerificationResponse> ValidateNotifyCodeVerificationAsync(ValidateNotifyCodeVerificationRequest request, CancellationToken cancellationToken = default(CancellationToken));
