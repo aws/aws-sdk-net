@@ -60,6 +60,13 @@ namespace Amazon.Omics.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("manifestLogStream", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.ManifestLogStream = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("runLogStream", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
