@@ -26,6 +26,70 @@ namespace AWSSDKDocSamples.Amazon.SimpleEmailV2.Generated
             #endregion
         }
 
+        public void SimpleEmailServiceV2CreateExportJob()
+        {
+            #region CreateExportJob-1
+
+            var client = new AmazonSimpleEmailServiceV2Client();
+            var response = client.CreateExportJob(new CreateExportJobRequest
+            {
+                ExportDataSource = new ExportDataSource { MetricsDataSource = new MetricsDataSource {
+                    Dimensions = new Dictionary<string, List<string>> {
+                        { "ISP", new List<string> {
+                            "*"
+                        } }
+                    },
+                    EndDate = new DateTime(2023, 7, 2, 0, 0, 0, DateTimeKind.Utc),
+                    Metrics = new List<ExportMetric> {
+                        new ExportMetric {
+                            Aggregation = "VOLUME",
+                            Name = "SEND"
+                        },
+                        new ExportMetric {
+                            Aggregation = "VOLUME",
+                            Name = "COMPLAINT"
+                        },
+                        new ExportMetric {
+                            Aggregation = "RATE",
+                            Name = "COMPLAINT"
+                        }
+                    },
+                    Namespace = "VDM",
+                    StartDate = new DateTime(2023, 7, 1, 0, 0, 0, DateTimeKind.Utc)
+                } },
+                ExportDestination = new ExportDestination { DataFormat = "CSV" }
+            });
+
+            string jobId = response.JobId;
+
+            #endregion
+        }
+
+        public void SimpleEmailServiceV2CreateExportJob()
+        {
+            #region CreateExportJob-2
+
+            var client = new AmazonSimpleEmailServiceV2Client();
+            var response = client.CreateExportJob(new CreateExportJobRequest
+            {
+                ExportDataSource = new ExportDataSource { MessageInsightsDataSource = new MessageInsightsDataSource {
+                    EndDate = new DateTime(2023, 7, 2, 0, 0, 0, DateTimeKind.Utc),
+                    Exclude = new MessageInsightsFilters { FromEmailAddress = new List<string> {
+                        "hello@example.com"
+                    } },
+                    Include = new MessageInsightsFilters { Subject = new List<string> {
+                        "Hello"
+                    } },
+                    StartDate = new DateTime(2023, 7, 1, 0, 0, 0, DateTimeKind.Utc)
+                } },
+                ExportDestination = new ExportDestination { DataFormat = "CSV" }
+            });
+
+            string jobId = response.JobId;
+
+            #endregion
+        }
+
         public void SimpleEmailServiceV2GetEmailAddressInsights()
         {
             #region GetEmailAddressInsights-1

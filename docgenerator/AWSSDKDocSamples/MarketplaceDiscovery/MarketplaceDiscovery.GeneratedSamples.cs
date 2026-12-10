@@ -213,6 +213,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             string offerName = response.OfferName;
             PricingModel pricingModel = response.PricingModel;
             string replacementAgreementId = response.ReplacementAgreementId;
+            Dictionary<string, List<SellerComplianceDocument>> sellerComplianceDocuments = response.SellerComplianceDocuments;
             SellerInformation sellerOfRecord = response.SellerOfRecord;
 
             #endregion
@@ -221,6 +222,33 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
         public void MarketplaceDiscoveryGetOffer()
         {
             #region GetOffer-2
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.GetOffer(new GetOfferRequest
+            {
+                Locale = "en-US",
+                OfferId = "offer-sampleContractId"
+            });
+
+            string agreementProposalId = response.AgreementProposalId;
+            string amendmentAgreementId = response.AmendmentAgreementId;
+            List<OfferAssociatedEntity> associatedEntities = response.AssociatedEntities;
+            DateTime? availableFromTime = response.AvailableFromTime;
+            List<PurchaseOptionBadge> badges = response.Badges;
+            string catalog = response.Catalog;
+            DateTime? expirationTime = response.ExpirationTime;
+            string locale = response.Locale;
+            string offerId = response.OfferId;
+            string offerName = response.OfferName;
+            PricingModel pricingModel = response.PricingModel;
+            SellerInformation sellerOfRecord = response.SellerOfRecord;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryGetOffer()
+        {
+            #region GetOffer-3
 
             var client = new AmazonMarketplaceDiscoveryClient();
             var response = client.GetOffer(new GetOfferRequest
@@ -246,7 +274,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
 
         public void MarketplaceDiscoveryGetOffer()
         {
-            #region GetOffer-3
+            #region GetOffer-4
 
             var client = new AmazonMarketplaceDiscoveryClient();
             var response = client.GetOffer(new GetOfferRequest
@@ -272,7 +300,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
 
         public void MarketplaceDiscoveryGetOffer()
         {
-            #region GetOffer-4
+            #region GetOffer-5
 
             var client = new AmazonMarketplaceDiscoveryClient();
             var response = client.GetOffer(new GetOfferRequest
@@ -491,7 +519,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.GetOfferTerms(new GetOfferTermsRequest
             {
                 Locale = "en-US",
-                OfferId = "offer-sampleRenewalId"
+                OfferId = "offer-sampleVariableAutoApproveId"
             });
 
             string locale = response.Locale;
@@ -508,7 +536,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.GetOfferTerms(new GetOfferTermsRequest
             {
                 Locale = "en-US",
-                OfferId = "offer-sampleRenewalFixedId"
+                OfferId = "offer-sampleRenewalId"
             });
 
             string locale = response.Locale;
@@ -525,7 +553,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.GetOfferTerms(new GetOfferTermsRequest
             {
                 Locale = "en-US",
-                OfferId = "offer-sampleRenewalNoPriceIncreaseId"
+                OfferId = "offer-sampleRenewalFixedId"
             });
 
             string locale = response.Locale;
@@ -542,7 +570,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.GetOfferTerms(new GetOfferTermsRequest
             {
                 Locale = "en-US",
-                OfferId = "offer-sampleSupportId"
+                OfferId = "offer-sampleRenewalNoPriceIncreaseId"
             });
 
             string locale = response.Locale;
@@ -559,7 +587,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.GetOfferTerms(new GetOfferTermsRequest
             {
                 Locale = "en-US",
-                OfferId = "offer-sampleValidityId"
+                OfferId = "offer-sampleSupportId"
             });
 
             string locale = response.Locale;
@@ -571,6 +599,23 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
         public void MarketplaceDiscoveryGetOfferTerms()
         {
             #region GetOfferTerms-13
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.GetOfferTerms(new GetOfferTermsRequest
+            {
+                Locale = "en-US",
+                OfferId = "offer-sampleValidityId"
+            });
+
+            string locale = response.Locale;
+            List<OfferTerm> offerTerms = response.OfferTerms;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryGetOfferTerms()
+        {
+            #region GetOfferTerms-14
 
             var client = new AmazonMarketplaceDiscoveryClient();
             var response = client.GetOfferTerms(new GetOfferTermsRequest
@@ -941,6 +986,23 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             {
                 Locale = "en-US",
                 ProductId = "prod-sampleSmModelId"
+            });
+
+            List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
+            string locale = response.Locale;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryListFulfillmentOptions()
+        {
+            #region ListFulfillmentOptions-13
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
+            {
+                Locale = "en-US",
+                ProductId = "prod-sampleEcrPublicId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
