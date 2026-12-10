@@ -34,7 +34,17 @@ namespace Amazon.Runtime
         InvokeOptionsBase Options { get; }
         RequestMetrics Metrics { get; }
         ISigner Signer { get; set; }
+
+        /// <summary>
+        /// The identity the auth scheme resolved for this request: the credentials provider for AWS signing, or the
+        /// token for bearer authentication. A provider can refresh after the request is signed, so
+        /// <see cref="ResolvedCredentials"/> records the credentials that signed it.
+        /// </summary>
         BaseIdentity Identity { get; set; }
+
+        /// <summary>
+        /// The credentials passed to the service client's constructor, or <c>null</c> when none were passed.
+        /// </summary>
         AWSCredentials ExplicitAWSCredentials { get; }
 
         /// <summary>

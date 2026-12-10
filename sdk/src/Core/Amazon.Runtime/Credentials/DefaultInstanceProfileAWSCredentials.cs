@@ -35,10 +35,10 @@ namespace Amazon.Runtime
     /// <see cref="GenerateNewCredentials"/>.
     /// <para />
     /// As in earlier versions of the SDK, it also looks for newer credentials every 2 minutes, through a background
-    /// refresh that never blocks callers and follows the refresh backoff. <see cref="InstanceProfileAWSCredentials"/>
-    /// does the same. IMDS rotates in new credentials well before
-    /// the current ones expire, and the instance's IAM role can be replaced, so this keeps the cached credentials recent
-    /// instead of holding them until their refresh window, which for 6-hour credentials opens after about 5 hours.
+    /// refresh that never blocks callers and follows the refresh backoff. It looks up the instance's IAM role on each
+    /// fetch, so it picks up rotated credentials and a replaced role long before the refresh window, which for 6-hour
+    /// credentials opens after about 5 hours. <see cref="InstanceProfileAWSCredentials"/> uses the same schedule, but
+    /// only for the role it was created with.
     /// <para />
     /// There is no process-wide instance. Each <see cref="Amazon.Runtime.Credentials.DefaultAWSCredentialsIdentityResolver"/>
     /// instance and <see cref="FallbackCredentialsFactory"/> own one, and a credential_source=Ec2InstanceMetadata
