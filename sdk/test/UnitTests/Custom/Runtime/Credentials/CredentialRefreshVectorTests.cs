@@ -90,7 +90,7 @@ namespace AWSSDK.UnitTests
         private const string TestCasesFileName = "credential-refresh-tests.json";
 
         // The number of cases in the embedded copy. Update it together with the copy.
-        private const int ExpectedTestCaseCount = 25;
+        private const int ExpectedTestCaseCount = 26;
 
         private const string DefaultCachedAccessKeyId = "AKID-CACHED";
         private static readonly DateTime T0 = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
@@ -109,6 +109,7 @@ namespace AWSSDK.UnitTests
         private const string AdvanceTimeStep = "advanceTime";
         private const string FreshCredentialsResponse = "freshCredentials";
         private const string StaleCredentialsResponse = "staleCredentials";
+        private const string SameCredentialsResponse = "sameCredentials";
         private const string ErrorResponse = "error";
         private const string NonRecoverableErrorResponse = "nonRecoverableError";
         private const string NewCredentialsResult = "newCredentials";
@@ -441,7 +442,7 @@ namespace AWSSDK.UnitTests
                     case GetCredentialsStep:
                         CheckProperties(stepElement, stepContext, "type", "documentation", "response", "lifetimeSeconds", "expected");
                         step.Response = OptionalEnum(stepElement, "response", stepContext,
-                            FreshCredentialsResponse, StaleCredentialsResponse, ErrorResponse, NonRecoverableErrorResponse);
+                            FreshCredentialsResponse, StaleCredentialsResponse, SameCredentialsResponse, ErrorResponse, NonRecoverableErrorResponse);
                         step.LifetimeSeconds = OptionalInt(stepElement, "lifetimeSeconds");
                         var expectedElement = Required(stepElement, "expected", stepContext);
                         CheckProperties(expectedElement, stepContext + " expected", "result", "sourceContacted", "rateLimited", "advisoryWindowSeconds");
@@ -687,6 +688,18 @@ namespace AWSSDK.UnitTests
                         var stale = new ImmutableCredentials("AKID-STALE-" + n, "stale-secret-" + n, "stale-token-" + n);
                         Volatile.Write(ref _lastStaleCredentials, stale);
                         return new CredentialsRefreshState(stale, now, _timeProvider);
+                    }
+                    case SameCredentialsResponse:
+                    {
+                        // Unexpired credentials carrying the access key ID the provider already holds: what IMDS, a
+                        // container endpoint or the credential daemon returns until it rotates them. After an
+                        // Invalidate() that recorded that key this is a failed refresh, not a success, so the
+                        // provider keeps the cached credentials and applies the refresh backoff.
+                        var held = State?.Credentials;
+                        if (held == null)
+                            throw new InvalidDataException("a sameCredentials response needs cached credentials to repeat");
+                        var same = new ImmutableCredentials(held.AccessKey, held.SecretKey, held.Token);
+                        return new CredentialsRefreshState(same, now + lifetime, _timeProvider);
                     }
                     case ErrorResponse:
                     {

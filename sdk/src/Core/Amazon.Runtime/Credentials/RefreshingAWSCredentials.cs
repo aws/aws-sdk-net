@@ -415,8 +415,8 @@ namespace Amazon.Runtime
         /// 5 minutes; more than 20 and less than 90 minutes: 15 minutes; 90 minutes or more: 60 minutes), measured from
         /// the expiration that the credential source reported. Reading the property then returns the window chosen for
         /// the current credentials, or 5 minutes when no lifetime is known (for example, before the first fetch).
-        /// Credentials that are already inside their window when they are fetched do not start a background refresh;
-        /// they are refreshed when they reach <see cref="Expiration"/>.
+        /// Credentials whose lifetime is no longer than their window are inside it when they are fetched, so each call
+        /// that finds them there starts a background refresh, unless one is already running or the refresh backoff applies.
         /// <para />
         /// For these providers, a value that is set is used instead of the lifetime table for credentials fetched after
         /// it is set; credentials that are already cached keep the window chosen when they were fetched. The value is
@@ -462,9 +462,9 @@ namespace Amazon.Runtime
         /// A provider that opts in gets this behavior:
         /// <list type="bullet">
         /// <item><description>Refresh timing: unless <see cref="PreemptExpiryTime"/> is set, the background refresh
-        /// window is chosen from the lifetime of each set of credentials when they are fetched. Credentials that are
-        /// already inside their window when they are fetched are refreshed when they reach <see cref="Expiration"/>,
-        /// not in the background on every call.</description></item>
+        /// window is chosen from the lifetime of each set of credentials when they are fetched. Credentials whose
+        /// lifetime is no longer than their window are inside it when they are fetched, so each call that finds them
+        /// there starts a background refresh, unless one is already running or the refresh backoff applies.</description></item>
         /// <item><description>Failed refreshes: the cached credentials are returned, even if they have expired, and
         /// <see cref="GetCredentials()"/> does not contact the credential source again until the refresh backoff has
         /// elapsed. The backoff is random, between 1 minute and half the time the cached credentials have left, at most
@@ -2361,7 +2361,9 @@ namespace Amazon.Runtime
         /// and does not apply it: every call that finds the cached
         /// credentials too close to expiry contacts the credential source, and a failure is thrown to the caller rather
         /// than returning the cached credentials. A non-recoverable error is raised as <see cref="GetCredentials()"/>
-        /// raises it, but it is not cached.
+        /// raises it, but it is not cached. After <see cref="Invalidate(ImmutableCredentials)"/>, a response that
+        /// carries the access key ID a service rejected is a failed refresh, not a success: the cached credentials are
+        /// kept, the refresh backoff is applied, and an <see cref="AmazonClientException"/> is thrown.
         /// <para />
         /// The EC2 instance metadata providers, such as <see cref="InstanceProfileAWSCredentials"/>, do not apply
         /// <paramref name="minimumLifetime"/>: the instance metadata service returns the same credentials until it rotates
@@ -2385,6 +2387,8 @@ namespace Amazon.Runtime
                 return tempState.Credentials;
 
             _updateGeneratedCredentialsSemaphore.Wait();
+            var clearCount = Volatile.Read(ref _clearCount);
+            var returnedRejectedCredentials = false;
             try
             {
                 // Re-check under the lock in case another thread refreshed first.
@@ -2393,6 +2397,8 @@ namespace Amazon.Runtime
                     return tempState.Credentials;
 
                 var newState = GenerateNewCredentialsInFetchScope();
+                returnedRejectedCredentials = ReturnsRejectedCredentials(newState);
+                ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 LogCredentialsBelowMinimumLifetime(newState, minimumLifetime);
 
@@ -2414,6 +2420,11 @@ namespace Amazon.Runtime
                 if (ReferenceEquals(raised, e))
                     throw;
                 throw raised;
+            }
+            catch (Exception) when (UsesManagedRefreshLifecycle)
+            {
+                OnRecoverableMinimumLifetimeRefreshFailure(returnedRejectedCredentials, clearCount);
+                throw;
             }
             finally
             {
@@ -2437,6 +2448,8 @@ namespace Amazon.Runtime
                 return tempState.Credentials;
 
             await _updateGeneratedCredentialsSemaphore.WaitAsync().ConfigureAwait(false);
+            var clearCount = Volatile.Read(ref _clearCount);
+            var returnedRejectedCredentials = false;
             try
             {
                 // Re-check under the lock in case another thread refreshed first.
@@ -2445,6 +2458,8 @@ namespace Amazon.Runtime
                     return tempState.Credentials;
 
                 var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
+                returnedRejectedCredentials = ReturnsRejectedCredentials(newState);
+                ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
                 LogCredentialsBelowMinimumLifetime(newState, minimumLifetime);
 
@@ -2464,11 +2479,37 @@ namespace Amazon.Runtime
                     throw;
                 throw raised;
             }
+            catch (Exception) when (UsesManagedRefreshLifecycle)
+            {
+                OnRecoverableMinimumLifetimeRefreshFailure(returnedRejectedCredentials, clearCount);
+                throw;
+            }
             finally
             {
                 _updateGeneratedCredentialsSemaphore.Release();
             }
         }
+
+        /// <summary>
+        /// Applies the rules for rejected credentials to a recoverable failure of
+        /// <see cref="GetCredentials(TimeSpan)"/> or <see cref="GetCredentialsAsync(TimeSpan)"/>, which then raise the
+        /// failure to the caller. Caller holds the refresh lock. If a service rejected the cached credentials while
+        /// this refresh held the lock, they are expired, as on every other refresh path. If the credential source
+        /// returned credentials that a service rejected, the refresh backoff is also applied: that response is a
+        /// failed refresh, not a success, and the backoff keeps every following rejected request from calling the
+        /// source again. Other failures do not apply the backoff on these overloads.
+        /// </summary>
+        private void OnRecoverableMinimumLifetimeRefreshFailure(bool returnedRejectedCredentials, int clearCount)
+        {
+            // Before the backoff is drawn, so the backoff is the one for credentials with no remaining lifetime.
+            ExpireCachedCredentialsRejectedWhileRefreshing();
+            if (returnedRejectedCredentials)
+                SetRefreshBackoff(clearCount);
+        }
+
+        // True when newState carries an access key ID that Invalidate() recorded as rejected.
+        private bool ReturnsRejectedCredentials(CredentialsRefreshState newState)
+            => IsInvalidatedAccessKeyId(newState?.Credentials?.AccessKey);
 
         /// <summary>
         /// False for providers whose credential source cannot supply longer-lived credentials on request. For them

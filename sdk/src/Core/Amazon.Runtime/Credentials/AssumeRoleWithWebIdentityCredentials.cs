@@ -130,8 +130,8 @@ namespace Amazon.Runtime
             FeatureIdSources.Add(UserAgentFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID);
 
             // PreemptExpiryTime is not set here. The base class chooses the background refresh window from the
-            // lifetime of each set of credentials (5 minutes for a lifetime of 20 minutes or less), and it does not
-            // start a background refresh for credentials that are already inside that window when they are fetched
+            // lifetime of each set of credentials (5 minutes for a lifetime of 20 minutes or less), so 15-minute
+            // credentials, the shortest STS issues, are not inside their window when they are fetched
             // (https://github.com/aws/aws-sdk-net/issues/4313). A value that the caller sets takes precedence.
         }
 

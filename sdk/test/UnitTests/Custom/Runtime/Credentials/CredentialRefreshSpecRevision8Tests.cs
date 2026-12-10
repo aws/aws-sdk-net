@@ -135,6 +135,68 @@ namespace AWSSDK.UnitTests
             Assert.AreEqual(2, creds.SourceCalls, "a successful refresh leaves no backoff and no recorded rejection");
         }
 
+        private static Task<ImmutableCredentials> GetWithMinimumLifetime(RefreshingAWSCredentials creds, TimeSpan minimumLifetime, bool useAsync)
+            => useAsync ? creds.GetCredentialsAsync(minimumLifetime) : Task.Run(() => creds.GetCredentials(minimumLifetime));
+
+        /// <summary>
+        /// GetCredentials(TimeSpan), which the RDS and DSQL auth token generators use, refreshes the same cached
+        /// credentials. After an Invalidate(), a response that carries the rejected key is a failed refresh there
+        /// too: the cached credentials stay expired and the refresh backoff is applied, so the rejection is not undone.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MinimumLifetimeRefreshReturningTheRejectedKey_IsAFailedRefresh(bool useAsync)
+        {
+            var clock = new TestClock(T0);
+            var creds = new StickyKeyCredentials(clock);
+            var initial = await Get(creds, useAsync);
+            creds.Invalidate(initial);
+
+            var e = await Assert.ThrowsExactlyAsync<AmazonClientException>(
+                () => GetWithMinimumLifetime(creds, TimeSpan.FromMinutes(15), useAsync));
+            StringAssert.Contains(e.Message, "returned the credentials that the service rejected");
+            Assert.AreEqual(2, creds.SourceCalls);
+            Assert.IsTrue(creds.Expiration.Value.ToUniversalTime() <= T0, "the rejected credentials stay expired");
+
+            // The backoff is armed, so the next call is served from the cache without contacting the source.
+            clock.Now = T0 + TimeSpan.FromSeconds(1);
+            Assert.AreEqual(initial.AccessKey, (await Get(creds, useAsync)).AccessKey);
+            Assert.AreEqual(2, creds.SourceCalls, "the refresh backoff suppresses another source call");
+        }
+
+        /// <summary>
+        /// A GetCredentials(TimeSpan) refresh holds the lock when a service rejects the cached credentials, so
+        /// Invalidate() can only record the key. When that refresh then fails, the cached credentials are expired,
+        /// as on every other refresh path, so the next call refreshes instead of signing with the rejected key.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MinimumLifetimeRefreshFailing_ExpiresCredentialsRejectedWhileItHeldTheLock(bool useAsync)
+        {
+            var clock = new TestClock(T0);
+            var creds = new StickyKeyCredentials(clock);
+            var initial = await Get(creds, useAsync);
+
+            creds.CloseGate();
+            creds.FailNextRefresh = true;
+            // A minimum lifetime longer than the cached 60 minutes forces the refresh.
+            var refresh = Task.Run(() => GetWithMinimumLifetime(creds, TimeSpan.FromMinutes(61), useAsync));
+            Assert.IsTrue(SpinWait.SpinUntil(() => creds.SourceCalls == 2, WaitTimeout), "the refresh did not start");
+
+            creds.Invalidate(initial); // the lock is held, so the key is only recorded
+            creds.OpenGate();
+            await Assert.ThrowsExactlyAsync<AmazonClientException>(() => refresh);
+
+            Assert.IsTrue(creds.Expiration.Value.ToUniversalTime() <= T0, "the credentials rejected during the refresh are expired");
+
+            // The next call refreshes. The source still returns the rejected key, which is a failed refresh, so the
+            // cached credentials are served.
+            Assert.AreEqual(initial.AccessKey, (await Get(creds, useAsync)).AccessKey);
+            Assert.AreEqual(3, creds.SourceCalls, "the next call refreshed instead of using the rejected credentials");
+        }
+
         // --------------------------------------------- Invalidate() while the refresh lock is held
 
         /// <summary>
