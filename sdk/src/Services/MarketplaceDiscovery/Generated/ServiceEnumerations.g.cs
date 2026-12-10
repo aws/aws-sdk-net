@@ -196,6 +196,11 @@ namespace Amazon.MarketplaceDiscovery
         public static readonly FulfillmentOptionType API = new FulfillmentOptionType("API");
 
         /// <summary>
+        /// Constant AWS_VPC_SSE_CONNECT for FulfillmentOptionType
+        /// </summary>
+        public static readonly FulfillmentOptionType AWS_VPC_SSE_CONNECT = new FulfillmentOptionType("AWS_VPC_SSE_CONNECT");
+
+        /// <summary>
         /// Constant CLOUDFORMATION_TEMPLATE for FulfillmentOptionType
         /// </summary>
         public static readonly FulfillmentOptionType CLOUDFORMATION_TEMPLATE = new FulfillmentOptionType("CLOUDFORMATION_TEMPLATE");
@@ -206,6 +211,11 @@ namespace Amazon.MarketplaceDiscovery
         public static readonly FulfillmentOptionType CONTAINER = new FulfillmentOptionType("CONTAINER");
 
         /// <summary>
+        /// Constant DATA_AS_A_SERVICE for FulfillmentOptionType
+        /// </summary>
+        public static readonly FulfillmentOptionType DATA_AS_A_SERVICE = new FulfillmentOptionType("DATA_AS_A_SERVICE");
+
+        /// <summary>
         /// Constant DATA_EXCHANGE for FulfillmentOptionType
         /// </summary>
         public static readonly FulfillmentOptionType DATA_EXCHANGE = new FulfillmentOptionType("DATA_EXCHANGE");
@@ -214,6 +224,11 @@ namespace Amazon.MarketplaceDiscovery
         /// Constant EC2_IMAGE_BUILDER_COMPONENT for FulfillmentOptionType
         /// </summary>
         public static readonly FulfillmentOptionType EC2_IMAGE_BUILDER_COMPONENT = new FulfillmentOptionType("EC2_IMAGE_BUILDER_COMPONENT");
+
+        /// <summary>
+        /// Constant ECR_PUBLIC for FulfillmentOptionType
+        /// </summary>
+        public static readonly FulfillmentOptionType ECR_PUBLIC = new FulfillmentOptionType("ECR_PUBLIC");
 
         /// <summary>
         /// Constant EKS_ADD_ON for FulfillmentOptionType
@@ -229,6 +244,11 @@ namespace Amazon.MarketplaceDiscovery
         /// Constant PROFESSIONAL_SERVICES for FulfillmentOptionType
         /// </summary>
         public static readonly FulfillmentOptionType PROFESSIONAL_SERVICES = new FulfillmentOptionType("PROFESSIONAL_SERVICES");
+
+        /// <summary>
+        /// Constant RTB_MODULE for FulfillmentOptionType
+        /// </summary>
+        public static readonly FulfillmentOptionType RTB_MODULE = new FulfillmentOptionType("RTB_MODULE");
 
         /// <summary>
         /// Constant SAAS for FulfillmentOptionType
@@ -617,6 +637,11 @@ namespace Amazon.MarketplaceDiscovery
     /// </summary>
     public class PurchaseOptionBadgeType : ConstantClass
     {
+        /// <summary>
+        /// Constant AMENDMENT for PurchaseOptionBadgeType
+        /// </summary>
+        public static readonly PurchaseOptionBadgeType AMENDMENT = new PurchaseOptionBadgeType("AMENDMENT");
+
         /// <summary>
         /// Constant AUTO_RENEW for PurchaseOptionBadgeType
         /// </summary>
@@ -1301,6 +1326,52 @@ namespace Amazon.MarketplaceDiscovery
     }
 
     /// <summary>
+    /// Constants used for properties of type SellerComplianceDocumentType.
+    /// </summary>
+    public class SellerComplianceDocumentType : ConstantClass
+    {
+        /// <summary>
+        /// Constant IN_FORM_41 for SellerComplianceDocumentType
+        /// </summary>
+        public static readonly SellerComplianceDocumentType IN_FORM_41 = new SellerComplianceDocumentType("IN_FORM_41");
+
+        /// <summary>
+        /// Constant IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION for SellerComplianceDocumentType
+        /// </summary>
+        public static readonly SellerComplianceDocumentType IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION = new SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION");
+
+        /// <summary>
+        /// Constant IN_TAX_RESIDENCY_CERTIFICATE for SellerComplianceDocumentType
+        /// </summary>
+        public static readonly SellerComplianceDocumentType IN_TAX_RESIDENCY_CERTIFICATE = new SellerComplianceDocumentType("IN_TAX_RESIDENCY_CERTIFICATE");
+
+        /// <summary>
+        /// Constructs a custom SellerComplianceDocumentType for a value not among the defined constants.
+        /// </summary>
+        public SellerComplianceDocumentType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SellerComplianceDocumentType FindValue(string value)
+        {
+            return FindValue<SellerComplianceDocumentType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SellerComplianceDocumentType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SellerEngagementContentType.
     /// </summary>
     public class SellerEngagementContentType : ConstantClass
@@ -1713,6 +1784,52 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator ValidationExceptionReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type VariablePaymentRequestApprovalStrategy.
+    /// </summary>
+    public class VariablePaymentRequestApprovalStrategy : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO_APPROVE_ON_CREATION for VariablePaymentRequestApprovalStrategy
+        /// </summary>
+        public static readonly VariablePaymentRequestApprovalStrategy AUTO_APPROVE_ON_CREATION = new VariablePaymentRequestApprovalStrategy("AUTO_APPROVE_ON_CREATION");
+
+        /// <summary>
+        /// Constant AUTO_APPROVE_ON_EXPIRATION for VariablePaymentRequestApprovalStrategy
+        /// </summary>
+        public static readonly VariablePaymentRequestApprovalStrategy AUTO_APPROVE_ON_EXPIRATION = new VariablePaymentRequestApprovalStrategy("AUTO_APPROVE_ON_EXPIRATION");
+
+        /// <summary>
+        /// Constant WAIT_FOR_APPROVAL for VariablePaymentRequestApprovalStrategy
+        /// </summary>
+        public static readonly VariablePaymentRequestApprovalStrategy WAIT_FOR_APPROVAL = new VariablePaymentRequestApprovalStrategy("WAIT_FOR_APPROVAL");
+
+        /// <summary>
+        /// Constructs a custom VariablePaymentRequestApprovalStrategy for a value not among the defined constants.
+        /// </summary>
+        public VariablePaymentRequestApprovalStrategy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VariablePaymentRequestApprovalStrategy FindValue(string value)
+        {
+            return FindValue<VariablePaymentRequestApprovalStrategy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VariablePaymentRequestApprovalStrategy(string value)
         {
             return FindValue(value);
         }

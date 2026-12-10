@@ -54,8 +54,9 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// Gets and sets the property FilterValues. 
         /// <para>
         /// The values to filter by. Term filters accept multiple values, and a result matches
-        /// if it has any of them. Range filters accept a single value. The supported values for
-        /// each <c>filterType</c> are as follows:
+        /// if it has any of them. Range filters accept a single value. For filter types that
+        /// have a facet type of the same name, use <c>SearchFacets</c> to retrieve the available
+        /// values. The supported values for each <c>filterType</c> are as follows:
         /// </para>
         ///  <dl> <dt>CATEGORY</dt> <dd> 
         /// <para>
@@ -127,11 +128,7 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// <para>
         /// The single value <c>HAS_TRUST_CENTER</c>. Matches listings that have a trust center.
         /// </para>
-        ///  </dd> </dl> 
-        /// <para>
-        /// Use <c>SearchFacets</c> to retrieve the values available for <c>CATEGORY</c>, <c>PUBLISHER</c>,
-        /// <c>CERTIFICATES</c>, <c>SPECIALIZATION</c>, and <c>SPECIALIZATION_CATEGORY</c>.
-        /// </para>
+        ///  </dd> </dl>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

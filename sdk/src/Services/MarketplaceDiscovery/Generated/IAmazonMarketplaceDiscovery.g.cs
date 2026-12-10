@@ -51,8 +51,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the GetListing service method.</param>
         /// <returns>The response from the GetListing service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -82,8 +84,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the GetListing service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -110,8 +114,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the GetOffer service method.</param>
         /// <returns>The response from the GetOffer service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -141,8 +147,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the GetOffer service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -170,8 +178,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the GetOfferSet service method.</param>
         /// <returns>The response from the GetOfferSet service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -202,8 +212,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the GetOfferSet service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -232,8 +244,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the GetOfferTerms service method.</param>
         /// <returns>The response from the GetOfferTerms service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -265,8 +279,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the GetOfferTerms service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -293,8 +309,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the GetProduct service method.</param>
         /// <returns>The response from the GetProduct service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -324,8 +342,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the GetProduct service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -354,8 +374,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the ListFulfillmentOptions service method.</param>
         /// <returns>The response from the ListFulfillmentOptions service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -387,8 +409,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the ListFulfillmentOptions service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -412,12 +436,24 @@ namespace Amazon.MarketplaceDiscovery
         /// Retrieves the requested attributes for a listing, including case studies and trust
         /// center information. The operation returns results in pages. Use <c>nextToken</c> to
         /// retrieve the next page.
+        /// 
+        ///  <important> 
+        /// <para>
+        ///  <b>Do not depend on the order of attribute types in the response.</b> The order does
+        /// not follow the order of the values in <c>attributeTypes</c>. The service does not
+        /// guarantee any order between attribute types, and the order can change without notice.
+        /// You should identify each entry by the attribute type it contains instead of relying
+        /// on its position in the list.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListListingAttributes service method.</param>
         /// <returns>The response from the ListListingAttributes service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -441,6 +477,16 @@ namespace Amazon.MarketplaceDiscovery
         /// Retrieves the requested attributes for a listing, including case studies and trust
         /// center information. The operation returns results in pages. Use <c>nextToken</c> to
         /// retrieve the next page.
+        /// 
+        ///  <important> 
+        /// <para>
+        ///  <b>Do not depend on the order of attribute types in the response.</b> The order does
+        /// not follow the order of the values in <c>attributeTypes</c>. The service does not
+        /// guarantee any order between attribute types, and the order can change without notice.
+        /// You should identify each entry by the attribute type it contains instead of relying
+        /// on its position in the list.
+        /// </para>
+        ///  </important>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListListingAttributes service method.</param>
         /// <param name="cancellationToken">
@@ -448,8 +494,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the ListListingAttributes service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -486,8 +534,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the ListPurchaseOptions service method.</param>
         /// <returns>The response from the ListPurchaseOptions service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -524,8 +574,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the ListPurchaseOptions service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -550,8 +602,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the SearchFacets service method.</param>
         /// <returns>The response from the SearchFacets service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -579,8 +633,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the SearchFacets service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -606,8 +662,10 @@ namespace Amazon.MarketplaceDiscovery
         /// <param name="request">Container for the necessary parameters to execute the SearchListings service method.</param>
         /// <returns>The response from the SearchListings service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.
@@ -636,8 +694,10 @@ namespace Amazon.MarketplaceDiscovery
         /// </param>
         /// <returns>The response from the SearchListings service method, as returned by MarketplaceDiscovery.</returns>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
-        /// You don't have sufficient access to perform this action. Verify that you have the
-        /// required permissions.
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
         /// Unexpected error during processing of the request.

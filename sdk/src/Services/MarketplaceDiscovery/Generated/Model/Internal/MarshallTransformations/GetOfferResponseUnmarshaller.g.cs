@@ -59,6 +59,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("amendmentAgreementId", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.AmendmentAgreementId = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("associatedEntities", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<OfferAssociatedEntity, OfferAssociatedEntityUnmarshaller>(OfferAssociatedEntityUnmarshaller.Instance);
@@ -126,6 +133,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.ReplacementAgreementId = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("sellerComplianceDocuments", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonDictionaryUnmarshaller<string, List<SellerComplianceDocument>, StringUnmarshaller, JsonListUnmarshaller<SellerComplianceDocument, SellerComplianceDocumentUnmarshaller>>(StringUnmarshaller.Instance, new JsonListUnmarshaller<SellerComplianceDocument, SellerComplianceDocumentUnmarshaller>(SellerComplianceDocumentUnmarshaller.Instance));
+                    unmarshalledObject.SellerComplianceDocuments = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

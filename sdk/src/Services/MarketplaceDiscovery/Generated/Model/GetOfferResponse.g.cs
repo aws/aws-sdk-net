@@ -49,6 +49,20 @@ namespace Amazon.MarketplaceDiscovery.Model
         internal bool IsSetAgreementProposalId() => this.AgreementProposalId != null;
 
         /// <summary>
+        /// Gets and sets the property AmendmentAgreementId. 
+        /// <para>
+        /// The identifier of the existing agreement that this offer would amend.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 64)]
+        public string AmendmentAgreementId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AmendmentAgreementId property is set.
+        /// </summary>
+        internal bool IsSetAmendmentAgreementId() => this.AmendmentAgreementId != null;
+
+        /// <summary>
         /// Gets and sets the property AssociatedEntities. 
         /// <para>
         /// The products and offer sets associated with this offer.
@@ -202,6 +216,26 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// Checks to see if the ReplacementAgreementId property is set.
         /// </summary>
         internal bool IsSetReplacementAgreementId() => this.ReplacementAgreementId != null;
+
+        /// <summary>
+        /// Gets and sets the property SellerComplianceDocuments. 
+        /// <para>
+        /// Compliance documents provided by the seller.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 10)]
+        public Dictionary<string, List<SellerComplianceDocument>> SellerComplianceDocuments { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, List<SellerComplianceDocument>>() : null;
+
+        /// <summary>
+        /// Checks to see if the SellerComplianceDocuments property is set.
+        /// </summary>
+        internal bool IsSetSellerComplianceDocuments() => this.SellerComplianceDocuments != null && (this.SellerComplianceDocuments.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property SellerOfRecord. 

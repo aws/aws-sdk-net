@@ -67,6 +67,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("awsVpcSseConnectFulfillmentOption", targetDepth, ref reader))
+                {
+                    var unmarshaller = AwsVpcSseConnectFulfillmentOptionUnmarshaller.Instance;
+                    unmarshalledObject.AwsVpcSseConnectFulfillmentOption = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("cloudFormationFulfillmentOption", targetDepth, ref reader))
                 {
                     var unmarshaller = CloudFormationFulfillmentOptionUnmarshaller.Instance;
@@ -81,6 +88,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("dataAsAServiceFulfillmentOption", targetDepth, ref reader))
+                {
+                    var unmarshaller = DataAsAServiceFulfillmentOptionUnmarshaller.Instance;
+                    unmarshalledObject.DataAsAServiceFulfillmentOption = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("dataExchangeFulfillmentOption", targetDepth, ref reader))
                 {
                     var unmarshaller = DataExchangeFulfillmentOptionUnmarshaller.Instance;
@@ -92,6 +106,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = Ec2ImageBuilderComponentFulfillmentOptionUnmarshaller.Instance;
                     unmarshalledObject.Ec2ImageBuilderComponentFulfillmentOption = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("ecrPublicFulfillmentOption", targetDepth, ref reader))
+                {
+                    var unmarshaller = EcrPublicFulfillmentOptionUnmarshaller.Instance;
+                    unmarshalledObject.EcrPublicFulfillmentOption = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
@@ -113,6 +134,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = ProfessionalServicesFulfillmentOptionUnmarshaller.Instance;
                     unmarshalledObject.ProfessionalServicesFulfillmentOption = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("rtbModuleFulfillmentOption", targetDepth, ref reader))
+                {
+                    var unmarshaller = RtbModuleFulfillmentOptionUnmarshaller.Instance;
+                    unmarshalledObject.RtbModuleFulfillmentOption = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
