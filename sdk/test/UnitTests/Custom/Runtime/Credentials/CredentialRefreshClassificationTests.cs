@@ -697,11 +697,11 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
-        /// The Login Provider SEP's <i>Providing the Access Token</i>: "the SDK <b>MUST</b> validate that the
+        /// The Login provider specification's <i>Providing the Access Token</i>: "the SDK <b>MUST</b> validate that the
         /// <c>accessToken</c> (and its keys) <c>clientId</c>, <c>refreshToken</c>, <c>dpopKey</c> … are present. If
         /// any are missing, they <b>MUST</b> raise an exception." A token missing one of those three cannot be
         /// refreshed, so using it until it expires only delays a failure the customer has to resolve by
-        /// reauthenticating, and the credential refresh SEP's Login list covers it as "present but missing required
+        /// reauthenticating, and the credential refresh specification's Login list covers it as "present but missing required
         /// fields".
         /// </summary>
         [TestMethod]
@@ -849,7 +849,7 @@ namespace AWSSDK.UnitTests
                 var ex = await Assert.ThrowsExactlyAsync<AmazonNonRecoverableCredentialsException>(() => manager.GetTokenAsync(LoginOptions()));
 
                 // The DPoP key is a required field, so this is now detected when the token is loaded, before the
-                // expiry check and before any Sign-In call, as the Login Provider SEP requires.
+                // expiry check and before any Sign-In call, as the Login provider specification requires.
                 StringAssert.Contains(ex.Message, "missing required fields");
                 Assert.AreEqual(0, SigninCalls(signin));
             });
@@ -869,8 +869,8 @@ namespace AWSSDK.UnitTests
                     var manager = new LoginTokenManager(signin.Object, LoginFileCacheReturning(token).Object);
                     var options = LoginOptions();
 
-                    // The refresh fails while the token is still valid. Revision 9 of the credential refresh
-                    // specification requires the provider to report that to the caching resolver instead of
+                    // The refresh fails while the token is still valid. The credential refresh specification
+                    // requires the provider to report that to the caching resolver instead of
                     // returning the existing token, so the resolver keeps its cached credentials and applies the
                     // refresh backoff rather than reading the failure as a success.
                     var stillValid = await Assert.ThrowsExactlyAsync<AmazonClientException>(() => manager.GetTokenAsync(options));
@@ -923,7 +923,7 @@ namespace AWSSDK.UnitTests
                 var ex = Assert.ThrowsExactly<AmazonNonRecoverableCredentialsException>(() => manager.GetToken(LoginOptions()));
 
                 // The DPoP key is a required field, so this is now detected when the token is loaded, before the
-                // expiry check and before any Sign-In call, as the Login Provider SEP requires.
+                // expiry check and before any Sign-In call, as the Login provider specification requires.
                 StringAssert.Contains(ex.Message, "missing required fields");
                 Assert.AreEqual(0, SigninCalls(signin));
             });

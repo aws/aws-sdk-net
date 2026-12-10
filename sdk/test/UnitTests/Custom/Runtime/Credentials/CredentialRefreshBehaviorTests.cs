@@ -1877,7 +1877,7 @@ namespace AWSSDK.UnitTests
             private readonly ManualResetEventSlim _gate = new ManualResetEventSlim(initialState: true);
             // A new access key ID per generation, as every credential source that mints a session does (STS, SSO,
             // Sign-In, Cognito). A source that keeps returning the same key until it rotates -- IMDS, a container
-            // endpoint, the credential daemon -- is covered in CredentialRefreshSpecRevision8Tests, where returning
+            // endpoint, the credential daemon -- is covered in CredentialRefreshInvalidationAndExpirationTests, where returning
             // the rejected key after an Invalidate() has to be treated as a failed refresh.
             private static string AccessKeyIdFor(int generation) => "AKIA_KEY_" + generation;
 

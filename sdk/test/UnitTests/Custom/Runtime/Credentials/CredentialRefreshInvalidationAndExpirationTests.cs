@@ -35,8 +35,8 @@ using Moq;
 namespace AWSSDK.UnitTests
 {
     /// <summary>
-    /// Covers the credential refresh behavior that revision 8 of the specification changed, after the .NET
-    /// implementation of revision 5 shipped:
+    /// Covers how the credential refresh lifecycle handles rejected credentials, SSO token refresh failures and
+    /// responses without an expiration:
     /// <list type="bullet">
     /// <item>a refresh that returns the access key ID a service rejected is a recoverable refresh failure, not a
     /// success, for every provider rather than only token-backed ones and the credential daemon;</item>
@@ -52,7 +52,7 @@ namespace AWSSDK.UnitTests
     /// </list>
     /// </summary>
     [TestClass]
-    public class CredentialRefreshSpecRevision8Tests
+    public class CredentialRefreshInvalidationAndExpirationTests
     {
         private static readonly DateTime T0 = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
         private static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(60);
@@ -200,10 +200,10 @@ namespace AWSSDK.UnitTests
         // --------------------------------------------- Invalidate() while the refresh lock is held
 
         /// <summary>
-        /// <c>Invalidate()</c> does not wait for the refresh lock. Revision 7 dropped the rejection in that case, on
-        /// the premise that the lock holder produces newer credentials -- false for a proactive refresh, which can
-        /// hold the lock across its whole source call and then return the same credentials. Revision 8 records the
-        /// rejected key instead, and the refresh holding the lock checks it before publishing its result.
+        /// <c>Invalidate()</c> does not wait for the refresh lock. The lock holder does not necessarily produce newer
+        /// credentials: a proactive refresh can hold the lock across its whole source call and then return the same
+        /// ones. So the rejected key is recorded, and the refresh holding the lock checks it before publishing its
+        /// result.
         /// </summary>
         [TestMethod]
         public void InvalidateWhileTheRefreshHoldsTheLock_RecordsTheKey_AndThatRefreshFails()
@@ -243,7 +243,7 @@ namespace AWSSDK.UnitTests
 
         /// <summary>
         /// When the refresh that held the lock fails for an unrelated reason, the rejection recorded while it held
-        /// the lock could not move <c>Expiration</c>. Revision 8 applies it before the backoff is drawn, so the
+        /// the lock could not move <c>Expiration</c>. It is applied before the backoff is drawn, so the
         /// backoff is the 60 to 90 seconds for credentials with no remaining lifetime rather than the up-to-10
         /// minutes drawn from the lifetime they had before the service rejected them.
         /// </summary>
@@ -285,9 +285,9 @@ namespace AWSSDK.UnitTests
 
         /// <summary>
         /// A backoff is drawn from the remaining lifetime at the moment it is armed, so one armed while the
-        /// credentials had an hour left can run for 10 minutes. <c>Invalidate()</c> then expires the credentials but
-        /// revision 7 left that backoff running, so the SDK kept signing with rejected credentials for all of it.
-        /// Revision 8 shortens it to the 60 to 90 seconds expired credentials get, without clearing it.
+        /// credentials had an hour left can run for 10 minutes. <c>Invalidate()</c> expires the credentials, and
+        /// leaving that backoff running would keep the SDK signing with rejected credentials for all of it, so it is
+        /// shortened to the 60 to 90 seconds expired credentials get, without being cleared.
         /// </summary>
         [TestMethod]
         public void Invalidate_ShortensABackoffDrawnWhileTheCredentialsHadLifetimeLeft()
@@ -346,8 +346,8 @@ namespace AWSSDK.UnitTests
         /// The SSO token and the role credentials it minted expire on different clocks. While those role credentials
         /// are still valid they still authorize requests, so a transient failure to refresh the expired token --
         /// a throttle or a 5xx from SSO OIDC -- is recoverable: the SDK keeps serving the cached credentials and
-        /// applies the refresh backoff. Revision 7 made this non-recoverable, so one such failure raised
-        /// "Please reauthenticate" over credentials good for another 45 minutes.
+        /// applies the refresh backoff, rather than raising "Please reauthenticate" over credentials good for
+        /// another 45 minutes.
         /// </summary>
         [TestMethod]
         [DataRow(false)]
@@ -402,9 +402,8 @@ namespace AWSSDK.UnitTests
 
         /// <summary>
         /// Some in-scope sources do not guarantee an expiration: a container endpoint can be any local process, and
-        /// the SSO and Cognito service models mark the field optional. Revision 5 cached whatever came back, so a
-        /// response with no expiration produced a cached state no refresh decision could be made from. Revision 8
-        /// requires an error that names the missing field instead.
+        /// the SSO and Cognito service models mark the field optional. Caching such a response would leave a state
+        /// no refresh decision can be made from, so the SDK raises an error that names the missing field instead.
         /// </summary>
         [TestMethod]
         [DataRow(false, ExpirationShape.Omitted)]
@@ -480,7 +479,7 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
-        /// Revision 8 keeps each provider's existing behavior for a response without an expiration, for the whole
+        /// Each provider keeps its existing behavior for a response without an expiration, for the whole
         /// lifetime of those credentials. The EC2 instance metadata providers returned such credentials and resolved
         /// again on the next call, because the missing expiration reads as expired, so they accept them instead of
         /// raising the missing-field error -- and they keep resolving on every call rather than freezing the first
@@ -566,9 +565,9 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
-        /// Revision 9: an SDK that keeps credentials without an expiration after a failed refresh and applies the
+        /// An SDK that keeps credentials without an expiration after a failed refresh and applies the
         /// refresh backoff treats their remaining lifetime as unlimited, so the backoff is drawn from 60 to 600 seconds.
-        /// Measured as a remaining lifetime of zero, which is what a missing expiration reads as, it was 60 to 90.
+        /// Measuring it as a remaining lifetime of zero, which is what a missing expiration reads as, would give 60 to 90.
         /// </summary>
         [TestMethod]
         public async Task Backoff_ForCredentialsWithoutAnExpiration_IsDrawnFrom60To600Seconds()
@@ -605,7 +604,7 @@ namespace AWSSDK.UnitTests
             Assert.IsTrue(draws.All(d => d >= TimeSpan.FromSeconds(60) && d <= TimeSpan.FromSeconds(90)));
         }
 
-        // --------------------------------------------- revision 10: invalidating credentials without an expiration
+        // --------------------------------------------- invalidating credentials without an expiration
 
         // Caches credentials obtained without an expiration, as the EC2 instance metadata providers accept them, and
         // returns the key the last request was signed with.
@@ -624,11 +623,11 @@ namespace AWSSDK.UnitTests
         }
 
         /// <summary>
-        /// Revision 10: invalidation applies to credentials obtained without an expiration, and a refresh response
+        /// Invalidation applies to credentials obtained without an expiration, and a refresh response
         /// without an expiration and with a new access key ID replaces them. Whether a missing expiration fails the
-        /// refresh is decided from what the source returned, not from the expiration invalidation set. Before, the
-        /// cached state had an expiration once invalidated, so every later response without one was a failed refresh
-        /// and the SDK kept signing with the rejected credentials for as long as the process ran.
+        /// refresh is decided from what the source returned, not from the expiration invalidation set. Deciding it
+        /// from that expiration would make every later response without one a failed refresh, so the SDK would keep
+        /// signing with the rejected credentials for as long as the process ran.
         /// </summary>
         [TestMethod]
         public async Task UndatedCredentials_Invalidated_ReplacedByANewKeyWithoutAnExpiration()
@@ -716,7 +715,7 @@ namespace AWSSDK.UnitTests
         // --------------------------------------------- SSO fixtures
 
         private const string SsoStartUrl = "https://d-abc123.awsapps.com/start";
-        private const string SsoCacheFolder = "revision8-test";
+        private const string SsoCacheFolder = "credential-refresh-test";
         private const string SsoCacheFile = "40a89917e3175433e361b710a9d43528d7f1890a.json";
 
         private static SSOTokenManagerGetTokenOptions SsoOptions() => new SSOTokenManagerGetTokenOptions
@@ -977,7 +976,7 @@ namespace AWSSDK.UnitTests
                 public string Message { get; set; }
             }
 
-            private readonly string _factoryName = "credential-revision8-capture-" + Guid.NewGuid().ToString("N");
+            private readonly string _factoryName = "credential-refresh-capture-" + Guid.NewGuid().ToString("N");
             private readonly List<Entry> _entries = new List<Entry>();
             private readonly object _sync = new object();
 

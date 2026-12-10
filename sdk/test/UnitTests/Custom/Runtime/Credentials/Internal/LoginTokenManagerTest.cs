@@ -94,9 +94,8 @@ namespace AWSSDK.UnitTests
         /// refresh, so no refresh backoff is applied and every later request calls Sign-In again. The caching
         /// resolver keeps serving the cached credentials, so the application still receives credentials.
         /// <para />
-        /// Revision 9 of the specification made this explicit for every refresh. Revision 8 required it only for a
-        /// refresh that followed an invalidation, and the Login Provider SEP's "continue to use the existing token"
-        /// is now replaced by it.
+        /// This applies to every refresh, not only one that follows an invalidation, and it replaces the Login
+        /// provider specification's "continue to use the existing token".
         /// </summary>
         [TestMethod]
         public async Task GetTokenAsync_RefreshFailsBeforeExpiry_ReportsTheFailure()

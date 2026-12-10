@@ -30,7 +30,7 @@ namespace AWSSDK.UnitTests
             var loginToken = new LoginToken
             {
                 AccessToken = new LoginImmutableCredentials("key", "secret", "token", DateTime.UtcNow.AddHours(1), "123456789012"),
-                // Required by the Login Provider SEP and validated when the token is loaded.
+                // Required by the Login provider specification and validated when the token is loaded.
                 ClientId = "arn:aws:signin:::devtools/same-device",
                 RefreshToken = "refresh-token",
                 DPoPKey = "dpop-key"
