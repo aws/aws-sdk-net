@@ -164,6 +164,17 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                             {
                                 request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".VolumeInitializationRate", StringUtils.FromInt(item0.Ebs.VolumeInitializationRate.Value));
                             }
+                            if (item0.Ebs.IsSetVolumePlacement())
+                            {
+                                if (item0.Ebs.VolumePlacement.IsSetGroupId())
+                                {
+                                    request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".VolumePlacement" + ".GroupId", StringUtils.FromString(item0.Ebs.VolumePlacement.GroupId));
+                                }
+                                if (item0.Ebs.VolumePlacement.IsSetPartitionNumber())
+                                {
+                                    request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".VolumePlacement" + ".PartitionNumber", StringUtils.FromInt(item0.Ebs.VolumePlacement.PartitionNumber.Value));
+                                }
+                            }
                             if (item0.Ebs.IsSetVolumeSize())
                             {
                                 request.Parameters.Add("BlockDeviceMapping" + "." + index0 + ".Ebs" + ".VolumeSize", StringUtils.FromInt(item0.Ebs.VolumeSize.Value));

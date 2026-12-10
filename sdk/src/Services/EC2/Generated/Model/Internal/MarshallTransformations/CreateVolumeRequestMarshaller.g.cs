@@ -192,6 +192,17 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("VolumeInitializationRate", StringUtils.FromInt(publicRequest.VolumeInitializationRate.Value));
             }
+            if (publicRequest.IsSetVolumePlacement())
+            {
+                if (publicRequest.VolumePlacement.IsSetGroupId())
+                {
+                    request.Parameters.Add("VolumePlacement" + ".GroupId", StringUtils.FromString(publicRequest.VolumePlacement.GroupId));
+                }
+                if (publicRequest.VolumePlacement.IsSetPartitionNumber())
+                {
+                    request.Parameters.Add("VolumePlacement" + ".PartitionNumber", StringUtils.FromInt(publicRequest.VolumePlacement.PartitionNumber.Value));
+                }
+            }
             if (publicRequest.IsSetVolumeType())
             {
                 request.Parameters.Add("VolumeType", StringUtils.FromString(publicRequest.VolumeType));
