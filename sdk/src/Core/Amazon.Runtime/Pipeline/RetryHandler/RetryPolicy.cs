@@ -136,7 +136,7 @@ namespace Amazon.Runtime
             if (canRetry || executionContext.RequestContext.CSMEnabled)
             {
                 var isClockSkewError = IsClockskew(executionContext, exception);
-                if (isClockSkewError || RetryForException(executionContext, exception))
+                if (isClockSkewError || IsRetryableInvalidCredentialError(executionContext, exception) || RetryForException(executionContext, exception))
                 {
                     executionContext.RequestContext.IsLastExceptionRetryable = true;
                     // If CSM is enabled but canRetry was false, we should not retry the request.
@@ -531,6 +531,28 @@ namespace Amazon.Runtime
         }
 
         #endregion
+
+        /// <summary>
+        /// Invalid credential errors (ExpiredToken/ExpiredTokenException) that the operation does not model are retryable
+        /// for every credential type. The request is marked unsigned so the retry resolves credentials again. For
+        /// credentials that support invalidation <see cref="RetryHandler"/> has already invalidated the ones that
+        /// signed the request, so the retry obtains refreshed credentials; for others, such as static credentials, it
+        /// is likely to be rejected again.
+        /// These retries consume retry quota and count toward the maximum attempts like other retryable errors.
+        /// <para />
+        /// The refresh backoff is deliberately not consulted here. While a backoff is active the retry resolves the
+        /// same cached credentials and is likely to fail again, which the credential refresh specification describes
+        /// as the expected outcome; gating on it would make the retry path depend on the credential provider's
+        /// refresh state. The attempt is bounded by the retry quota and the maximum attempts.
+        /// </summary>
+        private static bool IsRetryableInvalidCredentialError(IExecutionContext executionContext, Exception exception)
+        {
+            if (!CredentialsInvalidation.IsInvalidCredentialError(executionContext, exception))
+                return false;
+
+            executionContext.RequestContext.IsSigned = false;
+            return true;
+        }
 
         /// <summary>
         /// Context attribute key for storing the x-amz-retry-after header value (in milliseconds).

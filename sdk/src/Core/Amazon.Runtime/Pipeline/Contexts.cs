@@ -34,8 +34,25 @@ namespace Amazon.Runtime
         InvokeOptionsBase Options { get; }
         RequestMetrics Metrics { get; }
         ISigner Signer { get; set; }
+
+        /// <summary>
+        /// The identity the auth scheme resolved for this request: the credentials provider for AWS signing, or the
+        /// token for bearer authentication. A provider can refresh after the request is signed, so
+        /// <see cref="ResolvedCredentials"/> records the credentials that signed it.
+        /// </summary>
         BaseIdentity Identity { get; set; }
+
+        /// <summary>
+        /// The credentials passed to the service client's constructor, or <c>null</c> when none were passed.
+        /// </summary>
         AWSCredentials ExplicitAWSCredentials { get; }
+
+        /// <summary>
+        /// The credentials the signer resolved and signed this request with, or <c>null</c> when the request was not
+        /// signed with AWS credentials. Set on each signing, so a retry that is signed again records the credentials it
+        /// used. The SDK uses it to invalidate exactly those credentials if the service rejects them as expired.
+        /// </summary>
+        ImmutableCredentials ResolvedCredentials { get; set; }
         IClientConfig ClientConfig { get; }
         IRequest Request { get; set; }
         bool IsSigned { get; set; }
@@ -125,6 +142,9 @@ namespace Amazon.Runtime.Internal
         public ISigner Signer { get; set; }
         public BaseIdentity Identity { get; set; }
         public AWSCredentials ExplicitAWSCredentials { get; set; }
+
+        /// <inheritdoc/>
+        public ImmutableCredentials ResolvedCredentials { get; set; }
         public UserAgentDetails UserAgentDetails
         {
             get

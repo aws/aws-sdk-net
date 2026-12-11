@@ -33,6 +33,9 @@ namespace Amazon.Runtime
     /// </summary>
     public class AssumeRoleAWSCredentials : RefreshingAWSCredentials
     {
+        /// <inheritdoc/>
+        protected sealed override bool UsesManagedRefreshLifecycle => true;
+
         private RegionEndpoint DefaultSTSClientRegion = RegionEndpoint.USEast1;
         private Logger _logger = Logger.GetLogger(typeof(AssumeRoleAWSCredentials));
 
@@ -87,26 +90,15 @@ namespace Amazon.Runtime
             Options = options;
             FeatureIdSources.Add(UserAgentFeatureId.CREDENTIALS_STS_ASSUME_ROLE);
 
-            // The minimum duration for AssumeRole is 15 minutes (900 seconds), and if that value
-            // is requested a 15-minute preempt expiry time may cause the SDK to generate credentials
-            // more frequently than needed (https://github.com/aws/aws-sdk-net/issues/4313).
-            //
-            // If customers request a duration of 20 minutes (1200 seconds) or less, use a smaller
-            // preempt expiry time of 5 minutes.
-            if (Options.DurationSeconds.HasValue && Options.DurationSeconds.Value <= 1200)
-            {
-                PreemptExpiryTime = TimeSpan.FromMinutes(5);
-            }
-            else
-            {
-                // Otherwise, use the default of 15 minutes to make sure to fetch new credentials well before
-                // the current credentials expire to avoid any request being made with expired credentials.
-                PreemptExpiryTime = TimeSpan.FromMinutes(15);
-            }
+            // PreemptExpiryTime is not set here. The base class chooses the background refresh window from the
+            // lifetime of each set of credentials (5 minutes for a lifetime of 20 minutes or less), so 15-minute
+            // credentials, the shortest STS issues, are not inside their window when they are fetched
+            // (https://github.com/aws/aws-sdk-net/issues/4313). A value that the caller sets takes precedence.
         }
 
         protected override CredentialsRefreshState GenerateNewCredentials()
         {
+            ThrowIfMfaCodeWouldBeRequestedInBackground();
             var region = FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
             ICoreAmazonSTS coreSTSClient = GetSTSClient(region);
 
@@ -117,12 +109,27 @@ namespace Amazon.Runtime
 
         protected override async Task<CredentialsRefreshState> GenerateNewCredentialsAsync()
         {
+            ThrowIfMfaCodeWouldBeRequestedInBackground();
             var region = FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
             ICoreAmazonSTS coreSTSClient = GetSTSClient(region);
 
             var credentials = await coreSTSClient.CredentialsFromAssumeRoleAuthenticationAsync(RoleArn, RoleSessionName, Options).ConfigureAwait(false);
             _logger.DebugFormat("New credentials created for assume role that expire at {0}", credentials.Expiration.ToString("yyyy-MM-ddTHH:mm:ss.fffffffK", CultureInfo.InvariantCulture));
             return new CredentialsRefreshState(credentials, credentials.Expiration);
+        }
+
+        // An MFA role's refresh calls MfaTokenCodeCallback, which can prompt the user. A background refresh would run
+        // that prompt on a thread the user isn't watching, holding the refresh lock until it is answered. Defer the
+        // refresh to the caller instead, as SSO does for an interactive sign-in: it then runs on the thread of the
+        // first call that finds the credentials in their mandatory refresh window, as earlier versions prompted on
+        // the caller's thread.
+        private void ThrowIfMfaCodeWouldBeRequestedInBackground()
+        {
+            if (IsBackgroundRefresh && !string.IsNullOrEmpty(Options.MfaSerialNumber))
+            {
+                throw new CredentialRefreshDeferredException(
+                    $"Assuming role [{RoleArn}] requires an MFA code, which is not requested during a background credential refresh.");
+            }
         }
 
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026",

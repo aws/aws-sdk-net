@@ -21,7 +21,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace AWSSDK.UnitTests
 {
@@ -200,6 +203,80 @@ $@"{{
                 // Skip the retry backoff; the provider still makes all attempts before throwing.
                 var provider = new GenericContainerCredentials { RetryBaseDelay = TimeSpan.Zero };
                 AssertExtensions.ExpectException(() => provider.GetCredentials(), typeof(AmazonServiceException), errorMessageRegex);
+            }
+        }
+
+        /// <summary>
+        /// A successful response that carries no credentials -- a 200 whose body is the JSON literal <c>null</c>, as
+        /// a faulty proxy or a custom <c>AWS_CONTAINER_CREDENTIALS_FULL_URI</c> endpoint can return -- must end the
+        /// retry loop, not run forever. It is neither a success (there is nothing to return) nor an exception (so
+        /// the loop's catch, which held the only attempt bound, never saw it), and before the fix the loop counter
+        /// ran past MaxRetries, after which every later exception was swallowed too.
+        /// <para />
+        /// The hang matters more than it did before the credential refresh work: this provider is now on the managed
+        /// refresh lifecycle, so the fetch also runs inside a background refresh that holds the refresh lock across
+        /// the whole source call. A non-terminating fetch there wedges the provider for every later caller, with no
+        /// caller of its own involved.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void SuccessfulResponseWithNoCredentials_FailsAfterTheAttemptBound_RatherThanLoopingForever(bool useAsync)
+        {
+            using (var servlet = new CountingNullBodyServlet())
+            {
+                Environment.SetEnvironmentVariable(GenericContainerCredentials.FullURIEnvVariable, servlet.Url.AbsoluteUri);
+
+                // Skip the retry backoff; the provider still makes all of its attempts.
+                var provider = new GenericContainerCredentials { RetryBaseDelay = TimeSpan.Zero };
+
+                // The failure is captured rather than thrown, so that a hang shows up as the timeout below instead
+                // of as a test that never returns.
+                var call = Task.Run<Exception>(async () =>
+                {
+                    try
+                    {
+                        if (useAsync)
+                        {
+                            await provider.GetCredentialsAsync().ConfigureAwait(false);
+                        }
+                        else
+                        {
+                            provider.GetCredentials();
+                        }
+                        return null;
+                    }
+                    catch (Exception e)
+                    {
+                        return e;
+                    }
+                });
+
+                Assert.IsTrue(call.Wait(TimeSpan.FromSeconds(30)),
+                    $"the container credentials fetch did not terminate; the endpoint received {servlet.Requests} requests");
+
+                Assert.IsInstanceOfType<AmazonServiceException>(call.Result,
+                    "a response that carries no credentials must be reported, not retried forever");
+                StringAssert.Contains(call.Result.Message, "contained no credentials");
+                Assert.AreEqual(5, servlet.Requests,
+                    "the provider makes exactly MaxRetries attempts before reporting the empty response");
+            }
+        }
+
+        /// <summary>
+        /// Answers every request with HTTP 200 and the JSON literal <c>null</c>, which deserializes to no
+        /// credentials at all, and counts the requests it received. Loopback only, inside the test process.
+        /// </summary>
+        private sealed class CountingNullBodyServlet : Servlet
+        {
+            private int _requests;
+
+            public int Requests => Volatile.Read(ref _requests);
+
+            protected override void HandleRequest(HttpListenerContext context)
+            {
+                Interlocked.Increment(ref _requests);
+                WriteResponse(context.Response, "null", 200);
             }
         }
 
