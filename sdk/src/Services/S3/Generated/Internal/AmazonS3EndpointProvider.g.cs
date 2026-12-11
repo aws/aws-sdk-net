@@ -28,7 +28,7 @@ using Amazon.S3.Endpoints;
 namespace Amazon.S3.Internal
 {
     /// <summary>
-    /// Amazon S3 endpoint provider.
+    /// Amazon Simple Storage Service endpoint provider.
     /// <para />
     /// Resolves endpoint for given set of <see cref="S3EndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
@@ -107,8 +107,6 @@ namespace Amazon.S3.Internal
             var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
             switch (result)
             {
-                case 0:
-                    throw new AmazonClientException("Cannot resolve endpoint");
                 case 1:
                     throw new AmazonClientException("Accelerate cannot be used with FIPS");
                 case 2:
@@ -559,21 +557,21 @@ namespace Amazon.S3.Internal
                 case 5:
                     return IsSet(context.Parameters.Bucket);
                 case 6:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 0, 6, true) ?? ""), "--x-s3");
+                    return SubstringEquals(context.Parameters.Bucket, 0, 6, true, "--x-s3");
                 case 7:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 0, 7, true) ?? ""), "--xa-s3");
+                    return SubstringEquals(context.Parameters.Bucket, 0, 7, true, "--xa-s3");
                 case 8:
-                    return (context.PartitionResult = Partition((string)context.Parameters.Region)) != null;
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
                 case 9:
-                    return (context.AccessPointSuffix = Substring((string)context.Parameters.Bucket, 0, 7, true)) != null;
+                    return (context.AccessPointSuffix = Substring(context.Parameters.Bucket, 0, 7, true)) != null;
                 case 10:
                     return StringEquals(context.AccessPointSuffix, "--op-s3");
                 case 11:
-                    return (context.RegionPrefix = Substring((string)context.Parameters.Bucket, 8, 12, true)) != null;
+                    return (context.RegionPrefix = Substring(context.Parameters.Bucket, 8, 12, true)) != null;
                 case 12:
-                    return (context.OutpostIdSsa2 = Substring((string)context.Parameters.Bucket, 32, 49, true)) != null;
+                    return (context.OutpostIdSsa2 = Substring(context.Parameters.Bucket, 32, 49, true)) != null;
                 case 13:
-                    return (context.HardwareType = Substring((string)context.Parameters.Bucket, 49, 50, true)) != null;
+                    return (context.HardwareType = Substring(context.Parameters.Bucket, 49, 50, true)) != null;
                 case 14:
                     return BooleanEquals(context.Parameters.ForcePathStyle, true);
                 case 15:
@@ -581,43 +579,43 @@ namespace Amazon.S3.Internal
                 case 16:
                     return (context.S3eDs = (context.Parameters.UseDualStack == true ? ".dualstack" : "")) != null;
                 case 17:
-                    return IsValidHostLabel((string)context.OutpostIdSsa2, false);
+                    return IsValidHostLabel(context.OutpostIdSsa2, false);
                 case 18:
                     return (context.S3eFips = (context.Parameters.UseFIPS == true ? "-fips" : "")) != null;
                 case 19:
                     return (context.S3eAuth = ((context.Parameters.DisableS3ExpressSessionAuth ?? false) == true ? "sigv4" : "sigv4-s3express")) != null;
                 case 20:
-                    return IsVirtualHostableS3Bucket((string)context.Parameters.Bucket, false);
+                    return IsVirtualHostableS3Bucket(context.Parameters.Bucket, false);
                 case 21:
-                    return (context.Url = ParseURL((string)context.Parameters.Endpoint)) != null;
+                    return (context.Url = ParseURL(context.Parameters.Endpoint)) != null;
                 case 22:
                     return BooleanEquals((context.Parameters.UseS3ExpressControlEndpoint ?? false), true);
                 case 23:
-                    return IsVirtualHostableS3Bucket((string)context.Parameters.Bucket, true);
+                    return IsVirtualHostableS3Bucket(context.Parameters.Bucket, true);
                 case 24:
                     return StringEquals(context.Url?.scheme, "http");
                 case 25:
-                    return IsValidHostLabel((string)context.Parameters.Region, false);
+                    return IsValidHostLabel(context.Parameters.Region, false);
                 case 26:
-                    return (context.BucketArn = ParseArn((string)context.Parameters.Bucket)) != null;
+                    return (context.BucketArn = ParseArn(context.Parameters.Bucket)) != null;
                 case 27:
-                    return (context.S3expressAvailabilityZoneId = ListItemOrNull(Split((string)context.Parameters.Bucket, "--", 0), -2)) != null;
+                    return (context.S3expressAvailabilityZoneId = SplitItemOrNull(context.Parameters.Bucket, "--", 0, -2)) != null;
                 case 28:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 0, 4, false) ?? ""), "arn:");
+                    return SubstringEquals(context.Parameters.Bucket, 0, 4, false, "arn:");
                 case 29:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 16, 18, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 16, 18, true, "--");
                 case 30:
                     return BooleanEquals(context.Url?.isIp, true);
                 case 31:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 21, 23, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 21, 23, true, "--");
                 case 32:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 27, 29, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 27, 29, true, "--");
                 case 33:
                     return StringEquals(context.RegionPrefix, "beta");
                 case 34:
-                    return (context.UriEncodedBucket = UriEncode((string)context.Parameters.Bucket)) != null;
+                    return (context.UriEncodedBucket = UriEncode(context.Parameters.Bucket)) != null;
                 case 35:
-                    return IsValidHostLabel((string)context.Parameters.Region, true);
+                    return IsValidHostLabel(context.Parameters.Region, true);
                 case 36:
                     return BooleanEquals((context.Parameters.UseObjectLambdaEndpoint ?? false), true);
                 case 37:
@@ -633,7 +631,7 @@ namespace Amazon.S3.Internal
                 case 42:
                     return StringEquals(context.BucketArn?.region, "");
                 case 43:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 14, 16, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 14, 16, true, "--");
                 case 44:
                     return StringEquals(context.HardwareType, "e");
                 case 45:
@@ -641,7 +639,7 @@ namespace Amazon.S3.Internal
                 case 46:
                     return StringEquals(context.Parameters.Region, "aws-global");
                 case 47:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 19, 21, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 19, 21, true, "--");
                 case 48:
                     return StringEquals(context.BucketArn?.service, "s3-object-lambda");
                 case 49:
@@ -649,17 +647,17 @@ namespace Amazon.S3.Internal
                 case 50:
                     return StringEquals(context.BucketArn?.service, "s3-outposts");
                 case 51:
-                    return (context.BucketPartition = Partition((string)context.BucketArn?.region)) != null;
+                    return (context.BucketPartition = Partition(context.BucketArn?.region)) != null;
                 case 52:
-                    return IsValidHostLabel((string)context.AccessPointNameSsa1, true);
+                    return IsValidHostLabel(context.AccessPointNameSsa1, true);
                 case 53:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 26, 28, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 26, 28, true, "--");
                 case 54:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 15, 17, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 15, 17, true, "--");
                 case 55:
                     return ListItemOrNull(context.BucketArn?.resourceId, 4) != null;
                 case 56:
-                    return StringEquals((Substring((string)context.Parameters.Bucket, 20, 22, true) ?? ""), "--");
+                    return SubstringEquals(context.Parameters.Bucket, 20, 22, true, "--");
                 case 57:
                     return BooleanEquals(context.Parameters.UseGlobalEndpoint, true);
                 case 58:
@@ -669,7 +667,7 @@ namespace Amazon.S3.Internal
                 case 60:
                     return BooleanEquals((context.Parameters.UseArnRegion ?? true), true);
                 case 61:
-                    return IsValidHostLabel((string)context.OutpostIdSsa1, false);
+                    return IsValidHostLabel(context.OutpostIdSsa1, false);
                 case 62:
                     return (context.OutpostType = ListItemOrNull(context.BucketArn?.resourceId, 2)) != null;
                 case 63:
@@ -679,7 +677,7 @@ namespace Amazon.S3.Internal
                 case 65:
                     return BooleanEquals(context.Parameters.DisableMultiRegionAccessPoints, true);
                 case 66:
-                    return IsValidHostLabel((string)context.BucketArn?.region, true);
+                    return IsValidHostLabel(context.BucketArn?.region, true);
                 case 67:
                     return StringEquals(context.BucketArn?.partition, context.PartitionResult?.name);
                 case 68:
@@ -687,15 +685,15 @@ namespace Amazon.S3.Internal
                 case 69:
                     return StringEquals(context.BucketArn?.service, "s3");
                 case 70:
-                    return IsValidHostLabel((string)context.BucketArn?.accountId, false);
+                    return IsValidHostLabel(context.BucketArn?.accountId, false);
                 case 71:
                     return (context.AccessPointNameSsa2 = ListItemOrNull(context.BucketArn?.resourceId, 3)) != null;
                 case 72:
-                    return IsValidHostLabel((string)context.AccessPointNameSsa1, false);
+                    return IsValidHostLabel(context.AccessPointNameSsa1, false);
                 case 73:
                     return StringEquals(context.OutpostType, "accesspoint");
                 case 74:
-                    return IsValidHostLabel((string)context.AccessPointNameSsa2, false);
+                    return IsValidHostLabel(context.AccessPointNameSsa2, false);
                 default:
                     throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }

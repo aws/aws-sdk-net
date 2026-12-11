@@ -28,7 +28,7 @@ using Amazon.CloudTrailData.Endpoints;
 namespace Amazon.CloudTrailData.Internal
 {
     /// <summary>
-    /// Amazon CloudTrailData endpoint provider.
+    /// AWS CloudTrail Data Service endpoint provider.
     /// <para />
     /// Resolves endpoint for given set of <see cref="CloudTrailDataEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
@@ -72,14 +72,12 @@ namespace Amazon.CloudTrailData.Internal
             var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
             switch (result)
             {
-                case 0:
-                    throw new AmazonClientException("Cannot resolve endpoint");
                 case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
                 case 2:
                     throw new AmazonClientException("Invalid Configuration: Dualstack and custom endpoint are not supported");
                 case 3:
-                    return new Endpoint((string)context.Parameters.Endpoint);
+                    return new Endpoint(context.Parameters.Endpoint);
                 case 4:
                     return new Endpoint($"https://cloudtrail-data-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
                 case 5:
@@ -113,7 +111,7 @@ namespace Amazon.CloudTrailData.Internal
                 case 1:
                     return IsSet(context.Parameters.Region);
                 case 2:
-                    return (context.PartitionResult = Partition((string)context.Parameters.Region)) != null;
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
                 case 3:
                     return BooleanEquals(context.Parameters.UseFIPS, true);
                 case 4:

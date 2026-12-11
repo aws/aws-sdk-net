@@ -77,8 +77,6 @@ namespace Amazon.DynamoDBv2.Internal
             var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
             switch (result)
             {
-                case 0:
-                    throw new AmazonClientException("Cannot resolve endpoint");
                 case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
                 case 2:
@@ -209,13 +207,13 @@ namespace Amazon.DynamoDBv2.Internal
                 case 3:
                     return BooleanEquals(context.Parameters.UseDualStack, true);
                 case 4:
-                    return (context.PartitionResult = Partition((string)context.Parameters.Region)) != null;
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
                 case 5:
                     return StringEquals(context.Parameters.Region, "local");
                 case 6:
                     return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
                 case 7:
-                    return (context.ParsedEndpoint = ParseURL((string)context.Parameters.Endpoint)) != null;
+                    return (context.ParsedEndpoint = ParseURL(context.Parameters.Endpoint)) != null;
                 case 8:
                     return StringEquals($"dynamodb.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}", context.ParsedEndpoint?.authority);
                 case 9:
@@ -239,15 +237,15 @@ namespace Amazon.DynamoDBv2.Internal
                 case 18:
                     return IsSet(context.Parameters.ResourceArn);
                 case 19:
-                    return (context.ParsedArnSsa2 = ParseArn((string)context.Parameters.ResourceArn)) != null;
+                    return (context.ParsedArnSsa2 = ParseArn(context.Parameters.ResourceArn)) != null;
                 case 20:
                     return StringEquals(context.ParsedArnSsa2?.service, "dynamodb");
                 case 21:
                     return StringEquals(context.ParsedArnSsa2?.region, context.Parameters.Region);
                 case 22:
-                    return IsValidHostLabel((string)context.ParsedArnSsa2?.accountId, false);
+                    return IsValidHostLabel(context.ParsedArnSsa2?.accountId, false);
                 case 23:
-                    return IsValidHostLabel((string)context.ParsedArnSsa2?.region, false);
+                    return IsValidHostLabel(context.ParsedArnSsa2?.region, false);
                 case 24:
                     return IsSet(context.Parameters.ResourceArnList);
                 case 25:
@@ -259,15 +257,15 @@ namespace Amazon.DynamoDBv2.Internal
                 case 28:
                     return StringEquals(context.ParsedArnSsa1?.service, "dynamodb");
                 case 29:
-                    return IsValidHostLabel((string)context.ParsedArnSsa1?.accountId, false);
+                    return IsValidHostLabel(context.ParsedArnSsa1?.accountId, false);
                 case 30:
-                    return IsValidHostLabel((string)context.ParsedArnSsa1?.region, false);
+                    return IsValidHostLabel(context.ParsedArnSsa1?.region, false);
                 case 31:
                     return IsSet(context.Parameters.AccountId);
                 case 32:
                     return StringEquals(context.Parameters.AccountIdEndpointMode, "required");
                 case 33:
-                    return IsValidHostLabel((string)context.Parameters.AccountId, false);
+                    return IsValidHostLabel(context.Parameters.AccountId, false);
                 case 34:
                     return StringEquals(context.PartitionResult?.name, "aws-us-gov");
                 case 35:
