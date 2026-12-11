@@ -41,16 +41,20 @@ public class EndpointParametersWriterTests
     public void StringParametersEmitStringProperty()
     {
         Assert.Contains("public string Region { get; set; }", _output);
-        Assert.Contains("\"Region\" => Region,", _output);
-        Assert.Contains("case \"Region\": Region = (string)value; break;", _output);
+        Assert.Contains("""
+            "Region" => Region,
+            """, _output);
+        Assert.Contains("""case "Region": Region = (string)value; break;""", _output);
     }
 
     [Fact]
     public void BooleanParametersEmitNullableBoolProperty()
     {
         Assert.Contains("public bool? UseFIPS { get; set; }", _output);
-        Assert.Contains("\"UseFIPS\" => UseFIPS,", _output);
-        Assert.Contains("case \"UseFIPS\": UseFIPS = (bool?)value; break;", _output);
+        Assert.Contains("""
+            "UseFIPS" => UseFIPS,
+            """, _output);
+        Assert.Contains("""case "UseFIPS": UseFIPS = (bool?)value; break;""", _output);
     }
 
     [Fact]

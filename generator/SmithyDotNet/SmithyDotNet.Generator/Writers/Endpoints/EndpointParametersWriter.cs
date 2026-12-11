@@ -102,7 +102,9 @@ public sealed class EndpointParametersWriter(GenerationContext context, string m
             {
                 foreach (var (name, _) in parameters)
                 {
-                    writer.WriteLine($"\"{name}\" => {name},");
+                    writer.WriteLine($"""
+                        "{name}" => {name},
+                        """);
                 }
 
                 writer.WriteLine("_ => base[name],");
@@ -114,7 +116,7 @@ public sealed class EndpointParametersWriter(GenerationContext context, string m
                 {
                     foreach (var (name, parameter) in parameters)
                     {
-                        writer.WriteLine($"case \"{name}\": {name} = ({NativeType(parameter.Type)})value; break;");
+                        writer.WriteLine($"""case "{name}": {name} = ({NativeType(parameter.Type)})value; break;""");
                     }
 
                     writer.WriteLine("default: base[name] = value; break;");
@@ -153,7 +155,7 @@ public sealed class EndpointParametersWriter(GenerationContext context, string m
     // type (IEnumerable<string>), so it needs no "?".
     // The type is matched case-insensitively: the rules-engine spec uses lowercase (string/boolean/
     // stringArray), but some models may carry the capitalized shape names (String/Boolean).
-    private static string NativeType(string smithyType) => smithyType.ToLowerInvariant() switch
+    internal static string NativeType(string smithyType) => smithyType.ToLowerInvariant() switch
     {
         "string" => "string",
         "boolean" => "bool?",

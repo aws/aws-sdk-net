@@ -48,6 +48,21 @@
           },
           "conditions": [
             {
+              "fn": "uriEncode",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "url"
+                    },
+                    "path"
+                  ]
+                }
+              ],
+              "assign": "encodedPath"
+            },
+            {
               "fn": "isSet",
               "argv": [
                 {
@@ -244,6 +259,147 @@
                 "sigv4a"
               ],
               "assign": "_authName"
+            },
+            {
+              "fn": "getAttr",
+              "argv": [
+                {
+                  "ref": "Bucket"
+                },
+                "[0]"
+              ],
+              "assign": "untyped"
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "Bucket"
+                    },
+                    "[0]"
+                  ]
+                },
+                true
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "untyped"
+                },
+                "aws"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "arnResource"
+                },
+                "aws"
+              ]
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "PartitionResult"
+                    },
+                    "supportsDualStack"
+                  ]
+                },
+                true
+              ]
+            },
+            {
+              "fn": "getAttr",
+              "argv": [
+                {
+                  "ref": "PartitionResult"
+                },
+                "supportsFIPS"
+              ],
+              "assign": "fipsFlag"
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "bucketParts"
+                    },
+                    "[-2]"
+                  ]
+                },
+                "x"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "fn": "split",
+                      "argv": [
+                        {
+                          "ref": "Bucket"
+                        },
+                        "--",
+                        0
+                      ]
+                    },
+                    "[-2]"
+                  ]
+                },
+                "x"
+              ]
+            },
+            {
+              "fn": "getAttr",
+              "argv": [
+                {
+                  "ref": "bucketArn"
+                },
+                "resourceId[4]"
+              ]
+            },
+            {
+              "fn": "getAttr",
+              "argv": [
+                {
+                  "ref": "PartitionResult"
+                },
+                "unknownMember"
+              ]
+            },
+            {
+              "fn": "getAttr",
+              "argv": [
+                {
+                  "ref": "bucketArn"
+                },
+                "region.nested"
+              ]
+            },
+            {
+              "fn": "getAttr",
+              "argv": [
+                {
+                  "ref": "bucketArn"
+                },
+                "region[0]"
+              ]
             }
           ],
           "results": [
@@ -299,6 +455,67 @@
               "conditions": [],
               "endpoint": {
                 "url": "https://example.amazonaws.com"
+              }
+            },
+            {
+              "type": "error",
+              "conditions": [],
+              "error": "Bad \"region\" C:\\x {{literal}} {Region}"
+            },
+            {
+              "type": "error",
+              "conditions": [],
+              "error": "{PartitionResult#dualStackDnsSuffix} {bucketArn#accountId} {PartitionResult#unknownMember}"
+            },
+            {
+              "type": "endpoint",
+              "conditions": [],
+              "endpoint": {
+                "url": "https://a.example.com",
+                "properties": {
+                  "authSchemes": [
+                    {
+                      "name": "sigv4",
+                      "signingName": "example",
+                      "signingRegion": "us-east-1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "endpoint",
+              "conditions": [],
+              "endpoint": {
+                "url": "https://b.example.com",
+                "properties": {
+                  "authSchemes": [
+                    {
+                      "name": "sigv4a",
+                      "signingName": "example",
+                      "signingRegionSet": [
+                        "*"
+                      ],
+                      "disableDoubleEncoding": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "endpoint",
+              "conditions": [],
+              "endpoint": {
+                "url": "https://c.example.com",
+                "properties": {
+                  "authSchemes": [
+                    {
+                      "name": "sigv4",
+                      "signingName": "example",
+                      "signingRegion": "us-east-1"
+                    }
+                  ]
+                }
               }
             }
           ],

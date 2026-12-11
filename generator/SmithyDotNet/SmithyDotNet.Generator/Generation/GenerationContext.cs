@@ -81,11 +81,11 @@ public class GenerationContext
     public EndpointBdd? EndpointBdd { get; }
 
     /// <summary>
-    /// The endpoint parameters the parameters class and resolver are generated from: the rule set's when
-    /// present (so output is unchanged for services carrying both traits), otherwise the BDD's. <c>null</c>
-    /// when the service has neither trait.
+    /// The endpoint parameters the parameters class and resolver are generated from: the BDD's, which
+    /// the provider reads, or the rule set's for a service without a BDD. <c>null</c> when the service
+    /// has neither trait.
     /// </summary>
-    public IReadOnlyDictionary<string, EndpointParameter>? EndpointParameters => EndpointRuleSet?.Parameters ?? EndpointBdd?.Parameters;
+    public IReadOnlyDictionary<string, EndpointParameter>? EndpointParameters => EndpointBdd?.Parameters ?? EndpointRuleSet?.Parameters;
 
     /// <summary>
     /// The service's <c>clientContextParams</c> as client-config properties, empty when the trait is

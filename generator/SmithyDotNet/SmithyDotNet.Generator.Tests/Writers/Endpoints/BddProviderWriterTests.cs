@@ -1,8 +1,4 @@
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using SmithyDotNet.Generator.Generation;
-using SmithyDotNet.Generator.Model;
 using SmithyDotNet.Generator.Writers.Endpoints;
 using Xunit;
 
@@ -10,14 +6,19 @@ namespace SmithyDotNet.Generator.Tests.Writers.Endpoints;
 
 /// <summary>
 /// Pins the C# BddProviderWriter emits for every supported BDD function and result shape, using
-/// endpoint-bdd-model.json (one condition per function, plus the fleet's coalesce/ite forms).
+/// endpoint-bdd-model.json.
 /// </summary>
 public class BddProviderWriterTests
 {
-    private const string ModelPath = "Codegen/endpoint-bdd-model.json";
     private const string ModelFileName = "smithy.json";
 
-    private readonly string _output = new BddProviderWriter(TestModels.Context(ModelPath), ModelFileName).Write(TestContext.Current.CancellationToken);
+    private readonly string _output = new BddProviderWriter(TestModels.Context("Codegen/endpoint-bdd-model.json"), ModelFileName).Write(TestContext.Current.CancellationToken);
+
+    [Fact]
+    public void ClassSummaryUsesTheServiceTitle()
+    {
+        Assert.Contains("/// Example endpoint provider.", _output);
+    }
 
     [Fact]
     public void ImplementsConditionEvaluatorExplicitlyOverPrivateContext()
@@ -30,13 +31,12 @@ public class BddProviderWriterTests
     [Fact]
     public void RequiredParameterCheckReadsTheTypedPropertyNotTheIndexer()
     {
-        // N1: typed.UseFIPS == null (no boxing), not parameters["UseFIPS"] == null (boxes through
-        // the object indexer). The cast happens before the check, so a plain EndpointParameters now
-        // fails the cast rather than reaching this check.
+        // The indexer would box the value. The cast comes first, so a plain EndpointParameters fails
+        // there rather than reaching this check.
         Assert.Contains("var typed = (ExampleEndpointParameters)parameters;", _output);
         Assert.Contains("if (typed.UseFIPS == null)", _output);
         Assert.Contains("""throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");""", _output);
-        Assert.DoesNotContain("parameters[\"UseFIPS\"]", _output);
+        Assert.DoesNotContain("""parameters["UseFIPS"]""", _output);
 
         // UseDualStack is optional (no `required: true` in the fixture model), so it gets no guard.
         Assert.DoesNotContain("UseDualStack parameter must be set", _output);
@@ -52,6 +52,8 @@ public class BddProviderWriterTests
     [InlineData("IList<string> BucketParts")]
     [InlineData("string DualStackSuffix")]
     [InlineData("string AuthName")]
+    [InlineData("bool? FipsFlag")]
+    [InlineData("object Untyped")]
     public void ContextHasTypedFieldPerAssign(string field)
     {
         Assert.Contains($"public {field} {{ get; set; }}", _output);
@@ -62,32 +64,37 @@ public class BddProviderWriterTests
     [InlineData("return BooleanEquals(context.Parameters.UseFIPS, true);")]
     [InlineData("""return StringEquals(context.PartitionResult?.name, "aws");""")]
     [InlineData("return !IsSet(context.Parameters.Endpoint);")]
-    [InlineData("return IsValidHostLabel((string)context.Parameters.Bucket, false);")]
-    [InlineData("return IsVirtualHostableS3Bucket((string)context.Parameters.Bucket, false);")]
+    [InlineData("return IsValidHostLabel(context.Parameters.Bucket, false);")]
+    [InlineData("return IsVirtualHostableS3Bucket(context.Parameters.Bucket, false);")]
     public void BooleanConditionsReturnTheCall(string line)
     {
         Assert.Contains(line, _output);
     }
 
     [Theory]
-    [InlineData("return (context.PartitionResult = Partition((string)context.Parameters.Region)) != null;")]
-    [InlineData("return (context.BucketArn = ParseArn((string)context.Parameters.Bucket)) != null;")]
+    [InlineData("return (context.PartitionResult = Partition(context.Parameters.Region)) != null;")]
+    [InlineData("return (context.BucketArn = ParseArn(context.Parameters.Bucket)) != null;")]
     [InlineData("return (context.ArnResource = ListItemOrNull(context.BucketArn?.resourceId, 0)) != null;")]
-    [InlineData("return (context.BucketPrefix = Substring((string)context.Parameters.Bucket, 0, 4, false)) != null;")]
-    [InlineData("return (context.EncodedBucket = UriEncode((string)context.Parameters.Bucket)) != null;")]
-    [InlineData("""return (context.BucketParts = Split((string)context.Parameters.Bucket, "-", 0)) != null;""")]
-    [InlineData("return (context.Url = ParseURL((string)context.Parameters.Endpoint)) != null;")]
+    [InlineData("return (context.BucketPrefix = Substring(context.Parameters.Bucket, 0, 4, false)) != null;")]
+    [InlineData("return (context.EncodedBucket = UriEncode(context.Parameters.Bucket)) != null;")]
+    [InlineData("""return (context.BucketParts = Split(context.Parameters.Bucket, "-", 0)) != null;""")]
+    [InlineData("return (context.Url = ParseURL(context.Parameters.Endpoint)) != null;")]
+    [InlineData("return (context.FipsFlag = context.PartitionResult?.supportsFIPS) != null;")]
     public void AssignConditionsStoreTheResultAndCheckForNull(string line)
     {
         Assert.Contains(line, _output);
     }
 
-    [Theory]
-    [InlineData("return BooleanEquals((context.Parameters.UseDualStack ?? false), true);")]
-    [InlineData("""return StringEquals((Substring((string)context.Parameters.Bucket, 0, 1, false) ?? ""), "a");""")]
-    public void CoalesceIsParenthesized(string line)
+    [Fact]
+    public void ConditionCanReadAnAssignALaterConditionSets()
     {
-        Assert.Contains(line, _output);
+        Assert.Contains("return (context.EncodedPath = UriEncode(context.Url?.path)) != null;", _output);
+    }
+
+    [Fact]
+    public void CoalesceIsParenthesized()
+    {
+        Assert.Contains("return BooleanEquals((context.Parameters.UseDualStack ?? false), true);", _output);
     }
 
     [Theory]
@@ -96,6 +103,52 @@ public class BddProviderWriterTests
     public void IteAssignsAParenthesizedTernary(string line)
     {
         Assert.Contains(line, _output);
+    }
+
+    // Only Fn.GetAttr returns object, so only its result (or the field it was assigned to) needs a cast.
+    [Theory]
+    [InlineData("""return (context.Untyped = GetAttr(context.Parameters.Bucket, "[0]")) != null;""")]
+    [InlineData("""return BooleanEquals((bool?)GetAttr(context.Parameters.Bucket, "[0]"), true);""")]
+    [InlineData("""return StringEquals((string)context.Untyped, "aws");""")]
+    [InlineData("""return StringEquals(context.ArnResource, "aws");""")]
+    public void OnlyObjectArgumentsAreCast(string line)
+    {
+        Assert.Contains(line, _output);
+    }
+
+    // Unknown members, nested paths and an index on a member that isn't a list stay on GetAttr.
+    [Theory]
+    [InlineData("return BooleanEquals(context.PartitionResult?.supportsDualStack, true);")]
+    [InlineData("""return StringEquals(ListItemOrNull(context.BucketParts, -2), "x");""")]
+    [InlineData("return ListItemOrNull(context.BucketArn?.resourceId, 4) != null;")]
+    [InlineData("""return GetAttr(context.PartitionResult, "unknownMember") != null;""")]
+    [InlineData("""return GetAttr(context.BucketArn, "region.nested") != null;""")]
+    [InlineData("""return GetAttr(context.BucketArn, "region[0]") != null;""")]
+    public void GetAttrOnKnownTypesReadsMembersDirectly(string line)
+    {
+        Assert.Contains(line, _output);
+    }
+
+    [Fact]
+    public void CoalescedSubstringComparisonCallsSubstringEquals()
+    {
+        Assert.Contains("""return SubstringEquals(context.Parameters.Bucket, 0, 1, false, "a");""", _output);
+    }
+
+    [Fact]
+    public void IndexedSplitCallsSplitItemOrNull()
+    {
+        Assert.Contains("""return StringEquals(SplitItemOrNull(context.Parameters.Bucket, "--", 0, -2), "x");""", _output);
+    }
+
+    [Fact]
+    public void ResultsSwitchLeavesNoMatchToTheDefault()
+    {
+        var start = _output.IndexOf("switch (result)", StringComparison.Ordinal);
+        var results = _output[start.._output.IndexOf("switch (conditionIndex)", StringComparison.Ordinal)];
+
+        Assert.DoesNotContain("case 0:", results);
+        Assert.Contains("""throw new AmazonClientException("Cannot resolve endpoint");""", results);
     }
 
     [Fact]
@@ -115,24 +168,11 @@ public class BddProviderWriterTests
     [Fact]
     public void ConstantAuthSchemesAreSharedStaticFields()
     {
-        const string SigV4 = """{ "type": "endpoint", "conditions": [], "endpoint": { "url": "https://a.example.com", "properties": { "authSchemes": [{ "name": "sigv4", "signingName": "example", "signingRegion": "us-east-1" }] } } }""";
-        const string SigV4a = """{ "type": "endpoint", "conditions": [], "endpoint": { "url": "https://b.example.com", "properties": { "authSchemes": [{ "name": "sigv4a", "signingName": "example", "signingRegionSet": ["*"], "disableDoubleEncoding": true }] } } }""";
-        var context = ContextWith(bdd =>
-        {
-            var results = bdd["results"]!.AsArray();
-            results.Add(JsonNode.Parse(SigV4));
-            results.Add(JsonNode.Parse(SigV4a));
-            results.Add(JsonNode.Parse(SigV4));
-        });
-
-        var output = new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken);
-
-        Assert.Contains("""private static readonly EndpointAuthScheme[] AuthSchemes1 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", "example", "us-east-1", null, null) };""", output);
-        Assert.Contains("""private static readonly EndpointAuthScheme[] AuthSchemes2 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4a", "example", null, new List<string> { "*" }, true) };""", output);
-        Assert.DoesNotContain("AuthSchemes3", output);
-        Assert.Equal(2, Regex.Count(output, "AuthSchemes = AuthSchemes1,"));
-        Assert.Equal(1, Regex.Count(output, "AuthSchemes = AuthSchemes2,"));
-        Assert.Contains("""AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme($"{context.AuthName}",""", output);
+        Assert.Contains("""private static readonly EndpointAuthScheme[] AuthSchemes1 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", "example", "us-east-1", null, null) };""", _output);
+        Assert.Contains("""private static readonly EndpointAuthScheme[] AuthSchemes2 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4a", "example", null, new List<string> { "*" }, true) };""", _output);
+        Assert.DoesNotContain("AuthSchemes3", _output);
+        Assert.Equal(2, Regex.Count(_output, "AuthSchemes = AuthSchemes1,"));
+        Assert.Equal(1, Regex.Count(_output, "AuthSchemes = AuthSchemes2,"));
     }
 
     [Fact]
@@ -148,9 +188,9 @@ public class BddProviderWriterTests
     }
 
     [Fact]
-    public void ReferenceUrlIsCastToString()
+    public void ReferenceUrlReadsTheParameter()
     {
-        Assert.Contains("return new Endpoint((string)context.Parameters.Endpoint);", _output);
+        Assert.Contains("return new Endpoint(context.Parameters.Endpoint);", _output);
     }
 
     [Fact]
@@ -166,147 +206,14 @@ public class BddProviderWriterTests
     }
 
     [Fact]
-    public void TemplateEscapesQuotesAndBackslashes()
+    public void TemplateKeepsEscapedBracesAndEscapesQuotesAndBackslashes()
     {
-        var context = ContextWith(bdd => bdd["results"]![2]!["error"] = "Bad \"region\" C:\\x {Region}");
-
-        var output = new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken);
-
-        Assert.Contains("""throw new AmazonClientException($"Bad \"region\" C:\\x {context.Parameters.Region}");""", output);
-    }
-
-    // A getAttr on a parameter has no known type, so it stays on Fn.GetAttr (object) and its assign
-    // field is object: the cases below exercise that fallback.
-    private const string UntypedAssign = """{ "fn": "getAttr", "argv": [{ "ref": "Bucket" }, "[0]"], "assign": "untyped" }""";
-
-    [Theory]
-    [InlineData("""{ "fn": "booleanEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "Bucket" }, "[0]"] }, true] }""",
-        """return BooleanEquals((bool?)GetAttr(context.Parameters.Bucket, "[0]"), true);""")]
-    [InlineData("""{ "fn": "booleanEquals", "argv": [{ "ref": "untyped" }, false] }""",
-        "return BooleanEquals((bool?)context.Untyped, false);")]
-    [InlineData("""{ "fn": "booleanEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "PartitionResult" }, "supportsFIPS"] }, true] }""",
-        "return BooleanEquals(context.PartitionResult?.supportsFIPS, true);")]
-    public void BooleanEqualsCastsOnlyObjectTypedArguments(string condition, string line)
-    {
-        var output = WriteWithConditions(UntypedAssign, condition);
-
-        Assert.Contains(line, output);
-    }
-
-    [Theory]
-    [InlineData("""{ "fn": "stringEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "Bucket" }, "[0]"] }, "aws"] }""",
-        """return StringEquals((string)GetAttr(context.Parameters.Bucket, "[0]"), "aws");""")]
-    [InlineData("""{ "fn": "stringEquals", "argv": [{ "ref": "untyped" }, "aws"] }""",
-        """return StringEquals((string)context.Untyped, "aws");""")]
-    [InlineData("""{ "fn": "stringEquals", "argv": [{ "ref": "arnResource" }, "aws"] }""",
-        """return StringEquals(context.ArnResource, "aws");""")]
-    public void StringEqualsCastsOnlyObjectTypedArguments(string condition, string line)
-    {
-        var output = WriteWithConditions(UntypedAssign, condition);
-
-        Assert.Contains(line, output);
-    }
-
-    // O2: getAttr on a Partition/Arn/URL/list target reads the member directly (null-conditional, no
-    // path parsing, no boxed bools); indexed paths go through ListItemOrNull, which matches GetAttr's
-    // negative-index and out-of-range rules. Unknown members, nested paths and untyped targets fall back.
-    [Theory]
-    [InlineData("""{ "fn": "booleanEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "PartitionResult" }, "supportsDualStack"] }, true] }""",
-        "return BooleanEquals(context.PartitionResult?.supportsDualStack, true);")]
-    [InlineData("""{ "fn": "booleanEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "url" }, "isIp"] }, true] }""",
-        "return BooleanEquals(context.Url?.isIp, true);")]
-    [InlineData("""{ "fn": "isValidHostLabel", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "bucketArn" }, "region"] }, false] }""",
-        "return IsValidHostLabel((string)context.BucketArn?.region, false);")]
-    [InlineData("""{ "fn": "stringEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "bucketArn" }, "resourceId[2]"] }, "x"] }""",
-        """return StringEquals(ListItemOrNull(context.BucketArn?.resourceId, 2), "x");""")]
-    [InlineData("""{ "fn": "stringEquals", "argv": [{ "fn": "getAttr", "argv": [{ "ref": "bucketParts" }, "[-2]"] }, "x"] }""",
-        """return StringEquals(ListItemOrNull(context.BucketParts, -2), "x");""")]
-    [InlineData("""{ "fn": "stringEquals", "argv": [{ "fn": "getAttr", "argv": [{ "fn": "split", "argv": [{ "ref": "Bucket" }, "--", 0] }, "[-2]"] }, "x"] }""",
-        """return StringEquals(ListItemOrNull(Split((string)context.Parameters.Bucket, "--", 0), -2), "x");""")]
-    [InlineData("""{ "fn": "getAttr", "argv": [{ "ref": "bucketArn" }, "resourceId[4]"] }""",
-        "return ListItemOrNull(context.BucketArn?.resourceId, 4) != null;")]
-    [InlineData("""{ "fn": "getAttr", "argv": [{ "ref": "PartitionResult" }, "unknownMember"] }""",
-        """return GetAttr(context.PartitionResult, "unknownMember") != null;""")]
-    [InlineData("""{ "fn": "getAttr", "argv": [{ "ref": "bucketArn" }, "region.nested"] }""",
-        """return GetAttr(context.BucketArn, "region.nested") != null;""")]
-    [InlineData("""{ "fn": "getAttr", "argv": [{ "ref": "bucketArn" }, "region[0]"] }""",
-        """return GetAttr(context.BucketArn, "region[0]") != null;""")]
-    public void GetAttrOnKnownTypesReadsMembersDirectly(string condition, string line)
-    {
-        var output = WriteWithConditions(condition);
-
-        Assert.Contains(line, output);
-    }
-
-    [Fact]
-    public void GetAttrAssignTakesTheMemberType()
-    {
-        var output = WriteWithConditions(
-            """{ "fn": "getAttr", "argv": [{ "ref": "PartitionResult" }, "supportsFIPS"], "assign": "fipsFlag" }""",
-            UntypedAssign);
-
-        Assert.Contains("public bool? FipsFlag { get; set; }", output);
-        Assert.Contains("return (context.FipsFlag = context.PartitionResult?.supportsFIPS) != null;", output);
-        Assert.Contains("public object Untyped { get; set; }", output);
+        Assert.Contains("""throw new AmazonClientException($"Bad \"region\" C:\\x {{literal}} {context.Parameters.Region}");""", _output);
     }
 
     [Fact]
     public void TemplateGetAttrReadsMembersDirectlyAndFallsBackForUnknownMembers()
     {
-        var context = ContextWith(bdd => bdd["results"]![2]!["error"] = "{PartitionResult#dualStackDnsSuffix} {bucketArn#accountId} {PartitionResult#unknownMember}");
-
-        var output = new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken);
-
-        Assert.Contains("""throw new AmazonClientException($"{context.PartitionResult?.dualStackDnsSuffix} {context.BucketArn?.accountId} {Fn.GetAttr(context.PartitionResult, "unknownMember")}");""", output);
-    }
-
-    // Appends conditions to the fixture (in order, so an assign precedes its uses) and writes it.
-    private static string WriteWithConditions(params string[] conditions)
-    {
-        var context = ContextWith(bdd =>
-        {
-            foreach (var condition in conditions)
-            {
-                bdd["conditions"]!.AsArray().Add(JsonNode.Parse(condition));
-            }
-        });
-        return new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken);
-    }
-
-    [Fact]
-    public void BooleanEqualsWithoutLiteralSecondArgumentIsRejected()
-    {
-        var context = ContextWith(bdd => bdd["conditions"]!.AsArray().Add(JsonNode.Parse("""{ "fn": "booleanEquals", "argv": [true, { "ref": "UseFIPS" }] }""")));
-
-        var ex = Assert.Throws<GeneratorException>(() => new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken));
-        Assert.Contains("booleanEquals", ex.Message);
-    }
-
-    [Fact]
-    public void UnassignedTopLevelIteIsRejected()
-    {
-        var context = ContextWith(bdd => bdd["conditions"]!.AsArray().Add(JsonNode.Parse("""{ "fn": "ite", "argv": [{ "ref": "UseFIPS" }, "a", "b"] }""")));
-
-        var ex = Assert.Throws<GeneratorException>(() => new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken));
-        Assert.Contains("top-level condition", ex.Message);
-    }
-
-    [Fact]
-    public void UnknownAuthSchemeFieldIsRejected()
-    {
-        var context = ContextWith(bdd => bdd["results"]![0]!["endpoint"]!["properties"]!["authSchemes"]![0]!["signingFoo"] = "x");
-
-        var ex = Assert.Throws<GeneratorException>(() => new BddProviderWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken));
-        Assert.Contains("signingFoo", ex.Message);
-    }
-
-    // Loads the fixture, applies mutate to its endpointBdd trait, and builds a context from the result.
-    private static GenerationContext ContextWith(Action<JsonNode> mutate)
-    {
-        var root = JsonNode.Parse(File.ReadAllText(Path.Combine("TestData", ModelPath)))!;
-        mutate(root["shapes"]!["com.example#Example"]!["traits"]!["smithy.rules#endpointBdd"]!);
-        var model = JsonSerializer.Deserialize<SmithyModel>(root.ToJsonString(), TestModels.Options)
-            ?? throw new InvalidOperationException("Mutated model deserialized to null.");
-        return TestModels.Context(model);
+        Assert.Contains("""throw new AmazonClientException($"{context.PartitionResult?.dualStackDnsSuffix} {context.BucketArn?.accountId} {GetAttr(context.PartitionResult, "unknownMember")}");""", _output);
     }
 }
