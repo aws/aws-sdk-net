@@ -95,12 +95,29 @@ namespace AWSSDK.UnitTests
 
         [TestMethod]
         [DataRow("1.5")]
-        [DataRow("1e2")]
-        public void JsonFractionalOrExponentRejectedForIntegerTypes(string json)
+        [DataRow("1.5e0")]
+        [DataRow("12e-1")]
+        public void JsonFractionalValueRejectedForIntegerTypes(string json)
         {
             Assert.ThrowsExactly<FormatException>(() => UnmarshallJson(SByteUnmarshaller.Instance, json));
             Assert.ThrowsExactly<FormatException>(() => UnmarshallJson(ShortUnmarshaller.Instance, json));
             Assert.ThrowsExactly<FormatException>(() => UnmarshallJson(BigIntegerUnmarshaller.Instance, json));
+        }
+
+        /// <summary>
+        /// The specification requires a bigInteger decoder to accept text that describes a whole integer, even
+        /// when it uses exponent notation, so "12E2" reads as 1200.
+        /// </summary>
+        [TestMethod]
+        [DataRow("1e2", "100")]
+        [DataRow("12E2", "1200")]
+        [DataRow("-12e2", "-1200")]
+        [DataRow("12.0", "12")]
+        public void JsonIntegralExponentAcceptedForBigInteger(string json, string expected)
+        {
+            var expectedValue = BigInteger.Parse(expected, CultureInfo.InvariantCulture);
+            Assert.AreEqual(expectedValue, UnmarshallJson(BigIntegerUnmarshaller.Instance, json));
+            Assert.AreEqual(expectedValue, UnmarshallJson(NullableBigIntegerUnmarshaller.Instance, json));
         }
 
         [TestMethod]
@@ -212,7 +229,7 @@ namespace AWSSDK.UnitTests
                     Assert.AreEqual("-5", StringUtils.FromBigInteger(new BigInteger(-5)));
                     Assert.AreEqual("-5,-6", StringUtils.FromValueTypeList(new List<short> { -5, -6 }, StringUtils.FromShort));
                     Assert.AreEqual("-1,2", StringUtils.FromValueTypeList(new List<BigInteger> { -1, 2 }, StringUtils.FromBigInteger));
-                    Assert.AreEqual("-1.5,1000", StringUtils.FromValueTypeList(new List<BigDecimal>
+                    Assert.AreEqual("-1.5,1E+3", StringUtils.FromValueTypeList(new List<BigDecimal>
                     {
                         BigDecimal.Parse("-1.5", CultureInfo.InvariantCulture),
                         BigDecimal.Parse("1E+3", CultureInfo.InvariantCulture)
@@ -333,10 +350,12 @@ namespace AWSSDK.UnitTests
         [DataRow("0", "0")]
         [DataRow("1.50", "1.50")]
         [DataRow("-0.001", "-0.001")]
-        [DataRow("1E+3", "1000")]
-        [DataRow("1.23E-10", "0.000000000123")]
+        [DataRow("1E+3", "1E+3")]
+        [DataRow("1.23E-10", "1.23E-10")]
+        [DataRow("0.000001", "0.000001")]
+        [DataRow("0.0000001", "1E-7")]
         [DataRow("3.14159265358979323846264338327950288419716939937510", "3.14159265358979323846264338327950288419716939937510")]
-        public void FromBigDecimalWritesPlainDecimalText(string value, string expected)
+        public void FromBigDecimalWritesSpecificationDecimalText(string value, string expected)
         {
             var parsed = BigDecimal.Parse(value, CultureInfo.InvariantCulture);
             Assert.AreEqual(expected, StringUtils.FromBigDecimal(parsed));
@@ -370,20 +389,13 @@ namespace AWSSDK.UnitTests
                 Assert.AreEqual(JsonValueKind.Number, document.RootElement[0].ValueKind);
             }
 
-            // Reading back what was written gives the same value. Plain decimal text has no exponent, so a
-            // negative scale (1E+3 is unscaled 1, scale -3) comes back as scale 0 (1000). Non-negative
-            // scales, including trailing zeros, round-trip exactly.
+            // Reading back what was written gives the same coefficient and scale. The specification's text form
+            // keeps an exponent when the scale is negative, so 1E+3 (unscaled 1, scale -3) no longer comes back
+            // flattened to 1000 at scale 0.
             var readBack = UnmarshallJson(BigDecimalUnmarshaller.Instance, json.Substring(1, json.Length - 2));
             Assert.AreEqual(value, readBack);
-            if (value.Scale >= 0)
-            {
-                Assert.AreEqual(value.UnscaledValue, readBack.UnscaledValue);
-                Assert.AreEqual(value.Scale, readBack.Scale);
-            }
-            else
-            {
-                Assert.AreEqual(0, readBack.Scale);
-            }
+            Assert.AreEqual(value.UnscaledValue, readBack.UnscaledValue);
+            Assert.AreEqual(value.Scale, readBack.Scale);
         }
 
         [TestMethod]
@@ -414,6 +426,108 @@ namespace AWSSDK.UnitTests
             {
                 Thread.CurrentThread.CurrentCulture = original;
             }
+        }
+
+        /// <summary>
+        /// The conversion digit limit the specification requires every SDK to support by default.
+        /// </summary>
+        private const int SpecificationDigitLimit = 4300;
+
+        private static string Nines(int count) => new string('9', count);
+
+        /// <summary>
+        /// The boundary case the specification names: a negative bigInteger of 4,300 nines, and a bigDecimal
+        /// with that coefficient at scale 2, must round-trip exactly under the default limit.
+        /// </summary>
+        [TestMethod]
+        public void ValuesAtTheDefaultDigitLimitRoundTrip()
+        {
+            var text = "-" + Nines(SpecificationDigitLimit);
+            var integer = BigInteger.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            Assert.AreEqual(integer, UnmarshallJson(BigIntegerUnmarshaller.Instance, text));
+            Assert.AreEqual(integer, UnmarshallXml(BigIntegerUnmarshaller.Instance, text));
+            Assert.AreEqual(text, StringUtils.FromBigInteger(integer));
+
+            var decimalValue = new BigDecimal(integer, 2);
+            var readBack = UnmarshallJson(BigDecimalUnmarshaller.Instance, StringUtils.FromBigDecimal(decimalValue));
+            Assert.AreEqual(integer, readBack.UnscaledValue);
+            Assert.AreEqual(2, readBack.Scale);
+        }
+
+        [TestMethod]
+        public void DigitsBeyondTheDefaultLimitAreRejected()
+        {
+            var tooMany = Nines(SpecificationDigitLimit + 1);
+            var value = BigInteger.Parse(tooMany, NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            Assert.ThrowsExactly<OverflowException>(() => UnmarshallJson(BigIntegerUnmarshaller.Instance, tooMany));
+            Assert.ThrowsExactly<OverflowException>(() => UnmarshallJson(BigDecimalUnmarshaller.Instance, tooMany));
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.FromBigInteger(value));
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.FromBigDecimal(new BigDecimal(value, 0)));
+        }
+
+        /// <summary>
+        /// A compact exponent is cheap to store as a bigDecimal scale but expensive to expand into a
+        /// bigInteger, so the same six bytes are accepted for one type and rejected for the other.
+        /// </summary>
+        [TestMethod]
+        public void CompactExponentIsRejectedForBigIntegerAndAcceptedForBigDecimal()
+        {
+            Assert.ThrowsExactly<OverflowException>(() => UnmarshallJson(BigIntegerUnmarshaller.Instance, "1E5000"));
+
+            var value = UnmarshallJson(BigDecimalUnmarshaller.Instance, "1E5000");
+            Assert.AreEqual(BigInteger.One, value.UnscaledValue);
+            Assert.AreEqual(-5000, value.Scale);
+        }
+
+        [TestMethod]
+        public void AHigherDigitLimitAllowsLargerValues()
+        {
+            var text = Nines(SpecificationDigitLimit + 1);
+            var expected = BigInteger.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.ParseBigInteger(text, SpecificationDigitLimit));
+            Assert.AreEqual(expected, StringUtils.ParseBigInteger(text, SpecificationDigitLimit + 1));
+
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.ParseBigDecimal(text, SpecificationDigitLimit));
+            Assert.AreEqual(expected, StringUtils.ParseBigDecimal(text, SpecificationDigitLimit + 1).UnscaledValue);
+        }
+
+        [TestMethod]
+        public void MaxNumericConversionDigitsCannotGoBelowTheSpecificationMinimum()
+        {
+            var config = new MockClientConfig();
+            Assert.AreEqual(SpecificationDigitLimit, config.MaxNumericConversionDigits);
+
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = SpecificationDigitLimit - 1);
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = 0);
+
+            config.MaxNumericConversionDigits = SpecificationDigitLimit;
+            config.MaxNumericConversionDigits = 1_000_000;
+            Assert.AreEqual(1_000_000, config.MaxNumericConversionDigits);
+        }
+
+        /// <summary>
+        /// A request marshalled outside the pipeline, such as when presigning, has no client to take the limit
+        /// from and keeps the default.
+        /// </summary>
+        [TestMethod]
+        public void RequestOverloadsUseTheDefaultLimitOutsideThePipeline()
+        {
+            var tooMany = BigInteger.Parse(Nines(SpecificationDigitLimit + 1), NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.FromBigInteger(tooMany, (Amazon.Runtime.Internal.IRequest)null));
+            Assert.ThrowsExactly<OverflowException>(() => StringUtils.FromBigDecimal(new BigDecimal(tooMany, 0), (Amazon.Runtime.Internal.IRequest)null));
+        }
+
+        [TestMethod]
+        public void UnmarshallerContextDefaultsToTheSpecificationDigitLimit()
+        {
+            var stream = Utils.CreateStreamFromString("[1]");
+            var context = new JsonUnmarshallerContext(stream, false, null);
+
+            Assert.AreEqual(SpecificationDigitLimit, context.MaxNumericConversionDigits);
         }
 
         private static T UnmarshallJson<T>(IJsonUnmarshaller<T, JsonUnmarshallerContext> unmarshaller, string json)

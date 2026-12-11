@@ -39,8 +39,9 @@ public sealed class HttpRequestBindings(GenerationContext context)
             DoubleShape => $"StringUtils.FromDouble({expression}.Value)",
             ByteShape => $"StringUtils.FromSByte({expression}.Value)",
             ShortShape => $"StringUtils.FromShort({expression}.Value)",
-            BigIntegerShape => $"StringUtils.FromBigInteger({expression}.Value)",
-            BigDecimalShape => $"StringUtils.FromBigDecimal({expression}.Value)",
+            // The arbitrary-precision types pass the request so the client's conversion digit limit applies.
+            BigIntegerShape => $"StringUtils.FromBigInteger({expression}.Value, request)",
+            BigDecimalShape => $"StringUtils.FromBigDecimal({expression}.Value, request)",
             TimestampShape => HttpBindingConversions.TimestampStringConversion(member.TimestampFormat ?? timestampDefault, expression),
             _ => null,
         };
@@ -57,6 +58,13 @@ public sealed class HttpRequestBindings(GenerationContext context)
             return null;
         }
 
+        // The arbitrary-precision types take the request as well, so they are emitted as a lambda rather than a
+        // method group; the callers below use the converter in both positions.
+        if (ArbitraryPrecisionFormatter(element) is { } formatter)
+        {
+            return $"(item => {formatter}(item, request))";
+        }
+
         return element.Target switch
         {
             BooleanShape => "StringUtils.FromBool",
@@ -66,12 +74,18 @@ public sealed class HttpRequestBindings(GenerationContext context)
             DoubleShape => "StringUtils.FromDouble",
             ByteShape => "StringUtils.FromSByte",
             ShortShape => "StringUtils.FromShort",
-            BigIntegerShape => "StringUtils.FromBigInteger",
-            BigDecimalShape => "StringUtils.FromBigDecimal",
             TimestampShape => HttpBindingConversions.TimestampConverter(element.TimestampFormat ?? QueryLabelTimestampDefault),
             _ => null,
         };
     }
+
+    // The StringUtils formatter for an arbitrary-precision element, or null for any other type.
+    private static string? ArbitraryPrecisionFormatter(TypeDescriptor element) => element.Target switch
+    {
+        BigIntegerShape => "StringUtils.FromBigInteger",
+        BigDecimalShape => "StringUtils.FromBigDecimal",
+        _ => null,
+    };
 
     // A list<string>/list<enum> adds its List<string> to the typed ParameterCollection directly; a
     // value-type list converts each element to a string via ConvertAll (repeated params, matching C2J).
@@ -87,7 +101,10 @@ public sealed class HttpRequestBindings(GenerationContext context)
 
         var converter = QueryElementConverter(element)
             ?? throw new GeneratorException($"Unsupported query list element type '{element.DotNetType}' (member: {member.PropertyName}).");
-        writer.WriteLine($"""request.ParameterCollection.Add("{queryName}", publicRequest.{member.PropertyName}.ConvertAll<string>(item => {converter}(item)));""");
+        var conversion = ArbitraryPrecisionFormatter(element) is { } formatter
+            ? $"item => {formatter}(item, request)"
+            : $"item => {converter}(item)";
+        writer.WriteLine($"""request.ParameterCollection.Add("{queryName}", publicRequest.{member.PropertyName}.ConvertAll<string>({conversion}));""");
     }
 
     //https://smithy.io/2.0/spec/http-bindings.html#httpquery-trait

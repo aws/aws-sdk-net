@@ -94,8 +94,9 @@ public static class JsonScalarMarshaller
 
     // Utf8JsonWriter has no BigInteger/BigDecimal overload, and going through double or decimal would lose
     // digits, so the runtime helper writes the full value as a raw JSON number.
+    // The request is passed so the client's conversion digit limit applies.
     private static string ArbitraryPrecisionWrite(Shape target, string value) =>
-        $"StringUtils.Write{(target is BigIntegerShape ? "BigInteger" : "BigDecimal")}Value(context.Writer, {value});";
+        $"StringUtils.Write{(target is BigIntegerShape ? "BigInteger" : "BigDecimal")}Value(context.Writer, {value}, context.Request);";
 
     private static void WriteSpecialNumeric(CodeWriter writer, Shape target, string expression)
     {

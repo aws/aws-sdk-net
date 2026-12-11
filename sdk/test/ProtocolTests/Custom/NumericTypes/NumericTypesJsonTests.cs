@@ -125,7 +125,7 @@ namespace AWSSDK.ProtocolTests.NumericTypes
                 Assert.AreEqual("[-128,127]", root.GetProperty("ByteList").GetRawText());
                 Assert.AreEqual("{\"k\":-32768}", root.GetProperty("ShortMap").GetRawText());
                 Assert.AreEqual("{\"k\":" + BigIntegerInMapText + "}", root.GetProperty("BigIntegerMap").GetRawText());
-                Assert.AreEqual("[0.000000000000000000000000000000000000001,1000]", root.GetProperty("BigDecimalList").GetRawText());
+                Assert.AreEqual("[1E-39,1E+3]", root.GetProperty("BigDecimalList").GetRawText());
                 Assert.AreEqual(NestedBigDecimalText, root.GetProperty("Nested").GetProperty("BigDecimalValue").GetRawText());
                 Assert.IsFalse(root.TryGetProperty("BigDecimalMap", out _), "Unset members are not sent.");
             }
@@ -238,6 +238,73 @@ namespace AWSSDK.ProtocolTests.NumericTypes
             CollectionAssert.AreEqual(new List<short> { 1, -2 }, actual.HeaderShortList);
             CollectionAssert.AreEqual(new List<BigInteger> { BigInteger(BigIntegerText), BigInteger(BigIntegerInMapText) }, actual.HeaderBigIntegerList);
             CollectionAssert.AreEqual(new[] { "1.50", "1E+3" }, actual.HeaderBigDecimalList.Select(d => d.ToString(CultureInfo.InvariantCulture)).ToArray());
+        }
+
+        /// <summary>
+        /// The specification requires the conversion digit limit to be a per-client configuration option. A
+        /// 5,000 digit bigInteger exceeds the 4,300 digit default and fails, and reading it succeeds once
+        /// MaxNumericConversionDigits is raised on that client.
+        /// </summary>
+        [TestMethod]
+        [TestCategory("ProtocolTest")]
+        [TestCategory("ResponseTest")]
+        public async Task RestJson_MaxNumericConversionDigitsIsPerClient()
+        {
+            var digits = new string('9', 5000);
+            var body = "{\"BigIntegerValue\":" + digits + "}";
+            var expected = System.Numerics.BigInteger.Parse(digits, CultureInfo.InvariantCulture);
+
+            var defaultConfig = new RestJsonSvc.AmazonNumericTypesRestJsonConfig { ServiceURL = MockHttpClientUtils.TestServiceUrl, MaxErrorRetry = 0 };
+            using var defaultClient = new RestJsonSvc.AmazonNumericTypesRestJsonClient(MockHttpClientUtils.TestCredentials, defaultConfig);
+            MockHttpClientUtils.InjectMockHttp(defaultClient, JsonResponse(body, "application/json"));
+
+            var failure = await CaptureExceptionAsync(() => defaultClient.BodyNumbersAsync(new RestJsonSvc.Model.BodyNumbersRequest())).ConfigureAwait(false);
+            Assert.IsInstanceOfType(failure, typeof(AmazonUnmarshallingException));
+
+            var raisedConfig = new RestJsonSvc.AmazonNumericTypesRestJsonConfig
+            {
+                ServiceURL = MockHttpClientUtils.TestServiceUrl,
+                MaxErrorRetry = 0,
+                MaxNumericConversionDigits = 5000,
+            };
+            using var raisedClient = new RestJsonSvc.AmazonNumericTypesRestJsonClient(MockHttpClientUtils.TestCredentials, raisedConfig);
+            MockHttpClientUtils.InjectMockHttp(raisedClient, JsonResponse(body, "application/json"));
+
+            var actual = await raisedClient.BodyNumbersAsync(new RestJsonSvc.Model.BodyNumbersRequest()).ConfigureAwait(false);
+            Assert.AreEqual(expected, actual.BigIntegerValue);
+        }
+
+        /// <summary>
+        /// The per-client limit also governs the request path: a 5,000 digit bigInteger cannot be sent with the
+        /// 4,300 digit default, and is sent once MaxNumericConversionDigits is raised on that client.
+        /// </summary>
+        [TestMethod]
+        [TestCategory("ProtocolTest")]
+        [TestCategory("RequestTest")]
+        public async Task RestJson_RequestPathUsesThePerClientDigitLimit()
+        {
+            var value = System.Numerics.BigInteger.Parse(new string('9', 5000), CultureInfo.InvariantCulture);
+            RestJsonSvc.Model.BodyNumbersRequest NewRequest() => new RestJsonSvc.Model.BodyNumbersRequest { BigIntegerValue = value };
+
+            var defaultConfig = new RestJsonSvc.AmazonNumericTypesRestJsonConfig { ServiceURL = MockHttpClientUtils.TestServiceUrl, MaxErrorRetry = 0 };
+            using var defaultClient = new RestJsonSvc.AmazonNumericTypesRestJsonClient(MockHttpClientUtils.TestCredentials, defaultConfig);
+            MockHttpClientUtils.InjectMockHttp(defaultClient, JsonResponse("{}", "application/json"));
+
+            var failure = await CaptureExceptionAsync(() => defaultClient.BodyNumbersAsync(NewRequest())).ConfigureAwait(false);
+            Assert.IsNotNull(failure);
+            Assert.IsTrue(failure is OverflowException || failure.InnerException is OverflowException,
+                $"Expected the digit limit to reject the request, but got {failure.GetType().Name}.");
+
+            var raisedConfig = new RestJsonSvc.AmazonNumericTypesRestJsonConfig
+            {
+                ServiceURL = MockHttpClientUtils.TestServiceUrl,
+                MaxErrorRetry = 0,
+                MaxNumericConversionDigits = 5000,
+            };
+            using var raisedClient = new RestJsonSvc.AmazonNumericTypesRestJsonClient(MockHttpClientUtils.TestCredentials, raisedConfig);
+            MockHttpClientUtils.InjectMockHttp(raisedClient, JsonResponse("{}", "application/json"));
+
+            await raisedClient.BodyNumbersAsync(NewRequest()).ConfigureAwait(false);
         }
 
         private static MockHttpResponse JsonResponse(string body, string contentType)
