@@ -38,9 +38,21 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
             // adding the bucket name into the S3Object instance enables
             // a better pipelining experience in PowerShell
             var s3Object = ContentsItemUnmarshaller.Instance.Unmarshall(context);
-            s3Object.BucketName = response.Name;
             response.S3Objects.Add(s3Object);
+        }
+
+        // <Name> may come after the <Contents> elements, so BucketName is set once the whole result is read.
+        partial void PostUnmarshallCustomization(XmlUnmarshallerContext context, ListObjectsResponse unmarshalledObject)
+        {
+            if (unmarshalledObject.S3Objects == null)
+            {
+                return;
+            }
+
+            foreach (var s3Object in unmarshalledObject.S3Objects)
+            {
+                s3Object.BucketName = unmarshalledObject.Name;
+            }
         }
     }
 }
-    
