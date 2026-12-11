@@ -98,6 +98,7 @@ namespace Amazon.Runtime
 
         protected override CredentialsRefreshState GenerateNewCredentials()
         {
+            ThrowIfMfaCodeWouldBeRequestedInBackground();
             var region = FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
             ICoreAmazonSTS coreSTSClient = GetSTSClient(region);
 
@@ -108,12 +109,27 @@ namespace Amazon.Runtime
 
         protected override async Task<CredentialsRefreshState> GenerateNewCredentialsAsync()
         {
+            ThrowIfMfaCodeWouldBeRequestedInBackground();
             var region = FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
             ICoreAmazonSTS coreSTSClient = GetSTSClient(region);
 
             var credentials = await coreSTSClient.CredentialsFromAssumeRoleAuthenticationAsync(RoleArn, RoleSessionName, Options).ConfigureAwait(false);
             _logger.DebugFormat("New credentials created for assume role that expire at {0}", credentials.Expiration.ToString("yyyy-MM-ddTHH:mm:ss.fffffffK", CultureInfo.InvariantCulture));
             return new CredentialsRefreshState(credentials, credentials.Expiration);
+        }
+
+        // An MFA role's refresh calls MfaTokenCodeCallback, which can prompt the user. A background refresh would run
+        // that prompt on a thread the user isn't watching, holding the refresh lock until it is answered. Defer the
+        // refresh to the caller instead, as SSO does for an interactive sign-in: it then runs on the thread of the
+        // first call that finds the credentials in their mandatory refresh window, as earlier versions prompted on
+        // the caller's thread.
+        private void ThrowIfMfaCodeWouldBeRequestedInBackground()
+        {
+            if (IsBackgroundRefresh && !string.IsNullOrEmpty(Options.MfaSerialNumber))
+            {
+                throw new CredentialRefreshDeferredException(
+                    $"Assuming role [{RoleArn}] requires an MFA code, which is not requested during a background credential refresh.");
+            }
         }
 
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026",

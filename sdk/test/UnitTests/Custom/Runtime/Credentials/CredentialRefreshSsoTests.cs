@@ -57,6 +57,9 @@ namespace AWSSDK.UnitTests
     /// credential source: a call on another thread while a background refresh runs, a call that waits for a refresh
     /// lock that the background refresh holds, the refresh that a call in the advisory window makes while it waits, and
     /// work that the background refresh started once that call has ended, still sign in.</item>
+    /// <item>An <see cref="AssumeRoleAWSCredentials"/> with an MFA serial number does not ask for an MFA code in a
+    /// background refresh, which ends the same way. The call that finds the credentials at their expiration asks for the
+    /// code, on the caller's thread. A role without an MFA serial number still refreshes in the background.</item>
     /// </list>
     /// The SSO token manager and its token file cache are the real classes, over an in-memory file system and test
     /// doubles for SSO OIDC and SSO. The SSO token manager checks token expirations against the SDK clock, so tokens
@@ -762,6 +765,107 @@ namespace AWSSDK.UnitTests
                 .Where(e => !typeof(AmazonSecurityTokenServiceClient).IsAssignableFrom(e.Source))
                 .ToList();
             Assert.AreEqual(0, failures.Count, "logged as a failure: " + string.Join(" | ", failures.Select(e => e.Source.Name + ": " + e.Message)));
+        }
+
+        #endregion
+
+        #region AssumeRoleAWSCredentials with MFA
+
+        private const string MfaSerialNumber = "arn:aws:iam::123456789012:mfa/test-user";
+        private const string DeferredMfaText = "requires an MFA code";
+
+        // An AssumeRoleAWSCredentials whose STS client is a real one, answered in place of the HTTP call. The STS client
+        // reads the MFA code from the options when it builds the AssumeRole request, as it does in production.
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AssumeRoleWithMfa_BackgroundRefresh_EndsQuietly_AndTheCallAtExpirationAsksForTheCode(bool useAsync)
+        {
+            using (var log = new LogCapture())
+            {
+                var clock = new TestClock(DateTime.UtcNow);
+                using (new SdkClockScope(clock))
+                using (var sts = new AnsweringStsClient(new BasicAWSCredentials("AKIA_SOURCE", "source-secret"), clock, disableRetries: true))
+                {
+                    GlobalRuntimeDependencyRegistry.Instance.RegisterSecurityTokenServiceClient(sts);
+                    try
+                    {
+                        var codeRequestThreadIds = new List<int>();
+                        var role = new AssumeRoleAWSCredentials(new BasicAWSCredentials("AKIA_SOURCE", "source-secret"), RoleArn, RoleSessionName,
+                            new AssumeRoleAWSCredentialsOptions
+                            {
+                                MfaSerialNumber = MfaSerialNumber,
+                                MfaTokenCodeCallback = () =>
+                                {
+                                    lock (codeRequestThreadIds) codeRequestThreadIds.Add(Thread.CurrentThread.ManagedThreadId);
+                                    return "123456";
+                                }
+                            });
+                        role.RefreshBackoffGenerator = () => Backoff;
+                        var start = clock.Now;
+                        var cached = await Get(role, useAsync); // expires at start + 120m; background refresh from start + 60m
+                        Assert.AreEqual(1, codeRequestThreadIds.Count);
+
+                        clock.Now = start + TimeSpan.FromMinutes(65);
+                        Assert.AreSame(cached, await Get(role, useAsync), "the cached credentials are returned");
+                        WaitUntilIdle(role);
+                        Assert.AreEqual(1, codeRequestThreadIds.Count, "the background refresh did not ask for an MFA code");
+                        Assert.AreEqual(1, sts.SignedWith.Count, "the background refresh ended before STS was called");
+                        Assert.IsFalse(role.HasCachedErrorForTest, "no error is cached");
+                        AssertNoFailureLoggedByTheProviders(log.Entries);
+                        Assert.AreEqual(1, log.Entries.Count(e => e.Level == SdkLogLevel.Info && e.Message.Contains(DeferredMfaText)),
+                            "the background refresh logged that it stopped");
+
+                        clock.Now = start + TimeSpan.FromMinutes(70); // still inside the background refresh window
+                        Assert.AreSame(cached, await Get(role, useAsync));
+                        WaitUntilIdle(role);
+                        Assert.AreEqual(1, codeRequestThreadIds.Count, "no further background refresh starts for these credentials");
+
+                        // At Expiration the call waits for the refresh, which asks for the code on the caller's thread. A
+                        // refresh backoff, had one been applied at start + 65m, would still be in effect.
+                        clock.Now = start + TimeSpan.FromMinutes(119.5);
+                        var callerThreadId = Thread.CurrentThread.ManagedThreadId;
+                        var refreshed = useAsync ? await role.GetCredentialsAsync() : role.GetCredentials();
+                        Assert.AreNotSame(cached, refreshed);
+                        CollectionAssert.AreEqual(new[] { callerThreadId }, codeRequestThreadIds.Skip(1).ToList(),
+                            "the MFA callback ran once more, on the caller's thread");
+                        Assert.AreEqual(2, sts.SignedWith.Count);
+                    }
+                    finally
+                    {
+                        GlobalRuntimeDependencyRegistry.Instance.RegisterSecurityTokenServiceClient((RuntimeDependencyFactory)(context => null));
+                    }
+                }
+            }
+        }
+
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task AssumeRoleWithoutMfa_BackgroundRefresh_RefreshesInTheBackground(bool useAsync)
+        {
+            var clock = new TestClock(DateTime.UtcNow);
+            using (new SdkClockScope(clock))
+            using (var sts = new AnsweringStsClient(new BasicAWSCredentials("AKIA_SOURCE", "source-secret"), clock, disableRetries: true))
+            {
+                GlobalRuntimeDependencyRegistry.Instance.RegisterSecurityTokenServiceClient(sts);
+                try
+                {
+                    var role = new AssumeRoleAWSCredentials(new BasicAWSCredentials("AKIA_SOURCE", "source-secret"), RoleArn, RoleSessionName);
+                    var start = clock.Now;
+                    var cached = await Get(role, useAsync);
+
+                    clock.Now = start + TimeSpan.FromMinutes(65);
+                    Assert.AreSame(cached, await Get(role, useAsync), "the call returns the cached credentials while the refresh runs");
+                    WaitUntilIdle(role);
+                    Assert.AreEqual(2, sts.SignedWith.Count, "the background refresh called STS");
+                    Assert.AreNotSame(cached, await Get(role, useAsync), "the background refresh published new credentials");
+                }
+                finally
+                {
+                    GlobalRuntimeDependencyRegistry.Instance.RegisterSecurityTokenServiceClient((RuntimeDependencyFactory)(context => null));
+                }
+            }
         }
 
         #endregion
