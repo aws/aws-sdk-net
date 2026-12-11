@@ -28,7 +28,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
     /// </summary>
     public partial class ListObjectsV2ResponseUnmarshaller : S3ReponseUnmarshaller
     {
-        //https://github.com/aws/aws-sdk-net/blob/79cbc392fc3f1c74fcdf34efd77ad681da8af328/sdk/src/Services/S3/Custom/Model/Internal/MarshallTransformations/ListObjectsV2ResponseUnmarshaller.cs#L75-L87
         private static void CustomContentsUnmarshall(XmlUnmarshallerContext context, ListObjectsV2Response response)
         {           
             // adding the bucket name into the S3Object instance enables
@@ -38,10 +37,21 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
                 response.S3Objects = new List<S3Object>();
             }
             var s3Object = S3ObjectUnmarshaller.Instance.Unmarshall(context);
-            s3Object.BucketName = response.Name;
             response.S3Objects.Add(s3Object);
+        }
 
+        // <Name> may come after the <Contents> elements, so BucketName is set once the whole result is read.
+        partial void PostUnmarshallCustomization(XmlUnmarshallerContext context, ListObjectsV2Response unmarshalledObject)
+        {
+            if (unmarshalledObject.S3Objects == null)
+            {
+                return;
+            }
+
+            foreach (var s3Object in unmarshalledObject.S3Objects)
+            {
+                s3Object.BucketName = unmarshalledObject.Name;
+            }
         }
     }
 }
-    
