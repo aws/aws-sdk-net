@@ -631,16 +631,13 @@ namespace Amazon.Runtime.CredentialManagement
                     if (profileDictionary.TryGetValue(ServicesField, out services))
                     {
                         _configFile.TryGetSection(services, isSsoSession: false, isServicesSection: true, out userProperties, out nestedProperties);
-                        
+                    }
 
-                    }
-                    else
-                    {
-                        string endpointUrlTemp;
-                        if (profileDictionary.TryGetValue(EndpointUrlField, out endpointUrlTemp))
-                            endpointUrlString = endpointUrlTemp;
-                            
-                    }
+                    // The profile-level endpoint_url is the fallback for every service that is not listed
+                    // in the [services ...] section, so it must be read whether or not services is configured.
+                    string endpointUrlTemp;
+                    if (profileDictionary.TryGetValue(EndpointUrlField, out endpointUrlTemp))
+                        endpointUrlString = endpointUrlTemp;
                 }
                 string regionString;
                 RegionEndpoint region = null;
