@@ -22,6 +22,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace AWSSDK.UnitTests
 {
@@ -201,6 +202,81 @@ $@"{{
                 var provider = new GenericContainerCredentials { RetryBaseDelay = TimeSpan.Zero };
                 AssertExtensions.ExpectException(() => provider.GetCredentials(), typeof(AmazonServiceException), errorMessageRegex);
             }
+        }
+
+        [TestMethod]
+        public void TestCredentials_TokenFileNotFound()
+        {
+            using (var servlet = CreateCredentialsServlet())
+            {
+                Environment.SetEnvironmentVariable(GenericContainerCredentials.AuthorizationTokenFileEnvVariable, Guid.NewGuid().ToString());
+
+                // Reading the token file fails locally, so the provider must surface the original exception
+                // right away instead of retrying and wrapping it in an AmazonServiceException.
+                var provider = new GenericContainerCredentials();
+                Assert.ThrowsExactly<FileNotFoundException>(() => provider.GetCredentials());
+            }
+        }
+
+        [TestMethod]
+        public async Task TestCredentials_TokenFileNotFound_Async()
+        {
+            using (var servlet = CreateCredentialsServlet())
+            {
+                Environment.SetEnvironmentVariable(GenericContainerCredentials.AuthorizationTokenFileEnvVariable, Guid.NewGuid().ToString());
+
+                var provider = new GenericContainerCredentials();
+                await Assert.ThrowsExactlyAsync<FileNotFoundException>(() => provider.GetCredentialsAsync());
+            }
+        }
+
+        [TestMethod]
+        public void TestCredentials_TokenWithNewlineSequence()
+        {
+            using (var servlet = CreateCredentialsServlet())
+            {
+                Environment.SetEnvironmentVariable(GenericContainerCredentials.AuthorizationTokenEnvVariable, "basic\r\ntoken");
+
+                // The token is invalid regardless of the endpoint, so the provider must surface the original
+                // exception right away instead of retrying and wrapping it in an AmazonServiceException.
+                var provider = new GenericContainerCredentials();
+                Assert.ThrowsExactly<InvalidOperationException>(() => provider.GetCredentials());
+            }
+        }
+
+        [TestMethod]
+        public async Task TestCredentials_TokenWithNewlineSequence_Async()
+        {
+            using (var servlet = CreateCredentialsServlet())
+            {
+                Environment.SetEnvironmentVariable(GenericContainerCredentials.AuthorizationTokenEnvVariable, "basic\r\ntoken");
+
+                var provider = new GenericContainerCredentials();
+                await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => provider.GetCredentialsAsync());
+            }
+        }
+
+        /// <summary>
+        /// Starts a servlet that serves valid credentials and points the provider at it, so that a token error
+        /// can only be masked by the provider itself and not by a failing credentials endpoint.
+        /// </summary>
+        private static ResponseTestServlet CreateCredentialsServlet()
+        {
+            var relativeUri = "/LocalTest/Endpoint/";
+            var servlet = new ResponseTestServlet(relativeUri)
+            {
+                Response =
+$@"{{
+    ""AccessKeyId"" : ""foo"",
+    ""SecretAccessKey"" : ""bar"",
+    ""AccountId"" : ""qux"",
+    ""Token"" : ""baz"",
+    ""Expiration"" : ""{DateTime.UtcNow.AddHours(1).ToString("s")}Z""
+}}"
+            };
+
+            Environment.SetEnvironmentVariable(GenericContainerCredentials.FullURIEnvVariable, $"http://localhost:{servlet.Port}{relativeUri}");
+            return servlet;
         }
 
         private void ValidateHeaders(Dictionary<string, string> headers)
