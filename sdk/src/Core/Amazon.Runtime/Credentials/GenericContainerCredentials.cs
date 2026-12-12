@@ -91,10 +91,14 @@ namespace Amazon.Runtime
             // exception if there is one, or report the empty response if there is not.
             for (int i = 1; i <= MaxRetries; i++)
             {
+                // Reading the authorization token is a local operation, so any failure (e.g. a missing token file or a
+                // token containing a newline sequence) will not be fixed by trying again. This call is deliberately
+                // outside the try block so the original exception is thrown to the caller right away instead of being
+                // retried and rewrapped in a generic AmazonServiceException.
+                var headers = CreateAuthorizationHeader();
+
                 try
                 {
-                    var headers = CreateAuthorizationHeader();
-
                     // This provider intentionally does not use a proxy when retrieving credentials from the determined endpoint.
                     credentials = GetObjectFromResponse<SecurityCredentials, SecurityCredentialsJsonSerializerContexts>(ResolvedEndpointUri, proxy: null, headers);
                     if (credentials != null)
@@ -138,10 +142,14 @@ namespace Amazon.Runtime
             // exception if there is one, or report the empty response if there is not.
             for (int i = 1; i <= MaxRetries; i++)
             {
+                // Reading the authorization token is a local operation, so any failure (e.g. a missing token file or a
+                // token containing a newline sequence) will not be fixed by trying again. This call is deliberately
+                // outside the try block so the original exception is thrown to the caller right away instead of being
+                // retried and rewrapped in a generic AmazonServiceException.
+                var headers = CreateAuthorizationHeader();
+
                 try
                 {
-                    var headers = CreateAuthorizationHeader();
-
                     // This provider intentionally does not use a proxy when retrieving credentials from the determined endpoint.
                     credentials = await GetObjectFromResponseAsync<SecurityCredentials, SecurityCredentialsJsonSerializerContexts>(ResolvedEndpointUri, proxy: null, headers).ConfigureAwait(false);
                     if (credentials != null)
