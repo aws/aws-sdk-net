@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Fixed `AWSCredentialsFactory` ignoring the profile's `region` when creating `AssumeRoleAWSCredentials` for assume role profiles that use a source profile or a credential source. The STS `AssumeRole` call is now made in the profile's region."
+    ],
+    "type": "patch",
+    "updateMinimum": true
+  }
+}
