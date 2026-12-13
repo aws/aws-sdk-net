@@ -107,7 +107,7 @@ namespace Amazon.Runtime
 
         protected override CredentialsRefreshState GenerateNewCredentials()
         {
-            var region = FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
+            var region = Options.STSRegion ?? FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
             ICoreAmazonSTS coreSTSClient = GetSTSClient(region);
 
             var credentials = coreSTSClient.CredentialsFromAssumeRoleAuthentication(RoleArn, RoleSessionName, Options);
@@ -117,7 +117,7 @@ namespace Amazon.Runtime
 
         protected override async Task<CredentialsRefreshState> GenerateNewCredentialsAsync()
         {
-            var region = FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
+            var region = Options.STSRegion ?? FallbackRegionFactory.GetRegionEndpoint() ?? DefaultSTSClientRegion;
             ICoreAmazonSTS coreSTSClient = GetSTSClient(region);
 
             var credentials = await coreSTSClient.CredentialsFromAssumeRoleAuthenticationAsync(RoleArn, RoleSessionName, Options).ConfigureAwait(false);

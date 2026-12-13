@@ -12,6 +12,7 @@
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
  */
+using Amazon;
 using Amazon.Runtime;
 using Amazon.Runtime.CredentialManagement;
 using Amazon.Runtime.CredentialManagement.Internal;
@@ -25,6 +26,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
+#if !NETFRAMEWORK
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+#endif
 
 namespace AWSSDK.UnitTests
 {
@@ -353,6 +361,79 @@ namespace AWSSDK.UnitTests
         {
             AssertAssumeRoleCredentialsAreEqual(AssumeRoleChainedAssumeRoleCredentials, AWSCredentialsFactory.GetAWSCredentials(AssumeRoleChainedAssumeRoleSource, ProfileStore));
         }
+
+#if !NETFRAMEWORK
+        // The region STS is called in is only observable on the outgoing request, so these tests let the
+        // factory-built credentials reach the real STS client and record what that client sends.
+        private static readonly RegionEndpoint ProfileRegion = RegionEndpoint.EUWest1;
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void GetAssumeRoleCredentialsUsesProfileRegionForSTS()
+        {
+            var profile = new CredentialProfile("assume_role_profile_with_region", new CredentialProfileOptions
+            {
+                RoleArn = "role_arn",
+                SourceProfile = "basic_profile"
+            })
+            {
+                Region = ProfileRegion
+            };
+
+            using (var sts = new StsRequestRecorder())
+            {
+                var credentials = AWSCredentialsFactory.GetAWSCredentials(profile, ProfileStore).GetCredentials();
+
+                sts.AssertAssumeRoleWasRequestedInRegion(ProfileRegion);
+                Assert.AreEqual(StsRequestRecorder.AssumedAccessKeyId, credentials.AccessKey);
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public async Task GetAssumeRoleCredentialsUsesProfileRegionForSTSAsync()
+        {
+            var profile = new CredentialProfile("assume_role_profile_with_region", new CredentialProfileOptions
+            {
+                RoleArn = "role_arn",
+                SourceProfile = "basic_profile"
+            })
+            {
+                Region = ProfileRegion
+            };
+
+            using (var sts = new StsRequestRecorder())
+            {
+                var credentials = await AWSCredentialsFactory.GetAWSCredentials(profile, ProfileStore).GetCredentialsAsync().ConfigureAwait(false);
+
+                sts.AssertAssumeRoleWasRequestedInRegion(ProfileRegion);
+                Assert.AreEqual(StsRequestRecorder.AssumedAccessKeyId, credentials.AccessKey);
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void GetAssumeRoleCredentialSourceCredentialsUsesProfileRegionForSTS()
+        {
+            var profile = new CredentialProfile("assume_role_credential_source_with_region", new CredentialProfileOptions
+            {
+                RoleArn = "role_arn",
+                CredentialSource = "Environment"
+            })
+            {
+                Region = ProfileRegion
+            };
+
+            using (new AWSCredentialsFactoryTestCredentialSourceFixture(profile.Options, SessionCredentials))
+            using (var sts = new StsRequestRecorder())
+            {
+                var credentials = AWSCredentialsFactory.GetAWSCredentials(profile, ProfileStore).GetCredentials();
+
+                sts.AssertAssumeRoleWasRequestedInRegion(ProfileRegion);
+                Assert.AreEqual(StsRequestRecorder.AssumedAccessKeyId, credentials.AccessKey);
+            }
+        }
+#endif
 
         [TestMethod]
         [OSCondition(OperatingSystems.Windows)]
@@ -709,6 +790,119 @@ namespace AWSSDK.UnitTests
                 return Profiles.TryGetValue(profileName, out profile);
             }
         }
+
+#if !NETFRAMEWORK
+        /// <summary>
+        /// Records the requests the SDK sends to STS and answers them with a canned AssumeRole response.
+        /// It is installed as the process-wide HTTP client factory for the lifetime of the instance and
+        /// the factory that was configured before is put back on dispose. No STS client is cached: the
+        /// credentials create one per refresh, and each request gets its own uncached HTTP client.
+        /// </summary>
+        private sealed class StsRequestRecorder : HttpClientFactory, IDisposable
+        {
+            public const string AssumedAccessKeyId = "assumed_access_key_id";
+
+            private const string AssumeRoleResponse = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+<AssumeRoleResponse xmlns=""https://sts.amazonaws.com/doc/2011-06-15/"">
+  <AssumeRoleResult>
+    <AssumedRoleUser>
+      <Arn>arn:aws:sts::123456789012:assumed-role/role_arn/role_session_name</Arn>
+      <AssumedRoleId>ARO123EXAMPLE123:role_session_name</AssumedRoleId>
+    </AssumedRoleUser>
+    <Credentials>
+      <AccessKeyId>assumed_access_key_id</AccessKeyId>
+      <SecretAccessKey>assumed_secret_access_key</SecretAccessKey>
+      <SessionToken>assumed_session_token</SessionToken>
+      <Expiration>2099-01-01T00:00:00Z</Expiration>
+    </Credentials>
+  </AssumeRoleResult>
+  <ResponseMetadata>
+    <RequestId>01234567-89ab-cdef-0123-456789abcdef</RequestId>
+  </ResponseMetadata>
+</AssumeRoleResponse>";
+
+            private readonly HttpClientFactory _previousFactory;
+            private readonly List<(Uri Uri, string Authorization, string Body)> _requests = new List<(Uri, string, string)>();
+
+            public StsRequestRecorder()
+            {
+                _previousFactory = AWSConfigs.HttpClientFactory;
+                AWSConfigs.HttpClientFactory = this;
+            }
+
+            public void Dispose()
+            {
+                AWSConfigs.HttpClientFactory = _previousFactory;
+            }
+
+            public override HttpClient CreateHttpClient(IClientConfig clientConfig)
+            {
+                return new HttpClient(new RecordingHandler(this));
+            }
+
+            public override bool UseSDKHttpClientCaching(IClientConfig clientConfig)
+            {
+                return false;
+            }
+
+            public override bool DisposeHttpClientsAfterUse(IClientConfig clientConfig)
+            {
+                return true;
+            }
+
+            public void AssertAssumeRoleWasRequestedInRegion(RegionEndpoint region)
+            {
+                Assert.AreEqual(1, _requests.Count, "Expected exactly one request to STS.");
+
+                var request = _requests[0];
+                Assert.AreEqual($"sts.{region.SystemName}.amazonaws.com", request.Uri.Host);
+                StringAssert.Contains(request.Authorization, $"/{region.SystemName}/sts/aws4_request");
+                StringAssert.Contains(request.Body, "Action=AssumeRole");
+                StringAssert.Contains(request.Body, "RoleArn=role_arn");
+            }
+
+            private sealed class RecordingHandler : HttpMessageHandler
+            {
+                private readonly StsRequestRecorder _recorder;
+
+                public RecordingHandler(StsRequestRecorder recorder)
+                {
+                    _recorder = recorder;
+                }
+
+                protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
+                {
+                    var body = request.Content == null
+                        ? string.Empty
+                        : request.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+
+                    return Record(request, body);
+                }
+
+                protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+                {
+                    var body = request.Content == null
+                        ? string.Empty
+                        : await request.Content.ReadAsStringAsync().ConfigureAwait(false);
+
+                    return Record(request, body);
+                }
+
+                private HttpResponseMessage Record(HttpRequestMessage request, string body)
+                {
+                    // The signer adds the Authorization header without validation, so it is not exposed as a typed header.
+                    request.Headers.TryGetValues("Authorization", out var authorizationValues);
+
+                    _recorder._requests.Add((request.RequestUri, authorizationValues == null ? null : string.Join(", ", authorizationValues), body));
+
+                    return new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(AssumeRoleResponse, Encoding.UTF8, "text/xml")
+                    };
+                }
+            }
+        }
+#endif
 
         public class AWSCredentialsFactoryTestCredentialSourceFixture : IDisposable
         {

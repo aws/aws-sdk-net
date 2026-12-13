@@ -254,7 +254,8 @@ namespace Amazon.Runtime.CredentialManagement
                         var assumeRoleOptions = new AssumeRoleAWSCredentialsOptions()
                         {
                             ExternalId = options.ExternalID,
-                            MfaSerialNumber = options.MfaSerial
+                            MfaSerialNumber = options.MfaSerial,
+                            STSRegion = stsRegion
                         };
 
                         awsCredentials = new AssumeRoleAWSCredentials(sourceCredentials, options.RoleArn, roleSessionName, assumeRoleOptions);
@@ -279,7 +280,10 @@ namespace Amazon.Runtime.CredentialManagement
                         }
 
                         roleSessionName = options.RoleSessionName ?? RoleSessionNamePrefix + AWSSDKUtils.CorrectedUtcNow.Ticks;
-                        assumeRoleOptions = new AssumeRoleAWSCredentialsOptions();
+                        assumeRoleOptions = new AssumeRoleAWSCredentialsOptions()
+                        {
+                            STSRegion = stsRegion
+                        };
 
                         awsCredentials = new AssumeRoleAWSCredentials(sourceCredentials, options.RoleArn, roleSessionName, assumeRoleOptions);
                         awsCredentials.FeatureIdSources.Add(UserAgentFeatureId.CREDENTIALS_PROFILE_NAMED_PROVIDER);
