@@ -58,7 +58,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property PackageManager. The ecosystem supplying the package.
+        /// Gets and sets the property PackageManager. 
+        /// <para>
+        /// The package Manager.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string PackageManager { get; set; }

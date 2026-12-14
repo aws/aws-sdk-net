@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class FindingPosture
     {
         /// <summary>
-        /// Gets and sets the property Application. The application the posture was assessed against.
+        /// Gets and sets the property Application. 
+        /// <para>
+        /// The application.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Application { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetApplication() => this.Application != null;
 
         /// <summary>
-        /// Gets and sets the property ApplicationUid.
+        /// Gets and sets the property ApplicationUid. 
+        /// <para>
+        /// The identifier of the application Uid.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string ApplicationUid { get; set; }
@@ -58,7 +64,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetApplicationUid() => this.ApplicationUid != null;
 
         /// <summary>
-        /// Gets and sets the property ApplicationVersion.
+        /// Gets and sets the property ApplicationVersion. 
+        /// <para>
+        /// The application Version.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string ApplicationVersion { get; set; }
@@ -69,7 +78,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetApplicationVersion() => this.ApplicationVersion != null;
 
         /// <summary>
-        /// Gets and sets the property Checks. The individual checks performed.
+        /// Gets and sets the property Checks. 
+        /// <para>
+        /// The checks.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -86,8 +98,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetChecks() => this.Checks != null && (this.Checks.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Control. The control assessed, and the producer's description
-        /// of it.
+        /// Gets and sets the property Control. 
+        /// <para>
+        /// The control.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Control { get; set; }
@@ -98,7 +112,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetControl() => this.Control != null;
 
         /// <summary>
-        /// Gets and sets the property Description.
+        /// Gets and sets the property Description. 
+        /// <para>
+        /// The description.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string Description { get; set; }
@@ -109,7 +126,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDescription() => this.Description != null;
 
         /// <summary>
-        /// Gets and sets the property Remediation.
+        /// Gets and sets the property Remediation. 
+        /// <para>
+        /// The remediation.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string Remediation { get; set; }
@@ -120,7 +140,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRemediation() => this.Remediation != null;
 
         /// <summary>
-        /// Gets and sets the property RemediationReferences.
+        /// Gets and sets the property RemediationReferences. 
+        /// <para>
+        /// The remediation References.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -137,7 +160,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRemediationReferences() => this.RemediationReferences != null && (this.RemediationReferences.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Requirements.
+        /// Gets and sets the property Requirements. 
+        /// <para>
+        /// The requirements.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -154,8 +180,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRequirements() => this.Requirements != null && (this.Requirements.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Standards. Standards and requirements the control maps
-        /// to.
+        /// Gets and sets the property Standards. 
+        /// <para>
+        /// The standards.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -172,8 +200,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStandards() => this.Standards != null && (this.Standards.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Status. The producer's compliance status, and the enum
-        /// value behind it.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Status { get; set; }
@@ -184,7 +214,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property StatusId. The producer's numeric enum value for `status`.
+        /// Gets and sets the property StatusId. 
+        /// <para>
+        /// The identifier of the status.
+        /// </para>
         /// </summary>
         public int? StatusId { get; set; }
 

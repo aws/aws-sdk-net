@@ -30,14 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// A summary of one Environment associated with a Collector. This shape intentionally
-    /// remains distinct from EnvironmentSummary so the two list operations can evolve independently.
+    /// The associated Environment.
     /// </summary>
     public partial class AssociatedEnvironment
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the associated Environment
-        /// was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -48,9 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentArn. The ARN of the associated Environment.
-        /// The account encoded in this ARN identifies cross-account associations; association
-        /// mutations require its Region to match the Collector's Region.
+        /// Gets and sets the property EnvironmentArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string EnvironmentArn { get; set; }
@@ -61,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentArn() => this.EnvironmentArn != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the associated
-        /// Environment.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -73,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The customer-visible name of the associated Environment.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -84,8 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The current operational status of the associated
-        /// Environment.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public EnvironmentStatus Status { get; set; }

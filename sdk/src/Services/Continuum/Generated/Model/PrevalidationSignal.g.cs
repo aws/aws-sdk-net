@@ -35,8 +35,11 @@ namespace Amazon.Continuum.Model
     public partial class PrevalidationSignal
     {
         /// <summary>
-        /// Gets and sets the property Computed. The deterministic values the producer computed
-        /// from its assessment.
+        /// Gets and sets the property Computed. 
+        /// <para>
+        /// Deterministic values the producer computed from its assessment, as distinct from the
+        /// assessment itself.
+        /// </para>
         /// </summary>
         public SignalComputation Computed { get; set; }
 
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetComputed() => this.Computed != null;
 
         /// <summary>
-        /// Gets and sets the property Conclusion. The producer's conclusion.
+        /// Gets and sets the property Conclusion. 
+        /// <para>
+        /// The conclusion.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 8192)]
         public string Conclusion { get; set; }
@@ -57,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConclusion() => this.Conclusion != null;
 
         /// <summary>
-        /// Gets and sets the property Confidence. The producer's confidence in this conclusion,
-        /// on its native 0-1 scale. Absent when the stored value falls outside 0-1.
+        /// Gets and sets the property Confidence. 
+        /// <para>
+        /// The confidence.
+        /// </para>
         /// </summary>
         public double? Confidence { get; set; }
 
@@ -68,8 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidence() => this.Confidence.HasValue;
 
         /// <summary>
-        /// Gets and sets the property ConfidenceReasoning. Why the producer is or is not sure,
-        /// kept structured rather than prose.
+        /// Gets and sets the property ConfidenceReasoning. 
+        /// <para>
+        /// A producer's structured rationale for a signal's confidence.
+        /// </para>
         /// </summary>
         public SignalConfidenceReasoning ConfidenceReasoning { get; set; }
 
@@ -79,8 +89,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidenceReasoning() => this.ConfidenceReasoning != null;
 
         /// <summary>
-        /// Gets and sets the property Dimension. The axis this signal speaks to. Absent when
-        /// the producer reported a dimension with no mapping yet.
+        /// Gets and sets the property Dimension. 
+        /// <para>
+        /// The dimension.
+        /// </para>
         /// </summary>
         public SignalDimension Dimension { get; set; }
 
@@ -90,9 +102,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDimension() => this.Dimension != null;
 
         /// <summary>
-        /// Gets and sets the property Exploitability. What validation established about exploitability,
-        /// on an exploitability signal. This summarizes the verdict the signal was derived from;
-        /// the proof itself is the VALIDATION_EVIDENCE artifact it cites.
+        /// Gets and sets the property Exploitability. 
+        /// <para>
+        /// What validation established about exploitability, as summarized onto the scoring signal
+        /// derived from it.
+        /// </para>
         /// </summary>
         public SignalExploitability Exploitability { get; set; }
 
@@ -102,9 +116,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExploitability() => this.Exploitability != null;
 
         /// <summary>
-        /// Gets and sets the property ImpactDimensions. The three impact dimensions an impact
-        /// signal assessed, each with the basis the producer had for it. These are what the computed
-        /// impact band is derived from.
+        /// Gets and sets the property ImpactDimensions. 
+        /// <para>
+        /// The three impact dimensions an impact signal assessed. The computed impact band is
+        /// derived from attackerGains and blastRadius, then shifted by targetValue.
+        /// </para>
         /// </summary>
         public SignalImpactDimensions ImpactDimensions { get; set; }
 
@@ -114,8 +130,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetImpactDimensions() => this.ImpactDimensions != null;
 
         /// <summary>
-        /// Gets and sets the property Preconditions. The four exploit preconditions a likelihood
-        /// signal assessed, each with the basis the producer had for it.
+        /// Gets and sets the property Preconditions. 
+        /// <para>
+        /// The four preconditions a likelihood signal assessed.
+        /// </para>
         /// </summary>
         public SignalPreconditions Preconditions { get; set; }
 
@@ -125,8 +143,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPreconditions() => this.Preconditions != null;
 
         /// <summary>
-        /// Gets and sets the property ProducerId. Stable name of the producer that emitted this
-        /// signal.
+        /// Gets and sets the property ProducerId. 
+        /// <para>
+        /// The identifier of the producer.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string ProducerId { get; set; }
@@ -137,7 +157,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProducerId() => this.ProducerId != null;
 
         /// <summary>
-        /// Gets and sets the property ProducerVersion. Version of that producer.
+        /// Gets and sets the property ProducerVersion. 
+        /// <para>
+        /// The producer Version.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string ProducerVersion { get; set; }
@@ -148,8 +171,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProducerVersion() => this.ProducerVersion != null;
 
         /// <summary>
-        /// Gets and sets the property SignalStrength. The signal's own rating. This is an input
-        /// to scoring and is NOT the finding's severity.
+        /// Gets and sets the property SignalStrength. 
+        /// <para>
+        /// The signal Strength.
+        /// </para>
         /// </summary>
         public SignalStrength SignalStrength { get; set; }
 
@@ -159,8 +184,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSignalStrength() => this.SignalStrength != null;
 
         /// <summary>
-        /// Gets and sets the property SubjectRef. What this signal is about, such as a finding
-        /// or issue reference.
+        /// Gets and sets the property SubjectRef. 
+        /// <para>
+        /// The subject Ref.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string SubjectRef { get; set; }

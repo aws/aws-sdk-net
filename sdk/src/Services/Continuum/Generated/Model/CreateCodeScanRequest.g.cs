@@ -32,29 +32,25 @@ namespace Amazon.Continuum.Model
     /// <summary>
     /// Container for the parameters to the CreateCodeScan operation. Creates an explicit
     /// scan request for one environment. CP creates durable work before any queue delivery
-    /// occurs. Retrying a request that succeeded, with the same clientToken on the same environment,
-    /// returns the original scan instead of starting another one. Token handling is not yet
-    /// atomic: requests with the same token that run at the same time, or a retry after a
-    /// request that failed partway through, can leave an additional scan, which may end in
-    /// the FAILED state with a message that it was superseded. Deleting the environment makes
-    /// its tokens unusable; a later request with one of them returns ResourceNotFoundException.
-    /// Each environment can have a limited number of scans in progress at the same time.
-    /// Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException;
-    /// wait for a scan to finish (ListCodeScans shows each scan's status), then retry.
+    /// occurs. <para> Retrying a request that succeeded, with the same clientToken on the
+    /// same environment, returns the original scan instead of starting another one. Token
+    /// handling is not yet atomic: requests with the same token that run at the same time,
+    /// or a retry after a request that failed partway through, can leave an additional scan,
+    /// which may end in the FAILED state with a message that it was superseded. Deleting
+    /// the environment makes its tokens unusable; a later request with one of them returns
+    /// ResourceNotFoundException. </para> <para> Each environment can have a limited number
+    /// of scans in progress at the same time. Once that limit is enforced, a request that
+    /// would exceed it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans
+    /// shows each scan's status), then retry. </para>
     /// </summary>
     public partial class CreateCodeScanRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ClientToken. An optional token identifying one scan request
-        /// for this environment. SDKs generate a token when omitted. If a request reaches the
-        /// service without a token, the service generates one for that request, so each request
-        /// without a token starts a new scan. To retry a request after a lost response, supply
-        /// the same token on the same environment; once a request with that token has succeeded,
-        /// a retry returns the original scan. Concurrent requests with the same token, or a retry
-        /// after a request that failed partway through, can leave an additional scan, which may
-        /// end FAILED as superseded. A token is bound to its scan for as long as the service
-        /// retains the scan's build record, with no shorter expiry. Deleting the environment
-        /// makes the binding inaccessible: a later request with the token returns ResourceNotFoundException.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string ClientToken { get; set; }
@@ -65,7 +61,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. Environment to scan.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }

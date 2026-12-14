@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class EnvironmentRepositorySource
     {
         /// <summary>
-        /// Gets and sets the property DefaultBranch. Branch used when a scan does not choose
-        /// a more specific revision.
+        /// Gets and sets the property DefaultBranch. 
+        /// <para>
+        /// The default Branch.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 255)]
         public string DefaultBranch { get; set; }
@@ -58,8 +60,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationId() => this.IntegrationId != null;
 
         /// <summary>
-        /// Gets and sets the property Repository. Repository selected from that integration:
-        /// owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
+        /// Gets and sets the property Repository. 
+        /// <para>
+        /// The repository.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Repository { get; set; }

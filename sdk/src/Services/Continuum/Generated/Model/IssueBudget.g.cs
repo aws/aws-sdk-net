@@ -42,8 +42,10 @@ namespace Amazon.Continuum.Model
     public partial class IssueBudget
     {
         /// <summary>
-        /// Gets and sets the property MaxIssuesPerScan. Maximum new issues per scan, 1 to 1000.
-        /// 0 removes the cap.
+        /// Gets and sets the property MaxIssuesPerScan. 
+        /// <para>
+        /// Maximum new issues per scan, 1 to 1000. 0 removes the cap.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1000)]
         public int? MaxIssuesPerScan { get; set; }

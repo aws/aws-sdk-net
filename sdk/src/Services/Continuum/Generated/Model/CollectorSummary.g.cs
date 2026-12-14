@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// A summary of a Collector returned in list responses.
+    /// The collector Summary.
     /// </summary>
     public partial class CollectorSummary
     {
         /// <summary>
-        /// Gets and sets the property CollectorArn. The ARN of the Collector.
+        /// Gets and sets the property CollectorArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string CollectorArn { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorArn() => this.CollectorArn != null;
 
         /// <summary>
-        /// Gets and sets the property CollectorId. The unique identifier of the Collector.
+        /// Gets and sets the property CollectorId. 
+        /// <para>
+        /// The identifier of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string CollectorId { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorId() => this.CollectorId != null;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the Collector was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -68,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Status. The current lifecycle status.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public CollectorStatus Status { get; set; }
@@ -79,7 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property Type. The source collected by this Collector.
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// The type.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public CollectorType Type { get; set; }

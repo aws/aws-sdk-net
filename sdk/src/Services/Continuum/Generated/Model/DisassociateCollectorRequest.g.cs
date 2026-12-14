@@ -40,8 +40,10 @@ namespace Amazon.Continuum.Model
     public partial class DisassociateCollectorRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property CollectorArn. The ARN of the Collector to disassociate
-        /// from this Environment.
+        /// Gets and sets the property CollectorArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string CollectorArn { get; set; }
@@ -52,8 +54,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorArn() => this.CollectorArn != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the Environment
-        /// whose associations are updated.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }

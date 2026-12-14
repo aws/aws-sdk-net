@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// One complete mutation of the Collector's Kubernetes IAM role configuration.
+    /// The kubernetes Cluster Role Update.
     /// </summary>
     public partial class KubernetesClusterRoleUpdate
     {
         /// <summary>
-        /// Gets and sets the property Remove. Remove the configured role and external ID.
+        /// Gets and sets the property Remove. 
+        /// <para>
+        /// The remove.
+        /// </para>
         /// </summary>
         public RemoveKubernetesClusterRole Remove { get; set; }
 
@@ -45,7 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRemove() => this.Remove != null;
 
         /// <summary>
-        /// Gets and sets the property Set. Replace the complete role configuration.
+        /// Gets and sets the property Set. 
+        /// <para>
+        /// The set.
+        /// </para>
         /// </summary>
         public KubernetesClusterRoleConfiguration Set { get; set; }
 

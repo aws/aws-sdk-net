@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class FlowVerdict
     {
         /// <summary>
-        /// Gets and sets the property Confidence. Confidence in this flow's verdict. Absent when
-        /// out of range.
+        /// Gets and sets the property Confidence. 
+        /// <para>
+        /// The confidence.
+        /// </para>
         /// </summary>
         public double? Confidence { get; set; }
 
@@ -46,7 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidence() => this.Confidence.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Evidence. Citations supporting the verdict.
+        /// Gets and sets the property Evidence. 
+        /// <para>
+        /// The evidence.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -63,7 +68,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEvidence() => this.Evidence != null && (this.Evidence.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property FlowId. Identifier of the attack flow assessed.
+        /// Gets and sets the property FlowId. 
+        /// <para>
+        /// The identifier of the flow.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 256)]
         public string FlowId { get; set; }
@@ -74,7 +82,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFlowId() => this.FlowId != null;
 
         /// <summary>
-        /// Gets and sets the property Verdict. Outcome for this flow.
+        /// Gets and sets the property Verdict. 
+        /// <para>
+        /// The verdict.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public FlowVerdictValue Verdict { get; set; }

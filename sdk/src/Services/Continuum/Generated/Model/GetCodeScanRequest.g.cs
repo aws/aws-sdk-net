@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeScanRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property EnvironmentId. Environment that owns the scan.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property ScanRunId. Scan to retrieve.
+        /// Gets and sets the property ScanRunId. 
+        /// <para>
+        /// The identifier of the scan Run.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string ScanRunId { get; set; }

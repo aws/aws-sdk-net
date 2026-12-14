@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Identity only. Future providers may add union members without duplicating state.
+    /// The destination Target.
     /// </summary>
     public partial class DestinationTarget
     {
         /// <summary>
-        /// Gets and sets the property Github. The GitHub repository the patch is delivered to,
-        /// including the pull request once it is opened.
+        /// Gets and sets the property Github. 
+        /// <para>
+        /// The github.
+        /// </para>
         /// </summary>
         public GitHubTarget Github { get; set; }
 
@@ -46,8 +48,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGithub() => this.Github != null;
 
         /// <summary>
-        /// Gets and sets the property Gitlab. The GitLab project the patch is delivered to, including
-        /// the merge request once it is opened.
+        /// Gets and sets the property Gitlab. 
+        /// <para>
+        /// The GitLab project the patch is delivered to, including the merge request once it
+        /// is opened.
+        /// </para>
         /// </summary>
         public GitLabTarget Gitlab { get; set; }
 
@@ -57,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGitlab() => this.Gitlab != null;
 
         /// <summary>
-        /// Gets and sets the property S3. The S3 object the patch is delivered to.
+        /// Gets and sets the property S3. 
+        /// <para>
+        /// The s3.
+        /// </para>
         /// </summary>
         public S3Target S3 { get; set; }
 

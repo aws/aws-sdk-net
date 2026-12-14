@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetEnvironmentResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Configuration. Type-specific configuration and state, including
-        /// code sources, operating policy, Collector details, and the latest scan.
+        /// Gets and sets the property Configuration. 
+        /// <para>
+        /// The configuration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public EnvironmentConfigurationDetails Configuration { get; set; }
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfiguration() => this.Configuration != null;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the environment was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -58,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentArn. The ARN of the environment.
+        /// Gets and sets the property EnvironmentArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string EnvironmentArn { get; set; }
@@ -69,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentArn() => this.EnvironmentArn != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the environment.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -80,7 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The customer-visible name of the environment.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -91,7 +105,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The current operational status of the environment.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public EnvironmentStatus Status { get; set; }
@@ -102,8 +119,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property StatusMessage. Human-readable details about the current
-        /// status. Present when the status requires additional context (e.g., failure reason).
+        /// Gets and sets the property StatusMessage. 
+        /// <para>
+        /// The status Message.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string StatusMessage { get; set; }
@@ -114,7 +133,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusMessage() => this.StatusMessage != null;
 
         /// <summary>
-        /// Gets and sets the property StatusUpdatedAt. The timestamp when the status last transitioned.
+        /// Gets and sets the property StatusUpdatedAt. 
+        /// <para>
+        /// The status Updated At.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? StatusUpdatedAt { get; set; }
@@ -125,8 +147,27 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusUpdatedAt() => this.StatusUpdatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. The timestamp when the environment's properties
-        /// were last updated.
+        /// Gets and sets the property Tags. The tags on the environment.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 53)]
+        public Dictionary<string, string> Tags { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Tags property is set.
+        /// </summary>
+        internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp when the resource was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }

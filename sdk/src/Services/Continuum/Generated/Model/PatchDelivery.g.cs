@@ -36,10 +36,12 @@ namespace Amazon.Continuum.Model
     public partial class PatchDelivery
     {
         /// <summary>
-        /// Gets and sets the property ChangeRequest. The pull request (GitHub) or merge request
-        /// (GitLab) this patch was delivered as, as Continuum last read it from the provider.
-        /// Absent until Continuum first reads it, and for deliveries that are not a pull or merge
-        /// request.
+        /// Gets and sets the property ChangeRequest. 
+        /// <para>
+        /// The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as
+        /// Continuum last read it from the provider. Absent until Continuum first reads it, and
+        /// for deliveries that are not a pull or merge request.
+        /// </para>
         /// </summary>
         public DeliveredChangeRequest ChangeRequest { get; set; }
 
@@ -49,7 +51,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetChangeRequest() => this.ChangeRequest != null;
 
         /// <summary>
-        /// Gets and sets the property Status. How far delivery to the destination has progressed.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DeliveryStatus Status { get; set; }
@@ -60,9 +65,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property Target. Where the patch was or will be delivered. Absent
-        /// while the destination is still being resolved, or when delivery was skipped before
-        /// a destination was known.
+        /// Gets and sets the property Target. 
+        /// <para>
+        /// The target.
+        /// </para>
         /// </summary>
         public DestinationTarget Target { get; set; }
 
@@ -72,7 +78,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetTarget() => this.Target != null;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. When the delivery status last changed.
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp when the resource was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }

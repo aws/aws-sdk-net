@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class PutResourcePolicyRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property Arn. The ARN of a resource in the caller's account.
+        /// Gets and sets the property Arn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string Arn { get; set; }
@@ -47,8 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArn() => this.Arn != null;
 
         /// <summary>
-        /// Gets and sets the property ExpectedRevisionId. Optional optimistic-concurrency token
-        /// for the currently observed policy.
+        /// Gets and sets the property ExpectedRevisionId. 
+        /// <para>
+        /// The identifier of the expected Revision.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
         public string ExpectedRevisionId { get; set; }
@@ -59,10 +64,16 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExpectedRevisionId() => this.ExpectedRevisionId != null;
 
         /// <summary>
-        /// Gets and sets the property Policy. Omit or supply an empty Statement array to clear
-        /// resource-policy grants and store the canonical empty-statement policy. Cross-account
-        /// access is denied; same-account access remains subject to identity policies. Use an
-        /// explicit Deny statement to deny same-account principals too.
+        /// Gets and sets the property Policy. 
+        /// <para>
+        /// The resource policy document to attach.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following example policy allows the specified AWS account (the environment account)
+        /// to call <c>continuum:GetCollectorDataAccessAuthorization</c> on the collector identified
+        /// by the resource ARN. This authorizes cross-account collector data access.
+        /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 1, Max = 131072)]
         public string Policy { get; set; }

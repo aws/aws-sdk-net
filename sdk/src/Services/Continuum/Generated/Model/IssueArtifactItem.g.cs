@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class IssueArtifactItem
     {
         /// <summary>
-        /// Gets and sets the property ArtifactId. The unique identifier of the artifact.
+        /// Gets and sets the property ArtifactId. 
+        /// <para>
+        /// The identifier of the artifact.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string ArtifactId { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArtifactId() => this.ArtifactId != null;
 
         /// <summary>
-        /// Gets and sets the property ArtifactType. Semantic category of the artifact.
+        /// Gets and sets the property ArtifactType. 
+        /// <para>
+        /// The artifact Type.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssueArtifactType ArtifactType { get; set; }
@@ -57,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArtifactType() => this.ArtifactType != null;
 
         /// <summary>
-        /// Gets and sets the property ContentSizeBytes. Size of the artifact content in bytes.
-        /// The content itself is returned by GetCodeIssueArtifact.
+        /// Gets and sets the property ContentSizeBytes. 
+        /// <para>
+        /// The content Size Bytes.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? ContentSizeBytes { get; set; }
@@ -69,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetContentSizeBytes() => this.ContentSizeBytes.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the artifact was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -80,7 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MediaType. MIME type of the artifact content.
+        /// Gets and sets the property MediaType. 
+        /// <para>
+        /// The media Type.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 3, Max = 255)]
         public string MediaType { get; set; }
@@ -91,7 +105,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMediaType() => this.MediaType != null;
 
         /// <summary>
-        /// Gets and sets the property Producer. The agent that produced the artifact.
+        /// Gets and sets the property Producer. 
+        /// <para>
+        /// The producer.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssueArtifactProducerSummary Producer { get; set; }

@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class ValidationEvidenceBody
     {
         /// <summary>
-        /// Gets and sets the property AttackFlowsConfirmed. Identifiers of attack flows upgraded
-        /// to Confirmed provenance.
+        /// Gets and sets the property AttackFlowsConfirmed. 
+        /// <para>
+        /// The attack Flows Confirmed.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -54,8 +56,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAttackFlowsConfirmed() => this.AttackFlowsConfirmed != null && (this.AttackFlowsConfirmed.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property ExecutedProof. Proof the agent produced by executing code
-        /// against the repository under test, with the output that execution produced.
+        /// Gets and sets the property ExecutedProof. 
+        /// <para>
+        /// Proof of exploitability the validation agent produced by executing code against the
+        /// repository under test, with the output that execution produced.
+        /// </para>
         /// </summary>
         public ValidationExecutedProof ExecutedProof { get; set; }
 
@@ -65,11 +70,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExecutedProof() => this.ExecutedProof != null;
 
         /// <summary>
-        /// Gets and sets the property ExploitArtifact. Concrete payload and its observed effect,
-        /// when validation produced one by sending an HTTP request. Only an HTTP proof projects
-        /// here. A validation agent that proves exploitability by RUNNING code against the repository
-        /// projects `executedProof`, and one that proves it by reading the source projects `sourceAnalysis`.
-        /// All three are mutually exclusive: at most one is present.
+        /// Gets and sets the property ExploitArtifact. 
+        /// <para>
+        /// A concrete exploit payload and the effect validation observed from it.
+        /// </para>
         /// </summary>
         public ValidationExploitArtifact ExploitArtifact { get; set; }
 
@@ -79,9 +83,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExploitArtifact() => this.ExploitArtifact != null;
 
         /// <summary>
-        /// Gets and sets the property Exploitable. Exploitability verdict. Explicit UNCERTAIN
-        /// replaces the producer's tri-state `exploitable: true | false | null`, so an absent
-        /// verdict is never confused with a negative one.
+        /// Gets and sets the property Exploitable. 
+        /// <para>
+        /// The exploitable.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ExploitabilityVerdict Exploitable { get; set; }
@@ -92,8 +97,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExploitable() => this.Exploitable != null;
 
         /// <summary>
-        /// Gets and sets the property FlowVerdicts. One verdict per attack flow assessed in the
-        /// bundle.
+        /// Gets and sets the property FlowVerdicts. 
+        /// <para>
+        /// The flow Verdicts.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -110,8 +117,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFlowVerdicts() => this.FlowVerdicts != null && (this.FlowVerdicts.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property PerFindingResults. Per-finding breakdown for a multi-finding
-        /// bundle. Absent for a single-finding bundle.
+        /// Gets and sets the property PerFindingResults. 
+        /// <para>
+        /// The per Finding Results.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -128,8 +137,12 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPerFindingResults() => this.PerFindingResults != null && (this.PerFindingResults.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property SourceAnalysis. Proof the agent produced by reading the
-        /// repository's source, with nothing built or run.
+        /// Gets and sets the property SourceAnalysis. 
+        /// <para>
+        /// Proof of exploitability the validation agent produced by reading the repository's
+        /// source, with nothing built or run. Further members, such as diagram and references,
+        /// can be added later as optional details.
+        /// </para>
         /// </summary>
         public ValidationSourceAnalysis SourceAnalysis { get; set; }
 
@@ -139,9 +152,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSourceAnalysis() => this.SourceAnalysis != null;
 
         /// <summary>
-        /// Gets and sets the property TerminalStatus. How the validation run ended. Absent when
-        /// the producer reported a status with no mapping yet: the rest of the body still projects,
-        /// so one unmapped enum never costs a customer the whole artifact.
+        /// Gets and sets the property TerminalStatus. 
+        /// <para>
+        /// The terminal Status.
+        /// </para>
         /// </summary>
         public ValidationTerminalStatus TerminalStatus { get; set; }
 

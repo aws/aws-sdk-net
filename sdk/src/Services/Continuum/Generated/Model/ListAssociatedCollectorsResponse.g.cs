@@ -35,10 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ListAssociatedCollectorsResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property AssociatedCollectors. The Collectors associated with this
-        /// Environment, ordered by collectorId ascending. Empty when the Environment has no associations,
-        /// and also when every association on the page predates Continuum persisting the ARN
-        /// — the page is still advanced by `nextToken` in that case.
+        /// Gets and sets the property AssociatedCollectors. 
+        /// <para>
+        /// The associated Collectors.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

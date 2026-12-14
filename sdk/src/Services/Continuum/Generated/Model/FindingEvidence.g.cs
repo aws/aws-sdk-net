@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class FindingEvidence
     {
         /// <summary>
-        /// Gets and sets the property File. The file the evidence was found in.
+        /// Gets and sets the property File. 
+        /// <para>
+        /// The file.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 4096)]
         public string File { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFile() => this.File != null;
 
         /// <summary>
-        /// Gets and sets the property Line. The 1-indexed line, when known.
+        /// Gets and sets the property Line. 
+        /// <para>
+        /// The line.
+        /// </para>
         /// </summary>
         public int? Line { get; set; }
 
@@ -56,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetLine() => this.Line.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Snippet. The cited excerpt.
+        /// Gets and sets the property Snippet. 
+        /// <para>
+        /// The snippet.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 32768)]
         public string Snippet { get; set; }

@@ -31,12 +31,15 @@ namespace Amazon.Continuum.Model
 {
     /// <summary>
     /// Public details for a customer-managed S3 integration. The sensitive external ID is
-    /// omitted.
+    /// intentionally omitted.
     /// </summary>
     public partial class S3Details
     {
         /// <summary>
-        /// Gets and sets the property Bucket.
+        /// Gets and sets the property Bucket. 
+        /// <para>
+        /// The bucket.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 3, Max = 63)]
         public string Bucket { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBucket() => this.Bucket != null;
 
         /// <summary>
-        /// Gets and sets the property RoleArn.
+        /// Gets and sets the property RoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the role.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string RoleArn { get; set; }

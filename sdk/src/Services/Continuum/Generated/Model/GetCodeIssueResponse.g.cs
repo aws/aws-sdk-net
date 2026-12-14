@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeIssueResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Confidence. The likelihood that this issue is a true positive,
-        /// expressed as a percentage (0-100).
+        /// Gets and sets the property Confidence. 
+        /// <para>
+        /// The confidence.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 100)]
         public int? Confidence { get; set; }
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidence() => this.Confidence.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the issue was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -58,9 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property EvidenceAvailability. Whether the issue has any attached
-        /// evidence (formerly 'artifacts': tool output, remediation proposals, patches). NONE
-        /// = no evidence; AVAILABLE = at least one evidence item exists. Computed at read time.
+        /// Gets and sets the property EvidenceAvailability. 
+        /// <para>
+        /// The evidence Availability.
+        /// </para>
         /// </summary>
         public IssueEvidenceAvailability EvidenceAvailability { get; set; }
 
@@ -70,10 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEvidenceAvailability() => this.EvidenceAvailability != null;
 
         /// <summary>
-        /// Gets and sets the property FindingIds. The findings that motivated this issue. Bare
-        /// identifiers only -- a caller authorized for GetCodeIssue is not necessarily authorized
-        /// to read finding detail; call GetCodeFinding for that. Every referenced finding is
-        /// included regardless of origin (both CustomerUploaded and ContinuumScanner).
+        /// Gets and sets the property FindingIds. 
+        /// <para>
+        /// The finding Ids.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -90,7 +96,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingIds() => this.FindingIds != null && (this.FindingIds.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property IssueArn. The ARN of the issue.
+        /// Gets and sets the property IssueArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the issue.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string IssueArn { get; set; }
@@ -101,7 +110,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIssueArn() => this.IssueArn != null;
 
         /// <summary>
-        /// Gets and sets the property IssueId. The unique identifier of the issue.
+        /// Gets and sets the property IssueId. 
+        /// <para>
+        /// The identifier of the issue.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IssueId { get; set; }
@@ -112,7 +124,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIssueId() => this.IssueId != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The name of the issue.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -123,9 +138,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property PatchDelivery. Customer delivery of the issue's patches,
-        /// summarized from its PATCH artifacts at read time. Absent when no patch has a destination
-        /// delivery.
+        /// Gets and sets the property PatchDelivery. 
+        /// <para>
+        /// The patch Delivery.
+        /// </para>
         /// </summary>
         public IssuePatchDelivery PatchDelivery { get; set; }
 
@@ -135,8 +151,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatchDelivery() => this.PatchDelivery != null;
 
         /// <summary>
-        /// Gets and sets the property Phase. The part of the workflow the issue is in. Present
-        /// when status is IN_PROGRESS, and when status is FAILED and the failing phase is known.
+        /// Gets and sets the property Phase. 
+        /// <para>
+        /// The phase.
+        /// </para>
         /// </summary>
         public IssuePhase Phase { get; set; }
 
@@ -146,9 +164,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPhase() => this.Phase != null;
 
         /// <summary>
-        /// Gets and sets the property Severity. Current severity: the FindingSeverity seed at
-        /// create, overwritten by the authoritative severity that prioritization assigns after
-        /// validation.
+        /// Gets and sets the property Severity. 
+        /// <para>
+        /// The severity.
+        /// </para>
         /// </summary>
         public IssueSeverity Severity { get; set; }
 
@@ -158,11 +177,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSeverity() => this.Severity != null;
 
         /// <summary>
-        /// Gets and sets the property SeverityReasoning. The justification for the current severity.
-        /// Always leads with a customer-facing basis clause synthesized from how the severity
-        /// was determined (e.g. "Severity from finding.", "Severity from Continuum system.");
-        /// when prioritization has run, its own reasoning follows. Issues created before the
-        /// basis clause was introduced return their original reasoning without it.
+        /// Gets and sets the property SeverityReasoning. 
+        /// <para>
+        /// The severity Reasoning.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 4096)]
         public string SeverityReasoning { get; set; }
@@ -173,7 +191,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSeverityReasoning() => this.SeverityReasoning != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The current lifecycle status of the issue.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssueStatus Status { get; set; }
@@ -184,8 +205,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property StatusMessage. Customer-facing explanation of statusReason.
-        /// Present only when status is FAILED.
+        /// Gets and sets the property StatusMessage. 
+        /// <para>
+        /// The status Message.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string StatusMessage { get; set; }
@@ -196,8 +219,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusMessage() => this.StatusMessage != null;
 
         /// <summary>
-        /// Gets and sets the property StatusReason. Why the issue failed. Present only when status
-        /// is FAILED.
+        /// Gets and sets the property StatusReason. 
+        /// <para>
+        /// The status Reason.
+        /// </para>
         /// </summary>
         public IssueStatusReason StatusReason { get; set; }
 
@@ -207,8 +232,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusReason() => this.StatusReason != null;
 
         /// <summary>
-        /// Gets and sets the property StatusUpdatedAt. The timestamp when the status or phase
-        /// last changed.
+        /// Gets and sets the property StatusUpdatedAt. 
+        /// <para>
+        /// The status Updated At.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? StatusUpdatedAt { get; set; }
@@ -219,8 +246,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusUpdatedAt() => this.StatusUpdatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Summary. The remediation completion summary, when the green
-        /// stage has run.
+        /// Gets and sets the property Summary. 
+        /// <para>
+        /// The summary.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string Summary { get; set; }
@@ -231,7 +260,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSummary() => this.Summary != null;
 
         /// <summary>
-        /// Gets and sets the property Synopsis. A free-form synopsis of the issue.
+        /// Gets and sets the property Synopsis. 
+        /// <para>
+        /// The synopsis.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 4096)]
         public string Synopsis { get; set; }
@@ -242,9 +274,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSynopsis() => this.Synopsis != null;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. The timestamp when any field of the issue last
-        /// changed. Advances on every mutation (including score-only updates that do not transition
-        /// status), so it is greater than or equal to statusUpdatedAt.
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp when the resource was last updated.
+        /// </para>
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
 

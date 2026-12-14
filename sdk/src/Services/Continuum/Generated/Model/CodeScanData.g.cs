@@ -30,14 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Complete customer-visible data for one environment scan. Kept distinct from CodeScanSummary
-    /// so GetCodeScan can grow independently of ListCodeScans without changing its response
-    /// contract.
+    /// The code Scan Data.
     /// </summary>
     public partial class CodeScanData
     {
         /// <summary>
-        /// Gets and sets the property CompletedAt. Time at which a terminal result was recorded.
+        /// Gets and sets the property CompletedAt. 
+        /// <para>
+        /// The completed At.
+        /// </para>
         /// </summary>
         public DateTime? CompletedAt { get; set; }
 
@@ -47,7 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCompletedAt() => this.CompletedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. Time at which Continuum accepted the scan request.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -58,8 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FailureMessage. Failure detail present for unsuccessful
-        /// scans.
+        /// Gets and sets the property FailureMessage. 
+        /// <para>
+        /// The failure Message.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string FailureMessage { get; set; }
@@ -70,8 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFailureMessage() => this.FailureMessage != null;
 
         /// <summary>
-        /// Gets and sets the property FailureStage. Phase this scan failed in. Present only when
-        /// `status` is FAILED, and absent for a scan that failed before this field existed.
+        /// Gets and sets the property FailureStage. 
+        /// <para>
+        /// The failure Stage.
+        /// </para>
         /// </summary>
         public ScanFailureStage FailureStage { get; set; }
 
@@ -81,7 +89,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFailureStage() => this.FailureStage != null;
 
         /// <summary>
-        /// Gets and sets the property Origin. Why the scan was created. Always present.
+        /// Gets and sets the property Origin. 
+        /// <para>
+        /// The origin.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ScanOrigin Origin { get; set; }
@@ -92,7 +103,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetOrigin() => this.Origin != null;
 
         /// <summary>
-        /// Gets and sets the property ScanRunId. The unique scan identifier.
+        /// Gets and sets the property ScanRunId. 
+        /// <para>
+        /// The identifier of the scan Run.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string ScanRunId { get; set; }
@@ -103,7 +117,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetScanRunId() => this.ScanRunId != null;
 
         /// <summary>
-        /// Gets and sets the property Status. Current customer-visible status.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ScanStatus Status { get; set; }

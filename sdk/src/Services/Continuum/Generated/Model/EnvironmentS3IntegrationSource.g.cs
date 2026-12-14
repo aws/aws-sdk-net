@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class EnvironmentS3IntegrationSource
     {
         /// <summary>
-        /// Gets and sets the property CodePrefix. Prefix containing source code. Defaults to
-        /// code/ when omitted.
+        /// Gets and sets the property CodePrefix. 
+        /// <para>
+        /// The code Prefix.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string CodePrefix { get; set; }
@@ -47,8 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCodePrefix() => this.CodePrefix != null;
 
         /// <summary>
-        /// Gets and sets the property ContextPrefix. Prefix containing customer-authored context.
-        /// Defaults to context/ when omitted.
+        /// Gets and sets the property ContextPrefix. 
+        /// <para>
+        /// The context Prefix.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string ContextPrefix { get; set; }

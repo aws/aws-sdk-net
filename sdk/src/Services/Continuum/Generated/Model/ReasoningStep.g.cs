@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ReasoningStep
     {
         /// <summary>
-        /// Gets and sets the property Claim. The claim or conclusion reached at this step.
+        /// Gets and sets the property Claim. 
+        /// <para>
+        /// The claim.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 8192)]
         public string Claim { get; set; }
@@ -46,8 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClaim() => this.Claim != null;
 
         /// <summary>
-        /// Gets and sets the property Confidence. Confidence in this individual claim, on the
-        /// producer's native 0-1 scale.
+        /// Gets and sets the property Confidence. 
+        /// <para>
+        /// The confidence.
+        /// </para>
         /// </summary>
         public double? Confidence { get; set; }
 
@@ -57,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidence() => this.Confidence.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Source. Citation supporting the claim.
+        /// Gets and sets the property Source. 
+        /// <para>
+        /// The source.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Source { get; set; }
@@ -68,7 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSource() => this.Source != null;
 
         /// <summary>
-        /// Gets and sets the property Step. Position of this step in the chain.
+        /// Gets and sets the property Step. 
+        /// <para>
+        /// The step.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public int? Step { get; set; }

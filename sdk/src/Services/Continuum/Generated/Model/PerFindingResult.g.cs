@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class PerFindingResult
     {
         /// <summary>
-        /// Gets and sets the property Confidence. Confidence in this finding's verdict. Absent
-        /// when out of range.
+        /// Gets and sets the property Confidence. 
+        /// <para>
+        /// The confidence.
+        /// </para>
         /// </summary>
         public double? Confidence { get; set; }
 
@@ -46,8 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidence() => this.Confidence.HasValue;
 
         /// <summary>
-        /// Gets and sets the property ExploitArtifact. Exploit artifact produced for this finding,
-        /// when there was one.
+        /// Gets and sets the property ExploitArtifact. 
+        /// <para>
+        /// A concrete exploit payload and the effect validation observed from it.
+        /// </para>
         /// </summary>
         public ValidationExploitArtifact ExploitArtifact { get; set; }
 
@@ -57,7 +61,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExploitArtifact() => this.ExploitArtifact != null;
 
         /// <summary>
-        /// Gets and sets the property Exploitable. Exploitability verdict for this finding.
+        /// Gets and sets the property Exploitable. 
+        /// <para>
+        /// The exploitable.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ExploitabilityVerdict Exploitable { get; set; }
@@ -68,7 +75,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExploitable() => this.Exploitable != null;
 
         /// <summary>
-        /// Gets and sets the property FindingId. The finding assessed.
+        /// Gets and sets the property FindingId. 
+        /// <para>
+        /// The identifier of the finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string FindingId { get; set; }
@@ -79,7 +89,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingId() => this.FindingId != null;
 
         /// <summary>
-        /// Gets and sets the property FlowVerdicts. Per-flow verdicts recorded for this finding.
+        /// Gets and sets the property FlowVerdicts. 
+        /// <para>
+        /// The flow Verdicts.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -96,7 +109,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFlowVerdicts() => this.FlowVerdicts != null && (this.FlowVerdicts.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property ReasoningChain. Reasoning chain recorded for this finding.
+        /// Gets and sets the property ReasoningChain. 
+        /// <para>
+        /// The reasoning Chain.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

@@ -42,13 +42,11 @@ namespace Amazon.Continuum.Model
     public partial class AssociateCollectorRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ClientToken. Caller-provided token that makes retried association
-        /// requests idempotent. The first successful request binds the token to the complete
-        /// Collector ARN, supplied role, and result for at least 24 hours. During that retry
-        /// window, reusing it with a different request fails with ConflictException. A matching
-        /// replay still requires the supplied role to have current Collector access. Once authorized,
-        /// a matching replay returns the stored result without changing association state. Revocation
-        /// can deny a replay; it does not remove the stored association or its original result.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string ClientToken { get; set; }
@@ -59,8 +57,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property CollectorArn. The ARN of the Collector to associate with
-        /// this Environment.
+        /// Gets and sets the property CollectorArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string CollectorArn { get; set; }
@@ -71,11 +71,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorArn() => this.CollectorArn != null;
 
         /// <summary>
-        /// Gets and sets the property CollectorDataAccessRoleArn. IAM role in the Environment
-        /// account that Continuum assumes before authorizing access to associated Collector inventory.
-        /// Every association, including a same-account association, requires this role. The supplied
-        /// ARN replaces the Environment's previously stored role. The customer is responsible
-        /// for granting the role access to every Collector that should contribute data.
+        /// Gets and sets the property CollectorDataAccessRoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector Data Access Role.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string CollectorDataAccessRoleArn { get; set; }
@@ -86,8 +85,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorDataAccessRoleArn() => this.CollectorDataAccessRoleArn != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the Environment
-        /// making the association.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }

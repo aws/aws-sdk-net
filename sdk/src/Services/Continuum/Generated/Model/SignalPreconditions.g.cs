@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class SignalPreconditions
     {
         /// <summary>
-        /// Gets and sets the property AccessLevel. What level of access exploitation requires.
+        /// Gets and sets the property AccessLevel. 
+        /// <para>
+        /// The assessed access-level precondition with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalAccessPrecondition AccessLevel { get; set; }
 
@@ -45,8 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAccessLevel() => this.AccessLevel != null;
 
         /// <summary>
-        /// Gets and sets the property ConfigurationNeeded. Whether exploitation depends on a
-        /// non-default configuration.
+        /// Gets and sets the property ConfigurationNeeded. 
+        /// <para>
+        /// One assessed precondition with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalPrecondition ConfigurationNeeded { get; set; }
 
@@ -56,8 +61,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfigurationNeeded() => this.ConfigurationNeeded != null;
 
         /// <summary>
-        /// Gets and sets the property ReachableFromAttacker. Whether the vulnerable code path
-        /// is reachable by an attacker.
+        /// Gets and sets the property ReachableFromAttacker. 
+        /// <para>
+        /// One assessed precondition with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalPrecondition ReachableFromAttacker { get; set; }
 
@@ -67,9 +74,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetReachableFromAttacker() => this.ReachableFromAttacker != null;
 
         /// <summary>
-        /// Gets and sets the property UserInteractionRequired. Whether exploitation requires
-        /// a user other than the attacker to take part, for example by opening a link or a file
-        /// (CVSS User Interaction).
+        /// Gets and sets the property UserInteractionRequired. 
+        /// <para>
+        /// One assessed precondition with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalPrecondition UserInteractionRequired { get; set; }
 

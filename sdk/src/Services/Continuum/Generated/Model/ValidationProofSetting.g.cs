@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ValidationProofSetting
     {
         /// <summary>
-        /// Gets and sets the property Conditions. Preconditions the agent declared. Empty means
-        /// none declared.
+        /// Gets and sets the property Conditions. 
+        /// <para>
+        /// Preconditions the agent declared. Empty means none declared.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -53,8 +55,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConditions() => this.Conditions != null && (this.Conditions.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Substitutions. Mocks or substitutes the agent declared.
-        /// Empty means none declared.
+        /// Gets and sets the property Substitutions. 
+        /// <para>
+        /// Mocks or substitutes the agent declared. Empty means none declared.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -71,8 +75,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSubstitutions() => this.Substitutions != null && (this.Substitutions.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property TestBoundary. What was exercised for real. Plain text,
-        /// including literal technical expressions.
+        /// Gets and sets the property TestBoundary. 
+        /// <para>
+        /// What was exercised for real. Plain text, including literal technical expressions.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 4096)]
         public string TestBoundary { get; set; }

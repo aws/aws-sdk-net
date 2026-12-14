@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ListCollectorsResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Items. The Collectors owned by the authenticated caller's
-        /// account. At most one result is currently returned, so no result ordering applies.
+        /// Gets and sets the property Items. 
+        /// <para>
+        /// The items.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class PrevalidationSignalsBody
     {
         /// <summary>
-        /// Gets and sets the property ProducedBy. The agent that produced this signal set.
+        /// Gets and sets the property ProducedBy. 
+        /// <para>
+        /// The produced By.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string ProducedBy { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProducedBy() => this.ProducedBy != null;
 
         /// <summary>
-        /// Gets and sets the property Signals. The signals backing the Issue's proposed severity.
+        /// Gets and sets the property Signals. 
+        /// <para>
+        /// The signals.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

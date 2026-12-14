@@ -30,14 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListIntegrations operation. Lists Continuum integrations
-    /// owned by the forwarded customer account.
+    /// Container for the parameters to the ListIntegrations operation. Lists the integrations
+    /// in your account in descending integrationId order.
     /// </summary>
     public partial class ListIntegrationsRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property MaxResults. Maximum number of integrations to return per
-        /// page.
+        /// Gets and sets the property MaxResults. 
+        /// <para>
+        /// The maximum number of results to return in a single call. Must be between 1 and 100.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 100)]
         public int? MaxResults { get; set; }
@@ -48,8 +50,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMaxResults() => this.MaxResults.HasValue;
 
         /// <summary>
-        /// Gets and sets the property NextToken. Pagination token returned by a previous call.
-        /// Omit for the first request.
+        /// Gets and sets the property NextToken. 
+        /// <para>
+        /// A pagination token returned by a previous call, used to retrieve the next page of
+        /// results.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string NextToken { get; set; }

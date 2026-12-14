@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class FindingLocation
     {
         /// <summary>
-        /// Gets and sets the property EndLine. 1-indexed last line, when the producer reported
-        /// a range.
+        /// Gets and sets the property EndLine. 
+        /// <para>
+        /// The end Line.
+        /// </para>
         /// </summary>
         public int? EndLine { get; set; }
 
@@ -46,7 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEndLine() => this.EndLine.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FilePath. Repository-relative path.
+        /// Gets and sets the property FilePath. 
+        /// <para>
+        /// The file Path.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 4096)]
         public string FilePath { get; set; }
@@ -57,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFilePath() => this.FilePath != null;
 
         /// <summary>
-        /// Gets and sets the property StartLine. 1-indexed first line of the affected range.
+        /// Gets and sets the property StartLine. 
+        /// <para>
+        /// The start Line.
+        /// </para>
         /// </summary>
         public int? StartLine { get; set; }
 

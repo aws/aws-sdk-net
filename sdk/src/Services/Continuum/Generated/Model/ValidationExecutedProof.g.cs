@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class ValidationExecutedProof
     {
         /// <summary>
-        /// Gets and sets the property Code. The code that was run. Not a request payload: it
-        /// imports the repository's own modules and drives the vulnerable code path directly.
+        /// Gets and sets the property Code. 
+        /// <para>
+        /// The code.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ValidationProofCode Code { get; set; }
@@ -48,9 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCode() => this.Code != null;
 
         /// <summary>
-        /// Gets and sets the property ObservedEffect. Effect the execution actually produced.
-        /// `observedEffect` rather than `effect`: this one was witnessed, and the name has to
-        /// stay distinguishable from `ValidationSourceAnalysis.inferredEffect`, which was not.
+        /// Gets and sets the property ObservedEffect. 
+        /// <para>
+        /// The observed Effect.
+        /// </para>
         /// </summary>
         public ExploitEffect ObservedEffect { get; set; }
 
@@ -60,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetObservedEffect() => this.ObservedEffect != null;
 
         /// <summary>
-        /// Gets and sets the property Output. What the execution printed, including the agent's
-        /// own PASS/FAIL assertions. Absent when the run printed nothing retained.
+        /// Gets and sets the property Output. 
+        /// <para>
+        /// The output.
+        /// </para>
         /// </summary>
         public ValidationProofOutput Output { get; set; }
 
@@ -71,8 +76,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetOutput() => this.Output != null;
 
         /// <summary>
-        /// Gets and sets the property ResultMaterials. Runtime before/after states of paths declared
-        /// before the gate. Empty means none declared. Absent: result materials were not recorded.
+        /// Gets and sets the property ResultMaterials. 
+        /// <para>
+        /// Runtime before/after states of paths declared before the gate. Empty means none declared.
+        /// Absent: result materials were not recorded.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -89,8 +97,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetResultMaterials() => this.ResultMaterials != null && (this.ResultMaterials.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Setting. Agent-declared real boundary, conditions and substitutions.
-        /// Absent: not recorded.
+        /// Gets and sets the property Setting. 
+        /// <para>
+        /// Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+        /// </para>
         /// </summary>
         public ValidationProofSetting Setting { get; set; }
 

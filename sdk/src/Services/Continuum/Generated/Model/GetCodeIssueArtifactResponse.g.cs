@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeIssueArtifactResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property ArtifactId. The unique identifier of the artifact.
+        /// Gets and sets the property ArtifactId. 
+        /// <para>
+        /// The identifier of the artifact.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string ArtifactId { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArtifactId() => this.ArtifactId != null;
 
         /// <summary>
-        /// Gets and sets the property ArtifactType. Semantic category of the artifact.
+        /// Gets and sets the property ArtifactType. 
+        /// <para>
+        /// The artifact Type.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssueArtifactType ArtifactType { get; set; }
@@ -57,9 +63,13 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArtifactType() => this.ArtifactType != null;
 
         /// <summary>
-        /// Gets and sets the property Body. The artifact body, projected against the shape defined
-        /// for its artifactType. A type with a defined shape is returned as that structure, and
-        /// anything else through `IssueArtifactBody.raw`.
+        /// Gets and sets the property Body. 
+        /// <para>
+        /// The projected body of an artifact. The active member is selected by the artifact's
+        /// artifactType, and for a type that carries more than one payload kind by the stored
+        /// content's own discriminator; <c>raw</c> carries content for types with no defined
+        /// shape yet and for content that did not match its shape.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssueArtifactBody Body { get; set; }
@@ -70,7 +80,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBody() => this.Body != null;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the artifact was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -81,7 +94,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MediaType. MIME type the producer declared for its content.
+        /// Gets and sets the property MediaType. 
+        /// <para>
+        /// The media Type.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 3, Max = 255)]
         public string MediaType { get; set; }
@@ -92,10 +108,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMediaType() => this.MediaType != null;
 
         /// <summary>
-        /// Gets and sets the property Metadata. Producer-defined structured metadata, when the
-        /// producer supplied any. Returned only for an artifactType whose content has no defined
-        /// shape, so that the artifact stays inspectable. For an artifactType with a defined
-        /// shape, `body` carries the content and this member is omitted.
+        /// Gets and sets the property Metadata. 
+        /// <para>
+        /// The metadata.
+        /// </para>
         /// </summary>
         public Amazon.Runtime.Documents.Document Metadata { get; set; }
 
@@ -105,7 +121,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMetadata() => !this.Metadata.IsNull();
 
         /// <summary>
-        /// Gets and sets the property Producer. The agent that produced the artifact.
+        /// Gets and sets the property Producer. 
+        /// <para>
+        /// The producer.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssueArtifactProducerSummary Producer { get; set; }
