@@ -1,0 +1,25 @@
+﻿{
+  "core": {
+    "changeLogMessages": [
+      "Supported AWS credential providers now continue using cached credentials after refresh failures and retry refresh with backoff. Requests rejected with `ExpiredToken` or `ExpiredTokenException` now invalidate cached credentials and are retried, with credentials resolved again for each retry attempt. This improves resilience to temporary credential source outages. Credential refresh also uses standard refresh windows. During an outage, requests may reach the service and return authentication errors instead of failing client-side during credential refresh. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details and the full list of providers."
+    ],
+    "type": "minor",
+    "updateMinimum": true
+  },
+  "services": [
+    {
+      "serviceName": "CognitoIdentity",
+      "type": "minor",
+      "changeLogMessages": [
+        "CognitoAWSCredentials now uses the credential refresh lifecycle in AWSSDK.Core: it refreshes in the background before the credentials expire, and keeps using the cached credentials after a transient refresh failure, trying again after the refresh backoff. NotAuthorizedException, ResourceNotFoundException and InvalidIdentityPoolConfigurationException are non-recoverable and are thrown immediately. A class that overrides only RefreshIdentity, as developer authenticated identities do, now has that override used by the asynchronous methods and the background refresh as well."
+      ]
+    },
+    {
+      "serviceName": "Signin",
+      "type": "patch",
+      "changeLogMessages": [
+        "AccessDeniedException now reports its OAuth2 error to the Login credential provider in AWSSDK.Core, which treats a refresh rejected with TOKEN_EXPIRED, USER_CREDENTIALS_CHANGED or INSUFFICIENT_PERMISSIONS as non-recoverable. It implements the new Amazon.Runtime.Internal.ICredentialRefreshErrorCode interface from AWSSDK.Core explicitly, so AccessDeniedException gains no public member."
+      ]
+    }
+  ]
+}

@@ -28,7 +28,6 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
     /// </summary>
     public partial class ListVersionsResponseUnmarshaller : S3ReponseUnmarshaller
     {
-        // https://github.com/aws/aws-sdk-net/blob/79cbc392fc3f1c74fcdf34efd77ad681da8af328/sdk/src/Services/S3/Custom/Model/Internal/MarshallTransformations/ListVersionsResponseUnmarshaller.cs#L105-L115
         private static void DeleteItemCustomUnmarshall(XmlUnmarshallerContext context, ListVersionsResponse response)
         {
             if (response.Versions == null)
@@ -37,12 +36,10 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
             }
 
             var version = S3ObjectVersionUnmarshaller.Instance.Unmarshall(context);
-            version.BucketName = response.Name;
             version.IsDeleteMarker = true;
             response.Versions.Add(version);
             return;
         }
-        // https://github.com/aws/aws-sdk-net/blob/79cbc392fc3f1c74fcdf34efd77ad681da8af328/sdk/src/Services/S3/Custom/Model/Internal/MarshallTransformations/ListVersionsResponseUnmarshaller.cs#L117-L128
         private static void VersionsItemCustomUnmarshall(XmlUnmarshallerContext context, ListVersionsResponse response)
         {
             if (response.Versions == null)
@@ -51,11 +48,23 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
             }
 
             var version = S3ObjectVersionUnmarshaller.Instance.Unmarshall(context);
-            version.BucketName = response.Name;
             response.Versions.Add(version);
             return;
         }
 
+        // <Name> may come after the <Version> and <DeleteMarker> elements, so BucketName is set once the whole result is read.
+        partial void PostUnmarshallCustomization(XmlUnmarshallerContext context, ListVersionsResponse unmarshalledObject)
+        {
+            if (unmarshalledObject.Versions == null)
+            {
+                return;
+            }
+
+            foreach (var version in unmarshalledObject.Versions)
+            {
+                version.BucketName = unmarshalledObject.Name;
+            }
+        }
     }
 }
     

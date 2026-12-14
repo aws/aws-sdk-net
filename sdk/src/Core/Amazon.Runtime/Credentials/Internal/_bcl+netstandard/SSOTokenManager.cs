@@ -109,6 +109,10 @@ namespace Amazon.Runtime.Credentials.Internal
         {
             public DateTime? BlockRefreshUntil { get; set; }
 
+            // The error from the failed refresh that started the cooldown, raised again by calls during the cooldown
+            // for an expired token.
+            public Exception LastFailure { get; set; }
+
             public bool IsInRefreshCoolDown()
             {
                 if (!BlockRefreshUntil.HasValue)
@@ -116,6 +120,38 @@ namespace Amazon.Runtime.Credentials.Internal
 
                 return AWSSDKUtils.CorrectedUtcNow < BlockRefreshUntil.Value;
             }
+        }
+
+        // The error for an expired token whose refresh failed, for any reason. As the credential refresh specification
+        // requires, it is non-recoverable: an expired SSO token that could not be refreshed. The error is cached only
+        // briefly, and the refresh is attempted again once the 30-second cooldown ends, so a transient failure (the
+        // service unreachable, throttling, a server error) still recovers.
+        private static AmazonNonRecoverableCredentialsException ExpiredTokenRefreshFailure(Exception failure)
+        {
+            return ConditionalOnValidCachedCredentials(new AmazonNonRecoverableCredentialsException(
+                "SSO Token has expired and failed to refresh. Please reauthenticate.", failure));
+        }
+
+        // The error for an expired token that has no way to be refreshed: it carries no refresh token, or its client
+        // registration has expired, and the SDK may not start an interactive sign-in.
+        private static AmazonNonRecoverableCredentialsException ExpiredTokenCannotBeRefreshed()
+        {
+            return ConditionalOnValidCachedCredentials(new AmazonNonRecoverableCredentialsException(
+                "SSO Token has expired and can not be refreshed. Please reauthenticate."));
+        }
+
+        // The credential refresh specification makes an expired SSO token that could not be refreshed
+        // non-recoverable only when there are no cached role credentials or they have expired. While those
+        // credentials are still valid they still authorize requests, so the failure is recoverable: the SDK keeps
+        // using them and applies the refresh backoff. Only the caching provider holds those credentials, so the
+        // condition is carried to it as a marker on the exception and evaluated in
+        // RefreshingAWSCredentials.IsNonRecoverableError. The exception type is unchanged, so callers of the token
+        // manager that are not on the refresh lifecycle, such as the SSO bearer-token providers, behave as before.
+        private static AmazonNonRecoverableCredentialsException ConditionalOnValidCachedCredentials(
+            AmazonNonRecoverableCredentialsException error)
+        {
+            CredentialRefreshPolicy.MarkNonRecoverableWithoutValidCachedCredentials(error);
+            return error;
         }
 
         private class CacheState
@@ -178,10 +214,10 @@ namespace Amazon.Runtime.Credentials.Internal
                         {
                             return GenerateNewToken(options);
                         }
-                        // we've already tried to refresh and failed, nothing more can be done.
+                        // the last refresh failed; raise its error again until the cooldown ends.
                         else
                         {
-                            throw new AmazonClientException("SSO Token has expired and can not be refreshed");
+                            throw ExpiredTokenRefreshFailure(inMemoryToken.RefreshState.LastFailure);
                         }
                     }
 
@@ -223,7 +259,8 @@ namespace Amazon.Runtime.Credentials.Internal
                             Token = ssoToken,
                             RefreshState = new RefreshState
                             {
-                                BlockRefreshUntil = AWSSDKUtils.CorrectedUtcNow.AddSeconds(30)
+                                BlockRefreshUntil = AWSSDKUtils.CorrectedUtcNow.AddSeconds(30),
+                                LastFailure = ex
                             }
                         };
 
@@ -232,7 +269,7 @@ namespace Amazon.Runtime.Credentials.Internal
 
                         if (ssoToken.IsExpired())
                         {
-                            throw new AmazonClientException("SSO Token has expired and failed to refresh", ex);
+                            throw ExpiredTokenRefreshFailure(ex);
                         }
 
                         return ssoToken;
@@ -247,7 +284,7 @@ namespace Amazon.Runtime.Credentials.Internal
                     }
                     else
                     {
-                        throw new AmazonClientException("SSO Token has expired and can not be refreshed");
+                        throw ExpiredTokenCannotBeRefreshed();
                     }
                 }
                 else
@@ -265,7 +302,7 @@ namespace Amazon.Runtime.Credentials.Internal
             // can't find a token and can't create one
             else
             {
-                throw new AmazonClientException("No valid SSO Token could be found.");
+                throw new AmazonNonRecoverableCredentialsException("No valid SSO Token could be found. Please reauthenticate.");
             }
         }
 
@@ -332,6 +369,8 @@ namespace Amazon.Runtime.Credentials.Internal
 
         private SsoToken GenerateNewToken(SSOTokenManagerGetTokenOptions options)
         {
+            ThrowIfInteractiveSignInDeferred(options);
+
             if (string.IsNullOrEmpty(options.ClientName))
             {
                 throw new ArgumentNullException($"Options property cannot be empty: {nameof(options.ClientName)}");
@@ -439,10 +478,10 @@ namespace Amazon.Runtime.Credentials.Internal
                         {
                             return await GenerateNewTokenAsync(options, cancellationToken).ConfigureAwait(false);
                         }
-                        // we've already tried to refresh and failed, nothing more can be done.
+                        // the last refresh failed; raise its error again until the cooldown ends.
                         else
                         {
-                            throw new AmazonClientException("SSO Token has expired and can not be refreshed");
+                            throw ExpiredTokenRefreshFailure(inMemoryToken.RefreshState.LastFailure);
                         }
                     }
 
@@ -481,7 +520,8 @@ namespace Amazon.Runtime.Credentials.Internal
                             Token = ssoToken,
                             RefreshState = new RefreshState
                             {
-                                BlockRefreshUntil = AWSSDKUtils.CorrectedUtcNow.AddSeconds(30)
+                                BlockRefreshUntil = AWSSDKUtils.CorrectedUtcNow.AddSeconds(30),
+                                LastFailure = ex
                             }
                         };
 
@@ -490,7 +530,7 @@ namespace Amazon.Runtime.Credentials.Internal
 
                         if (ssoToken.IsExpired())
                         {
-                            throw new AmazonClientException("SSO Token has expired and failed to refresh", ex);
+                            throw ExpiredTokenRefreshFailure(ex);
                         }
 
                         return ssoToken;
@@ -505,7 +545,7 @@ namespace Amazon.Runtime.Credentials.Internal
                     }
                     else
                     {
-                        throw new AmazonClientException("SSO Token has expired and can not be refreshed");
+                        throw ExpiredTokenCannotBeRefreshed();
                     }
                 }
                 else
@@ -523,7 +563,7 @@ namespace Amazon.Runtime.Credentials.Internal
             // can't find a token and can't create one
             else
             {
-                throw new AmazonClientException("No valid SSO Token could be found.");
+                throw new AmazonNonRecoverableCredentialsException("No valid SSO Token could be found. Please reauthenticate.");
             }
         }
 
@@ -596,6 +636,8 @@ namespace Amazon.Runtime.Credentials.Internal
 
         private async Task<SsoToken> GenerateNewTokenAsync(SSOTokenManagerGetTokenOptions options, CancellationToken cancellationToken = default)
         {
+            ThrowIfInteractiveSignInDeferred(options);
+
             var emptyProperties = GetEmptySSOTokenOptions(options);
 
             if (emptyProperties.Count > 0)
@@ -641,6 +683,21 @@ namespace Amazon.Runtime.Credentials.Internal
             await _ssoTokenFileCache.SaveSsoTokenAsync(token, options.CacheFolderLocation, cancellationToken).ConfigureAwait(false);
 
             return token;
+        }
+
+        /// <summary>
+        /// Every path that needs a new token, and would therefore start the interactive sign-in, goes through
+        /// GenerateNewToken or GenerateNewTokenAsync, which call this first. When the caller deferred the sign-in (see
+        /// <see cref="SSOTokenManagerGetTokenOptions.DeferInteractiveSignIn"/>), it throws before any SSO OIDC call or
+        /// sign-in callback is made.
+        /// </summary>
+        private static void ThrowIfInteractiveSignInDeferred(SSOTokenManagerGetTokenOptions options)
+        {
+            if (options.DeferInteractiveSignIn)
+            {
+                throw new CredentialRefreshDeferredException(
+                    $"A new SSO token for [{options.StartUrl}] requires an interactive sign-in, which is not started during a background credential refresh.");
+            }
         }
 
         private static List<string> GetEmptySSOTokenOptions(SSOTokenManagerGetTokenOptions options)

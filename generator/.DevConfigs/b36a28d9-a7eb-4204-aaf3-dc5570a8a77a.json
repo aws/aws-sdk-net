@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "patch",
+      "changeLogMessages": [
+        "Fixed `BucketName` being null on the entries of `ListVersionsResponse`, `ListObjectsResponse` and `ListObjectsV2Response` when `<Name>` comes after them in the response. https://github.com/aws/aws-sdk-net/issues/4627"
+      ]
+    }
+  ]
+}
