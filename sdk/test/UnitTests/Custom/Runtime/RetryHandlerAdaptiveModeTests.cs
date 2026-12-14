@@ -348,6 +348,32 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
+        public void VerifyClientRateLimitingNoTokenWhenCapacityIsUnderOneMillisecondShort()
+        {
+            var tokenBucket = new MockedTokenBucket();
+
+            //A throttle enables rate limiting: fill rate 0.56 per second, capacity 0.
+            tokenBucket.CurrentTimestamp = 1;
+            tokenBucket.UpdateClientSendingRate(true);
+
+            //Refill to half a millisecond short of one token.
+            tokenBucket.CurrentTimestamp = 1 + (1 / 0.56) - 0.0005;
+
+            var granted = 0;
+            for (var request = 0; request < 100; request++)
+            {
+                if (tokenBucket.TryAcquireToken(1, true))
+                {
+                    granted++;
+                }
+            }
+
+            Assert.AreEqual(0, granted, $"The bucket held less than one token, with no time passing, and granted {granted} of 100 requests.");
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
         public void VerifyClientSendRateAdjustedWhenRetriesDisabled()
         {
             var config = CreateConfig();

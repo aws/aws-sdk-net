@@ -344,7 +344,9 @@ namespace Amazon.Runtime.Internal
 
         protected virtual int CalculateWait(double amount, double currentCapacity, double fillRate)
         {
-            return (int)((amount - currentCapacity) / fillRate * 1000.0);
+            //Round up: a wait of 0 tells TryAcquireToken that capacity was obtained, so a shortfall
+            //of less than 1 ms must still wait at least 1 ms rather than go through without a token.
+            return (int)Math.Ceiling((amount - currentCapacity) / fillRate * 1000.0);
         }
 
         protected virtual void WaitForToken(int delayMs)

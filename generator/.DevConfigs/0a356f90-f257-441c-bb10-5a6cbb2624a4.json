@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Fixed adaptive retry mode letting requests through without a token when the bucket was less than 1 ms of fill short of one. The client-side rate limiter now rounds its wait up instead of down."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}
