@@ -88,6 +88,11 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("serviceArn");
                 context.Writer.WriteStringValue(publicRequest.ServiceArn);
             }
+            if (publicRequest.IsSetTestRunId())
+            {
+                context.Writer.WritePropertyName("testRunId");
+                context.Writer.WriteStringValue(publicRequest.TestRunId);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

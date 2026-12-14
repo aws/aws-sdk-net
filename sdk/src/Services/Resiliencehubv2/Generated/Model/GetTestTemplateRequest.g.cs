@@ -49,5 +49,19 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the TestTemplateArn property is set.
         /// </summary>
         internal bool IsSetTestTemplateArn() => this.TestTemplateArn != null;
+
+        /// <summary>
+        /// Gets and sets the property TestTemplateVersion. 
+        /// <para>
+        /// The version of the test template to retrieve. If you don't specify a version, the
+        /// operation returns the latest version.
+        /// </para>
+        /// </summary>
+        public string TestTemplateVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestTemplateVersion property is set.
+        /// </summary>
+        internal bool IsSetTestTemplateVersion() => this.TestTemplateVersion != null;
     }
 }

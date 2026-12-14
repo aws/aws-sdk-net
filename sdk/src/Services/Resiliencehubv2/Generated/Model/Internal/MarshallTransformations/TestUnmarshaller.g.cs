@@ -67,10 +67,24 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("evaluationCriteria", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.EvaluationCriteria = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("loggingConfiguration", targetDepth, ref reader))
                 {
                     var unmarshaller = LoggingConfigurationUnmarshaller.Instance;
                     unmarshalledObject.LoggingConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("maxDurationInMinutes", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableIntUnmarshaller.Instance;
+                    unmarshalledObject.MaxDurationInMinutes = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
@@ -116,6 +130,13 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("testBoundary", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.TestBoundary = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("testId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
@@ -127,6 +148,13 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.TestTemplateArn = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("testTemplateVersion", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.TestTemplateVersion = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

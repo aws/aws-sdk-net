@@ -151,6 +151,20 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetLoggingConfiguration() => this.LoggingConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property MaxDurationInMinutes. 
+        /// <para>
+        /// The maximum duration of the test run, in minutes, when the run started. Present for
+        /// test runs of tests created from custom test templates only.
+        /// </para>
+        /// </summary>
+        public int? MaxDurationInMinutes { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxDurationInMinutes property is set.
+        /// </summary>
+        internal bool IsSetMaxDurationInMinutes() => this.MaxDurationInMinutes.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Parameters. 
         /// <para>
         /// The parameter values used for the test run.
@@ -400,5 +414,19 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the TestTemplateArn property is set.
         /// </summary>
         internal bool IsSetTestTemplateArn() => this.TestTemplateArn != null;
+
+        /// <summary>
+        /// Gets and sets the property TestTemplateVersion. 
+        /// <para>
+        /// The version of the test template that the test run used. This value is 1 for recommended
+        /// test templates.
+        /// </para>
+        /// </summary>
+        public string TestTemplateVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestTemplateVersion property is set.
+        /// </summary>
+        internal bool IsSetTestTemplateVersion() => this.TestTemplateVersion != null;
     }
 }

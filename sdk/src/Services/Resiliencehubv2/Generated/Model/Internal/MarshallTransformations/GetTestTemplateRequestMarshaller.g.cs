@@ -67,6 +67,11 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                 request.Parameters.Add("testTemplateArn", StringUtils.FromString(publicRequest.TestTemplateArn));
             }
 
+            if (publicRequest.IsSetTestTemplateVersion())
+            {
+                request.Parameters.Add("testTemplateVersion", StringUtils.FromString(publicRequest.TestTemplateVersion));
+            }
+
             request.ResourcePath = "/v2/get-test-template";
 
             request.UseQueryString = true;

@@ -70,5 +70,20 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the ServiceArn property is set.
         /// </summary>
         internal bool IsSetServiceArn() => this.ServiceArn != null;
+
+        /// <summary>
+        /// Gets and sets the property TestRunId. 
+        /// <para>
+        /// The identifier of the test run to generate the report for. Required when reportType
+        /// is TESTING, and not supported for other report types.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1)]
+        public string TestRunId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestRunId property is set.
+        /// </summary>
+        internal bool IsSetTestRunId() => this.TestRunId != null;
     }
 }

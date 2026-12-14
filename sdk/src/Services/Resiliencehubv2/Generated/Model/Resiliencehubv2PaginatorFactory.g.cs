@@ -217,6 +217,14 @@ namespace Amazon.Resiliencehubv2.Model
         }
 
         /// <summary>
+        /// Paginator for ListTestTemplateVersions operation
+        /// </summary>
+        public IListTestTemplateVersionsPaginator ListTestTemplateVersions(ListTestTemplateVersionsRequest request)
+        {
+            return new ListTestTemplateVersionsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListTestTemplates operation
         /// </summary>
         public IListTestTemplatesPaginator ListTestTemplates(ListTestTemplatesRequest request)

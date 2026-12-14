@@ -171,6 +171,12 @@ namespace Amazon.Resiliencehubv2.Model
         IListTestSourcesPaginator ListTestSources(ListTestSourcesRequest request);
 
         /// <summary>
+        /// Paginator for ListTestTemplateVersions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListTestTemplateVersionsPaginator ListTestTemplateVersions(ListTestTemplateVersionsRequest request);
+
+        /// <summary>
         /// Paginator for ListTestTemplates operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

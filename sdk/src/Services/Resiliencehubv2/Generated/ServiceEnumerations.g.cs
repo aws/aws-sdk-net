@@ -2563,6 +2563,93 @@ namespace Amazon.Resiliencehubv2
     }
 
     /// <summary>
+    /// Constants used for properties of type TestBoundary.
+    /// </summary>
+    public class TestBoundary : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABILITY_ZONE for TestBoundary
+        /// </summary>
+        public static readonly TestBoundary AVAILABILITY_ZONE = new TestBoundary("AVAILABILITY_ZONE");
+
+        /// <summary>
+        /// Constant MULTI_REGION for TestBoundary
+        /// </summary>
+        public static readonly TestBoundary MULTI_REGION = new TestBoundary("MULTI_REGION");
+
+        /// <summary>
+        /// Constant REGION for TestBoundary
+        /// </summary>
+        public static readonly TestBoundary REGION = new TestBoundary("REGION");
+
+        /// <summary>
+        /// Constructs a custom TestBoundary for a value not among the defined constants.
+        /// </summary>
+        public TestBoundary(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TestBoundary FindValue(string value)
+        {
+            return FindValue<TestBoundary>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TestBoundary(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TestEvaluationCriteria.
+    /// </summary>
+    public class TestEvaluationCriteria : ConstantClass
+    {
+        /// <summary>
+        /// Constant RTO for TestEvaluationCriteria
+        /// </summary>
+        public static readonly TestEvaluationCriteria RTO = new TestEvaluationCriteria("RTO");
+
+        /// <summary>
+        /// Constant SUSTAINED_HEALTH for TestEvaluationCriteria
+        /// </summary>
+        public static readonly TestEvaluationCriteria SUSTAINED_HEALTH = new TestEvaluationCriteria("SUSTAINED_HEALTH");
+
+        /// <summary>
+        /// Constructs a custom TestEvaluationCriteria for a value not among the defined constants.
+        /// </summary>
+        public TestEvaluationCriteria(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TestEvaluationCriteria FindValue(string value)
+        {
+            return FindValue<TestEvaluationCriteria>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TestEvaluationCriteria(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TestRunDependencySource.
     /// </summary>
     public class TestRunDependencySource : ConstantClass
@@ -2955,6 +3042,139 @@ namespace Amazon.Resiliencehubv2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator TestSourceType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TestTemplateEvaluationCriteria.
+    /// </summary>
+    public class TestTemplateEvaluationCriteria : ConstantClass
+    {
+        /// <summary>
+        /// Constant RTO for TestTemplateEvaluationCriteria
+        /// </summary>
+        public static readonly TestTemplateEvaluationCriteria RTO = new TestTemplateEvaluationCriteria("RTO");
+
+        /// <summary>
+        /// Constant SUSTAINED_HEALTH for TestTemplateEvaluationCriteria
+        /// </summary>
+        public static readonly TestTemplateEvaluationCriteria SUSTAINED_HEALTH = new TestTemplateEvaluationCriteria("SUSTAINED_HEALTH");
+
+        /// <summary>
+        /// Constructs a custom TestTemplateEvaluationCriteria for a value not among the defined constants.
+        /// </summary>
+        public TestTemplateEvaluationCriteria(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TestTemplateEvaluationCriteria FindValue(string value)
+        {
+            return FindValue<TestTemplateEvaluationCriteria>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TestTemplateEvaluationCriteria(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TestTemplateSource.
+    /// </summary>
+    public class TestTemplateSource : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS for TestTemplateSource
+        /// </summary>
+        public static readonly TestTemplateSource AWS = new TestTemplateSource("AWS");
+
+        /// <summary>
+        /// Constant CROSS_ACCOUNT for TestTemplateSource
+        /// </summary>
+        public static readonly TestTemplateSource CROSS_ACCOUNT = new TestTemplateSource("CROSS_ACCOUNT");
+
+        /// <summary>
+        /// Constant SELF for TestTemplateSource
+        /// </summary>
+        public static readonly TestTemplateSource SELF = new TestTemplateSource("SELF");
+
+        /// <summary>
+        /// Constructs a custom TestTemplateSource for a value not among the defined constants.
+        /// </summary>
+        public TestTemplateSource(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TestTemplateSource FindValue(string value)
+        {
+            return FindValue<TestTemplateSource>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TestTemplateSource(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TestTemplateTestBoundary.
+    /// </summary>
+    public class TestTemplateTestBoundary : ConstantClass
+    {
+        /// <summary>
+        /// Constant AVAILABILITY_ZONE for TestTemplateTestBoundary
+        /// </summary>
+        public static readonly TestTemplateTestBoundary AVAILABILITY_ZONE = new TestTemplateTestBoundary("AVAILABILITY_ZONE");
+
+        /// <summary>
+        /// Constant MULTI_REGION for TestTemplateTestBoundary
+        /// </summary>
+        public static readonly TestTemplateTestBoundary MULTI_REGION = new TestTemplateTestBoundary("MULTI_REGION");
+
+        /// <summary>
+        /// Constant REGION for TestTemplateTestBoundary
+        /// </summary>
+        public static readonly TestTemplateTestBoundary REGION = new TestTemplateTestBoundary("REGION");
+
+        /// <summary>
+        /// Constructs a custom TestTemplateTestBoundary for a value not among the defined constants.
+        /// </summary>
+        public TestTemplateTestBoundary(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TestTemplateTestBoundary FindValue(string value)
+        {
+            return FindValue<TestTemplateTestBoundary>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TestTemplateTestBoundary(string value)
         {
             return FindValue(value);
         }
