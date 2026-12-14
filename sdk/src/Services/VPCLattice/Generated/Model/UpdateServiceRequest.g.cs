@@ -90,6 +90,24 @@ namespace Amazon.VPCLattice.Model
         internal bool IsSetIdleTimeoutSeconds() => this.IdleTimeoutSeconds.HasValue;
 
         /// <summary>
+        /// Gets and sets the property MaxRequestDurationSeconds. 
+        /// <para>
+        /// The maximum amount of time, in seconds, that a request to the service can take, including
+        /// a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds
+        /// (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes).
+        /// This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough
+        /// listeners.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 60, Max = 1800)]
+        public int? MaxRequestDurationSeconds { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxRequestDurationSeconds property is set.
+        /// </summary>
+        internal bool IsSetMaxRequestDurationSeconds() => this.MaxRequestDurationSeconds.HasValue;
+
+        /// <summary>
         /// Gets and sets the property ServiceIdentifier. 
         /// <para>
         /// The ID or ARN of the service.
