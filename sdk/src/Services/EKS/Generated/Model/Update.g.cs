@@ -130,6 +130,14 @@ namespace Amazon.EKS.Model
         /// <para>
         /// The type of the update.
         /// </para>
+        ///  
+        /// <para>
+        /// A <c>PlatformVersionUpdate</c> is an update that Amazon EKS applies to the platform
+        /// version of your cluster. Amazon EKS starts these updates; you don't request them.
+        /// The update parameters contain the Kubernetes version of the cluster (<c>Version</c>),
+        /// the new platform version (<c>PlatformVersion</c>), and the platform version before
+        /// the update (<c>PreviousPlatformVersion</c>).
+        /// </para>
         /// </summary>
         public UpdateType Type { get; set; }
 

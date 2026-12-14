@@ -39,6 +39,11 @@ namespace Amazon.EKS.Model
         /// <para>
         /// The keys associated with an update request.
         /// </para>
+        ///  
+        /// <para>
+        /// For a <c>PlatformVersionUpdate</c>, <c>PreviousPlatformVersion</c> is the platform
+        /// version of the cluster before the update.
+        /// </para>
         /// </summary>
         public UpdateParamType Type { get; set; }
 
