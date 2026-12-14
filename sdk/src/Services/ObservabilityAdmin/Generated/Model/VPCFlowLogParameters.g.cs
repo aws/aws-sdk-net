@@ -61,6 +61,34 @@ namespace Amazon.ObservabilityAdmin.Model
         internal bool IsSetMaxAggregationInterval() => this.MaxAggregationInterval.HasValue;
 
         /// <summary>
+        /// Gets and sets the property TagFieldSpecifications. 
+        /// <para>
+        ///  The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow
+        /// log records. This parameter is required when <c>LogFormat</c> includes any of the
+        /// following fields: <c>${interface-tag}</c>, <c>${interface-tag-2}</c>, <c>${instance-tag}</c>,
+        /// <c>${instance-tag-2}</c>, <c>${asg-tag}</c>, or <c>${asg-tag-2}</c>. 
+        /// </para>
+        ///  
+        /// <para>
+        ///  Specify one entry for each resource type whose tag fields are used in <c>LogFormat</c>.
+        /// Don't specify entries for resource types whose tag fields aren't used. 
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 3)]
+        public List<VPCFlowLogTagFieldSpecification> TagFieldSpecifications { get; set; } = AWSConfigs.InitializeCollections ? new List<VPCFlowLogTagFieldSpecification>() : null;
+
+        /// <summary>
+        /// Checks to see if the TagFieldSpecifications property is set.
+        /// </summary>
+        internal bool IsSetTagFieldSpecifications() => this.TagFieldSpecifications != null && (this.TagFieldSpecifications.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property TrafficType. 
         /// <para>
         ///  The type of traffic to log (ACCEPT, REJECT, or ALL). 

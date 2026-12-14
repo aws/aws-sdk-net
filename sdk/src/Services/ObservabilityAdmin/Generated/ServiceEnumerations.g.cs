@@ -1793,6 +1793,52 @@ namespace Amazon.ObservabilityAdmin
     }
 
     /// <summary>
+    /// Constants used for properties of type VPCFlowLogTagFieldResourceType.
+    /// </summary>
+    public class VPCFlowLogTagFieldResourceType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AutoScalingGroup for VPCFlowLogTagFieldResourceType
+        /// </summary>
+        public static readonly VPCFlowLogTagFieldResourceType AutoScalingGroup = new VPCFlowLogTagFieldResourceType("auto-scaling-group");
+
+        /// <summary>
+        /// Constant Instance for VPCFlowLogTagFieldResourceType
+        /// </summary>
+        public static readonly VPCFlowLogTagFieldResourceType Instance = new VPCFlowLogTagFieldResourceType("instance");
+
+        /// <summary>
+        /// Constant NetworkInterface for VPCFlowLogTagFieldResourceType
+        /// </summary>
+        public static readonly VPCFlowLogTagFieldResourceType NetworkInterface = new VPCFlowLogTagFieldResourceType("network-interface");
+
+        /// <summary>
+        /// Constructs a custom VPCFlowLogTagFieldResourceType for a value not among the defined constants.
+        /// </summary>
+        public VPCFlowLogTagFieldResourceType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static VPCFlowLogTagFieldResourceType FindValue(string value)
+        {
+            return FindValue<VPCFlowLogTagFieldResourceType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator VPCFlowLogTagFieldResourceType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type WAFLogType.
     /// </summary>
     public class WAFLogType : ConstantClass
