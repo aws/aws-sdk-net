@@ -78,6 +78,21 @@ namespace Amazon.InspectorScan.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("sbom");
                 Amazon.Runtime.Documents.Internal.Transform.DocumentMarshaller.Instance.Write(context.Writer, publicRequest.Sbom);
             }
+            if (publicRequest.IsSetScanDuplicates())
+            {
+                context.Writer.WritePropertyName("scanDuplicates");
+                context.Writer.WriteBooleanValue(publicRequest.ScanDuplicates.Value);
+            }
+            if (publicRequest.IsSetTruncated())
+            {
+                context.Writer.WritePropertyName("truncated");
+                context.Writer.WriteBooleanValue(publicRequest.Truncated.Value);
+            }
+            if (publicRequest.IsSetUseVendorAdvisories())
+            {
+                context.Writer.WritePropertyName("useVendorAdvisories");
+                context.Writer.WriteBooleanValue(publicRequest.UseVendorAdvisories.Value);
+            }
 
             writer.WriteEndObject();
             writer.Flush();
