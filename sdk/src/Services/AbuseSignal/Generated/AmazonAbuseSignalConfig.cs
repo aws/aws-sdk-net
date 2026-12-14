@@ -32,7 +32,7 @@ namespace Amazon.AbuseSignal
     public partial class AmazonAbuseSignalConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Abuse Signal", "4.1.0.4");
+            InternalSDKUtils.BuildUserAgentString("Abuse Signal", "4.1.0.5");
 
         private static readonly AmazonAbuseSignalEndpointResolver EndpointResolver =
             new AmazonAbuseSignalEndpointResolver();

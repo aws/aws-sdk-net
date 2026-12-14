@@ -1,3 +1,55 @@
+### 4.1.23.0 (2026-12-14 19:16 UTC)
+* CognitoIdentity (4.1.1.0)
+	* CognitoAWSCredentials now uses the credential refresh lifecycle in AWSSDK.Core: it refreshes in the background before the credentials expire, and keeps using the cached credentials after a transient refresh failure, trying again after the refresh backoff. NotAuthorizedException, ResourceNotFoundException and InvalidIdentityPoolConfigurationException are non-recoverable and are thrown immediately. A class that overrides only RefreshIdentity, as developer authenticated identities do, now has that override used by the asynchronous methods and the background refresh as well.
+* Continuum (4.1.2.0)
+	* Adds support for Continuum for penetration testing in the Continuum SDK
+* CostExplorer (4.1.2.4)
+	* Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* Deadline (4.1.2.0)
+	* Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* Detective (4.1.1.0)
+	* Documentation update release for AWS service
+* DSQL (4.1.2.1)
+	* Update the documentation of the point-in-time recover feature.
+* EKS (4.1.3.0)
+	* Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* InspectorScan (4.1.1.0)
+	* Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* Ivschat (4.1.1.0)
+	* Documentation update release for AWS service
+* KinesisAnalyticsV2 (4.1.1.0)
+	* Documentation update release for AWS service
+* LicenseManager (4.1.1.0)
+	* Documentation update release for AWS service
+* LicenseManagerLinuxSubscriptions (4.1.1.0)
+	* Documentation update release for AWS service
+* NetworkFirewall (4.1.4.0)
+	* Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* ObservabilityAdmin (4.1.3.0)
+	* Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* Omics (4.1.3.0)
+	* Amazon HealthOmics adds support for task level VPC Configurations
+* PaymentCryptography (4.1.1.0)
+	* Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* PaymentCryptographyData (4.1.1.0)
+	* Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* Resiliencehubv2 (4.1.3.0)
+	* Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+* Route53 (4.1.4.0)
+	* Add paginator for ListHostedZonesByVPC API
+* S3 (4.1.4.4)
+	* Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+	* Fixed `BucketName` being null on the entries of `ListVersionsResponse`, `ListObjectsResponse` and `ListObjectsV2Response` when `<Name>` comes after them in the response. https://github.com/aws/aws-sdk-net/issues/4627
+* SageMaker (4.1.9.0)
+	* Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* Signin (4.1.1.5)
+	* AccessDeniedException now reports its OAuth2 error to the Login credential provider in AWSSDK.Core, which treats a refresh rejected with TOKEN_EXPIRED, USER_CREDENTIALS_CHANGED or INSUFFICIENT_PERMISSIONS as non-recoverable. It implements the new Amazon.Runtime.Internal.ICredentialRefreshErrorCode interface from AWSSDK.Core explicitly, so AccessDeniedException gains no public member.
+* VPCLattice (4.1.2.0)
+	* Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+* Core 4.1.4.0
+	* Supported AWS credential providers now continue using cached credentials after refresh failures and retry refresh with backoff. Requests rejected with `ExpiredToken` or `ExpiredTokenException` now invalidate cached credentials and are retried, with credentials resolved again for each retry attempt. This improves resilience to temporary credential source outages. Credential refresh also uses standard refresh windows. During an outage, requests may reach the service and return authentication errors instead of failing client-side during credential refresh. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details and the full list of providers.
+	* All service and extension packages updated to require new Core
+
 ### 4.1.22.0 (2026-12-10 19:10 UTC)
 * Athena (4.1.3.0)
 	* Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.

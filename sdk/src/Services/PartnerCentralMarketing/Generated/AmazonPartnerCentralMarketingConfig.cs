@@ -32,7 +32,7 @@ namespace Amazon.PartnerCentralMarketing
     public partial class AmazonPartnerCentralMarketingConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("PartnerCentral Marketing", "4.1.0.4");
+            InternalSDKUtils.BuildUserAgentString("PartnerCentral Marketing", "4.1.0.5");
 
         private static readonly AmazonPartnerCentralMarketingEndpointResolver EndpointResolver =
             new AmazonPartnerCentralMarketingEndpointResolver();
