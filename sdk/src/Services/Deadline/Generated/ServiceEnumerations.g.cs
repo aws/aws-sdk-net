@@ -3298,6 +3298,11 @@ namespace Amazon.Deadline
         public static readonly UsageGroupByField QUEUE_ID = new UsageGroupByField("QUEUE_ID");
 
         /// <summary>
+        /// Constant REGION for UsageGroupByField
+        /// </summary>
+        public static readonly UsageGroupByField REGION = new UsageGroupByField("REGION");
+
+        /// <summary>
         /// Constant USAGE_TYPE for UsageGroupByField
         /// </summary>
         public static readonly UsageGroupByField USAGE_TYPE = new UsageGroupByField("USAGE_TYPE");

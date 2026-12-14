@@ -53,6 +53,13 @@ namespace Amazon.Deadline.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("multiRegionSettings", targetDepth, ref reader))
+                {
+                    var unmarshaller = MultiRegionJobAttachmentSettingsUnmarshaller.Instance;
+                    unmarshalledObject.MultiRegionSettings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("rootPrefix", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

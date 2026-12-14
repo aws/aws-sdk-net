@@ -140,6 +140,18 @@ namespace Amazon.Deadline.Model
         internal bool IsSetQueueId() => this.QueueId != null;
 
         /// <summary>
+        /// Gets and sets the property Region. The Amazon Web Services Region (for example, <c>us-west-2</c>)
+        /// in which the usage occurred.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 64)]
+        public string Region { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Region property is set.
+        /// </summary>
+        internal bool IsSetRegion() => this.Region != null;
+
+        /// <summary>
         /// Gets and sets the property RuntimeInSeconds. The total aggregated runtime.
         /// </summary>
         [AWSProperty(Required = true)]
