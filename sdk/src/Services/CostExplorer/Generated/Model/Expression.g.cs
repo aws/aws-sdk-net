@@ -68,8 +68,9 @@ namespace Amazon.CostExplorer.Model
     /// Specify the <c>ProductAttributes</c> field to define a filter that acts on the product
     /// attributes of supported services, such as Amazon Bedrock. Only <c>GetCostAndUsage</c>,
     /// <c>GetCostAndUsageWithResources</c>, <c>GetDimensionValues</c> (in the <c>COST_AND_USAGE</c>
-    /// context), <c>GetTags</c>, and <c>GetCostCategories</c> support <c>ProductAttributes</c>.
-    /// For the supported services, keys and <c>SERVICE</c> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
+    /// context), <c>GetTags</c>, <c>GetCostCategories</c>, and <c>CostCategoryRule</c> support
+    /// <c>ProductAttributes</c>. For the supported services, keys and <c>SERVICE</c> filter
+    /// rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
     /// <c>ProductAttributeValues</c> </a>.
     /// </para>
     ///  </li> </ul> </li> <li> 
@@ -244,7 +245,9 @@ namespace Amazon.CostExplorer.Model
         /// of supported services, such as Amazon Bedrock, by product attributes. The following
         /// operations support this filter: <c>GetCostAndUsage</c>, <c>GetCostAndUsageWithResources</c>,
         /// <c>GetDimensionValues</c> (in the <c>COST_AND_USAGE</c> context), <c>GetTags</c>,
-        /// and <c>GetCostCategories</c>. For the supported services and keys, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
+        /// and <c>GetCostCategories</c>. Cost category rules also support product attributes.
+        /// For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>.
+        /// For the supported services and keys, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
         /// <c>ProductAttributeValues</c> </a>.
         /// </para>
         /// </summary>

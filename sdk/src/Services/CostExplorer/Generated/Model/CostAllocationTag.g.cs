@@ -38,7 +38,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property LastUpdatedDate. 
         /// <para>
-        /// The last date that the tag was either activated or deactivated.
+        /// The tag status last changed on this date. This field is empty if the tag status has
+        /// never changed.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 20, Max = 25)]
@@ -94,12 +95,18 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Type. 
         /// <para>
-        /// The type of cost allocation tag. You can use <c>AWSGenerated</c> or <c>UserDefined</c>
-        /// type tags. <c>AWSGenerated</c> type tags are tags that Amazon Web Services defines
-        /// and applies to support Amazon Web Services resources for cost allocation purposes.
-        /// <c>UserDefined</c> type tags are tags that you define, create, and apply to resources.
-        /// 
+        /// The tag type depends on the key:
         /// </para>
+        ///  <dl> <dt>AWSGenerated</dt> <dd> 
+        /// <para>
+        /// The key starts with <c>aws:</c>. Amazon Web Services defines and applies these tags
+        /// to supported Amazon Web Services resources for cost allocation purposes.
+        /// </para>
+        ///  </dd> <dt>UserDefined</dt> <dd> 
+        /// <para>
+        /// The key doesn't start with <c>aws:</c>.
+        /// </para>
+        ///  </dd> </dl>
         /// </summary>
         [AWSProperty(Required = true)]
         public CostAllocationTagType Type { get; set; }

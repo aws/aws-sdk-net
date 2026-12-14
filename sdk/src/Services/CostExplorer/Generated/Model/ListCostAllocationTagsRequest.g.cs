@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CostExplorer.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListCostAllocationTags operation. Get a list of
-    /// cost allocation tags. All inputs in the API are optional and serve as filters. By
-    /// default, all cost allocation tags are returned.
+    /// Container for the parameters to the ListCostAllocationTags operation. Lists cost allocation
+    /// tags. All inputs in the API are optional and serve as filters. By default, the operation
+    /// returns all cost allocation tags.
     /// </summary>
     public partial class ListCostAllocationTagsRequest : AmazonCostExplorerRequest
     {
@@ -83,7 +83,9 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property TagKeys. 
         /// <para>
-        /// The list of cost allocation tag keys that are returned for this request. 
+        /// The request returns only the cost allocation tag keys in this list. Each key must
+        /// match exactly, including case and any prefix. List each key only once. Otherwise,
+        /// the request fails with a <c>ValidationException</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -103,11 +105,19 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Type. 
         /// <para>
-        /// The type of <c>CostAllocationTag</c> object that are returned for this request. The
-        /// <c>AWSGenerated</c> type tags are tags that Amazon Web Services defines and applies
-        /// to support Amazon Web Services resources for cost allocation purposes. The <c>UserDefined</c>
-        /// type tags are tags that you define, create, and apply to resources. 
+        /// The request returns only <c>CostAllocationTag</c> objects of this type. The tag type
+        /// depends on the key:
         /// </para>
+        ///  <dl> <dt>AWSGenerated</dt> <dd> 
+        /// <para>
+        /// The key starts with <c>aws:</c>. Amazon Web Services defines and applies these tags
+        /// to supported Amazon Web Services resources for cost allocation purposes.
+        /// </para>
+        ///  </dd> <dt>UserDefined</dt> <dd> 
+        /// <para>
+        /// The key doesn't start with <c>aws:</c>.
+        /// </para>
+        ///  </dd> </dl>
         /// </summary>
         public CostAllocationTagType Type { get; set; }
 

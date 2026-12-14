@@ -36,7 +36,7 @@ namespace Amazon.CostExplorer.Model
     ///  
     /// <para>
     /// You can use this information to retrieve the full cost category information using
-    /// <c>DescribeCostCategory</c>.
+    /// <c>DescribeCostCategoryDefinition</c>.
     /// </para>
     /// </summary>
     public partial class CostCategoryReference

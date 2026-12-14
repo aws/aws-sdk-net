@@ -2736,7 +2736,8 @@ namespace Amazon.CostExplorer
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Retrieves a list of your historical cost allocation tag backfill requests.
+        /// Retrieves a list of your historical cost allocation tag backfill requests, starting
+        /// with the most recent request.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCostAllocationTagBackfillHistory service method.</param>
         /// <returns>The response from the ListCostAllocationTagBackfillHistory service method, as returned by CostExplorer.</returns>
@@ -2767,7 +2768,8 @@ namespace Amazon.CostExplorer
 #endif
 
         /// <summary>
-        /// Retrieves a list of your historical cost allocation tag backfill requests.
+        /// Retrieves a list of your historical cost allocation tag backfill requests, starting
+        /// with the most recent request.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCostAllocationTagBackfillHistory service method.</param>
         /// <param name="cancellationToken">
@@ -2792,8 +2794,8 @@ namespace Amazon.CostExplorer
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Get a list of cost allocation tags. All inputs in the API are optional and serve as
-        /// filters. By default, all cost allocation tags are returned.
+        /// Lists cost allocation tags. All inputs in the API are optional and serve as filters.
+        /// By default, the operation returns all cost allocation tags.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCostAllocationTags service method.</param>
         /// <returns>The response from the ListCostAllocationTags service method, as returned by CostExplorer.</returns>
@@ -2824,8 +2826,8 @@ namespace Amazon.CostExplorer
 #endif
 
         /// <summary>
-        /// Get a list of cost allocation tags. All inputs in the API are optional and serve as
-        /// filters. By default, all cost allocation tags are returned.
+        /// Lists cost allocation tags. All inputs in the API are optional and serve as filters.
+        /// By default, the operation returns all cost allocation tags.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListCostAllocationTags service method.</param>
         /// <param name="cancellationToken">
@@ -3230,20 +3232,18 @@ namespace Amazon.CostExplorer
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Request a cost allocation tag backfill. This will backfill the activation status
-        /// (either <c>active</c> or <c>inactive</c>) for all tag keys from <c>para:BackfillFrom</c>
-        /// up to the time this request is made.
-        /// 
-        ///  
-        /// <para>
-        /// You can request a backfill once every 24 hours. 
-        /// </para>
+        /// Backfills the activation status (either <c>active</c> or <c>inactive</c>) of all
+        /// tag keys from <c>BackfillFrom</c> up to the time that you make this request, so that
+        /// cost data for those months uses each tag key's current status. You can request a backfill
+        /// once every 24 hours, and only when no other backfill is in progress. Otherwise, the
+        /// request fails with a <c>BackfillLimitExceededException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StartCostAllocationTagBackfill service method.</param>
         /// <returns>The response from the StartCostAllocationTagBackfill service method, as returned by CostExplorer.</returns>
         /// <exception cref="Amazon.CostExplorer.Model.BackfillLimitExceededException">
-        /// A request to backfill is already in progress. Once the previous request is complete,
-        /// you can create another request.
+        /// The error that's returned when a backfill request is already in progress or was made
+        /// less than 24 hours ago. Wait until the current request finishes and 24 hours have
+        /// passed since your last request, then try again.
         /// </exception>
         /// <exception cref="Amazon.CostExplorer.Model.LimitExceededException">
         /// You made too many calls in a short period of time. Try again later.
@@ -3269,14 +3269,11 @@ namespace Amazon.CostExplorer
 #endif
 
         /// <summary>
-        /// Request a cost allocation tag backfill. This will backfill the activation status
-        /// (either <c>active</c> or <c>inactive</c>) for all tag keys from <c>para:BackfillFrom</c>
-        /// up to the time this request is made.
-        /// 
-        ///  
-        /// <para>
-        /// You can request a backfill once every 24 hours. 
-        /// </para>
+        /// Backfills the activation status (either <c>active</c> or <c>inactive</c>) of all
+        /// tag keys from <c>BackfillFrom</c> up to the time that you make this request, so that
+        /// cost data for those months uses each tag key's current status. You can request a backfill
+        /// once every 24 hours, and only when no other backfill is in progress. Otherwise, the
+        /// request fails with a <c>BackfillLimitExceededException</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StartCostAllocationTagBackfill service method.</param>
         /// <param name="cancellationToken">
@@ -3284,8 +3281,9 @@ namespace Amazon.CostExplorer
         /// </param>
         /// <returns>The response from the StartCostAllocationTagBackfill service method, as returned by CostExplorer.</returns>
         /// <exception cref="Amazon.CostExplorer.Model.BackfillLimitExceededException">
-        /// A request to backfill is already in progress. Once the previous request is complete,
-        /// you can create another request.
+        /// The error that's returned when a backfill request is already in progress or was made
+        /// less than 24 hours ago. Wait until the current request finishes and 24 hours have
+        /// passed since your last request, then try again.
         /// </exception>
         /// <exception cref="Amazon.CostExplorer.Model.LimitExceededException">
         /// You made too many calls in a short period of time. Try again later.
@@ -3680,8 +3678,18 @@ namespace Amazon.CostExplorer
         /// <summary>
         /// Updates status for cost allocation tags in bulk, with maximum batch size of 20. If
         /// the tag status that's updated is the same as the existing tag status, the request
-        /// doesn't fail. Instead, it doesn't have any effect on the tag status (for example,
-        /// activating the active tag).
+        /// doesn't fail. Instead, it doesn't change the tag status (for example, activating the
+        /// active tag). If some tag keys in the request don't exist, the operation updates the
+        /// other tag keys and returns an entry in <c>Errors</c> for each missing key.
+        /// 
+        ///  
+        /// <para>
+        /// If none of the tag keys exist, the request fails with a <c>ValidationException</c>.
+        /// Check that the tag keys exist, then try again. If the update would take your account
+        /// over its quota of active cost allocation tag keys, the request fails with a <c>ValidationException</c>.
+        /// In that case, the request doesn't change the status of any tag key. You can't include
+        /// the same tag key more than once in a request.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateCostAllocationTagsStatus service method.</param>
         /// <returns>The response from the UpdateCostAllocationTagsStatus service method, as returned by CostExplorer.</returns>
@@ -3711,8 +3719,18 @@ namespace Amazon.CostExplorer
         /// <summary>
         /// Updates status for cost allocation tags in bulk, with maximum batch size of 20. If
         /// the tag status that's updated is the same as the existing tag status, the request
-        /// doesn't fail. Instead, it doesn't have any effect on the tag status (for example,
-        /// activating the active tag).
+        /// doesn't fail. Instead, it doesn't change the tag status (for example, activating the
+        /// active tag). If some tag keys in the request don't exist, the operation updates the
+        /// other tag keys and returns an entry in <c>Errors</c> for each missing key.
+        /// 
+        ///  
+        /// <para>
+        /// If none of the tag keys exist, the request fails with a <c>ValidationException</c>.
+        /// Check that the tag keys exist, then try again. If the update would take your account
+        /// over its quota of active cost allocation tag keys, the request fails with a <c>ValidationException</c>.
+        /// In that case, the request doesn't change the status of any tag key. You can't include
+        /// the same tag key more than once in a request.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateCostAllocationTagsStatus service method.</param>
         /// <param name="cancellationToken">
@@ -3734,9 +3752,9 @@ namespace Amazon.CostExplorer
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Updates an existing cost category. Changes made to the cost category rules will be
-        /// used to categorize the current month’s expenses and future expenses. This won’t change
-        /// categorization for the previous months.
+        /// Updates an existing cost category. Changes apply from <c>EffectiveStart</c>, or from
+        /// the first day of the current month if you don't specify it. To apply changes to earlier
+        /// months, set <c>EffectiveStart</c> to the first day of a month in the previous 12 months.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateCostCategoryDefinition service method.</param>
         /// <returns>The response from the UpdateCostCategoryDefinition service method, as returned by CostExplorer.</returns>
@@ -3771,9 +3789,9 @@ namespace Amazon.CostExplorer
 #endif
 
         /// <summary>
-        /// Updates an existing cost category. Changes made to the cost category rules will be
-        /// used to categorize the current month’s expenses and future expenses. This won’t change
-        /// categorization for the previous months.
+        /// Updates an existing cost category. Changes apply from <c>EffectiveStart</c>, or from
+        /// the first day of the current month if you don't specify it. To apply changes to earlier
+        /// months, set <c>EffectiveStart</c> to the first day of a month in the previous 12 months.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateCostCategoryDefinition service method.</param>
         /// <param name="cancellationToken">

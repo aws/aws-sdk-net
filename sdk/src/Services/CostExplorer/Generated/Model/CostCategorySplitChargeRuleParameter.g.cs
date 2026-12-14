@@ -51,7 +51,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property Values. 
         /// <para>
-        /// The parameter values. 
+        /// The parameter values. For <c>ALLOCATION_PERCENTAGES</c>, specify one percentage for
+        /// each target, in the same order as <c>Targets</c>. The percentages must add up to 100.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
