@@ -97,6 +97,14 @@ namespace Amazon.Route53.Model
         }
 
         /// <summary>
+        /// Paginator for ListHostedZonesByVPC operation
+        /// </summary>
+        public IListHostedZonesByVPCPaginator ListHostedZonesByVPC(ListHostedZonesByVPCRequest request)
+        {
+            return new ListHostedZonesByVPCPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListQueryLoggingConfigs operation
         /// </summary>
         public IListQueryLoggingConfigsPaginator ListQueryLoggingConfigs(ListQueryLoggingConfigsRequest request)
