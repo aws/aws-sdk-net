@@ -56,11 +56,6 @@ namespace Amazon.S3
     /// </para>
     ///  
     /// <para>
-    /// Welcome to the <i>Amazon S3 API Reference</i>. This guide explains the Amazon Simple
-    /// Storage Service (Amazon S3) application programming interface (API).
-    /// </para>
-    ///  
-    /// <para>
     /// You can use any toolkit that supports HTTP to use the REST API. You can even use a
     /// browser to fetch objects, as long as they are anonymously readable.
     /// </para>
@@ -18173,9 +18168,10 @@ namespace Amazon.S3
         /// <para>
         /// For completed multipart uploads, <c>GetPart</c> does not support retrieving a part
         /// from an object that is stored in the S3 Glacier Flexible Retrieval storage class,
-        /// the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class.
-        /// Such requests will return an <c>InvalidObjectState</c> error. Restoring is not supported
-        /// for <c>GetPart</c>. For more information about storage classes, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
+        /// the S3 Glacier Deep Archive storage class, or objects in the Archive Access tier or
+        /// Deep Archive Access tier of the S3 Intelligent-Tiering storage class. Such requests
+        /// will return an <c>InvalidObjectState</c> error. Restoring is not supported for <c>GetPart</c>.
+        /// For more information about storage classes, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
         /// Amazon S3 storage classes</a> in the <i>Amazon S3 User Guide</i>. 
         /// </para>
         ///  </dd> <dt>Encryption</dt> <dd> 
@@ -18341,9 +18337,10 @@ namespace Amazon.S3
         /// <para>
         /// For completed multipart uploads, <c>GetPart</c> does not support retrieving a part
         /// from an object that is stored in the S3 Glacier Flexible Retrieval storage class,
-        /// the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class.
-        /// Such requests will return an <c>InvalidObjectState</c> error. Restoring is not supported
-        /// for <c>GetPart</c>. For more information about storage classes, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
+        /// the S3 Glacier Deep Archive storage class, or objects in the Archive Access tier or
+        /// Deep Archive Access tier of the S3 Intelligent-Tiering storage class. Such requests
+        /// will return an <c>InvalidObjectState</c> error. Restoring is not supported for <c>GetPart</c>.
+        /// For more information about storage classes, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">Using
         /// Amazon S3 storage classes</a> in the <i>Amazon S3 User Guide</i>. 
         /// </para>
         ///  </dd> <dt>Encryption</dt> <dd> 
