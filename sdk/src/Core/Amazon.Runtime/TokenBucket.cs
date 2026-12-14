@@ -15,6 +15,7 @@
 using Amazon.Util;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -33,7 +34,6 @@ namespace Amazon.Runtime.Internal
         private readonly double _beta;
         private readonly double _scaleConstant;
         private readonly double _smooth;
-        private static readonly DateTime _epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         /// <summary>
         /// The rate at which token are replenished.
@@ -362,9 +362,14 @@ namespace Amazon.Runtime.Internal
             return GetTimeInSeconds();
         }
 
+        /// <summary>
+        /// Returns a monotonic time in seconds. The token bucket only uses differences between
+        /// readings, so it reads Stopwatch rather than the system clock: a system clock set back
+        /// would otherwise look like negative elapsed time and stall requests.
+        /// </summary>
         private static double GetTimeInSeconds()
-        {    
-            return (DateTime.UtcNow - _epoch).TotalSeconds;
+        {
+            return Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
         }
     }        
 }
