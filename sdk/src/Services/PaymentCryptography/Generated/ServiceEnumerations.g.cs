@@ -790,6 +790,11 @@ namespace Amazon.PaymentCryptography
     public class KeyUsage : ConstantClass
     {
         /// <summary>
+        /// Constant TR31_11_ZKA_MASTER_KEY for KeyUsage
+        /// </summary>
+        public static readonly KeyUsage TR31_11_ZKA_MASTER_KEY = new KeyUsage("TR31_11_ZKA_MASTER_KEY");
+
+        /// <summary>
         /// Constant TR31_B0_BASE_DERIVATION_KEY for KeyUsage
         /// </summary>
         public static readonly KeyUsage TR31_B0_BASE_DERIVATION_KEY = new KeyUsage("TR31_B0_BASE_DERIVATION_KEY");
