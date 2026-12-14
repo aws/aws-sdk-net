@@ -654,7 +654,7 @@ namespace Amazon.LicenseManager
         /// Creates a grant for the specified license. A grant shares the use of license entitlements
         /// with a specific Amazon Web Services account, an organization, or an organizational
         /// unit (OU). For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-        /// licenses in License Manager</a> in the <i>License Manager User Guide</i>.
+        /// licenses in License Manager </a> in the <i> License Manager User Guide</i>.
         /// 
         ///  
         /// <para>
@@ -727,7 +727,7 @@ namespace Amazon.LicenseManager
         /// Creates a grant for the specified license. A grant shares the use of license entitlements
         /// with a specific Amazon Web Services account, an organization, or an organizational
         /// unit (OU). For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-        /// licenses in License Manager</a> in the <i>License Manager User Guide</i>.
+        /// licenses in License Manager </a> in the <i> License Manager User Guide</i>.
         /// 
         ///  
         /// <para>
@@ -792,7 +792,7 @@ namespace Amazon.LicenseManager
 #if NETFRAMEWORK
         /// <summary>
         /// Creates a new version of the specified grant. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-        /// licenses in License Manager</a> in the <i>License Manager User Guide</i>.
+        /// licenses in License Manager </a> in the <i> License Manager User Guide</i>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateGrantVersion service method.</param>
         /// <returns>The response from the CreateGrantVersion service method, as returned by LicenseManager.</returns>
@@ -840,7 +840,7 @@ namespace Amazon.LicenseManager
 
         /// <summary>
         /// Creates a new version of the specified grant. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-        /// licenses in License Manager</a> in the <i>License Manager User Guide</i>.
+        /// licenses in License Manager </a> in the <i> License Manager User Guide</i>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateGrantVersion service method.</param>
         /// <param name="cancellationToken">

@@ -52,7 +52,7 @@ namespace Amazon.KinesisAnalyticsV2.Model
         /// <summary>
         /// Gets and sets the property SnapshotName. 
         /// <para>
-        /// The identifier of an application snapshot. You can retrieve this value using .
+        /// The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 256)]

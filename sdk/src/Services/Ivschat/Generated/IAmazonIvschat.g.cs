@@ -165,7 +165,7 @@ namespace Amazon.Ivschat
     ///  <ul> <li> 
     /// <para>
     /// Authentication and generating signatures — See <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html">Authenticating
-    /// Requests (Amazon Web Services Signature Version 4)</a> in the <i>Amazon Web Services
+    /// Requests (Amazon Web Services Signature Version 4)</a> in the <i> Amazon Web Services
     /// General Reference</i>.
     /// </para>
     ///  </li> <li> 

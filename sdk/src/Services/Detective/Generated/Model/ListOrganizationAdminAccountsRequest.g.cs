@@ -32,7 +32,9 @@ namespace Amazon.Detective.Model
     /// <summary>
     /// Container for the parameters to the ListOrganizationAdminAccounts operation. Returns
     /// information about the Detective administrator account for an organization. Can only
-    /// be called by the organization management account.
+    /// be called by the organization management account. <para> ListOrganizationAdminAccounts
+    /// is authorized on the <c>detective:ListOrganizationAdminAccount</c> identity-based
+    /// action. </para>
     /// </summary>
     public partial class ListOrganizationAdminAccountsRequest : AmazonDetectiveRequest
     {

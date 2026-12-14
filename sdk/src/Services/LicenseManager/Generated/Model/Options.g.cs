@@ -32,7 +32,7 @@ namespace Amazon.LicenseManager.Model
     /// <summary>
     /// The options you can specify when you create a grant or a new version of a grant, such
     /// as activation override behavior. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-    /// licenses in License Manager</a> in the <i>License Manager User Guide</i>.
+    /// licenses in License Manager </a> in the <i> License Manager User Guide</i>.
     /// </summary>
     public partial class Options
     {
