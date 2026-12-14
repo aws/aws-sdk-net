@@ -62,6 +62,19 @@ namespace Amazon.Omics.Model
         internal bool IsSetCacheS3Uri() => this.CacheS3Uri != null;
 
         /// <summary>
+        /// Gets and sets the property Configuration. 
+        /// <para>
+        /// Configuration details for the task. Present only for tasks of runs that use VPC networking.
+        /// </para>
+        /// </summary>
+        public ConfigurationDetails Configuration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Configuration property is set.
+        /// </summary>
+        internal bool IsSetConfiguration() => this.Configuration != null;
+
+        /// <summary>
         /// Gets and sets the property Cpus. 
         /// <para>
         /// The task's CPU usage.
@@ -182,6 +195,19 @@ namespace Amazon.Omics.Model
         /// Checks to see if the Name property is set.
         /// </summary>
         internal bool IsSetName() => this.Name != null;
+
+        /// <summary>
+        /// Gets and sets the property NetworkingMode. 
+        /// <para>
+        /// Configuration for task networking behavior.
+        /// </para>
+        /// </summary>
+        public NetworkingMode NetworkingMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NetworkingMode property is set.
+        /// </summary>
+        internal bool IsSetNetworkingMode() => this.NetworkingMode != null;
 
         /// <summary>
         /// Gets and sets the property StartTime. 
