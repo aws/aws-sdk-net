@@ -32,7 +32,8 @@ namespace Amazon.DSQL.Model
     /// <summary>
     /// Contains a cluster's point-in-time recovery settings and recovery window. You can
     /// recover a cluster to any point from <c>earliestRecoverableTime</c> to the current
-    /// time. After you delete a cluster, you can recover it until <c>recoverableUntil</c>.
+    /// time. For a <c>DELETING</c> or <c>DELETED</c> cluster, that range ends at <c>deletionTime</c>.
+    /// After you delete a cluster, you can recover it until <c>recoverableUntil</c>.
     /// </summary>
     public partial class RecoveryDetails
     {
@@ -40,7 +41,7 @@ namespace Amazon.DSQL.Model
         /// Gets and sets the property EarliestRecoverableTime. 
         /// <para>
         /// The earliest point in time that you can recover the cluster to. Absent when <c>recoveryPeriodInDays</c>
-        /// is 0.
+        /// is 0, and absent until the cluster first becomes <c>ACTIVE</c>.
         /// </para>
         /// </summary>
         public DateTime? EarliestRecoverableTime { get; set; }
@@ -53,9 +54,10 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property RecoverableUntil. 
         /// <para>
-        /// The time when the recovery window of a deleted cluster closes: its deletion time plus
-        /// its recovery period. After this time, you can no longer recover the cluster. Present
-        /// only when the status is <c>DELETED</c>.
+        /// The time until which you can restore a deleted cluster: its deletion time plus its
+        /// recovery period. After this time, Aurora DSQL permanently deletes the cluster. Present
+        /// only when the status is <c>DELETING</c> or <c>DELETED</c> and the cluster can still
+        /// be recovered.
         /// </para>
         /// </summary>
         public DateTime? RecoverableUntil { get; set; }

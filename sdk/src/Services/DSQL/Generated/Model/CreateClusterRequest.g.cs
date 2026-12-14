@@ -48,19 +48,14 @@ namespace Amazon.DSQL.Model
     /// Local cluster: <c>arn:aws:dsql:region:account-id:cluster/*</c> </para> </li> <li>
     /// <para> Each peer cluster: exact ARN of each specified peer cluster </para> </li> </ul>
     /// </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <para> With this permission,
-    /// you can set the cluster's recovery period. You need this permission in the following
-    /// cases: </para> <ul> <li> <para> You create an empty cluster and specify <c>recoveryPeriodInDays</c>.
-    /// </para> </li> <li> <para> You create a cluster from a source and the new cluster's
-    /// recovery period isn't 0 (the default). The new cluster's recovery period is the value
-    /// that you specify. If you don't specify <c>recoveryPeriodInDays</c>, the new cluster
-    /// copies the source cluster's recovery period. </para> </li> </ul> <para> Resources:
-    /// <c>arn:aws:dsql:region:account-id:cluster/*</c> </para> </dd> <dt>dsql:CreateClusterFromSource</dt>
-    /// <dd> <para> With this permission, you can create a cluster from a source cluster's
-    /// data. You need this permission when you specify <c>source</c>. </para> <para> Resources:
-    /// exact ARN of the source cluster </para> </dd> <dt>dsql:PutWitnessRegion</dt> <dd>
-    /// <para> When specifying <c>multiRegionProperties.witnessRegion</c>, permission to set
-    /// a witness Region. This permission is checked both in the cluster Region and in the
-    /// witness Region. </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c>
+    /// you can set the cluster's recovery period. You need this permission when you specify
+    /// <c>recoveryPeriodInDays</c>. </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c>
+    /// </para> </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> <para> With this permission,
+    /// you can create a cluster from a source cluster's data. You need this permission when
+    /// you specify <c>source</c>. </para> <para> Resources: exact ARN of the source cluster
+    /// </para> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <para> When specifying <c>multiRegionProperties.witnessRegion</c>,
+    /// permission to set a witness Region. This permission is checked both in the cluster
+    /// Region and in the witness Region. </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c>
     /// </para> <para> Condition Keys: <c>dsql:WitnessRegion</c> (matching the specified witness
     /// region) </para> </dd> </dl> <important> <ul> <li> <para> The witness Region specified
     /// in <c>multiRegionProperties.witnessRegion</c> cannot be the same as the cluster's

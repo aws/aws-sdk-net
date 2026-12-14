@@ -94,7 +94,9 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property DeletionTime. 
         /// <para>
-        /// The time when you deleted the cluster. Present only when the status is <c>DELETED</c>.
+        /// The last point in time that Aurora DSQL keeps data for the cluster. It's close to
+        /// the time when you deleted the cluster. Present only when the status is <c>DELETING</c>
+        /// or <c>DELETED</c>.
         /// </para>
         /// </summary>
         public DateTime? DeletionTime { get; set; }

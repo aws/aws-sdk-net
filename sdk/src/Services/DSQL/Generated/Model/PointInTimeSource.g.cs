@@ -53,8 +53,8 @@ namespace Amazon.DSQL.Model
         ///  </li> </ul> 
         /// <para>
         /// The source cluster must be in the same partition, Amazon Web Services Region, and
-        /// account as the new cluster. You can specify a deleted cluster whose recovery window
-        /// hasn't closed.
+        /// account as the new cluster. You can specify a deleted cluster until its <c>recoverableUntil</c>
+        /// time.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]

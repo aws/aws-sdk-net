@@ -39,7 +39,8 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property Error. 
         /// <para>
-        /// The reason code.
+        /// The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting
+        /// point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
