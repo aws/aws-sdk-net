@@ -81,5 +81,21 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Checks to see if the PinBlock property is set.
         /// </summary>
         internal bool IsSetPinBlock() => this.PinBlock != null;
+
+        /// <summary>
+        /// Gets and sets the property RandomValue. 
+        /// <para>
+        /// This is the random value used to derive the outgoing PIN block session key. Amazon
+        /// Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA)
+        /// key.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 32, Max = 32)]
+        public string RandomValue { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RandomValue property is set.
+        /// </summary>
+        internal bool IsSetRandomValue() => this.RandomValue != null;
     }
 }

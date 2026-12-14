@@ -1122,4 +1122,76 @@ namespace Amazon.PaymentCryptographyData
             return FindValue(value);
         }
     }
+
+    /// <summary>
+    /// Constants used for properties of type ZkaEncryptionMode.
+    /// </summary>
+    public class ZkaEncryptionMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant CBC for ZkaEncryptionMode
+        /// </summary>
+        public static readonly ZkaEncryptionMode CBC = new ZkaEncryptionMode("CBC");
+
+        /// <summary>
+        /// Constructs a custom ZkaEncryptionMode for a value not among the defined constants.
+        /// </summary>
+        public ZkaEncryptionMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ZkaEncryptionMode FindValue(string value)
+        {
+            return FindValue<ZkaEncryptionMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ZkaEncryptionMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ZkaMacAlgorithm.
+    /// </summary>
+    public class ZkaMacAlgorithm : ConstantClass
+    {
+        /// <summary>
+        /// Constant ISO9797_ALGORITHM3 for ZkaMacAlgorithm
+        /// </summary>
+        public static readonly ZkaMacAlgorithm ISO9797_ALGORITHM3 = new ZkaMacAlgorithm("ISO9797_ALGORITHM3");
+
+        /// <summary>
+        /// Constructs a custom ZkaMacAlgorithm for a value not among the defined constants.
+        /// </summary>
+        public ZkaMacAlgorithm(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ZkaMacAlgorithm FindValue(string value)
+        {
+            return FindValue<ZkaMacAlgorithm>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ZkaMacAlgorithm(string value)
+        {
+            return FindValue(value);
+        }
+    }
 }

@@ -61,6 +61,12 @@
     <pattern>^[0-9a-fA-F]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.EncryptDataResponse.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.GenerateAs2805KekValidationRequest.KeyIdentifier</property>
     <min>7</min>
     <max>322</max>
@@ -189,6 +195,12 @@
     <min>4</min>
     <max>128</max>
     <pattern>^[0-9a-fA-F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.GenerateMacResponse.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.GenerateMacEmvPinChangeRequest.MessageData</property>
@@ -392,6 +404,12 @@
     <min>16</min>
     <max>32</max>
     <pattern>^[0-9a-fA-F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.TranslatePinDataResponse.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.VerifyAuthRequestCryptogramRequest.AuthRequestCryptogram</property>
@@ -974,6 +992,12 @@
     <pattern>^[0-9a-zA-Z]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.IncomingZkaPekDerivationAttributes.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.KekValidationResponse.RandomKeySend</property>
     <min>16</min>
     <max>48</max>
@@ -998,6 +1022,18 @@
     <pattern>^[0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.MacAlgorithmZkaGenerate.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.MacAlgorithmZkaVerify.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.MasterCardAttributes.ApplicationCryptogram</property>
     <min>16</min>
     <max>16</max>
@@ -1020,6 +1056,12 @@
     <min>7</min>
     <max>322</max>
     <pattern>^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.OutgoingZkaPekDerivationAttributes.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.PinData.PinOffset</property>
@@ -1256,5 +1298,29 @@
     <property>Amazon.PaymentCryptographyData.Model.WrappedWorkingKey.WrappedKeyMaterial</property>
     <min>32</min>
     <max>16384</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.ZkaDecryptAttributes.InitializationVector</property>
+    <min>16</min>
+    <max>32</max>
+    <pattern>^(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.ZkaDecryptAttributes.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.ZkaEncryptAttributes.InitializationVector</property>
+    <min>16</min>
+    <max>32</max>
+    <pattern>^(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.ZkaEncryptAttributes.RandomValue</property>
+    <min>32</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]{32}$</pattern>
   </property-value-rule>
 </property-value-rules>

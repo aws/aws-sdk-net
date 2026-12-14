@@ -34,12 +34,10 @@ namespace Amazon.PaymentCryptographyData.Model
     /// data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For
     /// more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
     /// PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. <para>
-    /// This operation verifies PIN data for user payment card. A card holder PIN data is
-    /// never transmitted in clear to or from Amazon Web Services Payment Cryptography. This
-    /// operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then
-    /// encrypts it using PIN Encryption Key (PEK) to create an <c>EncryptedPinBlock</c> for
-    /// transmission from Amazon Web Services Payment Cryptography. </para> <para> For information
-    /// about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
+    /// A card holder PIN data is never transmitted in clear to or from Amazon Web Services
+    /// Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or
+    /// PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming <c>EncryptedPinBlock</c>.
+    /// </para> <para> For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
     /// User Guide</i>. </para> <para> <b>Cross-account use</b>: This operation supports cross-account
@@ -131,8 +129,19 @@ namespace Amazon.PaymentCryptographyData.Model
         /// <summary>
         /// Gets and sets the property PinDataLength. 
         /// <para>
-        /// The length of PIN being verified.
+        /// The length of PIN being verified. This value can be from 4 to 12 digits. If you do
+        /// not specify this parameter, the entire PIN length that is protected by the offset
+        /// value is validated.
         /// </para>
+        ///  <important> 
+        /// <para>
+        /// If you want to validate only a part of the PIN, use the <c>PinDataLength</c> parameter.
+        /// For example, if <c>PinDataLength</c> is set to 4 but the actual PIN is 6 digits, only
+        /// the rightmost 4 digits are validated and 2 digits are not checked. You might do this
+        /// intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits,
+        /// such as when the incoming network or merchant only supports a 4-digit PIN.
+        /// </para>
+        ///  </important>
         /// </summary>
         [AWSProperty(Min = 4, Max = 12)]
         public int? PinDataLength { get; set; }

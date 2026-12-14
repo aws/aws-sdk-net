@@ -31,8 +31,8 @@ namespace Amazon.PaymentCryptographyData.Model
 {
     /// <summary>
     /// Container for the parameters to the DecryptData operation. Decrypts ciphertext data
-    /// to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or
-    /// EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html">Decrypt
+    /// to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV,
+    /// or DK (ZKA)) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html">Decrypt
     /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. <para>
     /// You can use an decryption key generated within Amazon Web Services Payment Cryptography,
     /// or you can import your own decryption key by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html">ImportKey</a>.
@@ -52,11 +52,14 @@ namespace Amazon.PaymentCryptographyData.Model
     /// </para> <para> For symmetric and DUKPT decryption, Amazon Web Services Payment Cryptography
     /// supports <c>TDES</c> and <c>AES</c> algorithms. For EMV decryption, Amazon Web Services
     /// Payment Cryptography supports <c>TDES</c> algorithms. For asymmetric decryption, Amazon
-    /// Web Services Payment Cryptography supports <c>RSA</c>. </para> <para> When you use
-    /// TDES or TDES DUKPT, the ciphertext data length must be a multiple of 8 bytes. For
-    /// AES or AES DUKPT, the ciphertext data length must be a multiple of 16 bytes. For RSA,
-    /// it sould be equal to the key size unless padding is enabled. </para> <para> For information
-    /// about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
+    /// Web Services Payment Cryptography supports <c>RSA</c>. </para> <para> To decrypt using
+    /// DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account
+    /// with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c> set
+    /// to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. </para> <para>
+    /// When you use TDES or TDES DUKPT, the ciphertext data length must be a multiple of
+    /// 8 bytes. For AES or AES DUKPT, the ciphertext data length must be a multiple of 16
+    /// bytes. For RSA, it sould be equal to the key size unless padding is enabled. </para>
+    /// <para> For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
     /// User Guide</i>. </para> <para> <b>Cross-account use</b>: This operation supports cross-account

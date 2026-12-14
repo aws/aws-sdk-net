@@ -41,8 +41,11 @@ namespace Amazon.PaymentCryptographyData.Model
     /// HMAC or EMV MAC by setting generation attributes and algorithm to the associated values.
     /// The MAC generation encryption key must have valid values for <c>KeyUsage</c> such
     /// as <c>TR31_M7_HMAC_KEY</c> for HMAC generation, and the key must have <c>KeyModesOfUse</c>
-    /// set to <c>Generate</c>. </para> <para> For information about valid keys for this operation,
-    /// see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
+    /// set to <c>Generate</c>. </para> <para> To generate a MAC using DK (ZKA) session key
+    /// derivation, you must already have a DK (ZKA) key in your account with <c>KeyUsage</c>
+    /// set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c> set to <c>TDES_2KEY</c>,
+    /// and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. </para> <para> For information about
+    /// valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
     /// User Guide</i>. </para> <para> <b>Cross-account use</b>: This operation supports cross-account
@@ -85,8 +88,49 @@ namespace Amazon.PaymentCryptographyData.Model
         /// <summary>
         /// Gets and sets the property MacLength. 
         /// <para>
-        /// The length of a MAC under generation.
+        /// The length of a MAC under generation. The unit and valid values depend on the MAC
+        /// algorithm:
         /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>ISO9797_ALGORITHM1</c>, <c>ISO9797_ALGORITHM3</c>, and <c>CMAC</c> with a TDES
+        /// key: 8 or 16 hexadecimal characters.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CMAC</c> with an AES key: 8, 16, or 32 hexadecimal characters.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AS2805_4_1</c>: 8 hexadecimal characters.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>DukptCmac</c>, <c>DukptIso9797Algorithm1</c>, and <c>DukptIso9797Algorithm3</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// TDES working key: 8 or 16 hexadecimal characters.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// AES working key: 8, 16, or 32 hexadecimal characters.
+        /// </para>
+        ///  </li> </ul> </li> <li> 
+        /// <para>
+        ///  <c>EmvMac</c>: 4 or 8 bytes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>ZkaGenerate</c>: 8 or 16 hexadecimal characters.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// HMAC: this value is currently ignored. The MAC is always the full output of the hash
+        /// algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384,
+        /// or SHA-512.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Min = 4, Max = 32)]
         public int? MacLength { get; set; }
