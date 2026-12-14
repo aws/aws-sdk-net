@@ -7681,6 +7681,52 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type DcgmMetricLevel.
+    /// </summary>
+    public class DcgmMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant ADVANCED for DcgmMetricLevel
+        /// </summary>
+        public static readonly DcgmMetricLevel ADVANCED = new DcgmMetricLevel("ADVANCED");
+
+        /// <summary>
+        /// Constant BASIC for DcgmMetricLevel
+        /// </summary>
+        public static readonly DcgmMetricLevel BASIC = new DcgmMetricLevel("BASIC");
+
+        /// <summary>
+        /// Constant DISABLED for DcgmMetricLevel
+        /// </summary>
+        public static readonly DcgmMetricLevel DISABLED = new DcgmMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constructs a custom DcgmMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public DcgmMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DcgmMetricLevel FindValue(string value)
+        {
+            return FindValue<DcgmMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DcgmMetricLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DeepHealthCheckType.
     /// </summary>
     public class DeepHealthCheckType : ConstantClass
@@ -9706,6 +9752,52 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HomeEfsFileSystemCreation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HostMetricLevel.
+    /// </summary>
+    public class HostMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant ADVANCED for HostMetricLevel
+        /// </summary>
+        public static readonly HostMetricLevel ADVANCED = new HostMetricLevel("ADVANCED");
+
+        /// <summary>
+        /// Constant BASIC for HostMetricLevel
+        /// </summary>
+        public static readonly HostMetricLevel BASIC = new HostMetricLevel("BASIC");
+
+        /// <summary>
+        /// Constant DISABLED for HostMetricLevel
+        /// </summary>
+        public static readonly HostMetricLevel DISABLED = new HostMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constructs a custom HostMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public HostMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HostMetricLevel FindValue(string value)
+        {
+            return FindValue<HostMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HostMetricLevel(string value)
         {
             return FindValue(value);
         }
@@ -16023,6 +16115,88 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator MoveClusterNodesErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type NcclMetricLevel.
+    /// </summary>
+    public class NcclMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for NcclMetricLevel
+        /// </summary>
+        public static readonly NcclMetricLevel DISABLED = new NcclMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for NcclMetricLevel
+        /// </summary>
+        public static readonly NcclMetricLevel ENABLED = new NcclMetricLevel("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom NcclMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public NcclMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NcclMetricLevel FindValue(string value)
+        {
+            return FindValue<NcclMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NcclMetricLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type NetworkMetricLevel.
+    /// </summary>
+    public class NetworkMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for NetworkMetricLevel
+        /// </summary>
+        public static readonly NetworkMetricLevel DISABLED = new NetworkMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for NetworkMetricLevel
+        /// </summary>
+        public static readonly NetworkMetricLevel ENABLED = new NetworkMetricLevel("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom NetworkMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public NetworkMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NetworkMetricLevel FindValue(string value)
+        {
+            return FindValue<NetworkMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NetworkMetricLevel(string value)
         {
             return FindValue(value);
         }

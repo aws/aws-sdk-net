@@ -85,8 +85,11 @@ namespace Amazon.SageMaker.Model
     public partial class LeaderboardCustomerModelConfig
     {
         /// <summary>
-        /// Gets and sets the property DatasetArn. The dataset the candidate was evaluated on:
-        /// the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.
+        /// Gets and sets the property DatasetArn. 
+        /// <para>
+        /// The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker
+        /// hub content <c>DataSet</c>, or the Amazon S3 URI of the dataset.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 8, Max = 2048)]
         public string DatasetArn { get; set; }
@@ -97,11 +100,13 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetDatasetArn() => this.DatasetArn != null;
 
         /// <summary>
-        /// Gets and sets the property Dimensions. Additional key-value pairs that define the
-        /// candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt
-        /// template, and RAG number of results. Dimensions are part of the candidate's identity:
-        /// two candidates that differ only in their dimensions are distinct candidates. Each
-        /// key can appear at most once.
+        /// Gets and sets the property Dimensions. 
+        /// <para>
+        /// Additional key-value pairs that define the candidate, such as the retrieval-augmented
+        /// generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions
+        /// are part of the candidate's identity: two candidates that differ only in their dimensions
+        /// are distinct candidates. Each key can appear at most once.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

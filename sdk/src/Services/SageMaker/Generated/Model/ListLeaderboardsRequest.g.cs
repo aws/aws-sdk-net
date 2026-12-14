@@ -31,7 +31,7 @@ namespace Amazon.SageMaker.Model
 {
     /// <summary>
     /// Container for the parameters to the ListLeaderboards operation. Lists the leaderboards
-    /// in the caller's account and Region.
+    /// in your account in the current Region.
     /// </summary>
     public partial class ListLeaderboardsRequest : AmazonSageMakerRequest
     {

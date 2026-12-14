@@ -76,8 +76,11 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetRepositoryUrl() => this.RepositoryUrl != null;
 
         /// <summary>
-        /// Gets and sets the property StatusMessage. Why creating the project failed. Set only
-        /// when creation fails.
+        /// Gets and sets the property StatusMessage. 
+        /// <para>
+        /// The reason that the project failed to be created. SageMaker returns this only when
+        /// project creation fails.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 1024)]
         public string StatusMessage { get; set; }

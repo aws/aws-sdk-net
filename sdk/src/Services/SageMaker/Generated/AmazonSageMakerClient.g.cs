@@ -20430,7 +20430,7 @@ namespace Amazon.SageMaker
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists the leaderboards in the caller's account and Region.
+        /// Lists the leaderboards in your account in the current Region.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListLeaderboards service method.</param>
         /// <returns>The response from the ListLeaderboards service method, as returned by SageMaker.</returns>
@@ -20455,7 +20455,7 @@ namespace Amazon.SageMaker
 #endif
 
         /// <summary>
-        /// Lists the leaderboards in the caller's account and Region.
+        /// Lists the leaderboards in your account in the current Region.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListLeaderboards service method.</param>
         /// <param name="cancellationToken">
