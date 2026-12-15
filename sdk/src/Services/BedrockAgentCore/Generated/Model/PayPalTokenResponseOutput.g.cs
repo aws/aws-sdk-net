@@ -30,15 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// PayPal token response carrying the short-lived OAuth2 bearer and the environment it
-    /// is valid in.
+    /// PayPal token response, containing a short-lived OAuth 2.0 access token and the PayPal
+    /// environment that the token is valid in.
     /// </summary>
     public partial class PayPalTokenResponseOutput
     {
         /// <summary>
-        /// Gets and sets the property BearerToken. Bearer credential for the Authorization header.
-        /// A short-lived OAuth2 access token minted from the merchant's clientId/clientSecret.
-        /// The caller applies it as `Authorization: Bearer &lt;bearerToken&gt;`.
+        /// Gets and sets the property BearerToken. 
+        /// <para>
+        /// A short-lived PayPal OAuth 2.0 access token, created from the client ID and client
+        /// secret that the payment credential provider stores. Send it in the <c>Authorization</c>
+        /// header of PayPal API requests as a bearer token.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 8192)]
         public string BearerToken { get; set; }
@@ -49,9 +52,20 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetBearerToken() => this.BearerToken != null;
 
         /// <summary>
-        /// Gets and sets the property Environment. The provider's PayPal environment. The bearer
-        /// is valid only against this environment's API: https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com
-        /// for SANDBOX.
+        /// Gets and sets the property Environment. 
+        /// <para>
+        /// The PayPal environment that the access token is valid in. Use the token only with
+        /// that environment's API. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>LIVE</c> - The PayPal live environment (<c>https://api-m.paypal.com</c>).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SANDBOX</c> - The PayPal sandbox environment (<c>https://api-m.sandbox.paypal.com</c>).
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public PayPalEnvironmentType Environment { get; set; }
 
@@ -61,8 +75,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetEnvironment() => this.Environment != null;
 
         /// <summary>
-        /// Gets and sets the property Scope. Space-delimited OAuth2 scopes granted to the token,
-        /// when PayPal returns them.
+        /// Gets and sets the property Scope. 
+        /// <para>
+        /// The OAuth 2.0 scopes granted to the access token, separated by spaces. Returned when
+        /// PayPal provides them.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 2048)]
         public string Scope { get; set; }
@@ -73,8 +90,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetScope() => this.Scope != null;
 
         /// <summary>
-        /// Gets and sets the property TokenExpiry. Unix timestamp (seconds) when the bearer token
-        /// expires.
+        /// Gets and sets the property TokenExpiry. 
+        /// <para>
+        /// The time when the access token expires, as a Unix timestamp in seconds.
+        /// </para>
         /// </summary>
         public long? TokenExpiry { get; set; }
 

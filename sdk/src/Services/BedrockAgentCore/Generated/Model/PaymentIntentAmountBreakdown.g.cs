@@ -30,14 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// The non-item parts of a payment intent's total. Each amount is optional, must be zero
-    /// or more, and must be in the same currency as `totalAmount`.
+    /// The parts of a payment intent's total that aren't line items. Each amount is optional,
+    /// must be zero or more, and must be in the same currency as <c>totalAmount</c>.
     /// </summary>
     public partial class PaymentIntentAmountBreakdown
     {
         /// <summary>
-        /// Gets and sets the property Discount. The discount applied to the order, as a positive
-        /// amount that is subtracted from the total.
+        /// Gets and sets the property Discount. 
+        /// <para>
+        /// The discount applied to the order, as a positive amount that is subtracted from the
+        /// total.
+        /// </para>
         /// </summary>
         public PaymentIntentAmount Discount { get; set; }
 
@@ -47,7 +50,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetDiscount() => this.Discount != null;
 
         /// <summary>
-        /// Gets and sets the property Shipping. The shipping charge for the order.
+        /// Gets and sets the property Shipping. 
+        /// <para>
+        /// The shipping charge for the order.
+        /// </para>
         /// </summary>
         public PaymentIntentAmount Shipping { get; set; }
 
@@ -57,7 +63,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetShipping() => this.Shipping != null;
 
         /// <summary>
-        /// Gets and sets the property Tax. The tax charged on the order.
+        /// Gets and sets the property Tax. 
+        /// <para>
+        /// The tax charged on the order.
+        /// </para>
         /// </summary>
         public PaymentIntentAmount Tax { get; set; }
 

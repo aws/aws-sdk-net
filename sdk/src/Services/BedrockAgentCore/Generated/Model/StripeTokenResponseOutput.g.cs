@@ -30,18 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Stripe token response carrying the bearer credential for the Authorization header.
-    /// One member, because that is all a bearer partner needs. A MANUAL restricted key does
-    /// not expire and only the merchant can revoke it, so there is no expiry to report. Task
-    /// 06's QUICK_CREATE tokens do expire; adding an optional expiry member then is additive
-    /// and breaks no client.
+    /// Stripe token response, containing the restricted key and, when the payment credential
+    /// provider stores one, the publishable key.
     /// </summary>
     public partial class StripeTokenResponseOutput
     {
         /// <summary>
-        /// Gets and sets the property BearerToken. Bearer credential for the Authorization header.
-        /// A merchant-created restricted key (rk_live_* or rk_test_*) for a MANUAL connector.
-        /// The caller applies it as `Authorization: Bearer &lt;bearerToken&gt;`.
+        /// Gets and sets the property BearerToken. 
+        /// <para>
+        /// The Stripe restricted key that the payment credential provider stores, with the <c>rk_live_</c>
+        /// or <c>rk_test_</c> prefix. Send it in the <c>Authorization</c> header of Stripe API
+        /// requests as a bearer token.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 8192)]
         public string BearerToken { get; set; }
@@ -52,9 +52,12 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetBearerToken() => this.BearerToken != null;
 
         /// <summary>
-        /// Gets and sets the property PublishableKey. Stripe publishable key (pk_live_* or pk_test_*).
-        /// Present only when one is stored on the provider. Public by design, so the caller returns
-        /// it to the browser for the Payment Element.
+        /// Gets and sets the property PublishableKey. 
+        /// <para>
+        /// The Stripe publishable key, with the <c>pk_live_</c> or <c>pk_test_</c> prefix. Returned
+        /// only when the payment credential provider stores one. A publishable key is meant for
+        /// browser code, such as the Stripe Payment Element.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string PublishableKey { get; set; }

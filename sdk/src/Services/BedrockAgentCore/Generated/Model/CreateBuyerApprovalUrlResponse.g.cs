@@ -35,8 +35,10 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class CreateBuyerApprovalUrlResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property BuyerApprovalUrl. The URL that opens buyer approval for
-        /// the payment intent.
+        /// Gets and sets the property BuyerApprovalUrl. 
+        /// <para>
+        /// The URL that opens buyer approval for the payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 4096)]
         public string BuyerApprovalUrl { get; set; }
@@ -47,7 +49,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetBuyerApprovalUrl() => this.BuyerApprovalUrl != null;
 
         /// <summary>
-        /// Gets and sets the property ExpiresAt. Deadline for the first redemption of this URL.
+        /// Gets and sets the property ExpiresAt. 
+        /// <para>
+        /// The time by which the URL must first be opened.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? ExpiresAt { get; set; }
@@ -58,8 +63,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetExpiresAt() => this.ExpiresAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The ID of the payment intent the buyer
-        /// approval URL is for.
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent that the buyer approval URL is for.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -70,8 +77,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentVersion. The version of the payment intent
-        /// that the buyer approves through this URL.
+        /// Gets and sets the property PaymentIntentVersion. 
+        /// <para>
+        /// The version of the payment intent that the buyer approves through this URL.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1)]
         public int? PaymentIntentVersion { get; set; }

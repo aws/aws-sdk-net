@@ -69,6 +69,20 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetDefaultReturnUrl() => this.DefaultReturnUrl != null;
 
         /// <summary>
+        /// Gets and sets the property EnableScopeDiscovery. 
+        /// <para>
+        /// Scope discovery is not supported for outbound authentication from a harness to an
+        /// AgentCore Gateway.
+        /// </para>
+        /// </summary>
+        public bool? EnableScopeDiscovery { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EnableScopeDiscovery property is set.
+        /// </summary>
+        internal bool IsSetEnableScopeDiscovery() => this.EnableScopeDiscovery.HasValue;
+
+        /// <summary>
         /// Gets and sets the property GrantType. 
         /// <para>
         /// The OAuth 2.0 grant type to use for authentication.

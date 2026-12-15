@@ -30,13 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Represents a payment intent
+    /// A payment intent, which represents a buyer's intention to pay a merchant.
     /// </summary>
     public partial class PaymentIntent
     {
         /// <summary>
-        /// Gets and sets the property AuthorizedAmount. The amount held at Authorize (for FUTURE);
-        /// normally equal to checkoutDetails.totalAmount.
+        /// Gets and sets the property AuthorizedAmount. 
+        /// <para>
+        /// The amount held at authorization, for the <c>FUTURE</c> capture strategy. It is normally
+        /// equal to <c>checkoutDetails.totalAmount</c>.
+        /// </para>
         /// </summary>
         public PaymentIntentAmount AuthorizedAmount { get; set; }
 
@@ -46,8 +49,35 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAuthorizedAmount() => this.AuthorizedAmount != null;
 
         /// <summary>
-        /// Gets and sets the property BuyerApprovalStatus. Buyer Approval state for the current
-        /// PaymentIntent version.
+        /// Gets and sets the property BuyerApprovalStatus. 
+        /// <para>
+        /// The buyer approval status of the current version of the payment intent. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>BUYER_APPROVAL_REQUIRED</c> - The buyer hasn't started approving the current version
+        /// of the payment intent.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUYER_APPROVAL_IN_PROGRESS</c> - The buyer opened the buyer approval URL and hasn't
+        /// decided yet.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUYER_APPROVAL_CONFIRMED</c> - The buyer approved the current version of the payment
+        /// intent.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUYER_APPROVAL_REJECTED</c> - The buyer declined the current version of the payment
+        /// intent.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUYER_APPROVAL_EXPIRED</c> - The buyer approval expired before the buyer decided.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public BuyerApprovalStatus BuyerApprovalStatus { get; set; }
@@ -58,8 +88,29 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetBuyerApprovalStatus() => this.BuyerApprovalStatus != null;
 
         /// <summary>
-        /// Gets and sets the property CaptureStrategy. The capture timing strategy for this intent
-        /// (INSTANT | FUTURE). Set at CreatePaymentIntent.
+        /// Gets and sets the property CaptureStrategy. 
+        /// <para>
+        /// When the funds are captured. You set it when you create the payment intent. Valid
+        /// values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>INSTANT</c> - Captures the funds when the payment intent is authorized.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>FUTURE</c> - Holds the funds when the payment intent is authorized, so that you
+        /// can capture them later with <c>CapturePaymentIntent</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SETUP</c> - Saves a payment method without charging it. The service starts a Stripe-hosted
+        /// Checkout Session in setup mode. Later <c>CapturePaymentIntent</c> calls charge the
+        /// saved payment method off-session, one or more times, until the charges reach the total
+        /// amount. Use it with the <c>UPTO</c> amount mode. Supported for Stripe payment connectors
+        /// only.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public CaptureStrategy CaptureStrategy { get; set; }
 
@@ -69,8 +120,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCaptureStrategy() => this.CaptureStrategy != null;
 
         /// <summary>
-        /// Gets and sets the property CapturedAmount. The cumulative amount captured across all
-        /// captures (aggregate roll-up).
+        /// Gets and sets the property CapturedAmount. 
+        /// <para>
+        /// The total amount captured across all captures.
+        /// </para>
         /// </summary>
         public PaymentIntentAmount CapturedAmount { get; set; }
 
@@ -80,8 +133,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCapturedAmount() => this.CapturedAmount != null;
 
         /// <summary>
-        /// Gets and sets the property Captures. The captures created against this intent (populated
-        /// on Get). Empty until first capture.
+        /// Gets and sets the property Captures. 
+        /// <para>
+        /// The captures of this payment intent, returned by <c>GetPaymentIntent</c>. The list
+        /// is empty until the first capture.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -98,8 +154,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCaptures() => this.Captures != null && (this.Captures.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property CheckoutDetails. The checkout details for this payment
-        /// intent.
+        /// Gets and sets the property CheckoutDetails. 
+        /// <para>
+        /// The checkout details for this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntentCheckoutDetails CheckoutDetails { get; set; }
@@ -110,7 +168,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCheckoutDetails() => this.CheckoutDetails != null;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when this payment intent was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The time when the payment intent was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -121,9 +182,12 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property PartnerAuthorizationReference. The provider authorization
-        /// reference produced at Authorize (Stripe pi_, PayPal authorization_id, Amazon Pay chargeId).
-        /// Consumed by CapturePaymentIntent and CancelPaymentIntent.
+        /// Gets and sets the property PartnerAuthorizationReference. 
+        /// <para>
+        /// The payment provider's authorization reference, such as the Stripe PaymentIntent ID,
+        /// the PayPal authorization ID, or the Amazon Pay charge ID. It is used to capture or
+        /// cancel the payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string PartnerAuthorizationReference { get; set; }
@@ -134,8 +198,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPartnerAuthorizationReference() => this.PartnerAuthorizationReference != null;
 
         /// <summary>
-        /// Gets and sets the property PartnerIntentReference. The PSP session reference created
-        /// by InitiatePaymentIntent.
+        /// Gets and sets the property PartnerIntentReference. 
+        /// <para>
+        /// The payment provider's reference for the payment session that <c>InitiatePaymentIntent</c>
+        /// created.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string PartnerIntentReference { get; set; }
@@ -146,8 +213,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPartnerIntentReference() => this.PartnerIntentReference != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentConnectorId. The single connector selected when
-        /// this payment intent was created.
+        /// Gets and sets the property PaymentConnectorId. 
+        /// <para>
+        /// The ID of the payment connector that you specified when you created the payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 211)]
         public string PaymentConnectorId { get; set; }
@@ -158,8 +227,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentConnectorId() => this.PaymentConnectorId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The unique identifier for this payment
-        /// intent.
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -170,8 +241,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager that
-        /// owns this payment intent.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager that owns this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }
@@ -182,7 +255,72 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentManagerArn() => this.PaymentManagerArn != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The current status of this payment intent.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The status of the payment intent. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>CREATED</c> - The payment intent was created.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>INITIATED</c> - The payment intent was initiated with the payment provider.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AUTHORIZED</c> - The funds are authorized (held) but not yet captured. Applies
+        /// to the <c>FUTURE</c> capture strategy.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>PARTIALLY_CAPTURED</c> - Part of the authorized funds was captured, and more captures
+        /// can follow. For the <c>SETUP</c> capture strategy, part of the total amount was charged
+        /// off-session, and more charges can follow until the total amount is reached.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CAPTURED</c> - The funds were captured.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>FAILED</c> - The payment failed, for example because it was declined, the authorization
+        /// expired, or a terminal error occurred.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CANCELLED</c> - The payment intent was cancelled before authorization, or its
+        /// authorization was voided.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SAVE_PENDING</c> - For the <c>SETUP</c> capture strategy, the Stripe-hosted setup
+        /// Checkout Session was created and is waiting for the buyer to save a payment method.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SAVED</c> - For the <c>SETUP</c> capture strategy, a payment method was saved
+        /// and can be charged off-session.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SAVE_FAILED</c> - For the <c>SETUP</c> capture strategy, the buyer abandoned or
+        /// failed to save a payment method. This status is terminal.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>REAUTH_REQUIRED</c> - For the <c>SETUP</c> capture strategy, the first off-session
+        /// charge requires the buyer to authenticate again. This status is terminal. A later
+        /// charge that requires authentication fails without changing a <c>PARTIALLY_CAPTURED</c>
+        /// payment intent.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>PAYMENT_DECLINED</c> - For the <c>SETUP</c> capture strategy, the first off-session
+        /// charge against the saved payment method was declined. This status is terminal. A later
+        /// declined charge fails without changing a <c>PARTIALLY_CAPTURED</c> payment intent.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntentStatus Status { get; set; }
@@ -193,8 +331,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. The timestamp when this payment intent was last
-        /// updated.
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The time when the payment intent was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }
@@ -205,7 +345,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetUpdatedAt() => this.UpdatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Version. The immutable version represented by this response.
+        /// Gets and sets the property Version. 
+        /// <para>
+        /// The version of the payment intent that this response represents. Buyer approval applies
+        /// to a specific version.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1)]
         public int? Version { get; set; }

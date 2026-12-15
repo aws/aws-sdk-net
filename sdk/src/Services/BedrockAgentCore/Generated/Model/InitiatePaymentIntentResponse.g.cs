@@ -35,11 +35,16 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class InitiatePaymentIntentResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property PartnerIntentData. Partner intent data needed for frontend
-        /// rendering (stringified JSON or encrypted string). For the SETUP capture strategy (save-and-reuse),
-        /// this carries the Stripe-hosted Checkout Session URL the buyer opens to save a payment
-        /// method with no charge — the setup Checkout Session is created here, during InitiatePaymentIntent,
-        /// not at CreatePaymentIntent.
+        /// Gets and sets the property PartnerIntentData. 
+        /// <para>
+        /// The data that your checkout page needs to show the payment provider's payment experience.
+        /// </para>
+        ///  
+        /// <para>
+        /// For the <c>SETUP</c> capture strategy, this contains the URL of the Stripe-hosted
+        /// Checkout Session where the buyer saves a payment method without being charged. <c>InitiatePaymentIntent</c>
+        /// creates this Checkout Session; <c>CreatePaymentIntent</c> doesn't.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true)]
         public Amazon.Runtime.Documents.Document PartnerIntentData { get; set; }
@@ -50,8 +55,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPartnerIntentData() => !this.PartnerIntentData.IsNull();
 
         /// <summary>
-        /// Gets and sets the property PartnerIntentReference. The partner reference identifier
-        /// needed for frontend rendering.
+        /// Gets and sets the property PartnerIntentReference. 
+        /// <para>
+        /// The payment provider's reference for the payment session, which your checkout page
+        /// uses to show the provider's payment experience.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 512)]
         public string PartnerIntentReference { get; set; }
@@ -62,8 +70,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPartnerIntentReference() => this.PartnerIntentReference != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentConnectorId. The ID of the payment connector that
-        /// was initiated.
+        /// Gets and sets the property PaymentConnectorId. 
+        /// <para>
+        /// The ID of the payment connector that the payment intent was initiated with.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 211)]
         public string PaymentConnectorId { get; set; }
@@ -74,8 +84,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentConnectorId() => this.PaymentConnectorId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The ID of the payment intent that was
-        /// initiated.
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent that was initiated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -86,7 +98,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }

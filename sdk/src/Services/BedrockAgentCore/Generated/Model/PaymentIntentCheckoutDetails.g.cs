@@ -30,13 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Checkout details for a payment intent
+    /// The checkout details for a payment intent.
     /// </summary>
     public partial class PaymentIntentCheckoutDetails
     {
         /// <summary>
-        /// Gets and sets the property AmountBreakdown. The shipping, tax and discount that make
-        /// up `totalAmount` alongside the line items. Optional; absent means none of them apply.
+        /// Gets and sets the property AmountBreakdown. 
+        /// <para>
+        /// The shipping, tax, and discount that make up <c>totalAmount</c> together with the
+        /// line items. If you omit it, none of them apply.
+        /// </para>
         /// </summary>
         public PaymentIntentAmountBreakdown AmountBreakdown { get; set; }
 
@@ -46,11 +49,23 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAmountBreakdown() => this.AmountBreakdown != null;
 
         /// <summary>
-        /// Gets and sets the property AmountMode. How to interpret totalAmount. EXACT (default)
-        /// charges totalAmount exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
-        /// flow: off-session charges accumulate up to it, and the service rejects any charge
-        /// that would take the total above it. Optional; absent means EXACT, so existing callers
-        /// are unaffected.
+        /// Gets and sets the property AmountMode. 
+        /// <para>
+        /// How the service interprets <c>totalAmount</c>. If you omit it, the default is <c>EXACT</c>.
+        /// Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>EXACT</c> - Charges exactly the total amount. This is the default, for a purchase
+        /// that the buyer completes now.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>UPTO</c> - Treats the total amount as a maximum. Off-session charges can add up
+        /// to this amount, and the service rejects any charge that would take the total above
+        /// it. Use it with the <c>SETUP</c> capture strategy.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public AmountMode AmountMode { get; set; }
 
@@ -60,11 +75,14 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAmountMode() => this.AmountMode != null;
 
         /// <summary>
-        /// Gets and sets the property LineItems. The line items included in this payment intent.
-        /// When present, the service requires the sum of `amount` × `quantity` across them, plus
-        /// `amountBreakdown.shipping` and `amountBreakdown.tax`, minus `amountBreakdown.discount`,
-        /// to equal `totalAmount`, or, for a SETUP intent whose `totalAmount` is an UPTO ceiling,
-        /// not to exceed it.
+        /// Gets and sets the property LineItems. 
+        /// <para>
+        /// The line items in this payment intent. When you provide line items, the sum of <c>amount</c>
+        /// × <c>quantity</c> across them, plus <c>amountBreakdown.shipping</c> and <c>amountBreakdown.tax</c>,
+        /// minus <c>amountBreakdown.discount</c>, must equal <c>totalAmount</c>. For a payment
+        /// intent that uses the <c>UPTO</c> amount mode, where <c>totalAmount</c> is a maximum,
+        /// the sum must not exceed it.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -81,9 +99,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetLineItems() => this.LineItems != null && (this.LineItems.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Merchant. The merchant (payee) that receives this payment.
-        /// The service copies it into the Payment Mandate `payee` when the buyer confirms, so
-        /// the payee is trusted server state — the agent does not supply it at authorization.
+        /// Gets and sets the property Merchant. 
+        /// <para>
+        /// The merchant (payee) that receives this payment. The service records the merchant
+        /// when the buyer approves the payment intent, so the agent doesn't provide it at authorization.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public Merchant Merchant { get; set; }
@@ -94,8 +114,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetMerchant() => this.Merchant != null;
 
         /// <summary>
-        /// Gets and sets the property ReferenceId. The merchant's reference identifier. The service
-        /// sends it to the payment provider. Optional.
+        /// Gets and sets the property ReferenceId. 
+        /// <para>
+        /// Your reference for this payment intent, such as an order number. The service sends
+        /// it to the payment provider.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 127)]
         public string ReferenceId { get; set; }
@@ -106,7 +129,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetReferenceId() => this.ReferenceId != null;
 
         /// <summary>
-        /// Gets and sets the property ReturnUrl. The URL to redirect to after payment selection.
+        /// Gets and sets the property ReturnUrl. 
+        /// <para>
+        /// The URL to redirect the buyer to after they select a payment method.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string ReturnUrl { get; set; }
@@ -117,7 +143,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetReturnUrl() => this.ReturnUrl != null;
 
         /// <summary>
-        /// Gets and sets the property TotalAmount. The total amount for this payment intent.
+        /// Gets and sets the property TotalAmount. 
+        /// <para>
+        /// The total amount of this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntentAmount TotalAmount { get; set; }
