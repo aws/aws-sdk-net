@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.DataZone.Endpoints;
 
 namespace Amazon.DataZone.Internal
@@ -31,10 +33,24 @@ namespace Amazon.DataZone.Internal
     /// Resolves endpoint for given set of <see cref="DataZoneEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonDataZoneEndpointProvider : IEndpointProvider
+    public class AmazonDataZoneEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonDataZoneEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public DataZoneEndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(DataZoneEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAAAkAAAADAAAAAQAAAAQF9eEIAAAAAgAAAAUF9eEIAAAAAwAAAAcAAAAGAAAABQX14QUF9eEHAAAABAAAAAgF9eEEAAAABQX14QMF9eEGAAAAAwX14QEF9eEC");
+        private const int Root = 2;
+
         /// <summary>
-        /// Resolve endpoint for DataZoneEndpointParameters
+        /// Resolves the endpoint for DataZoneEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,53 +58,59 @@ namespace Amazon.DataZone.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseFIPS"] == null)
+            var typed = (DataZoneEndpointParameters)parameters;
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["Region"] = parameters["Region"],
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 2:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 3:
+                    return new Endpoint($"https://datazone-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 4:
+                    throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
+                case 5:
+                    return new Endpoint($"https://datazone.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 6:
+                    return new Endpoint($"https://datazone-fips.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 7:
+                    return new Endpoint($"https://datazone.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 8:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                    {
-                        if (Equals(refs["UseFIPS"], true))
-                        {
-                            if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                            {
-                                return new Endpoint(Interpolate(@"https://datazone-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                        }
-                        return new Endpoint(Interpolate(@"https://datazone.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(refs["UseFIPS"], true))
-                    {
-                        if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                        {
-                            return new Endpoint(Interpolate(@"https://datazone-fips.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                    }
-                    return new Endpoint(Interpolate(@"https://datazone.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                case 4:
+                    return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
+                case 5:
+                    return BooleanEquals(context.PartitionResult?.supportsDualStack, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

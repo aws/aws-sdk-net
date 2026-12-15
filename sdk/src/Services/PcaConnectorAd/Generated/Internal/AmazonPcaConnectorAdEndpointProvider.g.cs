@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.PcaConnectorAd.Endpoints;
 
 namespace Amazon.PcaConnectorAd.Internal
@@ -31,10 +33,24 @@ namespace Amazon.PcaConnectorAd.Internal
     /// Resolves endpoint for given set of <see cref="PcaConnectorAdEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonPcaConnectorAdEndpointProvider : IEndpointProvider
+    public class AmazonPcaConnectorAdEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonPcaConnectorAdEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public PcaConnectorAdEndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(PcaConnectorAdEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAAA4AAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEEAAAABwX14QUF9eEKAAAABAAAAAsAAAAJAAAABQX14QQAAAAKAAAABgX14QgF9eEJAAAABQX14QUAAAAMAAAABgAAAA0F9eEHAAAABwX14QYF9eEHAAAAAwX14QEAAAAPAAAABAX14QIF9eED");
+        private const int Root = 2;
+
         /// <summary>
-        /// Resolve endpoint for PcaConnectorAdEndpointParameters
+        /// Resolves the endpoint for PcaConnectorAdEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,74 +58,73 @@ namespace Amazon.PcaConnectorAd.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseDualStack"] == null)
+            var typed = (PcaConnectorAdEndpointParameters)parameters;
+            if (typed.UseDualStack == null)
             {
                 throw new AmazonClientException("UseDualStack parameter must be set for endpoint resolution");
             }
-            if (parameters["UseFIPS"] == null)
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["UseDualStack"] = parameters["UseDualStack"],
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-                ["Region"] = parameters["Region"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                if (Equals(refs["UseDualStack"], true))
-                {
+                case 2:
                     throw new AmazonClientException("Invalid Configuration: Dualstack and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 3:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 4:
+                    return new Endpoint($"https://pca-connector-ad.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 5:
+                    return new Endpoint($"https://pca-connector-ad.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 6:
+                    return new Endpoint($"https://pca-connector-ad-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 7:
+                    throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
+                case 8:
+                    return new Endpoint($"https://pca-connector-ad-fips.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 9:
+                    throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
+                case 10:
+                    throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
+                case 11:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint(Interpolate(@"https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint(Interpolate(@"https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsFIPS")) && Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            return new Endpoint(Interpolate(@"https://pca-connector-ad-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
-                    }
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                        {
-                            return new Endpoint(Interpolate(@"https://pca-connector-ad-fips.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                    }
-                    if (Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            return new Endpoint(Interpolate(@"https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
-                    }
-                    return new Endpoint(Interpolate(@"https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                case 4:
+                    return BooleanEquals(context.Parameters.UseDualStack, true);
+                case 5:
+                    return StringEquals(context.PartitionResult?.name, "aws-us-gov");
+                case 6:
+                    return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
+                case 7:
+                    return BooleanEquals(context.PartitionResult?.supportsDualStack, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

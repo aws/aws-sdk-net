@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.FreeTier.Endpoints;
 
 namespace Amazon.FreeTier.Internal
@@ -31,10 +33,26 @@ namespace Amazon.FreeTier.Internal
     /// Resolves endpoint for given set of <see cref="FreeTierEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonFreeTierEndpointProvider : IEndpointProvider
+    public class AmazonFreeTierEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonFreeTierEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public FreeTierEndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(FreeTierEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAAAwAAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAkAAAAGAAAABQX14QUAAAAHAAAABgX14QcAAAAIAAAABwX14QgF9eEKAAAABAAAAAoF9eEEAAAABQX14QMAAAALAAAABwX14QYF9eEJAAAAAwX14QEF9eEC");
+        private const int Root = 2;
+        private static readonly EndpointAuthScheme[] AuthSchemes1 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", "freetier", "us-east-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes2 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", "freetier", "cn-northwest-1", null, null) };
+
         /// <summary>
-        /// Resolve endpoint for FreeTierEndpointParameters
+        /// Resolves the endpoint for FreeTierEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,97 +60,75 @@ namespace Amazon.FreeTier.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseFIPS"] == null)
+            var typed = (FreeTierEndpointParameters)parameters;
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["Region"] = parameters["Region"],
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 2:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 3:
+                    return new Endpoint($"https://freetier-fips.{context.Parameters.Region}.api.aws");
+                case 4:
+                    throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
+                case 5:
+                    return new Endpoint("https://freetier.us-east-1.api.aws")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 6:
+                    return new Endpoint($"https://freetier-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 7:
+                    return new Endpoint("https://freetier.cn-northwest-1.api.amazonwebservices.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes2,
+                    };
+                case 8:
+                    return new Endpoint($"https://freetier.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 9:
+                    return new Endpoint($"https://freetier-fips.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 10:
+                    return new Endpoint($"https://freetier.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 11:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws"))
-                    {
-                        if (Equals(refs["UseFIPS"], true))
-                        {
-                            if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                            {
-                                return new Endpoint(Interpolate(@"https://freetier-fips.{Region}.api.aws", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                        }
-                        return new Endpoint("https://freetier.us-east-1.api.aws", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingName"": ""freetier"",
-                                                                    ""signingRegion"": ""us-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                    {
-                        if (Equals(refs["UseFIPS"], true))
-                        {
-                            if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                            {
-                                return new Endpoint(Interpolate(@"https://freetier-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                        }
-                        if (Equals(refs["Region"], "aws-cn-global"))
-                        {
-                            return new Endpoint("https://freetier.cn-northwest-1.api.amazonwebservices.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingName"": ""freetier"",
-                                                                    ""signingRegion"": ""cn-northwest-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        return new Endpoint(Interpolate(@"https://freetier.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(refs["UseFIPS"], true))
-                    {
-                        if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                        {
-                            return new Endpoint(Interpolate(@"https://freetier-fips.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                    }
-                    if (Equals(refs["Region"], "aws-cn-global"))
-                    {
-                        return new Endpoint("https://freetier.cn-northwest-1.api.amazonwebservices.com.cn", InterpolateJson(@"{
-                                                    ""authSchemes"": [
-                                                        {
-                                                            ""name"": ""sigv4"",
-                                                            ""signingName"": ""freetier"",
-                                                            ""signingRegion"": ""cn-northwest-1""
-                                                        }
-                                                    ]
-                                                }", refs), InterpolateJson(@"", refs));
-                    }
-                    return new Endpoint(Interpolate(@"https://freetier.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                case 4:
+                    return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
+                case 5:
+                    return StringEquals(context.PartitionResult?.name, "aws");
+                case 6:
+                    return StringEquals(context.Parameters.Region, "aws-cn-global");
+                case 7:
+                    return BooleanEquals(context.PartitionResult?.supportsDualStack, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }
