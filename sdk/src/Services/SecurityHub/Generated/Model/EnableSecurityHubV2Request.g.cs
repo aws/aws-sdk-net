@@ -37,6 +37,41 @@ namespace Amazon.SecurityHub.Model
     public partial class EnableSecurityHubV2Request : AmazonSecurityHubRequest
     {
         /// <summary>
+        /// Gets and sets the property SecurityHubPlan. 
+        /// <para>
+        /// The Security Hub plan to enable for the account in the current Amazon Web Services
+        /// Region. Valid values are the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>SECURITYHUB</c> - The standard Security Hub plan.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SECURITYHUB_ESSENTIALS</c> - The Security Hub Essentials plan, which includes
+        /// opt-in capabilities you can use, such as network scanning (<c>NETWORK_SCANNING</c>),
+        /// that aren't available with the <c>SECURITYHUB</c> plan.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If you omit this parameter, the default is <c>SECURITYHUB_ESSENTIALS</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If Security Hub is already enabled with a different plan, the request fails with a
+        /// <c>ConflictException</c>. To change the plan of an enabled account, use <c>UpdateSecurityHubV2</c>.
+        /// If an organization policy sets a plan for the account in the current Amazon Web Services
+        /// Region, the plan that you specify must match it.
+        /// </para>
+        /// </summary>
+        public SecurityHubPlan SecurityHubPlan { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SecurityHubPlan property is set.
+        /// </summary>
+        internal bool IsSetSecurityHubPlan() => this.SecurityHubPlan != null;
+
+        /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
         /// The tags to add to the hub V2 resource when you enable Security Hub.

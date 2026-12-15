@@ -39,7 +39,9 @@ namespace Amazon.SecurityHub.Model
     /// If you set <c>GroupByField</c> to <c>ResourceSubCategory</c>, <c>ResourceInfo.AIDetails.HostResourceType</c>,
     /// or <c>ResourceInfo.AIDetails.CanonicalId</c>, you must include a <c>ResourceCategory</c>
     /// string filter with comparison set to <c>EQUALS</c> and value <c>AI/ML</c> in the corresponding
-    /// <c>ResourceGroupByRule</c>. </para>
+    /// <c>ResourceGroupByRule</c>. </para> <para> If the Security Hub Essentials plan isn't
+    /// enabled for your account, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     public partial class GetResourcesStatisticsV2Request : AmazonSecurityHubRequest
     {

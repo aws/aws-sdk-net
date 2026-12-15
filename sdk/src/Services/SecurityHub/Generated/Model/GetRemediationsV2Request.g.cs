@@ -34,7 +34,11 @@ namespace Amazon.SecurityHub.Model
     /// targets for the account, or for all member accounts if the caller is the delegated
     /// administrator. Results are sorted by priority, highest first, and are paginated. Use
     /// <c>TargetUid</c> or <c>MetadataUid</c> to scope the request to a single target or
-    /// finding.
+    /// finding. <para> If the Security Hub Essentials plan isn't enabled for your account,
+    /// this operation returns an <c>AccessDeniedException</c>. It also returns an <c>AccessDeniedException</c>
+    /// if you specify a <c>TargetUid</c> that belongs to an account without the Essentials
+    /// plan. If you're the delegated administrator, the results don't include member accounts
+    /// that don't have the Essentials plan enabled. </para>
     /// </summary>
     public partial class GetRemediationsV2Request : AmazonSecurityHubRequest
     {

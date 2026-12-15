@@ -40,7 +40,9 @@ namespace Amazon.SecurityHub.Model
     /// use <c>Scopes</c>. </para> <para> You can use the <c>Filters</c> parameter to further
     /// refine results based on resource attributes, such as <c>ResourceType</c> or <c>Region</c>.
     /// </para> <para> This operation returns paginated results. To retrieve additional results,
-    /// use the <c>NextToken</c> value from the previous response. </para>
+    /// use the <c>NextToken</c> value from the previous response. </para> <para> If the Security
+    /// Hub Essentials plan isn't enabled for your account, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     public partial class GetSoftwareResourcesV2Request : AmazonSecurityHubRequest
     {

@@ -32,7 +32,9 @@ namespace Amazon.SecurityHub.Model
     /// <summary>
     /// Container for the parameters to the GenerateRecommendedPolicyV2 operation. Begins
     /// the recommended policy generation to remediate a Security Hub finding. <c>GenerateRecommendedPolicyV2</c>
-    /// only supports findings for unused permissions.
+    /// only supports findings for unused permissions. <para> If the Security Hub Essentials
+    /// plan isn't enabled for your account, or for the account that owns the finding, this
+    /// operation returns an <c>AccessDeniedException</c>. </para>
     /// </summary>
     public partial class GenerateRecommendedPolicyV2Request : AmazonSecurityHubRequest
     {

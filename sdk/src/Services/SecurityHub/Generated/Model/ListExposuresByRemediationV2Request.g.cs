@@ -32,7 +32,9 @@ namespace Amazon.SecurityHub.Model
     /// <summary>
     /// Container for the parameters to the ListExposuresByRemediationV2 operation. Retrieves
     /// the exposure findings tied to a specific remediation target. Results are sorted by
-    /// previous severity, highest first, and are paginated.
+    /// previous severity, highest first, and are paginated. <para> If the Security Hub Essentials
+    /// plan isn't enabled for your account, or for the account that owns the remediation
+    /// target, this operation returns an <c>AccessDeniedException</c>. </para>
     /// </summary>
     public partial class ListExposuresByRemediationV2Request : AmazonSecurityHubRequest
     {
