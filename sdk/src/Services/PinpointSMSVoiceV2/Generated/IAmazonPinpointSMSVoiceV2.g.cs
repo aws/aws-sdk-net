@@ -90,8 +90,9 @@ namespace Amazon.PinpointSMSVoiceV2
         /// 
         ///  
         /// <para>
-        /// If the origination identity is a phone number and is already associated with another
-        /// pool, an error is returned. A sender ID can be associated with multiple pools.
+        /// If the origination identity is a phone number or an Amazon Web Services RCS Agent
+        /// and is already associated with another pool, an error is returned. A sender ID can
+        /// be associated with multiple pools.
         /// </para>
         ///  
         /// <para>
@@ -136,8 +137,9 @@ namespace Amazon.PinpointSMSVoiceV2
         /// 
         ///  
         /// <para>
-        /// If the origination identity is a phone number and is already associated with another
-        /// pool, an error is returned. A sender ID can be associated with multiple pools.
+        /// If the origination identity is a phone number or an Amazon Web Services RCS Agent
+        /// and is already associated with another pool, an error is returned. A sender ID can
+        /// be associated with multiple pools.
         /// </para>
         ///  
         /// <para>
@@ -702,8 +704,9 @@ namespace Amazon.PinpointSMSVoiceV2
         /// </para>
         ///  
         /// <para>
-        /// If the origination identity is a phone number and is already associated with another
-        /// pool, an error is returned. A sender ID can be associated with multiple pools.
+        /// A phone number or an Amazon Web Services RCS Agent can belong to only one pool. If
+        /// the origination identity you specify already belongs to another pool, this operation
+        /// returns an error. A sender ID can belong to multiple pools.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreatePool service method.</param>
@@ -752,8 +755,9 @@ namespace Amazon.PinpointSMSVoiceV2
         /// </para>
         ///  
         /// <para>
-        /// If the origination identity is a phone number and is already associated with another
-        /// pool, an error is returned. A sender ID can be associated with multiple pools.
+        /// A phone number or an Amazon Web Services RCS Agent can belong to only one pool. If
+        /// the origination identity you specify already belongs to another pool, this operation
+        /// returns an error. A sender ID can belong to multiple pools.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreatePool service method.</param>
