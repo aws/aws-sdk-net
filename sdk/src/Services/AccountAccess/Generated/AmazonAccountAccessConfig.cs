@@ -32,7 +32,7 @@ namespace Amazon.AccountAccess
     public partial class AmazonAccountAccessConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("Account Access", "4.1.0.7");
+            InternalSDKUtils.BuildUserAgentString("Account Access", "4.1.100.0");
 
         private static readonly AmazonAccountAccessEndpointResolver EndpointResolver =
             new AmazonAccountAccessEndpointResolver();

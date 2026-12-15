@@ -32,7 +32,7 @@ namespace Amazon.IAMToolbox
     public partial class AmazonIAMToolboxConfig : ClientConfig
     {
         private static readonly string UserAgentString =
-            InternalSDKUtils.BuildUserAgentString("IAM Toolbox", "4.1.1.6");
+            InternalSDKUtils.BuildUserAgentString("IAM Toolbox", "4.1.100.0");
 
         private static readonly AmazonIAMToolboxEndpointResolver EndpointResolver =
             new AmazonIAMToolboxEndpointResolver();

@@ -1,3 +1,42 @@
+### 4.1.24.0 (2026-12-15 19:11 UTC)
+* AppStream (4.1.100.0)
+	* Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* BedrockAgentCore (4.1.100.0)
+	* Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway.
+* BedrockAgentCoreControl (4.1.100.0)
+	* Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.
+* CODA (4.1.100.0)
+	* Introducing AWS IAM CODA, a multi-account access service that lets service providers operate across customer accounts and AWS Organizations through customer-approved delegations.
+* CODAAccess (4.1.100.0)
+	* Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility.
+* Connect (4.1.100.0)
+	* This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+* DevOpsAgent (4.1.100.0)
+	* Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.
+* Glue (4.1.100.0)
+	* Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+* MarketplaceAgreement (4.1.100.0)
+	* Support for PrincipalPurchaseAgreement type and Commitment term
+* MarketplaceCatalog (4.1.100.0)
+	* This release enhances the ListEntities API to support  EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy  filters for the Principal Offer entity type.
+* MarketplaceDiscovery (4.1.100.0)
+	* Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.
+* ObservabilityAdmin (4.1.100.0)
+	* Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.
+* PinpointSMSVoiceV2 (4.1.100.0)
+	* Added the PartiallyApproved value to RegistrationVersionStatus, which indicates that some, but not all, carriers approved the registration. Added the Archived value to RegistrationStatus, which is used to mark a registration which has not had any activity for a long period of time.
+* RDS (4.1.100.0)
+	* Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.
+* SageMaker (4.1.100.0)
+	* Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+* SecurityHub (4.1.100.0)
+	* This release adds the UpdateSecurityHubV2 operation to change a  Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.
+* SsmSap (4.1.100.0)
+	* Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses.
+* Core 4.1.100.0
+	* Generate endpoint providers from the Smithy `endpointBdd` trait, which resolve endpoints faster and with fewer allocations.
+	* All service and extension packages updated to require new Core
+
 ### 4.1.23.0 (2026-12-14 19:16 UTC)
 * CognitoIdentity (4.1.1.0)
 	* CognitoAWSCredentials now uses the credential refresh lifecycle in AWSSDK.Core: it refreshes in the background before the credentials expire, and keeps using the cached credentials after a transient refresh failure, trying again after the refresh backoff. NotAuthorizedException, ResourceNotFoundException and InvalidIdentityPoolConfigurationException are non-recoverable and are thrown immediately. A class that overrides only RefreshIdentity, as developer authenticated identities do, now has that override used by the asynchronous methods and the background refresh as well.
