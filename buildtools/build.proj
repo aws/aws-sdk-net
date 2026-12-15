@@ -336,6 +336,10 @@
             <FileException Include="Deployment/assemblies/net8.0/AWSSDK.Core.xml" />
             <FileException Include="Deployment/assemblies/net8.0/AWSSDK.S3.xml" />
             <FileException Include="sdk/test/NetStandard/UnitTests/Core/EventStreamHeaderTests.cs"/>
+
+            <!-- BDD endpoint providers embed the model's base64 node array, which can contain 20-character runs that look like access key IDs. -->
+            <EndpointProviderFile Include="../sdk/src/Services/**/*EndpointProvider.g.cs" />
+            <FileException Include="@(EndpointProviderFile->'sdk/src/Services/%(RecursiveDir)%(Filename)%(Extension)')" />
         </ItemGroup>
 
         <ItemGroup>

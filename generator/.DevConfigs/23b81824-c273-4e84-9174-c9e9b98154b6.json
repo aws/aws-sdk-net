@@ -1,0 +1,10 @@
+{
+  "core": {
+    "updateMinimum": true,
+    "type": "minor",
+    "changeLogMessages": [
+      "Generate endpoint providers from the Smithy `endpointBdd` trait, which resolve endpoints faster and with fewer allocations."
+    ]
+  },
+  "overrideVersion": "4.1.100.0"
+}
