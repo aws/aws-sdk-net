@@ -95,6 +95,10 @@ namespace Amazon.AppStream.Model.Internal.MarshallTransformations
                     {
                         return IncompatibleImageExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidParameterCombinationException"))
+                    {
+                        return InvalidParameterCombinationExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidRoleException"))
                     {
                         return InvalidRoleExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);

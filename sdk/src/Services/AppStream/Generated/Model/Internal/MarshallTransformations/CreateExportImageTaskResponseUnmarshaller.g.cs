@@ -95,6 +95,10 @@ namespace Amazon.AppStream.Model.Internal.MarshallTransformations
                     {
                         return InvalidAccountStatusExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidParameterCombinationException"))
+                    {
+                        return InvalidParameterCombinationExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("InvalidRoleException"))
                     {
                         return InvalidRoleExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
@@ -106,6 +110,10 @@ namespace Amazon.AppStream.Model.Internal.MarshallTransformations
                     if (errorResponse.Code != null && errorResponse.Code.Equals("OperationNotPermittedException"))
                     {
                         return OperationNotPermittedExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("RequestLimitExceededException"))
+                    {
+                        return RequestLimitExceededExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse);
                     }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("ResourceNotAvailableException"))
                     {

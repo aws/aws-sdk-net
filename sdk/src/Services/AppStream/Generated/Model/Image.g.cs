@@ -320,6 +320,20 @@ namespace Amazon.AppStream.Model
         internal bool IsSetPublicBaseImageReleasedDate() => this.PublicBaseImageReleasedDate.HasValue;
 
         /// <summary>
+        /// Gets and sets the property RootVolumeConfig. 
+        /// <para>
+        /// The configuration of the root volume for the image, including the storage size in
+        /// GB.
+        /// </para>
+        /// </summary>
+        public VolumeConfig RootVolumeConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RootVolumeConfig property is set.
+        /// </summary>
+        internal bool IsSetRootVolumeConfig() => this.RootVolumeConfig != null;
+
+        /// <summary>
         /// Gets and sets the property State. 
         /// <para>
         /// The image starts in the <c>PENDING</c> state. If image creation succeeds, the state

@@ -35,7 +35,10 @@ namespace Amazon.AppStream.Model
     public partial class CreateApplicationResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Application.
+        /// Gets and sets the property Application. 
+        /// <para>
+        /// The application.
+        /// </para>
         /// </summary>
         public Application Application { get; set; }
 

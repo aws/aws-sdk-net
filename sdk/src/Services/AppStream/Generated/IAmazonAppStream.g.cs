@@ -411,8 +411,18 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.LimitExceededException">
         /// The requested limit exceeds the permitted limit for an account.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
+        /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -443,8 +453,18 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.LimitExceededException">
         /// The requested limit exceeds the permitted limit for an account.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
+        /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -555,8 +575,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -599,8 +619,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -736,6 +756,9 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.InvalidRoleException">
         /// The specified role is invalid.
         /// </exception>
@@ -768,6 +791,9 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.InvalidAccountStatusException">
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.InvalidRoleException">
         /// The specified role is invalid.
@@ -855,6 +881,9 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.InvalidRoleException">
         /// The specified role is invalid.
         /// </exception>
@@ -863,6 +892,10 @@ namespace Amazon.AppStream
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -891,6 +924,9 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.InvalidRoleException">
         /// The specified role is invalid.
         /// </exception>
@@ -899,6 +935,10 @@ namespace Amazon.AppStream
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -939,8 +979,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -987,8 +1027,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -1038,8 +1078,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -1092,8 +1132,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
@@ -1116,6 +1156,9 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
+        /// The specified resource exists and is not in use, but isn't available.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
         /// </exception>
@@ -1133,6 +1176,9 @@ namespace Amazon.AppStream
         /// <returns>The response from the CreateImageBuilderStreamingURL service method, as returned by AppStream.</returns>
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
+        /// The specified resource exists and is not in use, but isn't available.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
@@ -1172,8 +1218,15 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
+        /// The specified resource exists and is not in use, but isn't available.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
@@ -1216,8 +1269,15 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
+        /// The specified resource exists and is not in use, but isn't available.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
@@ -1433,14 +1493,24 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.LimitExceededException">
         /// The requested limit exceeds the permitted limit for an account.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
+        /// The specified resource exists and is not in use, but isn't available.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
@@ -1476,14 +1546,24 @@ namespace Amazon.AppStream
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.LimitExceededException">
         /// The requested limit exceeds the permitted limit for an account.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
         /// The attempted operation is not permitted.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceAlreadyExistsException">
         /// The specified resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
+        /// The specified resource exists and is not in use, but isn't available.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
@@ -3366,8 +3446,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -3411,8 +3491,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -3446,8 +3526,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -3484,8 +3564,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -3511,6 +3591,16 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.InvalidAccountStatusException">
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.LimitExceededException">
+        /// The requested limit exceeds the permitted limit for an account.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
+        /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -3539,6 +3629,16 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.InvalidAccountStatusException">
         /// The resource cannot be created because your AWS account is suspended. For assistance,
         /// contact AWS Support.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.LimitExceededException">
+        /// The requested limit exceeds the permitted limit for an account.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.OperationNotPermittedException">
+        /// The attempted operation is not permitted.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotAvailableException">
         /// The specified resource exists and is not in use, but isn't available.
@@ -3869,8 +3969,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceInUseException">
         /// The specified resource is in use.
@@ -3921,8 +4021,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceInUseException">
         /// The specified resource is in use.
@@ -3989,6 +4089,9 @@ namespace Amazon.AppStream
         /// <exception cref="Amazon.AppStream.Model.IncompatibleImageException">
         /// The image can't be updated because it's not compatible for updates.
         /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
+        /// </exception>
         /// <exception cref="Amazon.AppStream.Model.InvalidRoleException">
         /// The specified role is invalid.
         /// </exception>
@@ -4020,6 +4123,9 @@ namespace Amazon.AppStream
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.IncompatibleImageException">
         /// The image can't be updated because it's not compatible for updates.
+        /// </exception>
+        /// <exception cref="Amazon.AppStream.Model.InvalidParameterCombinationException">
+        /// Indicates an incorrect combination of parameters, or a missing parameter.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.InvalidRoleException">
         /// The specified role is invalid.
@@ -4102,7 +4208,8 @@ namespace Amazon.AppStream
         ///  
         /// <para>
         /// You can update the <c>DisplayName</c>, <c>ComputeCapacity</c>, <c>ImageARN</c>, <c>ImageName</c>,
-        /// <c>IdleDisconnectTimeoutInSeconds</c>, and <c>DisconnectTimeoutInSeconds</c> attributes.
+        /// <c>IdleDisconnectTimeoutInSeconds</c>, and <c>RootVolumeConfig</c>, and <c>DisconnectTimeoutInSeconds</c>
+        /// attributes.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -4144,8 +4251,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceInUseException">
         /// The specified resource is in use.
@@ -4180,7 +4287,8 @@ namespace Amazon.AppStream
         ///  
         /// <para>
         /// You can update the <c>DisplayName</c>, <c>ComputeCapacity</c>, <c>ImageARN</c>, <c>ImageName</c>,
-        /// <c>IdleDisconnectTimeoutInSeconds</c>, and <c>DisconnectTimeoutInSeconds</c> attributes.
+        /// <c>IdleDisconnectTimeoutInSeconds</c>, and <c>RootVolumeConfig</c>, and <c>DisconnectTimeoutInSeconds</c>
+        /// attributes.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -4225,8 +4333,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceInUseException">
         /// The specified resource is in use.
@@ -4264,8 +4372,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.
@@ -4300,8 +4408,8 @@ namespace Amazon.AppStream
         /// The attempted operation is not permitted.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.RequestLimitExceededException">
-        /// WorkSpaces Applications can’t process the request right now because the Describe calls
-        /// from your AWS account are being throttled by Amazon EC2. Try again later.
+        /// WorkSpaces Applications can't process the request right now because this operation
+        /// is being throttled. Try again later.
         /// </exception>
         /// <exception cref="Amazon.AppStream.Model.ResourceNotFoundException">
         /// The specified resource was not found.

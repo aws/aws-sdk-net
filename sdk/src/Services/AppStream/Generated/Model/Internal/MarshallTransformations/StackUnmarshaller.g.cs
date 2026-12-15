@@ -128,6 +128,12 @@ namespace Amazon.AppStream.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "NetworkOptimizerConfiguration":
+                        context.AddPathSegment("NetworkOptimizerConfiguration");
+                        unmarshalledObject.NetworkOptimizerConfiguration = NetworkOptimizerConfigurationUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "RedirectURL":
                         context.AddPathSegment("RedirectURL");
                         unmarshalledObject.RedirectURL = CborStringUnmarshaller.Instance.Unmarshall(context);

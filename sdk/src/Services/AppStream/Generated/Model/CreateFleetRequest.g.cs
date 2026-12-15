@@ -72,9 +72,11 @@ namespace Amazon.AppStream.Model
         /// </para>
         ///  <note> 
         /// <para>
-        /// Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the
-        /// agent version or managed image update released on or after January 16, 2024 to support
-        /// IMDSv2 enforcement.
+        /// Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not
+        /// explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible
+        /// image uses a base image or managed image update released on or after January 16, 2024.
+        /// Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly
+        /// set this parameter to false.
         /// </para>
         ///  </note>
         /// </summary>
@@ -95,7 +97,7 @@ namespace Amazon.AppStream.Model
         /// </para>
         ///  
         /// <para>
-        /// Specify a value between 60 and 36000.
+        /// Specify a value between 60 and 432000.
         /// </para>
         /// </summary>
         public int? DisconnectTimeoutInSeconds { get; set; }
