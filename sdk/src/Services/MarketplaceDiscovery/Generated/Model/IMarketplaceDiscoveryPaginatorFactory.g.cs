@@ -39,6 +39,12 @@ namespace Amazon.MarketplaceDiscovery.Model
         IGetOfferTermsPaginator GetOfferTerms(GetOfferTermsRequest request);
 
         /// <summary>
+        /// Paginator for GetPrincipalOfferTerms operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IGetPrincipalOfferTermsPaginator GetPrincipalOfferTerms(GetPrincipalOfferTermsRequest request);
+
+        /// <summary>
         /// Paginator for ListFulfillmentOptions operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

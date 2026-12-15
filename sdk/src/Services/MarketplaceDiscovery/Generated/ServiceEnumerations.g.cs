@@ -22,6 +22,349 @@ using Amazon.Runtime;
 namespace Amazon.MarketplaceDiscovery
 {
     /// <summary>
+    /// Constants used for properties of type ApiAuthorizationType.
+    /// </summary>
+    public class ApiAuthorizationType : ConstantClass
+    {
+        /// <summary>
+        /// Constant API_KEY for ApiAuthorizationType
+        /// </summary>
+        public static readonly ApiAuthorizationType API_KEY = new ApiAuthorizationType("API_KEY");
+
+        /// <summary>
+        /// Constant OAUTH2 for ApiAuthorizationType
+        /// </summary>
+        public static readonly ApiAuthorizationType OAUTH2 = new ApiAuthorizationType("OAUTH2");
+
+        /// <summary>
+        /// Constant PAYMENT_TOKEN for ApiAuthorizationType
+        /// </summary>
+        public static readonly ApiAuthorizationType PAYMENT_TOKEN = new ApiAuthorizationType("PAYMENT_TOKEN");
+
+        /// <summary>
+        /// Constructs a custom ApiAuthorizationType for a value not among the defined constants.
+        /// </summary>
+        public ApiAuthorizationType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiAuthorizationType FindValue(string value)
+        {
+            return FindValue<ApiAuthorizationType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiAuthorizationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ApiEndpointSchemaType.
+    /// </summary>
+    public class ApiEndpointSchemaType : ConstantClass
+    {
+        /// <summary>
+        /// Constant OPEN_API for ApiEndpointSchemaType
+        /// </summary>
+        public static readonly ApiEndpointSchemaType OPEN_API = new ApiEndpointSchemaType("OPEN_API");
+
+        /// <summary>
+        /// Constant SMITHY_AST for ApiEndpointSchemaType
+        /// </summary>
+        public static readonly ApiEndpointSchemaType SMITHY_AST = new ApiEndpointSchemaType("SMITHY_AST");
+
+        /// <summary>
+        /// Constructs a custom ApiEndpointSchemaType for a value not among the defined constants.
+        /// </summary>
+        public ApiEndpointSchemaType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiEndpointSchemaType FindValue(string value)
+        {
+            return FindValue<ApiEndpointSchemaType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiEndpointSchemaType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ApiEndpointType.
+    /// </summary>
+    public class ApiEndpointType : ConstantClass
+    {
+        /// <summary>
+        /// Constant DYNAMIC for ApiEndpointType
+        /// </summary>
+        public static readonly ApiEndpointType DYNAMIC = new ApiEndpointType("DYNAMIC");
+
+        /// <summary>
+        /// Constant STATIC for ApiEndpointType
+        /// </summary>
+        public static readonly ApiEndpointType STATIC = new ApiEndpointType("STATIC");
+
+        /// <summary>
+        /// Constructs a custom ApiEndpointType for a value not among the defined constants.
+        /// </summary>
+        public ApiEndpointType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiEndpointType FindValue(string value)
+        {
+            return FindValue<ApiEndpointType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiEndpointType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ApiIntegrationProtocolType.
+    /// </summary>
+    public class ApiIntegrationProtocolType : ConstantClass
+    {
+        /// <summary>
+        /// Constant A2A for ApiIntegrationProtocolType
+        /// </summary>
+        public static readonly ApiIntegrationProtocolType A2A = new ApiIntegrationProtocolType("A2A");
+
+        /// <summary>
+        /// Constant MCP for ApiIntegrationProtocolType
+        /// </summary>
+        public static readonly ApiIntegrationProtocolType MCP = new ApiIntegrationProtocolType("MCP");
+
+        /// <summary>
+        /// Constructs a custom ApiIntegrationProtocolType for a value not among the defined constants.
+        /// </summary>
+        public ApiIntegrationProtocolType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiIntegrationProtocolType FindValue(string value)
+        {
+            return FindValue<ApiIntegrationProtocolType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiIntegrationProtocolType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ApiPaymentProtocol.
+    /// </summary>
+    public class ApiPaymentProtocol : ConstantClass
+    {
+        /// <summary>
+        /// Constant X402 for ApiPaymentProtocol
+        /// </summary>
+        public static readonly ApiPaymentProtocol X402 = new ApiPaymentProtocol("X402");
+
+        /// <summary>
+        /// Constructs a custom ApiPaymentProtocol for a value not among the defined constants.
+        /// </summary>
+        public ApiPaymentProtocol(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiPaymentProtocol FindValue(string value)
+        {
+            return FindValue<ApiPaymentProtocol>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiPaymentProtocol(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ApiQuickLaunchStatus.
+    /// </summary>
+    public class ApiQuickLaunchStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for ApiQuickLaunchStatus
+        /// </summary>
+        public static readonly ApiQuickLaunchStatus DISABLED = new ApiQuickLaunchStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for ApiQuickLaunchStatus
+        /// </summary>
+        public static readonly ApiQuickLaunchStatus ENABLED = new ApiQuickLaunchStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom ApiQuickLaunchStatus for a value not among the defined constants.
+        /// </summary>
+        public ApiQuickLaunchStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiQuickLaunchStatus FindValue(string value)
+        {
+            return FindValue<ApiQuickLaunchStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiQuickLaunchStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ApiType.
+    /// </summary>
+    public class ApiType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AGENT for ApiType
+        /// </summary>
+        public static readonly ApiType AGENT = new ApiType("AGENT");
+
+        /// <summary>
+        /// Constant GUARDRAIL for ApiType
+        /// </summary>
+        public static readonly ApiType GUARDRAIL = new ApiType("GUARDRAIL");
+
+        /// <summary>
+        /// Constant KNOWLEDGE_BASE for ApiType
+        /// </summary>
+        public static readonly ApiType KNOWLEDGE_BASE = new ApiType("KNOWLEDGE_BASE");
+
+        /// <summary>
+        /// Constant MCP_SERVER for ApiType
+        /// </summary>
+        public static readonly ApiType MCP_SERVER = new ApiType("MCP_SERVER");
+
+        /// <summary>
+        /// Constant OTHER for ApiType
+        /// </summary>
+        public static readonly ApiType OTHER = new ApiType("OTHER");
+
+        /// <summary>
+        /// Constructs a custom ApiType for a value not among the defined constants.
+        /// </summary>
+        public ApiType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ApiType FindValue(string value)
+        {
+            return FindValue<ApiType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ApiType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BatchGetErrorCode.
+    /// </summary>
+    public class BatchGetErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant INTERNAL_SERVICE_ERROR for BatchGetErrorCode
+        /// </summary>
+        public static readonly BatchGetErrorCode INTERNAL_SERVICE_ERROR = new BatchGetErrorCode("INTERNAL_SERVICE_ERROR");
+
+        /// <summary>
+        /// Constant RESOURCE_NOT_FOUND for BatchGetErrorCode
+        /// </summary>
+        public static readonly BatchGetErrorCode RESOURCE_NOT_FOUND = new BatchGetErrorCode("RESOURCE_NOT_FOUND");
+
+        /// <summary>
+        /// Constructs a custom BatchGetErrorCode for a value not among the defined constants.
+        /// </summary>
+        public BatchGetErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BatchGetErrorCode FindValue(string value)
+        {
+            return FindValue<BatchGetErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BatchGetErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type BillingPeriodType.
     /// </summary>
     public class BillingPeriodType : ConstantClass
@@ -475,6 +818,83 @@ namespace Amazon.MarketplaceDiscovery
     }
 
     /// <summary>
+    /// Constants used for properties of type PaymentProtocolType.
+    /// </summary>
+    public class PaymentProtocolType : ConstantClass
+    {
+        /// <summary>
+        /// Constant X402 for PaymentProtocolType
+        /// </summary>
+        public static readonly PaymentProtocolType X402 = new PaymentProtocolType("X402");
+
+        /// <summary>
+        /// Constructs a custom PaymentProtocolType for a value not among the defined constants.
+        /// </summary>
+        public PaymentProtocolType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PaymentProtocolType FindValue(string value)
+        {
+            return FindValue<PaymentProtocolType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PaymentProtocolType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PriceProtection.
+    /// </summary>
+    public class PriceProtection : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for PriceProtection
+        /// </summary>
+        public static readonly PriceProtection Disabled = new PriceProtection("Disabled");
+
+        /// <summary>
+        /// Constant Enabled for PriceProtection
+        /// </summary>
+        public static readonly PriceProtection Enabled = new PriceProtection("Enabled");
+
+        /// <summary>
+        /// Constructs a custom PriceProtection for a value not among the defined constants.
+        /// </summary>
+        public PriceProtection(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PriceProtection FindValue(string value)
+        {
+            return FindValue<PriceProtection>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PriceProtection(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PricingModelType.
     /// </summary>
     public class PricingModelType : ConstantClass
@@ -760,6 +1180,11 @@ namespace Amazon.MarketplaceDiscovery
         public static readonly PurchaseOptionType OFFERSET = new PurchaseOptionType("OFFERSET");
 
         /// <summary>
+        /// Constant PRINCIPAL_OFFER for PurchaseOptionType
+        /// </summary>
+        public static readonly PurchaseOptionType PRINCIPAL_OFFER = new PurchaseOptionType("PRINCIPAL_OFFER");
+
+        /// <summary>
         /// Constructs a custom PurchaseOptionType for a value not among the defined constants.
         /// </summary>
         public PurchaseOptionType(string value) : base(value) { }
@@ -1041,6 +1466,11 @@ namespace Amazon.MarketplaceDiscovery
         public static readonly SearchFacetType NUMBER_OF_PRODUCTS = new SearchFacetType("NUMBER_OF_PRODUCTS");
 
         /// <summary>
+        /// Constant PAYMENT_PROTOCOL for SearchFacetType
+        /// </summary>
+        public static readonly SearchFacetType PAYMENT_PROTOCOL = new SearchFacetType("PAYMENT_PROTOCOL");
+
+        /// <summary>
         /// Constant PRICING_MODEL for SearchFacetType
         /// </summary>
         public static readonly SearchFacetType PRICING_MODEL = new SearchFacetType("PRICING_MODEL");
@@ -1140,6 +1570,11 @@ namespace Amazon.MarketplaceDiscovery
         /// Constant NUMBER_OF_PRODUCTS for SearchFilterType
         /// </summary>
         public static readonly SearchFilterType NUMBER_OF_PRODUCTS = new SearchFilterType("NUMBER_OF_PRODUCTS");
+
+        /// <summary>
+        /// Constant PAYMENT_PROTOCOL for SearchFilterType
+        /// </summary>
+        public static readonly SearchFilterType PAYMENT_PROTOCOL = new SearchFilterType("PAYMENT_PROTOCOL");
 
         /// <summary>
         /// Constant PRICING_MODEL for SearchFilterType
@@ -1520,9 +1955,19 @@ namespace Amazon.MarketplaceDiscovery
         public static readonly TermType ByolPricingTerm = new TermType("ByolPricingTerm");
 
         /// <summary>
+        /// Constant CommitmentTerm for TermType
+        /// </summary>
+        public static readonly TermType CommitmentTerm = new TermType("CommitmentTerm");
+
+        /// <summary>
         /// Constant ConfigurableUpfrontPricingTerm for TermType
         /// </summary>
         public static readonly TermType ConfigurableUpfrontPricingTerm = new TermType("ConfigurableUpfrontPricingTerm");
+
+        /// <summary>
+        /// Constant DiscountPricingTerm for TermType
+        /// </summary>
+        public static readonly TermType DiscountPricingTerm = new TermType("DiscountPricingTerm");
 
         /// <summary>
         /// Constant FixedUpfrontPricingTerm for TermType

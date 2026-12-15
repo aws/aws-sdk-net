@@ -45,6 +45,128 @@ namespace Amazon.MarketplaceDiscovery
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves multiple offers in one call. The operation returns partial results: the
+        /// offers that were found are in <c>offers</c>, and failures for individual offer IDs
+        /// are in <c>errors</c>. An empty <c>errors</c> list means that every requested offer
+        /// was returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetOffer service method.</param>
+        /// <returns>The response from the BatchGetOffer service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOffer">REST API Reference for BatchGetOffer Operation</seealso>
+        BatchGetOfferResponse BatchGetOffer(BatchGetOfferRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves multiple offers in one call. The operation returns partial results: the
+        /// offers that were found are in <c>offers</c>, and failures for individual offer IDs
+        /// are in <c>errors</c>. An empty <c>errors</c> list means that every requested offer
+        /// was returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetOffer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetOffer service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetOffer">REST API Reference for BatchGetOffer Operation</seealso>
+        Task<BatchGetOfferResponse> BatchGetOfferAsync(BatchGetOfferRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves multiple products in one call. The operation returns partial results: the
+        /// products that were found are in <c>products</c>, and failures for individual product
+        /// IDs are in <c>errors</c>. An empty <c>errors</c> list means that every requested product
+        /// was returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetProduct service method.</param>
+        /// <returns>The response from the BatchGetProduct service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProduct">REST API Reference for BatchGetProduct Operation</seealso>
+        BatchGetProductResponse BatchGetProduct(BatchGetProductRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves multiple products in one call. The operation returns partial results: the
+        /// products that were found are in <c>products</c>, and failures for individual product
+        /// IDs are in <c>errors</c>. An empty <c>errors</c> list means that every requested product
+        /// was returned.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetProduct service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetProduct service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/BatchGetProduct">REST API Reference for BatchGetProduct Operation</seealso>
+        Task<BatchGetProductResponse> BatchGetProductAsync(BatchGetProductRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Provides details about a listing, such as descriptions, badges, categories, pricing
         /// model summaries, reviews, and associated products and offers.
         /// </summary>
@@ -303,6 +425,134 @@ namespace Amazon.MarketplaceDiscovery
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Provides details about a principal offer, such as the seller of record, availability
+        /// dates, and badges.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPrincipalOffer service method.</param>
+        /// <returns>The response from the GetPrincipalOffer service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ResourceNotFoundException">
+        /// The specified resource doesn't exist. Verify that the identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOffer">REST API Reference for GetPrincipalOffer Operation</seealso>
+        GetPrincipalOfferResponse GetPrincipalOffer(GetPrincipalOfferRequest request);
+#endif
+
+        /// <summary>
+        /// Provides details about a principal offer, such as the seller of record, availability
+        /// dates, and badges.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPrincipalOffer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPrincipalOffer service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ResourceNotFoundException">
+        /// The specified resource doesn't exist. Verify that the identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOffer">REST API Reference for GetPrincipalOffer Operation</seealso>
+        Task<GetPrincipalOfferResponse> GetPrincipalOfferAsync(GetPrincipalOfferRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the terms attached to a principal offer, such as discount pricing terms,
+        /// validity terms, and legal terms. The operation returns results in pages. Use <c>nextToken</c>
+        /// to retrieve the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPrincipalOfferTerms service method.</param>
+        /// <returns>The response from the GetPrincipalOfferTerms service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ResourceNotFoundException">
+        /// The specified resource doesn't exist. Verify that the identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferTerms">REST API Reference for GetPrincipalOfferTerms Operation</seealso>
+        GetPrincipalOfferTermsResponse GetPrincipalOfferTerms(GetPrincipalOfferTermsRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the terms attached to a principal offer, such as discount pricing terms,
+        /// validity terms, and legal terms. The operation returns results in pages. Use <c>nextToken</c>
+        /// to retrieve the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPrincipalOfferTerms service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPrincipalOfferTerms service method, as returned by MarketplaceDiscovery.</returns>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this operation. For the permissions that
+        /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+        /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+        /// Guide</i>.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.InternalServerException">
+        /// Unexpected error during processing of the request.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ResourceNotFoundException">
+        /// The specified resource doesn't exist. Verify that the identifier is correct.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and retry.
+        /// </exception>
+        /// <exception cref="Amazon.MarketplaceDiscovery.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by the service. Check the <c>reason</c>
+        /// field for the constraint that failed.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetPrincipalOfferTerms">REST API Reference for GetPrincipalOfferTerms Operation</seealso>
+        Task<GetPrincipalOfferTermsResponse> GetPrincipalOfferTermsAsync(GetPrincipalOfferTermsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Provides details about a product, such as descriptions, highlights, categories, fulfillment
         /// option summaries, promotional media, and seller engagement options.
         /// </summary>
@@ -518,10 +768,10 @@ namespace Amazon.MarketplaceDiscovery
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Retrieves the purchase options (offers and offer sets) available to you. You can filter
-        /// results by product, seller, purchase option type, visibility scope, and availability
-        /// status. The operation returns results in pages. Use <c>nextToken</c> to retrieve the
-        /// next page.
+        /// Retrieves the purchase options (offers, offer sets, and principal offers) available
+        /// to you. You can filter results by product, seller, purchase option type, visibility
+        /// scope, and availability status. The operation returns results in pages. Use <c>nextToken</c>
+        /// to retrieve the next page.
         /// 
         ///  <note> 
         /// <para>
@@ -555,10 +805,10 @@ namespace Amazon.MarketplaceDiscovery
 #endif
 
         /// <summary>
-        /// Retrieves the purchase options (offers and offer sets) available to you. You can filter
-        /// results by product, seller, purchase option type, visibility scope, and availability
-        /// status. The operation returns results in pages. Use <c>nextToken</c> to retrieve the
-        /// next page.
+        /// Retrieves the purchase options (offers, offer sets, and principal offers) available
+        /// to you. You can filter results by product, seller, purchase option type, visibility
+        /// scope, and availability status. The operation returns results in pages. Use <c>nextToken</c>
+        /// to retrieve the next page.
         /// 
         ///  <note> 
         /// <para>

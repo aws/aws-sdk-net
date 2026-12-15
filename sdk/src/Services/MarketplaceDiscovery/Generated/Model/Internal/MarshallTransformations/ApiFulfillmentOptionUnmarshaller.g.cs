@@ -53,10 +53,38 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("accessModels", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<ApiAccessConfiguration, ApiAccessConfigurationUnmarshaller>(ApiAccessConfigurationUnmarshaller.Instance);
+                    unmarshalledObject.AccessModels = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("apiType", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.ApiType = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("availableFromTime", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableDateTimeUnmarshaller.Instance;
+                    unmarshalledObject.AvailableFromTime = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("awsSupportedServices", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<AwsSupportedService, AwsSupportedServiceUnmarshaller>(AwsSupportedServiceUnmarshaller.Instance);
                     unmarshalledObject.AwsSupportedServices = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("endpoints", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<ApiEndpoint, ApiEndpointUnmarshaller>(ApiEndpointUnmarshaller.Instance);
+                    unmarshalledObject.Endpoints = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
@@ -78,6 +106,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.FulfillmentOptionType = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("quickLaunch", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.QuickLaunch = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

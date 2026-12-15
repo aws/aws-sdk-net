@@ -41,6 +41,14 @@ namespace Amazon.MarketplaceDiscovery.Model
         }
 
         /// <summary>
+        /// Paginator for GetPrincipalOfferTerms operation
+        /// </summary>
+        public IGetPrincipalOfferTermsPaginator GetPrincipalOfferTerms(GetPrincipalOfferTermsRequest request)
+        {
+            return new GetPrincipalOfferTermsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListFulfillmentOptions operation
         /// </summary>
         public IListFulfillmentOptionsPaginator ListFulfillmentOptions(ListFulfillmentOptionsRequest request)

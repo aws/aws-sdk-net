@@ -46,6 +46,16 @@ namespace Amazon.MarketplaceDiscovery.Model
         internal bool IsSetByolPricingTerm() => this.ByolPricingTerm != null;
 
         /// <summary>
+        /// Gets and sets the property CommitmentTerm.
+        /// </summary>
+        public CommitmentTerm CommitmentTerm { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CommitmentTerm property is set.
+        /// </summary>
+        internal bool IsSetCommitmentTerm() => this.CommitmentTerm != null;
+
+        /// <summary>
         /// Gets and sets the property ConfigurableUpfrontPricingTerm.
         /// </summary>
         public ConfigurableUpfrontPricingTerm ConfigurableUpfrontPricingTerm { get; set; }

@@ -50,7 +50,7 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// </para>
         ///  </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> 
         /// <para>
-        /// Filters by offer or offer set.
+        /// Filters by offer, offer set, or principal offer.
         /// </para>
         ///  </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> 
         /// <para>
@@ -88,7 +88,8 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// </para>
         ///  </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> 
         /// <para>
-        /// One or more purchase option types to filter by: <c>OFFER</c> or <c>OFFERSET</c>.
+        /// One or more purchase option types to filter by: <c>OFFER</c>, <c>OFFERSET</c>, or
+        /// <c>PRINCIPAL_OFFER</c>.
         /// </para>
         ///  </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> 
         /// <para>

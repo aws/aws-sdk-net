@@ -70,6 +70,10 @@ namespace Amazon.MarketplaceDiscovery.Model
         ///  <c>SINGLE_PRODUCT</c> for single-product listings and <c>MULTI_PRODUCT</c> for multi-product
         /// solutions.
         /// </para>
+        ///  </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> 
+        /// <para>
+        ///  <c>PaymentProtocolType</c> values, such as <c>X402</c>.
+        /// </para>
         ///  </dd> <dt>PRICING_MODEL</dt> <dd> 
         /// <para>
         /// Pricing models, such as <c>BYOL</c> or <c>USAGE</c>.

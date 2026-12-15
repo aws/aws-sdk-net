@@ -92,6 +92,11 @@ namespace Amazon.MarketplaceDiscovery.Model
         ///  <c>SINGLE_PRODUCT</c> or <c>MULTI_PRODUCT</c>. Matches single-product listings or
         /// multi-product solutions.
         /// </para>
+        ///  </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> 
+        /// <para>
+        /// One or more <c>PaymentProtocolType</c> values, such as <c>X402</c>. Matches listings
+        /// that support those payment protocols.
+        /// </para>
         ///  </dd> <dt>PRICING_MODEL</dt> <dd> 
         /// <para>
         /// One or more of <c>BYOL</c>, <c>CONTRACT</c>, <c>FREE</c>, and <c>USAGE</c>. Matches
