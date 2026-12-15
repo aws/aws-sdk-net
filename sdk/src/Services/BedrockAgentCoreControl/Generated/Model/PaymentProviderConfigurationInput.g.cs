@@ -36,8 +36,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
     public partial class PaymentProviderConfigurationInput
     {
         /// <summary>
-        /// Gets and sets the property AmazonPayConfiguration. Configuration for an Amazon Pay
-        /// payment credential provider.
+        /// Gets and sets the property AmazonPayConfiguration. 
+        /// <para>
+        /// The Amazon Pay configuration.
+        /// </para>
         /// </summary>
         public AmazonPayConfigurationInput AmazonPayConfiguration { get; set; }
 
@@ -60,8 +62,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetCoinbaseCdpConfiguration() => this.CoinbaseCdpConfiguration != null;
 
         /// <summary>
-        /// Gets and sets the property PayPalConfiguration. Configuration for a PayPal payment
-        /// credential provider.
+        /// Gets and sets the property PayPalConfiguration. 
+        /// <para>
+        /// The PayPal configuration.
+        /// </para>
         /// </summary>
         public PayPalConfigurationInput PayPalConfiguration { get; set; }
 
@@ -71,8 +75,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetPayPalConfiguration() => this.PayPalConfiguration != null;
 
         /// <summary>
-        /// Gets and sets the property StripeConfiguration. Configuration for a Stripe payment
-        /// credential provider.
+        /// Gets and sets the property StripeConfiguration. 
+        /// <para>
+        /// The Stripe configuration.
+        /// </para>
         /// </summary>
         public StripeConfigurationInput StripeConfiguration { get; set; }
 

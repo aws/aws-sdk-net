@@ -30,20 +30,27 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant
-    /// grants SP access in Seller Central out of band, then shares merchantId, storeId, and
-    /// authorizationToken: either the MWSAuthToken (amzn.mws.) from the grant, or the delegated
-    /// token from the V2 authorization-token exchange. The vend exchanges an MWSAuthToken
-    /// with the AgentCore Payments live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2)
-    /// with the SP KMS key named on the vend request, and sends the delegated token in the
-    /// X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    /// Amazon Pay configuration. The merchant grants AgentCore access to its Amazon Pay account
+    /// in Seller Central, and then provides its merchant ID, store ID, and authorization
+    /// token.
     /// </summary>
     public partial class AmazonPayConfigurationInput
     {
         /// <summary>
-        /// Gets and sets the property AmazonPayRegion. The Amazon Pay region the merchant's authorization
-        /// token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and
-        /// the x-amz-pay-region value.
+        /// Gets and sets the property AmazonPayRegion. 
+        /// <para>
+        /// The Amazon Pay region that the merchant's authorization token belongs to. AgentCore
+        /// uses it to select the Amazon Pay API endpoint.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>NA</c> - North America.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EU</c> - Europe.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public AmazonPayRegionType AmazonPayRegion { get; set; }
@@ -54,9 +61,12 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetAmazonPayRegion() => this.AmazonPayRegion != null;
 
         /// <summary>
-        /// Gets and sets the property AuthorizationToken. Inline MWSAuthToken or delegated authorization
-        /// token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores
-        /// it as given and exchanges an MWSAuthToken at vend.
+        /// Gets and sets the property AuthorizationToken. 
+        /// <para>
+        /// The authorization token, provided inline: either the MWS authorization token from
+        /// the Seller Central grant or a delegated authorization token. AgentCore stores it for
+        /// you. Mutually exclusive with <c>authorizationTokenConfig</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Max = 8192)]
         public string AuthorizationToken { get; set; }
@@ -78,8 +88,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetAuthorizationTokenConfig() => this.AuthorizationTokenConfig != null;
 
         /// <summary>
-        /// Gets and sets the property AuthorizationTokenSource. Where the authorization token
-        /// is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+        /// Gets and sets the property AuthorizationTokenSource. 
+        /// <para>
+        /// Where the authorization token is stored. If you provide <c>authorizationToken</c>
+        /// and omit this field, <c>MANAGED</c> is used.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MANAGED</c> - AgentCore stores the authorization token that you provide in <c>authorizationToken</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EXTERNAL</c> - The authorization token is in your own Amazon Web Services Secrets
+        /// Manager secret, referenced by <c>authorizationTokenConfig</c>.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public SecretSourceType AuthorizationTokenSource { get; set; }
 
@@ -89,7 +112,19 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetAuthorizationTokenSource() => this.AuthorizationTokenSource != null;
 
         /// <summary>
-        /// Gets and sets the property Environment. Amazon Pay environment: LIVE or SANDBOX.
+        /// Gets and sets the property Environment. 
+        /// <para>
+        /// The Amazon Pay environment of the merchant account.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>LIVE</c> - The Amazon Pay production environment.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SANDBOX</c> - The Amazon Pay sandbox environment, for testing.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public AmazonPayEnvironmentType Environment { get; set; }
@@ -100,8 +135,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetEnvironment() => this.Environment != null;
 
         /// <summary>
-        /// Gets and sets the property MerchantId. Amazon Pay merchant ID (Seller ID) of the merchant
-        /// account.
+        /// Gets and sets the property MerchantId. 
+        /// <para>
+        /// The Amazon Pay merchant ID (Seller ID) of the merchant account.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string MerchantId { get; set; }
@@ -112,7 +149,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetMerchantId() => this.MerchantId != null;
 
         /// <summary>
-        /// Gets and sets the property StoreId. Amazon Pay client store ID of the merchant's store.
+        /// Gets and sets the property StoreId. 
+        /// <para>
+        /// The Amazon Pay client store ID of the merchant's store.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 128)]
         public string StoreId { get; set; }

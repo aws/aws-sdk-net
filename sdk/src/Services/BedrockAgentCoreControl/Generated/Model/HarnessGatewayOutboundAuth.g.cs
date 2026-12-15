@@ -70,6 +70,11 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// The <c>AUTHORIZATION_CODE</c> grant type is not supported for outbound authentication
         /// from a harness to an AgentCore Gateway, even when <c>defaultReturnUrl</c> is specified.
         /// </para>
+        ///  
+        /// <para>
+        /// Scope discovery (<c>enableScopeDiscovery</c>) is not supported for outbound authentication
+        /// from a harness to an AgentCore Gateway.
+        /// </para>
         /// </summary>
         public OAuthCredentialProvider Oauth { get; set; }
 

@@ -3475,6 +3475,47 @@ namespace Amazon.BedrockAgentCoreControl
     }
 
     /// <summary>
+    /// Constants used for properties of type ListingFailureMode.
+    /// </summary>
+    public class ListingFailureMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAIL_FAST for ListingFailureMode
+        /// </summary>
+        public static readonly ListingFailureMode FAIL_FAST = new ListingFailureMode("FAIL_FAST");
+
+        /// <summary>
+        /// Constant SKIP_FAILED for ListingFailureMode
+        /// </summary>
+        public static readonly ListingFailureMode SKIP_FAILED = new ListingFailureMode("SKIP_FAILED");
+
+        /// <summary>
+        /// Constructs a custom ListingFailureMode for a value not among the defined constants.
+        /// </summary>
+        public ListingFailureMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ListingFailureMode FindValue(string value)
+        {
+            return FindValue<ListingFailureMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ListingFailureMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ListingMode.
     /// </summary>
     public class ListingMode : ConstantClass
