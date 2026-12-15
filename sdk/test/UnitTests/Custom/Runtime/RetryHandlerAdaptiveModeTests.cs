@@ -461,10 +461,7 @@ namespace AWSSDK.UnitTests
         [TestCategory("Runtime")]
         public void TokenBucketTimesWithMonotonicClock()
         {
-            // The token bucket only subtracts one reading from another, so it must read a clock that a
-            // system clock change cannot move: setting the time of day back would otherwise look like
-            // negative elapsed time, put the bucket in debt and make the next request wait about as long
-            // as the clock moved.
+            // The token bucket must read Stopwatch, not the system clock.
             var tokenBucket = new TimestampTokenBucket();
             var before = Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
             var timestamp = tokenBucket.Timestamp;

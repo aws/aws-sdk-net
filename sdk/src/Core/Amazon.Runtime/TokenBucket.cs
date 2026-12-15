@@ -362,11 +362,7 @@ namespace Amazon.Runtime.Internal
             return GetTimeInSeconds();
         }
 
-        /// <summary>
-        /// Returns a monotonic time in seconds. The token bucket only uses differences between
-        /// readings, so it reads Stopwatch rather than the system clock: a system clock set back
-        /// would otherwise look like negative elapsed time and stall requests.
-        /// </summary>
+        /// <summary>Monotonic time in seconds, so setting the system clock back cannot stall requests.</summary>
         private static double GetTimeInSeconds()
         {
             return Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
