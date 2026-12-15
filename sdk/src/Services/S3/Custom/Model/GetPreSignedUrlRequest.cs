@@ -143,6 +143,21 @@ namespace Amazon.S3.Model
         /// <summary>
         /// The expiry date and time for the pre-signed url.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The expiry is converted to a whole number of seconds and must resolve to at least 1 second
+        /// in the future, otherwise <see cref="Amazon.S3.AmazonS3Client.GetPreSignedURL"/> and
+        /// <see cref="Amazon.S3.AmazonS3Client.GetPreSignedURLAsync"/> throw <see cref="System.ArgumentException"/>.
+        /// </para>
+        /// <para>
+        /// The check is made against the clock-skew-corrected current time for the endpoint, so a value that
+        /// is in the future on the caller's clock can still round to zero when a clock skew correction applies.
+        /// Leave a margin of more than one second.
+        /// </para>
+        /// <para>
+        /// AWS4 signing (SigV4/SigV4a) does not allow an expiry more than 7 days in the future.
+        /// </para>
+        /// </remarks>
         public DateTime? Expires
         {
             get { return this.expires; }
