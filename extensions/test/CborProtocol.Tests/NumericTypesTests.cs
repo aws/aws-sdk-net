@@ -71,6 +71,8 @@ public class NumericTypesTests
     [InlineData("1.50", "C482211896")]
     [InlineData("-0.5", "C4822024")]
     [InlineData("1E+3", "C4820301")]
+    // Scale int.MinValue: the exponent is +2147483648, which 32-bit negation would wrap to -2147483648.
+    [InlineData("1E+2147483648", "C4821A8000000001")]
     public void BigDecimal_IsWrittenAsDecimalFraction_AndReadBack(string text, string expectedHex)
     {
         var value = BigDecimal.Parse(text, CultureInfo.InvariantCulture);

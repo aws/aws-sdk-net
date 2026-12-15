@@ -22,6 +22,13 @@
       "changeLogMessages": [
         "Add MaxNumericConversionDigits to DefaultClientConfig to mirror ClientConfig in Core."
       ]
+    },
+    {
+      "extensionName": "Extensions.Numerics",
+      "type": "patch",
+      "changeLogMessages": [
+        "BigDecimal.Parse now accepts an exponent that gives a scale of int.MinValue, such as 1E+2147483648. The full signed 32-bit scale range was already supported, but the exponent itself was rejected above int.MaxValue."
+      ]
     }
   ]
 }
