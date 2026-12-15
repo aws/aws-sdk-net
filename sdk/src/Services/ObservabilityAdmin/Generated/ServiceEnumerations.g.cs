@@ -733,6 +733,11 @@ namespace Amazon.ObservabilityAdmin
         public static readonly LogType APPLICATION_LOGS = new LogType("APPLICATION_LOGS");
 
         /// <summary>
+        /// Constant AWS_CONFIG_CONFIGURATION_ITEM_LOGS for LogType
+        /// </summary>
+        public static readonly LogType AWS_CONFIG_CONFIGURATION_ITEM_LOGS = new LogType("AWS_CONFIG_CONFIGURATION_ITEM_LOGS");
+
+        /// <summary>
         /// Constant CONNECTION_LOGS for LogType
         /// </summary>
         public static readonly LogType CONNECTION_LOGS = new LogType("CONNECTION_LOGS");
@@ -985,6 +990,11 @@ namespace Amazon.ObservabilityAdmin
         /// Constant AWSCloudWatchOmni for ResourceType
         /// </summary>
         public static readonly ResourceType AWSCloudWatchOmni = new ResourceType("AWS::CloudWatchOmni");
+
+        /// <summary>
+        /// Constant AWSConfigConfigurationRecorder for ResourceType
+        /// </summary>
+        public static readonly ResourceType AWSConfigConfigurationRecorder = new ResourceType("AWS::Config::ConfigurationRecorder");
 
         /// <summary>
         /// Constant AWSEC2Instance for ResourceType
