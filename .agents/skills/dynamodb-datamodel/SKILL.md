@@ -1,3 +1,8 @@
+---
+name: dynamodb-datamodel
+description: Use before changing the DynamoDB DataModel (object persistence) code in sdk/src/Services/DynamoDBv2/Custom/DataModel or its tests.
+---
+
 # DynamoDB DataModel
 
 The DynamoDB DataModel (object persistence) API lives in
@@ -7,7 +12,7 @@ traps that have repeatedly produced bugs — it is not a full inventory of the A
 ## Files
 
 - `Context.cs` / `ContextInternal.cs` — `DynamoDBContext`: save, load, and the document/object conversion.
-  The synchronous and asynchronous entry points are split into `_bcl/`, `_async/` and `_netstandard/`.
+  The synchronous and asynchronous entry points are split into `*.Sync.cs` and `*.Async.cs`.
 - `InternalModel.cs` — the configuration model (`ItemStorageConfig`, `StorageConfig`, `PropertyStorage`)
   and `ItemStorageConfigCache`, which builds and caches it.
 - `Utils.cs` — reflection helpers: member discovery, instantiation, constructor selection.
