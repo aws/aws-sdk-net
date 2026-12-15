@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "patch",
+      "changeLogMessages": [
+        "Fixed a bug where GetPreSignedURL could generate a presigned URL with a zero or negative expiry when Expires is not at least one second in the future. An ArgumentException is now thrown instead."
+      ]
+    }
+  ]
+}

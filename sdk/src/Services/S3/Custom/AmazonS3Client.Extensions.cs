@@ -156,7 +156,8 @@ namespace Amazon.S3
         /// <param name="request">The GetPreSignedUrlRequest that defines the
         /// parameters of the operation.</param>
         /// <returns>A string that is the signed http request.</returns>
-        /// <exception cref="T:System.ArgumentException" />
+        /// <exception cref="T:System.ArgumentException">Thrown when <see cref="GetPreSignedUrlRequest.Expires"/> does not resolve
+        /// to at least 1 second in the future, or exceeds the maximum expiry for AWS4 signing (7 days).</exception>
         /// <exception cref="T:System.ArgumentNullException" />
         internal string GetPreSignedURLInternal(GetPreSignedUrlRequest request)
         {
@@ -223,7 +224,8 @@ namespace Amazon.S3
         /// <param name="request">The GetPreSignedUrlRequest that defines the
         /// parameters of the operation.</param>
         /// <returns>A string that is the signed http request.</returns>
-        /// <exception cref="T:System.ArgumentException" />
+        /// <exception cref="T:System.ArgumentException">Thrown when <see cref="GetPreSignedUrlRequest.Expires"/> does not resolve
+        /// to at least 1 second in the future, or exceeds the maximum expiry for AWS4 signing (7 days).</exception>
         /// <exception cref="T:System.ArgumentNullException" />
         [SuppressMessage("AWSSDKRules", "CR1004")]
         internal async Task<string> GetPreSignedURLInternalAsync(GetPreSignedUrlRequest request)
@@ -282,6 +284,8 @@ namespace Amazon.S3
         /// <param name="signatureVersion">Signature version to use.
         /// If AWS4 signing will be used and if the expiry period in the request exceeds the
         /// maximum allowed for AWS4 (one week), an ArgumentException is thrown.
+        /// An ArgumentException is also thrown if the expiry does not resolve to at least one
+        /// second in the future of the clock-skew-corrected time for the endpoint.
         /// </param>
         /// <returns>Internal request</returns>
         private static IRequest Marshall(IClientConfig config, 
@@ -319,6 +323,15 @@ namespace Amazon.S3
             }
 
             var expires = GetSecondsUntilExpiration(config, getPreSignedUrlRequest, signatureVersion);
+
+            // The expiry is emitted as a whole number of seconds, so anything that rounds to zero or
+            // less is a URL that is already expired. Reject it instead of signing it. This is checked
+            // on the clock-skew-corrected value: an Expires that is still in the future on the caller's
+            // clock can round to zero against the endpoint's corrected time.
+            if (expires <= 0)
+            {
+                throw new ArgumentException("The expiry time for a presigned url must be at least 1 second in the future. Check Expires against the current time, allowing for clock skew correction.");
+            }
 
             if ((signatureVersion == SignatureVersion.SigV4 || signatureVersion == SignatureVersion.SigV4a)
                     && expires > AWS4PreSignedUrlSigner.MaxAWS4PreSignedUrlExpiry)
@@ -621,7 +634,8 @@ namespace Amazon.S3
         /// <param name="request">The GetPreSignedUrlRequest that defines the
         /// parameters of the operation.</param>
         /// <returns>A string that is the signed http request.</returns>
-        /// <exception cref="T:System.ArgumentException" />
+        /// <exception cref="T:System.ArgumentException">Thrown when <see cref="GetPreSignedUrlRequest.Expires"/> does not resolve
+        /// to at least 1 second in the future, or exceeds the maximum expiry for AWS4 signing (7 days).</exception>
         /// <exception cref="T:System.ArgumentNullException" />
         public string GetPreSignedURL(GetPreSignedUrlRequest request)
         {
@@ -647,7 +661,8 @@ namespace Amazon.S3
         /// <param name="request">The GetPreSignedUrlRequest that defines the
         /// parameters of the operation.</param>
         /// <returns>A string that is the signed http request.</returns>
-        /// <exception cref="T:System.ArgumentException" />
+        /// <exception cref="T:System.ArgumentException">Thrown when <see cref="GetPreSignedUrlRequest.Expires"/> does not resolve
+        /// to at least 1 second in the future, or exceeds the maximum expiry for AWS4 signing (7 days).</exception>
         /// <exception cref="T:System.ArgumentNullException" />
         public async Task<string> GetPreSignedURLAsync(GetPreSignedUrlRequest request)
         {
