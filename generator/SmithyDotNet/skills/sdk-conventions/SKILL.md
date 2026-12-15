@@ -165,9 +165,8 @@ Differences from C2J:
 
 ## Core and Extension Files
 
-Each batch run writes Core's repo-level files before the services, byte-identical to what C2J produces (apart from the
-git-ignored nuspec, which C2J rewrites after this generator). C2J still writes them too, and the release runs C2J
-alone for its partitions and endpoints merges, so any change to them has to be made in both generators. From `sdk/src/Core/partitions.json` (`PartitionsManifest`):
+Each batch run writes Core's repo-level files before the services, byte-identical to what C2J produced. From
+`sdk/src/Core/partitions.json` (`PartitionsManifest`):
 
 - `RegionEndpoint/RegionEndpoint.generated.cs` (`RegionEndpointWriter`): a public `RegionEndpoint` constant per
   region, skipping each partition's `*-global` pseudo-region. Names upper-case the first dash-separated part and
@@ -181,19 +180,17 @@ alone for its partitions and endpoints merges, so any change to them has to be m
 
 From `_sdk-versions.json` (`CoreVersionWriter`): Core's `Properties/AssemblyInfo.cs`,
 `Amazon.Util/Internal/InternalSDKUtils.generated.cs` and the git-ignored `AWSSDK.Core.nuspec`. `AssemblyInfo.cs`
-shares the services' `FileHeader.WriteAssemblyInfoBody`, and C2J's `CoreAssemblyInfo.tt` matches it. From
+shares the services' `FileHeader.WriteAssemblyInfoBody`. From
 `sdk-default-configuration.json` (`DefaultConfigurationModeWriter`): `Amazon.Runtime/DefaultConfigurationMode.generated.cs`.
 
 Core's files are written unformatted and, as C2J trims them, without a final newline.
 
 Each extension under `extensions/src` with a nuspec gets its `ExtensionVersions` entry stamped into the nuspec and
-`Properties/AssemblyInfo.cs` (`ExtensionVersionUpdater`). Those files are hand-written, so they're edited in place;
-C2J's `GeneratorExtensionsDriver` still makes the same edits.
+`Properties/AssemblyInfo.cs` (`ExtensionVersionUpdater`). Those files are hand-written, so they're edited in place.
 
 ## SDK Solutions and Legacy Unit-Test Projects
 
-After the services, each batch run writes the files that span every project, matching C2J's apart from line endings.
-C2J still writes them too:
+After the services, each batch run writes the files that span every project, matching C2J's apart from line endings:
 
 - `sdk/test/UnitTests/AWSSDK.UnitTests.{NetFramework,NetStandard}.csproj` (`LegacyUnitTestProjectFileWriter`), from
   `_manifest.json`'s `unittestprojects` entry (`UnitTestProjectManifest`). The per-service test projects take only
@@ -201,13 +198,12 @@ C2J still writes them too:
   conditions avoid, or paths relative to `sdk/test/UnitTests`; the `obj` exclude is fixed. Written first, since the
   solutions list them.
 - `sdk/AWSSDK.{NetFramework,NetStandard}.sln` (`SdkSolutionFileWriter`). Project and folder GUIDs are read back from
-  the existing solution by name, so only a new project gets a new GUID, and C2J then reuses it. Folders and files sort
-  by the invariant culture (`AccessAnalyzer` before `ACMPCA`), which matches C2J's current-culture `OrderBy` under
-  en-US.
+  the existing solution by name, so only a new project gets a new GUID. Folders and files sort by the invariant
+  culture (`AccessAnalyzer` before `ACMPCA`), which matches C2J's current-culture `OrderBy` under en-US.
 - `sdk/AWSSDK.CodeAnalysis.sln` (`CodeAnalysisSolutionFileWriter`), taking each project's GUID from its
   `<ProjectGuid>`. C2J writes it untrimmed, so it keeps a leading and a final newline.
 
-Core's two csproj files are hand-maintained: their `_manifest.json` template, `VS2017ProjectFile`, makes C2J skip them.
+Core's two csproj files are hand-maintained.
 
 ## Event Streams
 
@@ -450,23 +446,23 @@ Hooks that remove or reshape what is emitted:
   each hook's per-level behavior lives on those records, its `Apply`/`Validate` step, and its lookup.
 - What each hook means (and every hook C2J has) is documented in `generator/customization-hooks.md`.
 
-## Reference: Existing Generator
+## Reference: C2J Generator
 
-When implementing transformation logic (HTML sanitization, naming rules, type mapping, etc.), consult the existing C2J generator at `generator/ServiceClientGeneratorLib/` to understand the correct behavior. Key files:
+When implementing transformation logic (HTML sanitization, naming rules, type mapping, etc.), consult the deleted C2J generator's `generator/ServiceClientGeneratorLib/` in git history (`git log --diff-filter=D -1 -- generator/ServiceClientGeneratorLib` finds the commit that removed it) to understand the correct behavior. Key files:
 - `GeneratorHelpers.cs` / `Utils.cs` — HTML processing, naming transforms
 - `Member.cs` — property naming, type resolution
 - `Shape.cs` / `ExceptionShape.cs` — shape naming conventions
 - `Generators/SourceFiles/StructureGenerator.tt`, `Generators/SourceFiles/Exceptions/ExceptionSerialization.t4` — model and exception class output
 - `Generators/Marshallers/*.tt` — T4 templates showing exact output patterns
 
-The new generator is a clean reimplementation, not a port — but the existing generator defines what "correct" looks like.
+The new generator is a clean reimplementation, not a port — but C2J's output, which the shipped SDK carries, defines what "correct" looks like.
 
 ## XML Documentation Comments
 
 ### HTML Sanitization
 
-The `@documentation` trait contains HTML. `DocumentationFormatter.Cleanup` ports the existing
-generator's `CleanupDocumentation` (`ServiceClientGeneratorLib/Generators/BaseGenerator.cs`).
+The `@documentation` trait contains HTML. `DocumentationFormatter.Cleanup` ports C2J's
+`CleanupDocumentation` (`Generators/BaseGenerator.cs`).
 The transform, in order:
 - Collapse runs of whitespace (the source doc's newlines + indentation) to single spaces. The
   meaningful `<para>` line breaks are inserted afterward.

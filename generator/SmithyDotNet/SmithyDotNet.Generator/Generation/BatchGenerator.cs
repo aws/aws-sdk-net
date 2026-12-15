@@ -73,9 +73,8 @@ public sealed class BatchGenerator(string repoRoot)
     }
 
     // Core's files come from partitions.json, _sdk-versions.json and sdk-default-configuration.json rather than a
-    // service model, so they're written even when there is no service to generate. C2J still writes them too, and the release
-    // runs C2J alone for its partitions and endpoints merges, so the two outputs must stay byte-identical (the
-    // git-ignored nuspec aside). They're written unformatted, as C2J's templates produce them.
+    // service model, so they're written even when there is no service to generate. They're written unformatted, as C2J's
+    // templates produced them.
     private void GenerateCoreFiles(SdkVersionManifest versionManifest, IReadOnlyList<ResolvedDefaultConfigurationMode> defaultConfigurationModes, CancellationToken ct)
     {
         var coreRoot = SdkTreeLayout.CoreRoot(repoRoot);
@@ -99,7 +98,7 @@ public sealed class BatchGenerator(string repoRoot)
     }
 
     // The solutions and the legacy unit-test projects span every service, so they're written after the services, and the
-    // solutions last, as they list every project file. C2J still writes them too, so the two outputs must match.
+    // solutions last, as they list every project file.
     private void GenerateRepoFiles(UnitTestProjectManifest unitTestProject, CancellationToken ct)
     {
         ServiceProjectConfiguration[] configurations = [ServiceProjectConfigurations.NetFramework, ServiceProjectConfigurations.NetStandard];

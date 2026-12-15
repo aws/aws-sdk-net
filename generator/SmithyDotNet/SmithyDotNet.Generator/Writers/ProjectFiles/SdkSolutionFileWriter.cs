@@ -6,8 +6,7 @@ namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 /// <summary>
 /// Emits <c>sdk/AWSSDK.{NetFramework|NetStandard}.sln</c>, the solutions that build Core, every service and the shared
 /// tests, as C2J's <c>SolutionFileCreator</c> does through its <c>SolutionFileBclAndNetStandard.tt</c>. Project and
-/// folder GUIDs are read back from the existing solution by name, so only a new project gets a new GUID; C2J reads the
-/// same file, so the two generators agree on it.
+/// folder GUIDs are read back from the existing solution by name, so only a new project gets a new GUID.
 /// </summary>
 public sealed partial class SdkSolutionFileWriter(string sdkRoot)
 {

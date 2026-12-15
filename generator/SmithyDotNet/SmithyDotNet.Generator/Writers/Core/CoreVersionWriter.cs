@@ -7,7 +7,7 @@ namespace SmithyDotNet.Generator.Writers.Core;
 /// Emits Core's version-stamped files from <c>_sdk-versions.json</c>, as C2J's <c>CoreAssemblyInfo.tt</c>,
 /// <c>InternalSDKUtils.tt</c> and <c>CoreNuspec.tt</c> do. The committed <c>AssemblyInfo.cs</c> and
 /// <c>InternalSDKUtils.generated.cs</c> match C2J's output (trimmed, tabs as four spaces), so they don't change; the
-/// nuspec is git-ignored, and C2J rewrites it after this generator.
+/// nuspec is git-ignored.
 /// </summary>
 public sealed class CoreVersionWriter(SdkVersionManifest manifest)
 {

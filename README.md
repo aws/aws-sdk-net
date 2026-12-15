@@ -126,5 +126,5 @@ Protocol tests can be found in the `sdk/test/ProtocolTests` directory. Protocol 
 
 ## Code Generator
 
-All low-level service clients are created using the code generator found in the **generator** folder. The code generator 
-uses the service models defined in the **generator\ServiceModels** folder.
+All low-level service clients are created using the code generator found in the **generator\SmithyDotNet** folder. The code generator
+uses the Smithy service models (`smithy.json`) defined in the **generator\ServiceModels** folder.

@@ -323,9 +323,6 @@
         </ItemGroup>
 
         <ItemGroup>
-            <FileException Include="generator/ServiceModels/elasticbeanstalk/elasticbeanstalk.examples.json" />
-            <FileException Include="generator/ServiceClientGenerator/bin/Release/customizations/elasticbeanstalk.customizations.json" />
-
             <FileException Include="sdk/code-analysis/NuGetInstallScripts/install.ps1" />
             <FileException Include="sdk/code-analysis/NuGetInstallScripts/uninstall.ps1" />
             <FileException Include="sdk/nuget-content/account-management.ps1" />

@@ -13,9 +13,8 @@ namespace SmithyDotNet.Generator.Writers;
 /// Transforms a Smithy <c>@documentation</c> HTML string into the XML-doc body text the
 /// AWS SDK for .NET emits. 
 /// <para />
-/// Port of the existing C2J generator's <c>CleanupDocumentation</c> / <c>RemoveSnippets</c> / 
-/// <c>WriteCommentBlock</c> (<c>ServiceClientGeneratorLib/Generators/BaseGenerator.cs</c>) so
-/// doc-comment content matches the current SDK.
+/// Port of the C2J generator's <c>CleanupDocumentation</c> / <c>RemoveSnippets</c> /
+/// <c>WriteCommentBlock</c> so doc-comment content matches the current SDK.
 /// </summary>
 public static partial class DocumentationFormatter
 {
