@@ -63,6 +63,29 @@ namespace Amazon.Connect.Model
         internal bool IsSetAgentConfig() => this.AgentConfig != null;
 
         /// <summary>
+        /// Gets and sets the property ChannelsConfig. 
+        /// <para>
+        /// Specifies the distribution of every channel, including queued callbacks, in one request.
+        /// If you also include <c>TelephonyConfig</c>, <c>AgentConfig</c>, or <c>SignInConfig</c>,
+        /// Amazon Connect uses that distribution for its channel and applies <c>ChannelsConfig</c>
+        /// to the remaining channels.
+        /// </para>
+        ///  
+        /// <para>
+        /// Use <c>ChannelsConfig</c> to shift customer first callbacks between Regions. It doesn't
+        /// affect agent first callbacks. You can use it only on a default <c>TrafficDistributionGroup</c>.
+        /// If you call <c>UpdateTrafficDistribution</c> with <c>ChannelsConfig</c> on a non-default
+        /// <c>TrafficDistributionGroup</c>, you get an <c>InvalidRequestException</c>.
+        /// </para>
+        /// </summary>
+        public ChannelsConfig ChannelsConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ChannelsConfig property is set.
+        /// </summary>
+        internal bool IsSetChannelsConfig() => this.ChannelsConfig != null;
+
+        /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
         /// The identifier of the traffic distribution group. This can be the ID or the ARN if

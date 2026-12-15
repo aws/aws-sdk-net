@@ -49,6 +49,21 @@ namespace Amazon.Connect.Model
         internal bool IsSetCaseId() => this.CaseId != null;
 
         /// <summary>
+        /// Gets and sets the property CaseReferenceId. 
+        /// <para>
+        /// The unique identifier of the case. Use this field to reference the case; it is stable
+        /// and unique.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 50)]
+        public string CaseReferenceId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CaseReferenceId property is set.
+        /// </summary>
+        internal bool IsSetCaseReferenceId() => this.CaseReferenceId != null;
+
+        /// <summary>
         /// Gets and sets the property CaseReferenceNumber. 
         /// <para>
         /// A friendly number for the case. Reference numbers are not guaranteed to be unique.
