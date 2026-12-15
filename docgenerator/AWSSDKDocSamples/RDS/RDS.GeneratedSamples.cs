@@ -311,6 +311,34 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSCreateDataGroup()
+        {
+            #region CreateDataGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.CreateDataGroup(new CreateDataGroupRequest
+            {
+                AdditionalEncryptionContext = new Dictionary<string, string> {
+                    { "team", "dev" }
+                },
+                DBClusterIdentifier = "my-cluster",
+                DataGroupEndpointName = "tenantaep",
+                DataGroupName = "tenanta",
+                EnableEndpoint = true,
+                KmsKeyId = "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                Tags = new List<Tag> {
+                    new Tag {
+                        Key = "tenant",
+                        Value = "a"
+                    }
+                }
+            });
+
+            DataGroup dataGroup = response.DataGroup;
+
+            #endregion
+        }
+
         public void RDSCreateDBCapacityReservation()
         {
             #region CreateDBCapacityReservation-1
@@ -824,6 +852,21 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSDeleteDataGroup()
+        {
+            #region DeleteDataGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DeleteDataGroup(new DeleteDataGroupRequest
+            {
+                DataGroupIdentifier = "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+            });
+
+            DataGroup dataGroup = response.DataGroup;
+
+            #endregion
+        }
+
         public void RDSDeleteDBCluster()
         {
             #region DeleteDBCluster-1
@@ -1201,6 +1244,36 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSDescribeDataGroupRestoreWindows()
+        {
+            #region DescribeDataGroupRestoreWindows-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDataGroupRestoreWindows(new DescribeDataGroupRestoreWindowsRequest
+            {
+                DataGroupIdentifier = "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+            });
+
+            List<DataGroupRestoreWindow> dataGroupRestoreWindows = response.DataGroupRestoreWindows;
+
+            #endregion
+        }
+
+        public void RDSDescribeDataGroups()
+        {
+            #region DescribeDataGroups-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDataGroups(new DescribeDataGroupsRequest
+            {
+                DataGroupIdentifier = "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+            });
+
+            List<DataGroup> dataGroups = response.DataGroups;
+
+            #endregion
+        }
+
         public void RDSDescribeDBCapacityReservations()
         {
             #region DescribeDBCapacityReservations-1
@@ -1417,6 +1490,21 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             });
 
             DBClusterSnapshotAttributesResult dbClusterSnapshotAttributesResult = response.DBClusterSnapshotAttributesResult;
+
+            #endregion
+        }
+
+        public void RDSDescribeDBClusterSnapshotDataGroups()
+        {
+            #region DescribeDBClusterSnapshotDataGroups-1
+
+            var client = new AmazonRDSClient();
+            var response = client.DescribeDBClusterSnapshotDataGroups(new DescribeDBClusterSnapshotDataGroupsRequest
+            {
+                DBClusterSnapshotIdentifier = "my-cluster-snapshot"
+            });
+
+            List<DBClusterSnapshotDataGroup> dbClusterSnapshotDataGroups = response.DBClusterSnapshotDataGroups;
 
             #endregion
         }
@@ -1919,6 +2007,23 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             #endregion
         }
 
+        public void RDSModifyDataGroup()
+        {
+            #region ModifyDataGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.ModifyDataGroup(new ModifyDataGroupRequest
+            {
+                DataGroupEndpointName = "tenantaep",
+                DataGroupIdentifier = "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                EnableEndpoint = true
+            });
+
+            DataGroup dataGroup = response.DataGroup;
+
+            #endregion
+        }
+
         public void RDSModifyDBCapacityReservation()
         {
             #region ModifyDBCapacityReservation-1
@@ -2302,6 +2407,23 @@ namespace AWSSDKDocSamples.Amazon.RDS.Generated
             });
 
             OptionGroup optionGroup = response.OptionGroup;
+
+            #endregion
+        }
+
+        public void RDSMoveDataGroup()
+        {
+            #region MoveDataGroup-1
+
+            var client = new AmazonRDSClient();
+            var response = client.MoveDataGroup(new MoveDataGroupRequest
+            {
+                DataGroupIdentifier = "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+                MoveOperation = "prepare-move",
+                TargetDBClusterIdentifier = "my-target-cluster"
+            });
+
+            DataGroup dataGroup = response.DataGroup;
 
             #endregion
         }

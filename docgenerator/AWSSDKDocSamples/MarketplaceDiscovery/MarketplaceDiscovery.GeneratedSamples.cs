@@ -12,6 +12,56 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
 {
     class MarketplaceDiscoverySamples : ISample
     {
+        public void MarketplaceDiscoveryBatchGetOffer()
+        {
+            #region BatchGetOffer-1
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.BatchGetOffer(new BatchGetOfferRequest
+            {
+                Requests = new List<BatchGetOfferRequestEntry> {
+                    new BatchGetOfferRequestEntry {
+                        Locale = "en-US",
+                        OfferId = "offer-sampleContractId"
+                    },
+                    new BatchGetOfferRequestEntry {
+                        Locale = "en-US",
+                        OfferId = "offer-doesNotExist"
+                    }
+                }
+            });
+
+            List<BatchGetError> errors = response.Errors;
+            List<GetOfferResult> offers = response.Offers;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryBatchGetProduct()
+        {
+            #region BatchGetProduct-1
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.BatchGetProduct(new BatchGetProductRequest
+            {
+                Requests = new List<BatchGetProductRequestEntry> {
+                    new BatchGetProductRequestEntry {
+                        Locale = "en-US",
+                        ProductId = "prod-sampleSaasId"
+                    },
+                    new BatchGetProductRequestEntry {
+                        Locale = "en-US",
+                        ProductId = "prod-doesNotExist"
+                    }
+                }
+            });
+
+            List<BatchGetError> errors = response.Errors;
+            List<GetProductResult> products = response.Products;
+
+            #endregion
+        }
+
         public void MarketplaceDiscoveryGetListing()
         {
             #region GetListing-1
@@ -630,6 +680,64 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             #endregion
         }
 
+        public void MarketplaceDiscoveryGetOfferTerms()
+        {
+            #region GetOfferTerms-15
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.GetOfferTerms(new GetOfferTermsRequest
+            {
+                Locale = "en-US",
+                OfferId = "offer-sampleCommitmentId"
+            });
+
+            string locale = response.Locale;
+            List<OfferTerm> offerTerms = response.OfferTerms;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryGetPrincipalOffer()
+        {
+            #region GetPrincipalOffer-1
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.GetPrincipalOffer(new GetPrincipalOfferRequest
+            {
+                Locale = "en-US",
+                PrincipalOfferId = "po-samplePrincipalOfferId"
+            });
+
+            string agreementProposalId = response.AgreementProposalId;
+            DateTime? availableFromTime = response.AvailableFromTime;
+            List<PurchaseOptionBadge> badges = response.Badges;
+            string catalog = response.Catalog;
+            DateTime? expirationTime = response.ExpirationTime;
+            string locale = response.Locale;
+            string principalOfferId = response.PrincipalOfferId;
+            string principalOfferName = response.PrincipalOfferName;
+            SellerInformation sellerOfRecord = response.SellerOfRecord;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryGetPrincipalOfferTerms()
+        {
+            #region GetPrincipalOfferTerms-1
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.GetPrincipalOfferTerms(new GetPrincipalOfferTermsRequest
+            {
+                Locale = "en-US",
+                PrincipalOfferId = "po-samplePrincipalOfferId"
+            });
+
+            string locale = response.Locale;
+            List<PrincipalOfferTerm> terms = response.Terms;
+
+            #endregion
+        }
+
         public void MarketplaceDiscoveryGetProduct()
         {
             #region GetProduct-1
@@ -832,7 +940,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleCftId"
+                ProductId = "prod-sampleApiAgenticCommerceId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -849,7 +957,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleContainerId"
+                ProductId = "prod-sampleApiAgenticCommerceKmsId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -866,7 +974,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleHelmId"
+                ProductId = "prod-sampleCftId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -883,7 +991,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleEksId"
+                ProductId = "prod-sampleContainerId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -900,7 +1008,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleImageBuilderId"
+                ProductId = "prod-sampleHelmId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -917,7 +1025,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleDataExchangeId"
+                ProductId = "prod-sampleEksId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -934,7 +1042,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleProServId"
+                ProductId = "prod-sampleImageBuilderId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -951,7 +1059,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleSaasId"
+                ProductId = "prod-sampleDataExchangeId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -968,7 +1076,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleSmAlgoId"
+                ProductId = "prod-sampleProServId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -985,7 +1093,7 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
             {
                 Locale = "en-US",
-                ProductId = "prod-sampleSmModelId"
+                ProductId = "prod-sampleSaasId"
             });
 
             List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
@@ -997,6 +1105,40 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
         public void MarketplaceDiscoveryListFulfillmentOptions()
         {
             #region ListFulfillmentOptions-13
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
+            {
+                Locale = "en-US",
+                ProductId = "prod-sampleSmAlgoId"
+            });
+
+            List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
+            string locale = response.Locale;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryListFulfillmentOptions()
+        {
+            #region ListFulfillmentOptions-14
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
+            {
+                Locale = "en-US",
+                ProductId = "prod-sampleSmModelId"
+            });
+
+            List<FulfillmentOption> fulfillmentOptions = response.FulfillmentOptions;
+            string locale = response.Locale;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryListFulfillmentOptions()
+        {
+            #region ListFulfillmentOptions-15
 
             var client = new AmazonMarketplaceDiscoveryClient();
             var response = client.ListFulfillmentOptions(new ListFulfillmentOptionsRequest
@@ -1303,6 +1445,35 @@ namespace AWSSDKDocSamples.Amazon.MarketplaceDiscovery.Generated
                         FilterType = "VISIBILITY_SCOPE",
                         FilterValues = new List<string> {
                             "PRIVATE"
+                        }
+                    }
+                },
+                Locale = "en-US"
+            });
+
+            List<PurchaseOptionSummary> purchaseOptions = response.PurchaseOptions;
+
+            #endregion
+        }
+
+        public void MarketplaceDiscoveryListPurchaseOptions()
+        {
+            #region ListPurchaseOptions-3
+
+            var client = new AmazonMarketplaceDiscoveryClient();
+            var response = client.ListPurchaseOptions(new ListPurchaseOptionsRequest
+            {
+                Filters = new List<PurchaseOptionFilter> {
+                    new PurchaseOptionFilter {
+                        FilterType = "SELLER_OF_RECORD_PROFILE_ID",
+                        FilterValues = new List<string> {
+                            "seller-sampleSellerId"
+                        }
+                    },
+                    new PurchaseOptionFilter {
+                        FilterType = "PURCHASE_OPTION_TYPE",
+                        FilterValues = new List<string> {
+                            "PRINCIPAL_OFFER"
                         }
                     }
                 },

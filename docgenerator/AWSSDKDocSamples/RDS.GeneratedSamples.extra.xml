@@ -274,6 +274,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.CreateDataGroup(Amazon.RDS.Model.CreateDataGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.CreateDataGroup(Amazon.RDS.Model.CreateDataGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.CreateDataGroupRequest" />
+      <member name="T:Amazon.RDS.Model.CreateDataGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example creates a data group named tenanta in the Aurora PostgreSQL DB cluster my-cluster. The data group is encrypted with its own AWS KMS key and has an endpoint named tenantaep.
+        </para>
+        <code title="To create a data group in a DB cluster" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="CreateDataGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.CreateDBCapacityReservation(Amazon.RDS.Model.CreateDBCapacityReservationRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.CreateDBCapacityReservation(Amazon.RDS.Model.CreateDBCapacityReservationRequest)" />
       <member name="T:Amazon.RDS.Model.CreateDBCapacityReservationRequest" />
@@ -690,6 +706,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DeleteDataGroup(Amazon.RDS.Model.DeleteDataGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDataGroup(Amazon.RDS.Model.DeleteDataGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.DeleteDataGroupRequest" />
+      <member name="T:Amazon.RDS.Model.DeleteDataGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example deletes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+        </para>
+        <code title="To delete a data group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DeleteDataGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.DeleteDBCluster(Amazon.RDS.Model.DeleteDBClusterRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.DeleteDBCluster(Amazon.RDS.Model.DeleteDBClusterRequest)" />
       <member name="T:Amazon.RDS.Model.DeleteDBClusterRequest" />
@@ -1074,6 +1106,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDataGroupRestoreWindows(Amazon.RDS.Model.DescribeDataGroupRestoreWindowsRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDataGroupRestoreWindows(Amazon.RDS.Model.DescribeDataGroupRestoreWindowsRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDataGroupRestoreWindowsRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDataGroupRestoreWindowsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example describes the times that the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab can be restored to.
+        </para>
+        <code title="To describe the restore window of a data group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDataGroupRestoreWindows-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDataGroups(Amazon.RDS.Model.DescribeDataGroupsRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDataGroups(Amazon.RDS.Model.DescribeDataGroupsRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDataGroupsRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDataGroupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example describes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+        </para>
+        <code title="To describe a data group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDataGroups-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.DescribeDBCapacityReservations(Amazon.RDS.Model.DescribeDBCapacityReservationsRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDBCapacityReservations(Amazon.RDS.Model.DescribeDBCapacityReservationsRequest)" />
       <member name="T:Amazon.RDS.Model.DescribeDBCapacityReservationsRequest" />
@@ -1293,6 +1357,22 @@
           The following example retrieves details of the attribute names and values for the specified DB cluster snapshot.
         </para>
         <code title="To describe the attribute names and values for a DB cluster snapshot" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterSnapshotAttributes-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.DescribeDBClusterSnapshotDataGroups(Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.DescribeDBClusterSnapshotDataGroups(Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsRequest)" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsRequest" />
+      <member name="T:Amazon.RDS.Model.DescribeDBClusterSnapshotDataGroupsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example describes the data groups in the DB cluster snapshot my-cluster-snapshot.
+        </para>
+        <code title="To describe the data groups in a DB cluster snapshot" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="DescribeDBClusterSnapshotDataGroups-1" />
       </example>
     </value>
   </doc>
@@ -1826,6 +1906,22 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.ModifyDataGroup(Amazon.RDS.Model.ModifyDataGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDataGroup(Amazon.RDS.Model.ModifyDataGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.ModifyDataGroupRequest" />
+      <member name="T:Amazon.RDS.Model.ModifyDataGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example enables an endpoint named tenantaep for the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+        </para>
+        <code title="To enable the endpoint of a data group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyDataGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.RDS.IAmazonRDS.ModifyDBCapacityReservation(Amazon.RDS.Model.ModifyDBCapacityReservationRequest)" />
       <member name="M:Amazon.RDS.AmazonRDSClient.ModifyDBCapacityReservation(Amazon.RDS.Model.ModifyDBCapacityReservationRequest)" />
       <member name="T:Amazon.RDS.Model.ModifyDBCapacityReservationRequest" />
@@ -2125,6 +2221,22 @@
           The following example adds an option to an option group.
         </para>
         <code title="To modify an option group" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="ModifyOptionGroup-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.RDS.IAmazonRDS.MoveDataGroup(Amazon.RDS.Model.MoveDataGroupRequest)" />
+      <member name="M:Amazon.RDS.AmazonRDSClient.MoveDataGroup(Amazon.RDS.Model.MoveDataGroupRequest)" />
+      <member name="T:Amazon.RDS.Model.MoveDataGroupRequest" />
+      <member name="T:Amazon.RDS.Model.MoveDataGroupResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following AWS CLI example prepares to move the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab from the DB cluster my-cluster to the DB cluster my-target-cluster. Preparing the move typically takes a few minutes. When the data group status is ready-to-move, run the command again with the execute-move operation to complete the move.
+        </para>
+        <code title="To prepare to move a data group to another DB cluster" source=".\AWSSDKDocSamples\RDS\RDS.GeneratedSamples.cs" region="MoveDataGroup-1" />
       </example>
     </value>
   </doc>

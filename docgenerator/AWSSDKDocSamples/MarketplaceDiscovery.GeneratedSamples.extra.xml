@@ -2,6 +2,38 @@
 <docs>
   <doc>
     <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.BatchGetOffer(Amazon.MarketplaceDiscovery.Model.BatchGetOfferRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.BatchGetOffer(Amazon.MarketplaceDiscovery.Model.BatchGetOfferRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.BatchGetOfferRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.BatchGetOfferResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Retrieve multiple offers with partial success (one id not found)" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="BatchGetOffer-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.BatchGetProduct(Amazon.MarketplaceDiscovery.Model.BatchGetProductRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.BatchGetProduct(Amazon.MarketplaceDiscovery.Model.BatchGetProductRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.BatchGetProductRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.BatchGetProductResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Retrieve multiple products with partial success (one id not found)" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="BatchGetProduct-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.GetListing(Amazon.MarketplaceDiscovery.Model.GetListingRequest)" />
       <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.GetListing(Amazon.MarketplaceDiscovery.Model.GetListingRequest)" />
       <member name="T:Amazon.MarketplaceDiscovery.Model.GetListingRequest" />
@@ -434,6 +466,54 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.GetOfferTerms(Amazon.MarketplaceDiscovery.Model.GetOfferTermsRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.GetOfferTerms(Amazon.MarketplaceDiscovery.Model.GetOfferTermsRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.GetOfferTermsRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.GetOfferTermsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="GetOfferTerms for commitment term with usage-based and configurable upfront pricing" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="GetOfferTerms-15" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.GetPrincipalOffer(Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.GetPrincipalOffer(Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Invoke GetPrincipalOffer for a principal offer" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="GetPrincipalOffer-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.GetPrincipalOfferTerms(Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.GetPrincipalOfferTerms(Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="GetPrincipalOfferTerms for a principal offer with discount, validity, and legal terms" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="GetPrincipalOfferTerms-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.GetProduct(Amazon.MarketplaceDiscovery.Model.GetProductRequest)" />
       <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.GetProduct(Amazon.MarketplaceDiscovery.Model.GetProductRequest)" />
       <member name="T:Amazon.MarketplaceDiscovery.Model.GetProductRequest" />
@@ -556,7 +636,7 @@
         <para>
 
         </para>
-        <code title="List CloudFormation Template Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-3" />
+        <code title="List API Fulfillment Options with Agentic Commerce" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-3" />
       </example>
     </value>
   </doc>
@@ -572,7 +652,7 @@
         <para>
 
         </para>
-        <code title="List Container Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-4" />
+        <code title="List API Fulfillment Options with Agentic Commerce using an AWS KMS key" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-4" />
       </example>
     </value>
   </doc>
@@ -588,7 +668,7 @@
         <para>
 
         </para>
-        <code title="List Helm Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-5" />
+        <code title="List CloudFormation Template Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-5" />
       </example>
     </value>
   </doc>
@@ -604,7 +684,7 @@
         <para>
 
         </para>
-        <code title="List EKS Add-On Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-6" />
+        <code title="List Container Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-6" />
       </example>
     </value>
   </doc>
@@ -620,7 +700,7 @@
         <para>
 
         </para>
-        <code title="List EC2 Image Builder Component Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-7" />
+        <code title="List Helm Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-7" />
       </example>
     </value>
   </doc>
@@ -636,7 +716,7 @@
         <para>
 
         </para>
-        <code title="List Data Exchange Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-8" />
+        <code title="List EKS Add-On Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-8" />
       </example>
     </value>
   </doc>
@@ -652,7 +732,7 @@
         <para>
 
         </para>
-        <code title="List Professional Services Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-9" />
+        <code title="List EC2 Image Builder Component Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-9" />
       </example>
     </value>
   </doc>
@@ -668,7 +748,7 @@
         <para>
 
         </para>
-        <code title="List SaaS Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-10" />
+        <code title="List Data Exchange Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-10" />
       </example>
     </value>
   </doc>
@@ -684,7 +764,7 @@
         <para>
 
         </para>
-        <code title="List SageMaker Algorithm Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-11" />
+        <code title="List Professional Services Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-11" />
       </example>
     </value>
   </doc>
@@ -700,7 +780,7 @@
         <para>
 
         </para>
-        <code title="List SageMaker Model Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-12" />
+        <code title="List SaaS Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-12" />
       </example>
     </value>
   </doc>
@@ -716,7 +796,39 @@
         <para>
 
         </para>
-        <code title="List ECR Public Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-13" />
+        <code title="List SageMaker Algorithm Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-13" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.ListFulfillmentOptions(Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.ListFulfillmentOptions(Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List SageMaker Model Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-14" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.ListFulfillmentOptions(Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.ListFulfillmentOptions(Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.ListFulfillmentOptionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="List ECR Public Fulfillment Options" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListFulfillmentOptions-15" />
       </example>
     </value>
   </doc>
@@ -941,6 +1053,22 @@
 
         </para>
         <code title="Filter by Seller with Private Offerset" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListPurchaseOptions-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.MarketplaceDiscovery.IAmazonMarketplaceDiscovery.ListPurchaseOptions(Amazon.MarketplaceDiscovery.Model.ListPurchaseOptionsRequest)" />
+      <member name="M:Amazon.MarketplaceDiscovery.AmazonMarketplaceDiscoveryClient.ListPurchaseOptions(Amazon.MarketplaceDiscovery.Model.ListPurchaseOptionsRequest)" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.ListPurchaseOptionsRequest" />
+      <member name="T:Amazon.MarketplaceDiscovery.Model.ListPurchaseOptionsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="Filter by Seller with Principal Offer" source=".\AWSSDKDocSamples\MarketplaceDiscovery\MarketplaceDiscovery.GeneratedSamples.cs" region="ListPurchaseOptions-3" />
       </example>
     </value>
   </doc>
