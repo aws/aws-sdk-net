@@ -939,6 +939,56 @@ namespace Amazon.RDS.Model
         internal bool IsSetIops() => this.Iops.HasValue;
 
         /// <summary>
+        /// Gets and sets the property KmsKeyId. 
+        /// <para>
+        /// The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.
+        /// </para>
+        ///  
+        /// <para>
+        /// The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias
+        /// name for the KMS key.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you specify a value for the <c>KmsKeyId</c> parameter, Amazon RDS encrypts the
+        /// restored DB instance with the specified KMS key. You can use this parameter to do
+        /// the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Encrypt a DB instance that you restore from an unencrypted source DB instance or automated
+        /// backup.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Re-encrypt the restored DB instance with a different KMS key from the one that encrypts
+        /// the source DB instance or automated backup.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If you don't specify a value for the <c>KmsKeyId</c> parameter, the following occurs:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// If the source DB instance in <c>SourceDBInstanceIdentifier</c> is encrypted, then
+        /// Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt
+        /// the source DB instance.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// If the source DB instance in <c>SourceDBInstanceIdentifier</c> isn't encrypted, then
+        /// the restored DB instance isn't encrypted.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public string KmsKeyId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the KmsKeyId property is set.
+        /// </summary>
+        internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
+
+        /// <summary>
         /// Gets and sets the property LicenseModel. 
         /// <para>
         /// The license model information for the restored DB instance.

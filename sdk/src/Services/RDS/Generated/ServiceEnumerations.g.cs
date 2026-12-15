@@ -823,6 +823,11 @@ namespace Amazon.RDS
         public static readonly DBClusterGroupStatus Modifying = new DBClusterGroupStatus("modifying");
 
         /// <summary>
+        /// Constant Upgrading for DBClusterGroupStatus
+        /// </summary>
+        public static readonly DBClusterGroupStatus Upgrading = new DBClusterGroupStatus("upgrading");
+
+        /// <summary>
         /// Constructs a custom DBClusterGroupStatus for a value not among the defined constants.
         /// </summary>
         public DBClusterGroupStatus(string value) : base(value) { }
