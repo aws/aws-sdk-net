@@ -72,6 +72,18 @@ namespace Amazon.Glue.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("DataType");
                 context.Writer.WriteStringValue(requestObject.DataType);
             }
+
+            if (requestObject.IsSetNullCount())
+            {
+                context.Writer.WritePropertyName("NullCount");
+                context.Writer.WriteNumberValue(requestObject.NullCount.Value);
+            }
+
+            if (requestObject.IsSetTailCount())
+            {
+                context.Writer.WritePropertyName("TailCount");
+                context.Writer.WriteNumberValue(requestObject.TailCount.Value);
+            }
         }
 
         /// <summary>
