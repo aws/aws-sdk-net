@@ -80,6 +80,17 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndArray();
             }
 
+            if (requestObject.IsSetEventBridgeConfiguration())
+            {
+                context.Writer.WritePropertyName("EventBridgeConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PartnerAppEventBridgeConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.EventBridgeConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetRoleGroupAssignments())
             {
                 context.Writer.WritePropertyName("RoleGroupAssignments");

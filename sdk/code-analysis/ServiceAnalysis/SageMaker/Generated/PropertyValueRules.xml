@@ -15880,6 +15880,12 @@
     <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.PartnerAppEventBridgeConfiguration.EventBusName</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[/\.\-_A-Za-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.PartnerAppMaintenanceConfig.MaintenanceWindowStart</property>
     <min>0</min>
     <max>9</max>
