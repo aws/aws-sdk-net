@@ -88,6 +88,13 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("notificationPolicy", targetDepth, ref reader))
+                {
+                    var unmarshaller = NotificationPolicyUnmarshaller.Instance;
+                    unmarshalledObject.NotificationPolicy = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("serviceId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

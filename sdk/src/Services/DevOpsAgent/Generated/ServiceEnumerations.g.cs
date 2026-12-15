@@ -978,6 +978,144 @@ namespace Amazon.DevOpsAgent
     }
 
     /// <summary>
+    /// Constants used for properties of type NotificationDeliveryStatus.
+    /// </summary>
+    public class NotificationDeliveryStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for NotificationDeliveryStatus
+        /// </summary>
+        public static readonly NotificationDeliveryStatus DISABLED = new NotificationDeliveryStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for NotificationDeliveryStatus
+        /// </summary>
+        public static readonly NotificationDeliveryStatus ENABLED = new NotificationDeliveryStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom NotificationDeliveryStatus for a value not among the defined constants.
+        /// </summary>
+        public NotificationDeliveryStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NotificationDeliveryStatus FindValue(string value)
+        {
+            return FindValue<NotificationDeliveryStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NotificationDeliveryStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type NotificationFilterPriority.
+    /// </summary>
+    public class NotificationFilterPriority : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRITICAL for NotificationFilterPriority
+        /// </summary>
+        public static readonly NotificationFilterPriority CRITICAL = new NotificationFilterPriority("CRITICAL");
+
+        /// <summary>
+        /// Constant HIGH for NotificationFilterPriority
+        /// </summary>
+        public static readonly NotificationFilterPriority HIGH = new NotificationFilterPriority("HIGH");
+
+        /// <summary>
+        /// Constant LOW for NotificationFilterPriority
+        /// </summary>
+        public static readonly NotificationFilterPriority LOW = new NotificationFilterPriority("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for NotificationFilterPriority
+        /// </summary>
+        public static readonly NotificationFilterPriority MEDIUM = new NotificationFilterPriority("MEDIUM");
+
+        /// <summary>
+        /// Constant MINIMAL for NotificationFilterPriority
+        /// </summary>
+        public static readonly NotificationFilterPriority MINIMAL = new NotificationFilterPriority("MINIMAL");
+
+        /// <summary>
+        /// Constructs a custom NotificationFilterPriority for a value not among the defined constants.
+        /// </summary>
+        public NotificationFilterPriority(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NotificationFilterPriority FindValue(string value)
+        {
+            return FindValue<NotificationFilterPriority>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NotificationFilterPriority(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type NotificationFilterTriageOutcome.
+    /// </summary>
+    public class NotificationFilterTriageOutcome : ConstantClass
+    {
+        /// <summary>
+        /// Constant LINKED for NotificationFilterTriageOutcome
+        /// </summary>
+        public static readonly NotificationFilterTriageOutcome LINKED = new NotificationFilterTriageOutcome("LINKED");
+
+        /// <summary>
+        /// Constant SKIPPED for NotificationFilterTriageOutcome
+        /// </summary>
+        public static readonly NotificationFilterTriageOutcome SKIPPED = new NotificationFilterTriageOutcome("SKIPPED");
+
+        /// <summary>
+        /// Constructs a custom NotificationFilterTriageOutcome for a value not among the defined constants.
+        /// </summary>
+        public NotificationFilterTriageOutcome(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NotificationFilterTriageOutcome FindValue(string value)
+        {
+            return FindValue<NotificationFilterTriageOutcome>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NotificationFilterTriageOutcome(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type OrderType.
     /// </summary>
     public class OrderType : ConstantClass

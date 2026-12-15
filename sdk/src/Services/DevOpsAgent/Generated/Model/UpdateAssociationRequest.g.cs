@@ -97,5 +97,20 @@ namespace Amazon.DevOpsAgent.Model
         /// Checks to see if the Configuration property is set.
         /// </summary>
         internal bool IsSetConfiguration() => this.Configuration != null;
+
+        /// <summary>
+        /// Gets and sets the property NotificationPolicy. 
+        /// <para>
+        /// The notification policy to set on the association. It replaces the stored policy:
+        /// a policy without <c>delivery</c> turns notifications on, and one without <c>filter</c>
+        /// removes the filter. If you omit this field, the stored policy doesn't change.
+        /// </para>
+        /// </summary>
+        public NotificationPolicy NotificationPolicy { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NotificationPolicy property is set.
+        /// </summary>
+        internal bool IsSetNotificationPolicy() => this.NotificationPolicy != null;
     }
 }

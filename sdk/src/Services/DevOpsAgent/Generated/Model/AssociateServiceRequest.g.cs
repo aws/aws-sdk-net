@@ -84,6 +84,20 @@ namespace Amazon.DevOpsAgent.Model
         internal bool IsSetConfiguration() => this.Configuration != null;
 
         /// <summary>
+        /// Gets and sets the property NotificationPolicy. 
+        /// <para>
+        /// The notification policy to set on the new association. If you omit it, the association
+        /// receives every notification.
+        /// </para>
+        /// </summary>
+        public NotificationPolicy NotificationPolicy { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NotificationPolicy property is set.
+        /// </summary>
+        internal bool IsSetNotificationPolicy() => this.NotificationPolicy != null;
+
+        /// <summary>
         /// Gets and sets the property ServiceId. 
         /// <para>
         /// The unique identifier of the service.
