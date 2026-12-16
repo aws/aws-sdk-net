@@ -99,6 +99,17 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+
+            if (requestObject.IsSetHiddenSpaceFeatures())
+            {
+                context.Writer.WritePropertyName("HiddenSpaceFeatures");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectHiddenSpaceFeaturesListValue in requestObject.HiddenSpaceFeatures)
+                {
+                    context.Writer.WriteStringValue(requestObjectHiddenSpaceFeaturesListValue);
+                }
+                context.Writer.WriteEndArray();
+            }
         }
 
         /// <summary>

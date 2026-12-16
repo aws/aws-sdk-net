@@ -34,8 +34,8 @@ namespace Amazon.LicenseManager.Model
     /// specified license. A grant shares the use of license entitlements with a specific
     /// Amazon Web Services account, an organization, or an organizational unit (OU). For
     /// more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted
-    /// licenses in License Manager</a> in the <i>License Manager User Guide</i>. <para> Set
-    /// the type of grant with the <c>GrantType</c> field: </para> <ul> <li> <para> <c>BuyerGrant</c>
+    /// licenses in License Manager </a> in the <i> License Manager User Guide</i>. <para>
+    /// Set the type of grant with the <c>GrantType</c> field: </para> <ul> <li> <para> <c>BuyerGrant</c>
     /// - The default grant type, created by the seller when a customer subscribes to a product.
     /// The seller creates a license for the subscription and a buyer grant for the customer.
     /// With a buyer grant, the customer can use, consume, and distribute the license, according

@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCollectorRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property CollectorId. The unique identifier of the Collector to
-        /// retrieve.
+        /// Gets and sets the property CollectorId. 
+        /// <para>
+        /// The identifier of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string CollectorId { get; set; }

@@ -71,7 +71,8 @@ namespace Amazon.CloudWatchLogs.Model
         /// <summary>
         /// Gets and sets the property DestinationArn. 
         /// <para>
-        /// The Amazon Resource Name (ARN) of the destination.
+        /// The Amazon Resource Name (ARN) of the destination. This is absent for subscription
+        /// filters that deliver to an OTLP endpoint. For those, see <c>otlpDestination</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1)]
@@ -167,6 +168,22 @@ namespace Amazon.CloudWatchLogs.Model
         /// Checks to see if the LogGroupName property is set.
         /// </summary>
         internal bool IsSetLogGroupName() => this.LogGroupName != null;
+
+        /// <summary>
+        /// Gets and sets the property OtlpDestination. 
+        /// <para>
+        /// The configuration of the OTLP endpoint that this subscription filter delivers log
+        /// events to. This is present only for subscription filters created with <c>otlpDestination</c>.
+        /// For these filters, <c>destinationArn</c>, <c>roleArn</c>, and <c>distribution</c>
+        /// are absent. Secret values are never returned, only the ARNs of the secrets.
+        /// </para>
+        /// </summary>
+        public OtlpDestinationConfiguration OtlpDestination { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OtlpDestination property is set.
+        /// </summary>
+        internal bool IsSetOtlpDestination() => this.OtlpDestination != null;
 
         /// <summary>
         /// Gets and sets the property RoleArn. 

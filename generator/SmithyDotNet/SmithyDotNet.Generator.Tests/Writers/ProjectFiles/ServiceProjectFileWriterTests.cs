@@ -182,7 +182,7 @@ public class ServiceProjectFileWriterTests
         Assert.DoesNotContain("System.Net.Http", writer.WriteNetStandard());
     }
 
-    // A service's dependencies (Glacier's custom code calls SQS and SNS) are referenced in metadata order, before Core, as in C2J.
+    // A service's dependencies (Glacier's custom code calls SQS and SNS) are referenced in metadata order, before Core.
     [Theory]
     [InlineData("NetFramework")]
     [InlineData("NetStandard")]
@@ -198,7 +198,7 @@ public class ServiceProjectFileWriterTests
         Assert.True(0 <= sqs && sqs < sns && sns < core);
     }
 
-    // As in C2J, packages with targets go under a condition on those (sorted) targets; one without goes in a plain ItemGroup.
+    // Packages with targets go under a condition on those (sorted) targets; one without goes in a plain ItemGroup.
     [Fact]
     public void NugetDependenciesAreAddedToTheirVariant()
     {

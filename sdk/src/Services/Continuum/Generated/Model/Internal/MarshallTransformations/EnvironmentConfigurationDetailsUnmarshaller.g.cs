@@ -59,6 +59,13 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
                     unmarshalledObject.CodeConfiguration = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("pentestConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = PentestConfigurationDetailsUnmarshaller.Instance;
+                    unmarshalledObject.PentestConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

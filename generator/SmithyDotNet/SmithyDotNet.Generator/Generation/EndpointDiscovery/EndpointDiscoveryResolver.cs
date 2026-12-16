@@ -20,7 +20,7 @@ public static class EndpointDiscoveryResolver
         var operation = operations.SingleOrDefault(o => o.Shape.Id == discovery.Operation)
             ?? throw new GeneratorException($"aws.api#clientEndpointDiscovery names operation '{discovery.Operation}', which the service does not have.");
 
-        // TODO: pass the caller's Operation and Identifiers when the discovery input models them, as C2J does; no service does yet.
+        // TODO: pass the caller's Operation and Identifiers when the discovery input models them; no service does yet.
         if (operation.Input.Members.Count > 0)
         {
             throw new GeneratorException($"Endpoint discovery operation '{operation.Name}' has input members, which are not supported yet.");

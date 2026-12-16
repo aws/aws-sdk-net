@@ -7,7 +7,7 @@ namespace SmithyDotNet.Generator.Generation.Customizations;
 
 /// <summary>
 /// The <c>mergedEnums</c> hook: an enum's values are added to the enum it maps to, and the merged enum gets no
-/// class (S3's <c>ObjectStorageClass</c> into <c>StorageClass</c>). As in C2J, a member targeting the merged enum is still
+/// class (S3's <c>ObjectStorageClass</c> into <c>StorageClass</c>). A member targeting the merged enum is still
 /// typed by its name, so S3 swaps those members to the target with <c>dataTypeSwap</c>.
 /// </summary>
 internal static class MergedEnums

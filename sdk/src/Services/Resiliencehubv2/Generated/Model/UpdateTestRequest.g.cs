@@ -128,5 +128,27 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the TestId property is set.
         /// </summary>
         internal bool IsSetTestId() => this.TestId != null;
+
+        /// <summary>
+        /// Gets and sets the property TestTemplateVersion. 
+        /// <para>
+        /// The version of the custom test template to pin the test to. The test takes the actions,
+        /// evaluation criteria, and duration of that version. Member accounts can use only the
+        /// latest version of a shared test template. You can't change the version of a test that
+        /// you created from a recommended test template.
+        /// </para>
+        ///  
+        /// <para>
+        /// AWS Resilience Hub checks the test boundary and RTO again for the new version. If
+        /// the version can't be used, the operation fails with the message <c>Version N can't
+        /// be used for this test</c>, followed by the reason.
+        /// </para>
+        /// </summary>
+        public string TestTemplateVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestTemplateVersion property is set.
+        /// </summary>
+        internal bool IsSetTestTemplateVersion() => this.TestTemplateVersion != null;
     }
 }

@@ -249,13 +249,17 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Authorize a payment intent with its stored payment connector. Completes provider authorization
-        /// and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or
-        /// CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side
-        /// verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory
-        /// server call that produces the authorization/charge-permission. The partnerCallbackResult
-        /// varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required
-        /// - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+        /// Authorizes a payment intent with its payment connector. For the <c>FUTURE</c> capture
+        /// strategy, the funds are held and the payment intent moves to <c>AUTHORIZED</c>. For
+        /// the <c>INSTANT</c> capture strategy, the funds are captured and the payment intent
+        /// moves to <c>CAPTURED</c>.
+        /// 
+        ///  
+        /// <para>
+        /// For Stripe, this operation verifies the authorization that the buyer confirmed in
+        /// the browser. For PayPal and Amazon Pay, this operation creates the authorization with
+        /// the payment provider.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AuthorizePaymentIntent service method.</param>
         /// <returns>The response from the AuthorizePaymentIntent service method, as returned by BedrockAgentCore.</returns>
@@ -310,13 +314,17 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Authorize a payment intent with its stored payment connector. Completes provider authorization
-        /// and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or
-        /// CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side
-        /// verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory
-        /// server call that produces the authorization/charge-permission. The partnerCallbackResult
-        /// varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required
-        /// - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+        /// Authorizes a payment intent with its payment connector. For the <c>FUTURE</c> capture
+        /// strategy, the funds are held and the payment intent moves to <c>AUTHORIZED</c>. For
+        /// the <c>INSTANT</c> capture strategy, the funds are captured and the payment intent
+        /// moves to <c>CAPTURED</c>.
+        /// 
+        ///  
+        /// <para>
+        /// For Stripe, this operation verifies the authorization that the buyer confirmed in
+        /// the browser. For PayPal and Amazon Pay, this operation creates the authorization with
+        /// the payment provider.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AuthorizePaymentIntent service method.</param>
         /// <param name="cancellationToken">
@@ -663,10 +671,16 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization
-        /// intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization
-        /// released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be
-        /// cancelled. Authentication: IAM or OAuth
+        /// Cancels a payment intent that hasn't been captured. You can cancel a payment intent
+        /// in the <c>CREATED</c>, <c>INITIATED</c>, or <c>AUTHORIZED</c> status. A payment intent
+        /// that the payment provider has authorized has its authorization released (voided).
+        /// The payment intent moves to <c>CANCELLED</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <c>SETUP</c>
+        /// capture strategy, cancellation is supported for Stripe only.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CancelPaymentIntent service method.</param>
         /// <returns>The response from the CancelPaymentIntent service method, as returned by BedrockAgentCore.</returns>
@@ -721,10 +735,16 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization
-        /// intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization
-        /// released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be
-        /// cancelled. Authentication: IAM or OAuth
+        /// Cancels a payment intent that hasn't been captured. You can cancel a payment intent
+        /// in the <c>CREATED</c>, <c>INITIATED</c>, or <c>AUTHORIZED</c> status. A payment intent
+        /// that the payment provider has authorized has its authorization released (voided).
+        /// The payment intent moves to <c>CANCELLED</c>.
+        /// 
+        ///  
+        /// <para>
+        /// Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <c>SETUP</c>
+        /// capture strategy, cancellation is supported for Stripe only.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CancelPaymentIntent service method.</param>
         /// <param name="cancellationToken">
@@ -773,16 +793,27 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
-        /// Settles funds held at Authorize using the intent's partnerAuthorizationReference.
-        /// Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
-        /// INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
-        /// If the provider accepts the capture but has not settled it yet (e.g. PayPal capture
-        /// status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
-        /// in the intent's capturedAmount, and the intent status is unchanged. Do not retry with
-        /// a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent
-        /// call first refreshes pending captures, and GetPaymentIntent lists them. Authentication:
-        /// IAM or OAuth
+        /// Captures funds for a payment intent. For the <c>FUTURE</c> capture strategy, this
+        /// operation captures funds that were held at authorization. For the <c>SETUP</c> capture
+        /// strategy, it charges the saved payment method off-session. You don't call this operation
+        /// for the <c>INSTANT</c> capture strategy, which captures the funds at authorization.
+        /// 
+        ///  
+        /// <para>
+        /// The payment intent moves to <c>CAPTURED</c> when the full amount is captured, or to
+        /// <c>PARTIALLY_CAPTURED</c> when part of it is. Supported for Stripe, PayPal, and Amazon
+        /// Pay payment connectors. Amazon Pay supports one capture per authorization.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the payment provider accepts the capture but hasn't settled it yet, for example
+        /// a PayPal capture with the status <c>PENDING</c>, the capture is returned with the
+        /// status <c>CAPTURE_PENDING</c>. A pending capture isn't counted in the payment intent's
+        /// <c>capturedAmount</c>, and the payment intent status doesn't change. Don't retry with
+        /// a new <c>clientToken</c>, because the capture already exists with the payment provider.
+        /// Later <c>CapturePaymentIntent</c> calls refresh pending captures, and <c>GetPaymentIntent</c>
+        /// lists them.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CapturePaymentIntent service method.</param>
         /// <returns>The response from the CapturePaymentIntent service method, as returned by BedrockAgentCore.</returns>
@@ -837,16 +868,27 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
-        /// Settles funds held at Authorize using the intent's partnerAuthorizationReference.
-        /// Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
-        /// INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
-        /// If the provider accepts the capture but has not settled it yet (e.g. PayPal capture
-        /// status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
-        /// in the intent's capturedAmount, and the intent status is unchanged. Do not retry with
-        /// a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent
-        /// call first refreshes pending captures, and GetPaymentIntent lists them. Authentication:
-        /// IAM or OAuth
+        /// Captures funds for a payment intent. For the <c>FUTURE</c> capture strategy, this
+        /// operation captures funds that were held at authorization. For the <c>SETUP</c> capture
+        /// strategy, it charges the saved payment method off-session. You don't call this operation
+        /// for the <c>INSTANT</c> capture strategy, which captures the funds at authorization.
+        /// 
+        ///  
+        /// <para>
+        /// The payment intent moves to <c>CAPTURED</c> when the full amount is captured, or to
+        /// <c>PARTIALLY_CAPTURED</c> when part of it is. Supported for Stripe, PayPal, and Amazon
+        /// Pay payment connectors. Amazon Pay supports one capture per authorization.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the payment provider accepts the capture but hasn't settled it yet, for example
+        /// a PayPal capture with the status <c>PENDING</c>, the capture is returned with the
+        /// status <c>CAPTURE_PENDING</c>. A pending capture isn't counted in the payment intent's
+        /// <c>capturedAmount</c>, and the payment intent status doesn't change. Don't retry with
+        /// a new <c>clientToken</c>, because the capture already exists with the payment provider.
+        /// Later <c>CapturePaymentIntent</c> calls refresh pending captures, and <c>GetPaymentIntent</c>
+        /// lists them.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CapturePaymentIntent service method.</param>
         /// <param name="cancellationToken">
@@ -1113,8 +1155,8 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
-        /// Authentication: IAM or OAuth
+        /// Creates a URL that the buyer opens to approve the current version of a payment intent.
+        /// The URL is opaque, and it must first be opened before the time in <c>expiresAt</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateBuyerApprovalUrl service method.</param>
         /// <returns>The response from the CreateBuyerApprovalUrl service method, as returned by BedrockAgentCore.</returns>
@@ -1169,8 +1211,8 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
-        /// Authentication: IAM or OAuth
+        /// Creates a URL that the buyer opens to approve the current version of a payment intent.
+        /// The URL is opaque, and it must first be opened before the time in <c>expiresAt</c>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateBuyerApprovalUrl service method.</param>
         /// <param name="cancellationToken">
@@ -1481,10 +1523,17 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Create a new payment intent. A payment intent represents a customer's intention to
-        /// make a payment. It captures the checkout details (line items, total amount, return
-        /// URL) and serves as the entry point for the traditional payment flow before a specific
-        /// connector is selected. Authentication: IAM or OAuth
+        /// Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage
+        /// payment intents, which represent a buyer's intention to pay a merchant. <c>CreatePaymentIntent</c>
+        /// creates a payment intent that records the checkout details, such as the line items,
+        /// the total amount, and the return URL, and the payment connector that processes the
+        /// payment.
+        /// 
+        ///  
+        /// <para>
+        /// Before the payment can proceed, the buyer approves the payment intent through the
+        /// URL that <c>CreateBuyerApprovalUrl</c> returns.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreatePaymentIntent service method.</param>
         /// <returns>The response from the CreatePaymentIntent service method, as returned by BedrockAgentCore.</returns>
@@ -1544,10 +1593,17 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Create a new payment intent. A payment intent represents a customer's intention to
-        /// make a payment. It captures the checkout details (line items, total amount, return
-        /// URL) and serves as the entry point for the traditional payment flow before a specific
-        /// connector is selected. Authentication: IAM or OAuth
+        /// Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage
+        /// payment intents, which represent a buyer's intention to pay a merchant. <c>CreatePaymentIntent</c>
+        /// creates a payment intent that records the checkout details, such as the line items,
+        /// the total amount, and the return URL, and the payment connector that processes the
+        /// payment.
+        /// 
+        ///  
+        /// <para>
+        /// Before the payment can proceed, the buyer approves the payment intent through the
+        /// URL that <c>CreateBuyerApprovalUrl</c> returns.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreatePaymentIntent service method.</param>
         /// <param name="cancellationToken">
@@ -4097,8 +4153,7 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Get a payment intent by ID. Returns the full payment intent record from the database.
-        /// Authentication: IAM or OAuth
+        /// Gets a payment intent, including its checkout details, status, and captures.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPaymentIntent service method.</param>
         /// <returns>The response from the GetPaymentIntent service method, as returned by BedrockAgentCore.</returns>
@@ -4148,8 +4203,7 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Get a payment intent by ID. Returns the full payment intent record from the database.
-        /// Authentication: IAM or OAuth
+        /// Gets a payment intent, including its checkout details, status, and captures.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetPaymentIntent service method.</param>
         /// <param name="cancellationToken">
@@ -5111,10 +5165,10 @@ namespace Amazon.BedrockAgentCore
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Initiate the approved payment intent with its stored payment connector. Creates a
-        /// partner-side payment session only after Buyer Approval is confirmed for the current
-        /// PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded
-        /// by the service. Authentication: IAM or OAuth
+        /// Initiates a payment intent with its payment connector after the buyer approves it.
+        /// This operation creates a payment session with the payment provider, and it succeeds
+        /// only after buyer approval is confirmed for the current version of the payment intent.
+        /// The payment connector is the one that you specified when you created the payment intent.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the InitiatePaymentIntent service method.</param>
         /// <returns>The response from the InitiatePaymentIntent service method, as returned by BedrockAgentCore.</returns>
@@ -5169,10 +5223,10 @@ namespace Amazon.BedrockAgentCore
 #endif
 
         /// <summary>
-        /// Initiate the approved payment intent with its stored payment connector. Creates a
-        /// partner-side payment session only after Buyer Approval is confirmed for the current
-        /// PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded
-        /// by the service. Authentication: IAM or OAuth
+        /// Initiates a payment intent with its payment connector after the buyer approves it.
+        /// This operation creates a payment session with the payment provider, and it succeeds
+        /// only after buyer approval is confirmed for the current version of the payment intent.
+        /// The payment connector is the one that you specified when you created the payment intent.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the InitiatePaymentIntent service method.</param>
         /// <param name="cancellationToken">

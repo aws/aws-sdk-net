@@ -3116,6 +3116,11 @@ namespace Amazon.CertificateManager
     public class PrevalidationType : ConstantClass
     {
         /// <summary>
+        /// Constant DNS for PrevalidationType
+        /// </summary>
+        public static readonly PrevalidationType DNS = new PrevalidationType("DNS");
+
+        /// <summary>
         /// Constant DNS_PREVALIDATION for PrevalidationType
         /// </summary>
         public static readonly PrevalidationType DNS_PREVALIDATION = new PrevalidationType("DNS_PREVALIDATION");

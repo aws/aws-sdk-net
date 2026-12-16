@@ -56,6 +56,17 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ContactListName");
                 context.Writer.WriteStringValue(requestObject.ContactListName);
             }
+
+            if (requestObject.IsSetEmailAddressValidation())
+            {
+                context.Writer.WritePropertyName("EmailAddressValidation");
+                context.Writer.WriteStartObject();
+
+                var marshaller = EmailAddressValidationMarshaller.Instance;
+                marshaller.Marshall(requestObject.EmailAddressValidation, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

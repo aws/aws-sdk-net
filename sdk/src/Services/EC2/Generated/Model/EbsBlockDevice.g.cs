@@ -371,6 +371,19 @@ namespace Amazon.EC2.Model
         internal bool IsSetVolumeInitializationRate() => this.VolumeInitializationRate.HasValue;
 
         /// <summary>
+        /// Gets and sets the property VolumePlacement. 
+        /// <para>
+        /// Reserved for future use.
+        /// </para>
+        /// </summary>
+        public VolumePlacement VolumePlacement { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VolumePlacement property is set.
+        /// </summary>
+        internal bool IsSetVolumePlacement() => this.VolumePlacement != null;
+
+        /// <summary>
         /// Gets and sets the property VolumeSize. 
         /// <para>
         /// The size of the volume, in GiBs. You must specify either a snapshot ID or a volume

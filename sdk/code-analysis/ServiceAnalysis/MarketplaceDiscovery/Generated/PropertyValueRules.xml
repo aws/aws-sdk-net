@@ -76,6 +76,12 @@
     <pattern>^[A-Za-z0-9_/-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResponse.AmendmentAgreementId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.GetOfferResponse.Catalog</property>
     <min>1</min>
     <max>255</max>
@@ -174,6 +180,81 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.GetOfferTermsResponse.NextToken</property>
+    <min>0</min>
+    <max>8192</max>
+    <pattern>^[a-zA-Z0-9+/=]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferRequest.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferRequest.PrincipalOfferId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferResponse.AgreementProposalId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferResponse.Catalog</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferResponse.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferResponse.PrincipalOfferId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferResponse.PrincipalOfferName</property>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest.MaxResults</property>
+    <min>1</min>
+    <max>25</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest.NextToken</property>
+    <min>0</min>
+    <max>8192</max>
+    <pattern>^[a-zA-Z0-9+/=]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsRequest.PrincipalOfferId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsResponse.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetPrincipalOfferTermsResponse.NextToken</property>
     <min>0</min>
     <max>8192</max>
     <pattern>^[a-zA-Z0-9+/=]+$</pattern>
@@ -414,6 +495,99 @@
     <max>4096</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpoint.Description</property>
+    <max>4096</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpoint.EndpointUrl</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https?://.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpoint.EstimatedCostDescription</property>
+    <max>200</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpoint.Name</property>
+    <max>4096</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpointSchema.SchemaUrl</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https?://.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpointUrlParameter.DefaultValue</property>
+    <max>1024</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpointUrlParameter.Description</property>
+    <max>4096</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiEndpointUrlParameter.Name</property>
+    <max>4096</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiIntegrationProtocol.UsageInstructions</property>
+    <max>10000</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiJwksKeySource.JwksUri</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https?://.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiKmsKeySource.AliasArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiKmsKeySource.RoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.ApiRegistrationWithSellerConfiguration.FulfillmentUrl</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https?://.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.BatchGetOfferRequestEntry.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.BatchGetOfferRequestEntry.OfferId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.BatchGetProductRequestEntry.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.BatchGetProductRequestEntry.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.ByolPricingTerm.Id</property>
     <min>1</min>
     <max>256</max>
@@ -488,6 +662,24 @@
     <max>4096</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.CommitmentTerm.CurrencyCode</property>
+    <min>3</min>
+    <max>3</max>
+    <pattern>^[A-Z]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.CommitmentTerm.Id</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[A-Za-z0-9+=;,.@\-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.CommitmentTerm.TotalAmount</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.ConfigurableUpfrontPricingTerm.CurrencyCode</property>
     <min>3</min>
     <max>3</max>
@@ -500,6 +692,24 @@
     <pattern>^[A-Za-z0-9+=;,.@\-_]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.DimensionDiscount.DimensionKey</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.DimensionDiscount.DiscountPercentage</property>
+    <min>1</min>
+    <max>4096</max>
+    <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.DimensionDiscount.DisplayName</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.DimensionLabel.DisplayName</property>
     <min>1</min>
     <max>4096</max>
@@ -510,6 +720,24 @@
     <min>1</min>
     <max>4096</max>
     <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.DiscountPricingTerm.Id</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[A-Za-z0-9+=;,.@\-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.DiscountProduct.Id</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.DiscountProduct.ProductName</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^.*\S.*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.DocumentItem.Url</property>
@@ -561,6 +789,93 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.FulfillmentOptionSummary.DisplayName</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.AgreementProposalId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.AmendmentAgreementId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.Catalog</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.OfferId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.OfferName</property>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetOfferResult.ReplacementAgreementId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_/-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.Catalog</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.ListingId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.Locale</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[^;,]+(\s*,\s*[^;,]+){0,1}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.LogoThumbnailUrl</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^https?://.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.LongDescription</property>
+    <max>32768</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.ProductId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.ProductName</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^.*\S.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.GetProductResult.ShortDescription</property>
     <min>1</min>
     <max>1024</max>
     <pattern>^.*\S.*$</pattern>
@@ -678,6 +993,12 @@
     <min>1</min>
     <max>255</max>
     <pattern>^[\w\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.PaymentProtocol.DisplayName</property>
+    <min>1</min>
+    <max>1024</max>
+    <pattern>^.*\S.*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.PaymentScheduleEntry.ChargeDateOffset</property>
@@ -969,6 +1290,16 @@
     <min>1</min>
     <max>4096</max>
     <pattern>^(.)+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.SellerComplianceDocument.DisplayName</property>
+    <min>1</min>
+    <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MarketplaceDiscovery.Model.SellerComplianceDocument.Value</property>
+    <min>1</min>
+    <max>8192</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MarketplaceDiscovery.Model.SellerEngagement.Value</property>

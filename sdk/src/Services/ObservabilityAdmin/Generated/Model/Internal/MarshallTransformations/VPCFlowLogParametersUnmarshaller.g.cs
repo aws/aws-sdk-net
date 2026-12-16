@@ -67,6 +67,13 @@ namespace Amazon.ObservabilityAdmin.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("TagFieldSpecifications", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<VPCFlowLogTagFieldSpecification, VPCFlowLogTagFieldSpecificationUnmarshaller>(VPCFlowLogTagFieldSpecificationUnmarshaller.Instance);
+                    unmarshalledObject.TagFieldSpecifications = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("TrafficType", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

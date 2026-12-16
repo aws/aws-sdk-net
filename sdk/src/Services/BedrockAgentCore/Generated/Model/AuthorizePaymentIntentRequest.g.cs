@@ -30,20 +30,21 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Container for the parameters to the AuthorizePaymentIntent operation. Authorize a
-    /// payment intent with its stored payment connector. Completes provider authorization
-    /// and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or
-    /// CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side
-    /// verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory
-    /// server call that produces the authorization/charge-permission. The partnerCallbackResult
-    /// varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required
-    /// - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+    /// Container for the parameters to the AuthorizePaymentIntent operation. Authorizes a
+    /// payment intent with its payment connector. For the <c>FUTURE</c> capture strategy,
+    /// the funds are held and the payment intent moves to <c>AUTHORIZED</c>. For the <c>INSTANT</c>
+    /// capture strategy, the funds are captured and the payment intent moves to <c>CAPTURED</c>.
+    /// <para> For Stripe, this operation verifies the authorization that the buyer confirmed
+    /// in the browser. For PayPal and Amazon Pay, this operation creates the authorization
+    /// with the payment provider. </para>
     /// </summary>
     public partial class AuthorizePaymentIntentRequest : AmazonBedrockAgentCoreRequest
     {
         /// <summary>
-        /// Gets and sets the property AgentName. The agent name associated with this request,
-        /// used for observability.
+        /// Gets and sets the property AgentName. 
+        /// <para>
+        /// The agent name associated with this request, used for observability.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 256)]
         public string AgentName { get; set; }
@@ -54,7 +55,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAgentName() => this.AgentName != null;
 
         /// <summary>
-        /// Gets and sets the property ClientToken. Idempotency token to ensure request uniqueness.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 33, Max = 256)]
         public string ClientToken { get; set; }
@@ -65,9 +70,24 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property PartnerCallbackResult. Optional callback result returned
-        /// by the payment partner after browser interaction. Stripe and PayPal do not require
-        /// it in the current flow; Amazon Pay uses it.
+        /// Gets and sets the property PartnerCallbackResult. 
+        /// <para>
+        /// The result that the payment provider returns after the buyer completes the provider's
+        /// checkout. The content depends on the payment provider:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Amazon Pay - Required. The Amazon Pay checkout session ID.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// PayPal - Not required.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Stripe - Not required. The buyer confirms the payment in the browser.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 1, Max = 4096)]
         public string PartnerCallbackResult { get; set; }
@@ -78,8 +98,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPartnerCallbackResult() => this.PartnerCallbackResult != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The ID of the payment intent to authorize
-        /// (must be in INITIATED status).
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent to authorize. The payment intent must be in the <c>INITIATED</c>
+        /// status.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -90,8 +113,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager that
-        /// owns this payment intent.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager that owns this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }
@@ -102,7 +127,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentManagerArn() => this.PaymentManagerArn != null;
 
         /// <summary>
-        /// Gets and sets the property UserId. The user ID associated with this payment intent.
+        /// Gets and sets the property UserId. 
+        /// <para>
+        /// The user ID associated with this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 120)]
         public string UserId { get; set; }

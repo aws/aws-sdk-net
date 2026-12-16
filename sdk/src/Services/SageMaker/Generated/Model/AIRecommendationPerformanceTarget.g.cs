@@ -37,7 +37,12 @@ namespace Amazon.SageMaker.Model
         /// <summary>
         /// Gets and sets the property Constraints. 
         /// <para>
-        /// An array of performance constraints that define the optimization objectives.
+        /// An array with one performance constraint: the metric recommendations are ranked by
+        /// or, where numeric performance targets are enabled, a <c>Target</c> they must meet.
+        /// A job with a numeric performance target can use up to 3 instance types, including
+        /// the instance types from your capacity reservations. With <c>AdapterSource</c>, a <c>Target</c>
+        /// on <c>ttft-ms</c>, <c>throughput</c>, or <c>cost</c> isn't applied, and a <c>Target</c>
+        /// on any other metric is rejected.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

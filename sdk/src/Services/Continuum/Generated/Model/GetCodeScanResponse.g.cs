@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeScanResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Scan. Complete customer-visible scan data.
+        /// Gets and sets the property Scan. 
+        /// <para>
+        /// The scan.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public CodeScanData Scan { get; set; }

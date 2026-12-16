@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Summary of an environment returned in list responses.
+    /// The environment List Entry.
     /// </summary>
     public partial class EnvironmentListEntry
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the environment was created.
-        /// Preserve the existing EnvironmentSummary.createdAt date-time wire format.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentArn. The ARN of the environment.
+        /// Gets and sets the property EnvironmentArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string EnvironmentArn { get; set; }
@@ -58,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentArn() => this.EnvironmentArn != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the environment.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -69,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The customer-visible name of the environment.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -80,7 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The current operational status of the environment.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public EnvironmentStatus Status { get; set; }

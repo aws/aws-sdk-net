@@ -73,6 +73,14 @@ namespace Amazon.Lambda.Model
         }
 
         /// <summary>
+        /// Paginator for ListDurableExecutionJobs operation
+        /// </summary>
+        public IListDurableExecutionJobsPaginator ListDurableExecutionJobs(ListDurableExecutionJobsRequest request)
+        {
+            return new ListDurableExecutionJobsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListDurableExecutionsByFunction operation
         /// </summary>
         public IListDurableExecutionsByFunctionPaginator ListDurableExecutionsByFunction(ListDurableExecutionsByFunctionRequest request)

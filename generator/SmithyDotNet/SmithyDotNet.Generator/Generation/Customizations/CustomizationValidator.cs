@@ -63,7 +63,7 @@ public static class CustomizationValidator
 
         // The convenience hooks name an operation (noArgOverloads, simpleMethods) or a request/structure
         // class (simpleConstructors). The writers only consult them for shapes the model actually has, so a
-        // stale key would otherwise be silently skipped (as in C2J). Fail loudly instead, like every hook
+        // stale key would otherwise be silently skipped. Fail loudly instead, like every hook
         // above — the stale entry must be removed from the customizations file.
         foreach (var operationName in customizations.NoArgOverloads)
         {
@@ -91,7 +91,7 @@ public static class CustomizationValidator
 
                 // Otherwise the key must name a shape in the model; a stale (absent) one throws. Unlike the
                 // other hooks, a present-but-non-structure key is tolerated (the writers only emit a
-                // constructor for an emitted class, skipping it as C2J does): one shared customizations file
+                // constructor for an emitted class, skipping it): one shared customizations file
                 // serves every API version, and a shape that is a structure in one can be a map/list in
                 // another (DynamoDB's Key/KeySchema are structures in 2011-12-05, a map/list in 2012-08-10).
                 CustomizationTransform.FindSingleShape(model, className, $"simpleConstructors['{className}']");
@@ -111,7 +111,7 @@ public static class CustomizationValidator
             var shape = CustomizationTransform.FindSingleShape(model, shapeName, $"excludeShapes['{shapeName}']");
             // An @input/@output structure is only ever its {Op}Request/{Op}Response, so excluding it would do nothing. An
             // input/output without the trait is also a class when a member targets it (S3's NotificationConfiguration), and
-            // only that class is excluded; its {Op}Response is still emitted, as in C2J.
+            // only that class is excluded; its {Op}Response is still emitted.
             // TODO: C2J also skips an {Op}Request/{Op}Response by that name; no service excludes one or an error today.
             if (shape is not (StructureShape or EnumShape) || shape.IsError() || shape.IsInput() || shape.IsOutput())
             {
@@ -430,7 +430,7 @@ public static class CustomizationValidator
         }
     }
 
-    // These hooks name an operation by its C# name, as C2J does, unlike operationModifiers; a modeled name would never match.
+    // These hooks name an operation by its C# name, unlike operationModifiers; a modeled name would never match.
     private static void ValidateOperationKey(SmithyModel model, CustomizationsModel customizations, string operationName, string context)
     {
         if (customizations.OperationName(operationName) is var csharpName && csharpName != operationName)

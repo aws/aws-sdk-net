@@ -87,10 +87,10 @@ namespace Amazon.S3Vectors.Model
         /// </para>
         ///  
         /// <para>
-        /// If the processed dataset size exceeds 1 MB before reaching the <c>maxResults</c> value,
-        /// the operation stops and returns the vectors that are retrieved up to that point, along
-        /// with a <c>nextToken</c> that you can use in a subsequent request to retrieve the next
-        /// set of results.
+        /// If the processed dataset size exceeds 60 MB before reaching the <c>maxResults</c>
+        /// value, the operation stops and returns the vectors that are retrieved up to that point,
+        /// along with a <c>nextToken</c> that you can use in a subsequent request to retrieve
+        /// the next set of results.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1000)]

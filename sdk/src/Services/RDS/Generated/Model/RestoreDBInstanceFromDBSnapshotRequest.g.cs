@@ -1038,6 +1038,60 @@ namespace Amazon.RDS.Model
         internal bool IsSetIops() => this.Iops.HasValue;
 
         /// <summary>
+        /// Gets and sets the property KmsKeyId. 
+        /// <para>
+        /// The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.
+        /// </para>
+        ///  
+        /// <para>
+        /// The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias
+        /// name for the KMS key. To use a KMS key in a different Amazon Web Services account,
+        /// specify the key ARN or alias ARN.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you specify a value for the <c>KmsKeyId</c> parameter, Amazon RDS encrypts the
+        /// restored DB instance with the specified KMS key. You can use this parameter to do
+        /// the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// Encrypt a DB instance that you restore from an unencrypted DB snapshot.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Re-encrypt the restored DB instance with a different KMS key from the one that encrypts
+        /// the DB snapshot.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If you don't specify a value for the <c>KmsKeyId</c> parameter, the following occurs:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// If the DB snapshot in <c>DBSnapshotIdentifier</c> is encrypted, then Amazon RDS encrypts
+        /// the restored DB instance with the KMS key that was used to encrypt the DB snapshot.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// If the DB snapshot in <c>DBSnapshotIdentifier</c> isn't encrypted, then the restored
+        /// DB instance isn't encrypted.
+        /// </para>
+        ///  </li> </ul> <note> 
+        /// <para>
+        /// If you restore from an encrypted DB snapshot that's shared from another Amazon Web
+        /// Services account, then you must specify a value for this parameter.
+        /// </para>
+        ///  </note>
+        /// </summary>
+        public string KmsKeyId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the KmsKeyId property is set.
+        /// </summary>
+        internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
+
+        /// <summary>
         /// Gets and sets the property LicenseModel. 
         /// <para>
         /// License model information for the restored DB instance.

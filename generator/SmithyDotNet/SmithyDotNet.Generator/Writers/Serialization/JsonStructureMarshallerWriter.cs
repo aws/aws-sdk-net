@@ -13,8 +13,8 @@ namespace SmithyDotNet.Generator.Writers.Serialization;
 /// <para />
 /// A request event-stream event uses the same class. Its publisher marshaller calls it with the JSON
 /// object already open, so <c>@eventHeader</c> members go to <c>context.Request.EventHeaders</c> and an
-/// explicit <c>@eventPayload</c> to <c>context.Request.Content</c>, not the body (C2J
-/// <c>JsonRPCStructureMarshaller</c>); see <see cref="MarshallerCommon.WriteEventPayload"/>.
+/// explicit <c>@eventPayload</c> to <c>context.Request.Content</c>, not the body; see
+/// <see cref="MarshallerCommon.WriteEventPayload"/>.
 /// </summary>
 /// <param name="context"></param>
 /// <param name="modelFileName"></param>

@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GitHubAuthorizationConfiguration
     {
         /// <summary>
-        /// Gets and sets the property AuthorizationCode. OAuth authorization code returned by
-        /// GitHub after the user authorizes the application.
+        /// Gets and sets the property AuthorizationCode. 
+        /// <para>
+        /// OAuth authorization code returned by GitHub after the user authorizes the application.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 512)]
         public string AuthorizationCode { get; set; }
@@ -48,9 +50,12 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAuthorizationCode() => this.AuthorizationCode != null;
 
         /// <summary>
-        /// Gets and sets the property RedirectUrl. Optional redirect URL used to obtain the authorization
-        /// code. Must match one of the redirect URLs registered on the GitHub App. If omitted,
-        /// the App's default redirect URL is used. Not stored or returned.
+        /// Gets and sets the property RedirectUrl. 
+        /// <para>
+        /// Optional redirect URL used to obtain the authorization code. Must match one of the
+        /// redirect URLs registered on the GitHub App. If omitted, the App's default redirect
+        /// URL is used. Not stored or returned.
+        /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 9, Max = 2083)]
         public string RedirectUrl { get; set; }
@@ -61,10 +66,12 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRedirectUrl() => this.RedirectUrl != null;
 
         /// <summary>
-        /// Gets and sets the property State. Opaque `state` echoed back by GitHub in its OAuth
-        /// callback. Must match the state that StartIntegrationAuthorization returned to the
-        /// same AWS account; the authorization request must have sent that call's codeChallenge.
-        /// The state can be redeemed once.
+        /// Gets and sets the property State. 
+        /// <para>
+        /// Opaque <c>state</c> echoed back by GitHub in its OAuth callback. Must match the state
+        /// that StartIntegrationAuthorization returned to the same AWS account; the authorization
+        /// request must have sent that call's codeChallenge. The state can be redeemed once.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 1, Max = 1024)]
         public string State { get; set; }

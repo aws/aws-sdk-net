@@ -65,7 +65,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property Type. 
         /// <para>
-        /// The type of this AttachPoint, which will dictate the syntax of the identifier.
+        /// The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.
         /// </para>
         ///  
         /// <para>

@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GetResourcePolicyRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property Arn. The ARN of a resource in the caller's account.
+        /// Gets and sets the property Arn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string Arn { get; set; }

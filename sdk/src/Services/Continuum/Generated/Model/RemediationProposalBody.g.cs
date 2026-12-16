@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class RemediationProposalBody
     {
         /// <summary>
-        /// Gets and sets the property Filename. Filename the producer suggests for the patch,
-        /// when it named one.
+        /// Gets and sets the property Filename. 
+        /// <para>
+        /// The filename.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string Filename { get; set; }
@@ -48,8 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFilename() => this.Filename != null;
 
         /// <summary>
-        /// Gets and sets the property Format. The patch's wire format, which determines how to
-        /// apply it. Absent when the producer recorded a format with no mapping yet.
+        /// Gets and sets the property Format. 
+        /// <para>
+        /// The format.
+        /// </para>
         /// </summary>
         public PatchFormat Format { get; set; }
 
@@ -59,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFormat() => this.Format != null;
 
         /// <summary>
-        /// Gets and sets the property Patch. The patch exactly as the remediation agent produced
-        /// it, unmodified.
+        /// Gets and sets the property Patch. 
+        /// <para>
+        /// The patch.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 5242880)]
         public string Patch { get; set; }
@@ -71,10 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatch() => this.Patch != null;
 
         /// <summary>
-        /// Gets and sets the property PatchSha256. SHA-256 of the patch bytes in lowercase hex,
-        /// as recorded by the producer. Lets a caller confirm the patch it applies is byte-for-byte
-        /// the one that was reviewed. Computed over the patch bytes, so it is verifiable against
-        /// `patch` without trusting this value.
+        /// Gets and sets the property PatchSha256. 
+        /// <para>
+        /// The patch Sha256.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 64, Max = 64)]
         public string PatchSha256 { get; set; }

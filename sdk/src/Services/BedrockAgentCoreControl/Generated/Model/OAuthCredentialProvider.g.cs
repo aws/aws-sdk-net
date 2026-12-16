@@ -72,6 +72,24 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetDefaultReturnUrl() => this.DefaultReturnUrl != null;
 
         /// <summary>
+        /// Gets and sets the property EnableScopeDiscovery. 
+        /// <para>
+        /// Specifies whether the gateway discovers the OAuth scopes that an MCP server target
+        /// requires. When set to <c>true</c>, the gateway sends unauthenticated requests to the
+        /// MCP server before it requests an access token. It adds the scopes from the <c>WWW-Authenticate</c>
+        /// header of each <c>401</c> response to the scopes in <c>scopes</c>. When set to <c>false</c>
+        /// or omitted, the gateway uses only the scopes in <c>scopes</c>. This setting has no
+        /// effect on other target types.
+        /// </para>
+        /// </summary>
+        public bool? EnableScopeDiscovery { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EnableScopeDiscovery property is set.
+        /// </summary>
+        internal bool IsSetEnableScopeDiscovery() => this.EnableScopeDiscovery.HasValue;
+
+        /// <summary>
         /// Gets and sets the property GrantType. 
         /// <para>
         /// Specifies the kind of credentials to use for authorization:

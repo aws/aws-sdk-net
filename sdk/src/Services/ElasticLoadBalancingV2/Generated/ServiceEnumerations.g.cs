@@ -906,6 +906,88 @@ namespace Amazon.ElasticLoadBalancingV2
     }
 
     /// <summary>
+    /// Constants used for properties of type QuicCidEncryptionSecretReasonEnum.
+    /// </summary>
+    public class QuicCidEncryptionSecretReasonEnum : ConstantClass
+    {
+        /// <summary>
+        /// Constant SecretAccessDenied for QuicCidEncryptionSecretReasonEnum
+        /// </summary>
+        public static readonly QuicCidEncryptionSecretReasonEnum SecretAccessDenied = new QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied");
+
+        /// <summary>
+        /// Constant SecretDeleted for QuicCidEncryptionSecretReasonEnum
+        /// </summary>
+        public static readonly QuicCidEncryptionSecretReasonEnum SecretDeleted = new QuicCidEncryptionSecretReasonEnum("Secret.Deleted");
+
+        /// <summary>
+        /// Constructs a custom QuicCidEncryptionSecretReasonEnum for a value not among the defined constants.
+        /// </summary>
+        public QuicCidEncryptionSecretReasonEnum(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static QuicCidEncryptionSecretReasonEnum FindValue(string value)
+        {
+            return FindValue<QuicCidEncryptionSecretReasonEnum>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator QuicCidEncryptionSecretReasonEnum(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type QuicCidEncryptionSecretStatusEnum.
+    /// </summary>
+    public class QuicCidEncryptionSecretStatusEnum : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for QuicCidEncryptionSecretStatusEnum
+        /// </summary>
+        public static readonly QuicCidEncryptionSecretStatusEnum Active = new QuicCidEncryptionSecretStatusEnum("active");
+
+        /// <summary>
+        /// Constant Impaired for QuicCidEncryptionSecretStatusEnum
+        /// </summary>
+        public static readonly QuicCidEncryptionSecretStatusEnum Impaired = new QuicCidEncryptionSecretStatusEnum("impaired");
+
+        /// <summary>
+        /// Constructs a custom QuicCidEncryptionSecretStatusEnum for a value not among the defined constants.
+        /// </summary>
+        public QuicCidEncryptionSecretStatusEnum(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static QuicCidEncryptionSecretStatusEnum FindValue(string value)
+        {
+            return FindValue<QuicCidEncryptionSecretStatusEnum>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator QuicCidEncryptionSecretStatusEnum(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RedirectActionStatusCodeEnum.
     /// </summary>
     public class RedirectActionStatusCodeEnum : ConstantClass

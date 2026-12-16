@@ -173,7 +173,7 @@ public class CollectionElementCodegenTests
     [Fact]
     public void RequestMarshaller_WritesIntListElements()
     {
-        // Non-sparse collection elements are non-nullable (List<int>), so no `.Value` unwrap - matches C2J.
+        // Non-sparse collection elements are non-nullable (List<int>), so no `.Value` unwrap.
         Assert.Contains("foreach (var publicRequestCountsListValue in publicRequest.Counts)", _requestMarshaller);
         Assert.Contains("context.Writer.WriteNumberValue(publicRequestCountsListValue);", _requestMarshaller);
     }
@@ -242,7 +242,7 @@ public class CollectionElementCodegenTests
     public void RequestStructure_SparseCollections_HaveNullableValueTypeElements()
     {
         // Non-sparse collection elements are non-nullable (List<int>); @sparse ones are nullable
-        // (List<int?>), matching the C2J-generated SDK. Reference-type elements are unchanged.
+        // (List<int?>). Reference-type elements are unchanged.
         Assert.Contains("public List<int?> SparseCounts", _requestStructure);
         Assert.Contains("public List<string> SparseTags", _requestStructure);
         Assert.Contains("public Dictionary<string, string> SparseLabels", _requestStructure);
@@ -261,7 +261,7 @@ public class CollectionElementCodegenTests
     public void RequestMarshaller_SparseStringListElements_WriteBareValues()
     {
         // A null string element already writes JSON null via WriteStringValue, so the sparse list
-        // path only null-guards value types - matches C2J.
+        // path only null-guards value types.
         Assert.Contains("context.Writer.WriteStringValue(publicRequestSparseTagsListValue);", _requestMarshaller);
         Assert.DoesNotContain("if (publicRequestSparseTagsListValue", _requestMarshaller);
     }
@@ -269,7 +269,7 @@ public class CollectionElementCodegenTests
     [Fact]
     public void RequestMarshaller_SparseMapValues_NullCheckEveryKind()
     {
-        // A sparse map null-guards every value kind, strings included - matches C2J.
+        // A sparse map null-guards every value kind, strings included.
         Assert.Contains("if (publicRequestSparseLabelsValue == null)", _requestMarshaller);
         Assert.Contains("context.Writer.WriteStringValue(publicRequestSparseLabelsValue);", _requestMarshaller);
         Assert.Contains("if (publicRequestSparseAmountsValue == null)", _requestMarshaller);

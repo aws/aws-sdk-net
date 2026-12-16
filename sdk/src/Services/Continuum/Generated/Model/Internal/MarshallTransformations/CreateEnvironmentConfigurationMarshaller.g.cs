@@ -55,6 +55,17 @@ namespace Amazon.Continuum.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+
+            if (requestObject.IsSetPentestConfiguration())
+            {
+                context.Writer.WritePropertyName("pentestConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PentestConfigurationInputMarshaller.Instance;
+                marshaller.Marshall(requestObject.PentestConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

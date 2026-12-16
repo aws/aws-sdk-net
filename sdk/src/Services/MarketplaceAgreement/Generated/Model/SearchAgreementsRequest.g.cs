@@ -61,13 +61,15 @@ namespace Amazon.MarketplaceAgreement.Model
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>ResourceIdentifier</c> – The unique identifier of the resource.
+        ///  <c>ResourceIdentifier</c> – The unique identifier of the resource. This filter is
+        /// supported for a <c>PurchaseAgreement</c>, not for a <c>PrincipalPurchaseAgreement</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
         ///  <c>ResourceType</c> – Type of the resource, which is the product (<c>AmiProduct</c>,
         /// <c>ContainerProduct</c>, <c>SaaSProduct</c>, <c>ProfessionalServicesProduct</c>, or
-        /// <c>MachineLearningProduct</c>).
+        /// <c>MachineLearningProduct</c>). This filter is supported for a <c>PurchaseAgreement</c>,
+        /// not for a <c>PrincipalPurchaseAgreement</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -120,7 +122,8 @@ namespace Amazon.MarketplaceAgreement.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>AgreementType</c> – The type of agreement. Supported value includes <c>PurchaseAgreement</c>.
+        ///  <c>AgreementType</c> – The type of agreement. Supported values include <c>PurchaseAgreement</c>
+        /// and <c>PrincipalPurchaseAgreement</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -156,12 +159,18 @@ namespace Amazon.MarketplaceAgreement.Model
         /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// A proposer can use any combination of the preceding filters along with <c>AgreementType</c>,
-        /// which is required.
+        /// The <c>PartyType</c> filter is required. If you omit <c>AgreementType</c>, the search
+        /// returns <c>PurchaseAgreement</c> agreements.
         /// </para>
         ///  
         /// <para>
-        /// The following filter combinations are supported when the <c>PartyType</c> is <c>Acceptor</c>:
+        /// When the <c>PartyType</c> is <c>Proposer</c>, you can use any combination of the preceding
+        /// filters that the requested agreement type supports.
+        /// </para>
+        ///  
+        /// <para>
+        /// The following filter combinations are supported when the <c>PartyType</c> is <c>Acceptor</c>
+        /// and the <c>AgreementType</c> is <c>PurchaseAgreement</c>:
         /// </para>
         ///  <ul> <li> 
         /// <para>
@@ -235,6 +244,27 @@ namespace Amazon.MarketplaceAgreement.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>AgreementType</c> + <c>OfferSetId</c> + <c>Status</c> + <c>EndTime</c> 
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The following filter combinations are supported when the <c>PartyType</c> is <c>Acceptor</c>
+        /// and the <c>AgreementType</c> is <c>PrincipalPurchaseAgreement</c>:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>AgreementType</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AgreementType</c> + <c>Status</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AgreementType</c> + <c>EndTime</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AgreementType</c> + <c>Status</c> + <c>EndTime</c> 
         /// </para>
         ///  </li> </ul> <note> 
         /// <para>

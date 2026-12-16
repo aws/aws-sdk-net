@@ -56,6 +56,17 @@ namespace Amazon.PaymentCryptographyData.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetStoredPinBlock())
+            {
+                context.Writer.WritePropertyName("StoredPinBlock");
+                context.Writer.WriteStartObject();
+
+                var marshaller = StoredPinBlockVerificationMarshaller.Instance;
+                marshaller.Marshall(requestObject.StoredPinBlock, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetVisaPin())
             {
                 context.Writer.WritePropertyName("VisaPin");

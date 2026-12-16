@@ -1372,6 +1372,9 @@ namespace Amazon.ElementalInference
         /// <exception cref="Amazon.ElementalInference.Model.AccessDeniedException">
         /// You do not have sufficient access to perform this action.
         /// </exception>
+        /// <exception cref="Amazon.ElementalInference.Model.ConflictException">
+        /// The request could not be completed due to a conflict.
+        /// </exception>
         /// <exception cref="Amazon.ElementalInference.Model.InternalServerErrorException">
         /// An internal server error occurred. This is a temporary condition and the request can
         /// be retried. If the problem persists, contact AWS Support.
@@ -1420,6 +1423,9 @@ namespace Amazon.ElementalInference
         /// <returns>The response from the DeleteFeedPolicy service method, as returned by ElementalInference.</returns>
         /// <exception cref="Amazon.ElementalInference.Model.AccessDeniedException">
         /// You do not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.ElementalInference.Model.ConflictException">
+        /// The request could not be completed due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.ElementalInference.Model.InternalServerErrorException">
         /// An internal server error occurred. This is a temporary condition and the request can

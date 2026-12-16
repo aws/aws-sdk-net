@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Provider-specific details for an integration. Exactly one member is present.
+    /// Provider-specific details for an integration. Only one member will be present.
     /// </summary>
     public partial class ProviderDetails
     {
@@ -63,7 +63,8 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property S3. 
         /// <para>
-        /// Public details for a customer-managed S3 integration.
+        /// Public details for a customer-managed S3 integration. The sensitive external ID is
+        /// intentionally omitted.
         /// </para>
         /// </summary>
         public S3Details S3 { get; set; }

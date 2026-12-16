@@ -5121,6 +5121,10 @@
     <pattern>^[a-z]+\-[0-9a-z\-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.DescribeReservedCapacityResponse.AvailabilityZoneId</property>
+    <pattern>^[a-z]{3}\d-az\d$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.DescribeReservedCapacityResponse.AvailableInstanceCount</property>
     <min>0</min>
   </property-value-rule>
@@ -10050,6 +10054,18 @@
     <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.UpdateTrainingPlanRequest.TrainingPlanArn</property>
+    <min>50</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-plan/.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.UpdateTrainingPlanResponse.TrainingPlanArn</property>
+    <min>50</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-plan/.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.UpdateTrialRequest.DisplayName</property>
     <min>1</min>
     <max>120</max>
@@ -10218,6 +10234,16 @@
     <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:ai-benchmark-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit.MaxAcceleratorDevices</property>
+    <min>1</min>
+    <max>8000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationConstraint.Target</property>
+    <min>0</min>
+    <max>1000000000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.AIRecommendationDeploymentConfiguration.MinCpuMemoryRequiredInMb</property>
     <min>1</min>
   </property-value-rule>
@@ -10232,6 +10258,14 @@
     <min>0</min>
     <max>1024</max>
     <pattern>^(https|s3)://([^/]+)/?(.*)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationEstimatedCost.CostPerMillionTokens</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationEstimatedCost.HourlyPrice</property>
+    <min>0</min>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.AIRecommendationJobSummary.AIRecommendationJobArn</property>
@@ -10279,6 +10313,26 @@
     <min>0</min>
     <max>1024</max>
     <pattern>^(https|s3)://([^/]+)/?(.*)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationPriceFilter.Field</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationPriceFilter.Value</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationPriceSource.ServiceCode</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationTargetEvaluation.Target</property>
+    <min>0</min>
+    <max>1000000000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.AIWorkloadConfigSummary.AIWorkloadConfigArn</property>
@@ -15014,7 +15068,7 @@
   <property-value-rule>
     <property>Amazon.SageMaker.Model.ModelMonitorSampling.MaxRecords</property>
     <min>1</min>
-    <max>5000</max>
+    <max>10000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.ModelMonitorSampling.SamplingPercentage</property>
@@ -15862,6 +15916,12 @@
     <min>1</min>
     <max>32</max>
     <pattern>^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.PartnerAppEventBridgeConfiguration.EventBusName</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^[/\.\-_A-Za-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.PartnerAppMaintenanceConfig.MaintenanceWindowStart</property>
@@ -16826,6 +16886,10 @@
     <min>1</min>
     <max>32</max>
     <pattern>^[a-z]+\-[0-9a-z\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.ReservedCapacityOffering.AvailabilityZoneId</property>
+    <pattern>^[a-z]{3}\d-az\d$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.ReservedCapacityOffering.DurationHours</property>

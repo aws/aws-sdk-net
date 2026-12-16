@@ -336,6 +336,11 @@
     <max>600</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.VPCLattice.Model.CreateServiceRequest.MaxRequestDurationSeconds</property>
+    <min>60</min>
+    <max>1800</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.VPCLattice.Model.CreateServiceRequest.Name</property>
     <min>3</min>
     <max>40</max>
@@ -367,6 +372,11 @@
     <property>Amazon.VPCLattice.Model.CreateServiceResponse.IdleTimeoutSeconds</property>
     <min>60</min>
     <max>600</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.VPCLattice.Model.CreateServiceResponse.MaxRequestDurationSeconds</property>
+    <min>60</min>
+    <max>1800</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.VPCLattice.Model.CreateServiceResponse.Name</property>
@@ -1067,6 +1077,11 @@
     <property>Amazon.VPCLattice.Model.GetServiceResponse.IdleTimeoutSeconds</property>
     <min>60</min>
     <max>600</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.VPCLattice.Model.GetServiceResponse.MaxRequestDurationSeconds</property>
+    <min>60</min>
+    <max>1800</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.VPCLattice.Model.GetServiceResponse.Name</property>
@@ -1924,6 +1939,11 @@
     <max>600</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.VPCLattice.Model.UpdateServiceRequest.MaxRequestDurationSeconds</property>
+    <min>60</min>
+    <max>1800</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.VPCLattice.Model.UpdateServiceRequest.ServiceIdentifier</property>
     <min>17</min>
     <max>2048</max>
@@ -1955,6 +1975,11 @@
     <property>Amazon.VPCLattice.Model.UpdateServiceResponse.IdleTimeoutSeconds</property>
     <min>60</min>
     <max>600</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.VPCLattice.Model.UpdateServiceResponse.MaxRequestDurationSeconds</property>
+    <min>60</min>
+    <max>1800</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.VPCLattice.Model.UpdateServiceResponse.Name</property>

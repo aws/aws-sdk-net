@@ -31,7 +31,8 @@ namespace Amazon.SimpleEmailV2.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteContactList operation. Deletes a contact
-    /// list and all of the contacts on that list.
+    /// list and all of the contacts on that list. <para> While a configuration set uses the
+    /// contact list in its <c>ContactListOptions</c>, the request fails. </para>
     /// </summary>
     public partial class DeleteContactListRequest : AmazonSimpleEmailServiceV2Request
     {

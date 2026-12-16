@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class EnvironmentSourceConfiguration
     {
         /// <summary>
-        /// Gets and sets the property RepositorySources. Explicit repository selections from
-        /// previously-created integrations.
+        /// Gets and sets the property RepositorySources. 
+        /// <para>
+        /// The repository Sources.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -53,7 +55,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRepositorySources() => this.RepositorySources != null && (this.RepositorySources.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property S3Sources. S3 sources backed by previously-created S3 integrations.
+        /// Gets and sets the property S3Sources. 
+        /// <para>
+        /// The s3 Sources.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

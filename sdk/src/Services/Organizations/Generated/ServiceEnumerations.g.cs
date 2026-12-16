@@ -403,6 +403,11 @@ namespace Amazon.Organizations
         public static readonly ConstraintViolationExceptionReason INVALID_PAYMENT_INSTRUMENT = new ConstraintViolationExceptionReason("INVALID_PAYMENT_INSTRUMENT");
 
         /// <summary>
+        /// Constant INVALID_RESOURCE_STATE for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason INVALID_RESOURCE_STATE = new ConstraintViolationExceptionReason("INVALID_RESOURCE_STATE");
+
+        /// <summary>
         /// Constant MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE for ConstraintViolationExceptionReason
         /// </summary>
         public static readonly ConstraintViolationExceptionReason MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE = new ConstraintViolationExceptionReason("MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE");
@@ -451,6 +456,36 @@ namespace Amazon.Organizations
         /// Constant MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED for ConstraintViolationExceptionReason
         /// </summary>
         public static readonly ConstraintViolationExceptionReason MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = new ConstraintViolationExceptionReason("MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED");
+
+        /// <summary>
+        /// Constant ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED = new ConstraintViolationExceptionReason("ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED");
+
+        /// <summary>
+        /// Constant ONE_TIME_PASSCODE_EXPIRED for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason ONE_TIME_PASSCODE_EXPIRED = new ConstraintViolationExceptionReason("ONE_TIME_PASSCODE_EXPIRED");
+
+        /// <summary>
+        /// Constant ONE_TIME_PASSCODE_INVALID for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason ONE_TIME_PASSCODE_INVALID = new ConstraintViolationExceptionReason("ONE_TIME_PASSCODE_INVALID");
+
+        /// <summary>
+        /// Constant ONE_TIME_PASSCODE_NOT_APPLICABLE for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason ONE_TIME_PASSCODE_NOT_APPLICABLE = new ConstraintViolationExceptionReason("ONE_TIME_PASSCODE_NOT_APPLICABLE");
+
+        /// <summary>
+        /// Constant ONE_TIME_PASSCODE_REQUIRED for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason ONE_TIME_PASSCODE_REQUIRED = new ConstraintViolationExceptionReason("ONE_TIME_PASSCODE_REQUIRED");
+
+        /// <summary>
+        /// Constant ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED for ConstraintViolationExceptionReason
+        /// </summary>
+        public static readonly ConstraintViolationExceptionReason ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED = new ConstraintViolationExceptionReason("ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED");
 
         /// <summary>
         /// Constant ORGANIZATION_NOT_IN_ALL_FEATURES_MODE for ConstraintViolationExceptionReason
@@ -1047,6 +1082,11 @@ namespace Amazon.Organizations
         /// Constant TRANSFER_TYPE for HandshakeResourceType
         /// </summary>
         public static readonly HandshakeResourceType TRANSFER_TYPE = new HandshakeResourceType("TRANSFER_TYPE");
+
+        /// <summary>
+        /// Constant VERIFICATION_METHOD for HandshakeResourceType
+        /// </summary>
+        public static readonly HandshakeResourceType VERIFICATION_METHOD = new HandshakeResourceType("VERIFICATION_METHOD");
 
         /// <summary>
         /// Constructs a custom HandshakeResourceType for a value not among the defined constants.

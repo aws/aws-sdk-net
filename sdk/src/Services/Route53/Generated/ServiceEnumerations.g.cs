@@ -702,6 +702,11 @@ namespace Amazon.Route53
         public static readonly CloudWatchRegion SaEast1 = new CloudWatchRegion("sa-east-1");
 
         /// <summary>
+        /// Constant SaWest1 for CloudWatchRegion
+        /// </summary>
+        public static readonly CloudWatchRegion SaWest1 = new CloudWatchRegion("sa-west-1");
+
+        /// <summary>
         /// Constant UsEast1 for CloudWatchRegion
         /// </summary>
         public static readonly CloudWatchRegion UsEast1 = new CloudWatchRegion("us-east-1");
@@ -1793,6 +1798,11 @@ namespace Amazon.Route53
         public static readonly ResourceRecordSetRegion SaEast1 = new ResourceRecordSetRegion("sa-east-1");
 
         /// <summary>
+        /// Constant SaWest1 for ResourceRecordSetRegion
+        /// </summary>
+        public static readonly ResourceRecordSetRegion SaWest1 = new ResourceRecordSetRegion("sa-west-1");
+
+        /// <summary>
         /// Constant UsEast1 for ResourceRecordSetRegion
         /// </summary>
         public static readonly ResourceRecordSetRegion UsEast1 = new ResourceRecordSetRegion("us-east-1");
@@ -2160,6 +2170,11 @@ namespace Amazon.Route53
         /// Constant SaEast1 for VPCRegion
         /// </summary>
         public static readonly VPCRegion SaEast1 = new VPCRegion("sa-east-1");
+
+        /// <summary>
+        /// Constant SaWest1 for VPCRegion
+        /// </summary>
+        public static readonly VPCRegion SaWest1 = new VPCRegion("sa-west-1");
 
         /// <summary>
         /// Constant UsEast1 for VPCRegion

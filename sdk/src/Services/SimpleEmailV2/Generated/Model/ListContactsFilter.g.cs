@@ -35,6 +35,32 @@ namespace Amazon.SimpleEmailV2.Model
     public partial class ListContactsFilter
     {
         /// <summary>
+        /// Gets and sets the property AttributeFilter. 
+        /// <para>
+        /// The filter that selects contacts by the values of their contact attributes. You can't
+        /// use this filter together with <c>FilteredStatus</c> or <c>TopicFilter</c>. If you
+        /// do, Amazon SES API v2 rejects the request with a <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This filter selects contacts by their attribute values, so the contacts that it returns
+        /// reveal those values. A <c>ListContacts</c> request that contains this filter therefore
+        /// also requires permission for <c>ses:GetContact</c> on the contact list, in addition
+        /// to <c>ses:ListContacts</c>. Without that permission, the request fails with an <c>AccessDeniedException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// This filter doesn't return attribute data. To return attributes, use <c>AttributesToGet</c>.
+        /// </para>
+        /// </summary>
+        public ContactAttributeFilter AttributeFilter { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AttributeFilter property is set.
+        /// </summary>
+        internal bool IsSetAttributeFilter() => this.AttributeFilter != null;
+
+        /// <summary>
         /// Gets and sets the property FilteredStatus. 
         /// <para>
         /// The status by which you are filtering: <c>OPT_IN</c> or <c>OPT_OUT</c>.

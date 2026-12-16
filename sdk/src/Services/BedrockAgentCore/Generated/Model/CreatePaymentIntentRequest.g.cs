@@ -30,17 +30,21 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Container for the parameters to the CreatePaymentIntent operation. Create a new payment
-    /// intent. A payment intent represents a customer's intention to make a payment. It captures
-    /// the checkout details (line items, total amount, return URL) and serves as the entry
-    /// point for the traditional payment flow before a specific connector is selected. Authentication:
-    /// IAM or OAuth
+    /// Container for the parameters to the CreatePaymentIntent operation. Amazon Bedrock
+    /// AgentCore Payments (AgentCore Payments) lets you create and manage payment intents,
+    /// which represent a buyer's intention to pay a merchant. <c>CreatePaymentIntent</c>
+    /// creates a payment intent that records the checkout details, such as the line items,
+    /// the total amount, and the return URL, and the payment connector that processes the
+    /// payment. <para> Before the payment can proceed, the buyer approves the payment intent
+    /// through the URL that <c>CreateBuyerApprovalUrl</c> returns. </para>
     /// </summary>
     public partial class CreatePaymentIntentRequest : AmazonBedrockAgentCoreRequest
     {
         /// <summary>
-        /// Gets and sets the property AgentName. The agent name associated with this request,
-        /// used for observability.
+        /// Gets and sets the property AgentName. 
+        /// <para>
+        /// The agent name associated with this request, used for observability.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 256)]
         public string AgentName { get; set; }
@@ -51,8 +55,28 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAgentName() => this.AgentName != null;
 
         /// <summary>
-        /// Gets and sets the property CaptureStrategy. The capture timing strategy (INSTANT |
-        /// FUTURE).
+        /// Gets and sets the property CaptureStrategy. 
+        /// <para>
+        /// When the funds are captured. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>INSTANT</c> - Captures the funds when the payment intent is authorized.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>FUTURE</c> - Holds the funds when the payment intent is authorized, so that you
+        /// can capture them later with <c>CapturePaymentIntent</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SETUP</c> - Saves a payment method without charging it. The service starts a Stripe-hosted
+        /// Checkout Session in setup mode. Later <c>CapturePaymentIntent</c> calls charge the
+        /// saved payment method off-session, one or more times, until the charges reach the total
+        /// amount. Use it with the <c>UPTO</c> amount mode. Supported for Stripe payment connectors
+        /// only.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public CaptureStrategy CaptureStrategy { get; set; }
@@ -63,8 +87,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCaptureStrategy() => this.CaptureStrategy != null;
 
         /// <summary>
-        /// Gets and sets the property CheckoutDetails. The checkout details for this payment
-        /// intent including line items and total amount.
+        /// Gets and sets the property CheckoutDetails. 
+        /// <para>
+        /// The checkout details for this payment intent, including the line items and the total
+        /// amount.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntentCheckoutDetails CheckoutDetails { get; set; }
@@ -75,7 +102,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCheckoutDetails() => this.CheckoutDetails != null;
 
         /// <summary>
-        /// Gets and sets the property ClientToken. Idempotency token to ensure request uniqueness.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 33, Max = 256)]
         public string ClientToken { get; set; }
@@ -86,8 +117,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentConnectorId. The connector used for this payment
-        /// intent.
+        /// Gets and sets the property PaymentConnectorId. 
+        /// <para>
+        /// The ID of the payment connector that processes this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 211)]
         public string PaymentConnectorId { get; set; }
@@ -98,8 +131,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentConnectorId() => this.PaymentConnectorId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager that
-        /// owns this payment intent.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager that owns this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }
@@ -110,7 +145,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentManagerArn() => this.PaymentManagerArn != null;
 
         /// <summary>
-        /// Gets and sets the property UserId. The user ID associated with this payment intent.
+        /// Gets and sets the property UserId. 
+        /// <para>
+        /// The user ID associated with this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 120)]
         public string UserId { get; set; }

@@ -66,6 +66,13 @@ namespace Amazon.Omics.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("configuration", targetDepth, ref reader))
+                {
+                    var unmarshaller = ConfigurationDetailsUnmarshaller.Instance;
+                    unmarshalledObject.Configuration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("cpus", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableIntUnmarshaller.Instance;
@@ -126,6 +133,13 @@ namespace Amazon.Omics.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.Name = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("networkingMode", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.NetworkingMode = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

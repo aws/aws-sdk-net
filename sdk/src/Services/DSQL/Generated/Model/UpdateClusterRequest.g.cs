@@ -32,14 +32,22 @@ namespace Amazon.DSQL.Model
     /// <summary>
     /// Container for the parameters to the UpdateCluster operation. The <i>UpdateCluster</i>
     /// API allows you to modify both single-Region and multi-Region cluster configurations.
-    /// With the <i>multiRegionProperties</i> parameter, you can add or modify witness Region
-    /// support and manage peer relationships with clusters in other Regions. <note> <para>
-    /// Note that updating multi-Region clusters requires additional IAM permissions beyond
-    /// those needed for standard cluster updates, as detailed in the Permissions section.
-    /// </para> </note> <para> <b>Required permissions</b> </para> <dl> <dt>dsql:UpdateCluster</dt>
-    /// <dd> <para> Permission to update a DSQL cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
-    /// </c> </para> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <para> Permission
-    /// to configure multi-Region properties for a cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+    /// With the <i>multiRegionProperties</i> parameter, you can set the witness Region and
+    /// peer clusters of a multi-Region cluster. <note> <para> <i>UpdateCluster</i> accepts
+    /// <i>multiRegionProperties</i> when a multi-Region cluster is in the <c>PENDING_SETUP</c>
+    /// state. After peering completes, <i>UpdateCluster</i> rejects any request that includes
+    /// <i>multiRegionProperties</i>. To use a different witness Region or peer clusters,
+    /// create a new multi-Region cluster. </para> <para> Note that updating multi-Region
+    /// clusters requires additional IAM permissions beyond those needed for standard cluster
+    /// updates, as detailed in the Permissions section. </para> </note> <para> <b>Required
+    /// permissions</b> </para> <dl> <dt>dsql:UpdateCluster</dt> <dd> <para> Permission to
+    /// update a DSQL cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+    /// </c> </para> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd>
+    /// <para> With this permission, you can set the cluster's recovery period. You need this
+    /// permission when you specify <c>recoveryPeriodInDays</c>. </para> <para> Resources:
+    /// <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </c> </para>
+    /// </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <para> Permission to
+    /// configure multi-Region properties for a cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
     /// </c> </para> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <para> Permission to retrieve
     /// cluster information. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
     /// </c> </para> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <para> Permission to add peer
@@ -173,5 +181,21 @@ namespace Amazon.DSQL.Model
         /// Checks to see if the MultiRegionProperties property is set.
         /// </summary>
         internal bool IsSetMultiRegionProperties() => this.MultiRegionProperties != null;
+
+        /// <summary>
+        /// Gets and sets the property RecoveryPeriodInDays. 
+        /// <para>
+        /// The number of days that you can recover the cluster to an earlier point in time. To
+        /// opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter,
+        /// the recovery period doesn't change.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 35)]
+        public int? RecoveryPeriodInDays { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecoveryPeriodInDays property is set.
+        /// </summary>
+        internal bool IsSetRecoveryPeriodInDays() => this.RecoveryPeriodInDays.HasValue;
     }
 }

@@ -66,6 +66,12 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Interconnect.Model.GetPartnerAvailabilitySearchRequest.SearchIdentifier</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Interconnect.Model.ListAttachPointsRequest.EnvironmentId</property>
     <min>1</min>
     <max>64</max>
@@ -120,10 +126,42 @@
     <max>1024</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Interconnect.Model.ListPartnerAvailabilitySearchesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.ListPartnerAvailabilitySearchesRequest.NextToken</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.ListPartnerAvailabilitySearchesResponse.NextToken</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Interconnect.Model.ListTagsForResourceRequest.Arn</property>
     <min>59</min>
     <max>150</max>
     <pattern>^arn:aws[a-z-]*:interconnect:[^:]+:[0-9]{12}:connection/(mcc|lmcc)-[a-z0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.StartPartnerAvailabilitySearchRequest.Bandwidth</property>
+    <min>1</min>
+    <max>8</max>
+    <pattern>^\d+[MG]bps$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.StartPartnerAvailabilitySearchRequest.ClientToken</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.StartPartnerAvailabilitySearchResponse.Id</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Interconnect.Model.TagResourceRequest.Arn</property>
@@ -154,6 +192,35 @@
     <min>1</min>
     <max>32</max>
     <pattern>^(mcc|lmcc)-[a-z0-9]{8}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.Address.AddressNumber</property>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.Address.Country</property>
+    <min>2</min>
+    <max>3</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.Address.Locality</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.Address.PostalCode</property>
+    <min>1</min>
+    <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.Address.Region</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.Address.Street</property>
+    <min>1</min>
+    <max>256</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Interconnect.Model.AttachPoint.Arn</property>
@@ -289,6 +356,41 @@
     <property>Amazon.Interconnect.Model.Environment.Type</property>
     <min>5</min>
     <max>32</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.EstimatedInstallationTime.Max</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.EstimatedInstallationTime.Min</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.PartnerAvailabilitySearchMetadata.Id</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.PartnerAvailabilitySearchResult.MoreInformationUri</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.PartnerAvailabilitySearchResult.PartnerPortal</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.PartnerAvailabilitySearchResult.Sla</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Interconnect.Model.PartnerAvailabilitySearchSummary.Id</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Interconnect.Model.Provider.CloudServiceProvider</property>

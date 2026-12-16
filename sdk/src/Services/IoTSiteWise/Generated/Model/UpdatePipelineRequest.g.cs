@@ -38,6 +38,20 @@ namespace Amazon.IoTSiteWise.Model
     public partial class UpdatePipelineRequest : AmazonIoTSiteWiseRequest
     {
         /// <summary>
+        /// Gets and sets the property ArtifactsPersistenceConfiguration. 
+        /// <para>
+        /// Updated configuration for retaining artifacts from failed executions. If omitted,
+        /// the existing configuration is preserved.
+        /// </para>
+        /// </summary>
+        public ArtifactsPersistenceConfiguration ArtifactsPersistenceConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ArtifactsPersistenceConfiguration property is set.
+        /// </summary>
+        internal bool IsSetArtifactsPersistenceConfiguration() => this.ArtifactsPersistenceConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property Computations. 
         /// <para>
         /// Updated list of compute nodes forming the pipeline DAG.

@@ -130,6 +130,36 @@
     <pattern>^[a-z][a-z0-9\-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CancelIngestionJobRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CancelIngestionJobRequest.IngestionJobId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CancelIngestionJobResponse.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CancelIngestionJobResponse.IngestionJobId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CancelIngestionJobResponse.IngestionJobName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.OpenSearchService.Model.CancelServiceSoftwareUpdateRequest.DomainName</property>
     <min>3</min>
     <max>28</max>
@@ -229,6 +259,60 @@
     <pattern>^(?!\.\.?$)[^_ ,:"+/*\\|?#&gt;&lt;A-Z-][^ ,:"+/*\\|?#&gt;&lt;A-Z]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionJobRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionJobRequest.FailureIndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionJobRequest.IndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionJobRequest.IngestionJobName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionStreamRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionStreamRequest.FailureIndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionStreamRequest.IndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionStreamRequest.IngestionStreamName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.CreateIngestionStreamRequest.RoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:iam::\d{12}:role/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.OpenSearchService.Model.CreateOutboundConnectionRequest.ConnectionAlias</property>
     <min>2</min>
     <max>100</max>
@@ -315,6 +399,36 @@
     <min>1</min>
     <max>255</max>
     <pattern>^(?!\.\.?$)[^_ ,:"+/*\\|?#&gt;&lt;A-Z-][^ ,:"+/*\\|?#&gt;&lt;A-Z]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.DeleteIngestionStreamRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.DeleteIngestionStreamRequest.IngestionStreamId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.DeleteIngestionStreamResponse.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.DeleteIngestionStreamResponse.IngestionStreamId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.DeleteIngestionStreamResponse.IngestionStreamName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.OpenSearchService.Model.DeleteOutboundConnectionRequest.ConnectionId</property>
@@ -717,6 +831,30 @@
     <pattern>^(?!\.\.?$)[^_ ,:"+/*\\|?#&gt;&lt;A-Z-][^ ,:"+/*\\|?#&gt;&lt;A-Z]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.GetIngestionJobRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.GetIngestionJobRequest.IngestionJobId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.GetIngestionStreamRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.GetIngestionStreamRequest.IngestionStreamId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.OpenSearchService.Model.GetMigrationResponse.ApplicationId</property>
     <pattern>^[a-z0-9]{3,30}$</pattern>
   </property-value-rule>
@@ -789,6 +927,28 @@
   <property-value-rule>
     <property>Amazon.OpenSearchService.Model.ListDomainsForPackageRequest.PackageID</property>
     <pattern>^([FG][0-9]+)$|^(pkg-[a-f0-9]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.ListIngestionJobsRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.ListIngestionJobsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.ListIngestionStreamsRequest.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.ListIngestionStreamsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.OpenSearchService.Model.ListInsightsRequest.MaxResults</property>
@@ -1607,6 +1767,179 @@
     <min>10</min>
     <max>256</max>
     <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-job/[a-z0-9]{20,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.DomainArn</property>
+    <min>1</min>
+    <max>512</max>
+    <pattern>^arn:aws[a-z\-]*:[a-z]+:[a-z0-9\-]+:[0-9]+:domain\/[a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.FailureIndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.IndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.IngestionJobId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobDetail.IngestionJobName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobS3Source.Bucket</property>
+    <min>3</min>
+    <max>2048</max>
+    <pattern>^(arn:[a-z0-9\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobS3Source.BucketOwnerAccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobS3Source.KeyPrefix</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobSummary.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-job/[a-z0-9]{20,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobSummary.IndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobSummary.IngestionJobId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionJobSummary.IngestionJobName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamBucketConfig.Bucket</property>
+    <min>3</min>
+    <max>2048</max>
+    <pattern>^(arn:[a-z0-9\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamBucketConfig.BucketOwnerAccountId</property>
+    <min>12</min>
+    <max>12</max>
+    <pattern>^[0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-stream/[a-z0-9]{20,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.DomainArn</property>
+    <min>1</min>
+    <max>512</max>
+    <pattern>^arn:aws[a-z\-]*:[a-z]+:[a-z0-9\-]+:[0-9]+:domain\/[a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.DomainName</property>
+    <min>3</min>
+    <max>28</max>
+    <pattern>^[a-z][a-z0-9\-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.FailureIndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.IndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.IngestionStreamId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.IngestionStreamName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamDetail.RoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:iam::\d{12}:role/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamS3Source.SqsArn</property>
+    <min>1</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:sqs:[a-z0-9-]+:\d{12}:.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamSummary.Arn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-stream/[a-z0-9]{20,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamSummary.IndexName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^([a-z0-9][a-z0-9._-]*|\.[a-z0-9_-][a-z0-9._-]*|\.\.[a-z0-9._-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamSummary.IngestionStreamId</property>
+    <min>20</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.OpenSearchService.Model.IngestionStreamSummary.IngestionStreamName</property>
+    <min>3</min>
+    <max>32</max>
+    <pattern>^[a-z][a-z0-9-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.OpenSearchService.Model.Insight.InsightId</property>

@@ -57,5 +57,19 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the NextToken property is set.
         /// </summary>
         internal bool IsSetNextToken() => this.NextToken != null;
+
+        /// <summary>
+        /// Gets and sets the property Source. 
+        /// <para>
+        /// Filters the test templates by where they come from. If you don't specify a source,
+        /// the operation returns test templates from all sources.
+        /// </para>
+        /// </summary>
+        public TestTemplateSource Source { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Source property is set.
+        /// </summary>
+        internal bool IsSetSource() => this.Source != null;
     }
 }

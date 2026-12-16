@@ -8,7 +8,7 @@ namespace SmithyDotNet.Generator.Tests.Writers.Serialization;
 // Covers the event structure unmarshaller's @eventPayload/@eventHeader split. An event with an explicit
 // payload member reads that member from the raw stream and every other member (which the SEP requires to
 // carry @eventHeader) from an event-message header, bypassing the JSON body reader entirely. An event with
-// no explicit payload member unmarshals like any other structure. Mirrors C2J's JsonRPCStructureUnmarshaller.
+// no explicit payload member unmarshals like any other structure.
 public class EventStructureUnmarshallTests
 {
     private const string ModelFileName = "example-2023-01-01.normal.json";

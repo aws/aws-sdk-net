@@ -359,6 +359,8 @@ namespace Amazon.S3.Util
         /// <returns>True if the backend returns S3Express, false otherwise</returns>
         public static bool IsDirectoryBucket(this IRequest request)
         {
+            if (request.EndpointAttributes == null) return false;
+
             var backend = request.EndpointAttributes["backend"];
             if (backend == null)
                 return false;
@@ -373,6 +375,18 @@ namespace Amazon.S3.Util
         /// <returns>True if the request should use S3Express session authentication, false otherwise</returns>
         public static bool UseS3ExpressSessionAuth(this IRequest request)
         {
+            if (request.EndpointAuthSchemes != null)
+            {
+                foreach (var scheme in request.EndpointAuthSchemes)
+                {
+                    if (scheme.Name == "sigv4-s3express")
+                        return true;
+                }
+                return false;
+            }
+
+            if (request.EndpointAttributes == null) return false;
+
             var authSchemes = (IList)request.EndpointAttributes["authSchemes"];
             if (authSchemes != null)
                 foreach (PropertyBag schema in authSchemes)
@@ -616,11 +630,26 @@ namespace Amazon.S3.Util
         /// True is returned in case of success, AccessDenied error or PermanentRedirect error.
         /// An exception is thrown in case of any other error.</returns>
         /// <remarks>This method calls GetACL for the bucket.</remarks>
-        public static async System.Threading.Tasks.Task<bool> DoesS3BucketExistV2Async(IAmazonS3 s3Client, string bucketName)
+        public static System.Threading.Tasks.Task<bool> DoesS3BucketExistV2Async(IAmazonS3 s3Client, string bucketName)
+        {
+            return DoesS3BucketExistV2Async(s3Client, bucketName, default);
+        }
+
+        /// <summary>
+        /// Determines whether an S3 bucket exists or not.
+        /// </summary>
+        /// <param name="bucketName">The name of the bucket to check.</param>
+        /// <param name="s3Client">The Amazon S3 Client to use for S3 specific operations.</param>
+        /// <param name="cancellationToken">A cancellation token that can be used to cancel the request.</param>
+        /// <returns>False is returned in case S3 responds with a NoSuchBucket error.
+        /// True is returned in case of success, AccessDenied error or PermanentRedirect error.
+        /// An exception is thrown in case of any other error.</returns>
+        /// <remarks>This method calls GetACL for the bucket.</remarks>
+        public static async System.Threading.Tasks.Task<bool> DoesS3BucketExistV2Async(IAmazonS3 s3Client, string bucketName, System.Threading.CancellationToken cancellationToken)
         {
             try
             {
-                await s3Client.GetBucketAclAsync(new GetBucketAclRequest() { BucketName = bucketName}).ConfigureAwait(false);
+                await s3Client.GetBucketAclAsync(new GetBucketAclRequest() { BucketName = bucketName}, cancellationToken).ConfigureAwait(false);
             }
             catch (AmazonS3Exception e)
             {

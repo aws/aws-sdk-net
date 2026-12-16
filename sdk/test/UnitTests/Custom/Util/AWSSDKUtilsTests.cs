@@ -72,6 +72,19 @@ namespace AWSSDK.UnitTests
         [DataRow("input \r\ntext", "input text")]
         [DataRow("input\ttext", "input text")]
         [DataRow(" input text ", " input text ")]
+        [DataRow("input\u00A0text", "input text")]
+        [DataRow("input \u3000 text", "input text")]
+        [DataRow("input\u2028text", "input text")]
+        // Non-ASCII characters that are not whitespace, before and after whitespace to compress.
+        [DataRow("caf\u00E9  au\tlait", "caf\u00E9 au lait")]
+        [DataRow("a\u200Bb  c\u00E9", "a\u200Bb c\u00E9")]
+        // Values longer than one vector width, with the whitespace to compress near the end.
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end\tvalue", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end value")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end  value", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end value")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0\u00A0end", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end")]
+        // Existing behavior: a value that starts with a whitespace character other than ' ' is returned unchanged.
+        [DataRow("\tinput  text", "\tinput  text")]
+        [DataRow("\u00A0input\ttext", "\u00A0input\ttext")]
         public void CompressSpaces_ReplacesWhitespaceWithSingleSpace_WhenInputContainsVariousWhitespaceCharacters(string inputText, string expected)
         {
             var compressed = AWSSDKUtils.CompressSpaces(inputText);
@@ -81,9 +94,10 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Util")]
-        public void CompressSpaces_ReturnsSameString_WhenInputContainsSingleSpaceOnly()
+        [DataRow("input text")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0")]
+        public void CompressSpaces_ReturnsSameString_WhenInputContainsSingleSpaceOnly(string input)
         {
-            const string input = "input text";
             var compressed = AWSSDKUtils.CompressSpaces(input);
             Assert.AreSame(input, compressed);
         }
@@ -99,6 +113,11 @@ namespace AWSSDK.UnitTests
         [DataRow("   AB  C D  ", "AB C D")]
         [DataRow("A  B C  D  ", "A B C D")]
         [DataRow("  ", "")]
+        [DataRow("hello\u00A0world", "hello world")]
+        [DataRow("  \u00A0hello\u2003 world\t", "hello world")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end\tvalue  ", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end value")]
+        // Existing behavior: a value that starts with a whitespace character other than ' ' is only trimmed.
+        [DataRow("\thello  world", "hello  world")]
         public void CompressSpaces_TrimsLeadingAndTrailing_WhenTrimIsTrue(string inputText, string expected)
         {
             var compressed = AWSSDKUtils.CompressSpaces(inputText, trim: true);

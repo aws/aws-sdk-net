@@ -399,6 +399,19 @@ namespace Amazon.EC2.Model
         internal bool IsSetVolumeInitializationRate() => this.VolumeInitializationRate.HasValue;
 
         /// <summary>
+        /// Gets and sets the property VolumePlacement. 
+        /// <para>
+        /// Reserved for future use.
+        /// </para>
+        /// </summary>
+        public VolumePlacementResponse VolumePlacement { get; set; }
+
+        /// <summary>
+        /// Checks to see if the VolumePlacement property is set.
+        /// </summary>
+        internal bool IsSetVolumePlacement() => this.VolumePlacement != null;
+
+        /// <summary>
         /// Gets and sets the property VolumeType. 
         /// <para>
         /// The volume type.

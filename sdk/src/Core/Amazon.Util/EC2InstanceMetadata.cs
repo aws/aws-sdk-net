@@ -500,6 +500,48 @@ namespace Amazon.Util
             return creds;
         }
 
+        /// <summary>
+        /// As <see cref="GetIAMSecurityCredentials"/>, but a request that still fails after its retries raises an
+        /// <see cref="AmazonServiceException"/> carrying the error IMDS returned, instead of returning null or a
+        /// placeholder record. Used by the EC2 instance metadata credential providers, whose failed-refresh log must
+        /// include the credential source's error. A role or credentials path that IMDS reports as not found still
+        /// returns null, as in the public method.
+        /// </summary>
+        internal static IDictionary<string, IAMSecurityCredentialMetadata> GetIAMSecurityCredentialsOrThrow()
+        {
+            var list = GetItems("/iam/security-credentials", DEFAULT_RETRIES, false, null, throwOnFailure: true);
+            if (list == null)
+                return null;
+
+            var creds = new Dictionary<string, IAMSecurityCredentialMetadata>();
+            foreach (var item in list)
+            {
+                var items = GetItems("/iam/security-credentials/" + item, DEFAULT_RETRIES, true, null, throwOnFailure: true);
+                creds[item] = DeserializeCredentials(items != null && items.Count > 0 ? items[0] : null);
+            }
+
+            return creds;
+        }
+
+        /// <summary>
+        /// Asynchronous mirror of <see cref="GetIAMSecurityCredentialsOrThrow"/>.
+        /// </summary>
+        internal static async Task<IDictionary<string, IAMSecurityCredentialMetadata>> GetIAMSecurityCredentialsOrThrowAsync()
+        {
+            var list = await GetItemsAsync("/iam/security-credentials", DEFAULT_RETRIES, false, null, throwOnFailure: true).ConfigureAwait(false);
+            if (list == null)
+                return null;
+
+            var creds = new Dictionary<string, IAMSecurityCredentialMetadata>();
+            foreach (var item in list)
+            {
+                var items = await GetItemsAsync("/iam/security-credentials/" + item, DEFAULT_RETRIES, true, null, throwOnFailure: true).ConfigureAwait(false);
+                creds[item] = DeserializeCredentials(items != null && items.Count > 0 ? items[0] : null);
+            }
+
+            return creds;
+        }
+
         private static IAMSecurityCredentialMetadata DeserializeCredentials(string json)
         {
             try
@@ -848,7 +890,7 @@ namespace Amazon.Util
             return await GetItemsAsync(relativeOrAbsolutePath, tries, slurp, null).ConfigureAwait(false);
         }
 
-        private static List<string> GetItems(string relativeOrAbsolutePath, int tries, bool slurp, string token)
+        private static List<string> GetItems(string relativeOrAbsolutePath, int tries, bool slurp, string token, bool throwOnFailure = false)
         {
             Logger.GetLogger(typeof(EC2InstanceMetadata)).DebugFormat("Attempting to get metadata for {0}", relativeOrAbsolutePath);
             var uri = GetMetadataUri(relativeOrAbsolutePath);
@@ -927,17 +969,21 @@ namespace Amazon.Util
                 if (tries <= 1)
                 {
                     Logger.GetLogger(typeof(EC2InstanceMetadata)).Error(e, "Unable to contact EC2 Metadata service.");
+                    // The credential providers need the error IMDS returned: it is what the SDK logs when a refresh
+                    // fails, and returning null loses it. The public methods keep returning null.
+                    if (throwOnFailure)
+                        throw new AmazonServiceException("Unable to retrieve data from the EC2 instance metadata service.", e);
                     return null;
                 }
 
                 PauseExponentially(DEFAULT_RETRIES - tries);
-                return GetItems(relativeOrAbsolutePath, tries - 1, slurp, token);
+                return GetItems(relativeOrAbsolutePath, tries - 1, slurp, token, throwOnFailure);
             }
 
             return items;
         }
 
-        private static async Task<List<string>> GetItemsAsync(string relativeOrAbsolutePath, int tries, bool slurp, string token)
+        private static async Task<List<string>> GetItemsAsync(string relativeOrAbsolutePath, int tries, bool slurp, string token, bool throwOnFailure = false)
         {
             var uri = GetMetadataUri(relativeOrAbsolutePath);
             if (uri == null)
@@ -1013,11 +1059,15 @@ namespace Amazon.Util
                 if (tries <= 1)
                 {
                     Logger.GetLogger(typeof(EC2InstanceMetadata)).Error(e, "Unable to contact EC2 Metadata service.");
+                    // The credential providers need the error IMDS returned: it is what the SDK logs when a refresh
+                    // fails, and returning null loses it. The public methods keep returning null.
+                    if (throwOnFailure)
+                        throw new AmazonServiceException("Unable to retrieve data from the EC2 instance metadata service.", e);
                     return null;
                 }
 
                 PauseExponentially(DEFAULT_RETRIES - tries);
-                return await GetItemsAsync(relativeOrAbsolutePath, tries - 1, slurp, token).ConfigureAwait(false);
+                return await GetItemsAsync(relativeOrAbsolutePath, tries - 1, slurp, token, throwOnFailure).ConfigureAwait(false);
             }
 
             return items;

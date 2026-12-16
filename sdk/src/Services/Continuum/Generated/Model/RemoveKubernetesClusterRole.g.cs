@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Empty marker selecting removal in KubernetesClusterRoleUpdate.
+    /// The remove Kubernetes Cluster Role.
     /// </summary>
     public partial class RemoveKubernetesClusterRole
     {

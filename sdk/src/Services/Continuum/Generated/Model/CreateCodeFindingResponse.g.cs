@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class CreateCodeFindingResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the finding was ingested.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingArn. The ARN of the ingested finding.
+        /// Gets and sets the property FindingArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string FindingArn { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingArn() => this.FindingArn != null;
 
         /// <summary>
-        /// Gets and sets the property FindingId. The unique identifier assigned to the finding.
+        /// Gets and sets the property FindingId. 
+        /// <para>
+        /// The identifier of the finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string FindingId { get; set; }
@@ -68,9 +77,13 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingId() => this.FindingId != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The finding's current lifecycle status -- SUBMITTED
-        /// for a newly ingested finding, or the finding's present status when an idempotent retry
-        /// replays an already-processed finding.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The lifecycle status of a finding as it moves through Continuum's processing pipeline.
+        /// CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into
+        /// a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle;
+        /// the finding's own status does not change after that.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public FindingStatus Status { get; set; }
@@ -81,8 +94,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property Title. The title extracted from the submitted document.
-        /// Always populated at ingestion.
+        /// Gets and sets the property Title. 
+        /// <para>
+        /// The title.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string Title { get; set; }

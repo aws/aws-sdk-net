@@ -5,9 +5,7 @@ namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 
 /// <summary>
 /// Emits <c>sdk/test/UnitTests/AWSSDK.UnitTests.{NetFramework|NetStandard}.csproj</c>, which compile every service's
-/// unit tests against that variant, as C2J's <c>UnitTestProjectFileCreator</c> does through its
-/// <c>VS2017ProjectFile.tt</c>. The output matches C2J's (trimmed, tabs as four spaces) apart from line endings, so the
-/// committed files don't change.
+/// unit tests against that variant.
 /// </summary>
 public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest manifest)
 {
@@ -46,7 +44,6 @@ public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest mani
             [
                 $"""<ProjectReference Include="../../src/Core/AWSSDK.Core.{variant}.csproj"/>""",
                 $"""<ProjectReference Include="../Common/{ProjectFileNames.CommonTest}"/>""",
-                $"""<ProjectReference Include="../../../generator/ServiceClientGeneratorLib/{ProjectFileNames.GeneratorLib}"/>""",
                 $"""<ProjectReference Include="../../../extensions/src/AWSSDK.Extensions.CrtIntegration/AWSSDK.Extensions.CrtIntegration.{variant}.csproj"/>""",
                 $"""<ProjectReference Include="../../src/Services/*/*.{variant}.csproj"/>""",
                 $"""<ProjectReference Include="../../test/Services/*/*.{variant}.csproj"/>""",
@@ -54,7 +51,6 @@ public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest mani
             writer.WriteLine();
             WriteItemGroup(writer, manifest.PackageReferences.Select(package => $"""<PackageReference Include="{package.Id}" Version="{package.Version}"/>"""));
             writer.WriteLine();
-            // C2J sorts each reference's targets before grouping references by them.
             static string Condition(FrameworkReference reference)
             {
                 var targets = reference.Targets.Order(StringComparer.InvariantCulture).Select(target => $"'$(TargetFramework)' == '{target}'");
@@ -72,7 +68,6 @@ public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest mani
         return writer.ToRawString().TrimEnd();
     }
 
-    // As C2J's template spells them: bin/obj also drop None items, and a path is used as is.
     private IEnumerable<string> CompileRemoves(string otherVariantFolder)
     {
         foreach (var folder in manifest.ExcludeFolders.Append(otherVariantFolder))

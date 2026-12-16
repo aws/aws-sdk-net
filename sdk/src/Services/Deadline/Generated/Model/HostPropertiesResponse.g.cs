@@ -74,5 +74,18 @@ namespace Amazon.Deadline.Model
         /// Checks to see if the IpAddresses property is set.
         /// </summary>
         internal bool IsSetIpAddresses() => this.IpAddresses != null;
+
+        /// <summary>
+        /// Gets and sets the property Region. The Amazon Web Services Region (for example, <c>us-west-2</c>)
+        /// in which the host is running. For a worker in a multi-Region fleet, this can differ
+        /// from the Region of the fleet's farm.
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 64)]
+        public string Region { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Region property is set.
+        /// </summary>
+        internal bool IsSetRegion() => this.Region != null;
     }
 }

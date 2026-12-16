@@ -30,19 +30,20 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard.
-    /// Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys
-    /// The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted
-    /// key (`rk_live_*` or `rk_test_*`) and rejects a secret key (`sk_*`) or a publishable
-    /// key (`pk_*`). Rotate by pointing restrictedKeyConfig at a new secret version.
+    /// Stripe configuration: a restricted API key for the merchant's own Stripe account.
+    /// You create the restricted key in the Stripe Dashboard. The key must be a restricted
+    /// key (<c>rk_live_</c> or <c>rk_test_</c>); a secret key (<c>sk_</c>) or a publishable
+    /// key (<c>pk_</c>) is rejected.
     /// </summary>
     public partial class StripeConfigurationInput
     {
         /// <summary>
-        /// Gets and sets the property PublishableKey. Stripe publishable key (pk_live_* or pk_test_*).
-        /// Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider
-        /// record, never in Secrets Manager. Its mode must match the restricted key's (pk_test_
-        /// with rk_test_, pk_live_ with rk_live_).
+        /// Gets and sets the property PublishableKey. 
+        /// <para>
+        /// The Stripe publishable key, which begins with <c>pk_live_</c> or <c>pk_test_</c>.
+        /// Optional. Its mode must match the restricted key's: use <c>pk_test_</c> with <c>rk_test_</c>
+        /// and <c>pk_live_</c> with <c>rk_live_</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string PublishableKey { get; set; }
@@ -79,9 +80,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetRestrictedKeyConfig() => this.RestrictedKeyConfig != null;
 
         /// <summary>
-        /// Gets and sets the property RestrictedKeySource. Who owns the Secrets Manager secret:
-        /// MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey
-        /// inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy.
+        /// Gets and sets the property RestrictedKeySource. 
+        /// <para>
+        /// Where the restricted key is stored. If you provide <c>restrictedKey</c> and omit this
+        /// field, <c>MANAGED</c> is used.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MANAGED</c> - AgentCore stores the restricted key that you provide in <c>restrictedKey</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EXTERNAL</c> - The restricted key is in your own Amazon Web Services Secrets Manager
+        /// secret, referenced by <c>restrictedKeyConfig</c>.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public SecretSourceType RestrictedKeySource { get; set; }
 

@@ -62,6 +62,20 @@ namespace Amazon.SimpleEmailV2.Model
         internal bool IsSetConfigurationSetName() => this.ConfigurationSetName != null;
 
         /// <summary>
+        /// Gets and sets the property ContactListOptions. 
+        /// <para>
+        /// An object that contains the contact list, and optionally the topic, that Amazon SES
+        /// applies to emails that you send using the configuration set.
+        /// </para>
+        /// </summary>
+        public ContactListOptions ContactListOptions { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContactListOptions property is set.
+        /// </summary>
+        internal bool IsSetContactListOptions() => this.ContactListOptions != null;
+
+        /// <summary>
         /// Gets and sets the property DeliveryOptions. 
         /// <para>
         /// An object that defines the dedicated IP pool that is used to send emails that you

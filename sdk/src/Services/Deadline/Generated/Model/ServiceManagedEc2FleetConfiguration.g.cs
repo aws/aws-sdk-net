@@ -70,6 +70,18 @@ namespace Amazon.Deadline.Model
         internal bool IsSetInstanceMarketOptions() => this.InstanceMarketOptions != null;
 
         /// <summary>
+        /// Gets and sets the property MultiRegionConfiguration. The multi-Region configuration
+        /// for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions
+        /// in which the fleet can launch workers.
+        /// </summary>
+        public MultiRegionConfiguration MultiRegionConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiRegionConfiguration property is set.
+        /// </summary>
+        internal bool IsSetMultiRegionConfiguration() => this.MultiRegionConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property PersistentVolumeConfiguration. The persistent volume configuration
         /// for the service managed EC2 fleet.
         /// </summary>

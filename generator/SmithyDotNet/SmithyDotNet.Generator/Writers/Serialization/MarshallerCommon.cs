@@ -12,12 +12,12 @@ namespace SmithyDotNet.Generator.Writers.Serialization;
 public static class MarshallerCommon
 {
     // A dataTypeSwap names the method to call but not whether it returns a number or a string, which picks
-    // the wire token. C2J hardcodes this one method as the number case (JsonRPCStructureMarshaller.tt).
+    // the wire token. C2J hardcodes this one method as the number case.
     private const string EpochMillisecondsMarshaller = "Amazon.Util.AWSSDKUtils.ConvertToUnixEpochMilliseconds";
 
     internal static bool IsEpochMilliseconds(string marshaller) => string.Equals(marshaller, EpochMillisecondsMarshaller, StringComparison.OrdinalIgnoreCase);
 
-    // .Value when the modeled type is a value type (as C2J does; every swappable target but string/enum is)
+    // .Value when the modeled type is a value type (every swappable target but string/enum is)
     // and the swapped type is nullable, so a swap to a reference type still compiles.
     internal static string SwapArgument(TypeDescriptor type, string expression) =>
         type.Target is not (StringShape or EnumShape) && type.IsNullableValueType ? $"{expression}.Value" : expression;
@@ -37,7 +37,7 @@ public static class MarshallerCommon
     }
 
     // The checksum covers the body, so the protocol writers call this once the content is set, and only when there is
-    // content: the runtime would otherwise checksum a null body. Same gate and calls as C2J.
+    // content: the runtime would otherwise checksum a null body.
     internal static void WriteRequestChecksum(CodeWriter writer, GenerationContext context, Operation operation)
     {
         if (context.Customizations.SkipsChecksumDuringMarshalling(operation.Name))
@@ -152,7 +152,7 @@ public static class MarshallerCommon
 
     // An event-stream member IS the whole body: hand the raw response stream to the generated
     // EnumerableEventOutputStream subclass (the union's own class), which decodes the frames
-    // lazily as the caller enumerates. Matches C2J.
+    // lazily as the caller enumerates.
     internal static void WriteEventStreamMember(CodeWriter writer, Member eventStream)
     {
         writer.WriteLine($"unmarshalledObject.{eventStream.PropertyName} = new {eventStream.Type.DotNetType}(context.Stream);");
@@ -296,7 +296,7 @@ public static class MarshallerCommon
         {
             // A streaming blob hands back the raw response stream unbuffered (the caller reads it), as the base's
             // ResponseStream under service.streamingResponseBaseClass; the class also overrides HasStreamingProperty.
-            // Matches C2J (see Polly SynthesizeSpeech).
+            // See Polly SynthesizeSpeech.
             var property = context.Customizations.Service?.StreamingResponseBaseClass is null ? payload.PropertyName : "ResponseStream";
             writer.WriteLine($"unmarshalledObject.{property} = context.Stream;");
             return;
@@ -318,7 +318,7 @@ public static class MarshallerCommon
     }
 
     // Emitted when the response's @httpPayload is a @streaming blob or an event stream: the runtime
-    // checks this to hand the caller the live response stream rather than buffering the body. Matches C2J.
+    // checks this to hand the caller the live response stream rather than buffering the body.
     internal static void WriteHasStreamingProperty(CodeWriter writer)
     {
         writer.WriteLine("/// <summary>");

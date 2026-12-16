@@ -5,9 +5,8 @@ namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 
 /// <summary>
 /// Emits <c>sdk/AWSSDK.{NetFramework|NetStandard}.sln</c>, the solutions that build Core, every service and the shared
-/// tests, as C2J's <c>SolutionFileCreator</c> does through its <c>SolutionFileBclAndNetStandard.tt</c>. Project and
-/// folder GUIDs are read back from the existing solution by name, so only a new project gets a new GUID; C2J reads the
-/// same file, so the two generators agree on it.
+/// tests. Project and folder GUIDs are read back from the existing solution by name, so only a new project gets a
+/// new GUID.
 /// </summary>
 public sealed partial class SdkSolutionFileWriter(string sdkRoot)
 {
@@ -26,7 +25,6 @@ public sealed partial class SdkSolutionFileWriter(string sdkRoot)
     {
         var existingPath = Path.Combine(sdkRoot, FileName(variant));
         var existing = File.Exists(existingPath) ? File.ReadAllText(existingPath) : "";
-        // As in C2J, a name listed twice keeps its last GUID.
         var guids = new Dictionary<string, string>();
         foreach (Match project in ProjectLine().Matches(existing))
         {
@@ -62,7 +60,6 @@ public sealed partial class SdkSolutionFileWriter(string sdkRoot)
                 .Select(file => (name: Path.GetFileNameWithoutExtension(file), relative: Utils.ConvertPathAlt(Path.GetRelativePath(testRoot, file))))
                 .Where(project => IsListedTest(project.name, project.relative))
                 .Select(project => ProjectOf(project.name, $"test/{project.relative}")),
-            new("ServiceClientGeneratorLib", $"../generator/ServiceClientGeneratorLib/{ProjectFileNames.GeneratorLib}", "{7BEE7C44-BE12-43CC-AFB9-B5852A1F43C8}"),
         ];
         Project[] testDependencies = [ProjectOf($"AWSSDK.Extensions.CrtIntegration.{variant}", $"../extensions/src/AWSSDK.Extensions.CrtIntegration/AWSSDK.Extensions.CrtIntegration.{variant}.csproj")];
 

@@ -30,22 +30,28 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Container for the parameters to the CapturePaymentIntent operation. Capture previously-authorized
-    /// funds for a payment intent (FUTURE capture strategy). Settles funds held at Authorize
-    /// using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED
-    /// (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured
-    /// at Authorize). Supported for Stripe and PayPal. If the provider accepts the capture
-    /// but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned
-    /// with status CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and
-    /// the intent status is unchanged. Do not retry with a new clientToken: the capture already
-    /// exists at the provider. Any later CapturePaymentIntent call first refreshes pending
-    /// captures, and GetPaymentIntent lists them. Authentication: IAM or OAuth
+    /// Container for the parameters to the CapturePaymentIntent operation. Captures funds
+    /// for a payment intent. For the <c>FUTURE</c> capture strategy, this operation captures
+    /// funds that were held at authorization. For the <c>SETUP</c> capture strategy, it charges
+    /// the saved payment method off-session. You don't call this operation for the <c>INSTANT</c>
+    /// capture strategy, which captures the funds at authorization. <para> The payment intent
+    /// moves to <c>CAPTURED</c> when the full amount is captured, or to <c>PARTIALLY_CAPTURED</c>
+    /// when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors.
+    /// Amazon Pay supports one capture per authorization. </para> <para> If the payment provider
+    /// accepts the capture but hasn't settled it yet, for example a PayPal capture with the
+    /// status <c>PENDING</c>, the capture is returned with the status <c>CAPTURE_PENDING</c>.
+    /// A pending capture isn't counted in the payment intent's <c>capturedAmount</c>, and
+    /// the payment intent status doesn't change. Don't retry with a new <c>clientToken</c>,
+    /// because the capture already exists with the payment provider. Later <c>CapturePaymentIntent</c>
+    /// calls refresh pending captures, and <c>GetPaymentIntent</c> lists them. </para>
     /// </summary>
     public partial class CapturePaymentIntentRequest : AmazonBedrockAgentCoreRequest
     {
         /// <summary>
-        /// Gets and sets the property AgentName. The agent name associated with this request,
-        /// used for observability.
+        /// Gets and sets the property AgentName. 
+        /// <para>
+        /// The agent name associated with this request, used for observability.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 256)]
         public string AgentName { get; set; }
@@ -56,8 +62,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAgentName() => this.AgentName != null;
 
         /// <summary>
-        /// Gets and sets the property CaptureAmount. The amount to capture. Omit to capture the
-        /// remaining authorized amount.
+        /// Gets and sets the property CaptureAmount. 
+        /// <para>
+        /// The amount to capture. If you omit it, the service captures the remaining authorized
+        /// amount, or, for the <c>SETUP</c> capture strategy, charges the rest of the total amount.
+        /// </para>
         /// </summary>
         public PaymentIntentAmount CaptureAmount { get; set; }
 
@@ -67,12 +76,18 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCaptureAmount() => this.CaptureAmount != null;
 
         /// <summary>
-        /// Gets and sets the property ClientToken. Idempotency token identifying this capture.
-        /// AWS SDKs and the CLI generate one automatically. An intent can be captured more than
-        /// once (partial captures), so the service cannot tell a retry from a new capture on
-        /// its own: the token is what makes them distinguishable. Reuse the same clientToken
-        /// when retrying the same capture (the original result is returned and the provider is
-        /// not charged again); a new clientToken always requests a new capture.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs
+        /// and the Amazon Web Services CLI generate one automatically.
+        /// </para>
+        ///  
+        /// <para>
+        /// Because you can capture a payment intent more than once, the token is what distinguishes
+        /// a retry from a new capture. To retry a capture, use the same <c>clientToken</c>: the
+        /// original result is returned, and the payment provider doesn't charge the buyer again.
+        /// A new <c>clientToken</c> always requests a new capture.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 33, Max = 256)]
         public string ClientToken { get; set; }
@@ -83,8 +98,12 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The ID of the payment intent to capture
-        /// (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent to capture. The payment intent must be in the <c>AUTHORIZED</c>
+        /// or <c>PARTIALLY_CAPTURED</c> status, or, for the <c>SETUP</c> capture strategy, in
+        /// the <c>SAVED</c> status.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -95,8 +114,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager that
-        /// owns this payment intent.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager that owns this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }
@@ -107,7 +128,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentManagerArn() => this.PaymentManagerArn != null;
 
         /// <summary>
-        /// Gets and sets the property UserId. The user ID associated with this payment intent.
+        /// Gets and sets the property UserId. 
+        /// <para>
+        /// The user ID associated with this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 120)]
         public string UserId { get; set; }

@@ -30,15 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Container for the parameters to the GetIntegration operation. Reads a Continuum integration
-    /// owned by the forwarded customer account.
+    /// Container for the parameters to the GetIntegration operation. Retrieves information
+    /// about an integration.
     /// </summary>
     public partial class GetIntegrationRequest : AmazonContinuumRequest
     {
         /// <summary>
         /// Gets and sets the property IntegrationId. 
         /// <para>
-        /// The unique identifier of the integration to retrieve.
+        /// The identifier of the integration.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]

@@ -951,6 +951,12 @@
     <max>128</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.GroundStation.Model.DataflowDetail.DataflowId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.GroundStation.Model.DataflowEndpoint.Mtu</property>
     <min>1400</min>
     <max>1500</max>
@@ -1047,6 +1053,10 @@
     <min>36</min>
     <max>36</max>
     <pattern>^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.GroundStation.Model.FrequencyBandwidth.Value</property>
+    <min>0</min>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.GroundStation.Model.GroundStationData.GroundStationId</property>

@@ -63,6 +63,12 @@ namespace Amazon.Lambda.Model
         IListCodeSigningConfigsPaginator ListCodeSigningConfigs(ListCodeSigningConfigsRequest request);
 
         /// <summary>
+        /// Paginator for ListDurableExecutionJobs operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["NextMarker"])]
+        IListDurableExecutionJobsPaginator ListDurableExecutionJobs(ListDurableExecutionJobsRequest request);
+
+        /// <summary>
         /// Paginator for ListDurableExecutionsByFunction operation
         /// </summary>
         [AWSPaginator(InputToken = ["Marker"], LimitKey = "MaxItems", OutputToken = ["NextMarker"])]

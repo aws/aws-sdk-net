@@ -151,6 +151,13 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("resilienceScore", targetDepth, ref reader))
+                {
+                    var unmarshaller = ResilienceScoreSummaryUnmarshaller.Instance;
+                    unmarshalledObject.ResilienceScore = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("resolvedFindingsCount", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableIntUnmarshaller.Instance;

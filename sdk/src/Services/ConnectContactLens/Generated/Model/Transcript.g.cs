@@ -91,6 +91,45 @@ namespace Amazon.ConnectContactLens.Model
         internal bool IsSetId() => this.Id != null;
 
         /// <summary>
+        /// Gets and sets the property InputType. 
+        /// <para>
+        /// How the customer provided this input. Valid values are <c>VOICE</c> and <c>DTMF</c>
+        /// (keypad entry).
+        /// </para>
+        /// </summary>
+        public InputType InputType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InputType property is set.
+        /// </summary>
+        internal bool IsSetInputType() => this.InputType != null;
+
+        /// <summary>
+        /// Gets and sets the property InteractionStage. 
+        /// <para>
+        /// The stage of the contact in which this piece of transcript occurred. For transcripts,
+        /// the value is one of the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>AUTOMATED_INTERACTION</c>: The self-service part of the contact, such as an interactive
+        /// voice response (IVR) system, before an agent joins.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AGENT_INTERACTION</c>: The part of the contact after an agent joins and before
+        /// the contact disconnects or the agent starts after contact work (ACW).
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public InteractionStage InteractionStage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InteractionStage property is set.
+        /// </summary>
+        internal bool IsSetInteractionStage() => this.InteractionStage != null;
+
+        /// <summary>
         /// Gets and sets the property IssuesDetected. 
         /// <para>
         /// List of positions where issues were detected on the transcript.

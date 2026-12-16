@@ -106,7 +106,7 @@ public sealed record TypeDescriptor(
 
     /// <summary>
     /// True when the value is a string on the wire (a real string, or an enum: its ConstantClass
-    /// converts implicitly to/from <c>string</c>, matching C2J).
+    /// converts implicitly to/from <c>string</c>).
     /// </summary>
     public bool MarshalsAsString => IsString || IsEnum;
 
@@ -243,8 +243,8 @@ public sealed record Member(
     /// <c>AWSConfigs.InitializeCollections</c>: an empty list is "set" only when the V4-default null
     /// mode is active. Nullable value types (<c>int?</c>, <c>bool?</c>, <c>DateTime?</c>, …) use
     /// <c>.HasValue</c>; a document (the runtime <c>Document</c> struct — never null, so neither
-    /// reference-null nor <c>.HasValue</c> compiles) uses <c>!….IsNull()</c>, matching C2J;
-    /// reference types (<c>string</c>, generated classes) use <c>!= null</c>.
+    /// reference-null nor <c>.HasValue</c> compiles) uses <c>!….IsNull()</c>; reference types
+    /// (<c>string</c>, generated classes) use <c>!= null</c>.
     /// </summary>
     public string IsSetExpression => IsSetOf(PropertyName);
 
@@ -295,8 +295,8 @@ public static class TypeMapper
         {
             var target = context.Resolve(member.Target);
 
-            // Keyed by the structure's modeled name (even if renameShape renamed it), then the member's emitted name,
-            // as in C2J; CustomizationValidator has already validated the entries.
+            // Keyed by the structure's modeled name (even if renameShape renamed it), then the member's emitted name;
+            // CustomizationValidator has already validated the entries.
             var shapeName = structure.Id.Name;
             var propertyName = context.Customizations.PropertyName(shapeName, memberName);
             var emittedName = context.Customizations.EmittedName(shapeName, memberName);
@@ -384,7 +384,7 @@ public static class TypeMapper
         }
         else if (target is ListShape enumList && !context.Customizations.TreatsEnumsAsString(member.Target.Name))
         {
-            // overrideTreatEnumsAsString (S3's ObjectAttributesList): only the list's type names the enum, as C2J does. Its
+            // overrideTreatEnumsAsString (S3's ObjectAttributesList): only the list's type names the enum. Its
             // element descriptor stays a string, which the restXml writers convert to and from the ConstantClass implicitly.
             dotNetType = $"List<{EnumTypeName(enumList.Member.Target, context)}>";
         }
@@ -456,8 +456,8 @@ public static class TypeMapper
 
         if (target is EnumShape)
         {
-            // An enum-typed member's .NET type is the ConstantClass the ServiceEnumerationsWriter emits,
-            // matching C2J. The name derivation (ToUpperFirstCharacter over the shape name) is shared with
+            // An enum-typed member's .NET type is the ConstantClass the ServiceEnumerationsWriter emits.
+            // The name derivation (ToUpperFirstCharacter over the shape name) is shared with
             // that writer so the member type and the class declaration always agree.
             return EnumTypeName(target.Id, context);
         }
@@ -471,20 +471,20 @@ public static class TypeMapper
 
         if (target is BlobShape)
         {
-            // A blob maps to MemoryStream, matching C2J. Supported as an @httpPayload body (the
-            // marshaller/unmarshaller payload paths), a JSON body member, or a list element / map value
-            // (all base64 string on the wire). A blob in a header/query position maps here but fails loud
-            // in the writer. A @streaming blob instead maps to Stream (the caller reads/writes it without
-            // buffering); Smithy requires it to be the @httpPayload, so it never reaches a body/header/
-            // collection path (RejectUnsupportedCollectionElement fails loud if a model puts one there).
+            // A blob maps to MemoryStream. Supported as an @httpPayload body (the marshaller/unmarshaller
+            // payload paths), a JSON body member, or a list element / map value (all base64 string on the
+            // wire). A blob in a header/query position maps here but fails loud in the writer. A
+            // @streaming blob instead maps to Stream (the caller reads/writes it without buffering);
+            // Smithy requires it to be the @httpPayload, so it never reaches a body/header/collection
+            // path (RejectUnsupportedCollectionElement fails loud if a model puts one there).
             return target.IsStreaming() ? "Stream" : "MemoryStream";
         }
 
         if (target is DocumentShape)
         {
-            // A document maps to the runtime's protocol-agnostic document type, matching C2J.
-            // (Un)marshalling delegates wholesale to the runtime document transforms, so no
-            // per-position handling is needed in the writers.
+            // A document maps to the runtime's protocol-agnostic document type. (Un)marshalling
+            // delegates wholesale to the runtime document transforms, so no per-position
+            // handling is needed in the writers.
             return "Amazon.Runtime.Documents.Document";
         }
 
@@ -552,7 +552,7 @@ public static class TypeMapper
     /// The .NET type for a collection element or map value. Value-type scalars are <b>non-nullable</b>
     /// here (<c>List&lt;int&gt;</c>, not <c>List&lt;int?&gt;</c>) — the V4 all-value-types-nullable
     /// rule is members-only — unless the collection is <c>@sparse</c>, which flips them back to
-    /// nullable (<c>List&lt;bool?&gt;</c>, matching C2J). Everything else maps as in member position
+    /// nullable (<c>List&lt;bool?&gt;</c>). Everything else maps as in member position
     /// via <see cref="MapType"/>.
     /// </summary>
     internal static string MapCollectionValueType(Shape target, GenerationContext context, bool isSparse) =>
@@ -699,7 +699,7 @@ public static class TypeMapper
     /// <summary>
     /// Builds the <c>[Obsolete(...)]</c> attribute string for a @deprecated shape (member, structure,
     /// or operation), or null when the shape is not deprecated. Deprecation marks the shape's own
-    /// declaration only; it does not propagate onto properties targeting the shape (matches C2J).
+    /// declaration only; it does not propagate onto properties targeting the shape.
     /// </summary>
     public static string? BuildObsolete(Shape shape)
     {

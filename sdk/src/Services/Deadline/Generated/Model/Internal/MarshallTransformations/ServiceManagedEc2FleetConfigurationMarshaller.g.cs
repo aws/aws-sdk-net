@@ -78,6 +78,17 @@ namespace Amazon.Deadline.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetMultiRegionConfiguration())
+            {
+                context.Writer.WritePropertyName("multiRegionConfiguration");
+                context.Writer.WriteStartObject();
+
+                var marshaller = MultiRegionConfigurationMarshaller.Instance;
+                marshaller.Marshall(requestObject.MultiRegionConfiguration, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetPersistentVolumeConfiguration())
             {
                 context.Writer.WritePropertyName("persistentVolumeConfiguration");

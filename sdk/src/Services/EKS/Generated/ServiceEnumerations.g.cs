@@ -739,6 +739,11 @@ namespace Amazon.EKS
     public class Category : ConstantClass
     {
         /// <summary>
+        /// Constant CA_ROTATION for Category
+        /// </summary>
+        public static readonly Category CA_ROTATION = new Category("CA_ROTATION");
+
+        /// <summary>
         /// Constant MISCONFIGURATION for Category
         /// </summary>
         public static readonly Category MISCONFIGURATION = new Category("MISCONFIGURATION");
@@ -2710,6 +2715,11 @@ namespace Amazon.EKS
         public static readonly UpdateParamType PodIdentityAssociations = new UpdateParamType("PodIdentityAssociations");
 
         /// <summary>
+        /// Constant PreviousPlatformVersion for UpdateParamType
+        /// </summary>
+        public static readonly UpdateParamType PreviousPlatformVersion = new UpdateParamType("PreviousPlatformVersion");
+
+        /// <summary>
         /// Constant PreviousTier for UpdateParamType
         /// </summary>
         public static readonly UpdateParamType PreviousTier = new UpdateParamType("PreviousTier");
@@ -3000,6 +3010,11 @@ namespace Amazon.EKS
         /// Constant LoggingUpdate for UpdateType
         /// </summary>
         public static readonly UpdateType LoggingUpdate = new UpdateType("LoggingUpdate");
+
+        /// <summary>
+        /// Constant PlatformVersionUpdate for UpdateType
+        /// </summary>
+        public static readonly UpdateType PlatformVersionUpdate = new UpdateType("PlatformVersionUpdate");
 
         /// <summary>
         /// Constant RemoteNetworkConfigUpdate for UpdateType

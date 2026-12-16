@@ -58,7 +58,10 @@ namespace Amazon.MailManager.Model
         /// <summary>
         /// Gets and sets the property Attribute. 
         /// <para>
-        /// The email attribute that needs to be evaluated against the address list.
+        /// The email attribute that needs to be evaluated against the address list. <c>RECIPIENT</c>
+        /// checks each envelope recipient separately. <c>TO</c> and <c>CC</c> check the message
+        /// headers, which are the same for every recipient, so the condition is true for all
+        /// recipients if any header address is on the address list.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

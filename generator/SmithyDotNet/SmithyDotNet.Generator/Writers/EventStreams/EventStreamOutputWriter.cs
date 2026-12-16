@@ -120,7 +120,7 @@ public sealed class EventStreamOutputWriter(GenerationContext context, string mo
     }
 
     // CA1710 fires because the base type name ends in "Stream", not "Collection"; CA1063 fires on the
-    // Dispose surface inherited via IEventOutputStream. Both are suppressed verbatim as C2J does.
+    // Dispose surface inherited via IEventOutputStream. Both are suppressed.
     private static void WriteSuppressions(CodeWriter writer, string className)
     {
         writer.WriteLine($"""[System.Diagnostics.CodeAnalysis.SuppressMessage("Naming", "CA1710:Identifiers should have correct suffix", Justification = "{className}Collection is not descriptive")]""");

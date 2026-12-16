@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class FindingResource
     {
         /// <summary>
-        /// Gets and sets the property Name.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Name { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property Region.
+        /// Gets and sets the property Region. 
+        /// <para>
+        /// The region.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Region { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRegion() => this.Region != null;
 
         /// <summary>
-        /// Gets and sets the property Type.
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// The type.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Type { get; set; }
@@ -68,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetType() => this.Type != null;
 
         /// <summary>
-        /// Gets and sets the property Uid.
+        /// Gets and sets the property Uid. 
+        /// <para>
+        /// The identifier of the uid.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string Uid { get; set; }

@@ -31,7 +31,8 @@ namespace Amazon.CostExplorer.Model
 {
     /// <summary>
     /// Container for the parameters to the ListCostAllocationTagBackfillHistory operation.
-    /// Retrieves a list of your historical cost allocation tag backfill requests.
+    /// Retrieves a list of your historical cost allocation tag backfill requests, starting
+    /// with the most recent request.
     /// </summary>
     public partial class ListCostAllocationTagBackfillHistoryRequest : AmazonCostExplorerRequest
     {

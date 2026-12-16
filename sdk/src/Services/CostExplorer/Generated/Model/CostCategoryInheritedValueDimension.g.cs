@@ -43,7 +43,9 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property DimensionKey. 
         /// <para>
-        /// The key to extract cost category values.
+        /// The key to extract cost category values. When <c>DimensionName</c> is <c>TAG</c>,
+        /// you must specify <c>DimensionKey</c> as the tag key. The tag key can be up to 128
+        /// characters. Don't specify <c>DimensionKey</c> when <c>DimensionName</c> is <c>LINKED_ACCOUNT_NAME</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 1024)]

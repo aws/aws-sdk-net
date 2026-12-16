@@ -32,10 +32,10 @@ namespace Amazon.PinpointSMSVoiceV2.Model
     /// <summary>
     /// Container for the parameters to the AssociateOriginationIdentity operation. Associates
     /// the specified origination identity with a pool. <para> If the origination identity
-    /// is a phone number and is already associated with another pool, an error is returned.
-    /// A sender ID can be associated with multiple pools. </para> <para> If the origination
-    /// identity configuration doesn't match the pool's configuration, an error is returned.
-    /// </para>
+    /// is a phone number or an Amazon Web Services RCS Agent and is already associated with
+    /// another pool, an error is returned. A sender ID can be associated with multiple pools.
+    /// </para> <para> If the origination identity configuration doesn't match the pool's
+    /// configuration, an error is returned. </para>
     /// </summary>
     public partial class AssociateOriginationIdentityRequest : AmazonPinpointSMSVoiceV2Request
     {
@@ -75,9 +75,10 @@ namespace Amazon.PinpointSMSVoiceV2.Model
         /// Gets and sets the property OriginationIdentity. 
         /// <para>
         /// The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId,
-        /// or SenderIdArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId
-        /// and PhoneNumberArn, while <a>DescribeSenderIds</a> can be used to get the values for
-        /// SenderId and SenderIdArn.
+        /// SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <a>DescribePhoneNumbers</a>
+        /// to find the values for PhoneNumberId and PhoneNumberArn, <a>DescribeSenderIds</a>
+        /// to get the values for SenderId and SenderIdArn, and <a>DescribeRcsAgents</a> to get
+        /// the Amazon Web Services RCS Agent ARN.
         /// </para>
         ///  <important> 
         /// <para>

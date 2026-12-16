@@ -67,6 +67,11 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                 request.Parameters.Add("nextToken", StringUtils.FromString(publicRequest.NextToken));
             }
 
+            if (publicRequest.IsSetSource())
+            {
+                request.Parameters.Add("source", StringUtils.FromString(publicRequest.Source));
+            }
+
             request.ResourcePath = "/v2/list-test-templates";
 
             request.UseQueryString = true;

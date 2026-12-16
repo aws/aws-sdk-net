@@ -52,9 +52,39 @@ namespace Amazon.CostExplorer.Model
         /// Gets and sets the property Rule. 
         /// <para>
         /// An <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-        /// object used to categorize costs. This supports dimensions, tags, and nested expressions.
-        /// Currently the only dimensions supported are <c>LINKED_ACCOUNT</c>, <c>SERVICE_CODE</c>,
-        /// <c>RECORD_TYPE</c>, <c>LINKED_ACCOUNT_NAME</c>, <c>REGION</c>, and <c>USAGE_TYPE</c>.
+        /// object used to categorize costs. This supports dimensions, tags, cost categories,
+        /// product attributes, and nested expressions. You must specify <c>Rule</c> for <c>REGULAR</c>
+        /// rules. Don't specify it for <c>INHERITED_VALUE</c> rules.
+        /// </para>
+        ///  
+        /// <para>
+        /// The supported dimensions are <c>LINKED_ACCOUNT</c>, <c>LINKED_ACCOUNT_NAME</c>, <c>SERVICE</c>,
+        /// <c>SERVICE_CODE</c>, <c>RECORD_TYPE</c>, <c>REGION</c>, <c>USAGE_TYPE</c>, and <c>BILLING_ENTITY</c>.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>SERVICE</c> is the service name that Amazon Web Services Cost Explorer shows,
+        /// such as <c>EC2 - Other</c>. <c>SERVICE_CODE</c> is the product code as shown in the
+        /// Amazon Web Services Cost and Usage Report, such as <c>AmazonEC2</c>. They are separate
+        /// dimensions.
+        /// </para>
+        ///  
+        /// <para>
+        /// Tags, cost categories, product attributes, and the <c>LINKED_ACCOUNT_NAME</c>, <c>SERVICE</c>,
+        /// and <c>USAGE_TYPE</c> dimensions support the <c>CONTAINS</c>, <c>STARTS_WITH</c>,
+        /// and <c>ENDS_WITH</c> match options. Only tags support the <c>ABSENT</c> match option.
+        /// </para>
+        ///  
+        /// <para>
+        /// For the product attribute keys and how product attribute conditions match, see <a
+        /// href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-product-attributes">Product
+        /// attributes</a> in the <i>Billing and Cost Management User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about supported dimensions and operations, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-dimensions">Supported
+        /// dimensions</a> and <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-ops">Supported
+        /// operations</a> in the <i>Billing and Cost Management User Guide</i>.
         /// </para>
         ///  
         /// <para>
@@ -91,7 +121,13 @@ namespace Amazon.CostExplorer.Model
         internal bool IsSetType() => this.Type != null;
 
         /// <summary>
-        /// Gets and sets the property Value.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The cost category value that Amazon Web Services assigns to a cost when the cost matches
+        /// the <c>Rule</c> expression. You must specify <c>Value</c> for <c>REGULAR</c> rules.
+        /// Don't specify it for <c>INHERITED_VALUE</c> rules. These rules take their value from
+        /// <c>InheritedValue</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 50)]
         public string Value { get; set; }

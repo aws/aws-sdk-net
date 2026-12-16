@@ -294,6 +294,11 @@ namespace Amazon.Lambda.Model
         /// to a value greater than 10, you must set <c>MaximumBatchingWindowInSeconds</c> to
         /// at least 1.
         /// </para>
+        ///  
+        /// <para>
+        /// For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only
+        /// if the event source mapping uses provisioned mode.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 300)]
         public int? MaximumBatchingWindowInSeconds { get; set; }

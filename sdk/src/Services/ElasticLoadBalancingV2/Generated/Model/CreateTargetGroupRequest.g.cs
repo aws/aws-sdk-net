@@ -265,6 +265,31 @@ namespace Amazon.ElasticLoadBalancingV2.Model
         internal bool IsSetProtocolVersion() => this.ProtocolVersion != null;
 
         /// <summary>
+        /// Gets and sets the property QuicCidEncryptionEnabled. 
+        /// <para>
+        /// Specifies whether to enable QUIC connection ID encryption for the target group. You
+        /// can enable it only if the protocol is <c>QUIC</c> or <c>TCP_QUIC</c> and the IP address
+        /// type is <c>ipv4</c>. The default is <c>false</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services
+        /// account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager),
+        /// and rotates the encryption keys automatically. Your targets read their keys from the
+        /// secret and use them to encrypt the server ID and the nonce in the connection IDs that
+        /// they generate. You can't enable or disable QUIC connection ID encryption after you
+        /// create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt
+        /// QUIC connection IDs for your Network Load Balancer target groups</a>.
+        /// </para>
+        /// </summary>
+        public bool? QuicCidEncryptionEnabled { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuicCidEncryptionEnabled property is set.
+        /// </summary>
+        internal bool IsSetQuicCidEncryptionEnabled() => this.QuicCidEncryptionEnabled.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Tags. 
         /// <para>
         /// The tags to assign to the target group.

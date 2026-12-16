@@ -55,8 +55,9 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// <summary>
         /// Gets and sets the property PurchaseOptions. 
         /// <para>
-        /// The purchase options available to you. Each option is either an offer for a single
-        /// product or an offer set spanning multiple products.
+        /// The purchase options available to you. Each option is an offer for a single product,
+        /// an offer set spanning multiple products, or a principal offer whose terms apply across
+        /// multiple products.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

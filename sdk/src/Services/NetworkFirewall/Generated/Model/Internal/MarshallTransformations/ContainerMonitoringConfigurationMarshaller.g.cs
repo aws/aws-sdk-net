@@ -48,6 +48,22 @@ namespace Amazon.NetworkFirewall.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAttributeFilterGroups())
+            {
+                context.Writer.WriteTextString("AttributeFilterGroups");
+                context.Writer.WriteStartArray(requestObject.AttributeFilterGroups.Count);
+                foreach (var requestObjectAttributeFilterGroupsListValue in requestObject.AttributeFilterGroups)
+                {
+                    context.Writer.WriteStartMap(null);
+
+                    var marshaller = ContainerAttributeFilterGroupMarshaller.Instance;
+                    marshaller.Marshall(requestObjectAttributeFilterGroupsListValue, context);
+
+                    context.Writer.WriteEndMap();
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetAttributeFilters())
             {
                 context.Writer.WriteTextString("AttributeFilters");

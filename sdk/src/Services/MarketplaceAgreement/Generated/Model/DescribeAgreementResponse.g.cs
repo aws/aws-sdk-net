@@ -84,7 +84,7 @@ namespace Amazon.MarketplaceAgreement.Model
         /// <summary>
         /// Gets and sets the property AgreementType. 
         /// <para>
-        /// The type of agreement. Values are <c>PurchaseAgreement</c> or <c>VendorInsightsAgreement</c>.
+        /// The type of agreement. Values are <c>PurchaseAgreement</c> or <c>PrincipalPurchaseAgreement</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]

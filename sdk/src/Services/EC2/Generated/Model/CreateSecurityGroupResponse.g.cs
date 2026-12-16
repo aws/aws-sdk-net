@@ -48,6 +48,19 @@ namespace Amazon.EC2.Model
         internal bool IsSetGroupId() => this.GroupId != null;
 
         /// <summary>
+        /// Gets and sets the property MaxRules. 
+        /// <para>
+        /// The maximum number of inbound or outbound rules for the security group.
+        /// </para>
+        /// </summary>
+        public int? MaxRules { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxRules property is set.
+        /// </summary>
+        internal bool IsSetMaxRules() => this.MaxRules.HasValue;
+
+        /// <summary>
         /// Gets and sets the property SecurityGroupArn. 
         /// <para>
         /// The security group ARN.

@@ -74,8 +74,8 @@ public sealed class HttpRequestBindings(GenerationContext context)
     }
 
     // A list<string>/list<enum> adds its List<string> to the typed ParameterCollection directly; a
-    // value-type list converts each element to a string via ConvertAll (repeated params, matching C2J).
-    // A non-scalar element (blob, structure, nested collection) fails loud as it's not supported according to smithy spec
+    // value-type list converts each element to a string via ConvertAll (repeated params). A non-scalar element (blob,
+    // structure, nested collection) fails loud as it's not supported according to smithy spec
     // https://smithy.io/2.0/spec/http-bindings.html#httpquery-trait
     private void WriteQueryListMember(CodeWriter writer, Member member, string queryName, TypeDescriptor element)
     {
@@ -343,7 +343,7 @@ public sealed class HttpRequestBindings(GenerationContext context)
 
             if (skipValidation)
             {
-                // skipUriPropertyValidation: no required check — an unset label sends an empty segment (C2J parity).
+                // skipUriPropertyValidation: no required check — an unset label sends an empty segment.
                 writer.WriteLine($"""request.AddPathResource("{pathTemplate}", publicRequest.IsSet{member.PropertyName}() ? {conversion} : string.Empty);""");
             }
             else
@@ -417,8 +417,8 @@ public sealed class HttpRequestBindings(GenerationContext context)
                 useQueryString = true;
             }
 
-            // excludeFromMarshalling: hand-written code sends the member, so it joins no bucket. As in C2J,
-            // a label is still written and a payload still counts as the body (for the checksum call).
+            // excludeFromMarshalling: hand-written code sends the member, so it joins no bucket.
+            // A label is still written and a payload still counts as the body (for the checksum call).
             if (member.IsExcludedFromMarshalling && !memberShape.IsHttpLabel() && !memberShape.IsHttpPayload())
             {
                 continue;
@@ -446,7 +446,7 @@ public sealed class HttpRequestBindings(GenerationContext context)
             }
             else if (httpPrefixHeaders is not null && member.InjectedMarshallCode is not null)
             {
-                // In property order among the headers, as in C2J (S3's CopyObjectRequest.Headers).
+                // In property order among the headers (S3's CopyObjectRequest.Headers).
                 headerMembers.Add((member, httpPrefixHeaders));
             }
             else if (httpPrefixHeaders is not null)

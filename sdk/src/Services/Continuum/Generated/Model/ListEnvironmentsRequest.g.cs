@@ -31,9 +31,7 @@ namespace Amazon.Continuum.Model
 {
     /// <summary>
     /// Container for the parameters to the ListEnvironments operation. Lists all environments
-    /// in your account in descending environmentId order. This complete-inventory operation
-    /// intentionally has no response filters; see the input documentation for the API standards
-    /// justification.
+    /// in your account in descending environmentId order.
     /// </summary>
     public partial class ListEnvironmentsRequest : AmazonContinuumRequest
     {

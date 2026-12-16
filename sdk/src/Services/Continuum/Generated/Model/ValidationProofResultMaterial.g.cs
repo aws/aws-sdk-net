@@ -35,9 +35,12 @@ namespace Amazon.Continuum.Model
     public partial class ValidationProofResultMaterial
     {
         /// <summary>
-        /// Gets and sets the property After. Present iff the result existed after the gate. Empty
-        /// text is a real zero-byte file. CREATED and MODIFIED require it. UNCHANGED has both
-        /// contents present and equal, or both absent.
+        /// Gets and sets the property After. 
+        /// <para>
+        /// Present iff the result existed after the gate. Empty text is a real zero-byte file.
+        /// CREATED and MODIFIED require it. UNCHANGED has both contents present and equal, or
+        /// both absent.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 131072)]
         public string After { get; set; }
@@ -48,9 +51,12 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAfter() => this.After != null;
 
         /// <summary>
-        /// Gets and sets the property Before. Present iff the result existed before the gate.
-        /// Empty text is a real zero-byte file. MODIFIED and DELETED require it. UNCHANGED has
-        /// both contents present and equal, or both absent.
+        /// Gets and sets the property Before. 
+        /// <para>
+        /// Present iff the result existed before the gate. Empty text is a real zero-byte file.
+        /// MODIFIED and DELETED require it. UNCHANGED has both contents present and equal, or
+        /// both absent.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 131072)]
         public string Before { get; set; }
@@ -61,8 +67,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBefore() => this.Before != null;
 
         /// <summary>
-        /// Gets and sets the property Change. Computed by comparing runtime reads, never selected
-        /// by the agent.
+        /// Gets and sets the property Change. 
+        /// <para>
+        /// Computed by comparing runtime reads, never selected by the agent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ValidationProofResultChange Change { get; set; }
@@ -73,8 +81,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetChange() => this.Change != null;
 
         /// <summary>
-        /// Gets and sets the property Path. Canonical workspace-relative path or sandbox /tmp/...
-        /// path.
+        /// Gets and sets the property Path. 
+        /// <para>
+        /// Canonical workspace-relative path or sandbox /tmp/... path.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Path { get; set; }

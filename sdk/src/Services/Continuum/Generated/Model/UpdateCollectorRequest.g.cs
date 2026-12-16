@@ -37,8 +37,10 @@ namespace Amazon.Continuum.Model
     public partial class UpdateCollectorRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property CollectorId. The unique identifier of the Collector to
-        /// update.
+        /// Gets and sets the property CollectorId. 
+        /// <para>
+        /// The identifier of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string CollectorId { get; set; }
@@ -49,10 +51,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorId() => this.CollectorId != null;
 
         /// <summary>
-        /// Gets and sets the property KubernetesClusterRole. Atomic update to the IAM role configuration
-        /// used to collect Kubernetes cluster metadata. The set variant requires a complete configuration;
-        /// the authenticated caller must be allowed to pass its exact roleArn to Continuum. The
-        /// remove variant clears both the role and external ID.
+        /// Gets and sets the property KubernetesClusterRole. 
+        /// <para>
+        /// The kubernetes Cluster Role.
+        /// </para>
         /// </summary>
         public KubernetesClusterRoleUpdate KubernetesClusterRole { get; set; }
 
@@ -62,7 +64,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetKubernetesClusterRole() => this.KubernetesClusterRole != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The new customer-visible name.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 255)]
         public string Name { get; set; }

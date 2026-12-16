@@ -66,7 +66,6 @@ public class StructureWriterTests
     [Fact]
     public void AuditEvent_EmitsPropertyDocFramingAndPreservesInlineTags()
     {
-        // C2J-style property doc preface.
         Assert.Contains("Gets and sets the property EventData.", _auditEvent);
 
         // <code> is rewritten to <c>, while <i> is left intact (denylist is exact, not over-aggressive).
@@ -130,7 +129,7 @@ public class StructureWriterTests
     }
 
     // emitPropertyName changes only the C# name, so every protocol keeps the modeled wire name. A lowercase
-    // name is upper-cased, as C2J emits iot's "marker" as Marker.
+    // name is upper-cased (iot's "marker" is Marker).
     [Fact]
     public void RenamedMember_EmitsNewPropertyAndOriginalWireName()
     {
@@ -247,7 +246,7 @@ public class StructureWriterTests
         Assert.DoesNotContain("set {", structure);
     }
 
-    // S3's GetObjectRequest.Key: a repeated entry is written once, as C2J's HashSet does; the rest are uncleaned.
+    // S3's GetObjectRequest.Key: a repeated entry is written once; the rest are uncleaned.
     [Fact]
     public void AdditionalDocumentation_FollowsTheSummary()
     {

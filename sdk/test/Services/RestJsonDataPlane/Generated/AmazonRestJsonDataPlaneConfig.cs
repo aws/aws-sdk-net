@@ -14,9 +14,8 @@
  */
 
 /*
- * Do not modify this file. This file is generated from the restjsondataplane-1999-12-31.normal.json service model.
+ * Do not modify this file. This file is generated from the smithy.json service model.
  */
-
 using System;
 using Amazon.Runtime;
 using Amazon.Runtime.Internal;
@@ -35,18 +34,16 @@ namespace Amazon.RestJsonDataPlane
         private static readonly string UserAgentString =
             InternalSDKUtils.BuildUserAgentString("RestJsonDataPlane", "4.0");
 
+        private static readonly AmazonRestJsonDataPlaneEndpointResolver EndpointResolver =
+            new AmazonRestJsonDataPlaneEndpointResolver();
 
         private string _userAgent = UserAgentString;
-        ///<summary>
+
+        /// <summary>
         /// The ServiceId, which is the unique identifier for a service.
-        ///</summary>
-        public static new string ServiceId
-        {
-            get
-            {
-                return "RestJsonDataPlane";
-            }
-        }
+        /// </summary>
+        public static new string ServiceId => "RestJsonDataPlane";
+
         /// <summary>
         /// Default constructor
         /// </summary>
@@ -54,53 +51,44 @@ namespace Amazon.RestJsonDataPlane
             : base(new Amazon.Runtime.Internal.DefaultConfigurationProvider(AmazonRestJsonDataPlaneDefaultConfiguration.GetAllConfigurations()))
         {
             base.ServiceId = "RestJsonDataPlane";
-            this.AuthenticationServiceName = "awsrestjsondataplane";
+            this.AuthenticationServiceName = "example";
+            this.EndpointProvider = new AmazonRestJsonDataPlaneEndpointProvider();
         }
 
         /// <summary>
         /// The constant used to lookup in the region hash the endpoint.
         /// </summary>
-        public override string RegionEndpointServiceName
-        {
-            get
-            {
-                return "awsrestjsondataplane";
-            }
-        }
+        public override string RegionEndpointServiceName => "example";
 
         /// <summary>
         /// Gets the ServiceVersion property.
         /// </summary>
-        public override string ServiceVersion
-        {
-            get
-            {
-                return "1999-12-31";
-            }
-        }
+        public override string ServiceVersion => "1999-12-31";
 
         /// <summary>
         /// Gets the value of UserAgent property.
         /// </summary>
-        public override string UserAgent
-        {
-            get
-            {
-                return _userAgent;
-            }
-        }
+        public override string UserAgent => _userAgent;
 
         /// <summary>
         /// Returns the endpoint that will be used for a particular request.
         /// </summary>
         /// <param name="parameters">A Container class for parameters used for endpoint resolution.</param>
         /// <returns>The resolved endpoint for the given request.</returns>
-        public override Endpoint DetermineServiceOperationEndpoint(ServiceOperationEndpointParameters parameters)
+        public override Amazon.Runtime.Endpoints.Endpoint DetermineServiceOperationEndpoint(ServiceOperationEndpointParameters parameters)
         {
-            // If the current service doesn't have an endpoint rule set (which is the case for configs
-            // that are used for testing), we'll return a placeholder endpoint so that unit tests pass.
-            return new Endpoint(this.ServiceURL ?? "https://example.com");
-        }
+            var requestContext = new RequestContext(false)
+            {
+                ClientConfig = this,
+                OriginalRequest = parameters.Request,
+                Request = new DefaultRequest(parameters.Request, ServiceId)
+                {
+                    AlternateEndpoint = parameters.AlternateEndpoint
+                }
+            };
 
+            var executionContext = new Amazon.Runtime.Internal.ExecutionContext(requestContext, null);
+            return EndpointResolver.GetEndpoint(executionContext);
+        }
     }
 }

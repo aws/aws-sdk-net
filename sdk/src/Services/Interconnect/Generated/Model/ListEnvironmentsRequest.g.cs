@@ -30,8 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListEnvironments operation. Lists all of the environments
-    /// that can produce connections that will land in the called AWS region.
+    /// Container for the parameters to the ListEnvironments operation. Provides the list
+    /// of all <a>Environment</a> objects known to the service. <para> When creating a <a>Connection</a>,
+    /// the selected <a>Environment</a> is used to determine the partner and location the
+    /// resulting connectivity provides access to. </para>
     /// </summary>
     public partial class ListEnvironmentsRequest : AmazonInterconnectRequest
     {

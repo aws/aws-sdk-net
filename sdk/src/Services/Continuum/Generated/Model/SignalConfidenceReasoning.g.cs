@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class SignalConfidenceReasoning
     {
         /// <summary>
-        /// Gets and sets the property Factors. The individual factors behind it.
+        /// Gets and sets the property Factors. 
+        /// <para>
+        /// The factors.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -52,7 +55,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFactors() => this.Factors != null && (this.Factors.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Summary. One-line rationale.
+        /// Gets and sets the property Summary. 
+        /// <para>
+        /// The summary.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 8192)]
         public string Summary { get; set; }

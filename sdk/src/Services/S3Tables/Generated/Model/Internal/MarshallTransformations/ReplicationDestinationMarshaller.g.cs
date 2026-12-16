@@ -50,6 +50,17 @@ namespace Amazon.S3Tables.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("destinationTableBucketARN");
                 context.Writer.WriteStringValue(requestObject.DestinationTableBucketARN);
             }
+
+            if (requestObject.IsSetMetrics())
+            {
+                context.Writer.WritePropertyName("metrics");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ReplicationMetricsMarshaller.Instance;
+                marshaller.Marshall(requestObject.Metrics, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

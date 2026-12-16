@@ -35,10 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ListAssociatedEnvironmentsResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property AssociatedEnvironments. Summaries of the Environments associated
-        /// with this Collector, ordered by environmentArn lexicographically ascending. Each summary
-        /// has the same fields as a ListEnvironments item but uses an independent model shape.
-        /// Empty when the Collector has no associations.
+        /// Gets and sets the property AssociatedEnvironments. 
+        /// <para>
+        /// The associated Environments.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

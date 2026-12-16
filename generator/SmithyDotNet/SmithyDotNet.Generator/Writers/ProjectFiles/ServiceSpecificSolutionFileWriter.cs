@@ -35,13 +35,10 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
         return writer.ToRawString();
     }
 
-    // The shared test projects every service slnx lists (as in C2J) plus the service's own test
-    // csprojs under sdk/test/Services/{Service}.
     private void AddTestProjects(CodeWriter writer, IReadOnlyList<string> serviceTestProjects)
     {
         writer.WriteXmlBlock("""<Folder Name="/Test/">""", "Folder", () =>
         {
-            writer.WriteLine($"""<Project Path="{Utils.PathCombineAlt(SdkRoot, "..", "generator", "ServiceClientGeneratorLib", ProjectFileNames.GeneratorLib)}" />""");
             writer.WriteLine($"""<Project Path="{Utils.PathCombineAlt(SdkRoot, "test", "Common", ProjectFileNames.CommonTest)}" />""");
             writer.WriteLine($"""<Project Path="{Utils.PathCombineAlt(SdkRoot, "test", "IntegrationTests", ProjectFileNames.IntegrationTestUtility)}" />""");
 
@@ -56,8 +53,8 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
     }
 
     // Resolve test dependencies from the core unit-tests' csproj (sdk/test/UnitTests/AWSSDK.UnitTests.Core.csproj)
-    // and from the service's own test csprojs, as in C2J: an integration-test project may reference
-    // services the SDK project itself does not.
+    // and from the service's own test csprojs: an integration-test project may reference services the SDK project
+    // itself does not.
     private void AddTestDependencyProjects(CodeWriter writer, string? testRoot, IReadOnlyList<string> serviceTestProjects, IReadOnlyList<string> serviceDependencies)
     {
         var dependencies = new List<string>();
@@ -76,7 +73,7 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
 
         writer.WriteXmlBlock("""<Folder Name="/TestDependencies/">""", "Folder", () =>
         {
-            // As in C2J, a project already under /Services/ isn't listed again; a repeated path makes the slnx invalid.
+            // A project already under /Services/ isn't listed again; a repeated path makes the slnx invalid.
             foreach(var dependency in dependencies.Except(serviceDependencies))
             {
                 writer.WriteLine($"""<Project Path="{dependency}" />""");
@@ -159,7 +156,7 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
     // Core (or the service itself), and lists the resulting service dependencies under
     // <Folder Name="/Services/">. Extension dependencies belong in the Core folder, not here, so they
     // are excluded. A service without dependencies (CloudTrailData) gets the empty self-closing folder.
-    // Returns them so the test dependencies can skip them. Ported from SolutionFileCreator.AddProjectDependencies in the C2J generator.
+    // Returns them so the test dependencies can skip them.
     private List<string> AddServiceDependencyProjects(CodeWriter writer, string serviceDirectory)
     {
         var serviceName = new DirectoryInfo(serviceDirectory).Name;
@@ -195,11 +192,10 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
     }
 
     /// <summary>
-    /// Opens a csproj file and recursively collects its non-Core, non-test, non-generator project
+    /// Opens a csproj file and recursively collects its non-Core, non-test project
     /// references into <paramref name="dependencies"/> as slnx-relative paths. Service references
     /// resolve to <c>../{Service}/{file}.csproj</c> and extension references to
-    /// <c>../../../../extensions/src/{Extension}/{file}.csproj</c>. Ported from the C2J generator's
-    /// <c>SolutionFileCreator.AddProjectDependencies</c>.
+    /// <c>../../../../extensions/src/{Extension}/{file}.csproj</c>.
     /// </summary>
     private void AddProjectDependencies(string projectFile, string serviceName, List<string> dependencies)
     {
@@ -243,11 +239,6 @@ public class ServiceSpecificSolutionFileWriter(GenerationContext context)
             {
                 // Build the relative path to /extensions/src/AWSSDK.Extensions.{Name}/AWSSDK.Extensions.{Name}.<tfm>.csproj
                 dependencies.Add(Utils.PathCombineAlt("..", "..", "..", "..", split[^4], split[^3], split[^2], split[^1]));
-            }
-            // The test utilities and Core test projects also reference the generator, but that's added elsewhere.
-            else if (fileName.Contains("ServiceClientGeneratorLib"))
-            {
-                continue;
             }
             else
             {

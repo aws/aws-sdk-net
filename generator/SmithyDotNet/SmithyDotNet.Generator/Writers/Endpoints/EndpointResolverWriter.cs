@@ -26,7 +26,7 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
         $"{context.Namespace}.Endpoints",
     ];
 
-    // Maps a rule-set builtIn to the expression that sources it, as C2J does; anything else fails generation.
+    // Maps a rule-set builtIn to the expression that sources it; anything else fails generation.
     private static readonly IReadOnlyDictionary<string, string> BuiltInSources = new Dictionary<string, string>
     {
         ["AWS::Region"] = "requestContext.Request.AlternateEndpoint?.SystemName ?? config.RegionEndpoint?.SystemName",
@@ -45,12 +45,13 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
     };
 
     /// <summary>
-    /// Emits the endpoint resolver source. The rule set is required; callers gate on
-    /// <see cref="GenerationContext.HasEndpointRuleSet"/>.
+    /// Emits the endpoint resolver source from <see cref="GenerationContext.EndpointParameters"/>. A rule set
+    /// or endpoint BDD is required; callers gate on <see cref="GenerationContext.HasEndpointRuleSet"/> or
+    /// <see cref="GenerationContext.HasEndpointBdd"/>.
     /// </summary>
     public string Write(CancellationToken cancellationToken = default)
     {
-        var ruleSet = context.EndpointRuleSet ?? throw new GeneratorException("EndpointResolverWriter requires an endpoint rule set.");
+        var parameters = context.EndpointParameters ?? throw new GeneratorException("EndpointResolverWriter requires an endpoint rule set or endpoint BDD.");
         var className = $"{context.ClientName}EndpointResolver";
         var parametersName = $"{context.BaseName}EndpointParameters";
 
@@ -74,7 +75,7 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
             {
                 WriteServiceSpecificHandler(writer);
                 writer.WriteLine();
-                WriteMapEndpointsParameters(writer, ruleSet, parametersName);
+                WriteMapEndpointsParameters(writer, parameters, parametersName);
             });
         });
 
@@ -102,14 +103,14 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
         }
     }
 
-    private void WriteMapEndpointsParameters(CodeWriter writer, EndpointRuleSet ruleSet, string parametersName)
+    private void WriteMapEndpointsParameters(CodeWriter writer, IReadOnlyDictionary<string, EndpointParameter> parameters, string parametersName)
     {
         writer.OpenBlock("protected override EndpointParameters MapEndpointsParameters(IRequestContext requestContext)", () =>
         {
             writer.WriteLine($"var config = ({context.ClientName}Config)requestContext.ClientConfig;");
             writer.WriteLine($"var result = new {parametersName}();");
 
-            foreach (var (name, parameter) in ruleSet.Parameters)
+            foreach (var (name, parameter) in parameters)
             {
                 if (parameter.BuiltIn is { } builtIn)
                 {
@@ -118,16 +119,16 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
             }
 
             // A clientContextParams entry is normally sourced from the config property it added, but a
-            // parameter that *also* declares a builtIn takes the builtIn instead (C2J AssignClientContext).
+            // parameter that *also* declares a builtIn takes the builtIn instead.
             foreach (var parameter in context.ClientContextParameters)
             {
-                var source = ruleSet.Parameters.TryGetValue(parameter.Name, out var declared) && declared.BuiltIn is { } builtIn
+                var source = parameters.TryGetValue(parameter.Name, out var declared) && declared.BuiltIn is { } builtIn
                     ? BuiltInSource(builtIn)
                     : $"config.{parameter.Name}";
                 writer.WriteLine($"result.{parameter.Name} = {source};");
             }
 
-            if (ruleSet.Parameters.ContainsKey("Region"))
+            if (parameters.ContainsKey("Region"))
             {
                 writer.WriteLine();
                 WriteRegionFromServiceUrl(writer);
@@ -139,8 +140,6 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
                 writer.OpenBlock("if (TryMapNonGeneratedRequest(requestContext, result))", () => writer.WriteLine("return result;"));
             }
 
-            // The comment is emitted only alongside real blocks. C2J emits it unconditionally, but it's
-            // a comment, and emitting it for every service would churn every already-migrated resolver.
             if (context.OperationEndpointContexts.Count > 0)
             {
                 writer.WriteLine();

@@ -119,6 +119,11 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetRecoveryPeriodInDays())
+            {
+                context.Writer.WritePropertyName("recoveryPeriodInDays");
+                context.Writer.WriteNumberValue(publicRequest.RecoveryPeriodInDays.Value);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

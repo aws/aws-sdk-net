@@ -123,6 +123,19 @@ namespace Amazon.MarketplaceCatalog.Model
         internal bool IsSetOfferSort() => this.OfferSort != null;
 
         /// <summary>
+        /// Gets and sets the property PrincipalOfferSort. 
+        /// <para>
+        /// A sort for principal offers.
+        /// </para>
+        /// </summary>
+        public PrincipalOfferSort PrincipalOfferSort { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PrincipalOfferSort property is set.
+        /// </summary>
+        internal bool IsSetPrincipalOfferSort() => this.PrincipalOfferSort != null;
+
+        /// <summary>
         /// Gets and sets the property ResaleAuthorizationSort. 
         /// <para>
         /// A sort for Resale Authorizations.

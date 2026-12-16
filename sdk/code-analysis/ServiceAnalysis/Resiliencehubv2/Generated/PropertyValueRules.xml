@@ -71,6 +71,10 @@
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateReportRequest.TestRunId</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.CreateServiceRequest.ClientToken</property>
     <min>1</min>
     <max>64</max>
@@ -175,6 +179,41 @@
     <property>Amazon.Resiliencehubv2.Model.CreateTestRequest.TestTemplateArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestRequest.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestTemplateRequest.ClientToken</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_.-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestTemplateRequest.Description</property>
+    <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestTemplateRequest.Name</property>
+    <min>2</min>
+    <max>60</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9_\-]{1,59}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestTemplateVersionRequest.ClientToken</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[A-Za-z0-9_.-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestTemplateVersionRequest.TestTemplateArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.CreateTestTemplateVersionRequest.VersionDescription</property>
+    <max>500</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.CreateUserJourneyRequest.ClientToken</property>
@@ -333,6 +372,16 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.DeleteTestTemplateRequest.TestTemplateArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.DeleteTestTemplateResponse.TestTemplateArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.DeleteUserJourneyRequest.SystemArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
@@ -379,6 +428,16 @@
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.GetResilienceScoreRequest.ServiceArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.GetResilienceScoreResponse.ServiceArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.GetServiceRequest.ServiceArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
@@ -410,6 +469,10 @@
     <property>Amazon.Resiliencehubv2.Model.GetTestTemplateRequest.TestTemplateArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.GetTestTemplateRequest.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.GetUserJourneyRequest.SystemArn</property>
@@ -750,6 +813,28 @@
     <pattern>^\S{1,2000}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListServiceScoreEventsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListServiceScoreEventsRequest.NextToken</property>
+    <min>1</min>
+    <max>2000</max>
+    <pattern>^\S{1,2000}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListServiceScoreEventsRequest.ServiceArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListServiceScoreEventsResponse.NextToken</property>
+    <min>1</min>
+    <max>2000</max>
+    <pattern>^\S{1,2000}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.ListServiceTopologyEdgesRequest.MaxResults</property>
     <min>1</min>
     <max>100</max>
@@ -1029,6 +1114,28 @@
     <pattern>^\S{1,2000}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListTestTemplateVersionsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListTestTemplateVersionsRequest.NextToken</property>
+    <min>1</min>
+    <max>2000</max>
+    <pattern>^\S{1,2000}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListTestTemplateVersionsRequest.TestTemplateArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ListTestTemplateVersionsResponse.NextToken</property>
+    <min>1</min>
+    <max>2000</max>
+    <pattern>^\S{1,2000}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.ListTestTemplatesRequest.MaxResults</property>
     <min>1</min>
     <max>100</max>
@@ -1284,6 +1391,19 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.UpdateTestRequest.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.UpdateTestTemplateRequest.Description</property>
+    <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.UpdateTestTemplateRequest.TestTemplateArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.UpdateUserJourneyRequest.Description</property>
     <max>500</max>
   </property-value-rule>
@@ -1441,6 +1561,31 @@
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.FailureModeAssessmentRecencySignal.StalenessThresholdDays</property>
+    <min>1</min>
+    <max>90</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.FailureModeAssessmentRecencySignal.Weight</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.FailureModeFindingResolutionRateSignal.ResolutionTargetDays</property>
+    <min>1</min>
+    <max>90</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.FailureModeFindingResolutionRateSignal.Weight</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.FailureModeFindingSeveritySignal.Weight</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.Finding.Comment</property>
     <max>2048</max>
   </property-value-rule>
@@ -1556,6 +1701,11 @@
     <property>Amazon.Resiliencehubv2.Model.Policy.PolicyArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.PolicyAchievabilitySignal.Weight</property>
+    <min>0</min>
+    <max>100</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.PolicyAttachedToServiceMetadata.AccountId</property>
@@ -1684,6 +1834,16 @@
     <pattern>^(s3://)?[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](/.*)?$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ScoreThresholds.Fair</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ScoreThresholds.Good</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.Service.AccountId</property>
     <min>12</min>
     <max>12</max>
@@ -1765,6 +1925,17 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.ServicePolicyDisassociatedMetadata.PolicyArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ServiceScoreEvent.EventId</property>
+    <min>36</min>
+    <max>36</max>
+    <pattern>^[0-9a-f]{8}-[0-9a-f]{4}-[0-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.ServiceScoreEvent.ServiceArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
@@ -1983,6 +2154,16 @@
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.Test.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestAction.ActionName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^\S{1,255}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.TestRun.RegionSwitchExecutionId</property>
     <min>1</min>
     <max>64</max>
@@ -2016,6 +2197,10 @@
     <property>Amazon.Resiliencehubv2.Model.TestRun.TestTemplateArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestRun.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.TestRunDependencySummary.DependencyId</property>
@@ -2092,6 +2277,11 @@
     <pattern>^arn:aws[a-zA-Z-]*:cloudwatch:[a-z]{2}(-[a-z]+)+-\d{1}:\d{12}:alarm:.+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestRunSuccessRateSignal.Weight</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.TestRunSummary.ServiceArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
@@ -2104,6 +2294,10 @@
     <property>Amazon.Resiliencehubv2.Model.TestRunSummary.TestTemplateArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestRunSummary.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.TestSummary.ServiceArn</property>
@@ -2120,14 +2314,59 @@
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestSummary.TestTemplateVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplate.OrganizationId</property>
+    <min>12</min>
+    <max>34</max>
+    <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.TestTemplate.TestTemplateArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplate.Version</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplateActionInput.ActionId</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^\S{1,255}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplateActionInput.ActionName</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^\S{1,255}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplateSummary.LatestVersion</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplateSummary.OrganizationId</property>
+    <min>12</min>
+    <max>34</max>
+    <pattern>^o-[a-z0-9]{10,32}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.TestTemplateSummary.TestTemplateArn</property>
     <min>31</min>
     <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplateVersionSummary.TestTemplateArn</property>
+    <min>31</min>
+    <pattern>^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Resiliencehubv2.Model.TestTemplateVersionSummary.Version</property>
+    <pattern>^[1-9][0-9]{0,9}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Resiliencehubv2.Model.UserJourney.Description</property>

@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeFindingResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property AffectedPackages. Packages implicated by the finding.
+        /// Gets and sets the property AffectedPackages. 
+        /// <para>
+        /// The affected Packages.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -52,8 +55,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAffectedPackages() => this.AffectedPackages != null && (this.AffectedPackages.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Category. The producer's vulnerability category. Not a
-        /// stable filter key across finding types -- see FindingCategory.
+        /// Gets and sets the property Category. 
+        /// <para>
+        /// The category.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Category { get; set; }
@@ -64,8 +69,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCategory() => this.Category != null;
 
         /// <summary>
-        /// Gets and sets the property CompletedAt. When processing finished, whether by creating
-        /// an issue or discarding. Absent while the finding is still in flight.
+        /// Gets and sets the property CompletedAt. 
+        /// <para>
+        /// The completed At.
+        /// </para>
         /// </summary>
         public DateTime? CompletedAt { get; set; }
 
@@ -75,7 +82,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCompletedAt() => this.CompletedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the finding was ingested.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -86,7 +96,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CreatedIssueId. The issue Continuum created from this finding.
+        /// Gets and sets the property CreatedIssueId. 
+        /// <para>
+        /// The identifier of the created Issue.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
         public string CreatedIssueId { get; set; }
@@ -97,9 +110,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedIssueId() => this.CreatedIssueId != null;
 
         /// <summary>
-        /// Gets and sets the property CveId. The CVE this finding reports, for software-composition
-        /// findings. Both code types can carry one: a customer document supplies it under vulnerabilities[].cve,
-        /// and Continuum's scanner reports CVEs for dependency-manifest findings.
+        /// Gets and sets the property CveId. 
+        /// <para>
+        /// The identifier of the cve.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
         public string CveId { get; set; }
@@ -110,10 +124,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCveId() => this.CveId != null;
 
         /// <summary>
-        /// Gets and sets the property CvssBaseScore. The CVSS base score accompanying `cveId`,
-        /// when the producer supplies one, from 0.0 to 10.0. Not computed by Continuum. The range
-        /// is enforced server-side, not by a @range trait -- the smithy-rs server SDK does not
-        /// support range constraints on double shapes (smithy-rs#2007).
+        /// Gets and sets the property CvssBaseScore. 
+        /// <para>
+        /// The cvss Base Score.
+        /// </para>
         /// </summary>
         public double? CvssBaseScore { get; set; }
 
@@ -123,7 +137,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCvssBaseScore() => this.CvssBaseScore.HasValue;
 
         /// <summary>
-        /// Gets and sets the property CweIds. CWE identifiers classifying the finding.
+        /// Gets and sets the property CweIds. 
+        /// <para>
+        /// The cwe Ids.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -140,7 +157,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCweIds() => this.CweIds != null && (this.CweIds.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property DetailedDescription. The full analysis.
+        /// Gets and sets the property DetailedDescription. 
+        /// <para>
+        /// The detailed Description.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string DetailedDescription { get; set; }
@@ -151,8 +171,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDetailedDescription() => this.DetailedDescription != null;
 
         /// <summary>
-        /// Gets and sets the property DiscardReason. Why the finding was not escalated. Present
-        /// only when status is DISCARDED.
+        /// Gets and sets the property DiscardReason. 
+        /// <para>
+        /// Why a finding was not escalated into an issue. Present only when status is DISCARDED.
+        /// </para>
         /// </summary>
         public FindingDiscardReason DiscardReason { get; set; }
 
@@ -162,8 +184,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDiscardReason() => this.DiscardReason != null;
 
         /// <summary>
-        /// Gets and sets the property DiscardReasoning. Customer-facing explanation accompanying
-        /// `discardReason`.
+        /// Gets and sets the property DiscardReasoning. 
+        /// <para>
+        /// The discard Reasoning.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string DiscardReasoning { get; set; }
@@ -174,8 +198,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDiscardReasoning() => this.DiscardReasoning != null;
 
         /// <summary>
-        /// Gets and sets the property DuplicateOfIssueId. The existing issue this finding duplicates.
-        /// Present only for the DUPLICATE_OF_* discard reasons.
+        /// Gets and sets the property DuplicateOfIssueId. 
+        /// <para>
+        /// The identifier of the duplicate Of Issue.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
         public string DuplicateOfIssueId { get; set; }
@@ -186,8 +212,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDuplicateOfIssueId() => this.DuplicateOfIssueId != null;
 
         /// <summary>
-        /// Gets and sets the property EndLine. The last line of the affected range, from the
-        /// document's affected_code[].end_line.
+        /// Gets and sets the property EndLine. 
+        /// <para>
+        /// The end Line.
+        /// </para>
         /// </summary>
         public int? EndLine { get; set; }
 
@@ -197,7 +225,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEndLine() => this.EndLine.HasValue;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The environment that owns the finding.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -208,7 +239,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property FilePath. The file the finding is about.
+        /// Gets and sets the property FilePath. 
+        /// <para>
+        /// The file Path.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 4096)]
         public string FilePath { get; set; }
@@ -219,7 +253,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFilePath() => this.FilePath != null;
 
         /// <summary>
-        /// Gets and sets the property FindingArn. The ARN of the finding.
+        /// Gets and sets the property FindingArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string FindingArn { get; set; }
@@ -230,7 +267,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingArn() => this.FindingArn != null;
 
         /// <summary>
-        /// Gets and sets the property FindingId. The unique identifier of the finding.
+        /// Gets and sets the property FindingId. 
+        /// <para>
+        /// The identifier of the finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string FindingId { get; set; }
@@ -241,8 +281,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingId() => this.FindingId != null;
 
         /// <summary>
-        /// Gets and sets the property FindingTypes. The producer's own classification of the
-        /// finding (finding_info.types).
+        /// Gets and sets the property FindingTypes. 
+        /// <para>
+        /// The finding Types.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -259,8 +301,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFindingTypes() => this.FindingTypes != null && (this.FindingTypes.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property FirstSeenAt. When the producer first observed the finding
-        /// (finding_info.first_seen_time). The producer's own clock, not Continuum's.
+        /// Gets and sets the property FirstSeenAt. 
+        /// <para>
+        /// The first Seen At.
+        /// </para>
         /// </summary>
         public DateTime? FirstSeenAt { get; set; }
 
@@ -270,10 +314,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFirstSeenAt() => this.FirstSeenAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property LineNumber. The 1-indexed line the finding is about. Bounds
-        /// are enforced server-side rather than by a constraint trait: a numeric constraint generates
-        /// a distinct newtype per enclosing structure, so the same concept would not share a
-        /// type across the create input and the read output.
+        /// Gets and sets the property LineNumber. 
+        /// <para>
+        /// The line Number.
+        /// </para>
         /// </summary>
         public int? LineNumber { get; set; }
 
@@ -283,7 +327,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetLineNumber() => this.LineNumber.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Mitigation. How to fix the finding.
+        /// Gets and sets the property Mitigation. 
+        /// <para>
+        /// The mitigation.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string Mitigation { get; set; }
@@ -294,8 +341,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMitigation() => this.Mitigation != null;
 
         /// <summary>
-        /// Gets and sets the property MitreTechniques. MITRE ATT&amp;CK technique identifiers,
-        /// from the document's finding_info.attacks[].technique.uid.
+        /// Gets and sets the property MitreTechniques. 
+        /// <para>
+        /// The mitre Techniques.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -312,9 +361,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMitreTechniques() => this.MitreTechniques != null && (this.MitreTechniques.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property NotPursuedReason. May be present when status is NOT_PURSUED:
-        /// why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are
-        /// returned when not pursued, so in practice FOCUS_MODE.
+        /// Gets and sets the property NotPursuedReason. 
+        /// <para>
+        /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings
+        /// submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+        /// </para>
         /// </summary>
         public NotPursuedReason NotPursuedReason { get; set; }
 
@@ -324,8 +375,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetNotPursuedReason() => this.NotPursuedReason != null;
 
         /// <summary>
-        /// Gets and sets the property OcsfClass. The OCSF class the document declared. Determines
-        /// whether `posture` is populated.
+        /// Gets and sets the property OcsfClass. 
+        /// <para>
+        /// The ocsf Class.
+        /// </para>
         /// </summary>
         public FindingOcsfClass OcsfClass { get; set; }
 
@@ -335,8 +388,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetOcsfClass() => this.OcsfClass != null;
 
         /// <summary>
-        /// Gets and sets the property OcsfSchemaVersion. The OCSF schema version the producer
-        /// wrote against (metadata.version).
+        /// Gets and sets the property OcsfSchemaVersion. 
+        /// <para>
+        /// The ocsf Schema Version.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string OcsfSchemaVersion { get; set; }
@@ -347,8 +402,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetOcsfSchemaVersion() => this.OcsfSchemaVersion != null;
 
         /// <summary>
-        /// Gets and sets the property OwaspCategory. The OWASP Top 10 category, when the producer
-        /// supplies one.
+        /// Gets and sets the property OwaspCategory. 
+        /// <para>
+        /// The owasp Category.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string OwaspCategory { get; set; }
@@ -370,7 +427,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPosture() => this.Posture != null;
 
         /// <summary>
-        /// Gets and sets the property ProductName. The producing product and vendor (metadata.product).
+        /// Gets and sets the property ProductName. 
+        /// <para>
+        /// The product Name.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string ProductName { get; set; }
@@ -381,7 +441,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProductName() => this.ProductName != null;
 
         /// <summary>
-        /// Gets and sets the property ProductVendorName.
+        /// Gets and sets the property ProductVendorName. 
+        /// <para>
+        /// The product Vendor Name.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string ProductVendorName { get; set; }
@@ -392,7 +455,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProductVendorName() => this.ProductVendorName != null;
 
         /// <summary>
-        /// Gets and sets the property ProductVersion.
+        /// Gets and sets the property ProductVersion. 
+        /// <para>
+        /// The product Version.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string ProductVersion { get; set; }
@@ -403,7 +469,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProductVersion() => this.ProductVersion != null;
 
         /// <summary>
-        /// Gets and sets the property RelevantInputs. User-controlled inputs that reach the vulnerability.
+        /// Gets and sets the property RelevantInputs. 
+        /// <para>
+        /// The relevant Inputs.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -420,8 +489,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRelevantInputs() => this.RelevantInputs != null && (this.RelevantInputs.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property RemediationReferences. Remediation references, from the
-        /// document's vulnerabilities[].remediation.references.
+        /// Gets and sets the property RemediationReferences. 
+        /// <para>
+        /// The remediation References.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -438,13 +509,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRemediationReferences() => this.RemediationReferences != null && (this.RemediationReferences.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property ReportedAt. When the producer reported the finding -- its
-        /// own clock, which is not Continuum's ingestion time. `createdAt` is when Continuum
-        /// accepted it; these are genuinely different instants and a reader usually wants this
-        /// one. For CreateCodeFinding, this is the submitted OCSF document's own top-level `time`.
-        /// For findings Continuum's scanner produces, it is the finding's own creation time.
-        /// Continuum does not validate it for plausibility: a producer's value is echoed as given,
-        /// so a `timestamp` here asserts the unit and format, not that the instant is genuine.
+        /// Gets and sets the property ReportedAt. 
+        /// <para>
+        /// The reported At.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? ReportedAt { get; set; }
@@ -455,7 +523,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetReportedAt() => this.ReportedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Resources. Resources the document named (resources[]).
+        /// Gets and sets the property Resources. 
+        /// <para>
+        /// The resources.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -472,11 +543,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetResources() => this.Resources != null && (this.Resources.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property ScanRunId. The scan that produced the finding, when it
-        /// came from one. For a finding Continuum's scanner produced, this is the Continuum scan
-        /// run (see GetCodeScan). For a finding submitted with CreateCodeFinding, it is the OCSF
-        /// document's `metadata.correlation_uid`, when that value is a valid ScanRunId. Absent
-        /// when the finding did not come from a scan.
+        /// Gets and sets the property ScanRunId. 
+        /// <para>
+        /// The identifier of the scan Run.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
         public string ScanRunId { get; set; }
@@ -487,7 +557,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetScanRunId() => this.ScanRunId != null;
 
         /// <summary>
-        /// Gets and sets the property Severity. The finding's severity.
+        /// Gets and sets the property Severity. 
+        /// <para>
+        /// The severity.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public FindingSeverityId Severity { get; set; }
@@ -498,7 +571,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSeverity() => this.Severity != null;
 
         /// <summary>
-        /// Gets and sets the property Source. The system that produced the finding.
+        /// Gets and sets the property Source. 
+        /// <para>
+        /// The source.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 256)]
         public string Source { get; set; }
@@ -509,8 +585,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSource() => this.Source != null;
 
         /// <summary>
-        /// Gets and sets the property SourceFindingId. The producer's own identifier for the
-        /// finding.
+        /// Gets and sets the property SourceFindingId. 
+        /// <para>
+        /// The identifier of the source Finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string SourceFindingId { get; set; }
@@ -521,9 +599,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSourceFindingId() => this.SourceFindingId != null;
 
         /// <summary>
-        /// Gets and sets the property SourceStatus. The producer's own status for the finding,
-        /// and the enum value behind it. Distinct from `status`, which is Continuum's lifecycle
-        /// state -- a producer may call a finding "New" while Continuum has it SUBMITTED.
+        /// Gets and sets the property SourceStatus. 
+        /// <para>
+        /// The source Status.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string SourceStatus { get; set; }
@@ -534,7 +613,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSourceStatus() => this.SourceStatus != null;
 
         /// <summary>
-        /// Gets and sets the property SourceStatusId. The producer's numeric enum value for `sourceStatus`.
+        /// Gets and sets the property SourceStatusId. 
+        /// <para>
+        /// The identifier of the source Status.
+        /// </para>
         /// </summary>
         public int? SourceStatusId { get; set; }
 
@@ -544,7 +626,13 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSourceStatusId() => this.SourceStatusId.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Status. The current lifecycle status of the finding.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The lifecycle status of a finding as it moves through Continuum's processing pipeline.
+        /// CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into
+        /// a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle;
+        /// the finding's own status does not change after that.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public FindingStatus Status { get; set; }
@@ -555,8 +643,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property StatusMessage. Human-readable context about the current
-        /// status.
+        /// Gets and sets the property StatusMessage. 
+        /// <para>
+        /// The status Message.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string StatusMessage { get; set; }
@@ -567,7 +657,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusMessage() => this.StatusMessage != null;
 
         /// <summary>
-        /// Gets and sets the property StatusUpdatedAt. The timestamp when the status last transitioned.
+        /// Gets and sets the property StatusUpdatedAt. 
+        /// <para>
+        /// The status Updated At.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? StatusUpdatedAt { get; set; }
@@ -578,7 +671,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatusUpdatedAt() => this.StatusUpdatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property StepsToReproduce. Steps to reproduce or exploit the finding.
+        /// Gets and sets the property StepsToReproduce. 
+        /// <para>
+        /// The steps To Reproduce.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -595,7 +691,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStepsToReproduce() => this.StepsToReproduce != null && (this.StepsToReproduce.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property SubCategory. A more specific classification within `category`.
+        /// Gets and sets the property SubCategory. 
+        /// <para>
+        /// The sub Category.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string SubCategory { get; set; }
@@ -606,7 +705,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSubCategory() => this.SubCategory != null;
 
         /// <summary>
-        /// Gets and sets the property Summary. A one-paragraph description.
+        /// Gets and sets the property Summary. 
+        /// <para>
+        /// The summary.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string Summary { get; set; }
@@ -617,7 +719,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSummary() => this.Summary != null;
 
         /// <summary>
-        /// Gets and sets the property Title. The producer's title for the finding.
+        /// Gets and sets the property Title. 
+        /// <para>
+        /// The title.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string Title { get; set; }
@@ -628,8 +733,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetTitle() => this.Title != null;
 
         /// <summary>
-        /// Gets and sets the property Type. What kind of finding this is. Determines which of
-        /// the type-specific members below are populated.
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// What kind of finding this is, and who produced it.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public FindingType Type { get; set; }
@@ -651,10 +758,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetValidation() => this.Validation != null;
 
         /// <summary>
-        /// Gets and sets the property Vulnerabilities. Every vulnerability the document reported.
-        /// A document may report several; the flat `cveId`/`cvssBaseScore`/`filePath`/`lineNumber`
-        /// members above carry the first one's identity so a caller that only needs "what and
-        /// where" does not have to walk this list.
+        /// Gets and sets the property Vulnerabilities. 
+        /// <para>
+        /// The vulnerabilities.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -671,7 +778,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetVulnerabilities() => this.Vulnerabilities != null && (this.Vulnerabilities.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property VulnerableCode. The vulnerable code fragment.
+        /// Gets and sets the property VulnerableCode. 
+        /// <para>
+        /// The vulnerable Code.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 32768)]
         public string VulnerableCode { get; set; }

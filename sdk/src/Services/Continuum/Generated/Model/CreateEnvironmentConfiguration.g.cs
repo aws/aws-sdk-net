@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Type-specific configuration for a new environment. Omission creates a code environment
-    /// with the default operating policy and no sources.
+    /// The create Environment Configuration.
     /// </summary>
     public partial class CreateEnvironmentConfiguration
     {
         /// <summary>
-        /// Gets and sets the property CodeConfiguration. Configuration for a code-scanning environment.
+        /// Gets and sets the property CodeConfiguration. 
+        /// <para>
+        /// The code Configuration.
+        /// </para>
         /// </summary>
         public CreateCodeConfiguration CodeConfiguration { get; set; }
 
@@ -44,5 +46,18 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the CodeConfiguration property is set.
         /// </summary>
         internal bool IsSetCodeConfiguration() => this.CodeConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property PentestConfiguration. 
+        /// <para>
+        /// Configuration for pentesting. An empty object is rejected.
+        /// </para>
+        /// </summary>
+        public PentestConfigurationInput PentestConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PentestConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPentestConfiguration() => this.PentestConfiguration != null;
     }
 }

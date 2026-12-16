@@ -73,7 +73,9 @@ namespace Amazon.SageMaker.Model
         /// <para>
         /// The LoRA adapter source for the recommendation job. Specify either a list of model
         /// package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent,
-        /// the recommendation job runs without LoRA adapter support.
+        /// the recommendation job runs without LoRA adapter support. With LoRA adapters, a <c>Target</c>
+        /// on <c>ttft-ms</c>, <c>throughput</c>, or <c>cost</c> isn't applied, and a <c>Target</c>
+        /// on any other metric is rejected.
         /// </para>
         /// </summary>
         public AIAdapterSource AdapterSource { get; set; }
@@ -88,6 +90,8 @@ namespace Amazon.SageMaker.Model
         /// <para>
         /// The compute resource specification for the recommendation job. You can specify up
         /// to 3 instance types to consider, and optionally provide capacity reservation configuration.
+        /// Use <c>ResourceLimits</c> to cap the accelerator devices that a recommended deployment
+        /// can use on each instance type.
         /// </para>
         /// </summary>
         public AIRecommendationComputeSpec ComputeSpec { get; set; }
@@ -129,7 +133,12 @@ namespace Amazon.SageMaker.Model
         /// Gets and sets the property OptimizeModel. 
         /// <para>
         /// Whether to allow model optimization techniques such as quantization, speculative decoding,
-        /// and kernel tuning. The default is <c>true</c>.
+        /// and kernel tuning. The default is <c>true</c>. For a numeric performance target on
+        /// <c>requests-per-second</c>, model optimization can use your dataset to train a speculative-decoding
+        /// draft model. Before you set <c>OptimizeModel</c> to <c>true</c> with such a target,
+        /// create the AIWorkloadConfig with a <c>DatasetConfig</c>. Otherwise, the service rejects
+        /// the request or the job fails. To run without a dataset, set <c>OptimizeModel</c> to
+        /// <c>false</c>.
         /// </para>
         /// </summary>
         public bool? OptimizeModel { get; set; }
@@ -157,8 +166,11 @@ namespace Amazon.SageMaker.Model
         /// <summary>
         /// Gets and sets the property PerformanceTarget. 
         /// <para>
-        /// The performance targets for the recommendation job. Specify constraints on metrics
-        /// such as time to first token (<c>ttft-ms</c>), <c>throughput</c>, or <c>cost</c>.
+        /// The performance targets for the recommendation job. Specify a constraint on a metric
+        /// such as time to first token (<c>ttft-ms</c>), <c>throughput</c>, or <c>cost</c>. Where
+        /// numeric performance targets are enabled, you can also set a <c>Target</c> on the constraint,
+        /// such as a p90 <c>ttft-ms</c> of at most 300 milliseconds, and the service lists the
+        /// recommendations that meet it first.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

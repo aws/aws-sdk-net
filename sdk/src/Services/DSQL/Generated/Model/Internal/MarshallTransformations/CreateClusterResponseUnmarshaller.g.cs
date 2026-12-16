@@ -108,6 +108,20 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("recoveryDetails", targetDepth, ref reader))
+                {
+                    var unmarshaller = RecoveryDetailsUnmarshaller.Instance;
+                    unmarshalledObject.RecoveryDetails = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("source", targetDepth, ref reader))
+                {
+                    var unmarshaller = ClusterSourceDetailsUnmarshaller.Instance;
+                    unmarshalledObject.Source = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("status", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
@@ -148,6 +162,10 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     if (errorResponse.Code != null && errorResponse.Code.Equals("InternalServerException"))
                     {
                         return InternalServerExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse, ref readerCopy);
+                    }
+                    if (errorResponse.Code != null && errorResponse.Code.Equals("ResourceNotFoundException"))
+                    {
+                        return ResourceNotFoundExceptionUnmarshaller.Instance.Unmarshall(contextCopy, errorResponse, ref readerCopy);
                     }
                     if (errorResponse.Code != null && errorResponse.Code.Equals("ServiceQuotaExceededException"))
                     {

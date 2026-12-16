@@ -162,7 +162,7 @@ public sealed class EventStreamPublisherMarshallerWriter(GenerationContext conte
         });
     }
 
-    // The JSON writer block runs for every event (matching C2J) so @eventHeader members land in
+    // The JSON writer block runs for every event so @eventHeader members land in
     // context.Request.EventHeaders; the payload source is then chosen by kind.
     private static void WriteJsonEventBranch(CodeWriter writer, string keyword, Event evnt)
     {
@@ -187,8 +187,7 @@ public sealed class EventStreamPublisherMarshallerWriter(GenerationContext conte
         });
     }
 
-    // Same shape over a pooled CborWriter (C2J EventStreamPublisherMarshaller.tt's Cbor branch): the map is
-    // the event body, encoded once the marshaller has run.
+    // Same shape over a pooled CborWriter: the map is the event body, encoded once the marshaller has run.
     private static void WriteCborEventBranch(CodeWriter writer, string keyword, Event evnt)
     {
         writer.OpenBlock($"{keyword} (evnt is {evnt.EventClass})", () =>

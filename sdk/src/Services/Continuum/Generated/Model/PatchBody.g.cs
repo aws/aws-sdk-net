@@ -37,8 +37,11 @@ namespace Amazon.Continuum.Model
     public partial class PatchBody
     {
         /// <summary>
-        /// Gets and sets the property Delivery. Delivery of the patch to the customer's bucket
-        /// or repository. Absent when the artifact has no delivery destination.
+        /// Gets and sets the property Delivery. 
+        /// <para>
+        /// Delivery of a patch to a destination the customer owns: an object in the environment's
+        /// source bucket or a pull request in the source repository.
+        /// </para>
         /// </summary>
         public PatchDelivery Delivery { get; set; }
 
@@ -48,9 +51,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDelivery() => this.Delivery != null;
 
         /// <summary>
-        /// Gets and sets the property Format. The patch's wire format, read from the patch itself,
-        /// which determines how to apply it. Absent when the patch starts with neither a git
-        /// mailbox header nor a `diff --git` header.
+        /// Gets and sets the property Format. 
+        /// <para>
+        /// The format.
+        /// </para>
         /// </summary>
         public PatchFormat Format { get; set; }
 
@@ -60,8 +64,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFormat() => this.Format != null;
 
         /// <summary>
-        /// Gets and sets the property Patch. The patch exactly as stored, unmodified. Control
-        /// Plane accepted it only as a text unified diff, so `git apply` applies it.
+        /// Gets and sets the property Patch. 
+        /// <para>
+        /// The patch.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 5242880)]
         public string Patch { get; set; }
@@ -72,10 +78,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatch() => this.Patch != null;
 
         /// <summary>
-        /// Gets and sets the property PatchSha256. SHA-256 of the patch's UTF-8 bytes in lowercase
-        /// hex, computed by Control Plane when it stored the patch. Lets a caller confirm the
-        /// patch it applies is byte-for-byte the one that was reviewed. Computed over the patch
-        /// bytes, so it is verifiable against `patch` without trusting this value.
+        /// Gets and sets the property PatchSha256. 
+        /// <para>
+        /// The patch Sha256.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 64, Max = 64)]
         public string PatchSha256 { get; set; }
@@ -86,8 +92,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatchSha256() => this.PatchSha256 != null;
 
         /// <summary>
-        /// Gets and sets the property RepositoryName. The repository the patch applies to, as
-        /// named in the source snapshot it was generated against.
+        /// Gets and sets the property RepositoryName. 
+        /// <para>
+        /// The repository Name.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string RepositoryName { get; set; }
@@ -98,8 +106,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRepositoryName() => this.RepositoryName != null;
 
         /// <summary>
-        /// Gets and sets the property SizeBytes. Size of the patch in UTF-8 bytes, the unit the
-        /// digest is computed over.
+        /// Gets and sets the property SizeBytes. 
+        /// <para>
+        /// The size Bytes.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? SizeBytes { get; set; }

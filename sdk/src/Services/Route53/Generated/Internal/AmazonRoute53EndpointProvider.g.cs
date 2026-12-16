@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.Route53.Endpoints;
 
 namespace Amazon.Route53.Internal
@@ -31,10 +33,32 @@ namespace Amazon.Route53.Internal
     /// Resolves endpoint for given set of <see cref="Route53EndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonRoute53EndpointProvider : IEndpointProvider
+    public class AmazonRoute53EndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonRoute53EndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public Route53EndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(Route53EndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAABsAAAADAAAAAQAAAAQF9eEZAAAAAgAAAAUF9eEZAAAAAwAAABMAAAAGAAAABAAAABIAAAAHAAAABQAAABEAAAAIAAAABgAAABkAAAAJAAAABwAAAA8AAAAKAAAACQX14QwAAAALAAAACgX14Q0AAAAMAAAACwX14Q4AAAANAAAADAX14Q8AAAAOAAAADQX14RAF9eEYAAAADQX14REAAAAQAAAADgX14RYF9eEXAAAABwX14QkF9eEIAAAABwX14QYF9eEEAAAABAAAABoAAAAUAAAABgAAABkAAAAVAAAABwAAABcAAAAWAAAACAX14RQF9eEVAAAACAAAABgF9eETAAAADgX14RIF9eETAAAABwX14QsF9eEKAAAABwX14QcF9eEFAAAAAwX14QEAAAAcAAAABwX14QIF9eED");
+        private const int Root = 2;
+        private static readonly EndpointAuthScheme[] AuthSchemes1 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "us-east-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes2 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "cn-northwest-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes3 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "us-gov-west-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes4 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "us-iso-east-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes5 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "us-isob-east-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes6 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "eu-isoe-west-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes7 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "us-isof-south-1", null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes8 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "eusc-de-east-1", null, null) };
+
         /// <summary>
-        /// Resolve endpoint for Route53EndpointParameters
+        /// Resolves the endpoint for Route53EndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,270 +66,169 @@ namespace Amazon.Route53.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseDualStack"] == null)
+            var typed = (Route53EndpointParameters)parameters;
+            if (typed.UseDualStack == null)
             {
                 throw new AmazonClientException("UseDualStack parameter must be set for endpoint resolution");
             }
-            if (parameters["UseFIPS"] == null)
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["UseDualStack"] = parameters["UseDualStack"],
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-                ["Region"] = parameters["Region"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                if (Equals(refs["UseDualStack"], true))
-                {
+                case 2:
                     throw new AmazonClientException("Invalid Configuration: Dualstack and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 3:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 4:
+                    return new Endpoint("https://route53.amazonaws.com")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 5:
+                    return new Endpoint("https://route53-fips.amazonaws.com")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 6:
+                    return new Endpoint("https://route53.global.api.aws")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 7:
+                    return new Endpoint("https://route53-fips.global.api.aws")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 8:
+                    return new Endpoint("https://route53.amazonaws.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes2,
+                    };
+                case 9:
+                    return new Endpoint("https://route53.global.api.amazonwebservices.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes2,
+                    };
+                case 10:
+                    return new Endpoint("https://route53.us-gov.amazonaws.com")
+                    {
+                        AuthSchemes = AuthSchemes3,
+                    };
+                case 11:
+                    return new Endpoint("https://route53.us-gov.api.aws")
+                    {
+                        AuthSchemes = AuthSchemes3,
+                    };
+                case 12:
+                    return new Endpoint("https://route53.c2s.ic.gov")
+                    {
+                        AuthSchemes = AuthSchemes4,
+                    };
+                case 13:
+                    return new Endpoint("https://route53.sc2s.sgov.gov")
+                    {
+                        AuthSchemes = AuthSchemes5,
+                    };
+                case 14:
+                    return new Endpoint("https://route53.cloud.adc-e.uk")
+                    {
+                        AuthSchemes = AuthSchemes6,
+                    };
+                case 15:
+                    return new Endpoint("https://route53.csp.hci.ic.gov")
+                    {
+                        AuthSchemes = AuthSchemes7,
+                    };
+                case 16:
+                    return new Endpoint("https://route53.amazonaws.eu")
+                    {
+                        AuthSchemes = AuthSchemes8,
+                    };
+                case 17:
+                    return new Endpoint("https://route53.global.api.amazonwebservices.eu")
+                    {
+                        AuthSchemes = AuthSchemes8,
+                    };
+                case 18:
+                    return new Endpoint($"https://route53-fips.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 19:
+                    throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
+                case 20:
+                    return new Endpoint($"https://route53-fips.{context.PartitionResult?.dnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 21:
+                    throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
+                case 22:
+                    return new Endpoint($"https://route53.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 23:
+                    throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
+                case 24:
+                    return new Endpoint($"https://route53.{context.PartitionResult?.dnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 25:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.amazonaws.com", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53-fips.amazonaws.com", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://route53.global.api.aws", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://route53-fips.global.api.aws", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-cn") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.amazonaws.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""cn-northwest-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-cn") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://route53.global.api.amazonwebservices.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""cn-northwest-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.us-gov.amazonaws.com", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-gov-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.us-gov.amazonaws.com", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-gov-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://route53.us-gov.api.aws", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-gov-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://route53.us-gov.api.aws", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-gov-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-iso") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.c2s.ic.gov", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-iso-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-iso-b") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.sc2s.sgov.gov", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-isob-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-iso-e") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.cloud.adc-e.uk", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""eu-isoe-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-iso-f") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.csp.hci.ic.gov", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-isof-south-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-eusc") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://route53.amazonaws.eu", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""eusc-de-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-eusc") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://route53.global.api.amazonwebservices.eu", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""eusc-de-east-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsFIPS")) && Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            return new Endpoint(Interpolate(@"https://route53-fips.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                                            ""authSchemes"": [
-                                                                                {
-                                                                                    ""name"": ""sigv4"",
-                                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                                }
-                                                                            ]
-                                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
-                    }
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                        {
-                            return new Endpoint(Interpolate(@"https://route53-fips.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"{
-                                                                            ""authSchemes"": [
-                                                                                {
-                                                                                    ""name"": ""sigv4"",
-                                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                                }
-                                                                            ]
-                                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                    }
-                    if (Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            return new Endpoint(Interpolate(@"https://route53.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                                            ""authSchemes"": [
-                                                                                {
-                                                                                    ""name"": ""sigv4"",
-                                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                                }
-                                                                            ]
-                                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
-                    }
-                    return new Endpoint(Interpolate(@"https://route53.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                case 4:
+                    return StringEquals(context.PartitionResult?.name, "aws");
+                case 5:
+                    return StringEquals(context.PartitionResult?.name, "aws-cn");
+                case 6:
+                    return StringEquals(context.PartitionResult?.name, "aws-us-gov");
+                case 7:
+                    return BooleanEquals(context.Parameters.UseDualStack, true);
+                case 8:
+                    return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
+                case 9:
+                    return StringEquals(context.PartitionResult?.name, "aws-iso");
+                case 10:
+                    return StringEquals(context.PartitionResult?.name, "aws-iso-b");
+                case 11:
+                    return StringEquals(context.PartitionResult?.name, "aws-iso-e");
+                case 12:
+                    return StringEquals(context.PartitionResult?.name, "aws-iso-f");
+                case 13:
+                    return StringEquals(context.PartitionResult?.name, "aws-eusc");
+                case 14:
+                    return BooleanEquals(context.PartitionResult?.supportsDualStack, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

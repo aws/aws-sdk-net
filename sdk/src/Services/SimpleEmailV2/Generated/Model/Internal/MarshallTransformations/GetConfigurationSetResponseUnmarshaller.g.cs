@@ -66,6 +66,13 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("ContactListOptions", targetDepth, ref reader))
+                {
+                    var unmarshaller = ContactListOptionsUnmarshaller.Instance;
+                    unmarshalledObject.ContactListOptions = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("DeliveryOptions", targetDepth, ref reader))
                 {
                     var unmarshaller = DeliveryOptionsUnmarshaller.Instance;

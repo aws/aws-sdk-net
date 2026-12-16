@@ -45,7 +45,7 @@ namespace Amazon.CloudWatchLogs.Model
         /// Gets and sets the property Match. 
         /// <para>
         /// The grok pattern to match against the log event. For a list of supported grok patterns,
-        /// see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok">Supported
+        /// see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns">Supported
         /// grok patterns</a>.
         /// </para>
         /// </summary>

@@ -68,6 +68,20 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetCreationTime() => this.CreationTime.HasValue;
 
         /// <summary>
+        /// Gets and sets the property EvaluationCriteria. 
+        /// <para>
+        /// How AWS Resilience Hub evaluates the runs of the test, from the template version that
+        /// the test is pinned to. Present for tests created from custom test templates only.
+        /// </para>
+        /// </summary>
+        public TestEvaluationCriteria EvaluationCriteria { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EvaluationCriteria property is set.
+        /// </summary>
+        internal bool IsSetEvaluationCriteria() => this.EvaluationCriteria != null;
+
+        /// <summary>
         /// Gets and sets the property LoggingConfiguration. 
         /// <para>
         /// The logging configuration for the test.
@@ -79,6 +93,20 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the LoggingConfiguration property is set.
         /// </summary>
         internal bool IsSetLoggingConfiguration() => this.LoggingConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property MaxDurationInMinutes. 
+        /// <para>
+        /// The maximum duration of a test run, in minutes, from the template version that the
+        /// test is pinned to. Present for tests created from custom test templates only.
+        /// </para>
+        /// </summary>
+        public int? MaxDurationInMinutes { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxDurationInMinutes property is set.
+        /// </summary>
+        internal bool IsSetMaxDurationInMinutes() => this.MaxDurationInMinutes.HasValue;
 
         /// <summary>
         /// Gets and sets the property Name. 
@@ -176,6 +204,20 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetSuccessfulTestRuns() => this.SuccessfulTestRuns.HasValue;
 
         /// <summary>
+        /// Gets and sets the property TestBoundary. 
+        /// <para>
+        /// The test boundary of the test template that the test was created from. Present for
+        /// tests created from custom test templates only.
+        /// </para>
+        /// </summary>
+        public TestBoundary TestBoundary { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestBoundary property is set.
+        /// </summary>
+        internal bool IsSetTestBoundary() => this.TestBoundary != null;
+
+        /// <summary>
         /// Gets and sets the property TestId. 
         /// <para>
         /// The unique identifier of the test.
@@ -202,6 +244,20 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the TestTemplateArn property is set.
         /// </summary>
         internal bool IsSetTestTemplateArn() => this.TestTemplateArn != null;
+
+        /// <summary>
+        /// Gets and sets the property TestTemplateVersion. 
+        /// <para>
+        /// The version of the test template that the test is pinned to. This value is 1 for recommended
+        /// test templates.
+        /// </para>
+        /// </summary>
+        public string TestTemplateVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestTemplateVersion property is set.
+        /// </summary>
+        internal bool IsSetTestTemplateVersion() => this.TestTemplateVersion != null;
 
         /// <summary>
         /// Gets and sets the property TotalTestRuns. 

@@ -37,7 +37,7 @@ namespace Amazon.GroundStation.Model
         /// <summary>
         /// Gets and sets the property AgentConnectionDetails. 
         /// <para>
-        /// Downlink connection details for customer to Agent and Agent to Ground Station
+        /// Downlink connection details for Ground Station to Agent and Agent to customer
         /// </para>
         /// </summary>
         public DownlinkConnectionDetails AgentConnectionDetails { get; set; }

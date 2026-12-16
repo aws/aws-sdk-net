@@ -138,6 +138,21 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetDebugRuleConfigurations() => this.DebugRuleConfigurations != null && (this.DebugRuleConfigurations.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property DetailedObservabilityConfig. 
+        /// <para>
+        /// The configuration for detailed metrics that SageMaker collects from the instances
+        /// of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker
+        /// collects only the metric groups that you specify.
+        /// </para>
+        /// </summary>
+        public DetailedObservabilityConfig DetailedObservabilityConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DetailedObservabilityConfig property is set.
+        /// </summary>
+        internal bool IsSetDetailedObservabilityConfig() => this.DetailedObservabilityConfig != null;
+
+        /// <summary>
         /// Gets and sets the property EnableInterContainerTrafficEncryption. 
         /// <para>
         /// To encrypt all communications between ML compute instances in distributed training,

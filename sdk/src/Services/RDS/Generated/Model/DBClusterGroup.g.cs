@@ -326,6 +326,10 @@ namespace Amazon.RDS.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>upgrading</c> - Amazon RDS is upgrading the DB cluster group.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>deleting</c> - Amazon RDS is deleting the DB cluster group.
         /// </para>
         ///  </li> <li> 

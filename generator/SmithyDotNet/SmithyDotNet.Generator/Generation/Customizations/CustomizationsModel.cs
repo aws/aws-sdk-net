@@ -70,7 +70,7 @@ public sealed partial record CustomizationsModel
     /// <summary>True when <c>emitIsSetProperties</c> lists modeled member <paramref name="memberName"/> by its <see cref="EmittedName"/>.</summary>
     public bool EmitIsSet(string shapeName, string memberName) => EmitIsSetProperties.TryGetValue(shapeName, out var members) && members.Contains(EmittedName(shapeName, memberName));
 
-    /// <summary>Type overrides keyed by modeled shape name, then <see cref="EmittedName"/> (C2J's <c>dataTypeSwap</c>).</summary>
+    /// <summary>Type overrides keyed by modeled shape name, then <see cref="EmittedName"/>.</summary>
     [JsonPropertyName("dataTypeSwap")]
     public Dictionary<string, Dictionary<string, DataTypeSwap>> DataTypeSwaps { get; init; } = [];
 
@@ -89,19 +89,19 @@ public sealed partial record CustomizationsModel
     [JsonPropertyName("paginators")]
     public Dictionary<string, PaginatorCustomization> Paginators { get; init; } = [];
 
-    /// <summary>Operations given a parameterless client overload (<c>client.ListKeys()</c>), sync and async. C2J: <c>noArgOverloads</c>.</summary>
+    /// <summary>Operations given a parameterless client overload (<c>client.ListKeys()</c>), sync and async.</summary>
     [JsonPropertyName("noArgOverloads")]
     public List<string> NoArgOverloads { get; init; } = [];
 
-    /// <summary>Client overloads taking listed request members as positional parameters, sync and async. C2J: <c>simpleMethods</c>.</summary>
+    /// <summary>Client overloads taking listed request members as positional parameters, sync and async.</summary>
     [JsonPropertyName("simpleMethods")]
     public SimpleMethodsCustomization? SimpleMethods { get; init; }
 
-    /// <summary>Request/structure constructors taking listed members as parameters. C2J: <c>simpleConstructors</c>.</summary>
+    /// <summary>Request/structure constructors taking listed members as parameters.</summary>
     [JsonPropertyName("simpleConstructors")]
     public SimpleConstructorsCustomization? SimpleConstructors { get; init; }
 
-    /// <summary>True when <paramref name="operationName"/> is listed in <c>noArgOverloads</c> (case-insensitive, as C2J).</summary>
+    /// <summary>True when <paramref name="operationName"/> is listed in <c>noArgOverloads</c> (case-insensitive).</summary>
     public bool CreateNoArgOverload(string operationName) => NoArgOverloads.Contains(operationName, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The <c>simpleMethods</c> forms for <paramref name="operationName"/>, or null when the operation has none.</summary>
@@ -150,7 +150,7 @@ public sealed partial record CustomizationsModel
 
     /// <summary>
     /// The targets <c>flattenShapes</c> replaced, filled in by <see cref="CustomizationTransform"/>. No longer reachable, but
-    /// C2J still ships their classes (S3's <c>Delete</c>), so they are emitted unless <c>excludeShapes</c> lists them.
+    /// C2J shipped their classes (S3's <c>Delete</c>), so they are emitted unless <c>excludeShapes</c> lists them.
     /// </summary>
     [JsonIgnore]
     public List<StructureShape> FlattenedTargets { get; } = [];
@@ -288,7 +288,7 @@ public sealed partial record CustomizationsModel
 
     /// <summary>
     /// The C# property name of modeled member <paramref name="memberName"/>: its <see cref="EmittedName"/> with the
-    /// first character upper-cased, as C2J emits it (iot's <c>"emitPropertyName": "marker"</c> is <c>Marker</c>).
+    /// first character upper-cased (iot's <c>"emitPropertyName": "marker"</c> is <c>Marker</c>).
     /// The rename never reaches the model, so the member's wire name stays the modeled one on every protocol.
     /// </summary>
     public string PropertyName(string shapeName, string memberName) => SdkNaming.ToUpperFirstCharacter(EmittedName(shapeName, memberName));

@@ -30,15 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Container for the parameters to the CreateBuyerApprovalUrl operation. Create an opaque
-    /// URL for collecting buyer approval of the current PaymentIntent version. Authentication:
-    /// IAM or OAuth
+    /// Container for the parameters to the CreateBuyerApprovalUrl operation. Creates a URL
+    /// that the buyer opens to approve the current version of a payment intent. The URL is
+    /// opaque, and it must first be opened before the time in <c>expiresAt</c>.
     /// </summary>
     public partial class CreateBuyerApprovalUrlRequest : AmazonBedrockAgentCoreRequest
     {
         /// <summary>
-        /// Gets and sets the property AgentName. The agent name associated with this request,
-        /// used for observability.
+        /// Gets and sets the property AgentName. 
+        /// <para>
+        /// The agent name associated with this request, used for observability.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 256)]
         public string AgentName { get; set; }
@@ -49,8 +51,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAgentName() => this.AgentName != null;
 
         /// <summary>
-        /// Gets and sets the property ClientToken. Idempotency token used to replay the original
-        /// created URL response.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request. A retry with the same token returns the original URL.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 33, Max = 256)]
         public string ClientToken { get; set; }
@@ -61,8 +66,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property ParentOrigin. The exact origin that is permitted to embed
-        /// the Buyer Approval widget.
+        /// Gets and sets the property ParentOrigin. 
+        /// <para>
+        /// The exact origin of the web page that is permitted to embed the buyer approval widget.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string ParentOrigin { get; set; }
@@ -73,8 +80,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetParentOrigin() => this.ParentOrigin != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The ID of the payment intent whose current
-        /// version requires approval.
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent whose current version the buyer approves.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -85,8 +94,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager that
-        /// owns this payment intent.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager that owns this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }
@@ -97,7 +108,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentManagerArn() => this.PaymentManagerArn != null;
 
         /// <summary>
-        /// Gets and sets the property UserId. The user ID associated with this payment intent.
+        /// Gets and sets the property UserId. 
+        /// <para>
+        /// The user ID associated with this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 120)]
         public string UserId { get; set; }

@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.GroundStation.Model
 {
     /// <summary>
-    /// Object that describes the frequency.
+    /// Describes the frequency.
     /// </summary>
     public partial class Frequency
     {
@@ -51,8 +51,11 @@ namespace Amazon.GroundStation.Model
         /// <summary>
         /// Gets and sets the property Value. 
         /// <para>
-        /// Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for
-        /// downlink and 2025 to 2120 MHz for uplink.
+        /// Specifies the frequency value. Valid values depend on the antenna capabilities at
+        /// the ground station used for the contact. For the frequency ranges supported at public
+        /// ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+        /// Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the
+        /// Dedicated Antenna contract holder can provide this information.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

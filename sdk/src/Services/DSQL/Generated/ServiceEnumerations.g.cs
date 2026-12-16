@@ -103,6 +103,87 @@ namespace Amazon.DSQL
     }
 
     /// <summary>
+    /// Constants used for properties of type ClusterStatusReasonCode.
+    /// </summary>
+    public class ClusterStatusReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant CLUSTER_CMK_INACCESSIBLE for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode CLUSTER_CMK_INACCESSIBLE = new ClusterStatusReasonCode("CLUSTER_CMK_INACCESSIBLE");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode INTERNAL_ERROR = new ClusterStatusReasonCode("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant REMOTE_CLUSTER_CMK_INACCESSIBLE for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode REMOTE_CLUSTER_CMK_INACCESSIBLE = new ClusterStatusReasonCode("REMOTE_CLUSTER_CMK_INACCESSIBLE");
+
+        /// <summary>
+        /// Constant REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE = new ClusterStatusReasonCode("REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE");
+
+        /// <summary>
+        /// Constant REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE = new ClusterStatusReasonCode("REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE");
+
+        /// <summary>
+        /// Constant REMOTE_SOURCE_CLUSTER_ID_MISMATCH for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode REMOTE_SOURCE_CLUSTER_ID_MISMATCH = new ClusterStatusReasonCode("REMOTE_SOURCE_CLUSTER_ID_MISMATCH");
+
+        /// <summary>
+        /// Constant REMOTE_SOURCE_PRESENCE_MISMATCH for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode REMOTE_SOURCE_PRESENCE_MISMATCH = new ClusterStatusReasonCode("REMOTE_SOURCE_PRESENCE_MISMATCH");
+
+        /// <summary>
+        /// Constant REMOTE_SOURCE_TIME_MISMATCH for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode REMOTE_SOURCE_TIME_MISMATCH = new ClusterStatusReasonCode("REMOTE_SOURCE_TIME_MISMATCH");
+
+        /// <summary>
+        /// Constant SOURCE_CMK_INACCESSIBLE for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode SOURCE_CMK_INACCESSIBLE = new ClusterStatusReasonCode("SOURCE_CMK_INACCESSIBLE");
+
+        /// <summary>
+        /// Constant SOURCE_TIME_OUT_OF_RANGE for ClusterStatusReasonCode
+        /// </summary>
+        public static readonly ClusterStatusReasonCode SOURCE_TIME_OUT_OF_RANGE = new ClusterStatusReasonCode("SOURCE_TIME_OUT_OF_RANGE");
+
+        /// <summary>
+        /// Constructs a custom ClusterStatusReasonCode for a value not among the defined constants.
+        /// </summary>
+        public ClusterStatusReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ClusterStatusReasonCode FindValue(string value)
+        {
+            return FindValue<ClusterStatusReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ClusterStatusReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EncryptionStatus.
     /// </summary>
     public class EncryptionStatus : ConstantClass

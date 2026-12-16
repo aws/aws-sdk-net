@@ -57,6 +57,22 @@ namespace Amazon.ObservabilityAdmin.Model.Internal.MarshallTransformations
                 context.Writer.WriteNumberValue(requestObject.MaxAggregationInterval.Value);
             }
 
+            if (requestObject.IsSetTagFieldSpecifications())
+            {
+                context.Writer.WritePropertyName("TagFieldSpecifications");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectTagFieldSpecificationsListValue in requestObject.TagFieldSpecifications)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = VPCFlowLogTagFieldSpecificationMarshaller.Instance;
+                    marshaller.Marshall(requestObjectTagFieldSpecificationsListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetTrafficType())
             {
                 context.Writer.WritePropertyName("TrafficType");

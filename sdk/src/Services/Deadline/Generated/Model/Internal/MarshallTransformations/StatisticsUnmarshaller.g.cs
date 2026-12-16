@@ -123,6 +123,13 @@ namespace Amazon.Deadline.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("region", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.Region = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("runtimeInSeconds", targetDepth, ref reader))
                 {
                     var unmarshaller = StatsUnmarshaller.Instance;

@@ -1318,6 +1318,200 @@ namespace Amazon.MarketplaceCatalog
     }
 
     /// <summary>
+    /// Constants used for properties of type PrincipalOfferAcceptanceStrategyString.
+    /// </summary>
+    public class PrincipalOfferAcceptanceStrategyString : ConstantClass
+    {
+        /// <summary>
+        /// Constant AutoAcceptance for PrincipalOfferAcceptanceStrategyString
+        /// </summary>
+        public static readonly PrincipalOfferAcceptanceStrategyString AutoAcceptance = new PrincipalOfferAcceptanceStrategyString("AutoAcceptance");
+
+        /// <summary>
+        /// Constructs a custom PrincipalOfferAcceptanceStrategyString for a value not among the defined constants.
+        /// </summary>
+        public PrincipalOfferAcceptanceStrategyString(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PrincipalOfferAcceptanceStrategyString FindValue(string value)
+        {
+            return FindValue<PrincipalOfferAcceptanceStrategyString>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PrincipalOfferAcceptanceStrategyString(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PrincipalOfferSortBy.
+    /// </summary>
+    public class PrincipalOfferSortBy : ConstantClass
+    {
+        /// <summary>
+        /// Constant AcceptanceStrategy for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy AcceptanceStrategy = new PrincipalOfferSortBy("AcceptanceStrategy");
+
+        /// <summary>
+        /// Constant AvailabilityEndDate for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy AvailabilityEndDate = new PrincipalOfferSortBy("AvailabilityEndDate");
+
+        /// <summary>
+        /// Constant BuyerAccounts for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy BuyerAccounts = new PrincipalOfferSortBy("BuyerAccounts");
+
+        /// <summary>
+        /// Constant EntityId for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy EntityId = new PrincipalOfferSortBy("EntityId");
+
+        /// <summary>
+        /// Constant LastModifiedDate for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy LastModifiedDate = new PrincipalOfferSortBy("LastModifiedDate");
+
+        /// <summary>
+        /// Constant Name for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy Name = new PrincipalOfferSortBy("Name");
+
+        /// <summary>
+        /// Constant ReleaseDate for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy ReleaseDate = new PrincipalOfferSortBy("ReleaseDate");
+
+        /// <summary>
+        /// Constant State for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy State = new PrincipalOfferSortBy("State");
+
+        /// <summary>
+        /// Constant TargetAgreementId for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy TargetAgreementId = new PrincipalOfferSortBy("TargetAgreementId");
+
+        /// <summary>
+        /// Constant TargetAgreementIntent for PrincipalOfferSortBy
+        /// </summary>
+        public static readonly PrincipalOfferSortBy TargetAgreementIntent = new PrincipalOfferSortBy("TargetAgreementIntent");
+
+        /// <summary>
+        /// Constructs a custom PrincipalOfferSortBy for a value not among the defined constants.
+        /// </summary>
+        public PrincipalOfferSortBy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PrincipalOfferSortBy FindValue(string value)
+        {
+            return FindValue<PrincipalOfferSortBy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PrincipalOfferSortBy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PrincipalOfferStateString.
+    /// </summary>
+    public class PrincipalOfferStateString : ConstantClass
+    {
+        /// <summary>
+        /// Constant Draft for PrincipalOfferStateString
+        /// </summary>
+        public static readonly PrincipalOfferStateString Draft = new PrincipalOfferStateString("Draft");
+
+        /// <summary>
+        /// Constant Released for PrincipalOfferStateString
+        /// </summary>
+        public static readonly PrincipalOfferStateString Released = new PrincipalOfferStateString("Released");
+
+        /// <summary>
+        /// Constructs a custom PrincipalOfferStateString for a value not among the defined constants.
+        /// </summary>
+        public PrincipalOfferStateString(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PrincipalOfferStateString FindValue(string value)
+        {
+            return FindValue<PrincipalOfferStateString>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PrincipalOfferStateString(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PrincipalOfferTargetAgreementIntentString.
+    /// </summary>
+    public class PrincipalOfferTargetAgreementIntentString : ConstantClass
+    {
+        /// <summary>
+        /// Constant Amend for PrincipalOfferTargetAgreementIntentString
+        /// </summary>
+        public static readonly PrincipalOfferTargetAgreementIntentString Amend = new PrincipalOfferTargetAgreementIntentString("Amend");
+
+        /// <summary>
+        /// Constructs a custom PrincipalOfferTargetAgreementIntentString for a value not among the defined constants.
+        /// </summary>
+        public PrincipalOfferTargetAgreementIntentString(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PrincipalOfferTargetAgreementIntentString FindValue(string value)
+        {
+            return FindValue<PrincipalOfferTargetAgreementIntentString>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PrincipalOfferTargetAgreementIntentString(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RecommendationSeverity.
     /// </summary>
     public class RecommendationSeverity : ConstantClass

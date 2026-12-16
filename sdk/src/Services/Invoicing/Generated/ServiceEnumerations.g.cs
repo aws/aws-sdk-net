@@ -186,6 +186,47 @@ namespace Amazon.Invoicing
     }
 
     /// <summary>
+    /// Constants used for properties of type DocumentFormat.
+    /// </summary>
+    public class DocumentFormat : ConstantClass
+    {
+        /// <summary>
+        /// Constant CXML_1_2 for DocumentFormat
+        /// </summary>
+        public static readonly DocumentFormat CXML_1_2 = new DocumentFormat("CXML_1_2");
+
+        /// <summary>
+        /// Constant UBL_2_1 for DocumentFormat
+        /// </summary>
+        public static readonly DocumentFormat UBL_2_1 = new DocumentFormat("UBL_2_1");
+
+        /// <summary>
+        /// Constructs a custom DocumentFormat for a value not among the defined constants.
+        /// </summary>
+        public DocumentFormat(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DocumentFormat FindValue(string value)
+        {
+            return FindValue<DocumentFormat>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DocumentFormat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EinvoiceDeliveryAttachmentType.
     /// </summary>
     public class EinvoiceDeliveryAttachmentType : ConstantClass
@@ -511,6 +552,11 @@ namespace Amazon.Invoicing
         /// Constant COUPA for ProcurementPortalName
         /// </summary>
         public static readonly ProcurementPortalName COUPA = new ProcurementPortalName("COUPA");
+
+        /// <summary>
+        /// Constant CUSTOM for ProcurementPortalName
+        /// </summary>
+        public static readonly ProcurementPortalName CUSTOM = new ProcurementPortalName("CUSTOM");
 
         /// <summary>
         /// Constant SAP_BUSINESS_NETWORK for ProcurementPortalName

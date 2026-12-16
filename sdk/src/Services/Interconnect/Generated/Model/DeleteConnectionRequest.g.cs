@@ -31,9 +31,9 @@ namespace Amazon.Interconnect.Model
 {
     /// <summary>
     /// Container for the parameters to the DeleteConnection operation. Deletes an existing
-    /// Connection with the supplied identifier. <para> This operation will also inform the
-    /// remote partner of your intention to delete your connection. Note, the partner may
-    /// still require you to delete to fully clean up resources, but the network connectivity
+    /// <a>Connection</a> with the supplied identifier. <para> This operation will also inform
+    /// the remote partner of your intention to delete your connection. Note, the partner
+    /// may still require you to delete to fully clean up resources, but the network connectivity
     /// provided by the <a>Connection</a> will cease to exist. </para>
     /// </summary>
     public partial class DeleteConnectionRequest : AmazonInterconnectRequest

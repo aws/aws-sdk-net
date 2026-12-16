@@ -66,6 +66,13 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                     unmarshalledObject.HttpsPolicy = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("MessageThreading", targetDepth, ref reader))
+                {
+                    var unmarshaller = MessageThreadingUnmarshaller.Instance;
+                    unmarshalledObject.MessageThreading = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

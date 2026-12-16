@@ -57,6 +57,12 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.Instructions);
             }
 
+            if (requestObject.IsSetListingFailureMode())
+            {
+                context.Writer.WritePropertyName("listingFailureMode");
+                context.Writer.WriteStringValue(requestObject.ListingFailureMode);
+            }
+
             if (requestObject.IsSetSearchType())
             {
                 context.Writer.WritePropertyName("searchType");

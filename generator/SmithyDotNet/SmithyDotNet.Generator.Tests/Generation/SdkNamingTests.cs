@@ -48,7 +48,7 @@ public class SdkNamingTests
     }
 
     // Exhaustive coverage of the wire-value-to-member-name conversion. Each row exercises a distinct
-    // case; the expected values are the C2J generator's output for the same wire value (SimpleModels.cs).
+    // case; the expected values are the C2J generator's output for the same wire value.
     [Theory]
     // Single token, already capitalized -> unchanged.
     [InlineData("ACTIVE", "ACTIVE")]

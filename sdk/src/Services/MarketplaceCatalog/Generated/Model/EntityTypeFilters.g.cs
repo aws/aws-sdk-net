@@ -123,6 +123,19 @@ namespace Amazon.MarketplaceCatalog.Model
         internal bool IsSetOfferSetFilters() => this.OfferSetFilters != null;
 
         /// <summary>
+        /// Gets and sets the property PrincipalOfferFilters. 
+        /// <para>
+        /// A filter for principal offers.
+        /// </para>
+        /// </summary>
+        public PrincipalOfferFilters PrincipalOfferFilters { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PrincipalOfferFilters property is set.
+        /// </summary>
+        internal bool IsSetPrincipalOfferFilters() => this.PrincipalOfferFilters != null;
+
+        /// <summary>
         /// Gets and sets the property ResaleAuthorizationFilters. 
         /// <para>
         /// A filter for Resale Authorizations.

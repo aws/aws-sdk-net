@@ -10,7 +10,6 @@
     <Project Path="AWSSDK.ResourceExplorer2.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/ResourceExplorer2/UnitTests/AWSSDK.UnitTests.ResourceExplorer2.csproj" />

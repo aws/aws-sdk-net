@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.TimestreamQuery.Endpoints;
 
 namespace Amazon.TimestreamQuery.Internal
@@ -31,10 +33,24 @@ namespace Amazon.TimestreamQuery.Internal
     /// Resolves endpoint for given set of <see cref="TimestreamQueryEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonTimestreamQueryEndpointProvider : IEndpointProvider
+    public class AmazonTimestreamQueryEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonTimestreamQueryEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public TimestreamQueryEndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(TimestreamQueryEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAABEAAAADAAAAAQAAAAQF9eEOAAAAAgAAAAUF9eEOAAAAAwAAAAoAAAAGAAAABAAAAAcF9eENAAAABgAAAAgF9eEMAAAABwX14QUAAAAJAAAACAX14QUF9eELAAAABAAAAA0AAAALAAAABQAAAAwF9eEKAAAACAX14QgF9eEJAAAABQAAAA4F9eEHAAAABgAAAA8F9eEHAAAABwX14QQAAAAQAAAACAX14QUF9eEGAAAAAwX14QEAAAASAAAABAX14QIF9eED");
+        private const int Root = 2;
+
         /// <summary>
-        /// Resolve endpoint for TimestreamQueryEndpointParameters
+        /// Resolves the endpoint for TimestreamQueryEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,86 +58,81 @@ namespace Amazon.TimestreamQuery.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseDualStack"] == null)
+            var typed = (TimestreamQueryEndpointParameters)parameters;
+            if (typed.UseDualStack == null)
             {
                 throw new AmazonClientException("UseDualStack parameter must be set for endpoint resolution");
             }
-            if (parameters["UseFIPS"] == null)
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["Region"] = parameters["Region"],
-                ["UseDualStack"] = parameters["UseDualStack"],
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                if (Equals(refs["UseDualStack"], true))
-                {
+                case 2:
                     throw new AmazonClientException("Invalid Configuration: Dualstack and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 3:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 4:
+                    return new Endpoint($"https://timestream-query-fips.{context.Parameters.Region}.api.aws");
+                case 5:
+                    return new Endpoint($"https://timestream-query.{context.Parameters.Region}.api.aws");
+                case 6:
+                    return new Endpoint($"https://query.timestream-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 7:
+                    throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
+                case 8:
+                    return new Endpoint($"https://query.timestream.{context.Parameters.Region}.amazonaws.com");
+                case 9:
+                    return new Endpoint($"https://query.timestream-fips.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 10:
+                    throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
+                case 11:
+                    return new Endpoint($"https://query.timestream.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 12:
+                    throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
+                case 13:
+                    return new Endpoint($"https://query.timestream.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
+                case 14:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsFIPS")) && Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            if (Equals("aws", GetAttr(refs["PartitionResult"], "name")))
-                            {
-                                return new Endpoint(Interpolate(@"https://timestream-query-fips.{Region}.api.aws", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            if (Equals("aws-us-gov", GetAttr(refs["PartitionResult"], "name")))
-                            {
-                                return new Endpoint(Interpolate(@"https://timestream-query.{Region}.api.aws", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            return new Endpoint(Interpolate(@"https://query.timestream-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
-                    }
-                    if (Equals(refs["UseFIPS"], true))
-                    {
-                        if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                        {
-                            if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov"))
-                            {
-                                return new Endpoint(Interpolate(@"https://query.timestream.{Region}.amazonaws.com", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            return new Endpoint(Interpolate(@"https://query.timestream-fips.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                    }
-                    if (Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            if (Equals("aws", GetAttr(refs["PartitionResult"], "name")))
-                            {
-                                return new Endpoint(Interpolate(@"https://timestream-query.{Region}.api.aws", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            if (Equals("aws-us-gov", GetAttr(refs["PartitionResult"], "name")))
-                            {
-                                return new Endpoint(Interpolate(@"https://timestream-query.{Region}.api.aws", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                            }
-                            return new Endpoint(Interpolate(@"https://query.timestream.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
-                    }
-                    return new Endpoint(Interpolate(@"https://query.timestream.{Region}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                case 4:
+                    return BooleanEquals(context.Parameters.UseDualStack, true);
+                case 5:
+                    return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
+                case 6:
+                    return BooleanEquals(context.PartitionResult?.supportsDualStack, true);
+                case 7:
+                    return StringEquals(context.PartitionResult?.name, "aws");
+                case 8:
+                    return StringEquals(context.PartitionResult?.name, "aws-us-gov");
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

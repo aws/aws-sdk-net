@@ -5899,6 +5899,11 @@ namespace Amazon.Connect
         public static readonly InstanceAttributeType INBOUND_CALLS = new InstanceAttributeType("INBOUND_CALLS");
 
         /// <summary>
+        /// Constant LIVE_SCREEN_MONITORING for InstanceAttributeType
+        /// </summary>
+        public static readonly InstanceAttributeType LIVE_SCREEN_MONITORING = new InstanceAttributeType("LIVE_SCREEN_MONITORING");
+
+        /// <summary>
         /// Constant MESSAGE_STREAMING for InstanceAttributeType
         /// </summary>
         public static readonly InstanceAttributeType MESSAGE_STREAMING = new InstanceAttributeType("MESSAGE_STREAMING");

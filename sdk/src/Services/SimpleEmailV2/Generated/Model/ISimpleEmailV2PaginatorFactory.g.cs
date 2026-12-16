@@ -117,6 +117,12 @@ namespace Amazon.SimpleEmailV2.Model
         IListMultiRegionEndpointsPaginator ListMultiRegionEndpoints(ListMultiRegionEndpointsRequest request);
 
         /// <summary>
+        /// Paginator for ListRecommendationEvents operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "PageSize", OutputToken = ["NextToken"])]
+        IListRecommendationEventsPaginator ListRecommendationEvents(ListRecommendationEventsRequest request);
+
+        /// <summary>
         /// Paginator for ListRecommendations operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "PageSize", OutputToken = ["NextToken"])]

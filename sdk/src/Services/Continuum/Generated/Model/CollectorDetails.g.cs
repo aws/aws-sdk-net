@@ -35,10 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class CollectorDetails
     {
         /// <summary>
-        /// Gets and sets the property CollectorDataAccessRoleArn. IAM role that Continuum assumes
-        /// to authorize its access to associated Collector inventory. Required for nonempty Collector
-        /// inventory resolution, in the same account or across accounts. This is independent
-        /// from any S3 source role.
+        /// Gets and sets the property CollectorDataAccessRoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector Data Access Role.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1011)]
         public string CollectorDataAccessRoleArn { get; set; }

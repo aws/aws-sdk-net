@@ -68,9 +68,21 @@ namespace Amazon.MarketplaceAgreement.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "commitmentTerm":
+                        context.AddPathSegment("CommitmentTerm");
+                        unmarshalledObject.CommitmentTerm = CommitmentTermUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "configurableUpfrontPricingTerm":
                         context.AddPathSegment("ConfigurableUpfrontPricingTerm");
                         unmarshalledObject.ConfigurableUpfrontPricingTerm = ConfigurableUpfrontPricingTermUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "discountPricingTerm":
+                        context.AddPathSegment("DiscountPricingTerm");
+                        unmarshalledObject.DiscountPricingTerm = DiscountPricingTermUnmarshaller.Instance.Unmarshall(context);
                         context.PopPathSegment();
                         break;
 

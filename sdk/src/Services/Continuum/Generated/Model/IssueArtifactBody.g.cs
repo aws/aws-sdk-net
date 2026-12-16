@@ -32,18 +32,18 @@ namespace Amazon.Continuum.Model
     /// <summary>
     /// The projected body of an artifact. The active member is selected by the artifact's
     /// artifactType, and for a type that carries more than one payload kind by the stored
-    /// content's own discriminator; `raw` carries content for types with no defined shape
-    /// yet and for content that did not match its shape.
+    /// content's own discriminator; <c>raw</c> carries content for types with no defined
+    /// shape yet and for content that did not match its shape.
     /// </summary>
     public partial class IssueArtifactBody
     {
         /// <summary>
-        /// Gets and sets the property Patch. Projected PATCH content: the remediation patch for
-        /// one repository, with the descriptors needed to verify and apply it and the state of
-        /// its delivery to the customer's own bucket or repository. Every PATCH projects here.
-        /// The descriptors come from members Control Plane computes or owns when it stores the
-        /// patch, not from producer metadata, so this member is the whole PATCH contract and
-        /// `metadata` is omitted for it.
+        /// Gets and sets the property Patch. 
+        /// <para>
+        /// Projected content for a PATCH artifact: the remediation patch for one repository,
+        /// with the descriptors needed to verify and apply it and the state of its delivery to
+        /// the customer's own bucket or repository.
+        /// </para>
         /// </summary>
         public PatchBody Patch { get; set; }
 
@@ -53,12 +53,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatch() => this.Patch != null;
 
         /// <summary>
-        /// Gets and sets the property PrevalidationSignals. Projected EVIDENCE content whose
-        /// stored envelope declares `artifact_kind: prevalidation_signals` — the severity signals
-        /// prioritization uses. One artifactType can select different members here: EVIDENCE
-        /// also carries the prioritization markdown narrative, which is not JSON and so returns
-        /// through `raw`. The member is therefore chosen by artifactType AND, for a type that
-        /// carries more than one payload kind, the content's own discriminator.
+        /// Gets and sets the property PrevalidationSignals. 
+        /// <para>
+        /// Projected content for an EVIDENCE artifact carrying prioritization's prevalidation
+        /// signals.
+        /// </para>
         /// </summary>
         public PrevalidationSignalsBody PrevalidationSignals { get; set; }
 
@@ -68,8 +67,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPrevalidationSignals() => this.PrevalidationSignals != null;
 
         /// <summary>
-        /// Gets and sets the property Raw. The producer's content verbatim, for an artifactType
-        /// with no defined shape or content that failed to parse against its shape.
+        /// Gets and sets the property Raw. 
+        /// <para>
+        /// The raw.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 5242880)]
         public string Raw { get; set; }
@@ -80,10 +81,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRaw() => this.Raw != null;
 
         /// <summary>
-        /// Gets and sets the property RemediationProposal. Projected REMEDIATION_PROPOSAL content:
-        /// a patch the remediation agent produced, with the descriptors needed to apply and verify
-        /// it. REMEDIATION_PROPOSAL content that does not match this shape is returned through
-        /// `raw`.
+        /// Gets and sets the property RemediationProposal. 
+        /// <para>
+        /// Projected content for a REMEDIATION_PROPOSAL artifact: the patch the remediation agent
+        /// produced, with the descriptors needed to apply and verify it.
+        /// </para>
         /// </summary>
         public RemediationProposalBody RemediationProposal { get; set; }
 
@@ -93,7 +95,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRemediationProposal() => this.RemediationProposal != null;
 
         /// <summary>
-        /// Gets and sets the property ValidationEvidence. Projected VALIDATION_EVIDENCE content.
+        /// Gets and sets the property ValidationEvidence. 
+        /// <para>
+        /// Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's durable
+        /// proof of exploitability.
+        /// </para>
         /// </summary>
         public ValidationEvidenceBody ValidationEvidence { get; set; }
 

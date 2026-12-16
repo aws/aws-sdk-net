@@ -888,6 +888,11 @@ namespace Amazon.AppStream
         public static readonly FleetErrorCode IMAGE_NOT_FOUND = new FleetErrorCode("IMAGE_NOT_FOUND");
 
         /// <summary>
+        /// Constant INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ for FleetErrorCode
+        /// </summary>
+        public static readonly FleetErrorCode INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ = new FleetErrorCode("INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ");
+
+        /// <summary>
         /// Constant INTERNAL_SERVICE_ERROR for FleetErrorCode
         /// </summary>
         public static readonly FleetErrorCode INTERNAL_SERVICE_ERROR = new FleetErrorCode("INTERNAL_SERVICE_ERROR");
@@ -906,6 +911,11 @@ namespace Amazon.AppStream
         /// Constant NETWORK_INTERFACE_LIMIT_EXCEEDED for FleetErrorCode
         /// </summary>
         public static readonly FleetErrorCode NETWORK_INTERFACE_LIMIT_EXCEEDED = new FleetErrorCode("NETWORK_INTERFACE_LIMIT_EXCEEDED");
+
+        /// <summary>
+        /// Constant ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR for FleetErrorCode
+        /// </summary>
+        public static readonly FleetErrorCode ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR = new FleetErrorCode("ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR");
 
         /// <summary>
         /// Constant SECURITY_GROUPS_NOT_FOUND for FleetErrorCode
@@ -1576,6 +1586,47 @@ namespace Amazon.AppStream
     }
 
     /// <summary>
+    /// Constants used for properties of type NetworkOptimizerStatus.
+    /// </summary>
+    public class NetworkOptimizerStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for NetworkOptimizerStatus
+        /// </summary>
+        public static readonly NetworkOptimizerStatus DISABLED = new NetworkOptimizerStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for NetworkOptimizerStatus
+        /// </summary>
+        public static readonly NetworkOptimizerStatus ENABLED = new NetworkOptimizerStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom NetworkOptimizerStatus for a value not among the defined constants.
+        /// </summary>
+        public NetworkOptimizerStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NetworkOptimizerStatus FindValue(string value)
+        {
+            return FindValue<NetworkOptimizerStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NetworkOptimizerStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PackagingType.
     /// </summary>
     public class PackagingType : ConstantClass
@@ -2048,6 +2099,11 @@ namespace Amazon.AppStream
         /// Constant IAM_ROLE_ARN for StackAttribute
         /// </summary>
         public static readonly StackAttribute IAM_ROLE_ARN = new StackAttribute("IAM_ROLE_ARN");
+
+        /// <summary>
+        /// Constant NETWORK_OPTIMIZER_CONFIGURATION for StackAttribute
+        /// </summary>
+        public static readonly StackAttribute NETWORK_OPTIMIZER_CONFIGURATION = new StackAttribute("NETWORK_OPTIMIZER_CONFIGURATION");
 
         /// <summary>
         /// Constant REDIRECT_URL for StackAttribute

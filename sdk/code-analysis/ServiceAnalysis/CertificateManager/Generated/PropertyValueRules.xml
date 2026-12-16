@@ -16,7 +16,7 @@
     <property>Amazon.CertificateManager.Model.CreateAcmeDomainValidationRequest.DomainName</property>
     <min>1</min>
     <max>253</max>
-    <pattern>^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$</pattern>
+    <pattern>^((?!-)[a-z0-9-]{0,62}[a-z0-9]\.)+(?!-)[a-z0-9-]{1,62}[a-z0-9]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.CreateAcmeDomainValidationResponse.AcmeDomainValidationArn</property>
@@ -611,7 +611,7 @@
     <property>Amazon.CertificateManager.Model.AcmeDomainValidation.DomainName</property>
     <min>1</min>
     <max>253</max>
-    <pattern>^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$</pattern>
+    <pattern>^((?!-)[a-z0-9-]{0,62}[a-z0-9]\.)+(?!-)[a-z0-9-]{1,62}[a-z0-9]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.AcmeDomainValidationSummary.AcmeDomainValidationArn</property>
@@ -629,7 +629,7 @@
     <property>Amazon.CertificateManager.Model.AcmeDomainValidationSummary.DomainName</property>
     <min>1</min>
     <max>253</max>
-    <pattern>^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$</pattern>
+    <pattern>^((?!-)[a-z0-9-]{0,62}[a-z0-9]\.)+(?!-)[a-z0-9-]{1,62}[a-z0-9]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CertificateManager.Model.AcmeEndpoint.AcmeEndpointArn</property>

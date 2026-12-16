@@ -81,5 +81,21 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Checks to see if the Mac property is set.
         /// </summary>
         internal bool IsSetMac() => this.Mac != null;
+
+        /// <summary>
+        /// Gets and sets the property RandomValue. 
+        /// <para>
+        /// This is the random value used to derive the MAC session key. Amazon Web Services Payment
+        /// Cryptography returns it only when <c>GenerationAttributes</c> is <c>ZkaGenerate</c>.
+        /// If you provided a <c>RandomValue</c> in the request, this is the same value.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 32, Max = 32)]
+        public string RandomValue { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RandomValue property is set.
+        /// </summary>
+        internal bool IsSetRandomValue() => this.RandomValue != null;
     }
 }

@@ -33,7 +33,7 @@ namespace Amazon.CloudWatchLogs.Model
     /// This processor parses CloudFront vended logs, extract fields, and convert them into
     /// JSON format. Encoded field values are decoded. Values that are integers and doubles
     /// are treated as such. For more information about this processor including examples,
-    /// see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront">
+    /// see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront">
     /// parseCloudfront</a> 
     /// 
     ///  

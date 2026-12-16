@@ -35,7 +35,10 @@ namespace Amazon.AppStream.Model
     public partial class StopAppBlockBuilderResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property AppBlockBuilder.
+        /// Gets and sets the property AppBlockBuilder. 
+        /// <para>
+        /// The app block builder.
+        /// </para>
         /// </summary>
         public AppBlockBuilder AppBlockBuilder { get; set; }
 

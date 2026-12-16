@@ -59,7 +59,14 @@ namespace Amazon.PaymentCryptography.Model
     /// as a <c>TR31_P0_PIN_ENCRYPTION_KEY</c> and <c>TR31_K1_KEY_BLOCK_PROTECTION_KEY</c>.
     /// When creating ECC key pairs in Amazon Web Services Payment Cryptography you can optionally
     /// set the <c>DeriveKeyUsage</c> parameter, which defines the key usage bound to the
-    /// symmetric key that will be derived using the ECC key pair. </para> <para> <b>Cross-account
+    /// symmetric key that will be derived using the ECC key pair. </para> <para> You can
+    /// use the <c>CreateKey</c> operation to generate a <c>TR31_11_ZKA_MASTER_KEY</c> key
+    /// used for session key derivation. </para> <para> Set the following parameters: </para>
+    /// <ul> <li> <para> <c>KeyClass</c>: <c>SYMMETRIC_KEY</c> </para> </li> <li> <para> <c>KeyAlgorithm</c>:
+    /// <c>TDES_2KEY</c> </para> </li> <li> <para> <c>KeyModesOfUse</c>: <c>DeriveKey</c>
+    /// </para> </li> <li> <para> <c>KeyUsage</c>: <c>TR31_11_ZKA_MASTER_KEY</c> </para> </li>
+    /// </ul> <para> <c>TDES_2KEY</c> is the only key algorithm allowed, and <c>DeriveKey</c>
+    /// is the only key mode of use allowed, for this key usage. </para> <para> <b>Cross-account
     /// use</b>: This operation can't be used across different Amazon Web Services accounts.
     /// </para> <para> <b>Related operations:</b> </para> <ul> <li> <para> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html">DeleteKey</a>
     /// </para> </li> <li> <para> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html">GetKey</a>

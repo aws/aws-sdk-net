@@ -33,6 +33,22 @@ namespace Amazon.EndUserMessaging.Model
         }
 
         /// <summary>
+        /// Paginator for ListAgreementAcceptances operation
+        /// </summary>
+        public IListAgreementAcceptancesPaginator ListAgreementAcceptances(ListAgreementAcceptancesRequest request)
+        {
+            return new ListAgreementAcceptancesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListAgreements operation
+        /// </summary>
+        public IListAgreementsPaginator ListAgreements(ListAgreementsRequest request)
+        {
+            return new ListAgreementsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListBrandProfileAttributes operation
         /// </summary>
         public IListBrandProfileAttributesPaginator ListBrandProfileAttributes(ListBrandProfileAttributesRequest request)

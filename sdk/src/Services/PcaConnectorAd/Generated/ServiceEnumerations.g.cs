@@ -1117,6 +1117,11 @@ namespace Amazon.PcaConnectorAd
         public static readonly ServicePrincipalNameStatusReason DIRECTORY_ACCESS_DENIED = new ServicePrincipalNameStatusReason("DIRECTORY_ACCESS_DENIED");
 
         /// <summary>
+        /// Constant DIRECTORY_NOT_ACTIVE for ServicePrincipalNameStatusReason
+        /// </summary>
+        public static readonly ServicePrincipalNameStatusReason DIRECTORY_NOT_ACTIVE = new ServicePrincipalNameStatusReason("DIRECTORY_NOT_ACTIVE");
+
+        /// <summary>
         /// Constant DIRECTORY_NOT_REACHABLE for ServicePrincipalNameStatusReason
         /// </summary>
         public static readonly ServicePrincipalNameStatusReason DIRECTORY_NOT_REACHABLE = new ServicePrincipalNameStatusReason("DIRECTORY_NOT_REACHABLE");

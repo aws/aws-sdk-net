@@ -30,8 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CostExplorer.Model
 {
     /// <summary>
-    /// A request to backfill is already in progress. Once the previous request is complete,
-    /// you can create another request.
+    /// The error that's returned when a backfill request is already in progress or was made
+    /// less than 24 hours ago. Wait until the current request finishes and 24 hours have
+    /// passed since your last request, then try again.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

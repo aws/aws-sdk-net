@@ -30,16 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Customer delivery of the patches Continuum produced for an issue, summarized across
-    /// the issue's PATCH artifacts when the issue is read. Each artifact keeps its own `delivery.destination`
-    /// with the full detail; this summary lets a caller see a failed delivery without listing
-    /// artifacts.
+    /// The issue Patch Delivery.
     /// </summary>
     public partial class IssuePatchDelivery
     {
         /// <summary>
-        /// Gets and sets the property FailedCount. Number of those patches whose delivery failed
-        /// or exhausted its retries.
+        /// Gets and sets the property FailedCount. 
+        /// <para>
+        /// The failed Count.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0)]
         public int? FailedCount { get; set; }
@@ -50,8 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFailedCount() => this.FailedCount.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FailureReasons. Distinct reasons of the failed deliveries,
-        /// in ascending order. Present only when failedCount is greater than zero.
+        /// Gets and sets the property FailureReasons. 
+        /// <para>
+        /// The failure Reasons.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -67,8 +68,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFailureReasons() => this.FailureReasons != null && (this.FailureReasons.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property PatchCount. Number of the issue's patches that have a destination
-        /// delivery.
+        /// Gets and sets the property PatchCount. 
+        /// <para>
+        /// The patch Count.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0)]
         public int? PatchCount { get; set; }
@@ -79,8 +82,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatchCount() => this.PatchCount.HasValue;
 
         /// <summary>
-        /// Gets and sets the property SkippedReasons. Distinct modeled reasons of the skipped
-        /// deliveries, in ascending order. Absent when no skipped delivery has a reason.
+        /// Gets and sets the property SkippedReasons. 
+        /// <para>
+        /// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when
+        /// no skipped delivery has a reason.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -96,10 +102,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSkippedReasons() => this.SkippedReasons != null && (this.SkippedReasons.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Status. The overall result, in priority order: FAILED when
-        /// any patch's destination delivery failed or exhausted its retries; otherwise PENDING
-        /// while any is still in progress; otherwise SUCCEEDED when at least one was delivered;
-        /// otherwise SKIPPED.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IssuePatchDeliveryStatus Status { get; set; }
@@ -110,8 +116,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property SucceededCount. Number of those patches delivered to their
-        /// destination.
+        /// Gets and sets the property SucceededCount. 
+        /// <para>
+        /// The succeeded Count.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0)]
         public int? SucceededCount { get; set; }

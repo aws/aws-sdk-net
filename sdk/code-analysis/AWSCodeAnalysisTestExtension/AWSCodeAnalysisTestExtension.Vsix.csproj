@@ -788,10 +788,6 @@
       <Project>{083186B8-3B42-407F-9797-A1C9E93A0CDE}</Project>
       <Name>AWSSDK.LocationService.CodeAnalysis</Name>
     </ProjectReference>
-    <ProjectReference Include="../ServiceAnalysis/LookoutEquipment/AWSSDK.LookoutEquipment.CodeAnalysis.csproj">
-      <Project>{39D908BB-E21C-48F4-939F-61092E922DFB}</Project>
-      <Name>AWSSDK.LookoutEquipment.CodeAnalysis</Name>
-    </ProjectReference>
     <ProjectReference Include="../ServiceAnalysis/MachineLearning/AWSSDK.MachineLearning.CodeAnalysis.csproj">
       <Project>{BFEE58EE-DF58-4F52-A99B-01D05FB251AF}</Project>
       <Name>AWSSDK.MachineLearning.CodeAnalysis</Name>
@@ -991,10 +987,6 @@
     <ProjectReference Include="../ServiceAnalysis/PrometheusService/AWSSDK.PrometheusService.CodeAnalysis.csproj">
       <Project>{45941DC4-E121-43D5-8A3D-B2A6D8429943}</Project>
       <Name>AWSSDK.PrometheusService.CodeAnalysis</Name>
-    </ProjectReference>
-    <ProjectReference Include="../ServiceAnalysis/Proton/AWSSDK.Proton.CodeAnalysis.csproj">
-      <Project>{DAE004EE-07C5-4079-AA30-A1A4C990509B}</Project>
-      <Name>AWSSDK.Proton.CodeAnalysis</Name>
     </ProjectReference>
     <ProjectReference Include="../ServiceAnalysis/QuickSight/AWSSDK.QuickSight.CodeAnalysis.csproj">
       <Project>{6A71544A-7001-415B-AC66-D8E043280D46}</Project>

@@ -19,7 +19,6 @@ using Amazon.S3;
 using Amazon;
 using Amazon.Util;
 using AWSSDK_DotNet.UnitTests.TestTools;
-using ServiceClientGenerator;
 using System.Reflection;
 using System.Security.Cryptography;
 

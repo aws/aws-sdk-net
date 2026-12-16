@@ -87,7 +87,12 @@ namespace Amazon.AppStream.Model
         internal bool IsSetApplicationSettings() => this.ApplicationSettings != null;
 
         /// <summary>
-        /// Gets and sets the property ContentRedirection.
+        /// Gets and sets the property ContentRedirection. 
+        /// <para>
+        /// Configuration for bidirectional URL redirection between the streaming session and
+        /// the local client. Use HostToClient to redirect URLs from the remote desktop to the
+        /// local browser.
+        /// </para>
         /// </summary>
         public ContentRedirection ContentRedirection { get; set; }
 
@@ -138,7 +143,7 @@ namespace Amazon.AppStream.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Min = 1, Max = 20)]
+        [AWSProperty(Min = 1, Max = 3000)]
         public List<string> EmbedHostDomains { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
 
         /// <summary>
@@ -174,6 +179,20 @@ namespace Amazon.AppStream.Model
         /// Checks to see if the Name property is set.
         /// </summary>
         internal bool IsSetName() => this.Name != null;
+
+        /// <summary>
+        /// Gets and sets the property NetworkOptimizerConfiguration. 
+        /// <para>
+        /// The network optimization configuration for the stack. If you omit this parameter,
+        /// the AWS default applies. The AWS default is currently disabled.
+        /// </para>
+        /// </summary>
+        public NetworkOptimizerConfiguration NetworkOptimizerConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NetworkOptimizerConfiguration property is set.
+        /// </summary>
+        internal bool IsSetNetworkOptimizerConfiguration() => this.NetworkOptimizerConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property RedirectURL. 

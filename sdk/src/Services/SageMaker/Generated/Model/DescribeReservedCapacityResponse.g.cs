@@ -49,6 +49,20 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetAvailabilityZone() => this.AvailabilityZone != null;
 
         /// <summary>
+        /// Gets and sets the property AvailabilityZoneId. 
+        /// <para>
+        /// The ID of the Availability Zone where the reserved capacity is provisioned, for example
+        /// <c>usw2-az1</c>.
+        /// </para>
+        /// </summary>
+        public string AvailabilityZoneId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AvailabilityZoneId property is set.
+        /// </summary>
+        internal bool IsSetAvailabilityZoneId() => this.AvailabilityZoneId != null;
+
+        /// <summary>
         /// Gets and sets the property AvailableInstanceCount. 
         /// <para>
         /// The number of instances currently available for use in this reserved capacity.

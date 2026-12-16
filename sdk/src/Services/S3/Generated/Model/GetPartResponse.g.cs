@@ -317,7 +317,8 @@ namespace Amazon.S3.Model
         ///  <note> 
         /// <para>
         /// For completed multipart uploads, <c>GetPart</c> doesn't support the <c>GLACIER</c>,
-        /// <c>DEEP_ARCHIVE</c>, or <c>INTELLIGENT_TIERING</c> storage classes.
+        /// <c>DEEP_ARCHIVE</c>, or objects in the Archive Access tier or Deep Archive Access
+        /// tier of the <c>INTELLIGENT_TIERING</c> storage classes.
         /// </para>
         ///  </note>
         /// </summary>

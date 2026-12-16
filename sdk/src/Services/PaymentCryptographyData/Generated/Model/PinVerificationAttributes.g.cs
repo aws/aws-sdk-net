@@ -48,6 +48,21 @@ namespace Amazon.PaymentCryptographyData.Model
         internal bool IsSetIbm3624Pin() => this.Ibm3624Pin != null;
 
         /// <summary>
+        /// Gets and sets the property StoredPinBlock. 
+        /// <para>
+        /// Parameters that are required to verify a PIN by comparing two encrypted PIN blocks.
+        /// To use this method, you must also specify a <c>PrimaryAccountNumber</c> of 12 to 19
+        /// digits.
+        /// </para>
+        /// </summary>
+        public StoredPinBlockVerification StoredPinBlock { get; set; }
+
+        /// <summary>
+        /// Checks to see if the StoredPinBlock property is set.
+        /// </summary>
+        internal bool IsSetStoredPinBlock() => this.StoredPinBlock != null;
+
+        /// <summary>
         /// Gets and sets the property VisaPin. 
         /// <para>
         /// Parameters that are required to generate or verify Visa PIN.

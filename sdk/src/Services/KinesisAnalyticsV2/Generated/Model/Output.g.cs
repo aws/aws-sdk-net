@@ -33,12 +33,7 @@ namespace Amazon.KinesisAnalyticsV2.Model
     /// Describes a SQL-based Kinesis Data Analytics application's output configuration,
     /// in which you identify an in-application stream and a destination where you want the
     /// in-application stream data to be written. The destination can be a Kinesis data stream
-    /// or a Kinesis Data Firehose delivery stream. 
-    /// 
-    ///  
-    /// <para>
-    /// 
-    /// </para>
+    /// or a Kinesis Data Firehose delivery stream.
     /// </summary>
     public partial class Output
     {

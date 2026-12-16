@@ -73,6 +73,12 @@ namespace Amazon.MailManager.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "Thread":
+                        context.AddPathSegment("Thread");
+                        unmarshalledObject.Thread = ArchiveMessageThreadUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     default:
                         reader.SkipValue();
                         break;

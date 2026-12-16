@@ -151,6 +151,21 @@ namespace Amazon.DataZone.Model
         internal bool IsSetOwningUserId() => this.OwningUserId != null;
 
         /// <summary>
+        /// Gets and sets the property RequesterId. 
+        /// <para>
+        /// The identifier of the user who submitted the originating subscription request. Use
+        /// this parameter to list subscriptions that the caller submitted, either for themselves
+        /// or on behalf of a group.
+        /// </para>
+        /// </summary>
+        public string RequesterId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RequesterId property is set.
+        /// </summary>
+        internal bool IsSetRequesterId() => this.RequesterId != null;
+
+        /// <summary>
         /// Gets and sets the property SortBy. 
         /// <para>
         /// Specifies the way in which the results of this action are to be sorted.

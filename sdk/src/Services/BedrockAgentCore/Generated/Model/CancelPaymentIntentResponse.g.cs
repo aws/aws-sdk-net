@@ -35,7 +35,10 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class CancelPaymentIntentResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property PaymentIntent. The updated payment intent (status CANCELLED).
+        /// Gets and sets the property PaymentIntent. 
+        /// <para>
+        /// The updated payment intent, with the status <c>CANCELLED</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntent PaymentIntent { get; set; }

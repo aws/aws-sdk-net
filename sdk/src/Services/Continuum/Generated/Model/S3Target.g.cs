@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The S3 object a patch is delivered to.
+    /// The s3 Target.
     /// </summary>
     public partial class S3Target
     {
         /// <summary>
-        /// Gets and sets the property Bucket.
+        /// Gets and sets the property Bucket. 
+        /// <para>
+        /// The bucket.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 3, Max = 63)]
         public string Bucket { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBucket() => this.Bucket != null;
 
         /// <summary>
-        /// Gets and sets the property Key. The object key of the delivered patch.
+        /// Gets and sets the property Key. 
+        /// <para>
+        /// The key.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Key { get; set; }
@@ -57,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetKey() => this.Key != null;
 
         /// <summary>
-        /// Gets and sets the property Version. The S3 version ID of the delivered object, when
-        /// the bucket is versioned.
+        /// Gets and sets the property Version. 
+        /// <para>
+        /// The version.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string Version { get; set; }

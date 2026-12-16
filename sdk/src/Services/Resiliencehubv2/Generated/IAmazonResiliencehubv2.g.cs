@@ -550,6 +550,162 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// The <c>CreateTestTemplate</c> operation creates a custom test template in AWS Resilience
+        /// Hub. A custom test template defines the fault actions to run, the order to run them
+        /// in, the test boundary, and the evaluation criteria. You can then create tests for
+        /// your services from the template. The new template starts at version 1.
+        /// 
+        ///  
+        /// <para>
+        /// You don't specify a test duration. The maximum duration of a test run is the duration
+        /// of the longest chain of actions in the template, up to 720 minutes. Each account has
+        /// a quota of 100 test templates. If you exceed this quota, the operation fails with
+        /// a <c>ServiceQuotaExceededException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateTestTemplate service method.</param>
+        /// <returns>The response from the CreateTestTemplate service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ServiceQuotaExceededException">
+        /// Service quota exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplate">REST API Reference for CreateTestTemplate Operation</seealso>
+        CreateTestTemplateResponse CreateTestTemplate(CreateTestTemplateRequest request);
+#endif
+
+        /// <summary>
+        /// The <c>CreateTestTemplate</c> operation creates a custom test template in AWS Resilience
+        /// Hub. A custom test template defines the fault actions to run, the order to run them
+        /// in, the test boundary, and the evaluation criteria. You can then create tests for
+        /// your services from the template. The new template starts at version 1.
+        /// 
+        ///  
+        /// <para>
+        /// You don't specify a test duration. The maximum duration of a test run is the duration
+        /// of the longest chain of actions in the template, up to 720 minutes. Each account has
+        /// a quota of 100 test templates. If you exceed this quota, the operation fails with
+        /// a <c>ServiceQuotaExceededException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateTestTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateTestTemplate service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ServiceQuotaExceededException">
+        /// Service quota exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplate">REST API Reference for CreateTestTemplate Operation</seealso>
+        Task<CreateTestTemplateResponse> CreateTestTemplateAsync(CreateTestTemplateRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a new version of a custom test template. You must specify at least one of
+        /// <c>evaluationCriteria</c>, <c>actions</c>, or <c>versionDescription</c>. Every request
+        /// creates a new version, even if it matches the previous version. The new version becomes
+        /// the latest version of the template, and fields that you don't specify keep their values
+        /// from the previous latest version.
+        /// 
+        ///  
+        /// <para>
+        /// Tests that you pinned to an earlier version keep using that version until you update
+        /// them. You can't create versions of recommended test templates.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateTestTemplateVersion service method.</param>
+        /// <returns>The response from the CreateTestTemplateVersion service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateVersion">REST API Reference for CreateTestTemplateVersion Operation</seealso>
+        CreateTestTemplateVersionResponse CreateTestTemplateVersion(CreateTestTemplateVersionRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a new version of a custom test template. You must specify at least one of
+        /// <c>evaluationCriteria</c>, <c>actions</c>, or <c>versionDescription</c>. Every request
+        /// creates a new version, even if it matches the previous version. The new version becomes
+        /// the latest version of the template, and fields that you don't specify keep their values
+        /// from the previous latest version.
+        /// 
+        ///  
+        /// <para>
+        /// Tests that you pinned to an earlier version keep using that version until you update
+        /// them. You can't create versions of recommended test templates.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateTestTemplateVersion service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateTestTemplateVersion service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/CreateTestTemplateVersion">REST API Reference for CreateTestTemplateVersion Operation</seealso>
+        Task<CreateTestTemplateVersionResponse> CreateTestTemplateVersionAsync(CreateTestTemplateVersionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a user journey within a system.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateUserJourney service method.</param>
@@ -1056,6 +1212,65 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes a custom test template and all of its versions. You can't delete recommended
+        /// test templates.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteTestTemplate service method.</param>
+        /// <returns>The response from the DeleteTestTemplate service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DeleteTestTemplate">REST API Reference for DeleteTestTemplate Operation</seealso>
+        DeleteTestTemplateResponse DeleteTestTemplate(DeleteTestTemplateRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes a custom test template and all of its versions. You can't delete recommended
+        /// test templates.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteTestTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteTestTemplate service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/DeleteTestTemplate">REST API Reference for DeleteTestTemplate Operation</seealso>
+        Task<DeleteTestTemplateResponse> DeleteTestTemplateAsync(DeleteTestTemplateRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a user journey.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteUserJourney service method.</param>
@@ -1255,6 +1470,98 @@ namespace Amazon.Resiliencehubv2
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetPolicy">REST API Reference for GetPolicy Operation</seealso>
         Task<GetPolicyResponse> GetPolicyAsync(GetPolicyRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the resilience score of a service, or previews it under a proposed scoring
+        /// configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResilienceScore service method.</param>
+        /// <returns>The response from the GetResilienceScore service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">REST API Reference for GetResilienceScore Operation</seealso>
+        GetResilienceScoreResponse GetResilienceScore(GetResilienceScoreRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the resilience score of a service, or previews it under a proposed scoring
+        /// configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetResilienceScore service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetResilienceScore service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore">REST API Reference for GetResilienceScore Operation</seealso>
+        Task<GetResilienceScoreResponse> GetResilienceScoreAsync(GetResilienceScoreRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves the active resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScoringConfiguration service method.</param>
+        /// <returns>The response from the GetScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">REST API Reference for GetScoringConfiguration Operation</seealso>
+        GetScoringConfigurationResponse GetScoringConfiguration(GetScoringConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Retrieves the active resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetScoringConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration">REST API Reference for GetScoringConfiguration Operation</seealso>
+        Task<GetScoringConfigurationResponse> GetScoringConfigurationAsync(GetScoringConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2198,6 +2505,51 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists score events for a service.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListServiceScoreEvents service method.</param>
+        /// <returns>The response from the ListServiceScoreEvents service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">REST API Reference for ListServiceScoreEvents Operation</seealso>
+        ListServiceScoreEventsResponse ListServiceScoreEvents(ListServiceScoreEventsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists score events for a service.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListServiceScoreEvents service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListServiceScoreEvents service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents">REST API Reference for ListServiceScoreEvents Operation</seealso>
+        Task<ListServiceScoreEventsResponse> ListServiceScoreEventsAsync(ListServiceScoreEventsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists topology edges for a service.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListServiceTopologyEdges service method.</param>
@@ -2689,6 +3041,59 @@ namespace Amazon.Resiliencehubv2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the versions of a test template. We recommend using pagination to ensure that
+        /// the operation returns quickly and successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTestTemplateVersions service method.</param>
+        /// <returns>The response from the ListTestTemplateVersions service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplateVersions">REST API Reference for ListTestTemplateVersions Operation</seealso>
+        ListTestTemplateVersionsResponse ListTestTemplateVersions(ListTestTemplateVersionsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the versions of a test template. We recommend using pagination to ensure that
+        /// the operation returns quickly and successfully.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTestTemplateVersions service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListTestTemplateVersions service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListTestTemplateVersions">REST API Reference for ListTestTemplateVersions Operation</seealso>
+        Task<ListTestTemplateVersionsResponse> ListTestTemplateVersionsAsync(ListTestTemplateVersionsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the available resilience test templates. A test template is a pre-configured,
         /// AWS recommended test that defines which resilience capability to validate.
         /// </summary>
@@ -2823,6 +3228,45 @@ namespace Amazon.Resiliencehubv2
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListUserJourneys">REST API Reference for ListUserJourneys Operation</seealso>
         Task<ListUserJourneysResponse> ListUserJourneysAsync(ListUserJourneysRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Sets the resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutScoringConfiguration service method.</param>
+        /// <returns>The response from the PutScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">REST API Reference for PutScoringConfiguration Operation</seealso>
+        PutScoringConfigurationResponse PutScoringConfiguration(PutScoringConfigurationRequest request);
+#endif
+
+        /// <summary>
+        /// Sets the resilience scoring configuration for your account.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutScoringConfiguration service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutScoringConfiguration service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration">REST API Reference for PutScoringConfiguration Operation</seealso>
+        Task<PutScoringConfigurationResponse> PutScoringConfigurationAsync(PutScoringConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3622,6 +4066,67 @@ namespace Amazon.Resiliencehubv2
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTest">REST API Reference for UpdateTest Operation</seealso>
         Task<UpdateTestResponse> UpdateTestAsync(UpdateTestRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the description and organization sharing of a custom test template. These
+        /// settings apply to the template as a whole and don't create a new version. To change
+        /// the actions or evaluation criteria, use <c>CreateTestTemplateVersion</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateTestTemplate service method.</param>
+        /// <returns>The response from the UpdateTestTemplate service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestTemplate">REST API Reference for UpdateTestTemplate Operation</seealso>
+        UpdateTestTemplateResponse UpdateTestTemplate(UpdateTestTemplateRequest request);
+#endif
+
+        /// <summary>
+        /// Updates the description and organization sharing of a custom test template. These
+        /// settings apply to the template as a whole and don't create a new version. To change
+        /// the actions or evaluation criteria, use <c>CreateTestTemplateVersion</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateTestTemplate service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateTestTemplate service method, as returned by Resiliencehubv2.</returns>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.AccessDeniedException">
+        /// Access denied — caller lacks required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ConflictException">
+        /// Conflict — resource already exists.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.InternalServerException">
+        /// Internal service error.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ResourceNotFoundException">
+        /// Resource not found.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ThrottlingException">
+        /// Too many requests — rate limit exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.Resiliencehubv2.Model.ValidationException">
+        /// Validation error — invalid input parameters.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/UpdateTestTemplate">REST API Reference for UpdateTestTemplate Operation</seealso>
+        Task<UpdateTestTemplateResponse> UpdateTestTemplateAsync(UpdateTestTemplateRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

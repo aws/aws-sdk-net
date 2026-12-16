@@ -30,15 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.MarketplaceDiscovery.Model
 {
     /// <summary>
-    /// Summary information about a purchase option (offer or offer set) available to you,
-    /// including the seller, badges, and associated products.
+    /// Summary information about a purchase option (offer, offer set, or principal offer)
+    /// available to you, including the seller and badges.
     /// </summary>
     public partial class PurchaseOptionSummary
     {
         /// <summary>
         /// Gets and sets the property AssociatedEntities. 
         /// <para>
-        /// The products, offers, and offer sets associated with this purchase option.
+        /// The products, offers, and offer sets associated with this purchase option. For <c>PRINCIPAL_OFFER</c>
+        /// purchase options, this list is empty.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -157,6 +158,10 @@ namespace Amazon.MarketplaceDiscovery.Model
         ///  </dd> <dt>OFFERSET</dt> <dd> 
         /// <para>
         /// An offer set that bundles offers for several products.
+        /// </para>
+        ///  </dd> <dt>PRINCIPAL_OFFER</dt> <dd> 
+        /// <para>
+        /// An offer whose terms apply across multiple products.
         /// </para>
         ///  </dd> </dl>
         /// </summary>

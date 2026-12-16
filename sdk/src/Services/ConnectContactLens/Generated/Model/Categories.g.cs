@@ -36,6 +36,31 @@ namespace Amazon.ConnectContactLens.Model
     public partial class Categories
     {
         /// <summary>
+        /// Gets and sets the property InteractionStage. 
+        /// <para>
+        /// The stage of the contact in which the categories matched. The value is one of the
+        /// following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>AGENT_INTERACTION</c>: The part of the contact after an agent joins and before
+        /// the contact disconnects or the agent starts after contact work (ACW).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AFTER_CONTACT_WORK</c>: After contact work (ACW), after the conversation with
+        /// the agent ends.
+        /// </para>
+        ///  </li> </ul>
+        /// </summary>
+        public InteractionStage InteractionStage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InteractionStage property is set.
+        /// </summary>
+        internal bool IsSetInteractionStage() => this.InteractionStage != null;
+
+        /// <summary>
         /// Gets and sets the property MatchedCategories. 
         /// <para>
         /// The category rules that have been matched in the analyzed segment.

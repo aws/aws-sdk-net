@@ -39,6 +39,24 @@ namespace Amazon.PaymentCryptographyData.Model
         /// <para>
         /// The encryption algorithm for MAC generation or verification.
         /// </para>
+        ///  
+        /// <para>
+        /// For HMAC, the algorithm you choose depends on the key algorithm of the <c>TR31_M7_HMAC_KEY</c>
+        /// key:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>HMAC</c>: the key algorithm must be <c>HMAC_SHA224</c>, <c>HMAC_SHA256</c>, <c>HMAC_SHA384</c>,
+        /// or <c>HMAC_SHA512</c>. The hash algorithm is the one set by the key.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>HMAC_SHA224</c>, <c>HMAC_SHA256</c>, <c>HMAC_SHA384</c>, and <c>HMAC_SHA512</c>:
+        /// the key algorithm must be <c>TDES_2KEY</c>, <c>TDES_3KEY</c>, <c>AES_128</c>, <c>AES_192</c>,
+        /// or <c>AES_256</c>. You cannot use these values with an <c>HMAC_SHA*</c> key; use <c>HMAC</c>
+        /// instead.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public MacAlgorithm Algorithm { get; set; }
 
@@ -100,5 +118,33 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Checks to see if the EmvMac property is set.
         /// </summary>
         internal bool IsSetEmvMac() => this.EmvMac != null;
+
+        /// <summary>
+        /// Gets and sets the property ZkaGenerate. 
+        /// <para>
+        /// Parameters that are required for MAC generation using a DK (ZKA) key. You can use
+        /// these parameters only with <c>GenerateMac</c>.
+        /// </para>
+        /// </summary>
+        public MacAlgorithmZkaGenerate ZkaGenerate { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ZkaGenerate property is set.
+        /// </summary>
+        internal bool IsSetZkaGenerate() => this.ZkaGenerate != null;
+
+        /// <summary>
+        /// Gets and sets the property ZkaVerify. 
+        /// <para>
+        /// Parameters that are required for MAC verification using a DK (ZKA) key. You can use
+        /// these parameters only with <c>VerifyMac</c>.
+        /// </para>
+        /// </summary>
+        public MacAlgorithmZkaVerify ZkaVerify { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ZkaVerify property is set.
+        /// </summary>
+        internal bool IsSetZkaVerify() => this.ZkaVerify != null;
     }
 }

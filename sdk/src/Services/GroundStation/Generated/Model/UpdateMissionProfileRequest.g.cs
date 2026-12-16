@@ -54,8 +54,8 @@ namespace Amazon.GroundStation.Model
         /// <summary>
         /// Gets and sets the property ContactPrePassDurationSeconds. 
         /// <para>
-        /// Amount of time after a contact ends that you'd like to receive a Ground Station Contact
-        /// State Change event indicating the pass has finished.
+        /// Amount of time prior to contact start you'd like to receive a Ground Station Contact
+        /// State Change event indicating an upcoming pass.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 21600)]

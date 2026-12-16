@@ -37,8 +37,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property InvestigationActions. 
         /// <para>
-        /// Investigation performed by an agent for a security incid…Unique identifier for the
-        /// specific investigation&gt;
+        /// A list of investigation actions associated with the returned investigations. Each
+        /// action represents a specific step or activity performed during the investigation process.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -58,7 +58,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property NextToken. 
         /// <para>
-        /// Investigation performed by an agent for a security incident for next Token
+        /// An optional string that, if supplied on subsequent calls to ListInvestigations, allows
+        /// the API to fetch the next page of results.
         /// </para>
         /// </summary>
         public string NextToken { get; set; }

@@ -68,6 +68,18 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetAttributesSchema())
+            {
+                context.Writer.WritePropertyName("AttributesSchema");
+                context.Writer.WriteStartObject();
+                foreach (var publicRequestAttributesSchemaKvp in publicRequest.AttributesSchema)
+                {
+                    context.Writer.WritePropertyName(publicRequestAttributesSchemaKvp.Key);
+                    var publicRequestAttributesSchemaValue = publicRequestAttributesSchemaKvp.Value;
+                    context.Writer.WriteStringValue(publicRequestAttributesSchemaValue);
+                }
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetContactListName())
             {
                 context.Writer.WritePropertyName("ContactListName");

@@ -38,8 +38,10 @@ namespace Amazon.Continuum.Model
     public partial class CreateEnvironmentRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property Configuration. Type-specific configuration. Omission creates
-        /// a code environment with the default operating policy and no sources.
+        /// Gets and sets the property Configuration. 
+        /// <para>
+        /// The configuration.
+        /// </para>
         /// </summary>
         public CreateEnvironmentConfiguration Configuration { get; set; }
 
@@ -49,7 +51,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfiguration() => this.Configuration != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The customer-visible name of the environment.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -58,5 +63,22 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the Name property is set.
         /// </summary>
         internal bool IsSetName() => this.Name != null;
+
+        /// <summary>
+        /// Gets and sets the property Tags. Tags to add to the environment when it is created.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 53)]
+        public Dictionary<string, string> Tags { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Tags property is set.
+        /// </summary>
+        internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

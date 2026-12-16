@@ -78,8 +78,8 @@ namespace Amazon.Runtime.Internal.Auth
         // it is replaced in place when the UTC date changes, so stale keys never accumulate.
         // Oldest entries are evicted first once the limit is reached.
         private const int SigningKeyCacheLimit = 100;
-        private static readonly ConcurrentDictionary<string, SigningKeyCacheEntry> _signingKeyCache = new();
-        private static readonly ConcurrentQueue<string> _signingKeyCacheOrder = new();
+        private static readonly ConcurrentDictionary<(string Secret, string Region, string Service), SigningKeyCacheEntry> _signingKeyCache = new();
+        private static readonly ConcurrentQueue<(string Secret, string Region, string Service)> _signingKeyCacheOrder = new();
 
         /// <summary>
         /// A cached signing key. On .NET 8+ it also pools keyed HMAC-SHA256 instances for the signature step,
@@ -337,7 +337,7 @@ namespace Amazon.Runtime.Internal.Auth
             var bodyHash = SetRequestBodyHash(request, SignPayload, bodySha, ChunkedUploadWrapperStream.V4_SIGNATURE_LENGTH);
             var sortedHeaders = SortAndPruneHeaders(request.Headers);
 
-            var canonicalRequest = CanonicalizeRequestHelper(
+            var canonicalRequestHash = CanonicalizeAndHashRequest(
                                                              request.Endpoint,
                                                              request.ResourcePath,
                                                              request.HttpMethod,
@@ -346,18 +346,17 @@ namespace Amazon.Runtime.Internal.Auth
                                                              bodyHash,
                                                              request.PathResources,
                                                              request.UseDoubleEncoding,
+                                                             metrics,
                                                              out var signedHeaderNames);
-            if (metrics != null)
-                metrics.AddProperty(Metric.CanonicalRequest, canonicalRequest);
             request.SignatureVersion = SignatureVersion.SigV4;
-            return ComputeSignature(awsAccessKeyId,
-                                    awsSecretAccessKey,
-                                    request.DeterminedSigningRegion,
-                                    signedAt,
-                                    serviceSigningName,
-                                    signedHeaderNames,
-                                    canonicalRequest,
-                                    metrics);
+            return ComputeSignatureFromHash(awsAccessKeyId,
+                                            awsSecretAccessKey,
+                                            request.DeterminedSigningRegion,
+                                            signedAt,
+                                            serviceSigningName,
+                                            signedHeaderNames,
+                                            canonicalRequestHash,
+                                            metrics);
         }
 
         #region Public Signing Helpers
@@ -511,32 +510,91 @@ namespace Amazon.Runtime.Internal.Auth
                                                          string canonicalRequest,
                                                          RequestMetrics metrics)
         {
+            var canonicalRequestHash = AWSSDKUtils.ToHex(ComputeHash(canonicalRequest), true);
+            return ComputeSignatureFromHash(awsAccessKey, awsSecretAccessKey, region, signedAt, service, signedHeaders, canonicalRequestHash, metrics);
+        }
+
+        /// <summary>
+        /// Computes the AWS4 signature given the lowercase hex SHA-256 hash of the canonical request.
+        /// </summary>
+        internal static AWS4SigningResult ComputeSignatureFromHash(string awsAccessKey,
+                                                                  string awsSecretAccessKey,
+                                                                  string region,
+                                                                  DateTime signedAt,
+                                                                  string service,
+                                                                  string signedHeaders,
+                                                                  string canonicalRequestHash,
+                                                                  RequestMetrics metrics)
+        {
             var dateStamp = FormatDateTime(signedAt, AWSSDKUtils.ISO8601BasicDateFormat);
             var scope = $"{dateStamp}/{region}/{service}/{Terminator}";
-            var canonicalRequestHash = AWSSDKUtils.ToHex(ComputeHash(canonicalRequest), true);
-            var stringToSign = $"{AWS4AlgorithmTag}\n{FormatDateTime(signedAt, AWSSDKUtils.ISO8601BasicDateTimeFormat)}\n{scope}\n{canonicalRequestHash}";
-
-            if (metrics != null && metrics.IsEnabled)
-                metrics.AddProperty(Metric.StringToSign, new StringBuilder(stringToSign));
-
             var signingKeyEntry = GetSigningKeyEntry(awsSecretAccessKey, region, dateStamp, service);
 #if NET8_0_OR_GREATER
+            // Encode the string to sign straight into a UTF-8 buffer; a string is only built for metrics.
+            if (metrics != null && metrics.IsEnabled)
+                metrics.AddProperty(Metric.StringToSign, new StringBuilder(BuildStringToSign(signedAt, scope, canonicalRequestHash)));
+
             var signature = new byte[HMACSHA256.HashSizeInBytes];
-            var stringToSignBuffer = System.Buffers.ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetByteCount(stringToSign));
+            var maxLength = AWS4AlgorithmTag.Length + 1 + ISO8601BasicDateTimeLength + 1
+                            + Encoding.UTF8.GetMaxByteCount(scope.Length) + 1 + Encoding.UTF8.GetMaxByteCount(canonicalRequestHash.Length);
+            byte[] rented = null;
+            Span<byte> stringToSignBuffer = maxLength <= 512
+                ? stackalloc byte[512]
+                : (rented = System.Buffers.ArrayPool<byte>.Shared.Rent(maxLength));
             try
             {
-                var written = Encoding.UTF8.GetBytes(stringToSign, stringToSignBuffer);
-                signingKeyEntry.ComputeHmac(stringToSignBuffer.AsSpan(0, written), signature);
+                var written = WriteStringToSign(stringToSignBuffer, signedAt.ToUniversalTime(), scope, canonicalRequestHash);
+                signingKeyEntry.ComputeHmac(stringToSignBuffer.Slice(0, written), signature);
             }
             finally
             {
-                System.Buffers.ArrayPool<byte>.Shared.Return(stringToSignBuffer, clearArray: true);
+                if (rented != null)
+                    System.Buffers.ArrayPool<byte>.Shared.Return(rented, clearArray: true);
             }
 #else
+            var stringToSign = BuildStringToSign(signedAt, scope, canonicalRequestHash);
+            if (metrics != null && metrics.IsEnabled)
+                metrics.AddProperty(Metric.StringToSign, new StringBuilder(stringToSign));
+
             var signature = ComputeKeyedHash(SignerAlgorithm, signingKeyEntry.Key, stringToSign);
 #endif
             return new AWS4SigningResult(awsAccessKey, awsSecretAccessKey, signedAt, signedHeaders, scope, signingKeyEntry.Key, signature);
         }
+
+        private static string BuildStringToSign(DateTime signedAt, string scope, string canonicalRequestHash)
+        {
+            return $"{AWS4AlgorithmTag}\n{FormatDateTime(signedAt, AWSSDKUtils.ISO8601BasicDateTimeFormat)}\n{scope}\n{canonicalRequestHash}";
+        }
+
+#if NET8_0_OR_GREATER
+        private const int ISO8601BasicDateTimeLength = 16; // yyyyMMddTHHmmssZ
+
+        private static ReadOnlySpan<byte> AWS4AlgorithmTagUtf8 => "AWS4-HMAC-SHA256"u8;
+
+        /// <summary>
+        /// Writes the UTF-8 bytes of the string to sign ("AWS4-HMAC-SHA256\n{date-time}\n{scope}\n{hash}") into
+        /// <paramref name="destination"/>, which must be large enough for the worst-case UTF-8 length, and returns
+        /// the number of bytes written.
+        /// </summary>
+        private static int WriteStringToSign(Span<byte> destination, DateTime utcSignedAt, string scope, string canonicalRequestHash)
+        {
+            AWS4AlgorithmTagUtf8.CopyTo(destination);
+            var pos = AWS4AlgorithmTagUtf8.Length;
+            destination[pos++] = (byte)'\n';
+
+            utcSignedAt.TryFormat(destination.Slice(pos), out var dateTimeWritten, AWSSDKUtils.ISO8601BasicDateTimeFormat, CultureInfo.InvariantCulture);
+            pos += dateTimeWritten;
+            destination[pos++] = (byte)'\n';
+
+            pos += Encoding.UTF8.GetBytes(scope, destination.Slice(pos));
+            destination[pos++] = (byte)'\n';
+
+            // The hash is normally lowercase hex (ASCII); the buffer is sized for any UTF-8 input since
+            // ComputeSignatureFromHash takes it from its caller.
+            pos += Encoding.UTF8.GetBytes(canonicalRequestHash, destination.Slice(pos));
+            return pos;
+        }
+#endif
 
         private static string ComputePayloadHashHex(byte[] payloadBytes)
         {
@@ -552,7 +610,7 @@ namespace Amazon.Runtime.Internal.Auth
         /// </summary>
         private static SigningKeyCacheEntry GetSigningKeyEntry(string awsSecretAccessKey, string region, string dateStamp, string service)
         {
-            var cacheKey = string.Concat(awsSecretAccessKey, "/", region, "/", service);
+            var cacheKey = (awsSecretAccessKey, region, service);
             if (_signingKeyCache.TryGetValue(cacheKey, out var entry) && entry.DateStamp == dateStamp)
             {
                 return entry;
@@ -797,6 +855,20 @@ namespace Amazon.Runtime.Internal.Auth
         public static byte[] ComputeHash(string data)
         {
 #if NET8_0_OR_GREATER
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+            return ComputeHash(data.AsSpan());
+#else
+            return ComputeHash(Encoding.UTF8.GetBytes(data));
+#endif
+        }
+
+#if NET8_0_OR_GREATER
+        /// <summary>
+        /// Computes the SHA-256 hash of the UTF-8 encoding of <paramref name="data"/>.
+        /// </summary>
+        private static byte[] ComputeHash(ReadOnlySpan<char> data)
+        {
             // Rent from the array pool instead of allocating a byte[] copy of the canonical request.
             // The buffer is cleared when returned as the data can contain the session token header.
             var buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetByteCount(data));
@@ -809,10 +881,8 @@ namespace Amazon.Runtime.Internal.Auth
             {
                 System.Buffers.ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
             }
-#else
-            return ComputeHash(Encoding.UTF8.GetBytes(data));
-#endif
         }
+#endif
 
         /// <summary>
         /// Computes the non-keyed hash of the supplied data
@@ -985,9 +1055,89 @@ namespace Amazon.Runtime.Internal.Auth
                                                     bool doubleEncode,
                                                     out string signedHeaderNames)
         {
+            // Cleared when its pooled buffers are returned, as the canonical request can contain the session token header.
+            var canonicalRequest = new ValueStringBuilder(512, clearOnReturn: true);
+            signedHeaderNames = BuildCanonicalRequest(ref canonicalRequest,
+                                                      endpoint,
+                                                      resourcePath,
+                                                      httpMethod,
+                                                      sortedHeaders,
+                                                      canonicalQueryString,
+                                                      precomputedBodyHash,
+                                                      pathResources,
+                                                      doubleEncode);
+            return canonicalRequest.ToString();
+        }
+
+        /// <summary>
+        /// Builds the canonical request and returns the lowercase hex SHA-256 hash of it, which is all the
+        /// signature needs. The canonical request string itself is only materialized when metrics are
+        /// enabled, since it is then recorded as <see cref="Metric.CanonicalRequest"/>.
+        /// </summary>
+        internal static string CanonicalizeAndHashRequest(Uri endpoint,
+                                                          string resourcePath,
+                                                          string httpMethod,
+                                                          IDictionary<string, string> sortedHeaders,
+                                                          string canonicalQueryString,
+                                                          string precomputedBodyHash,
+                                                          IDictionary<string, string> pathResources,
+                                                          bool doubleEncode,
+                                                          RequestMetrics metrics,
+                                                          out string signedHeaderNames)
+        {
+#if NET8_0_OR_GREATER
+            if (metrics == null || !metrics.IsEnabled)
+            {
+                // Cleared when its pooled buffers are returned, as the canonical request can contain the session token header.
+                var builder = new ValueStringBuilder(512, clearOnReturn: true);
+                try
+                {
+                    signedHeaderNames = BuildCanonicalRequest(ref builder,
+                                                              endpoint,
+                                                              resourcePath,
+                                                              httpMethod,
+                                                              sortedHeaders,
+                                                              canonicalQueryString,
+                                                              precomputedBodyHash,
+                                                              pathResources,
+                                                              doubleEncode);
+                    return AWSSDKUtils.ToHex(ComputeHash(builder.AsSpan()), true);
+                }
+                finally
+                {
+                    builder.Dispose();
+                }
+            }
+#endif
+            var canonicalRequest = CanonicalizeRequestHelper(endpoint,
+                                                             resourcePath,
+                                                             httpMethod,
+                                                             sortedHeaders,
+                                                             canonicalQueryString,
+                                                             precomputedBodyHash,
+                                                             pathResources,
+                                                             doubleEncode,
+                                                             out signedHeaderNames);
+            if (metrics != null)
+                metrics.AddProperty(Metric.CanonicalRequest, canonicalRequest);
+            return AWSSDKUtils.ToHex(ComputeHash(canonicalRequest), true);
+        }
+
+        /// <summary>
+        /// Appends the canonical request to <paramref name="canonicalRequest"/> and returns the signed header names.
+        /// </summary>
+        private static string BuildCanonicalRequest(ref ValueStringBuilder canonicalRequest,
+                                                    Uri endpoint,
+                                                    string resourcePath,
+                                                    string httpMethod,
+                                                    IDictionary<string, string> sortedHeaders,
+                                                    string canonicalQueryString,
+                                                    string precomputedBodyHash,
+                                                    IDictionary<string, string> pathResources,
+                                                    bool doubleEncode)
+        {
             var namesBuilder = new ValueStringBuilder(256);
 
-            var canonicalRequest = new ValueStringBuilder(512);
             canonicalRequest.Append(httpMethod);
             canonicalRequest.Append('\n');
             canonicalRequest.Append(AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, resourcePath, doubleEncode, pathResources));
@@ -1017,9 +1167,7 @@ namespace Amazon.Runtime.Internal.Auth
             else if (sortedHeaders.TryGetValue(HeaderKeys.XAmzContentSha256Header, out var contentHash))
                 canonicalRequest.Append(contentHash);
 
-            signedHeaderNames = namesBuilder.ToString();
-
-            return canonicalRequest.ToString();
+            return namesBuilder.ToString();
         }
 
         private static void AppendLowerInvariant(ref ValueStringBuilder builder, string value)
@@ -1067,7 +1215,8 @@ namespace Amazon.Runtime.Internal.Auth
             if (materializedSortedHeaders.Count == 0)
                 return string.Empty;
 
-            var builder = new ValueStringBuilder(512);
+            // Cleared when its pooled buffers are returned, as the headers can contain the session token.
+            var builder = new ValueStringBuilder(512, clearOnReturn: true);
             foreach (var entry in materializedSortedHeaders)
             {
                 // Refer https://docs.aws.amazon.com/general/latest/gr/sigv4-create-canonical-request.html. (Step #4: "To create the canonical headers list, convert all header names to lowercase and remove leading spaces and trailing spaces. Convert sequential spaces in the header value to a single space.").
@@ -1218,7 +1367,8 @@ namespace Amazon.Runtime.Internal.Auth
             List<KeyValuePair<string, string>> sortedParameters = new(parameters);
             sortedParameters.Sort((x, y) => StringComparer.Ordinal.Compare(x.Key, y.Key));
 
-            var canonicalQueryString = new ValueStringBuilder(sortedParameters.Count * 32);
+            // Cleared when its pooled buffers are returned, as presigned URL parameters can contain the session token.
+            var canonicalQueryString = new ValueStringBuilder(sortedParameters.Count * 32, clearOnReturn: true);
             for (int i = 0; i < sortedParameters.Count; i++)
             {
                 var param = sortedParameters[i];
@@ -1468,25 +1618,25 @@ namespace Amazon.Runtime.Internal.Auth
 
             var canonicalQueryParams = CanonicalizeQueryParameters(parametersToCanonicalize);
 
-            var canonicalRequest = CanonicalizeRequest(request.Endpoint,
-                                                       request.ResourcePath,
-                                                       request.HttpMethod,
-                                                       sortedHeaders,
-                                                       canonicalQueryParams,
-                                                       ServicesUsingUnsignedPayload.Contains(service) ? UnsignedPayload : EmptyBodySha256,
-                                                       request.PathResources,
-                                                       request.UseDoubleEncoding);
-            if (metrics != null)
-                metrics.AddProperty(Metric.CanonicalRequest, canonicalRequest);
+            var canonicalRequestHash = CanonicalizeAndHashRequest(request.Endpoint,
+                                                                  request.ResourcePath,
+                                                                  request.HttpMethod,
+                                                                  sortedHeaders,
+                                                                  canonicalQueryParams,
+                                                                  ServicesUsingUnsignedPayload.Contains(service) ? UnsignedPayload : EmptyBodySha256,
+                                                                  request.PathResources,
+                                                                  request.UseDoubleEncoding,
+                                                                  metrics,
+                                                                  out _);
 
-            return ComputeSignature(awsAccessKeyId,
-                                    awsSecretAccessKey,
-                                    region,
-                                    signedAt,
-                                    service,
-                                    canonicalizedHeaderNames,
-                                    canonicalRequest,
-                                    metrics);
+            return ComputeSignatureFromHash(awsAccessKeyId,
+                                            awsSecretAccessKey,
+                                            region,
+                                            signedAt,
+                                            service,
+                                            canonicalizedHeaderNames,
+                                            canonicalRequestHash,
+                                            metrics);
         }
     }
 }

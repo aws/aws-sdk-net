@@ -2891,6 +2891,11 @@ namespace Amazon.PinpointSMSVoiceV2
     public class RegistrationStatus : ConstantClass
     {
         /// <summary>
+        /// Constant ARCHIVED for RegistrationStatus
+        /// </summary>
+        public static readonly RegistrationStatus ARCHIVED = new RegistrationStatus("ARCHIVED");
+
+        /// <summary>
         /// Constant AWS_REVIEWING for RegistrationStatus
         /// </summary>
         public static readonly RegistrationStatus AWS_REVIEWING = new RegistrationStatus("AWS_REVIEWING");
@@ -3077,6 +3082,11 @@ namespace Amazon.PinpointSMSVoiceV2
         /// Constant DRAFT for RegistrationVersionStatus
         /// </summary>
         public static readonly RegistrationVersionStatus DRAFT = new RegistrationVersionStatus("DRAFT");
+
+        /// <summary>
+        /// Constant PARTIALLY_APPROVED for RegistrationVersionStatus
+        /// </summary>
+        public static readonly RegistrationVersionStatus PARTIALLY_APPROVED = new RegistrationVersionStatus("PARTIALLY_APPROVED");
 
         /// <summary>
         /// Constant REQUIRES_AUTHENTICATION for RegistrationVersionStatus

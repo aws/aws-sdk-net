@@ -180,7 +180,7 @@ public class AuthResolverWriterTests
     {
         // EventBridge's metadata.json sets endpoint-resolves-auth (its endpoint rule set selects the auth
         // scheme), so the handler holds an endpoint resolver and returns the endpoint's schemes before the
-        // modeled switch - matching C2J's allowlisted output.
+        // modeled switch.
         Assert.Contains("private readonly AmazonEventBridgeEndpointResolver _endpointResolver = new();", EventBridgeOutput);
         Assert.Contains("var endpoint = _endpointResolver.GetEndpoint(executionContext);", EventBridgeOutput);
         Assert.Contains("var endpointAuthSchemes = RetrieveSchemesFromEndpoint(endpoint);", EventBridgeOutput);

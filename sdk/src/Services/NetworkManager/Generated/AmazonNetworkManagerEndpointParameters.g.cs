@@ -45,64 +45,83 @@ namespace Amazon.NetworkManager.Endpoints
         /// <summary>
         /// The AWS region used to dispatch the request.
         /// </summary>
-        public string Region
-        {
-            get => (string)this["Region"];
-            set => this["Region"] = value;
-        }
+        public string Region { get; set; }
 
         /// <summary>
         /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
         /// </summary>
-        public bool? UseDualStack
-        {
-            get => (bool?)this["UseDualStack"];
-            set => this["UseDualStack"] = value;
-        }
+        public bool? UseDualStack { get; set; }
 
         /// <summary>
         /// When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.
         /// </summary>
-        public bool? UseFIPS
-        {
-            get => (bool?)this["UseFIPS"];
-            set => this["UseFIPS"] = value;
-        }
+        public bool? UseFIPS { get; set; }
 
         /// <summary>
         /// Override the endpoint used to send this request
         /// </summary>
-        public string Endpoint
-        {
-            get => (string)this["Endpoint"];
-            set => this["Endpoint"] = value;
-        }
+        public string Endpoint { get; set; }
 
         /// <summary>
         /// Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.
         /// </summary>
-        public bool? NetworkAgentRegional
-        {
-            get => (bool?)this["NetworkAgentRegional"];
-            set => this["NetworkAgentRegional"] = value;
-        }
+        public bool? NetworkAgentRegional { get; set; }
 
         /// <summary>
         /// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING
         /// </summary>
-        public string OperationType
-        {
-            get => (string)this["OperationType"];
-            set => this["OperationType"] = value;
-        }
+        public string OperationType { get; set; }
 
         /// <summary>
         /// The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.
         /// </summary>
-        public string ResourceARN
+        public string ResourceARN { get; set; }
+
+        /// <summary>
+        /// Gets or sets an endpoint parameter by name. Known parameters read and write the typed
+        /// properties; any other name falls through to the underlying property bag.
+        /// </summary>
+        public override object this[string name]
         {
-            get => (string)this["ResourceARN"];
-            set => this["ResourceARN"] = value;
+            get => name switch
+            {
+                "Region" => Region,
+                "UseDualStack" => UseDualStack,
+                "UseFIPS" => UseFIPS,
+                "Endpoint" => Endpoint,
+                "NetworkAgentRegional" => NetworkAgentRegional,
+                "OperationType" => OperationType,
+                "ResourceARN" => ResourceARN,
+                _ => base[name],
+            };
+            set
+            {
+                switch (name)
+                {
+                    case "Region": Region = (string)value; break;
+                    case "UseDualStack": UseDualStack = (bool?)value; break;
+                    case "UseFIPS": UseFIPS = (bool?)value; break;
+                    case "Endpoint": Endpoint = (string)value; break;
+                    case "NetworkAgentRegional": NetworkAgentRegional = (bool?)value; break;
+                    case "OperationType": OperationType = (string)value; break;
+                    case "ResourceARN": ResourceARN = (string)value; break;
+                    default: base[name] = value; break;
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        protected override bool ParameterValuesEqual(EndpointParameters other)
+        {
+            var o = (NetworkManagerEndpointParameters)other;
+            return Region == o.Region
+                && UseDualStack == o.UseDualStack
+                && UseFIPS == o.UseFIPS
+                && Endpoint == o.Endpoint
+                && NetworkAgentRegional == o.NetworkAgentRegional
+                && OperationType == o.OperationType
+                && ResourceARN == o.ResourceARN
+                && base.ParameterValuesEqual(other);
         }
     }
 }

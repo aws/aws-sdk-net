@@ -143,6 +143,15 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// Organization path: Allow AMIs whose owning account is in the specified organization
+        /// or organizational unit (OU). Use the format of the <c>aws:PrincipalOrgPaths</c> condition
+        /// key, for example <c>o-123/*</c> for an organization or <c>o-123/r-xxx/ou-def/</c>
+        /// for an OU. An AMI matches only if it has an organization path. For more information,
+        /// see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow
+        /// AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>none</c>: Allow AMIs created by your own account only.
         /// </para>
         ///  </li> </ul> 

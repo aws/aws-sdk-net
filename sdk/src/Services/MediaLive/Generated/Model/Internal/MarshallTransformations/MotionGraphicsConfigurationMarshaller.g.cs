@@ -51,6 +51,22 @@ namespace Amazon.MediaLive.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.MotionGraphicsInsertion);
             }
 
+            if (requestObject.IsSetMotionGraphicsOverlays())
+            {
+                context.Writer.WritePropertyName("motionGraphicsOverlays");
+                context.Writer.WriteStartArray();
+                foreach (var requestObjectMotionGraphicsOverlaysListValue in requestObject.MotionGraphicsOverlays)
+                {
+                    context.Writer.WriteStartObject();
+
+                    var marshaller = MotionGraphicsOverlayMarshaller.Instance;
+                    marshaller.Marshall(requestObjectMotionGraphicsOverlaysListValue, context);
+
+                    context.Writer.WriteEndObject();
+                }
+                context.Writer.WriteEndArray();
+            }
+
             if (requestObject.IsSetMotionGraphicsSettings())
             {
                 context.Writer.WritePropertyName("motionGraphicsSettings");

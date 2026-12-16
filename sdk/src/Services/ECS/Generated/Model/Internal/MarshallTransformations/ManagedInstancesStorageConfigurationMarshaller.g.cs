@@ -45,10 +45,28 @@ namespace Amazon.ECS.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetIops())
+            {
+                context.Writer.WritePropertyName("iops");
+                context.Writer.WriteNumberValue(requestObject.Iops.Value);
+            }
+
             if (requestObject.IsSetStorageSizeGiB())
             {
                 context.Writer.WritePropertyName("storageSizeGiB");
                 context.Writer.WriteNumberValue(requestObject.StorageSizeGiB.Value);
+            }
+
+            if (requestObject.IsSetThroughputMiBps())
+            {
+                context.Writer.WritePropertyName("throughputMiBps");
+                context.Writer.WriteNumberValue(requestObject.ThroughputMiBps.Value);
+            }
+
+            if (requestObject.IsSetVolumeType())
+            {
+                context.Writer.WritePropertyName("volumeType");
+                context.Writer.WriteStringValue(requestObject.VolumeType);
             }
         }
 

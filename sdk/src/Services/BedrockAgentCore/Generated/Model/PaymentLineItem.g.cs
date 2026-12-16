@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// A line item in a payment intent
+    /// A line item in a payment intent.
     /// </summary>
     public partial class PaymentLineItem
     {
         /// <summary>
-        /// Gets and sets the property Amount. The unit price of one item. The line total is `amount`
-        /// × `quantity`.
+        /// Gets and sets the property Amount. 
+        /// <para>
+        /// The unit price of one item. The line total is <c>amount</c> × <c>quantity</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntentAmount Amount { get; set; }
@@ -47,8 +49,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAmount() => this.Amount != null;
 
         /// <summary>
-        /// Gets and sets the property Quantity. The quantity of this line item. Defaults to 1
-        /// if not specified.
+        /// Gets and sets the property Quantity. 
+        /// <para>
+        /// The quantity of this line item. Must be at least 1.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1)]
         public int? Quantity { get; set; }
@@ -59,7 +63,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetQuantity() => this.Quantity.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Sku. The SKU identifier for this line item.
+        /// Gets and sets the property Sku. 
+        /// <para>
+        /// The SKU of this line item.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 256)]
         public string Sku { get; set; }

@@ -19,7 +19,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.CreateDataTransformationProfileRequest.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.CreateDataTransformationProfileResponse.ProfileId</property>
@@ -30,7 +30,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.CreateDataTransformationProfileResponse.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.CreateDataTransformationProfileResponse.Version</property>
@@ -80,7 +80,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.DeleteDataTransformationProfileResponse.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.DeleteFHIRDatastoreRequest.DatastoreId</property>
@@ -170,7 +170,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.GetDataTransformationProfileResponse.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.GetDataTransformationProfileResponse.Version</property>
@@ -328,7 +328,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.PublishDataTransformationProfileResponse.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.PublishDataTransformationProfileResponse.Version</property>
@@ -515,7 +515,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.UpdateDataTransformationProfileResponse.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.UpdateFHIRDatastoreRequest.DatastoreId</property>
@@ -564,7 +564,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.DataTransformationProfileSummary.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.DataTransformationProfileSummary.Version</property>
@@ -585,7 +585,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.DataTransformationProfileVersionSummary.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.DataTransformationProfileVersionSummary.Version</property>
@@ -805,7 +805,7 @@
   <property-value-rule>
     <property>Amazon.HealthLake.Model.TransformationJobProperties.ProfileName</property>
     <min>1</min>
-    <max>256</max>
+    <max>255</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.HealthLake.Model.TransformationJobSummary.JobId</property>

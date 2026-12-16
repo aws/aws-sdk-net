@@ -37,7 +37,8 @@ namespace Amazon.MarketplaceAgreement.Model
         /// <summary>
         /// Gets and sets the property OfferId. 
         /// <para>
-        /// The unique identifier of the offer in AWS Marketplace.
+        /// The unique identifier of the offer in AWS Marketplace. This field is present only
+        /// for a <c>PurchaseAgreement</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
@@ -52,7 +53,8 @@ namespace Amazon.MarketplaceAgreement.Model
         /// Gets and sets the property OfferSetId. 
         /// <para>
         /// A unique identifier for the offer set containing this offer. All agreements created
-        /// from offers in this set include this identifier as context.
+        /// from offers in this set include this identifier as context. This field is present
+        /// only for a <c>PurchaseAgreement</c>.
         /// </para>
         /// </summary>
         public string OfferSetId { get; set; }
@@ -63,9 +65,25 @@ namespace Amazon.MarketplaceAgreement.Model
         internal bool IsSetOfferSetId() => this.OfferSetId != null;
 
         /// <summary>
+        /// Gets and sets the property PrincipalOfferId. 
+        /// <para>
+        /// The unique identifier of the principal offer that the agreement comes from. This field
+        /// is present only for a <c>PrincipalPurchaseAgreement</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 64)]
+        public string PrincipalOfferId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PrincipalOfferId property is set.
+        /// </summary>
+        internal bool IsSetPrincipalOfferId() => this.PrincipalOfferId != null;
+
+        /// <summary>
         /// Gets and sets the property Resources. 
         /// <para>
-        /// The list of resources involved in the agreement.
+        /// The list of resources involved in the agreement. The list is empty for a <c>PrincipalPurchaseAgreement</c>,
+        /// which covers no resources.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

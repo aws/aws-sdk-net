@@ -39,9 +39,11 @@ namespace Amazon.SsmSap.Model
         /// <summary>
         /// Gets and sets the property AppRegistryArn. 
         /// <para>
-        /// The Amazon Resource Name (ARN) of the application registry.
+        /// The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application.
+        /// This member is deprecated. Use ApplicationId or ApplicationArn instead.
         /// </para>
         /// </summary>
+        [Obsolete("Use ApplicationId or ApplicationArn instead.")]
         public string AppRegistryArn { get; set; }
 
         /// <summary>

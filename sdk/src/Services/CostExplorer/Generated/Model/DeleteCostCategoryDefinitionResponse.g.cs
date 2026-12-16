@@ -51,8 +51,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property EffectiveEnd. 
         /// <para>
-        /// The effective end date of the cost category as a result of deleting it. No costs after
-        /// this date is categorized by the deleted cost category. 
+        /// The effective end date of the cost category after you delete it. The deleted cost
+        /// category doesn't categorize costs after this date.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 20, Max = 25)]

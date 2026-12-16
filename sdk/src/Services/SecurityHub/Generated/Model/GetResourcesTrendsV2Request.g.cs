@@ -32,7 +32,9 @@ namespace Amazon.SecurityHub.Model
     /// <summary>
     /// Container for the parameters to the GetResourcesTrendsV2 operation. Returns resource
     /// trend data based on the specified criteria. This operation helps you analyze patterns
-    /// and changes in resource compliance over time.
+    /// and changes in resource compliance over time. <para> If the Security Hub Essentials
+    /// plan isn't enabled for your account, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     public partial class GetResourcesTrendsV2Request : AmazonSecurityHubRequest
     {

@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeIssueArtifactRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ArtifactId. The unique identifier of the artifact to retrieve.
+        /// Gets and sets the property ArtifactId. 
+        /// <para>
+        /// The identifier of the artifact.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string ArtifactId { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArtifactId() => this.ArtifactId != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The environment that owns the issue.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -58,7 +64,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property IssueId. The issue the artifact is attached to.
+        /// Gets and sets the property IssueId. 
+        /// <para>
+        /// The identifier of the issue.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IssueId { get; set; }

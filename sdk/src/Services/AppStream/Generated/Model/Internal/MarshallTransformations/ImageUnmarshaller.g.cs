@@ -182,6 +182,12 @@ namespace Amazon.AppStream.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "RootVolumeConfig":
+                        context.AddPathSegment("RootVolumeConfig");
+                        unmarshalledObject.RootVolumeConfig = VolumeConfigUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "State":
                         context.AddPathSegment("State");
                         unmarshalledObject.State = CborStringUnmarshaller.Instance.Unmarshall(context);

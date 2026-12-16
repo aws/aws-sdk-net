@@ -45,6 +45,25 @@ namespace Amazon.MediaLive.Model
         internal bool IsSetMotionGraphicsInsertion() => this.MotionGraphicsInsertion != null;
 
         /// <summary>
+        /// Gets and sets the property MotionGraphicsOverlays. Named overlays composited onto
+        /// specific video descriptions (for example Starfish smart-crop renditions). Each overlay
+        /// is driven independently by schedule actions that reference it by name, alongside the
+        /// regular full-frame overlay.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        public List<MotionGraphicsOverlay> MotionGraphicsOverlays { get; set; } = AWSConfigs.InitializeCollections ? new List<MotionGraphicsOverlay>() : null;
+
+        /// <summary>
+        /// Checks to see if the MotionGraphicsOverlays property is set.
+        /// </summary>
+        internal bool IsSetMotionGraphicsOverlays() => this.MotionGraphicsOverlays != null && (this.MotionGraphicsOverlays.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property MotionGraphicsSettings. Motion Graphics Settings
         /// </summary>
         [AWSProperty(Required = true)]

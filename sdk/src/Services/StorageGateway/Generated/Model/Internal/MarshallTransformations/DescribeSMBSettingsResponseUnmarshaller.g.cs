@@ -87,6 +87,13 @@ namespace Amazon.StorageGateway.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("SMBLdapsSettings", targetDepth, ref reader))
+                {
+                    var unmarshaller = SMBLdapsSettingsUnmarshaller.Instance;
+                    unmarshalledObject.SMBLdapsSettings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("SMBLocalGroups", targetDepth, ref reader))
                 {
                     var unmarshaller = SMBLocalGroupsUnmarshaller.Instance;

@@ -7,7 +7,7 @@ namespace SmithyDotNet.Generator.Generation.ProjectFiles;
 /// </summary>
 public static class SdkTreeLayout
 {
-    /// <summary>generator/ServiceModels — model dirs, the control file, and _sdk-versions.json.</summary>
+    /// <summary>generator/ServiceModels — model dirs and _sdk-versions.json.</summary>
     public static string ModelsRoot(string repoRoot) => Path.Combine(repoRoot, "generator", "ServiceModels");
 
     /// <summary>generator/TestServiceModels — model dirs for the test-only services (protocol test clients, benchmark data planes).</summary>
@@ -15,9 +15,6 @@ public static class SdkTreeLayout
 
     /// <summary>The all-inclusive Smithy model each service directory under ModelsRoot carries at a fixed name.</summary>
     public const string SmithyModelFileName = "smithy.json";
-
-    /// <summary>The control file under ModelsRoot listing the services the Smithy generator owns.</summary>
-    public const string MigratedServicesFileName = "_smithy-migrated-services.json";
 
     /// <summary>generator/ServiceModels/_sdk-versions.json — also the marker file that identifies the repo root.</summary>
     public static string VersionManifestPath(string repoRoot) => Path.Combine(ModelsRoot(repoRoot), "_sdk-versions.json");

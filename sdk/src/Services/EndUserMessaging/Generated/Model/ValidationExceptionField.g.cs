@@ -30,12 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.EndUserMessaging.Model
 {
     /// <summary>
-    /// Describes one specific validation failure for an input member.
+    /// Describes a field in the request that failed to satisfy the modeled constraints of
+    /// the service.
     /// </summary>
     public partial class ValidationExceptionField
     {
         /// <summary>
-        /// Gets and sets the property Message. A detailed description of the validation failure.
+        /// Gets and sets the property Message. 
+        /// <para>
+        /// A detailed description of the validation failure.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public string Message { get; set; }
@@ -46,8 +50,11 @@ namespace Amazon.EndUserMessaging.Model
         internal bool IsSetMessage() => this.Message != null;
 
         /// <summary>
-        /// Gets and sets the property Path. A JSONPointer expression to the structure member
-        /// whose value failed to satisfy the modeled constraints.
+        /// Gets and sets the property Path. 
+        /// <para>
+        /// A JSONPointer expression to the structure member whose value failed to satisfy the
+        /// modeled constraints.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public string Path { get; set; }

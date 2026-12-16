@@ -74,6 +74,13 @@ namespace Amazon.Deadline.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("multiRegionConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = MultiRegionConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.MultiRegionConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("persistentVolumeConfiguration", targetDepth, ref reader))
                 {
                     var unmarshaller = PersistentVolumeConfigurationUnmarshaller.Instance;

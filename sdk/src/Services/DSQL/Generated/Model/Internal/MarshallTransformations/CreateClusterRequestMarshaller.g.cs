@@ -123,6 +123,21 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("policy");
                 context.Writer.WriteStringValue(publicRequest.Policy);
             }
+            if (publicRequest.IsSetRecoveryPeriodInDays())
+            {
+                context.Writer.WritePropertyName("recoveryPeriodInDays");
+                context.Writer.WriteNumberValue(publicRequest.RecoveryPeriodInDays.Value);
+            }
+            if (publicRequest.IsSetSource())
+            {
+                context.Writer.WritePropertyName("source");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ClusterSourceMarshaller.Instance;
+                marshaller.Marshall(publicRequest.Source, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("tags");

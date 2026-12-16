@@ -6,7 +6,7 @@ namespace SmithyDotNet.Generator.Generation;
 /// <summary>
 /// Generates one service from a single Smithy AST file into a self-contained project (see
 /// <see cref="StandaloneOptions"/>). Compared with <see cref="BatchGenerator"/>:
-/// no control file, metadata.json, customizations, version manifest, or repo tree; the
+/// no metadata.json, customizations, version manifest, or repo tree; the
 /// repo-only artifacts are skipped (see <see cref="ServiceGenerator"/>).
 /// </summary>
 public sealed class StandaloneGenerator(StandaloneOptions options)

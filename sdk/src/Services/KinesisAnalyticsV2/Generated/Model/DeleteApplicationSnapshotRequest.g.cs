@@ -53,7 +53,7 @@ namespace Amazon.KinesisAnalyticsV2.Model
         /// Gets and sets the property SnapshotCreationTimestamp. 
         /// <para>
         /// The creation timestamp of the application snapshot to delete. You can retrieve this
-        /// value using or .
+        /// value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

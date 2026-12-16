@@ -504,6 +504,17 @@ namespace AWSSDK.UnitTests.Signing
             }
         }
 
+        // IHttpClientFactory links the handler chain itself and rejects any handler added with
+        // AddHttpMessageHandler whose InnerHandler is already set (see issue #4619).
+        [TestMethod]
+        public void Constructor_NoInnerHandler_LeavesInnerHandlerUnset()
+        {
+            using (var handler = new SigV4SigningHandler(new BasicAWSCredentials(AccessKey, SecretKey), Region, Service))
+            {
+                Assert.IsNull(handler.InnerHandler);
+            }
+        }
+
         [TestMethod]
         public async Task Send_RelativeUri_Throws()
         {

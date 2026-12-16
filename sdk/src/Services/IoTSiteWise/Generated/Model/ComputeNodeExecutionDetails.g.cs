@@ -35,6 +35,21 @@ namespace Amazon.IoTSiteWise.Model
     public partial class ComputeNodeExecutionDetails
     {
         /// <summary>
+        /// Gets and sets the property AttemptNumber. 
+        /// <para>
+        /// The attempt number for this compute node execution. The first attempt is 1, and the
+        /// value increases each time the compute node is re-driven.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1)]
+        public int? AttemptNumber { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AttemptNumber property is set.
+        /// </summary>
+        internal bool IsSetAttemptNumber() => this.AttemptNumber.HasValue;
+
+        /// <summary>
         /// Gets and sets the property ComputeNodeName. 
         /// <para>
         /// The name of the compute node.

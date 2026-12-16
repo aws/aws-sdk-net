@@ -31,7 +31,9 @@ namespace Amazon.SecurityHub.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateConnectorV2 operation. Grants permission
-    /// to create a connectorV2 based on input parameters.
+    /// to create a connectorV2 based on input parameters. <para> To create an Azure connector,
+    /// the Security Hub Essentials plan must be enabled for your account. Otherwise, this
+    /// operation returns an <c>AccessDeniedException</c>. </para>
     /// </summary>
     public partial class CreateConnectorV2Request : AmazonSecurityHubRequest
     {

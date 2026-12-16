@@ -13,8 +13,8 @@ namespace SmithyDotNet.Generator.Writers.Service;
 /// </summary>
 public sealed class AuthResolverWriter(GenerationContext context, string modelFileName)
 {
-    // The signer C2J swapped in for a non-SigV4 signatureVersion (GeneratorHelpers.DetermineSignerOverride). S3 is
-    // qualified because its own S3Signer shadows Core's.
+    // The signer C2J swapped in for a non-SigV4 signatureVersion. S3 is qualified because its
+    // own S3Signer shadows Core's.
     private string? SignerOverride => context.Metadata?.SignatureVersion switch
     {
         SignatureVersion.V2 => "QueryStringSigner",

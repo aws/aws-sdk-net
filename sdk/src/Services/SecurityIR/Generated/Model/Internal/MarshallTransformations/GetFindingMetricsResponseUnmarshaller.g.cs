@@ -122,10 +122,31 @@ namespace Amazon.SecurityIR.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("findingsTriagedInProgress", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableLongUnmarshaller.Instance;
+                    unmarshalledObject.FindingsTriagedInProgress = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("findingsTruePositive", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableLongUnmarshaller.Instance;
                     unmarshalledObject.FindingsTruePositive = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("postureFindings", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableLongUnmarshaller.Instance;
+                    unmarshalledObject.PostureFindings = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("totalFindingsInvestigated", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableLongUnmarshaller.Instance;
+                    unmarshalledObject.TotalFindingsInvestigated = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

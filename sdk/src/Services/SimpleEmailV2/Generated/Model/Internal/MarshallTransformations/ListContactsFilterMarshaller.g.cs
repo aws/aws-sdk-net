@@ -45,6 +45,17 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetAttributeFilter())
+            {
+                context.Writer.WritePropertyName("AttributeFilter");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ContactAttributeFilterMarshaller.Instance;
+                marshaller.Marshall(requestObject.AttributeFilter, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetFilteredStatus())
             {
                 context.Writer.WritePropertyName("FilteredStatus");

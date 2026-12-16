@@ -30,15 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SecurityIR.Model
 {
     /// <summary>
-    /// Container for the parameters to the SendFeedback operation. Send feedback based on
-    /// response investigation action
+    /// Container for the parameters to the SendFeedback operation. Submits feedback about
+    /// an investigation action or result. This operation allows users to provide usefulness
+    /// ratings and comments to help improve the quality of investigation recommendations
+    /// and actions.
     /// </summary>
     public partial class SendFeedbackRequest : AmazonSecurityIRRequest
     {
         /// <summary>
         /// Gets and sets the property CaseId. 
         /// <para>
-        /// Send feedback based on request caseID
+        /// Required element that specifies the unique identifier of the case for which to submit
+        /// feedback.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 10, Max = 32)]
@@ -52,7 +55,9 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Comment. 
         /// <para>
-        /// Send feedback based on request comments
+        /// Optional text feedback providing additional context or details about the usefulness
+        /// rating. This can include specific suggestions for improvement or explanations of the
+        /// rating.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1000)]
@@ -66,7 +71,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property ResultId. 
         /// <para>
-        /// Send feedback based on request result ID
+        /// The unique identifier of the investigation result or action for which feedback is
+        /// being provided.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -80,7 +86,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property Usefulness. 
         /// <para>
-        /// Required enum value indicating user assessment of result q.....
+        /// A rating indicating how useful the investigation result or action was. This helps
+        /// improve future recommendations and investigation quality.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

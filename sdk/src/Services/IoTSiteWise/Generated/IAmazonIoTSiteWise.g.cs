@@ -4162,6 +4162,119 @@ namespace Amazon.IoTSiteWise
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes the retained artifacts of a FAILED pipeline execution before their retention
+        /// period ends, including the shared storage that its compute nodes used. The pipeline
+        /// execution remains FAILED, but it can no longer be re-driven once deletion begins.
+        /// This operation is asynchronous: it returns DELETING while the retained artifacts are
+        /// being deleted and DELETED once they are deleted. This operation is idempotent: calling
+        /// it when retained artifacts are already DELETING or DELETED returns success with the
+        /// current status. Calling it on an execution that is not FAILED returns a conflict error.
+        /// Use DescribePipelineExecution to check the deletion status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeletePipelineExecutionArtifacts service method.</param>
+        /// <returns>The response from the DeletePipelineExecutionArtifacts service method, as returned by IoTSiteWise.</returns>
+        /// <exception cref="Amazon.IoTSiteWise.Model.AccessDeniedException">
+        /// Access is denied.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ConflictingOperationException">
+        /// Your request has conflicting operations. This can occur if you're trying to perform
+        /// more than one operation on the same resource at the same time.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InternalFailureException">
+        /// IoT SiteWise can't process your request right now. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InvalidRequestException">
+        /// The request isn't valid. This can occur if your request contains malformed JSON or
+        /// unsupported characters. Check your request and try again.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.LimitExceededException">
+        /// You've reached the quota for a resource. For example, this can occur if you're trying
+        /// to associate more than the allowed number of child assets or attempting to create
+        /// more than the allowed number of properties for an asset model.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ResourceNotFoundException">
+        /// The requested resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ThrottlingException">
+        /// Your request exceeded a rate limit. For example, you might have exceeded the number
+        /// of IoT SiteWise assets that can be created per second, the allowed number of messages
+        /// per second, and so on.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iotsitewise-2019-12-02/DeletePipelineExecutionArtifacts">REST API Reference for DeletePipelineExecutionArtifacts Operation</seealso>
+        DeletePipelineExecutionArtifactsResponse DeletePipelineExecutionArtifacts(DeletePipelineExecutionArtifactsRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes the retained artifacts of a FAILED pipeline execution before their retention
+        /// period ends, including the shared storage that its compute nodes used. The pipeline
+        /// execution remains FAILED, but it can no longer be re-driven once deletion begins.
+        /// This operation is asynchronous: it returns DELETING while the retained artifacts are
+        /// being deleted and DELETED once they are deleted. This operation is idempotent: calling
+        /// it when retained artifacts are already DELETING or DELETED returns success with the
+        /// current status. Calling it on an execution that is not FAILED returns a conflict error.
+        /// Use DescribePipelineExecution to check the deletion status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeletePipelineExecutionArtifacts service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeletePipelineExecutionArtifacts service method, as returned by IoTSiteWise.</returns>
+        /// <exception cref="Amazon.IoTSiteWise.Model.AccessDeniedException">
+        /// Access is denied.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ConflictingOperationException">
+        /// Your request has conflicting operations. This can occur if you're trying to perform
+        /// more than one operation on the same resource at the same time.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InternalFailureException">
+        /// IoT SiteWise can't process your request right now. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InvalidRequestException">
+        /// The request isn't valid. This can occur if your request contains malformed JSON or
+        /// unsupported characters. Check your request and try again.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.LimitExceededException">
+        /// You've reached the quota for a resource. For example, this can occur if you're trying
+        /// to associate more than the allowed number of child assets or attempting to create
+        /// more than the allowed number of properties for an asset model.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ResourceNotFoundException">
+        /// The requested resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ThrottlingException">
+        /// Your request exceeded a rate limit. For example, you might have exceeded the number
+        /// of IoT SiteWise assets that can be created per second, the allowed number of messages
+        /// per second, and so on.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iotsitewise-2019-12-02/DeletePipelineExecutionArtifacts">REST API Reference for DeletePipelineExecutionArtifacts Operation</seealso>
+        Task<DeletePipelineExecutionArtifactsResponse> DeletePipelineExecutionArtifactsAsync(DeletePipelineExecutionArtifactsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a portal from IoT SiteWise Monitor.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeletePortal service method.</param>
@@ -6184,7 +6297,7 @@ namespace Amazon.IoTSiteWise
         /// Retrieves detailed information about a specific pipeline execution, including the
         /// overall execution status and the status of each individual compute node. Use this
         /// operation to monitor execution progress and inspect per-node results, environment
-        /// variables, and error details.
+        /// variables, error details, and the lifecycle of retained execution artifacts.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribePipelineExecution service method.</param>
         /// <returns>The response from the DescribePipelineExecution service method, as returned by IoTSiteWise.</returns>
@@ -6220,7 +6333,7 @@ namespace Amazon.IoTSiteWise
         /// Retrieves detailed information about a specific pipeline execution, including the
         /// overall execution status and the status of each individual compute node. Use this
         /// operation to monitor execution progress and inspect per-node results, environment
-        /// variables, and error details.
+        /// variables, error details, and the lifecycle of retained execution artifacts.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribePipelineExecution service method.</param>
         /// <param name="cancellationToken">
@@ -10735,6 +10848,145 @@ namespace Amazon.IoTSiteWise
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline
+        /// execution. Compute nodes that succeeded are not re-run, and compute nodes that were
+        /// blocked by a failure run after their parents succeed. The execution keeps its inputs.
+        /// 
+        ///  
+        /// <para>
+        /// When computeNodeNames is omitted, every compute node that is FAILED at the time of
+        /// the call is re-run. When computeNodeNames is provided, only the named compute nodes
+        /// are re-run. In both cases the pipeline execution can be FAILED or RUNNING.
+        /// </para>
+        ///  
+        /// <para>
+        /// A FAILED pipeline execution can be re-driven only while its retained artifacts have
+        /// not expired or been deleted. Calling it on an execution in any state other than FAILED
+        /// or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained
+        /// artifacts have expired, are being deleted or have been deleted returns a conflict
+        /// error. Calling it when no compute node is FAILED, or when a named compute node is
+        /// not FAILED (for example, because it is already being re-run), returns a conflict error.
+        /// This operation is asynchronous; use DescribePipelineExecution to see the execution
+        /// status.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RedrivePipelineExecution service method.</param>
+        /// <returns>The response from the RedrivePipelineExecution service method, as returned by IoTSiteWise.</returns>
+        /// <exception cref="Amazon.IoTSiteWise.Model.AccessDeniedException">
+        /// Access is denied.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ConflictingOperationException">
+        /// Your request has conflicting operations. This can occur if you're trying to perform
+        /// more than one operation on the same resource at the same time.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InternalFailureException">
+        /// IoT SiteWise can't process your request right now. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InvalidRequestException">
+        /// The request isn't valid. This can occur if your request contains malformed JSON or
+        /// unsupported characters. Check your request and try again.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.LimitExceededException">
+        /// You've reached the quota for a resource. For example, this can occur if you're trying
+        /// to associate more than the allowed number of child assets or attempting to create
+        /// more than the allowed number of properties for an asset model.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ResourceNotFoundException">
+        /// The requested resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ThrottlingException">
+        /// Your request exceeded a rate limit. For example, you might have exceeded the number
+        /// of IoT SiteWise assets that can be created per second, the allowed number of messages
+        /// per second, and so on.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iotsitewise-2019-12-02/RedrivePipelineExecution">REST API Reference for RedrivePipelineExecution Operation</seealso>
+        RedrivePipelineExecutionResponse RedrivePipelineExecution(RedrivePipelineExecutionRequest request);
+#endif
+
+        /// <summary>
+        /// Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline
+        /// execution. Compute nodes that succeeded are not re-run, and compute nodes that were
+        /// blocked by a failure run after their parents succeed. The execution keeps its inputs.
+        /// 
+        ///  
+        /// <para>
+        /// When computeNodeNames is omitted, every compute node that is FAILED at the time of
+        /// the call is re-run. When computeNodeNames is provided, only the named compute nodes
+        /// are re-run. In both cases the pipeline execution can be FAILED or RUNNING.
+        /// </para>
+        ///  
+        /// <para>
+        /// A FAILED pipeline execution can be re-driven only while its retained artifacts have
+        /// not expired or been deleted. Calling it on an execution in any state other than FAILED
+        /// or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained
+        /// artifacts have expired, are being deleted or have been deleted returns a conflict
+        /// error. Calling it when no compute node is FAILED, or when a named compute node is
+        /// not FAILED (for example, because it is already being re-run), returns a conflict error.
+        /// This operation is asynchronous; use DescribePipelineExecution to see the execution
+        /// status.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the RedrivePipelineExecution service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the RedrivePipelineExecution service method, as returned by IoTSiteWise.</returns>
+        /// <exception cref="Amazon.IoTSiteWise.Model.AccessDeniedException">
+        /// Access is denied.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ConflictingOperationException">
+        /// Your request has conflicting operations. This can occur if you're trying to perform
+        /// more than one operation on the same resource at the same time.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InternalFailureException">
+        /// IoT SiteWise can't process your request right now. Try again later.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.InvalidRequestException">
+        /// The request isn't valid. This can occur if your request contains malformed JSON or
+        /// unsupported characters. Check your request and try again.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.LimitExceededException">
+        /// You've reached the quota for a resource. For example, this can occur if you're trying
+        /// to associate more than the allowed number of child assets or attempting to create
+        /// more than the allowed number of properties for an asset model.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ResourceNotFoundException">
+        /// The requested resource can't be found.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.ThrottlingException">
+        /// Your request exceeded a rate limit. For example, you might have exceeded the number
+        /// of IoT SiteWise assets that can be created per second, the allowed number of messages
+        /// per second, and so on.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/iotsitewise-2019-12-02/RedrivePipelineExecution">REST API Reference for RedrivePipelineExecution Operation</seealso>
+        Task<RedrivePipelineExecutionResponse> RedrivePipelineExecutionAsync(RedrivePipelineExecutionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Starts execution of a pipeline in the specified workspace. Each compute node runs
         /// according to the DAG dependency order defined in the pipeline. Nodes without dependencies
         /// start immediately, while dependent nodes wait for all upstream nodes to complete successfully.
@@ -12640,6 +12892,17 @@ namespace Amazon.IoTSiteWise
         /// The request isn't valid. This can occur if your request contains malformed JSON or
         /// unsupported characters. Check your request and try again.
         /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.LimitExceededException">
+        /// You've reached the quota for a resource. For example, this can occur if you're trying
+        /// to associate more than the allowed number of child assets or attempting to create
+        /// more than the allowed number of properties for an asset model.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
+        /// </exception>
         /// <exception cref="Amazon.IoTSiteWise.Model.ResourceNotFoundException">
         /// The requested resource can't be found.
         /// </exception>
@@ -12680,6 +12943,17 @@ namespace Amazon.IoTSiteWise
         /// <exception cref="Amazon.IoTSiteWise.Model.InvalidRequestException">
         /// The request isn't valid. This can occur if your request contains malformed JSON or
         /// unsupported characters. Check your request and try again.
+        /// </exception>
+        /// <exception cref="Amazon.IoTSiteWise.Model.LimitExceededException">
+        /// You've reached the quota for a resource. For example, this can occur if you're trying
+        /// to associate more than the allowed number of child assets or attempting to create
+        /// more than the allowed number of properties for an asset model.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a>
+        /// in the <i>IoT SiteWise User Guide</i>.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.IoTSiteWise.Model.ResourceNotFoundException">
         /// The requested resource can't be found.

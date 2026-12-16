@@ -129,6 +129,14 @@ namespace Amazon.Resiliencehubv2.Model
         }
 
         /// <summary>
+        /// Paginator for ListServiceScoreEvents operation
+        /// </summary>
+        public IListServiceScoreEventsPaginator ListServiceScoreEvents(ListServiceScoreEventsRequest request)
+        {
+            return new ListServiceScoreEventsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListServiceTopologyEdges operation
         /// </summary>
         public IListServiceTopologyEdgesPaginator ListServiceTopologyEdges(ListServiceTopologyEdgesRequest request)
@@ -206,6 +214,14 @@ namespace Amazon.Resiliencehubv2.Model
         public IListTestSourcesPaginator ListTestSources(ListTestSourcesRequest request)
         {
             return new ListTestSourcesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListTestTemplateVersions operation
+        /// </summary>
+        public IListTestTemplateVersionsPaginator ListTestTemplateVersions(ListTestTemplateVersionsRequest request)
+        {
+            return new ListTestTemplateVersionsPaginator(this.client, request);
         }
 
         /// <summary>

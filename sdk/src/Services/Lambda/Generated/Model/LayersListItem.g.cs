@@ -36,9 +36,25 @@ namespace Amazon.Lambda.Model
     public partial class LayersListItem
     {
         /// <summary>
+        /// Gets and sets the property Description. 
+        /// <para>
+        /// The description of the layer. Not returned for layer versions that have no parent
+        /// layer.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 256)]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Description property is set.
+        /// </summary>
+        internal bool IsSetDescription() => this.Description != null;
+
+        /// <summary>
         /// Gets and sets the property LatestMatchingVersion. 
         /// <para>
-        /// The newest version of the layer.
+        /// The newest version of the layer. Not returned when the layer has no versions or is
+        /// in the <c>Deleting</c> state.
         /// </para>
         /// </summary>
         public LayerVersionsListItem LatestMatchingVersion { get; set; }
@@ -75,5 +91,20 @@ namespace Amazon.Lambda.Model
         /// Checks to see if the LayerName property is set.
         /// </summary>
         internal bool IsSetLayerName() => this.LayerName != null;
+
+        /// <summary>
+        /// Gets and sets the property State. 
+        /// <para>
+        /// The current state of the layer. Possible values are <c>Pending</c>, <c>Active</c>,
+        /// <c>Failed</c>, and <c>Deleting</c>. Not returned for layer versions that have no parent
+        /// layer.
+        /// </para>
+        /// </summary>
+        public LayerState State { get; set; }
+
+        /// <summary>
+        /// Checks to see if the State property is set.
+        /// </summary>
+        internal bool IsSetState() => this.State != null;
     }
 }

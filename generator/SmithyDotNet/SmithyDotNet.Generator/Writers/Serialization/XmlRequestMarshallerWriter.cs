@@ -123,13 +123,13 @@ public sealed class XmlRequestMarshallerWriter(GenerationContext context, string
             if (partitioned.PayloadMember is { Type.IsStructure: true } structurePayload)
             {
                 // An unset payload sends an empty body, not <Root />. A checksum and injectMarshallCodeInPayload need
-                // the body either way, so with one only the root element is guarded (C2J); otherwise the whole body is.
+                // the body either way, so with one only the root element is guarded; otherwise the whole body is.
                 var marshaller = structurePayload.Type.MarshallerName ?? throw new GeneratorException($"Payload structure '{structurePayload.Type.DotNetType}' has no marshaller name.");
                 var root = StructurePayloadRoot(operation, structurePayload);
                 var guard = $"if (publicRequest.IsSet{structurePayload.PropertyName}())";
                 var writeRoot = () =>
                 {
-                    // The payload member's injected lines open the root, as in C2J.
+                    // The payload member's injected lines open the root.
                     if (structurePayload.InjectedMarshallCode is { } rootCode)
                     {
                         writer.WriteLines(rootCode);
@@ -178,7 +178,7 @@ public sealed class XmlRequestMarshallerWriter(GenerationContext context, string
             writer.WriteLine("");
             writer.WriteLine("PostMarshallCustomization(request, publicRequest);");
 
-            // After the hook, as C2J: S3's hand-written hooks set an MD5 checksum, and the modeled one has to win.
+            // After the hook: S3's hand-written hooks set an MD5 checksum, and the modeled one has to win.
             if (partitioned.PayloadMember is not null || partitioned.BodyMembers.Count > 0)
             {
                 MarshallerCommon.WriteRequestChecksum(writer, context, operation);
@@ -236,7 +236,7 @@ public sealed class XmlRequestMarshallerWriter(GenerationContext context, string
     }
 
     // A @httpPayload that is not a structure: a string is UTF-8 bytes with text/plain; a blob is the raw
-    // stream with application/octet-stream (or the target's @mediaType). C2J ProcessNonStructurePayload.
+    // stream with application/octet-stream (or the target's @mediaType).
     private void WriteNonStructurePayload(CodeWriter writer, Member payload)
     {
         // excludeFromMarshalling: hand-written code sets the content.

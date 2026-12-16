@@ -46,7 +46,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetNextToken() => this.NextToken != null;
 
         /// <summary>
-        /// Gets and sets the property Scans. Customer-visible scans ordered by scanRunId descending.
+        /// Gets and sets the property Scans. 
+        /// <para>
+        /// The scans.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

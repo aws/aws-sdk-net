@@ -30,14 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The GitHub repository a patch is delivered to, and the pull request that carries it
-    /// once opened.
+    /// The git Hub Target.
     /// </summary>
     public partial class GitHubTarget
     {
         /// <summary>
-        /// Gets and sets the property HeadSha. The head commit SHA of the pull request. Absent
-        /// until the pull request is opened.
+        /// Gets and sets the property HeadSha. 
+        /// <para>
+        /// The head Sha.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 40, Max = 40)]
         public string HeadSha { get; set; }
@@ -48,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetHeadSha() => this.HeadSha != null;
 
         /// <summary>
-        /// Gets and sets the property Owner. The GitHub user or organization that owns the repository.
+        /// Gets and sets the property Owner. 
+        /// <para>
+        /// The owner.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 100)]
         public string Owner { get; set; }
@@ -59,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetOwner() => this.Owner != null;
 
         /// <summary>
-        /// Gets and sets the property PullRequestNumber. Repository-scoped pull request number
-        /// assigned by GitHub.
+        /// Gets and sets the property PullRequestNumber. 
+        /// <para>
+        /// The pull Request Number.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1)]
         public long? PullRequestNumber { get; set; }
@@ -71,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPullRequestNumber() => this.PullRequestNumber.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Repository. The repository name.
+        /// Gets and sets the property Repository. 
+        /// <para>
+        /// The repository.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 100)]
         public string Repository { get; set; }

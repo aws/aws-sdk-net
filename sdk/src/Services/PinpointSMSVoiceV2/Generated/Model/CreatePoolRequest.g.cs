@@ -36,9 +36,10 @@ namespace Amazon.PinpointSMSVoiceV2.Model
     /// The new pool inherits its configuration from the specified origination identity. This
     /// includes keywords, message type, opt-out list, two-way configuration, and self-managed
     /// opt-out configuration. Deletion protection isn't inherited from the origination identity
-    /// and defaults to false. </para> <para> If the origination identity is a phone number
-    /// and is already associated with another pool, an error is returned. A sender ID can
-    /// be associated with multiple pools. </para>
+    /// and defaults to false. </para> <para> A phone number or an Amazon Web Services RCS
+    /// Agent can belong to only one pool. If the origination identity you specify already
+    /// belongs to another pool, this operation returns an error. A sender ID can belong to
+    /// multiple pools. </para>
     /// </summary>
     public partial class CreatePoolRequest : AmazonPinpointSMSVoiceV2Request
     {

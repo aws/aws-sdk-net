@@ -38,7 +38,9 @@ namespace Amazon.Lambda.Model
         /// <summary>
         /// Gets and sets the property PredefinedMetricType. 
         /// <para>
-        /// The predefined metric type to track for scaling decisions.
+        /// The predefined metric type to track for scaling decisions. Use <c>LambdaCapacityProviderAverageCPUUtilization</c>
+        /// to scale on the average CPU utilization of compute instances, or <c>LambdaCapacityProviderAverageGPUUtilization</c>
+        /// to scale on the average GPU utilization of GPU instances.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

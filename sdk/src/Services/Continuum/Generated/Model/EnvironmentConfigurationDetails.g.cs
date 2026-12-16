@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Type-specific configuration and state returned by GetEnvironment and UpdateEnvironment.
+    /// The environment Configuration Details.
     /// </summary>
     public partial class EnvironmentConfigurationDetails
     {
         /// <summary>
-        /// Gets and sets the property CodeConfiguration. Configuration and scan state for a code-scanning
-        /// environment.
+        /// Gets and sets the property CodeConfiguration. 
+        /// <para>
+        /// The code Configuration.
+        /// </para>
         /// </summary>
         public CodeConfigurationDetails CodeConfiguration { get; set; }
 
@@ -44,5 +46,19 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the CodeConfiguration property is set.
         /// </summary>
         internal bool IsSetCodeConfiguration() => this.CodeConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property PentestConfiguration. 
+        /// <para>
+        /// The environment's pentest configuration. Omitted when the environment has no pentest
+        /// configuration.
+        /// </para>
+        /// </summary>
+        public PentestConfigurationDetails PentestConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PentestConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPentestConfiguration() => this.PentestConfiguration != null;
     }
 }

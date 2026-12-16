@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// Describes the respective AWS Interconnect Partner organization.
+    /// Describes the respective Amazon Web Services Interconnect Partner organization.
     /// </summary>
     public partial class Provider
     {

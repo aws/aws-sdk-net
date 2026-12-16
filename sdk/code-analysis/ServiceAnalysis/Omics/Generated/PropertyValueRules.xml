@@ -4110,6 +4110,10 @@
     <pattern>^[\p{L}||\p{M}||\p{Z}||\p{S}||\p{N}||\p{P}]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Omics.Model.RunLogLocation.ManifestLogStream</property>
+    <pattern>^[\p{L}||\p{M}||\p{Z}||\p{S}||\p{N}||\p{P}]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Omics.Model.RunLogLocation.RunLogStream</property>
     <pattern>^[\p{L}||\p{M}||\p{Z}||\p{S}||\p{N}||\p{P}]+$</pattern>
   </property-value-rule>
@@ -4200,11 +4204,7 @@
     <property>Amazon.Omics.Model.SseConfig.KeyArn</property>
     <min>20</min>
     <max>2048</max>
-    <pattern>.*arn:([^:
-]*):([^:
-]*):([^:
-]*):([0-9]{12}):([^:
-]*).*</pattern>
+    <pattern>.*arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*).*</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Omics.Model.StartReadSetActivationJobSourceItem.ReadSetId</property>

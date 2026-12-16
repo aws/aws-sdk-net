@@ -242,7 +242,10 @@ namespace AWSSDKDocSamples.Amazon.SecurityIR.Generated
             long? findingsInvestigatedInProgress = response.FindingsInvestigatedInProgress;
             long? findingsTriaged = response.FindingsTriaged;
             long? findingsTriagedFalsePositive = response.FindingsTriagedFalsePositive;
+            long? findingsTriagedInProgress = response.FindingsTriagedInProgress;
             long? findingsTruePositive = response.FindingsTruePositive;
+            long? postureFindings = response.PostureFindings;
+            long? totalFindingsInvestigated = response.TotalFindingsInvestigated;
 
             #endregion
         }

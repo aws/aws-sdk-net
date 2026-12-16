@@ -30,14 +30,14 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Summary of a Continuum integration returned in list responses.
+    /// A summary of an integration returned in list responses.
     /// </summary>
     public partial class IntegrationSummary
     {
         /// <summary>
         /// Gets and sets the property CreatedAt. 
         /// <para>
-        /// The timestamp when the integration was created.
+        /// The timestamp when the resource was created.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -51,7 +51,7 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property IntegrationArn. 
         /// <para>
-        /// The ARN of the integration.
+        /// The Amazon Resource Name (ARN) of the integration.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
@@ -65,7 +65,7 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property IntegrationId. 
         /// <para>
-        /// The unique identifier of the integration.
+        /// The identifier of the integration.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
@@ -91,8 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationType() => this.IntegrationType != null;
 
         /// <summary>
-        /// Gets and sets the property KmsKeyId. ARN of the customer managed KMS key, if the integration
-        /// was created with one.
+        /// Gets and sets the property KmsKeyId. 
+        /// <para>
+        /// ARN of the customer managed KMS key, if the integration was created with one.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string KmsKeyId { get; set; }
@@ -105,7 +107,7 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property Name. 
         /// <para>
-        /// The name of the integration.
+        /// The name of the resource.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
@@ -119,7 +121,7 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property ProviderDetails. 
         /// <para>
-        /// Provider-specific details for the integration.
+        /// Provider-specific details for an integration. Only one member will be present.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -133,7 +135,7 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property UpdatedAt. 
         /// <para>
-        /// The timestamp when the integration was last updated.
+        /// The timestamp when the resource was last updated.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

@@ -9,17 +9,14 @@ public static class Utils
 {
     /// <summary>
     /// A fresh project GUID in the braced, uppercase form MSBuild uses (e.g.
-    /// <c>{A5484965-036F-4ECB-B738-D88AC002AA1C}</c>). Ported from the legacy generator's
-    /// <c>Utils.NewProjectGuid</c>.
+    /// <c>{A5484965-036F-4ECB-B738-D88AC002AA1C}</c>).
     /// </summary>
     public static string NewProjectGuid => Guid.NewGuid().ToString("B").ToUpperInvariant();
 
     /// <summary>
     /// Returns the <c>&lt;ProjectGuid&gt;</c> of the project at <paramref name="projectFilePath"/> so
     /// regeneration doesn't churn it, or a fresh <see cref="NewProjectGuid"/> when the file, its
-    /// PropertyGroup, or the element is absent. Ported from the legacy generator's
-    /// <c>Utils.GetProjectGuid</c>; the legacy <c>.xproj</c> special-case is dropped — every
-    /// CodeAnalysis project is an SDK-style <c>.csproj</c> with a single PropertyGroup.
+    /// PropertyGroup, or the element is absent.
     /// </summary>
     public static string GetProjectGuid(string projectFilePath)
     {

@@ -164,7 +164,7 @@ namespace Amazon.AppStream.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Min = 1, Max = 20)]
+        [AWSProperty(Min = 1, Max = 3000)]
         public List<string> EmbedHostDomains { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
 
         /// <summary>
@@ -200,6 +200,21 @@ namespace Amazon.AppStream.Model
         /// Checks to see if the Name property is set.
         /// </summary>
         internal bool IsSetName() => this.Name != null;
+
+        /// <summary>
+        /// Gets and sets the property NetworkOptimizerConfiguration. 
+        /// <para>
+        /// The network optimization configuration of the stack. This value is returned only if
+        /// network optimization is configured for the stack. If it isn't returned, the AWS default
+        /// applies.
+        /// </para>
+        /// </summary>
+        public NetworkOptimizerConfiguration NetworkOptimizerConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NetworkOptimizerConfiguration property is set.
+        /// </summary>
+        internal bool IsSetNetworkOptimizerConfiguration() => this.NetworkOptimizerConfiguration != null;
 
         /// <summary>
         /// Gets and sets the property RedirectURL. 

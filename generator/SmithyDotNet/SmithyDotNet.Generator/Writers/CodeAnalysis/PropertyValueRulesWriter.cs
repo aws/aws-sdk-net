@@ -14,7 +14,7 @@ namespace SmithyDotNet.Generator.Writers.CodeAnalysis;
 /// Emits <c>PropertyValueRules.xml</c>: the min/max/pattern constraints for every constrained
 /// scalar property, consumed by the service's compile-time property-value analyzer.
 /// <para />
-/// Mirrors the legacy generator's walk: operation input/output structures first (named
+/// Mirrors C2J's walk: operation input/output structures first (named
 /// <c>{Operation}Request</c>/<c>{Operation}Response</c> after the generated classes), then every
 /// other structure sorted by shape name. Only scalar members carrying a <c>length</c>,
 /// <c>range</c>, or <c>pattern</c> constraint produce a rule.
@@ -116,7 +116,7 @@ public sealed class PropertyValueRulesWriter(GenerationContext context)
                 writer.WriteElementString("max", max.Value.ToString(CultureInfo.InvariantCulture));
             }
 
-            // A pattern .NET can't compile is omitted, matching C2J: the analyzer would skip it anyway
+            // A pattern .NET can't compile is omitted: the analyzer would skip it anyway
             // (its `new Regex` is wrapped in a try/catch), so only the XML would differ. Real case:
             // bedrock-agent#S3ObjectKey escapes an underscore (`\_`), which .NET rejects.
             if (pattern is not null)
@@ -142,7 +142,7 @@ public sealed class PropertyValueRulesWriter(GenerationContext context)
     /// This intentionally diverges from the C2J translation in one way: that translation also strips
     /// <c>^</c>/<c>$</c> anchors, which is a no-op under the analyzer's whole-value comparison. Keeping
     /// them emits anchored patterns exactly as the smithy.json states them and leaves the already-shipped
-    /// XML of previously migrated services unchanged.
+    /// XML unchanged.
     /// <para />
     /// Edge cases, all matching the C2J translation's behavior:
     /// <list type="bullet">

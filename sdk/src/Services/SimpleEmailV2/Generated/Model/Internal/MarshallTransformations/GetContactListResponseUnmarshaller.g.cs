@@ -52,6 +52,13 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("AttributesSchemaDetails", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonDictionaryUnmarshaller<string, ContactAttributesSchemaDetail, StringUnmarshaller, ContactAttributesSchemaDetailUnmarshaller>(StringUnmarshaller.Instance, ContactAttributesSchemaDetailUnmarshaller.Instance);
+                    unmarshalledObject.AttributesSchemaDetails = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("ContactListName", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

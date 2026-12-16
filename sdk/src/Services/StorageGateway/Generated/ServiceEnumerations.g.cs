@@ -514,6 +514,21 @@ namespace Amazon.StorageGateway
         public static readonly ErrorCode JoinDomainInProgress = new ErrorCode("JoinDomainInProgress");
 
         /// <summary>
+        /// Constant LdapsCertificateExpired for ErrorCode
+        /// </summary>
+        public static readonly ErrorCode LdapsCertificateExpired = new ErrorCode("LdapsCertificateExpired");
+
+        /// <summary>
+        /// Constant LdapsCertificateInvalid for ErrorCode
+        /// </summary>
+        public static readonly ErrorCode LdapsCertificateInvalid = new ErrorCode("LdapsCertificateInvalid");
+
+        /// <summary>
+        /// Constant LdapsCertificateNotFound for ErrorCode
+        /// </summary>
+        public static readonly ErrorCode LdapsCertificateNotFound = new ErrorCode("LdapsCertificateNotFound");
+
+        /// <summary>
         /// Constant LocalStorageLimitExceeded for ErrorCode
         /// </summary>
         public static readonly ErrorCode LocalStorageLimitExceeded = new ErrorCode("LocalStorageLimitExceeded");
@@ -847,6 +862,47 @@ namespace Amazon.StorageGateway
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HostEnvironment(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LdapTransport.
+    /// </summary>
+    public class LdapTransport : ConstantClass
+    {
+        /// <summary>
+        /// Constant LDAP for LdapTransport
+        /// </summary>
+        public static readonly LdapTransport LDAP = new LdapTransport("LDAP");
+
+        /// <summary>
+        /// Constant LDAPS for LdapTransport
+        /// </summary>
+        public static readonly LdapTransport LDAPS = new LdapTransport("LDAPS");
+
+        /// <summary>
+        /// Constructs a custom LdapTransport for a value not among the defined constants.
+        /// </summary>
+        public LdapTransport(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LdapTransport FindValue(string value)
+        {
+            return FindValue<LdapTransport>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LdapTransport(string value)
         {
             return FindValue(value);
         }

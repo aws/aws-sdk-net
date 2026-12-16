@@ -35,12 +35,12 @@ namespace Amazon.AppStream.Model
     /// the fleet name. </para> <para> If the fleet is in the <c>RUNNING</c> state, you can
     /// update the following based on the fleet type: </para> <ul> <li> <para> Always-On and
     /// On-Demand fleet types </para> <para> You can update the <c>DisplayName</c>, <c>ComputeCapacity</c>,
-    /// <c>ImageARN</c>, <c>ImageName</c>, <c>IdleDisconnectTimeoutInSeconds</c>, and <c>DisconnectTimeoutInSeconds</c>
-    /// attributes. </para> </li> <li> <para> Elastic fleet type </para> <para> You can update
-    /// the <c>DisplayName</c>, <c>IdleDisconnectTimeoutInSeconds</c>, <c>DisconnectTimeoutInSeconds</c>,
-    /// <c>MaxConcurrentSessions</c>, <c>SessionScriptS3Location</c> and <c>UsbDeviceFilterStrings</c>
-    /// attributes. </para> </li> </ul> <para> If the fleet is in the <c>STARTING</c> or <c>STOPPED</c>
-    /// state, you can't update it. </para>
+    /// <c>ImageARN</c>, <c>ImageName</c>, <c>IdleDisconnectTimeoutInSeconds</c>, and <c>RootVolumeConfig</c>,
+    /// and <c>DisconnectTimeoutInSeconds</c> attributes. </para> </li> <li> <para> Elastic
+    /// fleet type </para> <para> You can update the <c>DisplayName</c>, <c>IdleDisconnectTimeoutInSeconds</c>,
+    /// <c>DisconnectTimeoutInSeconds</c>, <c>MaxConcurrentSessions</c>, <c>SessionScriptS3Location</c>
+    /// and <c>UsbDeviceFilterStrings</c> attributes. </para> </li> </ul> <para> If the fleet
+    /// is in the <c>STARTING</c> or <c>STOPPED</c> state, you can't update it. </para>
     /// </summary>
     public partial class UpdateFleetRequest : AmazonAppStreamRequest
     {
@@ -135,7 +135,7 @@ namespace Amazon.AppStream.Model
         /// </para>
         ///  
         /// <para>
-        /// Specify a value between 60 and 36000.
+        /// Specify a value between 60 and 432000.
         /// </para>
         /// </summary>
         public int? DisconnectTimeoutInSeconds { get; set; }

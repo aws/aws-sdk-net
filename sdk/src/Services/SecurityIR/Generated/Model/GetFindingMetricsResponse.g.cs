@@ -35,8 +35,10 @@ namespace Amazon.SecurityIR.Model
     public partial class GetFindingMetricsResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property FindingsEscalated. The number of findings escalated during
-        /// the requested date range.
+        /// Gets and sets the property FindingsEscalated. 
+        /// <para>
+        /// The number of findings escalated during the requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsEscalated { get; set; }
@@ -47,8 +49,11 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsEscalated() => this.FindingsEscalated.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsEscalatedFalsePositive. The number of escalated
-        /// findings that were closed as false positives during the requested date range.
+        /// Gets and sets the property FindingsEscalatedFalsePositive. 
+        /// <para>
+        /// The number of escalated findings that were closed as false positives during the requested
+        /// date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsEscalatedFalsePositive { get; set; }
@@ -59,8 +64,11 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsEscalatedFalsePositive() => this.FindingsEscalatedFalsePositive.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsEscalatedInProgress. The number of findings whose
-        /// escalation was in progress during the requested date range.
+        /// Gets and sets the property FindingsEscalatedInProgress. 
+        /// <para>
+        /// The number of findings whose escalation was in progress during the requested date
+        /// range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsEscalatedInProgress { get; set; }
@@ -71,8 +79,10 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsEscalatedInProgress() => this.FindingsEscalatedInProgress.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsIngestedGuardDuty. The number of findings ingested
-        /// from Amazon GuardDuty during the requested date range.
+        /// Gets and sets the property FindingsIngestedGuardDuty. 
+        /// <para>
+        /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsIngestedGuardDuty { get; set; }
@@ -83,8 +93,10 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsIngestedGuardDuty() => this.FindingsIngestedGuardDuty.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsIngestedSecurityHub. The number of findings ingested
-        /// from AWS Security Hub during the requested date range.
+        /// Gets and sets the property FindingsIngestedSecurityHub. 
+        /// <para>
+        /// The number of findings ingested from AWS Security Hub during the requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsIngestedSecurityHub { get; set; }
@@ -95,8 +107,10 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsIngestedSecurityHub() => this.FindingsIngestedSecurityHub.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsInvestigated. The number of findings investigated
-        /// during the requested date range.
+        /// Gets and sets the property FindingsInvestigated. 
+        /// <para>
+        /// The number of findings investigated during the requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsInvestigated { get; set; }
@@ -107,8 +121,11 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsInvestigated() => this.FindingsInvestigated.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsInvestigatedFalsePositive. The number of investigated
-        /// findings that were closed as false positives during the requested date range.
+        /// Gets and sets the property FindingsInvestigatedFalsePositive. 
+        /// <para>
+        /// The number of investigated findings that were closed as false positives during the
+        /// requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsInvestigatedFalsePositive { get; set; }
@@ -119,8 +136,11 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsInvestigatedFalsePositive() => this.FindingsInvestigatedFalsePositive.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsInvestigatedInProgress. The number of findings
-        /// whose investigation was in progress during the requested date range.
+        /// Gets and sets the property FindingsInvestigatedInProgress. 
+        /// <para>
+        /// The number of findings whose investigation was in progress during the requested date
+        /// range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsInvestigatedInProgress { get; set; }
@@ -131,8 +151,10 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsInvestigatedInProgress() => this.FindingsInvestigatedInProgress.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsTriaged. The number of findings triaged during
-        /// the requested date range.
+        /// Gets and sets the property FindingsTriaged. 
+        /// <para>
+        /// The number of findings triaged during the requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsTriaged { get; set; }
@@ -143,8 +165,11 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsTriaged() => this.FindingsTriaged.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsTriagedFalsePositive. The number of triaged findings
-        /// that were closed as false positives during the requested date range.
+        /// Gets and sets the property FindingsTriagedFalsePositive. 
+        /// <para>
+        /// The number of triaged findings that were closed as false positives during the requested
+        /// date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsTriagedFalsePositive { get; set; }
@@ -155,8 +180,24 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetFindingsTriagedFalsePositive() => this.FindingsTriagedFalsePositive.HasValue;
 
         /// <summary>
-        /// Gets and sets the property FindingsTruePositive. The number of findings confirmed
-        /// as true positives during the requested date range.
+        /// Gets and sets the property FindingsTriagedInProgress. The number of findings whose
+        /// triage was in progress during the requested date range. These are findings that have
+        /// been triaged but do not yet have a triage outcome: they have not been sent to investigation,
+        /// classified as posture, or closed as a triage false positive. Optional (additive):
+        /// older producers deployed before the Clio service change will omit it.
+        /// </summary>
+        public long? FindingsTriagedInProgress { get; set; }
+
+        /// <summary>
+        /// Checks to see if the FindingsTriagedInProgress property is set.
+        /// </summary>
+        internal bool IsSetFindingsTriagedInProgress() => this.FindingsTriagedInProgress.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property FindingsTruePositive. 
+        /// <para>
+        /// The number of findings confirmed as true positives during the requested date range.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public long? FindingsTruePositive { get; set; }
@@ -165,5 +206,33 @@ namespace Amazon.SecurityIR.Model
         /// Checks to see if the FindingsTruePositive property is set.
         /// </summary>
         internal bool IsSetFindingsTruePositive() => this.FindingsTruePositive.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property PostureFindings. The number of findings triaged as posture
+        /// or low-fidelity during the requested date range. These are findings that were triaged
+        /// out as posture/low-fidelity (triage result "Other") rather than progressing to an
+        /// investigation. Optional (additive): older producers deployed before the Clio service
+        /// change will omit it.
+        /// </summary>
+        public long? PostureFindings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PostureFindings property is set.
+        /// </summary>
+        internal bool IsSetPostureFindings() => this.PostureFindings.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property TotalFindingsInvestigated. The total number of findings
+        /// attached to an investigation during the requested date range, before deduplicating
+        /// to origin findings. This is the wide end of the investigation flow; `findingsInvestigated`
+        /// is the deduplicated (origin-finding) subset. Optional (additive): older producers
+        /// deployed before the Clio service change will omit it.
+        /// </summary>
+        public long? TotalFindingsInvestigated { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TotalFindingsInvestigated property is set.
+        /// </summary>
+        internal bool IsSetTotalFindingsInvestigated() => this.TotalFindingsInvestigated.HasValue;
     }
 }

@@ -99,6 +99,18 @@ namespace Amazon.OpenSearchService.Model
         IListDomainsForPackagePaginator ListDomainsForPackage(ListDomainsForPackageRequest request);
 
         /// <summary>
+        /// Paginator for ListIngestionJobs operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListIngestionJobsPaginator ListIngestionJobs(ListIngestionJobsRequest request);
+
+        /// <summary>
+        /// Paginator for ListIngestionStreams operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListIngestionStreamsPaginator ListIngestionStreams(ListIngestionStreamsRequest request);
+
+        /// <summary>
         /// Paginator for ListInstanceTypeDetails operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

@@ -857,6 +857,30 @@
     <pattern>^[a-zA-Z0-9_.-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MailManager.Model.AgentCoreHarnessReplyEngine.AgentHarnessArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.AgentCoreHarnessReplyEngine.HarnessQualifier</property>
+    <min>1</min>
+    <max>48</max>
+    <pattern>^[a-zA-Z][a-zA-Z0-9_]{0,47}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.AgentCoreRuntimeReplyEngine.AgentRuntimeArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.AgentCoreRuntimeReplyEngine.RuntimeQualifier</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MailManager.Model.Analysis.Analyzer</property>
     <pattern>^[a-zA-Z0-9:_/+=,@.#-]+$</pattern>
   </property-value-rule>
@@ -994,6 +1018,16 @@
     <pattern>^[A-Za-z0-9_\-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MailManager.Model.IngressPoint.RuleSetId</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.IngressPoint.TrafficPolicyId</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MailManager.Model.IngressPointAuthConfiguration.SecretArn</property>
     <pattern>^arn:(aws|aws-cn|aws-us-gov|aws-eusc):secretsmanager:[a-z0-9-]+:\d{12}:secret:[a-zA-Z0-9/_+=,.@-]+$</pattern>
   </property-value-rule>
@@ -1020,6 +1054,12 @@
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MailManager.Model.InvokeLambdaAction.RoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9:_/+=,@.#-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.LambdaReplyEngine.FunctionArn</property>
     <min>20</min>
     <max>2048</max>
     <pattern>^[a-zA-Z0-9:_/+=,@.#-]+$</pattern>
@@ -1066,6 +1106,29 @@
     <pattern>^arn:(aws|aws-cn|aws-us-gov|aws-eusc):secretsmanager:[a-z0-9-]+:\d{12}:secret:[a-zA-Z0-9/_+=,.@-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.MailManager.Model.ReplyAction.ConfigurationSetName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.ReplyAction.FromEmailAddress</property>
+    <min>1</min>
+    <max>998</max>
+    <pattern>^[^\r\n]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.ReplyAction.RetryTimeMinutes</property>
+    <min>0</min>
+    <max>2160</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.MailManager.Model.ReplyAction.RoleArn</property>
+    <min>20</min>
+    <max>2048</max>
+    <pattern>^[a-zA-Z0-9:_/+=,@.#-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.MailManager.Model.Row.IngressPointId</property>
     <min>1</min>
     <max>100</max>
@@ -1100,7 +1163,7 @@
   <property-value-rule>
     <property>Amazon.MailManager.Model.S3Action.S3Bucket</property>
     <min>1</min>
-    <max>62</max>
+    <max>63</max>
     <pattern>^[a-zA-Z0-9.-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
@@ -1151,13 +1214,11 @@
     <property>Amazon.MailManager.Model.Tag.Key</property>
     <min>1</min>
     <max>128</max>
-    <pattern>^[a-zA-Z0-9/_\+=\.:@\-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MailManager.Model.Tag.Value</property>
     <min>0</min>
     <max>256</max>
-    <pattern>^[a-zA-Z0-9/_\+=\.:@\-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.MailManager.Model.TrafficPolicy.TrafficPolicyId</property>

@@ -414,6 +414,11 @@ namespace Amazon.MarketplaceAgreement
         public static readonly AgreementEntitlementStatusReasonCode AGREEMENT_INACTIVE = new AgreementEntitlementStatusReasonCode("AGREEMENT_INACTIVE");
 
         /// <summary>
+        /// Constant DEPROVISIONING_IN_PROGRESS for AgreementEntitlementStatusReasonCode
+        /// </summary>
+        public static readonly AgreementEntitlementStatusReasonCode DEPROVISIONING_IN_PROGRESS = new AgreementEntitlementStatusReasonCode("DEPROVISIONING_IN_PROGRESS");
+
+        /// <summary>
         /// Constant FUTURE_START_DATE for AgreementEntitlementStatusReasonCode
         /// </summary>
         public static readonly AgreementEntitlementStatusReasonCode FUTURE_START_DATE = new AgreementEntitlementStatusReasonCode("FUTURE_START_DATE");
@@ -1174,6 +1179,11 @@ namespace Amazon.MarketplaceAgreement
     public class PaymentRequestApprovalStrategy : ConstantClass
     {
         /// <summary>
+        /// Constant AUTO_APPROVE_ON_CREATION for PaymentRequestApprovalStrategy
+        /// </summary>
+        public static readonly PaymentRequestApprovalStrategy AUTO_APPROVE_ON_CREATION = new PaymentRequestApprovalStrategy("AUTO_APPROVE_ON_CREATION");
+
+        /// <summary>
         /// Constant AUTO_APPROVE_ON_EXPIRATION for PaymentRequestApprovalStrategy
         /// </summary>
         public static readonly PaymentRequestApprovalStrategy AUTO_APPROVE_ON_EXPIRATION = new PaymentRequestApprovalStrategy("AUTO_APPROVE_ON_EXPIRATION");
@@ -1265,6 +1275,47 @@ namespace Amazon.MarketplaceAgreement
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator PaymentRequestStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PriceProtection.
+    /// </summary>
+    public class PriceProtection : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for PriceProtection
+        /// </summary>
+        public static readonly PriceProtection Disabled = new PriceProtection("Disabled");
+
+        /// <summary>
+        /// Constant Enabled for PriceProtection
+        /// </summary>
+        public static readonly PriceProtection Enabled = new PriceProtection("Enabled");
+
+        /// <summary>
+        /// Constructs a custom PriceProtection for a value not among the defined constants.
+        /// </summary>
+        public PriceProtection(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PriceProtection FindValue(string value)
+        {
+            return FindValue<PriceProtection>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PriceProtection(string value)
         {
             return FindValue(value);
         }

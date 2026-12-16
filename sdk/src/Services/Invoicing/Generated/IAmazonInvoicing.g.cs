@@ -75,6 +75,13 @@ namespace Amazon.Invoicing
     /// </para>
     ///  
     /// <para>
+    /// If you don't use a supported procurement portal, you can create a <c>CUSTOM</c> procurement
+    /// portal preference. Amazon Web Services then sends an Amazon EventBridge event to your
+    /// account each time it issues a matching e-invoice, so you can build your own e-invoice
+    /// integration.
+    /// </para>
+    ///  
+    /// <para>
     /// Administrative users should understand that billing read-only policies will show all
     /// procurement portal connection details. Review your IAM policies to ensure appropriate
     /// access controls are in place for procurement portal preferences.
@@ -233,6 +240,17 @@ namespace Amazon.Invoicing
         /// order retrieval. This preference defines how invoices are delivered to a procurement
         /// portal and how purchase orders are retrieved.
         /// </para>
+        ///  
+        /// <para>
+        /// A <c>CUSTOM</c> preference doesn't connect to a procurement portal. When Amazon Web
+        /// Services issues an e-invoice that matches the preference, Amazon Web Services sends
+        /// an <c>Einvoice Issued</c> event to the default Amazon EventBridge event bus in your
+        /// account in the US East (N. Virginia) Region. A <c>CUSTOM</c> preference supports e-invoice
+        /// delivery only. Some required members don't apply to <c>CUSTOM</c> and take placeholder
+        /// values, as described for each member. A <c>CUSTOM</c> preference doesn't support Marketplace
+        /// PunchOut. If you set <c>MarketplacePunchOutEnabled</c> to <c>true</c> or specify <c>MarketplacePunchOutPreference</c>,
+        /// the request fails with a <c>ValidationException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateProcurementPortalPreference service method.</param>
         /// <returns>The response from the CreateProcurementPortalPreference service method, as returned by Invoicing.</returns>
@@ -271,6 +289,17 @@ namespace Amazon.Invoicing
         /// Creates a procurement portal preference configuration for e-invoice delivery and purchase
         /// order retrieval. This preference defines how invoices are delivered to a procurement
         /// portal and how purchase orders are retrieved.
+        /// </para>
+        ///  
+        /// <para>
+        /// A <c>CUSTOM</c> preference doesn't connect to a procurement portal. When Amazon Web
+        /// Services issues an e-invoice that matches the preference, Amazon Web Services sends
+        /// an <c>Einvoice Issued</c> event to the default Amazon EventBridge event bus in your
+        /// account in the US East (N. Virginia) Region. A <c>CUSTOM</c> preference supports e-invoice
+        /// delivery only. Some required members don't apply to <c>CUSTOM</c> and take placeholder
+        /// values, as described for each member. A <c>CUSTOM</c> preference doesn't support Marketplace
+        /// PunchOut. If you set <c>MarketplacePunchOutEnabled</c> to <c>true</c> or specify <c>MarketplacePunchOutPreference</c>,
+        /// the request fails with a <c>ValidationException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateProcurementPortalPreference service method.</param>
@@ -437,6 +466,91 @@ namespace Amazon.Invoicing
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/DeleteProcurementPortalPreference">REST API Reference for DeleteProcurementPortalPreference Operation</seealso>
         Task<DeleteProcurementPortalPreferenceResponse> DeleteProcurementPortalPreferenceAsync(DeleteProcurementPortalPreferenceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// <i> <b>This feature API is subject to changing at any time. For more information,
+        /// see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service
+        /// Terms</a> (Betas and Previews).</b> </i> 
+        /// 
+        ///  
+        /// <para>
+        /// Returns one of your e-invoices as a document in a standard e-invoicing format. You
+        /// can import the document into procurement or accounts payable systems that accept Universal
+        /// Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These
+        /// systems can then process your Amazon Web Services invoices without manual data entry.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can get only the e-invoices that belong to the Amazon Web Services account that
+        /// makes the request. If the e-invoice doesn't exist or belongs to another account, you
+        /// receive a <c>ResourceNotFoundException</c>. E-invoices for billing periods that start
+        /// before January 1, 2024 (UTC) aren't supported, and you receive a <c>ValidationException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetEinvoiceDocument service method.</param>
+        /// <returns>The response from the GetEinvoiceDocument service method, as returned by Invoicing.</returns>
+        /// <exception cref="Amazon.Invoicing.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.InternalServerException">
+        /// The processing request failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/GetEinvoiceDocument">REST API Reference for GetEinvoiceDocument Operation</seealso>
+        GetEinvoiceDocumentResponse GetEinvoiceDocument(GetEinvoiceDocumentRequest request);
+#endif
+
+        /// <summary>
+        /// <i> <b>This feature API is subject to changing at any time. For more information,
+        /// see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service
+        /// Terms</a> (Betas and Previews).</b> </i> 
+        /// 
+        ///  
+        /// <para>
+        /// Returns one of your e-invoices as a document in a standard e-invoicing format. You
+        /// can import the document into procurement or accounts payable systems that accept Universal
+        /// Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These
+        /// systems can then process your Amazon Web Services invoices without manual data entry.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can get only the e-invoices that belong to the Amazon Web Services account that
+        /// makes the request. If the e-invoice doesn't exist or belongs to another account, you
+        /// receive a <c>ResourceNotFoundException</c>. E-invoices for billing periods that start
+        /// before January 1, 2024 (UTC) aren't supported, and you receive a <c>ValidationException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetEinvoiceDocument service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetEinvoiceDocument service method, as returned by Invoicing.</returns>
+        /// <exception cref="Amazon.Invoicing.Model.AccessDeniedException">
+        /// You don't have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.InternalServerException">
+        /// The processing request failed because of an unknown error, exception, or failure.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.ResourceNotFoundException">
+        /// The resource could not be found.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Invoicing.Model.ValidationException">
+        /// The input fails to satisfy the constraints specified by an Amazon Web Services service.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/GetEinvoiceDocument">REST API Reference for GetEinvoiceDocument Operation</seealso>
+        Task<GetEinvoiceDocumentResponse> GetEinvoiceDocumentAsync(GetEinvoiceDocumentRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

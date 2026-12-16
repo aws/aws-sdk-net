@@ -9,7 +9,7 @@ namespace SmithyDotNet.Generator.Writers.Endpoints;
 /// one <c>[TestMethod]</c> per <c>smithy.rules#endpointTests</c> case, each constructing
 /// <c>{BaseName}EndpointParameters</c>, calling <c>Amazon{BaseName}EndpointProvider.ResolveEndpoint</c>,
 /// and asserting either the resolved URL or the thrown <c>Amazon.Runtime.AmazonClientException</c>
-/// message. Matches the legacy generator's behavior of asserting only <c>endpoint.URL</c> — no pinned
+/// message. Matches C2J's behavior of asserting only <c>endpoint.URL</c> — no pinned
 /// test file anywhere in the SDK asserts resolved endpoint properties or headers, so those aren't
 /// emitted here either.
 /// </summary>
@@ -37,7 +37,7 @@ public sealed partial class EndpointProviderTestSuiteWriter(GenerationContext co
             {
                 // Test cases can sanitize to the same method name (e.g. differently-worded
                 // documentation that both strip down to the same identifier); dedupe across the
-                // whole file the way the legacy generator does, with a numeric suffix.
+                // whole file, with a numeric suffix.
                 var usedNames = new Dictionary<string, int>();
                 for (var i = 0; i < suite.TestCases.Count; i++)
                 {
@@ -96,9 +96,9 @@ public sealed partial class EndpointProviderTestSuiteWriter(GenerationContext co
         });
     }
 
-    // Mirrors the legacy generator's ToTestName: sanitize the case documentation into a valid,
-    // unique C# identifier. usedNames tracks collisions across the whole file (some documentation
-    // strings sanitize to the same identifier), appending a numeric suffix on repeats.
+    // Sanitize the case documentation into a valid, unique C# identifier. usedNames tracks
+    // collisions across the whole file (some documentation strings sanitize to the same
+    // identifier), appending a numeric suffix on repeats.
     private static string ToTestName(string documentation, Dictionary<string, int> usedNames)
     {
         var name = documentation.Trim().Replace(" ", "_");

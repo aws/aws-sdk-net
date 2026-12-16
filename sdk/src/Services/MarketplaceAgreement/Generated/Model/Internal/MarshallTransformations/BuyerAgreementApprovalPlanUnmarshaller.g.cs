@@ -80,6 +80,12 @@ namespace Amazon.MarketplaceAgreement.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "policySource":
+                        context.AddPathSegment("PolicySource");
+                        unmarshalledObject.PolicySource = BuyerAgreementApprovalPolicySourceUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     default:
                         reader.SkipValue();
                         break;

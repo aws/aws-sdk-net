@@ -267,7 +267,7 @@ public class ServiceGeneratorTests : IDisposable
     {
         // The caller supplies the real per-service code-analysis root
         // (sdk/code-analysis/ServiceAnalysis/{Service}/); the files land directly under it, matching
-        // the layout of the existing C2J-generated ServiceAnalysis folders.
+        // the layout C2J gave the ServiceAnalysis folders.
         string[] expected =
         [
             "AWSSDK.CloudTrailData.CodeAnalysis.csproj",

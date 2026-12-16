@@ -30,15 +30,24 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Money amount with currency for payment intents, captures, and the mandates and buyer
-    /// approvals that bind to them. Separate from `Amount`, which payment sessions use, so
-    /// the currencies supported for traditional commerce can grow without widening session
-    /// budgets.
+    /// A monetary amount and its currency, for a payment intent or a capture.
     /// </summary>
     public partial class PaymentIntentAmount
     {
         /// <summary>
-        /// Gets and sets the property Currency. The currency code for this amount.
+        /// Gets and sets the property Currency. 
+        /// <para>
+        /// The currency of the amount. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>USD</c> - US dollar.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EUR</c> - Euro.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntentCurrency Currency { get; set; }
@@ -49,7 +58,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCurrency() => this.Currency != null;
 
         /// <summary>
-        /// Gets and sets the property Value. The numeric value of the amount.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The numeric value of the amount.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 40)]
         public string Value { get; set; }

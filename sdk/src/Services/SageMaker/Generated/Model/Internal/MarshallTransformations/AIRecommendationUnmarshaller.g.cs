@@ -74,6 +74,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("EstimatedCost", targetDepth, ref reader))
+                {
+                    var unmarshaller = AIRecommendationEstimatedCostUnmarshaller.Instance;
+                    unmarshalledObject.EstimatedCost = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("ExpectedPerformance", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<AIRecommendationPerformanceMetric, AIRecommendationPerformanceMetricUnmarshaller>(AIRecommendationPerformanceMetricUnmarshaller.Instance);
@@ -99,6 +106,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.RecommendationDescription = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("TargetEvaluations", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<AIRecommendationTargetEvaluation, AIRecommendationTargetEvaluationUnmarshaller>(AIRecommendationTargetEvaluationUnmarshaller.Instance);
+                    unmarshalledObject.TargetEvaluations = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
             }

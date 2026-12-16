@@ -164,6 +164,25 @@ namespace Amazon.StorageGateway.Model
         /// <para>
         /// The ARN of the IAM role used when saving the cache report to Amazon S3.
         /// </para>
+        ///  <note> 
+        /// <para>
+        /// The IAM role you specify must have the following permissions to write objects and
+        /// stop multipart uploads to the report bucket:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>s3:PutObject</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>s3:AbortMultipartUpload</c> 
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The role must also allow the <c>storagegateway.amazonaws.com</c> service to assume
+        /// the role using the <c>sts:AssumeRole</c> action.
+        /// </para>
+        ///  </note>
         /// </summary>
         [AWSProperty(Required = true, Min = 20, Max = 2048)]
         public string Role { get; set; }
@@ -196,9 +215,17 @@ namespace Amazon.StorageGateway.Model
         /// <summary>
         /// Gets and sets the property VPCEndpointDNSName. 
         /// <para>
-        /// The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save
-        /// the cache report. Optional.
+        /// The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want
+        /// to save the cache report. Optional.
         /// </para>
+        ///  <note> 
+        /// <para>
+        /// If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations,
+        /// we recommend using the same VPC in your <c>StartCacheReport</c> request. Cache report
+        /// creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason,
+        /// including invalid VPC configuration.
+        /// </para>
+        ///  </note>
         /// </summary>
         [AWSProperty(Min = 1, Max = 255)]
         public string VPCEndpointDNSName { get; set; }

@@ -32,10 +32,11 @@ namespace Amazon.Interconnect.Model
     /// <summary>
     /// Container for the parameters to the AcceptConnectionProposal operation. Accepts a
     /// connection proposal which was generated at a supported partner's portal. <para> The
-    /// proposal contains the Environment and bandwidth that were chosen on the partner's
+    /// proposal contains the <a>Environment</a> and bandwidth that were chosen on the partner's
     /// portal and cannot be modified. </para> <para> Upon accepting the proposal a connection
-    /// will be made between the AWS network as accessed via the selected Attach Point and
-    /// the network previously selected network on the partner's portal. </para>
+    /// will be made between the Amazon Web Services network as accessed via the selected
+    /// <a>AttachPoint</a> and the network previously selected network on the partner's portal.
+    /// </para>
     /// </summary>
     public partial class AcceptConnectionProposalRequest : AmazonInterconnectRequest
     {
@@ -62,7 +63,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property AttachPoint. 
         /// <para>
-        /// The Attach Point to which the connection should be associated.
+        /// The <a>AttachPoint</a> to which the connection should be associated.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

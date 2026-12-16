@@ -60,7 +60,7 @@ public class NuspecWriterTests
     }
 
     // Each framework's group carries the AWS dependencies (a service dependency at the version the service's own entry
-    // pins, before Core, as in C2J) and that framework's packages; a package without targets applies to its whole family.
+    // pins, before Core) and that framework's packages; a package without targets applies to its whole family.
     [Theory]
     [InlineData("net472", "Fx.Pkg")]
     [InlineData("netstandard2.0", "Ns.Pkg", "All.Pkg")]

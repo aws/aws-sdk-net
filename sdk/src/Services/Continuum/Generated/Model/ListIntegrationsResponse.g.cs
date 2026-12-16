@@ -37,7 +37,7 @@ namespace Amazon.Continuum.Model
         /// <summary>
         /// Gets and sets the property Items. 
         /// <para>
-        /// The integrations in the account, ordered by integrationId descending.
+        /// The items.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -55,8 +55,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetItems() => this.Items != null && (this.Items.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property NextToken. Pagination token for the next page. Absent when
-        /// there are no more results.
+        /// Gets and sets the property NextToken. 
+        /// <para>
+        /// A pagination token returned by a previous call, used to retrieve the next page of
+        /// results.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string NextToken { get; set; }

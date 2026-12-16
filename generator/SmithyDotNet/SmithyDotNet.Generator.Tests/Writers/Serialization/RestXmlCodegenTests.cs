@@ -65,7 +65,7 @@ public class RestXmlCodegenTests
         var source = RequestMarshaller(Context, "PutChecksummedThing");
 
         Assert.Contains("publicRequest.ChecksumAlgorithm,", source);
-        // With a checksum the stream exists even when the structure payload is unset (C2J PutBucketAcl).
+        // With a checksum the stream exists even when the structure payload is unset (S3's PutBucketAcl).
         Assert.True(source.IndexOf("request.ContentStream = new PooledContentStream();", StringComparison.Ordinal) < source.IndexOf("if (publicRequest.IsSetDetails())", StringComparison.Ordinal));
         Assert.True(source.IndexOf("PostMarshallCustomization(request, publicRequest);", StringComparison.Ordinal) < source.IndexOf("ChecksumUtils.SetChecksumData(", StringComparison.Ordinal));
         Assert.True(source.IndexOf("ChecksumUtils.SetChecksumData(", StringComparison.Ordinal) < source.IndexOf("return request;", StringComparison.Ordinal));
@@ -199,7 +199,7 @@ public class RestXmlCodegenTests
         Assert.Contains("NestedThingMarshaller.Instance.Marshall(publicRequest.Details, context);", source);
     }
 
-    // S3's DeleteObjectsRequest: the payload's members are the request's, written under the payload's root unguarded (C2J).
+    // S3's DeleteObjectsRequest: the payload's members are the request's, written under the payload's root unguarded.
     [Fact]
     public void Request_FlattenedPayload_WritesMembersUnderPayloadRoot()
     {
@@ -231,7 +231,7 @@ public class RestXmlCodegenTests
         Assert.DoesNotContain("PayloadThingUnmarshaller", source);
     }
 
-    // Listed by emitted name, as in S3's customizations. As in C2J, what the modeled members decide stays: the label,
+    // Listed by emitted name, as in S3's customizations. What the modeled members decide stays: the label,
     // UseQueryString (S3's UploadPartRequest.PartNumber) and the host prefix.
     [Fact]
     public void Request_ExcludeFromMarshalling_SkipsTheMembers()
@@ -257,7 +257,7 @@ public class RestXmlCodegenTests
         Assert.Contains("""request.HostPrefix = $"{hostPrefixLabels.region}.";""", hostLabel);
     }
 
-    // As in C2J: an excluded payload keeps the checksum call (S3's UploadPartRequest.InputStream), but with every
+    // An excluded payload keeps the checksum call (S3's UploadPartRequest.InputStream), but with every
     // body member excluded there is no generated body and no call.
     [Fact]
     public void Request_ExcludeFromMarshalling_ChecksumCallFollowsC2J()
@@ -296,7 +296,7 @@ public class RestXmlCodegenTests
         Assert.Contains("""if (context.TestExpression("detail", targetDepth))""", structureSource);
     }
 
-    // S3's UploadPartOutput.PartNumber: as in C2J, no body member left means no UnmarshallResult.
+    // S3's UploadPartOutput.PartNumber: no body member left means no UnmarshallResult.
     [Fact]
     public void Response_ExcludeFromUnmarshalling_EveryBodyMember_EmitsNoUnmarshallResult()
     {

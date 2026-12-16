@@ -62,6 +62,12 @@ namespace Amazon.NetworkFirewall.Model.Internal.MarshallTransformations
                 var propertyName = reader.ReadTextString();
                 switch (propertyName)
                 {
+                    case "AttributeFilterGroups":
+                        context.AddPathSegment("AttributeFilterGroups");
+                        unmarshalledObject.AttributeFilterGroups = new CborListUnmarshaller<ContainerAttributeFilterGroup, ContainerAttributeFilterGroupUnmarshaller>(ContainerAttributeFilterGroupUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "AttributeFilters":
                         context.AddPathSegment("AttributeFilters");
                         unmarshalledObject.AttributeFilters = new CborListUnmarshaller<ContainerAttribute, ContainerAttributeUnmarshaller>(ContainerAttributeUnmarshaller.Instance).Unmarshall(context);

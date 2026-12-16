@@ -198,6 +198,223 @@ namespace Amazon.PartnerCentralAccount
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Links an item in a business plan to an opportunity or a campaign in AWS Partner Central.
+        /// If the link already exists, the request succeeds without changing anything. You can
+        /// link items in a plan of any status, and each item can have up to 20 associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateBusinessPlan service method.</param>
+        /// <returns>The response from the AssociateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AssociateBusinessPlan">REST API Reference for AssociateBusinessPlan Operation</seealso>
+        AssociateBusinessPlanResponse AssociateBusinessPlan(AssociateBusinessPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Links an item in a business plan to an opportunity or a campaign in AWS Partner Central.
+        /// If the link already exists, the request succeeds without changing anything. You can
+        /// link items in a plan of any status, and each item can have up to 20 associations.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the AssociateBusinessPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the AssociateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AssociateBusinessPlan">REST API Reference for AssociateBusinessPlan Operation</seealso>
+        Task<AssociateBusinessPlanResponse> AssociateBusinessPlanAsync(AssociateBusinessPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Cancels a business plan in <c>DRAFT</c>, <c>IN_REVIEW</c>, or <c>ACTIVE</c> status
+        /// and returns the canceled plan. You can't undo this action. Canceling an <c>IN_REVIEW</c>
+        /// plan also cancels its open submission task.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelBusinessPlan service method.</param>
+        /// <returns>The response from the CancelBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlan">REST API Reference for CancelBusinessPlan Operation</seealso>
+        CancelBusinessPlanResponse CancelBusinessPlan(CancelBusinessPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Cancels a business plan in <c>DRAFT</c>, <c>IN_REVIEW</c>, or <c>ACTIVE</c> status
+        /// and returns the canceled plan. You can't undo this action. Canceling an <c>IN_REVIEW</c>
+        /// plan also cancels its open submission task.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelBusinessPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CancelBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlan">REST API Reference for CancelBusinessPlan Operation</seealso>
+        Task<CancelBusinessPlanResponse> CancelBusinessPlanAsync(CancelBusinessPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Cancels the open submission task of a business plan, which withdraws the plan from
+        /// review. The task status changes to <c>CANCELED</c>, and the plan returns from <c>IN_REVIEW</c>
+        /// to <c>DRAFT</c> status. You can cancel only the plan's most recent submission task,
+        /// and only while its status is <c>IN_PROGRESS</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelBusinessPlanSubmissionTask service method.</param>
+        /// <returns>The response from the CancelBusinessPlanSubmissionTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanSubmissionTask">REST API Reference for CancelBusinessPlanSubmissionTask Operation</seealso>
+        CancelBusinessPlanSubmissionTaskResponse CancelBusinessPlanSubmissionTask(CancelBusinessPlanSubmissionTaskRequest request);
+#endif
+
+        /// <summary>
+        /// Cancels the open submission task of a business plan, which withdraws the plan from
+        /// review. The task status changes to <c>CANCELED</c>, and the plan returns from <c>IN_REVIEW</c>
+        /// to <c>DRAFT</c> status. You can cancel only the plan's most recent submission task,
+        /// and only while its status is <c>IN_PROGRESS</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelBusinessPlanSubmissionTask service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CancelBusinessPlanSubmissionTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanSubmissionTask">REST API Reference for CancelBusinessPlanSubmissionTask Operation</seealso>
+        Task<CancelBusinessPlanSubmissionTaskResponse> CancelBusinessPlanSubmissionTaskAsync(CancelBusinessPlanSubmissionTaskRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Cancels an existing connection between partners, terminating the partnership relationship.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CancelConnection service method.</param>
@@ -413,6 +630,198 @@ namespace Amazon.PartnerCentralAccount
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates a business plan in <c>DRAFT</c> status. The UTC calendar year of <c>EndedAt</c>
+        /// is the plan year, and it must be the current year or the next year. Plan names must
+        /// be unique in your account for each catalog. If you don't provide an <c>AnalysisDocument</c>,
+        /// the plan starts with a narrative template.
+        /// 
+        ///  
+        /// <para>
+        /// The <i>Rate of business plans per account per year</i> quota limits how many business
+        /// plans you can create each year. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+        /// for the AWS Partner Central Account API</a>. For more information about business plans,
+        /// see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working
+        /// with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBusinessPlan service method.</param>
+        /// <returns>The response from the CreateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ServiceQuotaExceededException">
+        /// The request was rejected because it would exceed a service quota or limit. This may
+        /// occur when trying to create more resources than allowed by the service limits.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlan">REST API Reference for CreateBusinessPlan Operation</seealso>
+        CreateBusinessPlanResponse CreateBusinessPlan(CreateBusinessPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Creates a business plan in <c>DRAFT</c> status. The UTC calendar year of <c>EndedAt</c>
+        /// is the plan year, and it must be the current year or the next year. Plan names must
+        /// be unique in your account for each catalog. If you don't provide an <c>AnalysisDocument</c>,
+        /// the plan starts with a narrative template.
+        /// 
+        ///  
+        /// <para>
+        /// The <i>Rate of business plans per account per year</i> quota limits how many business
+        /// plans you can create each year. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+        /// for the AWS Partner Central Account API</a>. For more information about business plans,
+        /// see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working
+        /// with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBusinessPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ServiceQuotaExceededException">
+        /// The request was rejected because it would exceed a service quota or limit. This may
+        /// occur when trying to create more resources than allowed by the service limits.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlan">REST API Reference for CreateBusinessPlan Operation</seealso>
+        Task<CreateBusinessPlanResponse> CreateBusinessPlanAsync(CreateBusinessPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an item in a business plan. An item is a goal, key performance indicator (KPI),
+        /// initiative, or activity. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status.
+        /// 
+        ///  
+        /// <para>
+        /// The item's <c>Detail</c> must follow the plan's item schema. To get the schema, call
+        /// <c>GetBusinessPlanItemSchema</c>. The <i>Items per business plan</i> quota limits
+        /// how many items a plan can contain. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+        /// for the AWS Partner Central Account API</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBusinessPlanItem service method.</param>
+        /// <returns>The response from the CreateBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ServiceQuotaExceededException">
+        /// The request was rejected because it would exceed a service quota or limit. This may
+        /// occur when trying to create more resources than allowed by the service limits.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanItem">REST API Reference for CreateBusinessPlanItem Operation</seealso>
+        CreateBusinessPlanItemResponse CreateBusinessPlanItem(CreateBusinessPlanItemRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an item in a business plan. An item is a goal, key performance indicator (KPI),
+        /// initiative, or activity. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status.
+        /// 
+        ///  
+        /// <para>
+        /// The item's <c>Detail</c> must follow the plan's item schema. To get the schema, call
+        /// <c>GetBusinessPlanItemSchema</c>. The <i>Items per business plan</i> quota limits
+        /// how many items a plan can contain. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+        /// for the AWS Partner Central Account API</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateBusinessPlanItem service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ServiceQuotaExceededException">
+        /// The request was rejected because it would exceed a service quota or limit. This may
+        /// occur when trying to create more resources than allowed by the service limits.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanItem">REST API Reference for CreateBusinessPlanItem Operation</seealso>
+        Task<CreateBusinessPlanItemResponse> CreateBusinessPlanItemAsync(CreateBusinessPlanItemRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates a new connection invitation to establish a partnership with another organization.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateConnectionInvitation service method.</param>
@@ -557,6 +966,174 @@ namespace Amazon.PartnerCentralAccount
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes an attachment from a business plan and returns the details of the deleted
+        /// attachment. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status. You can't delete
+        /// an attachment while an attachment import task for it is in progress.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteBusinessPlanAttachment service method.</param>
+        /// <returns>The response from the DeleteBusinessPlanAttachment service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanAttachment">REST API Reference for DeleteBusinessPlanAttachment Operation</seealso>
+        DeleteBusinessPlanAttachmentResponse DeleteBusinessPlanAttachment(DeleteBusinessPlanAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an attachment from a business plan and returns the details of the deleted
+        /// attachment. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status. You can't delete
+        /// an attachment while an attachment import task for it is in progress.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteBusinessPlanAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteBusinessPlanAttachment service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanAttachment">REST API Reference for DeleteBusinessPlanAttachment Operation</seealso>
+        Task<DeleteBusinessPlanAttachmentResponse> DeleteBusinessPlanAttachmentAsync(DeleteBusinessPlanAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Permanently deletes an item from a business plan. The plan must be in <c>DRAFT</c>
+        /// status.
+        /// 
+        ///  
+        /// <para>
+        /// Before you delete an item, remove its child activities, contribution links, and associations.
+        /// </para>
+        ///  
+        /// <para>
+        /// To stop working on an item without deleting it, call <c>UpdateBusinessPlanItem</c>
+        /// and set its <c>Status</c> to <c>DROPPED</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteBusinessPlanItem service method.</param>
+        /// <returns>The response from the DeleteBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanItem">REST API Reference for DeleteBusinessPlanItem Operation</seealso>
+        DeleteBusinessPlanItemResponse DeleteBusinessPlanItem(DeleteBusinessPlanItemRequest request);
+#endif
+
+        /// <summary>
+        /// Permanently deletes an item from a business plan. The plan must be in <c>DRAFT</c>
+        /// status.
+        /// 
+        ///  
+        /// <para>
+        /// Before you delete an item, remove its child activities, contribution links, and associations.
+        /// </para>
+        ///  
+        /// <para>
+        /// To stop working on an item without deleting it, call <c>UpdateBusinessPlanItem</c>
+        /// and set its <c>Status</c> to <c>DROPPED</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteBusinessPlanItem service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanItem">REST API Reference for DeleteBusinessPlanItem Operation</seealso>
+        Task<DeleteBusinessPlanItemResponse> DeleteBusinessPlanItemAsync(DeleteBusinessPlanItemRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Removes the association between an email domain and AWS training and certification
         /// for the partner account.
         /// </summary>
@@ -622,6 +1199,69 @@ namespace Amazon.PartnerCentralAccount
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Removes the link between an item in a business plan and an opportunity or a campaign.
+        /// If the link doesn't exist, the request succeeds without changing anything.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateBusinessPlan service method.</param>
+        /// <returns>The response from the DisassociateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateBusinessPlan">REST API Reference for DisassociateBusinessPlan Operation</seealso>
+        DisassociateBusinessPlanResponse DisassociateBusinessPlan(DisassociateBusinessPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Removes the link between an item in a business plan and an opportunity or a campaign.
+        /// If the link doesn't exist, the request succeeds without changing anything.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisassociateBusinessPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisassociateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateBusinessPlan">REST API Reference for DisassociateBusinessPlan Operation</seealso>
+        Task<DisassociateBusinessPlanResponse> DisassociateBusinessPlanAsync(DisassociateBusinessPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves the alliance lead contact information for a partner account.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAllianceLeadContact service method.</param>
@@ -680,6 +1320,451 @@ namespace Amazon.PartnerCentralAccount
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetAllianceLeadContact">REST API Reference for GetAllianceLeadContact Operation</seealso>
         Task<GetAllianceLeadContactResponse> GetAllianceLeadContactAsync(GetAllianceLeadContactRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the details of a business plan. To get the plan's items, attachments, and
+        /// change history, call <c>ListBusinessPlanItems</c>, <c>ListBusinessPlanAttachments</c>,
+        /// and <c>ListBusinessPlanHistory</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlan service method.</param>
+        /// <returns>The response from the GetBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlan">REST API Reference for GetBusinessPlan Operation</seealso>
+        GetBusinessPlanResponse GetBusinessPlan(GetBusinessPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of a business plan. To get the plan's items, attachments, and
+        /// change history, call <c>ListBusinessPlanItems</c>, <c>ListBusinessPlanAttachments</c>,
+        /// and <c>ListBusinessPlanHistory</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlan">REST API Reference for GetBusinessPlan Operation</seealso>
+        Task<GetBusinessPlanResponse> GetBusinessPlanAsync(GetBusinessPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the details of an attachment in a business plan and a presigned URL that you
+        /// can use to download the file. You can get an attachment only after its attachment
+        /// import task succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanAttachment service method.</param>
+        /// <returns>The response from the GetBusinessPlanAttachment service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachment">REST API Reference for GetBusinessPlanAttachment Operation</seealso>
+        GetBusinessPlanAttachmentResponse GetBusinessPlanAttachment(GetBusinessPlanAttachmentRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of an attachment in a business plan and a presigned URL that you
+        /// can use to download the file. You can get an attachment only after its attachment
+        /// import task succeeds.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanAttachment service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlanAttachment service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachment">REST API Reference for GetBusinessPlanAttachment Operation</seealso>
+        Task<GetBusinessPlanAttachmentResponse> GetBusinessPlanAttachmentAsync(GetBusinessPlanAttachmentRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the details of an attachment import task. If the task status is <c>FAILED</c>,
+        /// <c>ErrorDetailList</c> describes why the file wasn't attached.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanAttachmentImportTask service method.</param>
+        /// <returns>The response from the GetBusinessPlanAttachmentImportTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentImportTask">REST API Reference for GetBusinessPlanAttachmentImportTask Operation</seealso>
+        GetBusinessPlanAttachmentImportTaskResponse GetBusinessPlanAttachmentImportTask(GetBusinessPlanAttachmentImportTaskRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of an attachment import task. If the task status is <c>FAILED</c>,
+        /// <c>ErrorDetailList</c> describes why the file wasn't attached.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanAttachmentImportTask service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlanAttachmentImportTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentImportTask">REST API Reference for GetBusinessPlanAttachmentImportTask Operation</seealso>
+        Task<GetBusinessPlanAttachmentImportTaskResponse> GetBusinessPlanAttachmentImportTaskAsync(GetBusinessPlanAttachmentImportTaskRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the details of an item in a business plan, including its <c>Detail</c>. You
+        /// can get the items of a plan in any status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanItem service method.</param>
+        /// <returns>The response from the GetBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItem">REST API Reference for GetBusinessPlanItem Operation</seealso>
+        GetBusinessPlanItemResponse GetBusinessPlanItem(GetBusinessPlanItemRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of an item in a business plan, including its <c>Detail</c>. You
+        /// can get the items of a plan in any status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanItem service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItem">REST API Reference for GetBusinessPlanItem Operation</seealso>
+        Task<GetBusinessPlanItemResponse> GetBusinessPlanItemAsync(GetBusinessPlanItemRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the JSON Schema (draft-07) that the items of a business plan must follow.
+        /// Use the schema to build the <c>Detail</c> of each item. A plan keeps the schema that
+        /// it was created with.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanItemSchema service method.</param>
+        /// <returns>The response from the GetBusinessPlanItemSchema service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemSchema">REST API Reference for GetBusinessPlanItemSchema Operation</seealso>
+        GetBusinessPlanItemSchemaResponse GetBusinessPlanItemSchema(GetBusinessPlanItemSchemaRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the JSON Schema (draft-07) that the items of a business plan must follow.
+        /// Use the schema to build the <c>Detail</c> of each item. A plan keeps the schema that
+        /// it was created with.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanItemSchema service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlanItemSchema service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemSchema">REST API Reference for GetBusinessPlanItemSchema Operation</seealso>
+        Task<GetBusinessPlanItemSchemaResponse> GetBusinessPlanItemSchemaAsync(GetBusinessPlanItemSchemaRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns your business plan settings for a catalog, including whether you allow AWS
+        /// to make changes to your business plans. If you have never turned on AWS engagement
+        /// in the catalog, <c>AllowAwsEngagement</c> is <c>DISABLED</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanSettings service method.</param>
+        /// <returns>The response from the GetBusinessPlanSettings service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSettings">REST API Reference for GetBusinessPlanSettings Operation</seealso>
+        GetBusinessPlanSettingsResponse GetBusinessPlanSettings(GetBusinessPlanSettingsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns your business plan settings for a catalog, including whether you allow AWS
+        /// to make changes to your business plans. If you have never turned on AWS engagement
+        /// in the catalog, <c>AllowAwsEngagement</c> is <c>DISABLED</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanSettings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlanSettings service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSettings">REST API Reference for GetBusinessPlanSettings Operation</seealso>
+        Task<GetBusinessPlanSettingsResponse> GetBusinessPlanSettingsAsync(GetBusinessPlanSettingsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns the details of a submission task. When AWS approves the plan, the task status
+        /// is <c>SUCCEEDED</c> and the plan status is <c>ACTIVE</c>. When AWS asks for changes,
+        /// the task status is <c>FAILED</c>, <c>ErrorDetailList</c> contains the reason <c>REWORK_NEEDED</c>,
+        /// and the plan returns to <c>DRAFT</c> status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanSubmissionTask service method.</param>
+        /// <returns>The response from the GetBusinessPlanSubmissionTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSubmissionTask">REST API Reference for GetBusinessPlanSubmissionTask Operation</seealso>
+        GetBusinessPlanSubmissionTaskResponse GetBusinessPlanSubmissionTask(GetBusinessPlanSubmissionTaskRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the details of a submission task. When AWS approves the plan, the task status
+        /// is <c>SUCCEEDED</c> and the plan status is <c>ACTIVE</c>. When AWS asks for changes,
+        /// the task status is <c>FAILED</c>, <c>ErrorDetailList</c> contains the reason <c>REWORK_NEEDED</c>,
+        /// and the plan returns to <c>DRAFT</c> status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetBusinessPlanSubmissionTask service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetBusinessPlanSubmissionTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSubmissionTask">REST API Reference for GetBusinessPlanSubmissionTask Operation</seealso>
+        Task<GetBusinessPlanSubmissionTaskResponse> GetBusinessPlanSubmissionTaskAsync(GetBusinessPlanSubmissionTaskRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -1303,6 +2388,475 @@ namespace Amazon.PartnerCentralAccount
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the associations between your business plan items and opportunities or campaigns,
+        /// newest first. To narrow the results, filter by plan, by associated resource, or by
+        /// both. Without filters, the operation lists the associations of all your plans in the
+        /// catalog. If the response includes <c>NextToken</c>, call the operation again with
+        /// that token to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanAssociations service method.</param>
+        /// <returns>The response from the ListBusinessPlanAssociations service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAssociations">REST API Reference for ListBusinessPlanAssociations Operation</seealso>
+        ListBusinessPlanAssociationsResponse ListBusinessPlanAssociations(ListBusinessPlanAssociationsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the associations between your business plan items and opportunities or campaigns,
+        /// newest first. To narrow the results, filter by plan, by associated resource, or by
+        /// both. Without filters, the operation lists the associations of all your plans in the
+        /// catalog. If the response includes <c>NextToken</c>, call the operation again with
+        /// that token to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanAssociations service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlanAssociations service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAssociations">REST API Reference for ListBusinessPlanAssociations Operation</seealso>
+        Task<ListBusinessPlanAssociationsResponse> ListBusinessPlanAssociationsAsync(ListBusinessPlanAssociationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the attachment import tasks of a business plan, newest first. If the response
+        /// includes <c>NextToken</c>, call the operation again with that token to get the next
+        /// page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanAttachmentImportTasks service method.</param>
+        /// <returns>The response from the ListBusinessPlanAttachmentImportTasks service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentImportTasks">REST API Reference for ListBusinessPlanAttachmentImportTasks Operation</seealso>
+        ListBusinessPlanAttachmentImportTasksResponse ListBusinessPlanAttachmentImportTasks(ListBusinessPlanAttachmentImportTasksRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the attachment import tasks of a business plan, newest first. If the response
+        /// includes <c>NextToken</c>, call the operation again with that token to get the next
+        /// page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanAttachmentImportTasks service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlanAttachmentImportTasks service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentImportTasks">REST API Reference for ListBusinessPlanAttachmentImportTasks Operation</seealso>
+        Task<ListBusinessPlanAttachmentImportTasksResponse> ListBusinessPlanAttachmentImportTasksAsync(ListBusinessPlanAttachmentImportTasksRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the attachments of a business plan in file name order. The list includes only
+        /// attachments whose import task succeeded.
+        /// 
+        ///  
+        /// <para>
+        /// A page can contain fewer results than <c>MaxResults</c>, or none, while more results
+        /// remain. If the response includes <c>NextToken</c>, call the operation again with that
+        /// token to get the next page. To download a file, call <c>GetBusinessPlanAttachment</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanAttachments service method.</param>
+        /// <returns>The response from the ListBusinessPlanAttachments service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachments">REST API Reference for ListBusinessPlanAttachments Operation</seealso>
+        ListBusinessPlanAttachmentsResponse ListBusinessPlanAttachments(ListBusinessPlanAttachmentsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the attachments of a business plan in file name order. The list includes only
+        /// attachments whose import task succeeded.
+        /// 
+        ///  
+        /// <para>
+        /// A page can contain fewer results than <c>MaxResults</c>, or none, while more results
+        /// remain. If the response includes <c>NextToken</c>, call the operation again with that
+        /// token to get the next page. To download a file, call <c>GetBusinessPlanAttachment</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanAttachments service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlanAttachments service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachments">REST API Reference for ListBusinessPlanAttachments Operation</seealso>
+        Task<ListBusinessPlanAttachmentsResponse> ListBusinessPlanAttachmentsAsync(ListBusinessPlanAttachmentsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the change history of a business plan and its items, newest first. Each entry
+        /// lists the attributes that one change modified, and whether you or AWS made the change.
+        /// If the response includes <c>NextToken</c>, call the operation again with that token
+        /// to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanHistory service method.</param>
+        /// <returns>The response from the ListBusinessPlanHistory service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanHistory">REST API Reference for ListBusinessPlanHistory Operation</seealso>
+        ListBusinessPlanHistoryResponse ListBusinessPlanHistory(ListBusinessPlanHistoryRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the change history of a business plan and its items, newest first. Each entry
+        /// lists the attributes that one change modified, and whether you or AWS made the change.
+        /// If the response includes <c>NextToken</c>, call the operation again with that token
+        /// to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanHistory service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlanHistory service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanHistory">REST API Reference for ListBusinessPlanHistory Operation</seealso>
+        Task<ListBusinessPlanHistoryResponse> ListBusinessPlanHistoryAsync(ListBusinessPlanHistoryRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists business plan items, most recently updated first. To list the items of one plan,
+        /// provide <c>PlanIdentifier</c>. If you don't, the operation lists the items of all
+        /// your plans in the catalog. If the response includes <c>NextToken</c>, call the operation
+        /// again with that token to get the next page.
+        /// 
+        ///  
+        /// <para>
+        /// The filters match item fields such as <c>Type</c> and <c>Status</c>, not the fields
+        /// in an item's <c>Detail</c>. Use <c>ParentItemId</c> to list an initiative's activities,
+        /// <c>ContributionByItemId</c> to list the goals and key performance indicators (KPIs)
+        /// that an item contributes to, and <c>ContributionToItemId</c> to list the items that
+        /// contribute to a goal or KPI.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanItems service method.</param>
+        /// <returns>The response from the ListBusinessPlanItems service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanItems">REST API Reference for ListBusinessPlanItems Operation</seealso>
+        ListBusinessPlanItemsResponse ListBusinessPlanItems(ListBusinessPlanItemsRequest request);
+#endif
+
+        /// <summary>
+        /// Lists business plan items, most recently updated first. To list the items of one plan,
+        /// provide <c>PlanIdentifier</c>. If you don't, the operation lists the items of all
+        /// your plans in the catalog. If the response includes <c>NextToken</c>, call the operation
+        /// again with that token to get the next page.
+        /// 
+        ///  
+        /// <para>
+        /// The filters match item fields such as <c>Type</c> and <c>Status</c>, not the fields
+        /// in an item's <c>Detail</c>. Use <c>ParentItemId</c> to list an initiative's activities,
+        /// <c>ContributionByItemId</c> to list the goals and key performance indicators (KPIs)
+        /// that an item contributes to, and <c>ContributionToItemId</c> to list the items that
+        /// contribute to a goal or KPI.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanItems service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlanItems service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanItems">REST API Reference for ListBusinessPlanItems Operation</seealso>
+        Task<ListBusinessPlanItemsResponse> ListBusinessPlanItemsAsync(ListBusinessPlanItemsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the submission tasks of a business plan, newest first. The list includes every
+        /// time that the plan was submitted for review. If the response includes <c>NextToken</c>,
+        /// call the operation again with that token to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanSubmissionTasks service method.</param>
+        /// <returns>The response from the ListBusinessPlanSubmissionTasks service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanSubmissionTasks">REST API Reference for ListBusinessPlanSubmissionTasks Operation</seealso>
+        ListBusinessPlanSubmissionTasksResponse ListBusinessPlanSubmissionTasks(ListBusinessPlanSubmissionTasksRequest request);
+#endif
+
+        /// <summary>
+        /// Lists the submission tasks of a business plan, newest first. The list includes every
+        /// time that the plan was submitted for review. If the response includes <c>NextToken</c>,
+        /// call the operation again with that token to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlanSubmissionTasks service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlanSubmissionTasks service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanSubmissionTasks">REST API Reference for ListBusinessPlanSubmissionTasks Operation</seealso>
+        Task<ListBusinessPlanSubmissionTasksResponse> ListBusinessPlanSubmissionTasksAsync(ListBusinessPlanSubmissionTasksRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists your business plans in a catalog, most recently updated first. You can filter
+        /// the results by status, name, location, and end date. If the response includes <c>NextToken</c>,
+        /// call the operation again with that token to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlans service method.</param>
+        /// <returns>The response from the ListBusinessPlans service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlans">REST API Reference for ListBusinessPlans Operation</seealso>
+        ListBusinessPlansResponse ListBusinessPlans(ListBusinessPlansRequest request);
+#endif
+
+        /// <summary>
+        /// Lists your business plans in a catalog, most recently updated first. You can filter
+        /// the results by status, name, location, and end date. If the response includes <c>NextToken</c>,
+        /// call the operation again with that token to get the next page.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListBusinessPlans service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListBusinessPlans service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlans">REST API Reference for ListBusinessPlans Operation</seealso>
+        Task<ListBusinessPlansResponse> ListBusinessPlansAsync(ListBusinessPlansRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists connection invitations for the partner account, with optional filtering by status,
         /// type, and other criteria.
         /// </summary>
@@ -1588,6 +3142,93 @@ namespace Amazon.PartnerCentralAccount
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Updates your business plan settings for a catalog. To allow AWS to make changes to
+        /// your business plans in the catalog, set <c>AllowAwsEngagement</c> to <c>ENABLED</c>.
+        /// To stop allowing changes, set it to <c>DISABLED</c>. The setting doesn't affect AWS
+        /// access to view your plans.
+        /// 
+        ///  
+        /// <para>
+        /// AWS can make changes only when your account also has the <c>AWSServiceRoleForPartnerCentralAccount</c>
+        /// service-linked role. This operation doesn't create the role. For more information,
+        /// see <a href="https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html">Managing
+        /// service-linked roles for business plans</a> in the <i>AWS Partner Central Getting
+        /// Started Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutBusinessPlanSettings service method.</param>
+        /// <returns>The response from the PutBusinessPlanSettings service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/PutBusinessPlanSettings">REST API Reference for PutBusinessPlanSettings Operation</seealso>
+        PutBusinessPlanSettingsResponse PutBusinessPlanSettings(PutBusinessPlanSettingsRequest request);
+#endif
+
+        /// <summary>
+        /// Updates your business plan settings for a catalog. To allow AWS to make changes to
+        /// your business plans in the catalog, set <c>AllowAwsEngagement</c> to <c>ENABLED</c>.
+        /// To stop allowing changes, set it to <c>DISABLED</c>. The setting doesn't affect AWS
+        /// access to view your plans.
+        /// 
+        ///  
+        /// <para>
+        /// AWS can make changes only when your account also has the <c>AWSServiceRoleForPartnerCentralAccount</c>
+        /// service-linked role. This operation doesn't create the role. For more information,
+        /// see <a href="https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html">Managing
+        /// service-linked roles for business plans</a> in the <i>AWS Partner Central Getting
+        /// Started Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the PutBusinessPlanSettings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the PutBusinessPlanSettings service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/PutBusinessPlanSettings">REST API Reference for PutBusinessPlanSettings Operation</seealso>
+        Task<PutBusinessPlanSettingsResponse> PutBusinessPlanSettingsAsync(PutBusinessPlanSettingsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Sets the visibility level for a partner profile, controlling who can view the profile
         /// information.
         /// </summary>
@@ -1790,6 +3431,196 @@ namespace Amazon.PartnerCentralAccount
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/SendEmailVerificationCode">REST API Reference for SendEmailVerificationCode Operation</seealso>
         Task<SendEmailVerificationCodeResponse> SendEmailVerificationCodeAsync(SendEmailVerificationCodeRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a task that attaches a file to a business plan. In <c>FileUrl</c>, provide
+        /// an HTTPS URL for the file. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status.
+        /// 
+        ///  
+        /// <para>
+        /// The attachment's file name is the last segment of the URL path. If the plan already
+        /// has an attachment with that name, the new file replaces it. To check whether the file
+        /// was attached, call <c>GetBusinessPlanAttachmentImportTask</c>. The <i>Attachments
+        /// per business plan</i> quota limits how many attachments a plan can contain, including
+        /// imports in progress. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+        /// for the AWS Partner Central Account API</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartBusinessPlanAttachmentImportTask service method.</param>
+        /// <returns>The response from the StartBusinessPlanAttachmentImportTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ServiceQuotaExceededException">
+        /// The request was rejected because it would exceed a service quota or limit. This may
+        /// occur when trying to create more resources than allowed by the service limits.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanAttachmentImportTask">REST API Reference for StartBusinessPlanAttachmentImportTask Operation</seealso>
+        StartBusinessPlanAttachmentImportTaskResponse StartBusinessPlanAttachmentImportTask(StartBusinessPlanAttachmentImportTaskRequest request);
+#endif
+
+        /// <summary>
+        /// Starts a task that attaches a file to a business plan. In <c>FileUrl</c>, provide
+        /// an HTTPS URL for the file. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status.
+        /// 
+        ///  
+        /// <para>
+        /// The attachment's file name is the last segment of the URL path. If the plan already
+        /// has an attachment with that name, the new file replaces it. To check whether the file
+        /// was attached, call <c>GetBusinessPlanAttachmentImportTask</c>. The <i>Attachments
+        /// per business plan</i> quota limits how many attachments a plan can contain, including
+        /// imports in progress. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas
+        /// for the AWS Partner Central Account API</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartBusinessPlanAttachmentImportTask service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartBusinessPlanAttachmentImportTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ServiceQuotaExceededException">
+        /// The request was rejected because it would exceed a service quota or limit. This may
+        /// occur when trying to create more resources than allowed by the service limits.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanAttachmentImportTask">REST API Reference for StartBusinessPlanAttachmentImportTask Operation</seealso>
+        Task<StartBusinessPlanAttachmentImportTaskResponse> StartBusinessPlanAttachmentImportTaskAsync(StartBusinessPlanAttachmentImportTaskRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Submits a business plan in <c>DRAFT</c> status for AWS review. The plan status changes
+        /// to <c>IN_REVIEW</c>, and the task status is <c>IN_PROGRESS</c>. To get the result
+        /// of the review, call <c>GetBusinessPlanSubmissionTask</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The plan must contain the content that its item schema requires. A plan can have only
+        /// one open submission task. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working
+        /// with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartBusinessPlanSubmissionTask service method.</param>
+        /// <returns>The response from the StartBusinessPlanSubmissionTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanSubmissionTask">REST API Reference for StartBusinessPlanSubmissionTask Operation</seealso>
+        StartBusinessPlanSubmissionTaskResponse StartBusinessPlanSubmissionTask(StartBusinessPlanSubmissionTaskRequest request);
+#endif
+
+        /// <summary>
+        /// Submits a business plan in <c>DRAFT</c> status for AWS review. The plan status changes
+        /// to <c>IN_REVIEW</c>, and the task status is <c>IN_PROGRESS</c>. To get the result
+        /// of the review, call <c>GetBusinessPlanSubmissionTask</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The plan must contain the content that its item schema requires. A plan can have only
+        /// one open submission task. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working
+        /// with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartBusinessPlanSubmissionTask service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartBusinessPlanSubmissionTask service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanSubmissionTask">REST API Reference for StartBusinessPlanSubmissionTask Operation</seealso>
+        Task<StartBusinessPlanSubmissionTaskResponse> StartBusinessPlanSubmissionTaskAsync(StartBusinessPlanSubmissionTaskRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -2238,6 +4069,170 @@ namespace Amazon.PartnerCentralAccount
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UntagResource">REST API Reference for UntagResource Operation</seealso>
         Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates a business plan and returns the updated plan. Only the fields that you provide
+        /// change. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status. If you change <c>EndedAt</c>,
+        /// the new end date must be in the same UTC calendar year as the current one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateBusinessPlan service method.</param>
+        /// <returns>The response from the UpdateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlan">REST API Reference for UpdateBusinessPlan Operation</seealso>
+        UpdateBusinessPlanResponse UpdateBusinessPlan(UpdateBusinessPlanRequest request);
+#endif
+
+        /// <summary>
+        /// Updates a business plan and returns the updated plan. Only the fields that you provide
+        /// change. The plan must be in <c>DRAFT</c> or <c>ACTIVE</c> status. If you change <c>EndedAt</c>,
+        /// the new end date must be in the same UTC calendar year as the current one.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateBusinessPlan service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateBusinessPlan service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlan">REST API Reference for UpdateBusinessPlan Operation</seealso>
+        Task<UpdateBusinessPlanResponse> UpdateBusinessPlanAsync(UpdateBusinessPlanRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates an item in a business plan and returns the updated item. Only the fields that
+        /// you provide change. <c>ContributesToItemIds</c> and <c>Keywords</c> are exceptions:
+        /// a list that you provide replaces the current list. The plan must be in <c>DRAFT</c>
+        /// or <c>ACTIVE</c> status, and you can't change the item's <c>Type</c>.
+        /// 
+        ///  
+        /// <para>
+        /// You must provide <c>Name</c> in every update, even one that changes only the <c>Status</c>.
+        /// To stop working on an item without deleting it, set its <c>Status</c> to <c>DROPPED</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateBusinessPlanItem service method.</param>
+        /// <returns>The response from the UpdateBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanItem">REST API Reference for UpdateBusinessPlanItem Operation</seealso>
+        UpdateBusinessPlanItemResponse UpdateBusinessPlanItem(UpdateBusinessPlanItemRequest request);
+#endif
+
+        /// <summary>
+        /// Updates an item in a business plan and returns the updated item. Only the fields that
+        /// you provide change. <c>ContributesToItemIds</c> and <c>Keywords</c> are exceptions:
+        /// a list that you provide replaces the current list. The plan must be in <c>DRAFT</c>
+        /// or <c>ACTIVE</c> status, and you can't change the item's <c>Type</c>.
+        /// 
+        ///  
+        /// <para>
+        /// You must provide <c>Name</c> in every update, even one that changes only the <c>Status</c>.
+        /// To stop working on an item without deleting it, set its <c>Status</c> to <c>DROPPED</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateBusinessPlanItem service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateBusinessPlanItem service method, as returned by PartnerCentralAccount.</returns>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.AccessDeniedException">
+        /// The request was denied due to insufficient permissions. The caller does not have the
+        /// required permissions to perform this operation.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ConflictException">
+        /// The request could not be completed due to a conflict with the current state of the
+        /// resource. This typically occurs when trying to create a resource that already exists
+        /// or modify a resource that has been changed by another process.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.InternalServerException">
+        /// An internal server error occurred while processing the request. This is typically
+        /// a temporary condition and the request may be retried.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ResourceNotFoundException">
+        /// The specified resource could not be found. This may occur when referencing a resource
+        /// that does not exist or has been deleted.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ThrottlingException">
+        /// The request was throttled due to too many requests being sent in a short period of
+        /// time. The client should implement exponential backoff and retry the request.
+        /// </exception>
+        /// <exception cref="Amazon.PartnerCentralAccount.Model.ValidationException">
+        /// The request failed validation. One or more input parameters are invalid, missing,
+        /// or do not meet the required format or constraints.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanItem">REST API Reference for UpdateBusinessPlanItem Operation</seealso>
+        Task<UpdateBusinessPlanItemResponse> UpdateBusinessPlanItemAsync(UpdateBusinessPlanItemRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

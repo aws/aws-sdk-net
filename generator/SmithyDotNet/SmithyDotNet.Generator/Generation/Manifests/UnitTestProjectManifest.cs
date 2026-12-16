@@ -17,10 +17,9 @@ public sealed record FrameworkReference
 
 /// <summary>
 /// The <c>unittestprojects</c> entry of <c>generator/ServiceModels/_manifest.json</c>: the settings every generated
-/// unit-test project shares. C2J reads the same entry, so both generators pick up an edit to it. As in C2J, a missing
-/// list is empty. A setting the writers don't support (C2J's <c>outputPathOverride</c>, a package's
-/// <c>privateAssets</c>, a framework reference's <c>hintPath</c>, ...) fails the load rather than being dropped from
-/// the output.
+/// unit-test project shares. A missing list is empty. A setting the writers don't support (C2J's
+/// <c>outputPathOverride</c>, a package's <c>privateAssets</c>, a framework reference's <c>hintPath</c>, ...) fails
+/// the load rather than being dropped from the output.
 /// </summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record UnitTestProjectManifest
@@ -43,7 +42,7 @@ public sealed record UnitTestProjectManifest
     [JsonPropertyName("noWarn")]
     public string NoWarn { get; init; } = "";
 
-    // In the file, but neither generator reads it.
+    // In the file, but nothing reads it.
     [JsonInclude]
     [JsonPropertyName("visualStudioServices")]
     private JsonElement VisualStudioServices { get; init; }

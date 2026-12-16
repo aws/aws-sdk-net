@@ -85,6 +85,11 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("AttributesData");
                 context.Writer.WriteStringValue(publicRequest.AttributesData);
             }
+            if (publicRequest.IsSetDefaultSubscriptionStatus())
+            {
+                context.Writer.WritePropertyName("DefaultSubscriptionStatus");
+                context.Writer.WriteStringValue(publicRequest.DefaultSubscriptionStatus);
+            }
             if (publicRequest.IsSetTopicPreferences())
             {
                 context.Writer.WritePropertyName("TopicPreferences");

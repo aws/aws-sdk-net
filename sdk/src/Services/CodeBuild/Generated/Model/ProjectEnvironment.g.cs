@@ -128,6 +128,31 @@ namespace Amazon.CodeBuild.Model
         ///  <c>BUILD_LAMBDA_10GB</c>: Use up to 10 GiB memory for builds. Only available for
         /// environment type <c>LINUX_LAMBDA_CONTAINER</c> and <c>ARM_LAMBDA_CONTAINER</c>.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUILD_MICROVM_BASE_512MB</c>: Use a baseline of 512 MiB memory for builds. Only
+        /// available for environment type <c>ARM_LAMBDA_MICROVM</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUILD_MICROVM_BASE_1GB</c>: Use a baseline of 1 GiB memory for builds. Only available
+        /// for environment type <c>ARM_LAMBDA_MICROVM</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUILD_MICROVM_BASE_2GB</c>: Use a baseline of 2 GiB memory for builds. Only available
+        /// for environment type <c>ARM_LAMBDA_MICROVM</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUILD_MICROVM_BASE_4GB</c>: Use a baseline of 4 GiB memory for builds. Only available
+        /// for environment type <c>ARM_LAMBDA_MICROVM</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>BUILD_MICROVM_BASE_8GB</c>: Use a baseline of 8 GiB memory for builds. Only available
+        /// for environment type <c>ARM_LAMBDA_MICROVM</c>.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         ///  If you use <c>BUILD_GENERAL1_SMALL</c>: 

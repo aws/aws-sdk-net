@@ -66,6 +66,13 @@ namespace Amazon.DataZone.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("defaultSubscribedLocation", targetDepth, ref reader))
+                {
+                    var unmarshaller = SubscribedLocationUnmarshaller.Instance;
+                    unmarshalledObject.DefaultSubscribedLocation = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("domainId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

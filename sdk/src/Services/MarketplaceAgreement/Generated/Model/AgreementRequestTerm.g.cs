@@ -51,6 +51,22 @@ namespace Amazon.MarketplaceAgreement.Model
         internal bool IsSetByolPricingTerm() => this.ByolPricingTerm != null;
 
         /// <summary>
+        /// Gets and sets the property CommitmentTerm. 
+        /// <para>
+        /// Defines the total pre-tax amount that the acceptor commits to spend over the duration
+        /// of the agreement. Charges under the other accepted terms count toward the commitment.
+        /// If those charges' total is less than the commitment by the end of the agreement, the
+        /// acceptor is billed for the difference.
+        /// </para>
+        /// </summary>
+        public CommitmentTerm CommitmentTerm { get; set; }
+
+        /// <summary>
+        /// Checks to see if the CommitmentTerm property is set.
+        /// </summary>
+        internal bool IsSetCommitmentTerm() => this.CommitmentTerm != null;
+
+        /// <summary>
         /// Gets and sets the property ConfigurableUpfrontPricingTerm. 
         /// <para>
         /// Defines a prepaid payment model that allows buyers to configure the entitlements they
@@ -63,6 +79,20 @@ namespace Amazon.MarketplaceAgreement.Model
         /// Checks to see if the ConfigurableUpfrontPricingTerm property is set.
         /// </summary>
         internal bool IsSetConfigurableUpfrontPricingTerm() => this.ConfigurableUpfrontPricingTerm != null;
+
+        /// <summary>
+        /// Gets and sets the property DiscountPricingTerm. 
+        /// <para>
+        /// The percentage discounts that a <c>PrincipalPurchaseAgreement</c> applies to the buyer's
+        /// base-offer prices for the covered products and dimensions.
+        /// </para>
+        /// </summary>
+        public DiscountPricingTerm DiscountPricingTerm { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DiscountPricingTerm property is set.
+        /// </summary>
+        internal bool IsSetDiscountPricingTerm() => this.DiscountPricingTerm != null;
 
         /// <summary>
         /// Gets and sets the property FixedUpfrontPricingTerm. 

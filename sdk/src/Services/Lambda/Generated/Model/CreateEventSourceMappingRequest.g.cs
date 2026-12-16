@@ -99,7 +99,8 @@ namespace Amazon.Lambda.Model
         ///  </li> <li> 
         /// <para>
         ///  <b>Amazon Simple Queue Service</b> – Default 10. For standard queues the max is 10,000.
-        /// For FIFO queues the max is 10.
+        /// For FIFO queues, the max is 10,000 if the event source mapping uses provisioned mode.
+        /// Otherwise, the max is 10.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -355,6 +356,11 @@ namespace Amazon.Lambda.Model
         /// Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set
         /// <c>BatchSize</c> to a value greater than 10, you must set <c>MaximumBatchingWindowInSeconds</c>
         /// to at least 1.
+        /// </para>
+        ///  
+        /// <para>
+        /// For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only
+        /// if the event source mapping uses provisioned mode.
         /// </para>
         ///  
         /// <para>

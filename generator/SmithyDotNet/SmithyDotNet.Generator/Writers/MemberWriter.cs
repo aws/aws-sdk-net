@@ -57,7 +57,7 @@ public static class MemberWriter
 
         writer.WriteLine("/// </summary>");
 
-        // Not cleaned up, as in C2J: the entries are already C# doc markup. C2J reads them into a HashSet, so a repeated
+        // Not cleaned up: the entries are already C# doc markup. C2J reads them into a HashSet, so a repeated
         // entry (S3's GetObjectRequest.Key repeats "<para>\n") ships once.
         if (member.AdditionalDocumentation is { } additionalDocumentation)
         {
@@ -135,13 +135,13 @@ public static class MemberWriter
             return;
         }
 
-        // An injected getter may never return null (S3's `?? new LifecycleConfiguration()`), so set-ness reads the field, as in C2J.
+        // An injected getter may never return null (S3's `?? new LifecycleConfiguration()`), so set-ness reads the field.
         var isSet = member.EmitIsSetProperties ? $"this.Is{member.PropertyName}Set" : field is not null ? member.IsSetOf(field) : member.IsSetExpression;
         writer.WriteLine($"internal bool IsSet{member.PropertyName}() => {isSet};");
     }
 
     // A member gets a backing field when SetIsSet needs it by ref (emitIsSetProperties, named _{Property}) or when
-    // injected accessors, injectIsSet or injectPrivateMemberAssignment refer to it (named _camelCase, as in C2J).
+    // injected accessors, injectIsSet or injectPrivateMemberAssignment refer to it (named _camelCase).
     private static string WriteBackingField(CodeWriter writer, Member member, bool hasAccessor)
     {
         // SetIsSet only has Nullable<T>/List/Dictionary overloads; anything else would not compile.

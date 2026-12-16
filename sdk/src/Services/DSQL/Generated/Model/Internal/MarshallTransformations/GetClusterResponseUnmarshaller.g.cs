@@ -59,6 +59,13 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("creationProgressPercent", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableIntUnmarshaller.Instance;
+                    unmarshalledObject.CreationProgressPercent = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("creationTime", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableDateTimeUnmarshaller.Instance;
@@ -70,6 +77,13 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 {
                     var unmarshaller = NullableBoolUnmarshaller.Instance;
                     unmarshalledObject.DeletionProtectionEnabled = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("deletionTime", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableDateTimeUnmarshaller.Instance;
+                    unmarshalledObject.DeletionTime = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 
@@ -108,10 +122,31 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("recoveryDetails", targetDepth, ref reader))
+                {
+                    var unmarshaller = RecoveryDetailsUnmarshaller.Instance;
+                    unmarshalledObject.RecoveryDetails = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("source", targetDepth, ref reader))
+                {
+                    var unmarshaller = ClusterSourceDetailsUnmarshaller.Instance;
+                    unmarshalledObject.Source = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("status", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
                     unmarshalledObject.Status = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("statusReason", targetDepth, ref reader))
+                {
+                    var unmarshaller = ClusterStatusReasonUnmarshaller.Instance;
+                    unmarshalledObject.StatusReason = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
 

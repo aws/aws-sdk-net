@@ -7,7 +7,7 @@ namespace SmithyDotNet.Generator.Writers.Service;
 
 /// <summary>
 /// Emits <c>Amazon{BaseName}RetryPolicy</c>: a partial class listing request types to retry when a
-/// 200 response carries an error. Only S3 uses this today (C2J <c>AmazonS3RetryPolicy.tt</c>).
+/// 200 response carries an error. Only S3 uses this today.
 /// <para />
 /// An operation is excluded only when its output has a <c>@streaming</c> blob, whose body is handed to
 /// the caller as a stream. C2J's template also reads as excluding event streams and string payloads, but

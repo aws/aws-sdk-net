@@ -145,5 +145,34 @@ namespace Amazon.SocialMessaging.Model
         /// Checks to see if the QualityRating property is set.
         /// </summary>
         internal bool IsSetQualityRating() => this.QualityRating != null;
+
+        /// <summary>
+        /// Gets and sets the property Username. 
+        /// <para>
+        /// The business username of the phone number. Omitted when the phone number has no username.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Max = 100)]
+        public string Username { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Username property is set.
+        /// </summary>
+        internal bool IsSetUsername() => this.Username != null;
+
+        /// <summary>
+        /// Gets and sets the property UsernameStatus. 
+        /// <para>
+        /// The status of the phone number's username: <c>approved</c> or <c>reserved</c>. Omitted
+        /// when the phone number has no username.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 50)]
+        public string UsernameStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UsernameStatus property is set.
+        /// </summary>
+        internal bool IsSetUsernameStatus() => this.UsernameStatus != null;
     }
 }

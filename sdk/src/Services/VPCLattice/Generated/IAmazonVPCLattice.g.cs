@@ -3919,6 +3919,10 @@ namespace Amazon.VPCLattice
         /// <exception cref="Amazon.VPCLattice.Model.AccessDeniedException">
         /// The user does not have sufficient access to perform this action.
         /// </exception>
+        /// <exception cref="Amazon.VPCLattice.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Updating or deleting
+        /// a resource can cause an inconsistent state.
+        /// </exception>
         /// <exception cref="Amazon.VPCLattice.Model.InternalServerException">
         /// An unexpected error occurred while processing the request.
         /// </exception>
@@ -3948,6 +3952,10 @@ namespace Amazon.VPCLattice
         /// <returns>The response from the UpdateResourceConfiguration service method, as returned by VPCLattice.</returns>
         /// <exception cref="Amazon.VPCLattice.Model.AccessDeniedException">
         /// The user does not have sufficient access to perform this action.
+        /// </exception>
+        /// <exception cref="Amazon.VPCLattice.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Updating or deleting
+        /// a resource can cause an inconsistent state.
         /// </exception>
         /// <exception cref="Amazon.VPCLattice.Model.InternalServerException">
         /// An unexpected error occurred while processing the request.

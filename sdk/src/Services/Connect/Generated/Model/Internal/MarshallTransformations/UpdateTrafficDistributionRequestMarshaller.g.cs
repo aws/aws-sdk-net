@@ -84,6 +84,16 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetChannelsConfig())
+            {
+                context.Writer.WritePropertyName("ChannelsConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ChannelsConfigMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ChannelsConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetSignInConfig())
             {
                 context.Writer.WritePropertyName("SignInConfig");

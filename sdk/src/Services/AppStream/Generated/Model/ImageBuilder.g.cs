@@ -486,7 +486,10 @@ namespace Amazon.AppStream.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property NetworkAccessConfiguration.
+        /// Gets and sets the property NetworkAccessConfiguration. 
+        /// <para>
+        /// The network details for the image builder.
+        /// </para>
         /// </summary>
         public NetworkAccessConfiguration NetworkAccessConfiguration { get; set; }
 

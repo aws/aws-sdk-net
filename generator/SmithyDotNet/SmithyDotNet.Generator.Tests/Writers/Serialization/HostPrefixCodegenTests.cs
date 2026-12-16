@@ -91,7 +91,7 @@ public class HostPrefixCodegenTests
     [Fact]
     public void HostPrefix_EmittedAfterUseQueryString()
     {
-        // request.HostPrefix is emitted last — after request.UseQueryString — matching C2J's ordering.
+        // request.HostPrefix is emitted last — after request.UseQueryString.
         var m = Marshaller("DoHostPrefixHeaderLabel");
 
         var queryIndex = m.IndexOf("request.UseQueryString", StringComparison.Ordinal);

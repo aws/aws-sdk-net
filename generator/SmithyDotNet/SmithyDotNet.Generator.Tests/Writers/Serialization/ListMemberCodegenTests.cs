@@ -73,8 +73,8 @@ public class ListMemberCodegenTests
     [Fact]
     public void RequestMarshaller_QueryValueTypeList_ConvertsEachElement()
     {
-        // A value-type query list converts per element into the ParameterCollection via ConvertAll,
-        // matching C2J. A timestamp query list defaults to ISO8601 (WithOptionalMs).
+        // A value-type query list converts per element into the ParameterCollection via ConvertAll.
+        // A timestamp query list defaults to ISO8601 (WithOptionalMs).
         var marshaller = RequestMarshaller;
         Assert.Contains("""request.ParameterCollection.Add("counts", publicRequest.Counts.ConvertAll<string>(item => StringUtils.FromInt(item)));""", marshaller);
         Assert.Contains("""request.ParameterCollection.Add("stamps", publicRequest.Stamps.ConvertAll<string>(item => StringUtils.FromDateTimeToISO8601WithOptionalMs(item)));""", marshaller);
@@ -104,7 +104,7 @@ public class ListMemberCodegenTests
     {
         // A list<T> response header is parsed by MultiValueHeaderParser: strings via ToStringList, value
         // types via the generic ToValueTypeList<T>, timestamps via ToDateTimeList with the C2J format
-        // name (header default RFC822). Matches C2J.
+        // name (header default RFC822).
         var unmarshaller = ResponseUnmarshaller;
         Assert.Contains("""if (context.ResponseData.IsHeaderPresent("x-strs"))""", unmarshaller);
         Assert.Contains("""unmarshalledObject.StringHeader = MultiValueHeaderParser.ToStringList(context.ResponseData.GetHeaderValue("x-strs"));""", unmarshaller);
@@ -121,7 +121,7 @@ public class ListMemberCodegenTests
     [Fact]
     public void RequestMarshaller_BodyLessListOp_OmitsContentType()
     {
-        // Every member is a query/header binding, so there is no body and no Content-Type, matching C2J.
+        // Every member is a query/header binding, so there is no body and no Content-Type.
         Assert.DoesNotContain("""request.Headers["Content-Type"]""", RequestMarshaller);
     }
 

@@ -105,6 +105,12 @@ namespace Amazon.Resiliencehubv2.Model
         IListServiceFunctionsPaginator ListServiceFunctions(ListServiceFunctionsRequest request);
 
         /// <summary>
+        /// Paginator for ListServiceScoreEvents operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListServiceScoreEventsPaginator ListServiceScoreEvents(ListServiceScoreEventsRequest request);
+
+        /// <summary>
         /// Paginator for ListServiceTopologyEdges operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -163,6 +169,12 @@ namespace Amazon.Resiliencehubv2.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListTestSourcesPaginator ListTestSources(ListTestSourcesRequest request);
+
+        /// <summary>
+        /// Paginator for ListTestTemplateVersions operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListTestTemplateVersionsPaginator ListTestTemplateVersions(ListTestTemplateVersionsRequest request);
 
         /// <summary>
         /// Paginator for ListTestTemplates operation

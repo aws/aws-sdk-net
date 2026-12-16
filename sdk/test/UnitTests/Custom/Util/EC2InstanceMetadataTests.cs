@@ -17,6 +17,8 @@ using Amazon.Runtime;
 using Amazon.Runtime.Internal;
 using Amazon.Util;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Net;
 using System.Collections.Generic;
 
 namespace AWSSDK.UnitTests
@@ -111,6 +113,74 @@ namespace AWSSDK.UnitTests
 
                 Assert.IsNull(EC2InstanceMetadata.GetData(otherHost));
                 Assert.AreEqual(0, servlet.RequestedPaths.Count);
+            }
+        }
+
+        // Queues an IMDS exchange whose credentials request fails with HTTP 500 on every retry: the API token and
+        // the role list succeed, then the credentials path answers 500 for each of the client's attempts.
+        private static void QueueCredentialsServerError(EC2InstanceMetadataServlet servlet)
+        {
+            servlet.AddTokenFetchResponse("token");
+            servlet.AddMetadataGenericResponse("role1", "token", HttpStatusCode.OK);
+            servlet.AddTokenFetchResponse("token");
+            for (var i = 0; i < 3; i++)
+                servlet.AddMetadataGenericResponse("IMDS is unavailable", "token", HttpStatusCode.InternalServerError);
+        }
+
+        /// <summary>
+        /// The credential providers need the error IMDS returned, because the failed-refresh log must include it.
+        /// The internal fetch raises it, after the same retries, instead of returning null.
+        /// </summary>
+        [TestMethod]
+        public void GetIAMSecurityCredentialsOrThrow_ServerError_RaisesTheHttpError()
+        {
+            using (var servlet = new EC2InstanceMetadataServlet())
+            {
+                QueueCredentialsServerError(servlet);
+
+                var raised = Assert.ThrowsExactly<AmazonServiceException>(() => EC2InstanceMetadata.GetIAMSecurityCredentialsOrThrow());
+
+                Assert.IsNotNull(raised.InnerException, "the HTTP error is carried as the inner exception");
+                var logged = RefreshingAWSCredentials.FormatRefreshFailureMessage(raised, 60);
+                StringAssert.Contains(logged, "500", "the failed-refresh log names the status IMDS returned");
+            }
+        }
+
+        /// <summary>
+        /// Control: the public method keeps returning a placeholder record rather than raising, as before.
+        /// </summary>
+        [TestMethod]
+        public void GetIAMSecurityCredentials_ServerError_StillReturnsAFailedRecord()
+        {
+            using (var servlet = new EC2InstanceMetadataServlet())
+            {
+                QueueCredentialsServerError(servlet);
+
+                var credentials = EC2InstanceMetadata.GetIAMSecurityCredentials();
+
+                Assert.IsNotNull(credentials);
+                Assert.AreEqual("Failed", credentials["role1"].Code);
+            }
+        }
+
+        /// <summary>
+        /// The default credential chain's IMDS provider surfaces the HTTP error. It used to build credentials from the
+        /// empty placeholder record, which failed with ArgumentNullException (parameter awsAccessKeyId), and that was
+        /// the text the failed-refresh log carried instead of what IMDS returned.
+        /// </summary>
+        [TestMethod]
+        public void DefaultInstanceProfileProvider_ServerError_SurfacesTheHttpError()
+        {
+            using (var servlet = new EC2InstanceMetadataServlet())
+            using (var provider = new DefaultInstanceProfileAWSCredentials())
+            {
+                QueueCredentialsServerError(servlet);
+
+                var raised = Assert.ThrowsExactly<AmazonServiceException>(() => provider.GetCredentials());
+
+                for (var e = (Exception)raised; e != null; e = e.InnerException)
+                    Assert.IsNotInstanceOfType(e, typeof(ArgumentNullException), "no credentials are built from an empty record");
+                StringAssert.Contains(RefreshingAWSCredentials.FormatRefreshFailureMessage(raised, 60), "500");
             }
         }
 

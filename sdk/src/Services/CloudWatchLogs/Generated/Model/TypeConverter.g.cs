@@ -37,8 +37,8 @@ namespace Amazon.CloudWatchLogs.Model
     /// 
     ///  
     /// <para>
-    /// For more information about this processor including examples, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString">
-    /// trimString</a> in the <i>CloudWatch Logs User Guide</i>.
+    /// For more information about this processor including examples, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter">
+    /// typeConverter</a> in the <i>CloudWatch Logs User Guide</i>.
     /// </para>
     /// </summary>
     public partial class TypeConverter

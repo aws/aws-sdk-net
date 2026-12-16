@@ -10,7 +10,6 @@
     <Project Path="AWSSDK.Route53RecoveryControlConfig.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/Route53RecoveryControlConfig/UnitTests/AWSSDK.UnitTests.Route53RecoveryControlConfig.csproj" />

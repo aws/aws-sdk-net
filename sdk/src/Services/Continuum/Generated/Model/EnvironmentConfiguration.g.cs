@@ -35,8 +35,11 @@ namespace Amazon.Continuum.Model
     public partial class EnvironmentConfiguration
     {
         /// <summary>
-        /// Gets and sets the property FocusMode. Which findings Continuum pursues, by the severity
-        /// reported when the finding is created. Defaults to COMPREHENSIVE.
+        /// Gets and sets the property FocusMode. 
+        /// <para>
+        /// Which findings Continuum pursues, by the severity reported when the finding is created.
+        /// Defaults to COMPREHENSIVE.
+        /// </para>
         /// </summary>
         public FocusMode FocusMode { get; set; }
 
@@ -46,8 +49,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetFocusMode() => this.FocusMode != null;
 
         /// <summary>
-        /// Gets and sets the property IssueBudget. Caps the new issues each scan may start. Absent,
-        /// or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+        /// Gets and sets the property IssueBudget. 
+        /// <para>
+        /// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap.
+        /// A change takes effect at the next scan.
+        /// </para>
         /// </summary>
         public IssueBudget IssueBudget { get; set; }
 
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIssueBudget() => this.IssueBudget != null;
 
         /// <summary>
-        /// Gets and sets the property Network. Network policy for agent execution.
+        /// Gets and sets the property Network. 
+        /// <para>
+        /// Network policy for agent execution.
+        /// </para>
         /// </summary>
         public EnvironmentNetworkConfiguration Network { get; set; }
 
@@ -67,8 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetNetwork() => this.Network != null;
 
         /// <summary>
-        /// Gets and sets the property PatchCreationPolicy. Whether Continuum creates a patch
-        /// for a proposed remediation. Defaults to DISABLED.
+        /// Gets and sets the property PatchCreationPolicy. 
+        /// <para>
+        /// The patch Creation Policy.
+        /// </para>
         /// </summary>
         public PatchCreationPolicy PatchCreationPolicy { get; set; }
 
@@ -78,9 +89,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPatchCreationPolicy() => this.PatchCreationPolicy != null;
 
         /// <summary>
-        /// Gets and sets the property ScanFrequency. Recurring scan interval: P1D (1 day), P2D
-        /// (2 days), or P7D (7 days). PT0H disables recurring scans. Defaults to P1D when creating
-        /// an environment.
+        /// Gets and sets the property ScanFrequency. 
+        /// <para>
+        /// The scan Frequency.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 3, Max = 64)]
         public string ScanFrequency { get; set; }

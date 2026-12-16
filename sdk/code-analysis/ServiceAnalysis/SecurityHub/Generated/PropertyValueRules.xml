@@ -959,6 +959,10 @@
     <pattern>.*\S.*</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SecurityHub.Model.UpdateSecurityHubV2Response.HubV2Arn</property>
+    <pattern>.*\S.*</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SecurityHub.Model.UpdateStandardsControlRequest.DisabledReason</property>
     <pattern>.*\S.*</pattern>
   </property-value-rule>

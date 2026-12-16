@@ -36,6 +36,21 @@ namespace Amazon.Lambda.Model
     public partial class ChainedInvokeOptions
     {
         /// <summary>
+        /// Gets and sets the property ClientContext. 
+        /// <para>
+        /// Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass
+        /// to the invoked function in the context object.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 3583)]
+        public string ClientContext { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ClientContext property is set.
+        /// </summary>
+        internal bool IsSetClientContext() => this.ClientContext != null;
+
+        /// <summary>
         /// Gets and sets the property FunctionName. 
         /// <para>
         /// The name or ARN of the Lambda function to invoke.

@@ -105,6 +105,20 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetTestTemplateArn() => this.TestTemplateArn != null;
 
         /// <summary>
+        /// Gets and sets the property TestTemplateVersion. 
+        /// <para>
+        /// The version of the test template that the test is pinned to. This value is 1 for recommended
+        /// test templates.
+        /// </para>
+        /// </summary>
+        public string TestTemplateVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestTemplateVersion property is set.
+        /// </summary>
+        internal bool IsSetTestTemplateVersion() => this.TestTemplateVersion != null;
+
+        /// <summary>
         /// Gets and sets the property TotalTestRuns. 
         /// <para>
         /// The total number of runs of the test.

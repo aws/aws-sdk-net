@@ -37,33 +37,26 @@ namespace Amazon.MarketplaceAgreement.Model
         /// <summary>
         /// Gets and sets the property AgreementValue. 
         /// <para>
-        /// The total known amount customer has to pay across the lifecycle of the agreement.
+        /// The total known pre-tax amount the customer has to pay across the lifecycle of the
+        /// agreement.
         /// </para>
         ///  <note> 
         /// <para>
-        /// This is the total contract value if accepted terms contain <c>ConfigurableUpfrontPricingTerm</c>
-        /// or <c>FixedUpfrontPricingTerm</c>. In the case of pure contract pricing, this will
-        /// be the total value of the contract. In the case of contracts with consumption pricing,
-        /// this will only include the committed value and not include any overages that occur.
+        /// This is the sum of the upfront and scheduled charges across the agreement's revisions,
+        /// such as those under <c>ConfigurableUpfrontPricingTerm</c>, <c>FixedUpfrontPricingTerm</c>,
+        /// and <c>PaymentScheduleTerm</c>. If the accepted terms contain <c>VariablePaymentTerm</c>,
+        /// this sum also includes that term's <c>maxTotalChargeAmount</c>, which is the maximum
+        /// possible charge via payment requests, not an actual scheduled or upfront charge.
         /// </para>
         ///  
         /// <para>
-        /// If the accepted terms contain <c>PaymentScheduleTerm</c>, it will be the total payment
-        /// schedule amount. This occurs when flexible payment schedule is used, and is the sum
-        /// of all invoice charges in the payment schedule.
+        /// If the accepted terms contain <c>CommitmentTerm</c>, the agreement value is the greater
+        /// of that sum and the commitment's <c>totalAmount</c>.
         /// </para>
         ///  
         /// <para>
-        /// In case a customer has amended an agreement, by purchasing more units of any dimension,
-        /// this will include both the original cost as well as the added cost incurred due to
-        /// addition of new units. 
-        /// </para>
-        ///  
-        /// <para>
-        /// This is <c>0</c> if the accepted terms contain <c>UsageBasedPricingTerm</c> without
-        /// <c>ConfigurableUpfrontPricingTerm</c> or <c>RecurringPaymentTerm</c>. This occurs
-        /// for usage-based pricing (such as SaaS metered or AMI/container hourly or monthly),
-        /// because the exact usage is not known upfront.
+        /// The agreement value doesn't include charges under <c>UsageBasedPricingTerm</c> or
+        /// <c>RecurringPaymentTerm</c>, because their value isn't specified upfront.
         /// </para>
         ///  </note>
         /// </summary>

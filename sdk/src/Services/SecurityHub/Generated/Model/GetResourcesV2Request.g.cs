@@ -45,7 +45,9 @@ namespace Amazon.SecurityHub.Model
     /// prefix, such as <c>SelfHosted::AI::Model</c>, <c>SelfHosted::AI::Agent</c>, <c>SelfHosted::AI::InferenceEndpoint</c>,
     /// and <c>SelfHosted::AI::ExternalEndpoint</c>. </para> <para> If you filter by <c>ResourceSubCategory</c>,
     /// you must also include a <c>ResourceCategory</c> string filter with comparison set
-    /// to <c>EQUALS</c> and value <c>AI/ML</c> in the same request. </para>
+    /// to <c>EQUALS</c> and value <c>AI/ML</c> in the same request. </para> <para> If the
+    /// Security Hub Essentials plan isn't enabled for your account, this operation returns
+    /// an <c>AccessDeniedException</c>. </para>
     /// </summary>
     public partial class GetResourcesV2Request : AmazonSecurityHubRequest
     {

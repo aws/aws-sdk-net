@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class DeliveredChangeRequest
     {
         /// <summary>
-        /// Gets and sets the property CheckedAt. When Continuum last read it from the provider.
+        /// Gets and sets the property CheckedAt. 
+        /// <para>
+        /// When Continuum last read it from the provider.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CheckedAt { get; set; }
@@ -47,8 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCheckedAt() => this.CheckedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property ClosedAt. When it was closed, merged or not. Absent while
-        /// it is open.
+        /// Gets and sets the property ClosedAt. 
+        /// <para>
+        /// When it was closed, merged or not. Absent while it is open.
+        /// </para>
         /// </summary>
         public DateTime? ClosedAt { get; set; }
 
@@ -58,8 +63,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClosedAt() => this.ClosedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MergedAt. When it was merged. Present only when `state`
-        /// is MERGED and the provider reported the time.
+        /// Gets and sets the property MergedAt. 
+        /// <para>
+        /// When it was merged. Present only when <c>state</c> is MERGED and the provider reported
+        /// the time.
+        /// </para>
         /// </summary>
         public DateTime? MergedAt { get; set; }
 
@@ -69,8 +77,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMergedAt() => this.MergedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property State. Whether the pull or merge request is still open,
-        /// was merged, or was closed without being merged.
+        /// Gets and sets the property State. 
+        /// <para>
+        /// Whether the pull or merge request is still open, was merged, or was closed without
+        /// being merged.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DeliveredChangeRequestState State { get; set; }

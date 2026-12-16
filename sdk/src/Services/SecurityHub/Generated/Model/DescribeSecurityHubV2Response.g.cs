@@ -68,6 +68,35 @@ namespace Amazon.SecurityHub.Model
         internal bool IsSetHubV2Arn() => this.HubV2Arn != null;
 
         /// <summary>
+        /// Gets and sets the property SecurityHubPlan. 
+        /// <para>
+        /// The Security Hub plan for the account in the current Amazon Web Services Region. Valid
+        /// values are the following:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>SECURITYHUB</c> - The standard Security Hub plan.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SECURITYHUB_ESSENTIALS</c> - The Security Hub Essentials plan, which includes
+        /// opt-in capabilities you can use, such as network scanning (<c>NETWORK_SCANNING</c>),
+        /// that aren't available with the <c>SECURITYHUB</c> plan.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// After a call to <c>UpdateSecurityHubV2</c>, this value can take a short time to show
+        /// the new plan.
+        /// </para>
+        /// </summary>
+        public SecurityHubPlan SecurityHubPlan { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SecurityHubPlan property is set.
+        /// </summary>
+        internal bool IsSetSecurityHubPlan() => this.SecurityHubPlan != null;
+
+        /// <summary>
         /// Gets and sets the property SubscribedAt. 
         /// <para>
         /// The date and time when the service was enabled in the account.
