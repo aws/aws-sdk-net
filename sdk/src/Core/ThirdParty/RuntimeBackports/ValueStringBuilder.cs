@@ -20,19 +20,32 @@ namespace ThirdParty.RuntimeBackports
         private char[]? _arrayToReturnToPool;
         private Span<char> _chars;
         private int _pos;
+        private bool _clearOnReturn;
 
         public ValueStringBuilder(Span<char> initialBuffer)
         {
             _arrayToReturnToPool = null;
             _chars = initialBuffer;
             _pos = 0;
+            _clearOnReturn = false;
         }
 
         public ValueStringBuilder(int initialCapacity)
+            : this(initialCapacity, clearOnReturn: false)
+        {
+        }
+
+        /// <param name="initialCapacity">Minimum capacity of the initial pooled buffer.</param>
+        /// <param name="clearOnReturn">
+        /// When true, the written part of each pooled buffer is cleared before it is returned to the pool
+        /// (on growth and on dispose). Use for content that can contain secrets, such as a session token.
+        /// </param>
+        public ValueStringBuilder(int initialCapacity, bool clearOnReturn)
         {
             _arrayToReturnToPool = ArrayPool<char>.Shared.Rent(initialCapacity);
             _chars = _arrayToReturnToPool;
             _pos = 0;
+            _clearOnReturn = clearOnReturn;
         }
 
         public int Length
@@ -316,6 +329,10 @@ namespace ThirdParty.RuntimeBackports
             _chars.Slice(0, _pos).CopyTo(poolArray);
 
             char[]? toReturn = _arrayToReturnToPool;
+            if (toReturn != null && _clearOnReturn)
+            {
+                _chars.Slice(0, _pos).Clear();
+            }
             _chars = _arrayToReturnToPool = poolArray;
             if (toReturn != null)
             {
@@ -327,6 +344,10 @@ namespace ThirdParty.RuntimeBackports
         public void Dispose()
         {
             char[]? toReturn = _arrayToReturnToPool;
+            if (toReturn != null && _clearOnReturn)
+            {
+                _chars.Slice(0, _pos).Clear();
+            }
             this = default; // for safety, to avoid using pooled array if this instance is erroneously appended to again
             if (toReturn != null)
             {
