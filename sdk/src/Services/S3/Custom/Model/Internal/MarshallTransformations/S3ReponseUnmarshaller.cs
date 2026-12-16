@@ -83,7 +83,7 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
             IWebResponseData response,
             bool isException)
         {
-             return new S3UnmarshallerContext(responseStream, maintainResponseBody, response, isException);
+             return new S3UnmarshallerContext(responseStream, maintainResponseBody, response, isException, null, RequiresResponseBody);
         }
 
         protected override UnmarshallerContext ConstructUnmarshallerContext(
@@ -93,8 +93,18 @@ namespace Amazon.S3.Model.Internal.MarshallTransformations
             bool isException,
             IRequestContext requestContext)
         {
-            return new S3UnmarshallerContext(responseStream, maintainResponseBody, response, isException, requestContext);
+            return new S3UnmarshallerContext(responseStream, maintainResponseBody, response, isException, requestContext, RequiresResponseBody);
         }
+
+        /// <summary>
+        /// True for the operations that report their result, or an error, in the body of an HTTP 200 response.
+        /// For these operations a 200 response whose body has no root XML element is not a successful response.
+        /// The other operations legitimately return a 200 response with an empty body, which must keep being accepted.
+        /// </summary>
+        private bool RequiresResponseBody =>
+            this is CopyObjectResponseUnmarshaller ||
+            this is CopyPartResponseUnmarshaller ||
+            this is CompleteMultipartUploadResponseUnmarshaller;
 
         public override AmazonServiceException UnmarshallException(XmlUnmarshallerContext context, Exception innerException, HttpStatusCode statusCode)
         {

@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "patch",
+      "changeLogMessages": [
+        "Fixed a bug where CopyObject, CopyPart and CompleteMultipartUpload did not throw an AmazonS3Exception when S3 returned an HTTP 200 response whose body was empty or contained only an XML declaration."
+      ]
+    }
+  ]
+}
