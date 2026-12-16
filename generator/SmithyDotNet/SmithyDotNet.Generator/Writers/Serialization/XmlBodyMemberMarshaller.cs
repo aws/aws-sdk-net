@@ -92,14 +92,14 @@ public static class XmlBodyMemberMarshaller
         var access = $"{objectVar}.{member.PropertyName}";
         var isSet = $"{objectVar}.IsSet{member.PropertyName}()";
 
-        // The lines replace the IsSet guard too, as in C2J.
+        // The lines replace the IsSet guard too.
         if (member.InjectedMarshallCode is { } injectedCode)
         {
             writer.WriteLines(injectedCode);
             return;
         }
 
-        // A swapped list of scalars is written as modeled, as C2J does (ignoring its Marshaller); the generated
+        // A swapped list of scalars is written as modeled (ignoring its Marshaller); the generated
         // marshallers only take the modeled structure, and a path is no element name.
         var swapsStructure = member.Type.IsSwapped && (member.Type.IsStructure || member.Type.ListElement is { IsStructure: true });
         if (swapsStructure || member.ResponseElementPath is not null)
@@ -145,7 +145,7 @@ public static class XmlBodyMemberMarshaller
 
         var conversion = BodyScalarConversion(member, access)
             ?? throw new GeneratorException($"Unsupported body member type '{member.Type.DotNetType}' (member: {member.PropertyName}).");
-        // skipXmlIsSet: there is no IsSet to call, so an unset string is written as an empty element, as in C2J (S3's FilterRule).
+        // skipXmlIsSet: there is no IsSet to call, so an unset string is written as an empty element (S3's FilterRule).
         if (member.SkipIsSet)
         {
             WriteLeafElement(writer, name, ns, conversion);
@@ -401,8 +401,8 @@ public static class XmlBodyMemberMarshaller
     }
 
     // The StringUtils conversion for a restXml body scalar, or null when the type has no scalar form.
-    // A nullable value type (a structure member) unwraps with .Value (C2J's XML body marshaller); a
-    // non-nullable one (a collection element) does not. A timestamp uses its @timestampFormat, else date-time.
+    // A nullable value type (a structure member) unwraps with .Value; a non-nullable one (a collection
+    // element) does not. A timestamp uses its @timestampFormat, else date-time.
     private static string? ScalarConversion(TypeDescriptor type, string access, string? timestampFormat, bool nullable)
     {
         var value = nullable ? $"{access}.Value" : access;

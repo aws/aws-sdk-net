@@ -11,8 +11,7 @@ namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 /// <c>sdk/test/Services/{Service}/UnitTests/</c> — the generated endpoint provider tests today,
 /// hand-written tests as they are added. References Core, CrtIntegration, and the service's runtime
 /// project per target framework family, plus the shared CommonTest and UnitTestUtilities projects.
-/// Ported from the legacy generator's <c>UnitTestProjectFileCreator</c>; package versions and NoWarn
-/// come from <c>_manifest.json</c>'s <c>unittestprojects</c> entry.
+/// Package versions and NoWarn come from <c>_manifest.json</c>'s <c>unittestprojects</c> entry.
 /// </summary>
 public sealed class UnitTestProjectFileWriter(GenerationContext context)
 {

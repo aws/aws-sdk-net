@@ -12,8 +12,8 @@ public static class ConvenienceMembers
 {
     /// <summary>
     /// Maps each name in <paramref name="form"/> to the matching resolved member (by C# property name,
-    /// case-insensitive, as C2J's <c>GetFormMembers</c>), preserving form order. A name with no member
-    /// is a malformed customization and throws rather than silently dropping a parameter.
+    /// case-insensitive), preserving form order. A name with no member is a malformed
+    /// customization and throws rather than silently dropping a parameter.
     /// </summary>
     public static List<Member> Resolve(IReadOnlyList<string> form, IReadOnlyList<Member> members)
     {
@@ -30,7 +30,7 @@ public static class ConvenienceMembers
     /// <summary>
     /// The C# type of a convenience parameter. In a client overload (<paramref name="remapStream"/>)
     /// a streaming blob's <c>Stream</c> is written fully qualified as <c>System.IO.Stream</c>, matching
-    /// C2J's <c>SimpleMethodFormsModel</c>; a constructor parameter keeps the plain type.
+    /// C2J; a constructor parameter keeps the plain type.
     /// </summary>
     public static string ParameterType(Member member, bool remapStream) =>
         remapStream && member.Type.DotNetType == "Stream" ? "System.IO.Stream" : member.Type.DotNetType;

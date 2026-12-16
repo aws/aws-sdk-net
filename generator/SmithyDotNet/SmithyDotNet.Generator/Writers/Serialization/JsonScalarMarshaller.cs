@@ -16,12 +16,12 @@ public static class JsonScalarMarshaller
     /// a nullable value type (a standalone member, guarded by the caller's <c>IsSet</c>) unwraps with
     /// <c>.Value</c> and, for float/double, branches through <c>StringUtils.IsSpecial*Value</c> so
     /// NaN/±Infinity serialize as strings; a non-nullable value type (a non-sparse collection leaf) writes
-    /// the bare value with no unwrap and no special guard, matching C2J's collection path. An enum
-    /// marshals as a <c>string</c> (implicit ConstantClass to string). A timestamp uses its explicit
-    /// <c>@timestampFormat</c>, else <paramref name="timestampDefault"/> (the caller's binding default);
-    /// this mirrors <see cref="HttpRequestBindings.StringConversion"/>, keeping protocol/binding
-    /// defaults out of this writer. A <see cref="TypeDescriptor.MarshallerOverride"/> replaces all of this with a
-    /// call to the <c>dataTypeSwap</c> marshaller.
+    /// the bare value with no unwrap and no special guard. An enum marshals as a <c>string</c> (implicit
+    /// ConstantClass to string). A timestamp uses its explicit <c>@timestampFormat</c>, else
+    /// <paramref name="timestampDefault"/> (the caller's binding default); this mirrors
+    /// <see cref="HttpRequestBindings.StringConversion"/>, keeping protocol/binding defaults out of this
+    /// writer. A <see cref="TypeDescriptor.MarshallerOverride"/> replaces all of this with a call to the
+    /// <c>dataTypeSwap</c> marshaller.
     /// </summary>
     public static void WriteScalar(CodeWriter writer, TypeDescriptor type, string expression, string timestampDefault)
     {
@@ -64,7 +64,7 @@ public static class JsonScalarMarshaller
     /// <summary>
     /// Emits the write for a @sparse collection element/value; the emitted code assumes a non-null
     /// value, so it must sit behind a null check. Unwraps the nullable value type with <c>.Value</c>
-    /// and writes bare — no float/double NaN guard (that guard is member-only), matching C2J.
+    /// and writes bare — no float/double NaN guard (that guard is member-only).
     /// </summary>
     public static void WriteNonNullScalar(CodeWriter writer, TypeDescriptor type, string expression, string timestampDefault)
     {

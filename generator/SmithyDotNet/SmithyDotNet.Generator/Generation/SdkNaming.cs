@@ -9,7 +9,7 @@ namespace SmithyDotNet.Generator.Generation;
 /// </summary>
 public static partial class SdkNaming
 {
-    // C2J splits an enum wire value on these separators, then capitalizes each token (SimpleModels.cs).
+    // C2J splits an enum wire value on these separators, then capitalizes each token.
     // The first is an EN DASH (U+2013), not an ASCII hyphen; underscore is deliberately absent, so
     // 'SIGN_UP' stays a single token.
     private static readonly char[] EnumMemberSeparators =

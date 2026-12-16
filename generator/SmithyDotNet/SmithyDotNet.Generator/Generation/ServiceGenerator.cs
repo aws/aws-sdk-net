@@ -120,7 +120,6 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
         var metadataWriter = new MetadataWriter(context, modelFileName);
         Emit(Path.Combine(@internal, $"{clientName}Metadata.g.cs"), metadataWriter.Write(cancellationToken));
 
-        // Test services ship no code-analysis project (matching the C2J generator's IsTestService skip).
         if (!context.IsTestService && standalone is null)
         {
             var nullCollectionInitializerAnalyzer = new NullCollectionInitializerAnalyzerWriter(context, modelFileName);
@@ -180,8 +179,8 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
         }
 
         // Convenience-customization tests live beside the endpoint tests under the test tree, each
-        // gated (like C2J's GenerateCustomizationTests) on the service carrying that hook. Reflection
-        // tests, so they pin the public surface simpleConstructors/simpleMethods add.
+        // gated on the service carrying that hook. Reflection tests, so they pin the public surface
+        // simpleConstructors/simpleMethods add.
         if (testsOutputPath is not null)
         {
             if (context.Customizations.SimpleConstructors is { Constructors.Count: > 0 })
@@ -199,7 +198,7 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
 
         // Every service gets a unit-test project so the files under UnitTests/ (generated endpoint
         // tests today, hand-written tests as they are added) have a project to compile under. Not
-        // gated on endpoint tests — the legacy generator emits it for every service.
+        // gated on endpoint tests — C2J emitted it for every service.
         if (testsOutputPath is not null)
         {
             var unitTestProjectFileWriter = new UnitTestProjectFileWriter(context);
@@ -320,11 +319,6 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
         // The unified csproj (ServiceProjectFileWriter.WriteUnified) is deliberately not emitted:
         // nothing consumes it yet, and the build system still assumes the NetFramework/NetStandard pair.
 
-        // Per-operation walk, mirroring the existing generator: emit the request/response classes
-        // and request marshaller, then the (un)marshaller for each structure the operation references
-        // — input-side structures get a marshaller, output-side an unmarshaller. The seen-sets skip
-        // structures shared across operations. The operation input/output shapes are tracked so they
-        // aren't re-emitted as plain model classes below.
         var operationShapes = new HashSet<ShapeId>();
         var marshalledStructures = new HashSet<ShapeId>();
         var unmarshalledStructures = new HashSet<ShapeId>();
@@ -448,7 +442,7 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
             }
         }
 
-        // Structures only requests use, whose unmarshallers C2J still ships as public types.
+        // Structures only requests use, whose unmarshallers C2J shipped as public types.
         foreach (var structure in context.Structures.Values.Where(structure => context.Customizations.GenerateUnmarshaller.Contains(structure.Id.Name)))
         {
             EmitStructureUnmarshaller(structure);
@@ -500,8 +494,8 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
         // {Op}Request/{Op}Response wrappers. But when other generated code references the shape
         // through a member (directly, or as a list/map element — e.g. drs SourceServer via
         // SourceServersList, lambda FunctionConfiguration via FunctionList), those properties are
-        // typed with the plain class name, so C2J also ships the standalone class and we must too.
-        // Unreferenced ones stay wrapper-only, matching C2J (kinesis EnhancedMonitoringOutput has
+        // typed with the plain class name, so C2J also shipped the standalone class and we must too.
+        // Unreferenced ones stay wrapper-only (kinesis EnhancedMonitoringOutput has
         // no standalone class), which also avoids colliding with {Op}Request/{Op}Response file
         // names for shapes named like their wrapper.
         var memberReferencedOperationShapes = new HashSet<ShapeId>();

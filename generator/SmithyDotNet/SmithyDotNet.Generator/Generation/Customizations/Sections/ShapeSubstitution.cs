@@ -9,7 +9,7 @@ public sealed record ShapeSubstitution
     public string? RenamedShapeName { get; init; }
 
     /// <summary>
-    /// ec2Query-only: members targeting this shape target the named shape instead; with <see cref="EmitFromMember"/>,
+    /// Members targeting this shape target the named shape instead; with <see cref="EmitFromMember"/>,
     /// the named shape is the type of that member of this wrapper, which the wire keeps.
     /// </summary>
     [JsonPropertyName("emitAsShape")]

@@ -5,8 +5,8 @@ namespace SmithyDotNet.Generator.Writers.Service;
 /// <summary>
 /// Emits the <c>simpleConstructors</c> unit tests (<c>{BaseName}ConstructorTests.cs</c>): one
 /// <c>[TestMethod]</c> per operation whose <c>{Op}Request</c> has simple constructors, asserting via
-/// reflection that each form's constructor exists. Ports C2J's <c>SimpleConstructorTests.tt</c>; the
-/// caller gates emission on the service having at least one <c>simpleConstructors</c> entry.
+/// reflection that each form's constructor exists. The caller gates emission on the service having at
+/// least one <c>simpleConstructors</c> entry.
 /// </summary>
 public sealed class SimpleConstructorTestsWriter(GenerationContext context, string modelFileName)
 {
@@ -55,7 +55,7 @@ public sealed class SimpleConstructorTestsWriter(GenerationContext context, stri
         return writer.ToFormattedString(cancellationToken);
     }
 
-    // Each parameter type as "typeof(T), " (trailing comma and space), matching C2J's reflection test.
+    // Each parameter type as "typeof(T), " (trailing comma and space).
     private static string TypeArguments(IEnumerable<Member> members) =>
         string.Concat(members.Select(m => $"typeof({m.Type.DotNetType}), "));
 }

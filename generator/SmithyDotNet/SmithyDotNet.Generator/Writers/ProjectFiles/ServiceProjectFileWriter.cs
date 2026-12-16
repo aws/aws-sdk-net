@@ -324,8 +324,6 @@ public sealed class ServiceProjectFileWriter(GenerationContext context)
         writer.WriteLine($"""<ProjectReference Include="{config.CoreProjectReference}"/>""");
     }
 
-    // Emits the project-type framework references (e.g. System.Configuration) followed by any
-    // service-specific reference-dependencies, matching C2J which merges both into one ItemGroup.
     private static void WriteFrameworkReferences(CodeWriter writer, ServiceProjectConfiguration config, IReadOnlyList<ReferenceDependency> referenceDependencies)
     {
         writer.OpenXmlBlock("ItemGroup", () =>
@@ -372,7 +370,6 @@ public sealed class ServiceProjectFileWriter(GenerationContext context)
         });
     }
 
-    // As C2J does, packages sharing a target list share one ItemGroup; a package without targets applies to all.
     private static void WriteNugetDependencies(CodeWriter writer, IReadOnlyList<NugetDependency> dependencies)
     {
         foreach (var group in dependencies.GroupBy(dependency => string.Join(" Or ", dependency.Targets.Order(StringComparer.Ordinal).Select(target => $"'$(TargetFramework)'=='{target}'"))))

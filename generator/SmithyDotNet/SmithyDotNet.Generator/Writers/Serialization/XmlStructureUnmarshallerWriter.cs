@@ -50,7 +50,7 @@ public sealed class XmlStructureUnmarshallerWriter(GenerationContext context, st
             writer.WriteLine("int originalDepth = context.CurrentDepth;");
             writer.WriteLine("int targetDepth = originalDepth + 1;");
             // A nested structure read from the document root sits two elements below it (the response
-            // wrapper and the member element), so the match depth is two deeper there. C2J parity.
+            // wrapper and the member element), so the match depth is two deeper there.
             writer.OpenBlock("if (context.IsStartOfDocument)", () =>
             {
                 writer.WriteLine("targetDepth += 2;");

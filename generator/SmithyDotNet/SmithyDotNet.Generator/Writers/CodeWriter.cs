@@ -223,9 +223,9 @@ public class CodeWriter
         _ => throw new GeneratorException($"JSON value of kind '{value.ValueKind}' is not supported yet."),
     };
 
-    // Matches the legacy generator's array support: endpoint parameters/test values only ever
-    // carry string arrays (Smithy's stringArray endpoint parameter type), so this fails loud on
-    // any element that isn't a string rather than guessing a collection type.
+    // Endpoint parameters/test values only ever carry string arrays (Smithy's stringArray
+    // endpoint parameter type), so this fails loud on any element that isn't a string rather
+    // than guessing a collection type.
     private static string NativeArrayValue(JsonElement value)
     {
         var elements = value.EnumerateArray().Select(element => element.ValueKind == JsonValueKind.String

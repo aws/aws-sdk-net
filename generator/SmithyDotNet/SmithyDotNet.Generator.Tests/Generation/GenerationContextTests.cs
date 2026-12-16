@@ -261,7 +261,7 @@ public class GenerationContextTests
         Assert.DoesNotContain(context.Errors.Keys, id => id.Name == "SelectFailed");
     }
 
-    // C2J still ships a flattened payload's class (S3's Delete, RestoreRequest), though nothing references it.
+    // C2J shipped a flattened payload's class (S3's Delete, RestoreRequest), though nothing references it.
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

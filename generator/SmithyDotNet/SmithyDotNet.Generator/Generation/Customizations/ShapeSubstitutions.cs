@@ -278,7 +278,7 @@ internal static class ShapeSubstitutions
     // for TargetGrant). This also scans unreachable shapes.
     // Exceptions share the model namespace, so compare the generated type names (error Foo emits FooException).
     // Service, resource and operation shapes emit no type of their own (an operation emits FooRequest and
-    // FooResponse), so a rename may take their name, as C2J's models do (Pinpoint's CreateRecommenderConfiguration).
+    // FooResponse), so a rename may take their name (Pinpoint's CreateRecommenderConfiguration).
     private static void ThrowIfEmitted(SmithyModel model, Dictionary<string, string> renames, Shape? renamed, string newName, string context)
     {
         var typeName = TypeName(renamed, newName);

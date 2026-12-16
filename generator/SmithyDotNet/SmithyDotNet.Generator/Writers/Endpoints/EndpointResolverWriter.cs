@@ -26,7 +26,7 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
         $"{context.Namespace}.Endpoints",
     ];
 
-    // Maps a rule-set builtIn to the expression that sources it, as C2J does; anything else fails generation.
+    // Maps a rule-set builtIn to the expression that sources it; anything else fails generation.
     private static readonly IReadOnlyDictionary<string, string> BuiltInSources = new Dictionary<string, string>
     {
         ["AWS::Region"] = "requestContext.Request.AlternateEndpoint?.SystemName ?? config.RegionEndpoint?.SystemName",
@@ -119,7 +119,7 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
             }
 
             // A clientContextParams entry is normally sourced from the config property it added, but a
-            // parameter that *also* declares a builtIn takes the builtIn instead (C2J AssignClientContext).
+            // parameter that *also* declares a builtIn takes the builtIn instead.
             foreach (var parameter in context.ClientContextParameters)
             {
                 var source = parameters.TryGetValue(parameter.Name, out var declared) && declared.BuiltIn is { } builtIn
@@ -140,8 +140,6 @@ public sealed class EndpointResolverWriter(GenerationContext context, string mod
                 writer.OpenBlock("if (TryMapNonGeneratedRequest(requestContext, result))", () => writer.WriteLine("return result;"));
             }
 
-            // The comment is emitted only alongside real blocks. C2J emits it unconditionally, but it's
-            // a comment, and emitting it for every service would churn every already-migrated resolver.
             if (context.OperationEndpointContexts.Count > 0)
             {
                 writer.WriteLine();

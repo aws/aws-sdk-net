@@ -25,10 +25,10 @@ public class GenerationContext
     /// <summary>The .NET namespace for generated code (e.g. "Amazon.CloudTrailData").</summary>
     public string Namespace { get; }
 
-    /// <summary>The base name for generated type names (e.g. "CloudTrailData" in AmazonCloudTrailDataClient). Not the raw metadata.json <c>base-name</c> value: <see cref="ResolveBaseName"/> only uses that as an override. C2J: <c>ClassName</c>.</summary>
+    /// <summary>The base name for generated type names (e.g. "CloudTrailData" in AmazonCloudTrailDataClient). Not the raw metadata.json <c>base-name</c> value: <see cref="ResolveBaseName"/> only uses that as an override.</summary>
     public string BaseName { get; }
 
-    /// <summary>The SDK-facing service name (e.g. "SimpleEmailV2"): the namespace minus its "Amazon." prefix. C2J: <c>ServiceFolderName</c>. Names the sdk src/test trees, the AWSSDK.{X} packages, the <c>_sdk-versions.json</c> keys, and the paginator factory types. Equals <see cref="BaseName"/> unless metadata.json overrides the namespace.</summary>
+    /// <summary>The SDK-facing service name (e.g. "SimpleEmailV2"): the namespace minus its "Amazon." prefix. Names the sdk src/test trees, the AWSSDK.{X} packages, the <c>_sdk-versions.json</c> keys, and the paginator factory types. Equals <see cref="BaseName"/> unless metadata.json overrides the namespace.</summary>
     public string ServiceName { get; }
 
     /// <summary>The raw, unmodified <c>sdkId</c> from the <c>aws.api#service</c> trait (e.g. "CloudTrail Data"). Unlike <see cref="BaseName"/>, this is not normalized; it is the verbatim ServiceId the SDK metadata exposes.</summary>
@@ -136,18 +136,17 @@ public class GenerationContext
 
     /// <summary>
     /// The service shape's <c>@xmlNamespace</c> (restXml), or null when absent. Its uri is the default
-    /// namespace the request marshaller declares on the body's root element; C2J calls it the service's
-    /// <c>xmlNamespace</c> metadata.
+    /// namespace the request marshaller declares on the body's root element.
     /// </summary>
     public XmlNamespaceTrait? XmlNamespace { get; }
 
     /// <summary>The service shape's <c>@documentation</c>, or null if absent. Used for the client interface/class summary.</summary>
     public string? ServiceDocumentation { get; }
 
-    /// <summary>The service's <c>smithy.api#title</c> (e.g. "AWS CloudTrail Data Service"). C2J equivalent: <c>service.FullName</c>. Used in the assembly description.</summary>
+    /// <summary>The service's <c>smithy.api#title</c> (e.g. "AWS CloudTrail Data Service"). Used in the assembly description.</summary>
     public string? ServiceTitle { get; }
 
-    /// <summary>The NuGet package description, in the Core package's form; the nuspec and the packable csproj both emit it. Not the metadata.json synopsis: that is the launch-time blurb and goes stale. C2J: <c>NuGetPackageDescription</c>.</summary>
+    /// <summary>The NuGet package description, in the Core package's form; the nuspec and the packable csproj both emit it. Not the metadata.json synopsis: that is the launch-time blurb and goes stale.</summary>
     public string NuGetPackageDescription => $"The Amazon Web Services SDK for .NET - {ServiceTitle}";
 
     /// <summary>The wire protocol detected from the service shape's protocol trait.</summary>
@@ -166,7 +165,7 @@ public class GenerationContext
 
     /// <summary>
     /// The service shape's name (e.g. <c>Kinesis_20131202</c>). awsJson1.x routes requests with it:
-    /// <c>X-Amz-Target: {ServiceShapeName}.{OperationName}</c>. C2J equivalent: <c>targetPrefix</c>.
+    /// <c>X-Amz-Target: {ServiceShapeName}.{OperationName}</c>.
     /// </summary>
     public string ServiceShapeName { get; }
 
@@ -181,8 +180,7 @@ public class GenerationContext
 
     /// <summary>
     /// Operations carrying <c>aws.api#clientDiscoveredEndpoint</c>, by shape ID, to whether they require a discovered
-    /// endpoint. Empty without an <see cref="EndpointDiscoveryOperation"/>, and never holds that operation itself,
-    /// which C2J skips too.
+    /// endpoint. Empty without an <see cref="EndpointDiscoveryOperation"/>, and never holds that operation itself.
     /// </summary>
     public IReadOnlyDictionary<ShapeId, bool> DiscoveredOperations { get; }
 

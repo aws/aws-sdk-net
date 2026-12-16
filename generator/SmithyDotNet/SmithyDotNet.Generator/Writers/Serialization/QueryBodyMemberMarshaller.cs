@@ -14,9 +14,9 @@ namespace SmithyDotNet.Generator.Writers.Serialization;
 /// structure dot-joins its prefix (<c>Outer.Inner</c>); a list is <c>{name}.member.{i}</c> (or
 /// <c>{name}.{i}</c> when <c>@xmlFlattened</c>), its item element named by the list value's <c>@xmlName</c>;
 /// a map is <c>{name}.entry.{i}.key</c>/<c>.value</c> (or <c>{name}.{i}.*</c> when flattened). Indices are
-/// 1-based, matching C2J (<c>AWSQueryRequestMarshaller.tt</c>). ec2Query names a member by
-/// <see cref="XmlNames.Ec2QueryName"/> and writes every list flattened. <paramref name="operationName"/> selects
-/// the ec2 customizations that apply to one operation's request only.
+/// 1-based. ec2Query names a member by <see cref="XmlNames.Ec2QueryName"/> and writes every list flattened.
+/// <paramref name="operationName"/> selects the ec2 customizations that apply to one operation's request
+/// only.
 /// </summary>
 internal sealed class QueryBodyMemberMarshaller(GenerationContext context, string operationName)
 {
@@ -51,7 +51,7 @@ internal sealed class QueryBodyMemberMarshaller(GenerationContext context, strin
                 WriteMember(writer, memberShape, member, access, paramName, depth);
             });
 
-            // An unset idempotency token is auto-filled with a GUID (always a string scalar). C2J.
+            // An unset idempotency token is auto-filled with a GUID (always a string scalar).
             if (member.IsIdempotencyToken)
             {
                 writer.OpenBlock("else", () =>
@@ -169,13 +169,13 @@ internal sealed class QueryBodyMemberMarshaller(GenerationContext context, strin
         writer.WriteLine($"request.Parameters.Add({paramName}, {conversion});");
     }
 
-    // A list: an empty list emits the bare member name with an empty value (C2J), otherwise one 1-based
+    // A list: an empty list emits the bare member name with an empty value, otherwise one 1-based
     // indexed param per item. A non-flattened list inserts the item element name ("member" or the list
     // value's @xmlName); a flattened list drops it. Structure items recurse; scalar items convert inline.
     private void WriteList(CodeWriter writer, MemberShape memberShape, TypeDescriptor collection, TypeDescriptor element, string access, string paramName, int depth)
     {
         var list = (ListShape)collection.Target;
-        // The ec2Query spec never wraps list items (C2J's DetermineAWSQueryListMemberPrefix).
+        // The ec2Query spec never wraps list items.
         var flattened = context.Protocol == AWSProtocol.Ec2Query || XmlNames.IsFlattened(memberShape, list);
         var itemPrefix = flattened ? paramName : Join(paramName, XmlNames.ListItemName(list));
         var indexVar = $"index{depth}";
@@ -213,7 +213,7 @@ internal sealed class QueryBodyMemberMarshaller(GenerationContext context, strin
     // A map: one 1-based indexed entry per kvp. A non-flattened map wraps each entry under "entry"
     // (Map.entry.1.key / .value); a flattened map drops it (Map.1.key / .value). Key and value element
     // names come from @xmlName (defaulting to key/value). Structure values recurse; a list value expands
-    // under a "member"-indexed sub-key (C2J); scalar values convert inline. Keys are always strings.
+    // under a "member"-indexed sub-key; scalar values convert inline. Keys are always strings.
     private void WriteMap(CodeWriter writer, MemberShape memberShape, TypeDescriptor collection, TypeDescriptor mapValue, string access, string paramName, int depth)
     {
         var map = (MapShape)collection.Target;

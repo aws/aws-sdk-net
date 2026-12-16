@@ -4,10 +4,9 @@ using SmithyDotNet.Generator.Generation;
 namespace SmithyDotNet.Generator.Writers.Examples;
 
 /// <summary>
-/// Emits <c>{ServiceName}.GeneratedSamples.extra.xml</c> from <c>smithy.api#examples</c>, with the entries
-/// C2J's <c>ExampleMetadata.tt</c> writes. Each <c>&lt;doc&gt;</c> links an operation's request/response to a
-/// sample region (by the id shared with <see cref="DocSamplesWriter"/>) the API reference includes
-/// from the generated .cs file.
+/// Emits <c>{ServiceName}.GeneratedSamples.extra.xml</c> from <c>smithy.api#examples</c>. Each <c>&lt;doc&gt;</c>
+/// links an operation's request/response to a sample region (by the id shared with <see cref="DocSamplesWriter"/>)
+/// the API reference includes from the generated .cs file.
 /// </summary>
 public sealed class DocSampleMetadataWriter(GenerationContext context)
 {

@@ -135,7 +135,7 @@ internal static class XmlBodyMemberUnmarshaller
         if (member.Type.ListElement is { } element)
         {
             // A top-level list is built one element per matching node (both flattened and wrapped), created
-            // lazily on the first hit, matching C2J. The element unmarshaller recurses for nested collections.
+            // lazily on the first hit. The element unmarshaller recurses for nested collections.
             writer.OpenBlock($"if ({target} == null)", () =>
             {
                 writer.WriteLine($"{target} = new {member.Type.DotNetType}();");

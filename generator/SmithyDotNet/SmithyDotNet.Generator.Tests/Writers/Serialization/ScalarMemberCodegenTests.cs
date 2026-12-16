@@ -221,7 +221,7 @@ public class ScalarMemberCodegenTests
         // "/header-only?aws_iam=t": the query literal becomes a sub-resource, ResourcePath keeps the path.
         Assert.Contains("""request.AddSubResource("aws_iam", "t");""", marshaller);
         Assert.Contains("""request.ResourcePath = "/header-only";""", marshaller);
-        // Body-less operation (Unit input) omits Content-Type, matching C2J.
+        // Body-less operation (Unit input) omits Content-Type.
         Assert.DoesNotContain("""request.Headers["Content-Type"]""", marshaller);
     }
 
@@ -232,8 +232,8 @@ public class ScalarMemberCodegenTests
         var marshaller = new JsonRequestMarshallerWriter(_context, ModelFileName).Write(operation, TestContext.Current.CancellationToken);
 
         // A greedy label ({path+}) keeps the '+' in the AddPathResource key so it matches the '{path+}'
-        // left in ResourcePath, and strips a leading '/' from the value - matching C2J. A normal label
-        // ({thingId}) is emitted unchanged.
+        // left in ResourcePath, and strips a leading '/' from the value. A normal label ({thingId}) is
+        // emitted unchanged.
         Assert.Contains("""request.AddPathResource("{thingId}", StringUtils.FromString(publicRequest.ThingId));""", marshaller);
         Assert.Contains("""request.AddPathResource("{path+}", StringUtils.FromString(publicRequest.Path.TrimStart('/')));""", marshaller);
         Assert.Contains("""request.ResourcePath = "/things/{thingId}/{path+}";""", marshaller);

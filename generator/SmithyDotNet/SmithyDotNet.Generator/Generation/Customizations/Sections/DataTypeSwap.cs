@@ -14,7 +14,7 @@ public sealed record DataTypeSwap
     [JsonPropertyName("Marshaller")]
     public string? Marshaller { get; init; }
 
-    /// <summary>Read for a body member on any protocol; ignored on a response header, as in C2J.</summary>
+    /// <summary>Read for a body member on any protocol; ignored on a response header.</summary>
     [JsonPropertyName("Unmarshaller")]
     public string? Unmarshaller { get; init; }
 

@@ -5,9 +5,8 @@ namespace SmithyDotNet.Generator.Writers.Service;
 /// <summary>
 /// Emits the <c>simpleMethods</c> unit tests (<c>{BaseName}MethodTests.cs</c>): a single
 /// <c>[TestMethod]</c> asserting via reflection that every simple method overload exists. The whole
-/// file is <c>#if NETFRAMEWORK</c>-guarded, matching the simple methods' own target framework. Ports
-/// C2J's <c>SimpleMethodTests.tt</c>; the caller gates emission on the service having at least one
-/// <c>simpleMethods</c> entry.
+/// file is <c>#if NETFRAMEWORK</c>-guarded, matching the simple methods' own target framework. The
+/// caller gates emission on the service having at least one <c>simpleMethods</c> entry.
 /// </summary>
 public sealed class SimpleMethodTestsWriter(GenerationContext context, string modelFileName)
 {
@@ -58,7 +57,7 @@ public sealed class SimpleMethodTestsWriter(GenerationContext context, string mo
         return writer.ToFormattedString(cancellationToken);
     }
 
-    // Each parameter type as "typeof(T), ", matching C2J's reflection test (DetermineType, no Stream remap).
+    // Each parameter type as "typeof(T), " (no Stream remap).
     private static string TypeArguments(IEnumerable<Member> members) =>
         string.Concat(members.Select(m => $"typeof({m.Type.DotNetType}), "));
 }

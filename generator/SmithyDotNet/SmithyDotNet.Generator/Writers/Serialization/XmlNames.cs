@@ -21,7 +21,7 @@ internal static class XmlNames
         member.GetEc2QueryName() ?? SdkNaming.ToUpperFirstCharacter(ElementName(member, modeledName));
 
     /// <summary>
-    /// An ec2Query response element name: the element name with a lower-case first letter, as C2J emits it. The
+    /// An ec2Query response element name: the element name with a lower-case first letter. The
     /// runtime matches element names case-insensitively, so this only keeps the generated code identical.
     /// </summary>
     public static string Ec2ResponseName(MemberShape member, string modeledName)

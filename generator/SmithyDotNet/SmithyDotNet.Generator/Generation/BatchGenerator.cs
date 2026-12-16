@@ -139,11 +139,10 @@ public sealed class BatchGenerator(string repoRoot)
     }
 
     // Scans generator/ServiceModels/*/ and generator/TestServiceModels/*/ for the single
-    // all-inclusive Smithy model each service carries at a fixed name, smithy.json (unlike C2J's
-    // versioned api/docs/endpoints split). Every model found is generated, so one that fails to
-    // load fails the batch: skipping it would silently drop that service from the SDK. A model has
-    // to be parsed to learn its name, and they're parsed in parallel: sequentially they took ~4 s
-    // before the first service could start.
+    // all-inclusive Smithy model each service carries at a fixed name, smithy.json. Every model found
+    // is generated, so one that fails to load fails the batch: skipping it would silently drop that
+    // service from the SDK. A model has to be parsed to learn its name, and they're parsed in
+    // parallel: sequentially they took ~4 s before the first service could start.
     private IReadOnlyDictionary<string, DiscoveredModel> DiscoverModels(CancellationToken ct)
     {
         if (!Directory.Exists(_modelsRoot))
@@ -219,8 +218,7 @@ public sealed class BatchGenerator(string repoRoot)
 
         try
         {
-            // Customizations merge into the model before the index is built. The glob mirrors C2J's
-            // CustomizationCompiler, which combines all *.customizations*.json siblings.
+            // Customizations merge into the model before the index is built.
             var modelDirectory = Path.GetDirectoryName(service.ModelPath) ?? throw new GeneratorException($"'{service.ModelPath}' has no parent directory.");
             var customizationFiles = Directory.EnumerateFiles(modelDirectory, "*.customizations*.json").OrderBy(file => file, StringComparer.Ordinal);
             var customizations = CustomizationsModel.Load(customizationFiles);

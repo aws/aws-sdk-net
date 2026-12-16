@@ -162,7 +162,7 @@ public class Ec2QueryCodegenTests
         Assert.Contains("""request.Parameters.Add("Values" + "." + index0 + ".Value", StringUtils.FromString(item0));""", source);
     }
 
-    // PutThing both renames its Values (upper-cased, as C2J does) and drops the item suffix.
+    // PutThing both renames its Values (upper-cased) and drops the item suffix.
     [Fact]
     public void Request_OperationOverridesNameAndDropsListSuffix()
     {

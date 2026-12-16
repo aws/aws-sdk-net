@@ -6,7 +6,7 @@ namespace SmithyDotNet.Generator.Writers.EndpointDiscovery;
 
 /// <summary>
 /// Emits <c>{Operation}EndpointDiscoveryMarshaller</c>, which tells Core whether the operation must use a
-/// discovered endpoint. C2J reference: <c>EndpointDiscoveryMarshaller.tt</c>.
+/// discovered endpoint.
 /// </summary>
 public sealed class EndpointDiscoveryMarshallerWriter(GenerationContext context, string modelFileName)
 {

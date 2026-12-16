@@ -83,7 +83,7 @@ public class PropertyValueRulesWriterTests
     [Fact]
     public void EnumMemberKeepsRuleFromEnumShapeTraits()
     {
-        // A ConstantClass property accepts a string literal, so the analyzer keeps checking it (C2J parity).
+        // A ConstantClass property accepts a string literal, so the analyzer keeps checking it.
         // Status carries no constraints and contributes no rule.
         var rules = new PropertyValueRulesWriter(TestModels.Context("Codegen/codegen-model.json")).Write(TestContext.Current.CancellationToken);
 

@@ -22,8 +22,8 @@ public record ServiceMetadata
 
     /// <summary>
     /// Whether to emit public client constructors. An absent key means <c>true</c> (most metadata
-    /// files omit it), matching C2J's <c>GenerateConstructors</c>; only a service that hand-writes
-    /// its own constructors under <c>Custom\</c> sets it false.
+    /// files omit it); only a service that hand-writes its own constructors under
+    /// <c>Custom\</c> sets it false.
     /// </summary>
     [JsonPropertyName("generate-client-constructors")]
     public bool GenerateClientConstructors { get; init; } = true;

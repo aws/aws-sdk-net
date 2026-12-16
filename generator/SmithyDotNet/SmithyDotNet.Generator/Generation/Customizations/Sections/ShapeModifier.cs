@@ -28,7 +28,7 @@ public sealed record ShapeModifier
     [JsonPropertyName("injectMarshallCodeInPayload")]
     public List<string>? InjectMarshallCodeInPayload { get; init; }
 
-    /// <summary>Lines written before a response's body read loop; C2J's <c>injectXmlUnmarshallResultCode</c>.</summary>
+    /// <summary>Lines written before a response's body read loop.</summary>
     [JsonPropertyName("injectUnmarshallResultCode")]
     public List<string>? InjectUnmarshallResultCode { get; init; }
 
@@ -37,7 +37,7 @@ public sealed record ShapeModifier
     public List<string> SkipXmlTestExpression { get; init; } = [];
 
     /// <summary>
-    /// Text appended to the shape's <c>@documentation</c>, each entry followed by a space as in C2J (S3's
+    /// Text appended to the shape's <c>@documentation</c>, each entry followed by a space (S3's
     /// TopicConfiguration points at the SNS helper that sets up the topic policy).
     /// </summary>
     [JsonPropertyName("shapeDocumentation")]
@@ -98,7 +98,7 @@ public sealed record PropertyModifier
 
     /// <summary>
     /// Doc comment text written as-is after the property's <c>&lt;/summary&gt;</c> (S3's GetObjectRequest.Key
-    /// <c>&lt;remarks&gt;</c>); as in C2J, repeated entries are dropped and the rest joined, then split into lines.
+    /// <c>&lt;remarks&gt;</c>); repeated entries are dropped and the rest joined, then split into lines.
     /// </summary>
     [JsonPropertyName("additionalDocumentation")]
     public List<string>? AdditionalDocumentation { get; init; }
@@ -115,7 +115,7 @@ public sealed record PropertyModifier
     [JsonPropertyName("overridesBaseMember")]
     public bool OverridesBaseMember { get; init; }
 
-    /// <summary>ec2Query-only: the request parameter name, upper-cased as C2J does; responses keep the modeled name.</summary>
+    /// <summary>ec2Query-only: the request parameter name, upper-cased; responses keep the modeled name.</summary>
     [JsonPropertyName("locationName")]
     public string? LocationName { get; init; }
 
@@ -135,14 +135,14 @@ public sealed record PropertyModifier
     [JsonPropertyName("injectMarshallCode")]
     public List<string>? InjectMarshallCode { get; init; }
 
-    /// <summary>See <see cref="CustomizationsModel.InjectedUnmarshallCode"/>; C2J's <c>injectXmlUnmarshallCode</c>.</summary>
+    /// <summary>See <see cref="CustomizationsModel.InjectedUnmarshallCode"/>.</summary>
     [JsonPropertyName("injectUnmarshallCode")]
     public List<string>? InjectUnmarshallCode { get; init; }
 
     /// <summary>
     /// Lines that replace the backing field's declaration, to give it a default (S3's
-    /// <c>private CompressionType _compressionType = CompressionType.None;</c>); C2J's <c>injectXmlPrivateMemberAssignment</c>.
-    /// They declare the field as <see cref="InjectPropertyGetter"/> names it.
+    /// <c>private CompressionType _compressionType = CompressionType.None;</c>). They declare
+    /// the field as <see cref="InjectPropertyGetter"/> names it.
     /// </summary>
     [JsonPropertyName("injectPrivateMemberAssignment")]
     public List<string>? InjectPrivateMemberAssignment { get; init; }
@@ -160,7 +160,7 @@ public sealed record PropertyModifier
 
     /// <summary>
     /// Lines that replace the <c>IsSet</c> method's body (S3's <c>return !string.IsNullOrEmpty(this._ifMatch);</c>),
-    /// reading the backing field as <see cref="InjectPropertyGetter"/> names it; C2J's <c>injectXmlIsSet</c>.
+    /// reading the backing field as <see cref="InjectPropertyGetter"/> names it.
     /// </summary>
     [JsonPropertyName("injectIsSet")]
     public List<string>? InjectIsSet { get; init; }
@@ -191,7 +191,7 @@ public sealed record PropertyInjector
 
     /// <summary>
     /// The wire name: with <see cref="Location"/> the header name (or a map's header prefix), otherwise the XML name
-    /// (ec2Query upper-cases it in requests and lower-cases it in responses, as C2J does).
+    /// (ec2Query upper-cases it in requests and lower-cases it in responses).
     /// </summary>
     [JsonPropertyName("locationName")]
     public string? LocationName { get; init; }
@@ -213,7 +213,7 @@ public sealed record PropertyInjector
 
     /// <summary>
     /// Set with <see cref="OutsideOriginalMember"/>: the injected member is a copy of another shape's member, target
-    /// included, as in C2J (S3's GetBucketLifecycleConfigurationOutput.Configuration); <see cref="Shape"/> must be the copy's target as modeled.
+    /// included (S3's GetBucketLifecycleConfigurationOutput.Configuration); <see cref="Shape"/> must be the copy's target as modeled.
     /// </summary>
     [JsonPropertyName("originalMemberIsOutsideContainingShape")]
     public bool OriginalMemberIsOutsideContainingShape { get; init; }

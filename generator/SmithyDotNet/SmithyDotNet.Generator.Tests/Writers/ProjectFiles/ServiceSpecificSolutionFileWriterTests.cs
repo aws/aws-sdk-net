@@ -108,7 +108,7 @@ public class ServiceSpecificSolutionFileWriterTests : IDisposable
         AssertHelper("""<Project Path="../Kinesis/AWSSDK.Kinesis.NetStandard.csproj" />""");
     }
 
-    // As in C2J, a service dependency the core unit tests also reference (SQS) is listed once, under /Services/.
+    // A service dependency the core unit tests also reference (SQS) is listed once, under /Services/.
     [Fact]
     public void ServiceDependencyIsNotRepeatedUnderTestDependencies()
     {

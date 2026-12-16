@@ -54,8 +54,8 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
     }
 
     // A request event-stream member (target is a @streaming union) is emitted as a Func publisher property
-    // named {Member}Publisher — matching C2J, which replaces the normal member. The list is re-sorted
-    // because the rename can change alphabetical order relative to the other members.
+    // named {Member}Publisher, replacing the normal member. The list is re-sorted because the rename can
+    // change alphabetical order relative to the other members.
     private List<Member> ApplyEventStreamPublisher(Operation operation, List<Member> members)
     {
         var stream = context.RequestEventStreams.FirstOrDefault(candidate => candidate.Operations.Any(op => op.Name == operation.Name));
@@ -101,8 +101,8 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         // must dispose. The trait lives on the target shape, so detect it via the resolved member type.
         var streamingMembers = members.Where(m => m.Type.IsStreaming || m.Type.IsEventStream).ToList();
 
-        // The response of an operation that sends an event stream owns the request handle Core gives it
-        // (C2J: `Operation.IsEventStreamInput`); an output-only stream doesn't.
+        // The response of an operation that sends an event stream owns the request handle Core gives it;
+        // an output-only stream doesn't.
         var hasRequestEventStream = context.RequestEventStreams.Any(stream => stream.Operations.Contains(operation));
 
         if (hasRequestEventStream)
@@ -136,7 +136,7 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         bool HasRequestEventStream = false,
         HttpChecksumTrait? HttpChecksum = null);
 
-    // Core cannot validate the other modeled algorithms (ChecksumUtils.UnsupportedChecksumAlgorithms), so they are left out, as C2J does.
+    // Core cannot validate the other modeled algorithms (ChecksumUtils.UnsupportedChecksumAlgorithms), so they are left out.
     private static readonly HashSet<string> ValidatableResponseAlgorithms = ["CRC32C", "CRC32", "SHA256", "SHA1", "CRC64NVME", "SHA512"];
 
     private string WriteClass(OperationRecord opRecord, CancellationToken cancellationToken)
@@ -211,7 +211,7 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         writer.WriteLine("#endregion");
     }
 
-    // Explicit interface implementation, so CA1033 (make it accessible to derived types) is suppressed like C2J does.
+    // Explicit interface implementation, so CA1033 (make it accessible to derived types) is suppressed.
     private static void WriteEventInputStreamContextOwner(CodeWriter writer)
     {
         writer.WriteLine();

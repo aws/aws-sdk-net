@@ -113,8 +113,6 @@ public sealed class XmlResponseUnmarshallerWriter(GenerationContext context, str
         });
     }
 
-    // The body read loop over the response's unbound members (or the single structure/union payload),
-    // matching C2J's UnmarshallResult.
     private void WriteUnmarshallResult(CodeWriter writer, string className, Operation operation, List<Member> bodyMembers, Member? structurePayload)
     {
         writer.OpenBlock($"private static void UnmarshallResult(XmlUnmarshallerContext context, {className} unmarshalledObject)", () =>

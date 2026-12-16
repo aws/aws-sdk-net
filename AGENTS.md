@@ -11,11 +11,15 @@ release notes, so the bar for every change is that existing code keeps compiling
 - `sdk/src/Services/<Service>/Custom/` - handwritten service code.
 - `sdk/test/UnitTests/` - Core tests (`AWSSDK.UnitTests.Core.csproj`).
 - `sdk/test/Services/<Service>/UnitTests/Custom/` - handwritten service tests.
-- `generator/SmithyDotNet/` - the code generator; also read its `CLAUDE.md` when working there.
+- `generator/SmithyDotNet/` - the code generator; also read its `AGENTS.md` when working there.
+- `generator/ServiceModels/<service>/` - the Smithy model, `metadata.json` and customizations.
 - `extensions/` - extension packages.
 
 Before changing the DynamoDB DataModel (`sdk/src/Services/DynamoDBv2/Custom/DataModel/`), read
 `.agents/skills/dynamodb-datamodel/SKILL.md`.
+
+Before adding or changing a hook in a service's `*.customizations.json`, read
+`.agents/skills/service-customizations/SKILL.md`.
 
 Before adding or moving a pipeline handler, read `AmazonServiceClient.cs` and `RuntimePipeline.cs`
 in `sdk/src/Core/Amazon.Runtime/`: the order handlers are registered is not the order they run.

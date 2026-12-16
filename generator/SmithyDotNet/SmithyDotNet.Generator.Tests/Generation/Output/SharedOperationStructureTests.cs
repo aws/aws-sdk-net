@@ -11,7 +11,7 @@ namespace SmithyDotNet.Generator.Tests.Generation.Output;
 /// the member properties are typed with the plain class name, so C2J ships the standalone class
 /// alongside the {Op}Request/{Op}Response wrappers and the generator must too — otherwise the
 /// service fails with CS0246, or worse, compiles while silently dropping public API (pinpoint).
-/// An op input/output nothing else references stays wrapper-only, matching C2J (kinesis
+/// An op input/output nothing else references stays wrapper-only (kinesis
 /// EnhancedMonitoringOutput has no standalone class).
 /// </summary>
 public class SharedOperationStructureTests : IDisposable

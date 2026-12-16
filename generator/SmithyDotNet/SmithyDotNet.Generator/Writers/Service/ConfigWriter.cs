@@ -10,7 +10,7 @@ namespace SmithyDotNet.Generator.Writers.Service;
 /// <c>RegionEndpointServiceName</c>, plus the user-agent string and (for services with an endpoint
 /// rule set) the endpoint resolver/provider wiring.
 /// <para />
-/// The package build version is not in the Smithy model (it comes from C2J <c>_sdk-versions.json</c>),
+/// The package build version is not in the Smithy model (it comes from <c>_sdk-versions.json</c>),
 /// so it is supplied as a constructor argument.
 /// </summary>
 public sealed class ConfigWriter(GenerationContext context, string modelFileName, string serviceFileVersion)
@@ -59,7 +59,7 @@ public sealed class ConfigWriter(GenerationContext context, string modelFileName
                 if (context.HasEndpointRuleSet)
                 {
                     // clientContextParams extend the config with a settable property each, which the
-                    // endpoint resolver then reads. Gated on the rule set, like C2J: without one there
+                    // endpoint resolver then reads. Gated on the rule set: without one there
                     // is nothing to feed.
                     foreach (var parameter in context.ClientContextParameters)
                     {

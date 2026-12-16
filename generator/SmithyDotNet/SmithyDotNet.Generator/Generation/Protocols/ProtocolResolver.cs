@@ -8,14 +8,14 @@ namespace SmithyDotNet.Generator.Generation.Protocols;
 public enum AWSProtocol { RestJson1, AwsJson1_0, AwsJson1_1, RpcV2Cbor, RestXml, AwsQuery, Ec2Query }
 
 /// <summary>
-/// Resolves the service's wire protocol from its protocol traits the way the legacy generator does:
+/// Resolves the service's wire protocol from its protocol traits the way C2J did:
 /// highest-priority trait, less any per-service skip.
 /// </summary>
 public static class ProtocolResolver
 {
-    // AWS protocol trait IDs in the legacy generator's resolution priority
-    // (smithy-rpc-v2-cbor > json > rest-json > rest-xml > query > ec2). A service that models several
-    // resolves to the highest-priority one; awsJson1_0/1_1 share C2J's single "json" slot.
+    // AWS protocol trait IDs in C2J's resolution priority (smithy-rpc-v2-cbor > json > rest-json >
+    // rest-xml > query > ec2). A service that models several resolves to the highest-priority one;
+    // awsJson1_0/1_1 share C2J's single "json" slot.
     private static readonly string[] ProtocolPriority =
     [
         "smithy.protocols#rpcv2Cbor",
@@ -27,15 +27,15 @@ public static class ProtocolResolver
         "aws.protocols#ec2Query",
     ];
 
-    // Per-service protocol skips, mirroring the legacy generator: ARC Region switch models CBOR but
-    // must resolve to its awsJson protocol. Keyed by sdkId (the raw aws.api#service value).
+    // Per-service protocol skips: ARC Region switch models CBOR but must resolve to its awsJson
+    // protocol. Keyed by sdkId (the raw aws.api#service value).
     private static readonly Dictionary<string, string> SkipProtocolForService = new()
     {
         ["ARC Region switch"] = "smithy.protocols#rpcv2Cbor",
     };
 
-    // Resolves the service's protocol the way the legacy generator does — highest-priority trait,
-    // less any per-service skip — then fails loudly unless it is one of the implemented protocols.
+    // Resolves the service's protocol the way C2J did — highest-priority trait, less any
+    // per-service skip — then fails loudly unless it is one of the implemented protocols.
     public static AWSProtocol Resolve(ServiceShape service, string sdkId)
     {
         var resolved = ResolveTraitId(service.Traits.Keys, sdkId) ?? throw new GeneratorException("Service shape has no recognized AWS protocol trait.");

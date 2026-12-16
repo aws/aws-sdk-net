@@ -9,7 +9,7 @@ namespace SmithyDotNet.Generator.Tests.Writers.Serialization;
 
 // Covers the response event-stream member: the @streaming union targeted by an operation output member.
 // The response unmarshaller hands the raw stream to the generated EnumerableEventOutputStream subclass,
-// which EventStreamOutputWriter emits (mirroring C2J's EventStreamOutputGenerator).
+// which EventStreamOutputWriter emits.
 public class EventStreamOutputCodegenTests
 {
     private const string ModelFileName = "example-2023-01-01.normal.json";

@@ -10,8 +10,8 @@ namespace SmithyDotNet.Generator.Tests.Writers.EventStreams;
 
 // Covers the request (input) event stream: the @streaming union targeted by an operation input member.
 // The consumer publishes events through a Func property; the publisher marshaller turns each into a wire
-// message. Mirrors C2J's EventStreamPublisherMarshaller / EventCollectionInterface. The Send operation of
-// the model streams an InputStream union of two events (chunk -> ChunkEvent, flush -> FlushEvent).
+// message. The Send operation of the model streams an InputStream union of two events (chunk ->
+// ChunkEvent, flush -> FlushEvent).
 public sealed class EventStreamPublisherCodegenTests : IDisposable
 {
     private const string ModelFileName = "example-2023-01-01.normal.json";
@@ -168,7 +168,7 @@ public sealed class EventStreamPublisherCodegenTests : IDisposable
         Assert.Contains("implementing the IInputStreamEvent", source);
         // A publisher property is a consumer-supplied Func, so it carries no IsSet method.
         Assert.DoesNotContain("IsSetStreamPublisher", source);
-        // Modeled attributes are retained, matching C2J: the @required stream keeps its [AWSProperty].
+        // Modeled attributes are retained: the @required stream keeps its [AWSProperty].
         Assert.Contains("[AWSProperty(Required = true)]", source);
     }
 

@@ -2,7 +2,7 @@ using SmithyDotNet.Generator.Generation.Manifests;
 
 namespace SmithyDotNet.Generator.Writers.Core;
 
-/// <summary>Emits Core's <c>DefaultConfigurationMode</c> enum from <c>sdk-default-configuration.json</c>, as C2J's <c>DefaultConfigurationModeGenerator.tt</c> does.</summary>
+/// <summary>Emits Core's <c>DefaultConfigurationMode</c> enum from <c>sdk-default-configuration.json</c>.</summary>
 public sealed class DefaultConfigurationModeWriter(IReadOnlyList<ResolvedDefaultConfigurationMode> modes)
 {
     public string Write()

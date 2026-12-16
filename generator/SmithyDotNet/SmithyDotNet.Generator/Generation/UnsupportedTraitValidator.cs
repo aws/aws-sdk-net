@@ -7,8 +7,8 @@ using SmithyDotNet.Generator.Model.Traits;
 namespace SmithyDotNet.Generator.Generation;
 
 /// <summary>
-/// Rejects models that use traits the C2J generator handles but this generator does not yet.
-/// Unknown/future traits pass through (same as C2J).
+/// Rejects models that use traits C2J handled but this generator does not yet. Unknown/future
+/// traits pass through.
 /// </summary>
 public static class UnsupportedTraitValidator
 {

@@ -6,7 +6,7 @@ namespace SmithyDotNet.Generator.Model;
 /// Pre-computes the set of operations and shapes the generator needs to emit code for.
 /// <para />
 /// Combines operation discovery (similar to Java smithy-model's <c>TopDownIndex</c>) with
-/// recursive shape reachability (similar to the C2J generator's shape traversal).
+/// recursive shape reachability.
 /// <para />
 /// Resources are flattened: their lifecycle/instance/collection operations join the service
 /// operation list, and the resource shapes themselves are not emitted. Assumes the model has

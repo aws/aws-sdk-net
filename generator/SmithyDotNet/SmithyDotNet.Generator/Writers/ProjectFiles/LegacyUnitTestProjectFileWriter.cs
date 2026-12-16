@@ -5,9 +5,7 @@ namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 
 /// <summary>
 /// Emits <c>sdk/test/UnitTests/AWSSDK.UnitTests.{NetFramework|NetStandard}.csproj</c>, which compile every service's
-/// unit tests against that variant. Ported from C2J's <c>UnitTestProjectFileCreator</c> and its <c>VS2017ProjectFile.tt</c>
-/// (trimmed, tabs as four spaces), without the C2J generator reference and the MobileAnalytics exclusion, which nothing
-/// needs anymore.
+/// unit tests against that variant.
 /// </summary>
 public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest manifest)
 {
@@ -53,7 +51,6 @@ public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest mani
             writer.WriteLine();
             WriteItemGroup(writer, manifest.PackageReferences.Select(package => $"""<PackageReference Include="{package.Id}" Version="{package.Version}"/>"""));
             writer.WriteLine();
-            // C2J sorts each reference's targets before grouping references by them.
             static string Condition(FrameworkReference reference)
             {
                 var targets = reference.Targets.Order(StringComparer.InvariantCulture).Select(target => $"'$(TargetFramework)' == '{target}'");
@@ -71,7 +68,6 @@ public sealed class LegacyUnitTestProjectFileWriter(UnitTestProjectManifest mani
         return writer.ToRawString().TrimEnd();
     }
 
-    // As C2J's template spells them: bin/obj also drop None items, and a path is used as is.
     private IEnumerable<string> CompileRemoves(string otherVariantFolder)
     {
         foreach (var folder in manifest.ExcludeFolders.Append(otherVariantFolder))

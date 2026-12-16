@@ -4,9 +4,8 @@ namespace SmithyDotNet.Generator.Writers.CodeAnalysis;
 
 /// <summary>
 /// Emits <c>sdk/AWSSDK.CodeAnalysis.sln</c>: every <c>AWSSDK.*.csproj</c> under <c>sdk/code-analysis</c> plus the shared
-/// analyzer projects, as C2J's <c>CodeAnalysisSolutionCreator</c> does through its <c>CodeAnalysisSolutionFile.tt</c>.
-/// Each project's GUID is its own <c>&lt;ProjectGuid&gt;</c>. C2J writes this file untrimmed, so it keeps its leading
-/// and final newlines.
+/// analyzer projects. Each project's GUID is its own <c>&lt;ProjectGuid&gt;</c>. C2J wrote this file untrimmed, so it
+/// keeps its leading and final newlines.
 /// </summary>
 public sealed class CodeAnalysisSolutionFileWriter(string sdkRoot)
 {
