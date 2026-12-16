@@ -108,6 +108,13 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                     unmarshalledObject.PrivateKeyJwtConfig = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("tokenRefreshConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = TokenRefreshConfigTypeUnmarshaller.Instance;
+                    unmarshalledObject.TokenRefreshConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }
