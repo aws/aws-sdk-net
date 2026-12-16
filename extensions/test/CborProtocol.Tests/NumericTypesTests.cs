@@ -16,6 +16,9 @@ namespace Amazon.CborProtocol.Tests;
 /// </summary>
 public class NumericTypesTests
 {
+    // The conversion digit limit the specification requires by default (Core keeps the same value internal).
+    private const int DefaultMaxNumericConversionDigits = 4300;
+
     [Theory]
     // RFC 8949 appendix A: 18446744073709551616 (2^64) as a bignum.
     [InlineData("18446744073709551616", "C249010000000000000000")]
@@ -163,7 +166,7 @@ public class NumericTypesTests
     [Fact]
     public void BigInteger_BeyondDigitLimit_IsRejected()
     {
-        var tooLarge = BigInteger.Pow(10, 4300);
+        var tooLarge = BigInteger.Pow(10, DefaultMaxNumericConversionDigits);
         var writer = new CborWriter();
         writer.WriteBigInteger(tooLarge);
 

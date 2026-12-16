@@ -495,15 +495,17 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
-        public void MaxNumericConversionDigitsCannotGoBelowTheSpecificationMinimum()
+        public void MaxNumericConversionDigitsDefaultsToTheSpecificationLimitAndMustBePositive()
         {
             var config = new MockClientConfig();
             Assert.AreEqual(SpecificationDigitLimit, config.MaxNumericConversionDigits);
 
-            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = SpecificationDigitLimit - 1);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = 0);
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => config.MaxNumericConversionDigits = -1);
 
-            config.MaxNumericConversionDigits = SpecificationDigitLimit;
+            // The specification requires only that the limit stay finite, so a caller may lower it as well as raise it.
+            config.MaxNumericConversionDigits = 1;
+            Assert.AreEqual(1, config.MaxNumericConversionDigits);
             config.MaxNumericConversionDigits = 1_000_000;
             Assert.AreEqual(1_000_000, config.MaxNumericConversionDigits);
         }
