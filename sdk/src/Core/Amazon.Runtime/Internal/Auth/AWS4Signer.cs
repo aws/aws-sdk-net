@@ -395,7 +395,7 @@ namespace Amazon.Runtime.Internal.Auth
             }
 
             var dt = requestDateTime;
-            headers[HeaderKeys.XAmzDateHeader] = FormatDateTime(dt, AWSSDKUtils.ISO8601BasicDateTimeFormat);
+            headers[HeaderKeys.XAmzDateHeader] = dt.ToUniversalTime().ToString(AWSSDKUtils.ISO8601BasicDateTimeFormat, CultureInfo.InvariantCulture);
 
             return dt;
         }
@@ -566,10 +566,9 @@ namespace Amazon.Runtime.Internal.Auth
             return $"{AWS4AlgorithmTag}\n{FormatDateTime(signedAt, AWSSDKUtils.ISO8601BasicDateTimeFormat)}\n{scope}\n{canonicalRequestHash}";
         }
 
-        private const int ISO8601BasicDateTimeLength = 16; // yyyyMMddTHHmmssZ
-        private const int ISO8601BasicDateLength = 8;      // yyyyMMdd
-
 #if NET8_0_OR_GREATER
+        private const int ISO8601BasicDateTimeLength = 16; // yyyyMMddTHHmmssZ
+
         private static ReadOnlySpan<byte> AWS4AlgorithmTagUtf8 => "AWS4-HMAC-SHA256"u8;
 
         /// <summary>
@@ -583,10 +582,8 @@ namespace Amazon.Runtime.Internal.Auth
             var pos = AWS4AlgorithmTagUtf8.Length;
             destination[pos++] = (byte)'\n';
 
-            Span<char> dateTime = stackalloc char[ISO8601BasicDateTimeLength];
-            WriteISO8601Basic(utcSignedAt, dateTime, includeTime: true);
-            for (int i = 0; i < dateTime.Length; i++)
-                destination[pos++] = (byte)dateTime[i];
+            utcSignedAt.TryFormat(destination.Slice(pos), out var dateTimeWritten, AWSSDKUtils.ISO8601BasicDateTimeFormat, CultureInfo.InvariantCulture);
+            pos += dateTimeWritten;
             destination[pos++] = (byte)'\n';
 
             pos += Encoding.UTF8.GetBytes(scope, destination.Slice(pos));
@@ -596,35 +593,6 @@ namespace Amazon.Runtime.Internal.Auth
             // ComputeSignatureFromHash takes it from its caller.
             pos += Encoding.UTF8.GetBytes(canonicalRequestHash, destination.Slice(pos));
             return pos;
-        }
-
-        /// <summary>
-        /// Writes <paramref name="utc"/> as yyyyMMdd, or as yyyyMMddTHHmmssZ when <paramref name="includeTime"/> is true,
-        /// matching DateTime.ToString with those formats and the invariant culture.
-        /// </summary>
-        private static void WriteISO8601Basic(DateTime utc, Span<char> destination, bool includeTime)
-        {
-            utc.Deconstruct(out int year, out int month, out int day);
-            WriteDigits(destination, year, 4);
-            WriteDigits(destination.Slice(4), month, 2);
-            WriteDigits(destination.Slice(6), day, 2);
-            if (includeTime)
-            {
-                destination[8] = 'T';
-                WriteDigits(destination.Slice(9), utc.Hour, 2);
-                WriteDigits(destination.Slice(11), utc.Minute, 2);
-                WriteDigits(destination.Slice(13), utc.Second, 2);
-                destination[15] = 'Z';
-            }
-        }
-
-        private static void WriteDigits(Span<char> destination, int value, int count)
-        {
-            for (int i = count - 1; i >= 0; i--)
-            {
-                destination[i] = (char)('0' + value % 10);
-                value /= 10;
-            }
         }
 #endif
 
@@ -680,13 +648,6 @@ namespace Amazon.Runtime.Internal.Auth
         /// <returns>The UTC date/time in the requested format</returns>
         public static string FormatDateTime(DateTime dt, string formatString)
         {
-#if NET8_0_OR_GREATER
-            // Fast paths for the two formats SigV4 uses on every request; the output is identical to ToString.
-            if (string.Equals(formatString, AWSSDKUtils.ISO8601BasicDateTimeFormat, StringComparison.Ordinal))
-                return string.Create(ISO8601BasicDateTimeLength, dt.ToUniversalTime(), static (chars, utc) => WriteISO8601Basic(utc, chars, includeTime: true));
-            if (string.Equals(formatString, AWSSDKUtils.ISO8601BasicDateFormat, StringComparison.Ordinal))
-                return string.Create(ISO8601BasicDateLength, dt.ToUniversalTime(), static (chars, utc) => WriteISO8601Basic(utc, chars, includeTime: false));
-#endif
             return dt.ToUniversalTime().ToString(formatString, CultureInfo.InvariantCulture);
         }
 
@@ -894,18 +855,9 @@ namespace Amazon.Runtime.Internal.Auth
         public static byte[] ComputeHash(string data)
         {
 #if NET8_0_OR_GREATER
-            // Rent from the array pool instead of allocating a byte[] copy of the canonical request.
-            // The buffer is cleared when returned as the data can contain the session token header.
-            var buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetByteCount(data));
-            try
-            {
-                var written = Encoding.UTF8.GetBytes(data, buffer);
-                return SHA256.HashData(buffer.AsSpan(0, written));
-            }
-            finally
-            {
-                System.Buffers.ArrayPool<byte>.Shared.Return(buffer, clearArray: true);
-            }
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+            return ComputeHash(data.AsSpan());
 #else
             return ComputeHash(Encoding.UTF8.GetBytes(data));
 #endif
@@ -917,6 +869,7 @@ namespace Amazon.Runtime.Internal.Auth
         /// </summary>
         private static byte[] ComputeHash(ReadOnlySpan<char> data)
         {
+            // Rent from the array pool instead of allocating a byte[] copy of the canonical request.
             // The buffer is cleared when returned as the data can contain the session token header.
             var buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetByteCount(data));
             try
@@ -1102,7 +1055,8 @@ namespace Amazon.Runtime.Internal.Auth
                                                     bool doubleEncode,
                                                     out string signedHeaderNames)
         {
-            var canonicalRequest = new ValueStringBuilder(512);
+            // Cleared when its pooled buffers are returned, as the canonical request can contain the session token header.
+            var canonicalRequest = new ValueStringBuilder(512, clearOnReturn: true);
             signedHeaderNames = BuildCanonicalRequest(ref canonicalRequest,
                                                       endpoint,
                                                       resourcePath,
@@ -1134,7 +1088,8 @@ namespace Amazon.Runtime.Internal.Auth
 #if NET8_0_OR_GREATER
             if (metrics == null || !metrics.IsEnabled)
             {
-                var builder = new ValueStringBuilder(512);
+                // Cleared when its pooled buffers are returned, as the canonical request can contain the session token header.
+                var builder = new ValueStringBuilder(512, clearOnReturn: true);
                 try
                 {
                     signedHeaderNames = BuildCanonicalRequest(ref builder,
@@ -1260,7 +1215,8 @@ namespace Amazon.Runtime.Internal.Auth
             if (materializedSortedHeaders.Count == 0)
                 return string.Empty;
 
-            var builder = new ValueStringBuilder(512);
+            // Cleared when its pooled buffers are returned, as the headers can contain the session token.
+            var builder = new ValueStringBuilder(512, clearOnReturn: true);
             foreach (var entry in materializedSortedHeaders)
             {
                 // Refer https://docs.aws.amazon.com/general/latest/gr/sigv4-create-canonical-request.html. (Step #4: "To create the canonical headers list, convert all header names to lowercase and remove leading spaces and trailing spaces. Convert sequential spaces in the header value to a single space.").
@@ -1411,7 +1367,8 @@ namespace Amazon.Runtime.Internal.Auth
             List<KeyValuePair<string, string>> sortedParameters = new(parameters);
             sortedParameters.Sort((x, y) => StringComparer.Ordinal.Compare(x.Key, y.Key));
 
-            var canonicalQueryString = new ValueStringBuilder(sortedParameters.Count * 32);
+            // Cleared when its pooled buffers are returned, as presigned URL parameters can contain the session token.
+            var canonicalQueryString = new ValueStringBuilder(sortedParameters.Count * 32, clearOnReturn: true);
             for (int i = 0; i < sortedParameters.Count; i++)
             {
                 var param = sortedParameters[i];
