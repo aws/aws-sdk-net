@@ -47702,6 +47702,90 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Modifies an attribute of the specified security group. To modify the maximum number
+        /// of inbound or outbound rules, specify <c>MaxRules</c>. If you don't specify an attribute,
+        /// the request fails. Use <c>MaxRules</c> to set a limit for one security group that
+        /// differs from your quota for inbound or outbound rules per security group. The value
+        /// applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound
+        /// rules.
+        /// 
+        ///  
+        /// <para>
+        /// The update is asynchronous. The operation returns <c>maxRulesUpdate</c> with a status
+        /// of <c>modify-in-progress</c>. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The update fails if the security group has more rules than the new value, or if a
+        /// network interface that uses the security group would exceed its quota for security
+        /// group rules per network interface. If another update is in progress, the request fails
+        /// with an <c>IncorrectState</c> error. To remove <c>MaxRules</c>, use <a>ResetSecurityGroupAttribute</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifySecurityGroupAttribute service method.</param>
+        /// <returns>The response from the ModifySecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttribute">REST API Reference for ModifySecurityGroupAttribute Operation</seealso>
+        public virtual ModifySecurityGroupAttributeResponse ModifySecurityGroupAttribute(ModifySecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ModifySecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ModifySecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ModifySecurityGroupAttributeResponse>(request, options);
+        }
+#else
+        internal virtual ModifySecurityGroupAttributeResponse ModifySecurityGroupAttribute(ModifySecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ModifySecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ModifySecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ModifySecurityGroupAttributeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Modifies an attribute of the specified security group. To modify the maximum number
+        /// of inbound or outbound rules, specify <c>MaxRules</c>. If you don't specify an attribute,
+        /// the request fails. Use <c>MaxRules</c> to set a limit for one security group that
+        /// differs from your quota for inbound or outbound rules per security group. The value
+        /// applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound
+        /// rules.
+        /// 
+        ///  
+        /// <para>
+        /// The update is asynchronous. The operation returns <c>maxRulesUpdate</c> with a status
+        /// of <c>modify-in-progress</c>. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The update fails if the security group has more rules than the new value, or if a
+        /// network interface that uses the security group would exceed its quota for security
+        /// group rules per network interface. If another update is in progress, the request fails
+        /// with an <c>IncorrectState</c> error. To remove <c>MaxRules</c>, use <a>ResetSecurityGroupAttribute</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifySecurityGroupAttribute service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ModifySecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttribute">REST API Reference for ModifySecurityGroupAttribute Operation</seealso>
+        public virtual Task<ModifySecurityGroupAttributeResponse> ModifySecurityGroupAttributeAsync(ModifySecurityGroupAttributeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ModifySecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ModifySecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ModifySecurityGroupAttributeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Modifies the rules of a security group.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ModifySecurityGroupRules service method.</param>
@@ -53322,6 +53406,82 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = ResetNetworkInterfaceAttributeResponseUnmarshaller.Instance;
 
             return InvokeAsync<ResetNetworkInterfaceAttributeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Resets an attribute of the specified security group to its default value. To reset
+        /// <c>MaxRules</c> and use your account-level quota for inbound or outbound rules per
+        /// security group, specify <c>maxRules</c> for <c>Attribute</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The reset is asynchronous. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The reset fails if the security group has more rules than that quota, or if a network
+        /// interface that uses the security group would exceed one of its security group quotas.
+        /// If another update is in progress, the request fails with an <c>IncorrectState</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ResetSecurityGroupAttribute service method.</param>
+        /// <returns>The response from the ResetSecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttribute">REST API Reference for ResetSecurityGroupAttribute Operation</seealso>
+        public virtual ResetSecurityGroupAttributeResponse ResetSecurityGroupAttribute(ResetSecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ResetSecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ResetSecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ResetSecurityGroupAttributeResponse>(request, options);
+        }
+#else
+        internal virtual ResetSecurityGroupAttributeResponse ResetSecurityGroupAttribute(ResetSecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ResetSecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ResetSecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ResetSecurityGroupAttributeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Resets an attribute of the specified security group to its default value. To reset
+        /// <c>MaxRules</c> and use your account-level quota for inbound or outbound rules per
+        /// security group, specify <c>maxRules</c> for <c>Attribute</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The reset is asynchronous. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The reset fails if the security group has more rules than that quota, or if a network
+        /// interface that uses the security group would exceed one of its security group quotas.
+        /// If another update is in progress, the request fails with an <c>IncorrectState</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ResetSecurityGroupAttribute service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ResetSecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttribute">REST API Reference for ResetSecurityGroupAttribute Operation</seealso>
+        public virtual Task<ResetSecurityGroupAttributeResponse> ResetSecurityGroupAttributeAsync(ResetSecurityGroupAttributeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ResetSecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ResetSecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ResetSecurityGroupAttributeResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

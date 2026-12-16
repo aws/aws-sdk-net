@@ -112,6 +112,35 @@ namespace Amazon.EC2.Model
         internal bool IsSetIpPermissionsEgress() => this.IpPermissionsEgress != null && (this.IpPermissionsEgress.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property MaxRules. 
+        /// <para>
+        /// The maximum number of inbound or outbound rules for the security group.
+        /// </para>
+        /// </summary>
+        public int? MaxRules { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxRules property is set.
+        /// </summary>
+        internal bool IsSetMaxRules() => this.MaxRules.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property MaxRulesUpdate. 
+        /// <para>
+        /// The status of the most recent update to <c>MaxRules</c> for the security group. This
+        /// information is present while an update is in progress and for a limited time after
+        /// it completes or fails. Setting <c>MaxRules</c> when you create a security group also
+        /// counts as an update. To find the current value, check <c>maxRules</c>.
+        /// </para>
+        /// </summary>
+        public MaxRulesUpdate MaxRulesUpdate { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxRulesUpdate property is set.
+        /// </summary>
+        internal bool IsSetMaxRulesUpdate() => this.MaxRulesUpdate != null;
+
+        /// <summary>
         /// Gets and sets the property OwnerId. 
         /// <para>
         /// The Amazon Web Services account ID of the owner of the security group.
