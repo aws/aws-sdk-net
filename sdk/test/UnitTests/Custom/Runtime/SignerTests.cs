@@ -13,6 +13,7 @@ using AWSSDK_DotNet.IntegrationTests.Utils;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace AWSSDK.UnitTests
@@ -446,6 +447,137 @@ namespace AWSSDK.UnitTests
             Assert.AreEqual(
                 "/a%252Fb",
                 AWSSDKUtils.CanonicalizeResourcePathV2(new Uri("https://example.amazonaws.com"), "/{Path+}", false, new Dictionary<string, string> { { "{Path+}", "a%2Fb" } }));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/", false, "/")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/", true, "/")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/a/b/c", true, "/a/b/c")]
+        // Empty segments are kept.
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "//a//b//", false, "//a//b//")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/reports/2026/Q4 summary (final).pdf", false, "/reports/2026/Q4%20summary%20(final).pdf")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/reports/2026/Q4 summary (final).pdf", true, "/reports/2026/Q4%2520summary%2520(final).pdf")]
+        [DataRow(null, "/reports/2026/Q4 summary (final).pdf", false, "/reports/2026/Q4%20summary%20(final).pdf")]
+        // A '%' in the resource path is encoded again.
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/already%2Fencoded/x%20y", false, "/already%252Fencoded/x%2520y")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/already%2Fencoded/x%20y", true, "/already%25252Fencoded/x%252520y")]
+        // An endpoint path that ends with '/' is joined to the resource path with a second '/'.
+        [DataRow("https://customhost/$custom%20path/", "/", false, "/$custom%2520path/")]
+        [DataRow("https://customhost/$custom%20path/", "/a/b/c", false, "/$custom%2520path//a/b/c")]
+        [DataRow("https://customhost/$custom%20path/", "/a/b/c", true, "/$custom%252520path//a/b/c")]
+        public void TestCanonicalizeResourcePathWithoutPathResources(string endpoint, string resourcePath, bool encode, string expected)
+        {
+            var endpointUri = endpoint == null ? null : new Uri(endpoint);
+            Assert.AreEqual(expected, AWSSDKUtils.CanonicalizeResourcePathV2(endpointUri, resourcePath, encode, null));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        [DataRow("https://lambda.us-west-2.amazonaws.com/", "/2015-03-31/functions/{FunctionName}/invocations", false, new[] { "{FunctionName}", "my-function:prod" }, "/2015-03-31/functions/my-function%3Aprod/invocations")]
+        [DataRow("https://lambda.us-west-2.amazonaws.com/", "/2015-03-31/functions/{FunctionName}/invocations", true, new[] { "{FunctionName}", "my-function:prod" }, "/2015-03-31/functions/my-function%253Aprod/invocations")]
+        // A '/' in a non-greedy label is encoded.
+        [DataRow("https://lambda.us-west-2.amazonaws.com/", "/2015-03-31/functions/{FunctionName}/invocations", false, new[] { "{FunctionName}", "arn:aws:lambda:us-west-2:123456789012:function:f/x" }, "/2015-03-31/functions/arn%3Aaws%3Alambda%3Aus-west-2%3A123456789012%3Afunction%3Af%2Fx/invocations")]
+        [DataRow("https://lambda.us-west-2.amazonaws.com/", "/2015-03-31/functions/{FunctionName}/invocations", true, new[] { "{FunctionName}", "arn:aws:lambda:us-west-2:123456789012:function:f/x" }, "/2015-03-31/functions/arn%253Aaws%253Alambda%253Aus-west-2%253A123456789012%253Afunction%253Af%252Fx/invocations")]
+        // A '/' in a greedy label stays a segment boundary, including leading, trailing and repeated ones.
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Key+}", false, new[] { "{Key+}", "photos/2026/11/20/IMG 0001 (copy).jpg" }, "/photos/2026/11/20/IMG%200001%20%28copy%29.jpg")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Key+}", true, new[] { "{Key+}", "photos/2026/11/20/IMG 0001 (copy).jpg" }, "/photos/2026/11/20/IMG%25200001%2520%2528copy%2529.jpg")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Key+}", false, new[] { "{Key+}", "/leading/and/trailing/" }, "//leading/and/trailing/")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Key+}", true, new[] { "{Key+}", "a//b" }, "/a//b")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Key+}", false, new[] { "{Key+}", "" }, "/")]
+        [DataRow("https://customhost/$custom%20path/", "/{Key+}", true, new[] { "{Key+}", "" }, "/$custom%252520path//")]
+        // Reserved characters, '%', and multi-byte UTF-8 in a greedy label.
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Bucket}/{Key+}", false, new[] { "{Bucket}", "b", "{Key+}", "100%/\u00E9/\uD83D\uDE00/~*'()!$&+,;=:@" }, "/b/100%25/%C3%A9/%F0%9F%98%80/~%2A%27%28%29%21%24%26%2B%2C%3B%3D%3A%40")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{Bucket}/{Key+}", true, new[] { "{Bucket}", "b", "{Key+}", "100%/\u00E9/\uD83D\uDE00/~*'()!$&+,;=:@" }, "/b/100%2525/%25C3%25A9/%25F0%259F%2598%2580/~%252A%2527%2528%2529%2521%2524%2526%252B%252C%253B%253D%253A%2540")]
+        // A null label value produces an empty segment.
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{a}", false, new[] { "{a}", null }, "/")]
+        // A repeated label is replaced each time. A label with no value, or a greedy label whose key is not
+        // in the dictionary, is encoded as literal text.
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{a}/{a}/{missing}", false, new[] { "{a}", "x y" }, "/x%20y/x%20y/%7Bmissing%7D")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{a}/{a}/{missing}", true, new[] { "{a}", "x y" }, "/x%2520y/x%2520y/%257Bmissing%257D")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{a+}", false, new[] { "{a}", "not/greedy" }, "/%7Ba+%7D")]
+        [DataRow("https://my-bucket.s3.us-west-2.amazonaws.com", "/{a}/b", true, new string[0], "/%257Ba%257D/b")]
+        [DataRow(null, "/{a}/{Key+}", false, new[] { "{a}", "s v", "{Key+}", "k/v w" }, "/s%20v/k/v%20w")]
+        public void TestCanonicalizeResourcePathWithPathResources(string endpoint, string resourcePath, bool encode, string[] pathResourceKeysAndValues, string expected)
+        {
+            var pathResources = new Dictionary<string, string>(StringComparer.Ordinal);
+            for (int i = 0; i < pathResourceKeysAndValues.Length; i += 2)
+                pathResources[pathResourceKeysAndValues[i]] = pathResourceKeysAndValues[i + 1];
+
+            var endpointUri = endpoint == null ? null : new Uri(endpoint);
+            Assert.AreEqual(expected, AWSSDKUtils.CanonicalizeResourcePathV2(endpointUri, resourcePath, encode, pathResources));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        public void TestCanonicalizeResourcePathWithOtherPathResourceDictionaries()
+        {
+            var endpoint = new Uri("https://my-bucket.s3.us-west-2.amazonaws.com");
+
+            // Label lookup goes through the dictionary's own comparer.
+            var caseInsensitive = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { "{a}", "ci/value" } };
+            Assert.AreEqual("/ci%2Fvalue/ci%2Fvalue", AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/{A}/{a}", false, caseInsensitive));
+            Assert.AreEqual("/ci%252Fvalue/ci%252Fvalue", AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/{A}/{a}", true, caseInsensitive));
+
+            // An IDictionary that is not a Dictionary<string, string>.
+            var sorted = new SortedDictionary<string, string>(StringComparer.Ordinal) { { "{a}", "s v" }, { "{Key+}", "k/v w" } };
+            Assert.AreEqual("/s%20v/k/v%20w", AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/{a}/{Key+}", false, sorted));
+            Assert.AreEqual("/s%2520v/k/v%2520w", AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/{a}/{Key+}", true, sorted));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        public void TestCanonicalizeResourcePathLoneSurrogates()
+        {
+            // Lone surrogates are encoded as U+FFFD (EF BF BD).
+            var endpoint = new Uri("https://my-bucket.s3.us-west-2.amazonaws.com");
+            var pathResources = new Dictionary<string, string> { { "{a}", "\uDC00x" } };
+            Assert.AreEqual("/lone%EF%BF%BDsurrogate/%EF%BF%BDx", AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/lone\uD800surrogate/{a}", false, pathResources));
+            Assert.AreEqual("/lone%25EF%25BF%25BDsurrogate/%25EF%25BF%25BDx", AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/lone\uD800surrogate/{a}", true, pathResources));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        public void TestCanonicalizeResourcePathLongSegments()
+        {
+            // Segments longer than the stack scratch buffer, so the pooled-buffer path runs.
+            const string unit = "seg ment/\u00E9%";
+            var longValue = string.Concat(Enumerable.Repeat(unit, 60));
+            var s3Endpoint = new Uri("https://my-bucket.s3.us-west-2.amazonaws.com");
+
+            Assert.AreEqual(
+                "/" + string.Concat(Enumerable.Repeat("seg%2520ment/%25C3%25A9%2525", 60)),
+                AWSSDKUtils.CanonicalizeResourcePathV2(s3Endpoint, "/" + longValue, true, null));
+            Assert.AreEqual(
+                "/" + string.Concat(Enumerable.Repeat("seg%20ment%C3%A9%25", 60)),
+                AWSSDKUtils.CanonicalizeResourcePathV2(s3Endpoint, "/" + longValue.Replace("/", ""), false, null));
+            Assert.AreEqual(
+                "/" + string.Concat(Enumerable.Repeat("seg%20ment/%C3%A9%25", 60)),
+                AWSSDKUtils.CanonicalizeResourcePathV2(s3Endpoint, "/{Key+}", false, new Dictionary<string, string> { { "{Key+}", longValue } }));
+            Assert.AreEqual(
+                "/x/" + string.Concat(Enumerable.Repeat("seg%2520ment%252F%25C3%25A9%2525", 60)),
+                AWSSDKUtils.CanonicalizeResourcePathV2(new Uri("https://lambda.us-west-2.amazonaws.com/"), "/x/{a}", true, new Dictionary<string, string> { { "{a}", longValue } }));
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        public void TestCanonicalizeResourcePathInvalidArguments()
+        {
+            var endpoint = new Uri("https://my-bucket.s3.us-west-2.amazonaws.com");
+
+            // The endpoint is required when encoding, with or without path resources.
+            Assert.ThrowsExactly<ArgumentNullException>(() => AWSSDKUtils.CanonicalizeResourcePathV2(null, "/{a}", true, new Dictionary<string, string> { { "{a}", "x" } }));
+
+            // Existing behavior: a null value for a greedy label throws NullReferenceException.
+            var nullGreedy = new Dictionary<string, string> { { "{Key+}", null } };
+            Assert.ThrowsExactly<NullReferenceException>(() => AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/{Key+}", false, nullGreedy));
+            Assert.ThrowsExactly<NullReferenceException>(() => AWSSDKUtils.CanonicalizeResourcePathV2(endpoint, "/{Key+}", true, nullGreedy));
         }
 
         [TestMethod]
