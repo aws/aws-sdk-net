@@ -37,8 +37,11 @@ namespace Amazon.Continuum.Model
     public partial class CreateCollectorRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ClientToken. Caller-provided token that makes retried create
-        /// requests return the original Collector rather than creating a duplicate.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string ClientToken { get; set; }
@@ -49,9 +52,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property KubernetesClusterRole. IAM role configuration used to collect
-        /// Kubernetes cluster metadata. The authenticated caller must be allowed to pass its
-        /// exact roleArn to Continuum.
+        /// Gets and sets the property KubernetesClusterRole. 
+        /// <para>
+        /// The kubernetes Cluster Role.
+        /// </para>
         /// </summary>
         public KubernetesClusterRoleConfiguration KubernetesClusterRole { get; set; }
 
@@ -61,8 +65,27 @@ namespace Amazon.Continuum.Model
         internal bool IsSetKubernetesClusterRole() => this.KubernetesClusterRole != null;
 
         /// <summary>
-        /// Gets and sets the property Type. Source to collect. Defaults to AWS_COLLECTOR when
-        /// omitted.
+        /// Gets and sets the property Tags. Tags to add to the Collector when it is created.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 53)]
+        public Dictionary<string, string> Tags { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Tags property is set.
+        /// </summary>
+        internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// The type.
+        /// </para>
         /// </summary>
         public CollectorType Type { get; set; }
 

@@ -30,10 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Detective.Model
 {
     /// <summary>
-    /// Detective investigations triages indicators of compromises such as a finding and surfaces
-    /// only the most critical and suspicious issues, so you can focus on high-level investigations.
-    /// An <c>Indicator</c> lets you determine if an Amazon Web Services resource is involved
-    /// in unusual activity that could indicate malicious behavior and its impact.
+    /// Detective investigations triages indicators of compromises such as a finding and
+    /// surfaces only the most critical and suspicious issues, so you can focus on high-level
+    /// investigations. An <c>Indicator</c> lets you determine if an Amazon Web Services resource
+    /// is involved in unusual activity that could indicate malicious behavior and its impact.
     /// </summary>
     public partial class Indicator
     {

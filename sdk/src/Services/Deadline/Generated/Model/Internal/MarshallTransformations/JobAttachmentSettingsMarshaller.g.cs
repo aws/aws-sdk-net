@@ -45,6 +45,17 @@ namespace Amazon.Deadline.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetMultiRegionSettings())
+            {
+                context.Writer.WritePropertyName("multiRegionSettings");
+                context.Writer.WriteStartObject();
+
+                var marshaller = MultiRegionJobAttachmentSettingsMarshaller.Instance;
+                marshaller.Marshall(requestObject.MultiRegionSettings, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetRootPrefix())
             {
                 context.Writer.WritePropertyName("rootPrefix");

@@ -8,8 +8,8 @@ namespace SmithyDotNet.Generator.Generation.Customizations;
 /// <summary>
 /// The <c>flattenShapes</c> hook: an operation input/output's structure <c>@httpPayload</c> member is replaced by its target's
 /// members, so they are properties of the request/response class (S3's <c>DeleteObjectsRequest.Objects</c>). Without a
-/// payload those members are the body, written under the input's root element, which takes the payload's name. As in C2J,
-/// the root is written even when no member is set. The target keeps its class (<see cref="CustomizationsModel.FlattenedTargets"/>).
+/// payload those members are the body, written under the input's root element, which takes the payload's name. The root is
+/// written even when no member is set. The target keeps its class (<see cref="CustomizationsModel.FlattenedTargets"/>).
 /// </summary>
 internal static class FlattenShapes
 {

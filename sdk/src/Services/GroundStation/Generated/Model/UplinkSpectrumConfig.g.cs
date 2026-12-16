@@ -35,10 +35,44 @@ namespace Amazon.GroundStation.Model
     public partial class UplinkSpectrumConfig
     {
         /// <summary>
+        /// Gets and sets the property Bandwidth. 
+        /// <para>
+        /// Specifies the signal bandwidth of an uplink spectral <c>Config</c>. Valid values depend
+        /// on the antenna capabilities at the ground station used for the contact. For the bandwidths
+        /// supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+        /// Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the
+        /// Dedicated Antenna contract holder can provide this information.
+        /// </para>
+        ///  
+        /// <para>
+        /// If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15
+        /// MHz for provisioning.
+        /// </para>
+        ///  
+        /// <para>
+        /// Provide the <c>bandwidth</c> field so that AWS Ground Station validates your request
+        /// against the antenna capabilities at scheduling time. If the bandwidth isn't supported
+        /// at the selected ground station, the contact ends in <c>FAILED_TO_SCHEDULE</c> status.
+        /// This lets you correct the configuration before the contact runs. The service can also
+        /// use this value to configure the data streams, which further reduces the likelihood
+        /// of data loss.
+        /// </para>
+        /// </summary>
+        public FrequencyBandwidth Bandwidth { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Bandwidth property is set.
+        /// </summary>
+        internal bool IsSetBandwidth() => this.Bandwidth != null;
+
+        /// <summary>
         /// Gets and sets the property CenterFrequency. 
         /// <para>
-        /// Center frequency of an uplink spectral <c>Config</c>. Valid values are between 2025
-        /// to 2120 MHz.
+        /// Specifies the center frequency of an uplink spectral <c>Config</c>. Valid values depend
+        /// on the antenna capabilities at the ground station used for the contact. For the frequency
+        /// ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS
+        /// Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the
+        /// Dedicated Antenna contract holder can provide this information.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

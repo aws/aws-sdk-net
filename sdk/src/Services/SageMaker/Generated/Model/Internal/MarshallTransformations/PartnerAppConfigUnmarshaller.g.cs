@@ -74,6 +74,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("EventBridgeConfiguration", targetDepth, ref reader))
+                {
+                    var unmarshaller = PartnerAppEventBridgeConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.EventBridgeConfiguration = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("RoleGroupAssignments", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<RoleGroupAssignment, RoleGroupAssignmentUnmarshaller>(RoleGroupAssignmentUnmarshaller.Instance);

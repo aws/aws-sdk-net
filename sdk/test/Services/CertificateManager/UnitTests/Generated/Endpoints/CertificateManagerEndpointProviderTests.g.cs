@@ -649,35 +649,29 @@ namespace AWSSDK_DotNet.UnitTests.Endpoints
         }
 
         [TestMethod]
-        [Description("ACM-ACME in cn-north-1 returns partition error")]
-        public void ACMACME_in_cnnorth1_returns_partition_error_Test()
+        [Description("ACM-ACME standard endpoint for cn-north-1")]
+        public void ACMACME_standard_endpoint_for_cnnorth1_Test()
         {
             var parameters = new CertificateManagerEndpointParameters();
             parameters["Region"] = "cn-north-1";
             parameters["UseFIPS"] = false;
             parameters["UseDualStack"] = false;
             parameters["ServiceType"] = "ACM-ACME";
-            var exception = Assert.ThrowsExactly<AmazonClientException>(() =>
-            {
-                new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
-            });
-            Assert.AreEqual(@"ACME operations are only available in the aws and aws-us-gov partitions", exception.Message);
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-acme.cn-north-1.api.amazonwebservices.com.cn", endpoint.URL);
         }
 
         [TestMethod]
-        [Description("ACM-ACME in cn-northwest-1 returns partition error")]
-        public void ACMACME_in_cnnorthwest1_returns_partition_error_Test()
+        [Description("ACM-ACME standard endpoint for cn-northwest-1")]
+        public void ACMACME_standard_endpoint_for_cnnorthwest1_Test()
         {
             var parameters = new CertificateManagerEndpointParameters();
             parameters["Region"] = "cn-northwest-1";
             parameters["UseFIPS"] = false;
             parameters["UseDualStack"] = false;
             parameters["ServiceType"] = "ACM-ACME";
-            var exception = Assert.ThrowsExactly<AmazonClientException>(() =>
-            {
-                new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
-            });
-            Assert.AreEqual(@"ACME operations are only available in the aws and aws-us-gov partitions", exception.Message);
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-acme.cn-northwest-1.api.amazonwebservices.com.cn", endpoint.URL);
         }
 
         [TestMethod]
@@ -815,6 +809,35 @@ namespace AWSSDK_DotNet.UnitTests.Endpoints
         }
 
         [TestMethod]
+        [Description("ACM-ACME FIPS in cn-north-1 returns error")]
+        public void ACMACME_FIPS_in_cnnorth1_returns_error_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "cn-north-1";
+            parameters["UseFIPS"] = true;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-ACME";
+            var exception = Assert.ThrowsExactly<AmazonClientException>(() =>
+            {
+                new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            });
+            Assert.AreEqual(@"FIPS endpoints are not available for ACME operations", exception.Message);
+        }
+
+        [TestMethod]
+        [Description("ACM-ACME with DualStack enabled for cn-north-1")]
+        public void ACMACME_with_DualStack_enabled_for_cnnorth1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "cn-north-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = true;
+            parameters["ServiceType"] = "ACM-ACME";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-acme.cn-north-1.api.amazonwebservices.com.cn", endpoint.URL);
+        }
+
+        [TestMethod]
         [Description("ACM-INVENTORY FIPS endpoint for us-gov-west-1")]
         public void ACMINVENTORY_FIPS_endpoint_for_usgovwest1_Test()
         {
@@ -838,6 +861,32 @@ namespace AWSSDK_DotNet.UnitTests.Endpoints
             parameters["ServiceType"] = "ACM-INVENTORY";
             var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
             Assert.AreEqual("https://acm-inventory.us-iso-east-1.api.aws.ic.gov", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-ACME standard endpoint for eusc-de-east-1")]
+        public void ACMACME_standard_endpoint_for_euscdeeast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "eusc-de-east-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-ACME";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-acme.eusc-de-east-1.api.amazonwebservices.eu", endpoint.URL);
+        }
+
+        [TestMethod]
+        [Description("ACM-ACME standard endpoint for us-iso-east-1")]
+        public void ACMACME_standard_endpoint_for_usisoeast1_Test()
+        {
+            var parameters = new CertificateManagerEndpointParameters();
+            parameters["Region"] = "us-iso-east-1";
+            parameters["UseFIPS"] = false;
+            parameters["UseDualStack"] = false;
+            parameters["ServiceType"] = "ACM-ACME";
+            var endpoint = new AmazonCertificateManagerEndpointProvider().ResolveEndpoint(parameters);
+            Assert.AreEqual("https://acm-acme.us-iso-east-1.api.aws.ic.gov", endpoint.URL);
         }
     }
 }

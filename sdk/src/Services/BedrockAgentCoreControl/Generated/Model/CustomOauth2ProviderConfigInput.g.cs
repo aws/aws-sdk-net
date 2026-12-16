@@ -205,5 +205,19 @@ namespace Amazon.BedrockAgentCoreControl.Model
         /// Checks to see if the PrivateKeyJwtConfig property is set.
         /// </summary>
         internal bool IsSetPrivateKeyJwtConfig() => this.PrivateKeyJwtConfig != null;
+
+        /// <summary>
+        /// Gets and sets the property TokenRefreshConfig. 
+        /// <para>
+        /// The configuration for access token refresh. This controls how long before an access
+        /// token expires AgentCore Identity will attempt to obtain a new access token.
+        /// </para>
+        /// </summary>
+        public TokenRefreshConfigType TokenRefreshConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TokenRefreshConfig property is set.
+        /// </summary>
+        internal bool IsSetTokenRefreshConfig() => this.TokenRefreshConfig != null;
     }
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<docs>
+  <doc>
+    <members>
+      <member name="M:Amazon.IoTSiteWise.IAmazonIoTSiteWise.DeletePipelineExecutionArtifacts(Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsRequest)" />
+      <member name="M:Amazon.IoTSiteWise.AmazonIoTSiteWiseClient.DeletePipelineExecutionArtifacts(Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsRequest)" />
+      <member name="T:Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsRequest" />
+      <member name="T:Amazon.IoTSiteWise.Model.DeletePipelineExecutionArtifactsResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Starts deleting the retained artifacts of a FAILED pipeline execution. The status is DELETING until deletion finishes.
+        </para>
+        <code title="Delete the retained artifacts of a failed pipeline execution" source=".\AWSSDKDocSamples\IoTSiteWise\IoTSiteWise.GeneratedSamples.cs" region="DeletePipelineExecutionArtifacts-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.IoTSiteWise.IAmazonIoTSiteWise.RedrivePipelineExecution(Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest)" />
+      <member name="M:Amazon.IoTSiteWise.AmazonIoTSiteWiseClient.RedrivePipelineExecution(Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest)" />
+      <member name="T:Amazon.IoTSiteWise.Model.RedrivePipelineExecutionRequest" />
+      <member name="T:Amazon.IoTSiteWise.Model.RedrivePipelineExecutionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          Re-runs every compute node that is FAILED in the pipeline execution. Omit computeNodeNames to re-run all failed compute nodes.
+        </para>
+        <code title="Re-drive the failed compute nodes of a pipeline execution" source=".\AWSSDKDocSamples\IoTSiteWise\IoTSiteWise.GeneratedSamples.cs" region="RedrivePipelineExecution-1" />
+      </example>
+    </value>
+  </doc>
+</docs>

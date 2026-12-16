@@ -114,6 +114,42 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type AIRecommendationCurrency.
+    /// </summary>
+    public class AIRecommendationCurrency : ConstantClass
+    {
+        /// <summary>
+        /// Constant USD for AIRecommendationCurrency
+        /// </summary>
+        public static readonly AIRecommendationCurrency USD = new AIRecommendationCurrency("USD");
+
+        /// <summary>
+        /// Constructs a custom AIRecommendationCurrency for a value not among the defined constants.
+        /// </summary>
+        public AIRecommendationCurrency(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AIRecommendationCurrency FindValue(string value)
+        {
+            return FindValue<AIRecommendationCurrency>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AIRecommendationCurrency(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type AIRecommendationInferenceFramework.
     /// </summary>
     public class AIRecommendationInferenceFramework : ConstantClass
@@ -482,6 +518,21 @@ namespace Amazon.SageMaker
         public static readonly AIRecommendationMetric Cost = new AIRecommendationMetric("cost");
 
         /// <summary>
+        /// Constant CostPerMillionTokens for AIRecommendationMetric
+        /// </summary>
+        public static readonly AIRecommendationMetric CostPerMillionTokens = new AIRecommendationMetric("cost-per-million-tokens");
+
+        /// <summary>
+        /// Constant RequestLatencyMs for AIRecommendationMetric
+        /// </summary>
+        public static readonly AIRecommendationMetric RequestLatencyMs = new AIRecommendationMetric("request-latency-ms");
+
+        /// <summary>
+        /// Constant RequestsPerSecond for AIRecommendationMetric
+        /// </summary>
+        public static readonly AIRecommendationMetric RequestsPerSecond = new AIRecommendationMetric("requests-per-second");
+
+        /// <summary>
         /// Constant Throughput for AIRecommendationMetric
         /// </summary>
         public static readonly AIRecommendationMetric Throughput = new AIRecommendationMetric("throughput");
@@ -553,6 +604,220 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator AIRecommendationOptimizationType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AIRecommendationRoutingStrategy.
+    /// </summary>
+    public class AIRecommendationRoutingStrategy : ConstantClass
+    {
+        /// <summary>
+        /// Constant LEAST_OUTSTANDING_REQUESTS for AIRecommendationRoutingStrategy
+        /// </summary>
+        public static readonly AIRecommendationRoutingStrategy LEAST_OUTSTANDING_REQUESTS = new AIRecommendationRoutingStrategy("LEAST_OUTSTANDING_REQUESTS");
+
+        /// <summary>
+        /// Constant RANDOM for AIRecommendationRoutingStrategy
+        /// </summary>
+        public static readonly AIRecommendationRoutingStrategy RANDOM = new AIRecommendationRoutingStrategy("RANDOM");
+
+        /// <summary>
+        /// Constructs a custom AIRecommendationRoutingStrategy for a value not among the defined constants.
+        /// </summary>
+        public AIRecommendationRoutingStrategy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AIRecommendationRoutingStrategy FindValue(string value)
+        {
+            return FindValue<AIRecommendationRoutingStrategy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AIRecommendationRoutingStrategy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AIRecommendationStat.
+    /// </summary>
+    public class AIRecommendationStat : ConstantClass
+    {
+        /// <summary>
+        /// Constant Average for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat Average = new AIRecommendationStat("average");
+
+        /// <summary>
+        /// Constant Max for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat Max = new AIRecommendationStat("max");
+
+        /// <summary>
+        /// Constant Min for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat Min = new AIRecommendationStat("min");
+
+        /// <summary>
+        /// Constant P50 for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat P50 = new AIRecommendationStat("p50");
+
+        /// <summary>
+        /// Constant P90 for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat P90 = new AIRecommendationStat("p90");
+
+        /// <summary>
+        /// Constant P95 for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat P95 = new AIRecommendationStat("p95");
+
+        /// <summary>
+        /// Constant P99 for AIRecommendationStat
+        /// </summary>
+        public static readonly AIRecommendationStat P99 = new AIRecommendationStat("p99");
+
+        /// <summary>
+        /// Constructs a custom AIRecommendationStat for a value not among the defined constants.
+        /// </summary>
+        public AIRecommendationStat(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AIRecommendationStat FindValue(string value)
+        {
+            return FindValue<AIRecommendationStat>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AIRecommendationStat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AIRecommendationTargetEvaluationMetric.
+    /// </summary>
+    public class AIRecommendationTargetEvaluationMetric : ConstantClass
+    {
+        /// <summary>
+        /// Constant Concurrency for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric Concurrency = new AIRecommendationTargetEvaluationMetric("concurrency");
+
+        /// <summary>
+        /// Constant Cost for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric Cost = new AIRecommendationTargetEvaluationMetric("cost");
+
+        /// <summary>
+        /// Constant CostPerMillionTokens for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric CostPerMillionTokens = new AIRecommendationTargetEvaluationMetric("cost-per-million-tokens");
+
+        /// <summary>
+        /// Constant RequestLatencyMs for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric RequestLatencyMs = new AIRecommendationTargetEvaluationMetric("request-latency-ms");
+
+        /// <summary>
+        /// Constant RequestsPerSecond for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric RequestsPerSecond = new AIRecommendationTargetEvaluationMetric("requests-per-second");
+
+        /// <summary>
+        /// Constant Throughput for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric Throughput = new AIRecommendationTargetEvaluationMetric("throughput");
+
+        /// <summary>
+        /// Constant TtftMs for AIRecommendationTargetEvaluationMetric
+        /// </summary>
+        public static readonly AIRecommendationTargetEvaluationMetric TtftMs = new AIRecommendationTargetEvaluationMetric("ttft-ms");
+
+        /// <summary>
+        /// Constructs a custom AIRecommendationTargetEvaluationMetric for a value not among the defined constants.
+        /// </summary>
+        public AIRecommendationTargetEvaluationMetric(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AIRecommendationTargetEvaluationMetric FindValue(string value)
+        {
+            return FindValue<AIRecommendationTargetEvaluationMetric>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AIRecommendationTargetEvaluationMetric(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AIRecommendationTargetResult.
+    /// </summary>
+    public class AIRecommendationTargetResult : ConstantClass
+    {
+        /// <summary>
+        /// Constant MET for AIRecommendationTargetResult
+        /// </summary>
+        public static readonly AIRecommendationTargetResult MET = new AIRecommendationTargetResult("MET");
+
+        /// <summary>
+        /// Constant NOT_MET for AIRecommendationTargetResult
+        /// </summary>
+        public static readonly AIRecommendationTargetResult NOT_MET = new AIRecommendationTargetResult("NOT_MET");
+
+        /// <summary>
+        /// Constructs a custom AIRecommendationTargetResult for a value not among the defined constants.
+        /// </summary>
+        public AIRecommendationTargetResult(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AIRecommendationTargetResult FindValue(string value)
+        {
+            return FindValue<AIRecommendationTargetResult>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AIRecommendationTargetResult(string value)
         {
             return FindValue(value);
         }
@@ -7681,6 +7946,52 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type DcgmMetricLevel.
+    /// </summary>
+    public class DcgmMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant ADVANCED for DcgmMetricLevel
+        /// </summary>
+        public static readonly DcgmMetricLevel ADVANCED = new DcgmMetricLevel("ADVANCED");
+
+        /// <summary>
+        /// Constant BASIC for DcgmMetricLevel
+        /// </summary>
+        public static readonly DcgmMetricLevel BASIC = new DcgmMetricLevel("BASIC");
+
+        /// <summary>
+        /// Constant DISABLED for DcgmMetricLevel
+        /// </summary>
+        public static readonly DcgmMetricLevel DISABLED = new DcgmMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constructs a custom DcgmMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public DcgmMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DcgmMetricLevel FindValue(string value)
+        {
+            return FindValue<DcgmMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DcgmMetricLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DeepHealthCheckType.
     /// </summary>
     public class DeepHealthCheckType : ConstantClass
@@ -9706,6 +10017,52 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator HomeEfsFileSystemCreation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HostMetricLevel.
+    /// </summary>
+    public class HostMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant ADVANCED for HostMetricLevel
+        /// </summary>
+        public static readonly HostMetricLevel ADVANCED = new HostMetricLevel("ADVANCED");
+
+        /// <summary>
+        /// Constant BASIC for HostMetricLevel
+        /// </summary>
+        public static readonly HostMetricLevel BASIC = new HostMetricLevel("BASIC");
+
+        /// <summary>
+        /// Constant DISABLED for HostMetricLevel
+        /// </summary>
+        public static readonly HostMetricLevel DISABLED = new HostMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constructs a custom HostMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public HostMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HostMetricLevel FindValue(string value)
+        {
+            return FindValue<HostMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HostMetricLevel(string value)
         {
             return FindValue(value);
         }
@@ -16029,6 +16386,88 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type NcclMetricLevel.
+    /// </summary>
+    public class NcclMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for NcclMetricLevel
+        /// </summary>
+        public static readonly NcclMetricLevel DISABLED = new NcclMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for NcclMetricLevel
+        /// </summary>
+        public static readonly NcclMetricLevel ENABLED = new NcclMetricLevel("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom NcclMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public NcclMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NcclMetricLevel FindValue(string value)
+        {
+            return FindValue<NcclMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NcclMetricLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type NetworkMetricLevel.
+    /// </summary>
+    public class NetworkMetricLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for NetworkMetricLevel
+        /// </summary>
+        public static readonly NetworkMetricLevel DISABLED = new NetworkMetricLevel("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for NetworkMetricLevel
+        /// </summary>
+        public static readonly NetworkMetricLevel ENABLED = new NetworkMetricLevel("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom NetworkMetricLevel for a value not among the defined constants.
+        /// </summary>
+        public NetworkMetricLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static NetworkMetricLevel FindValue(string value)
+        {
+            return FindValue<NetworkMetricLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator NetworkMetricLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type NodeUnavailabilityType.
     /// </summary>
     public class NodeUnavailabilityType : ConstantClass
@@ -21390,6 +21829,57 @@ namespace Amazon.SageMaker
     }
 
     /// <summary>
+    /// Constants used for properties of type ResourceAssociationStatus.
+    /// </summary>
+    public class ResourceAssociationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Active = new ResourceAssociationStatus("Active");
+
+        /// <summary>
+        /// Constant Deleting for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Deleting = new ResourceAssociationStatus("Deleting");
+
+        /// <summary>
+        /// Constant Failed for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Failed = new ResourceAssociationStatus("Failed");
+
+        /// <summary>
+        /// Constant Pending for ResourceAssociationStatus
+        /// </summary>
+        public static readonly ResourceAssociationStatus Pending = new ResourceAssociationStatus("Pending");
+
+        /// <summary>
+        /// Constructs a custom ResourceAssociationStatus for a value not among the defined constants.
+        /// </summary>
+        public ResourceAssociationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ResourceAssociationStatus FindValue(string value)
+        {
+            return FindValue<ResourceAssociationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ResourceAssociationStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ResourceCatalogSortBy.
     /// </summary>
     public class ResourceCatalogSortBy : ConstantClass
@@ -23538,6 +24028,52 @@ namespace Amazon.SageMaker
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SortTrialsBy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SpaceFeature.
+    /// </summary>
+    public class SpaceFeature : ConstantClass
+    {
+        /// <summary>
+        /// Constant QuickStartTemplates for SpaceFeature
+        /// </summary>
+        public static readonly SpaceFeature QuickStartTemplates = new SpaceFeature("QuickStartTemplates");
+
+        /// <summary>
+        /// Constant RemoteAccess for SpaceFeature
+        /// </summary>
+        public static readonly SpaceFeature RemoteAccess = new SpaceFeature("RemoteAccess");
+
+        /// <summary>
+        /// Constant SharedSpaceCreation for SpaceFeature
+        /// </summary>
+        public static readonly SpaceFeature SharedSpaceCreation = new SpaceFeature("SharedSpaceCreation");
+
+        /// <summary>
+        /// Constructs a custom SpaceFeature for a value not among the defined constants.
+        /// </summary>
+        public SpaceFeature(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SpaceFeature FindValue(string value)
+        {
+            return FindValue<SpaceFeature>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SpaceFeature(string value)
         {
             return FindValue(value);
         }

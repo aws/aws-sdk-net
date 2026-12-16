@@ -51,8 +51,14 @@ namespace Amazon.RedshiftDataAPIService.Model
     /// operation is required. </para> </li> <li> <para> When connecting to a cluster as a
     /// database user, specify the cluster identifier, the database name, and the database
     /// user name. Also, permission to call the <c>redshift:GetClusterCredentials</c> operation
-    /// is required. </para> </li> </ul> </li> </ul> <para> For more information about the
-    /// Amazon Redshift Data API and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using
+    /// is required. </para> </li> </ul> </li> <li> <para> Express configuration - to look
+    /// up schemas, tables, or columns in Amazon Redshift Serverless with express configuration,
+    /// set <c>Database</c> to the database that contains them, and omit <c>ClusterIdentifier</c>
+    /// and <c>WorkgroupName</c> or set <c>WorkgroupName</c> to <c>express-default</c>. Access
+    /// uses your IAM identity. Also, permission to call the <c>redshift-serverless:GetCredentials</c>
+    /// operation is required. <c>SecretArn</c> and <c>ConnectedDatabase</c> aren't supported.
+    /// </para> </li> </ul> <para> For more information about the Amazon Redshift Data API
+    /// and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using
     /// the Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>. </para>
     /// </summary>
     public partial class ListSchemasRequest : AmazonRedshiftDataAPIServiceRequest
@@ -76,7 +82,8 @@ namespace Amazon.RedshiftDataAPIService.Model
         /// Gets and sets the property ConnectedDatabase. 
         /// <para>
         /// A database name. The connected database is specified when you connect with your authentication
-        /// credentials. 
+        /// credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless
+        /// with express configuration.
         /// </para>
         /// </summary>
         public string ConnectedDatabase { get; set; }

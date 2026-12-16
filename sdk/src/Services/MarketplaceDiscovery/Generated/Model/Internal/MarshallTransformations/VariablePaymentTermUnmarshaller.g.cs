@@ -74,6 +74,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("paymentRequestApprovalStrategies", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);
+                    unmarshalledObject.PaymentRequestApprovalStrategies = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("type", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

@@ -30,12 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Provider-specific changes for updating a Continuum integration. Only S3 is supported.
+    /// The update Provider Configuration.
     /// </summary>
     public partial class UpdateProviderConfiguration
     {
         /// <summary>
-        /// Gets and sets the property S3. Replacement credentials for a customer-managed S3 integration.
+        /// Gets and sets the property S3. 
+        /// <para>
+        /// Replacement credentials for a customer-managed S3 integration. The bucket cannot be
+        /// changed.
+        /// </para>
         /// </summary>
         public UpdateS3Configuration S3 { get; set; }
 

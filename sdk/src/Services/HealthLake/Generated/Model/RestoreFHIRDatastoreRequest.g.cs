@@ -31,7 +31,8 @@ namespace Amazon.HealthLake.Model
 {
     /// <summary>
     /// Container for the parameters to the RestoreFHIRDatastore operation. Restore a backup-enabled
-    /// data store to a point in time. Creates a new data store from the backup.
+    /// data store to a point in time. Creates a new data store from the backup. This operation
+    /// is in preview and is available only to allowlisted accounts.
     /// </summary>
     public partial class RestoreFHIRDatastoreRequest : AmazonHealthLakeRequest
     {

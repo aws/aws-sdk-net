@@ -85,5 +85,33 @@ namespace Amazon.Glue.Model
         /// Checks to see if the DataType property is set.
         /// </summary>
         internal bool IsSetDataType() => this.DataType != null;
+
+        /// <summary>
+        /// Gets and sets the property NullCount. 
+        /// <para>
+        /// The number of rows with a null value in the column. Null values are not included in
+        /// any bin.
+        /// </para>
+        /// </summary>
+        public int? NullCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NullCount property is set.
+        /// </summary>
+        internal bool IsSetNullCount() => this.NullCount.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property TailCount. 
+        /// <para>
+        /// The number of rows in values that are not included in the bins because they are less
+        /// frequent than the values returned. Applies only to value distributions.
+        /// </para>
+        /// </summary>
+        public int? TailCount { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TailCount property is set.
+        /// </summary>
+        internal bool IsSetTailCount() => this.TailCount.HasValue;
     }
 }

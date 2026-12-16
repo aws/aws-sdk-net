@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-16"?>
+<property-value-rules>
+  <property-value-rule>
+    <property>Amazon.CODAAccess.Model.IssueGrantContextRequest.AccessGroupArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:access-group/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CODAAccess.Model.IssueGrantContextRequest.CapabilityGrantArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:capability-grant/[a-z0-9]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CODAAccess.Model.GrantContext.RequestId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CODAAccess.Model.GrantContext.RoleArn</property>
+    <min>20</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z0-9-]*:iam::[0-9]{12}:role/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CODAAccess.Model.ProvidedContext.ContextAssertion</property>
+    <min>1</min>
+    <max>8192</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.CODAAccess.Model.ProvidedContext.ProviderArn</property>
+    <min>1</min>
+    <max>1011</max>
+    <pattern>^arn:aws[a-z0-9-]*:iam::[a-z0-9]*:contextProvider/[\w+=,.@-]+$</pattern>
+  </property-value-rule>
+</property-value-rules>

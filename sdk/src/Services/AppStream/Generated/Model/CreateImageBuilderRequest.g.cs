@@ -109,9 +109,10 @@ namespace Amazon.AppStream.Model
         /// </para>
         ///  <note> 
         /// <para>
-        /// Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the
-        /// agent version or managed image update released on or after January 16, 2024 to support
-        /// IMDSv2 enforcement.
+        /// Starting July 8, 2026, resources created with compatible images default to IMDSv2
+        /// only when this parameter is not explicitly set. A compatible image uses a base image
+        /// or managed image update released on or after January 16, 2024. To retain IMDSv1 access,
+        /// explicitly set this parameter to false.
         /// </para>
         ///  </note>
         /// </summary>

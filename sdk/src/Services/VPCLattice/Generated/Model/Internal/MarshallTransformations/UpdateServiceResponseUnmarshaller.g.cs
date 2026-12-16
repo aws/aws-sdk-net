@@ -94,6 +94,13 @@ namespace Amazon.VPCLattice.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("maxRequestDurationSeconds", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableIntUnmarshaller.Instance;
+                    unmarshalledObject.MaxRequestDurationSeconds = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("name", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

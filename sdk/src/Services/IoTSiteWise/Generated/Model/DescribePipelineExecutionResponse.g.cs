@@ -35,6 +35,49 @@ namespace Amazon.IoTSiteWise.Model
     public partial class DescribePipelineExecutionResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property ArtifactsPersistenceConfiguration. 
+        /// <para>
+        /// The effective artifacts persistence configuration captured when this execution was
+        /// started. This value is unaffected by subsequent updates to the pipeline.
+        /// </para>
+        /// </summary>
+        public ArtifactsPersistenceConfiguration ArtifactsPersistenceConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ArtifactsPersistenceConfiguration property is set.
+        /// </summary>
+        internal bool IsSetArtifactsPersistenceConfiguration() => this.ArtifactsPersistenceConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property ArtifactsPersistenceExpiresAt. 
+        /// <para>
+        /// The timestamp when the pipeline execution's retained artifacts expire. This field
+        /// is present after an expiration time has been assigned to the execution.
+        /// </para>
+        /// </summary>
+        public DateTime? ArtifactsPersistenceExpiresAt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ArtifactsPersistenceExpiresAt property is set.
+        /// </summary>
+        internal bool IsSetArtifactsPersistenceExpiresAt() => this.ArtifactsPersistenceExpiresAt.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property ArtifactsPersistenceStatus. 
+        /// <para>
+        /// The current status of the pipeline execution's retained artifacts. Use this value
+        /// to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is
+        /// absent for executions that do not participate in retained-artifact lifecycle management.
+        /// </para>
+        /// </summary>
+        public ArtifactsPersistenceStatus ArtifactsPersistenceStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ArtifactsPersistenceStatus property is set.
+        /// </summary>
+        internal bool IsSetArtifactsPersistenceStatus() => this.ArtifactsPersistenceStatus != null;
+
+        /// <summary>
         /// Gets and sets the property ComputeNodeExecutionDetails. 
         /// <para>
         /// A list of compute node execution details within this pipeline execution.

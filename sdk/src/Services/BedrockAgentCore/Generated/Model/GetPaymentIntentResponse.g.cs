@@ -35,7 +35,10 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class GetPaymentIntentResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property PaymentIntent. The requested payment intent.
+        /// Gets and sets the property PaymentIntent. 
+        /// <para>
+        /// The requested payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntent PaymentIntent { get; set; }

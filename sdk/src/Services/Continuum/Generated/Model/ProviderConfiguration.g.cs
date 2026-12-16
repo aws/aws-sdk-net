@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class ProviderConfiguration
     {
         /// <summary>
-        /// Gets and sets the property Github. Configuration for a GitHub.com integration.
+        /// Gets and sets the property Github. 
+        /// <para>
+        /// Configuration for a GitHub.com integration using the OAuth authorization code flow.
+        /// </para>
         /// </summary>
         public GitHubConfiguration Github { get; set; }
 
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGithub() => this.Github != null;
 
         /// <summary>
-        /// Gets and sets the property Gitlab. Configuration for a GitLab integration.
+        /// Gets and sets the property Gitlab. 
+        /// <para>
+        /// Configuration for a GitLab integration using a pasted access token.
+        /// </para>
         /// </summary>
         public GitLabConfiguration Gitlab { get; set; }
 
@@ -56,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetGitlab() => this.Gitlab != null;
 
         /// <summary>
-        /// Gets and sets the property S3. Configuration for a customer-managed S3 integration.
+        /// Gets and sets the property S3. 
+        /// <para>
+        /// Configuration for a customer-managed S3 integration.
+        /// </para>
         /// </summary>
         public S3Configuration S3 { get; set; }
 

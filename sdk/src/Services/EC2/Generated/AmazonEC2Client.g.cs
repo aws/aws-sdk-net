@@ -24433,6 +24433,14 @@ namespace Amazon.EC2
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <b>Performance status checks</b> - Amazon EC2 monitors for hardware issues that affect
+        /// the performance of accelerated computing instances without making the instance unreachable.
+        /// Performance status checks run only on supported accelerated instance types. For more
+        /// information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html">Status
+        /// checks for your instances</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <b>Scheduled events</b> - Amazon EC2 can schedule events (such as reboot, stop, or
         /// terminate) for your instances related to hardware issues, software updates, or system
         /// maintenance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html">Scheduled
@@ -24505,6 +24513,14 @@ namespace Amazon.EC2
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <b>Performance status checks</b> - Amazon EC2 monitors for hardware issues that affect
+        /// the performance of accelerated computing instances without making the instance unreachable.
+        /// Performance status checks run only on supported accelerated instance types. For more
+        /// information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html">Status
+        /// checks for your instances</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <b>Scheduled events</b> - Amazon EC2 can schedule events (such as reboot, stop, or
         /// terminate) for your instances related to hardware issues, software updates, or system
         /// maintenance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html">Scheduled
@@ -24571,6 +24587,14 @@ namespace Amazon.EC2
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <b>Performance status checks</b> - Amazon EC2 monitors for hardware issues that affect
+        /// the performance of accelerated computing instances without making the instance unreachable.
+        /// Performance status checks run only on supported accelerated instance types. For more
+        /// information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html">Status
+        /// checks for your instances</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <b>Scheduled events</b> - Amazon EC2 can schedule events (such as reboot, stop, or
         /// terminate) for your instances related to hardware issues, software updates, or system
         /// maintenance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html">Scheduled
@@ -24631,6 +24655,14 @@ namespace Amazon.EC2
         ///  <b>Application status checks</b> - Amazon EC2 reports application-level health status
         /// for instances, indicating whether applications running on the instance are functioning
         /// properly.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <b>Performance status checks</b> - Amazon EC2 monitors for hardware issues that affect
+        /// the performance of accelerated computing instances without making the instance unreachable.
+        /// Performance status checks run only on supported accelerated instance types. For more
+        /// information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html">Status
+        /// checks for your instances</a> in the <i>Amazon EC2 User Guide</i>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -34550,6 +34582,152 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Disables the specified feature of the Amazon EC2 integration with Amazon Web Services
+        /// Organizations for your organization in the specified Amazon Web Services Region. Call
+        /// this operation from the management account or the delegated administrator for Amazon
+        /// EC2.
+        /// 
+        ///  
+        /// <para>
+        /// Disabling image organization path stamping stops Amazon EC2 from recording the organization
+        /// path on new AMIs. AMIs that already have an organization path keep it.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+        /// image organization path stamping</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableAwsOrganizationsFeature service method.</param>
+        /// <returns>The response from the DisableAwsOrganizationsFeature service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsFeature">REST API Reference for DisableAwsOrganizationsFeature Operation</seealso>
+        public virtual DisableAwsOrganizationsFeatureResponse DisableAwsOrganizationsFeature(DisableAwsOrganizationsFeatureRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableAwsOrganizationsFeatureRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableAwsOrganizationsFeatureResponseUnmarshaller.Instance;
+
+            return Invoke<DisableAwsOrganizationsFeatureResponse>(request, options);
+        }
+#else
+        internal virtual DisableAwsOrganizationsFeatureResponse DisableAwsOrganizationsFeature(DisableAwsOrganizationsFeatureRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableAwsOrganizationsFeatureRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableAwsOrganizationsFeatureResponseUnmarshaller.Instance;
+
+            return Invoke<DisableAwsOrganizationsFeatureResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Disables the specified feature of the Amazon EC2 integration with Amazon Web Services
+        /// Organizations for your organization in the specified Amazon Web Services Region. Call
+        /// this operation from the management account or the delegated administrator for Amazon
+        /// EC2.
+        /// 
+        ///  
+        /// <para>
+        /// Disabling image organization path stamping stops Amazon EC2 from recording the organization
+        /// path on new AMIs. AMIs that already have an organization path keep it.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+        /// image organization path stamping</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableAwsOrganizationsFeature service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisableAwsOrganizationsFeature service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsFeature">REST API Reference for DisableAwsOrganizationsFeature Operation</seealso>
+        public virtual Task<DisableAwsOrganizationsFeatureResponse> DisableAwsOrganizationsFeatureAsync(DisableAwsOrganizationsFeatureRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableAwsOrganizationsFeatureRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableAwsOrganizationsFeatureResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisableAwsOrganizationsFeatureResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Disables the Amazon EC2 integration with Amazon Web Services Organizations for your
+        /// organization in the specified Amazon Web Services Region. Call this operation from
+        /// the management account. You must first disable every feature of the integration with
+        /// <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html">DisableAwsOrganizationsFeature</a>.
+        /// While any feature is enabled, this operation returns <c>OperationNotPermitted</c>.
+        /// 
+        ///  
+        /// <para>
+        /// After you turn off the integration, Amazon EC2 no longer reads your organization's
+        /// structure in that Region. AMIs that already have an organization path keep it.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable">Turn
+        /// off the integration</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableAwsOrganizationsManagement service method.</param>
+        /// <returns>The response from the DisableAwsOrganizationsManagement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsManagement">REST API Reference for DisableAwsOrganizationsManagement Operation</seealso>
+        public virtual DisableAwsOrganizationsManagementResponse DisableAwsOrganizationsManagement(DisableAwsOrganizationsManagementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableAwsOrganizationsManagementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableAwsOrganizationsManagementResponseUnmarshaller.Instance;
+
+            return Invoke<DisableAwsOrganizationsManagementResponse>(request, options);
+        }
+#else
+        internal virtual DisableAwsOrganizationsManagementResponse DisableAwsOrganizationsManagement(DisableAwsOrganizationsManagementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableAwsOrganizationsManagementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableAwsOrganizationsManagementResponseUnmarshaller.Instance;
+
+            return Invoke<DisableAwsOrganizationsManagementResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Disables the Amazon EC2 integration with Amazon Web Services Organizations for your
+        /// organization in the specified Amazon Web Services Region. Call this operation from
+        /// the management account. You must first disable every feature of the integration with
+        /// <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html">DisableAwsOrganizationsFeature</a>.
+        /// While any feature is enabled, this operation returns <c>OperationNotPermitted</c>.
+        /// 
+        ///  
+        /// <para>
+        /// After you turn off the integration, Amazon EC2 no longer reads your organization's
+        /// structure in that Region. AMIs that already have an organization path keep it.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable">Turn
+        /// off the integration</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DisableAwsOrganizationsManagement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DisableAwsOrganizationsManagement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsManagement">REST API Reference for DisableAwsOrganizationsManagement Operation</seealso>
+        public virtual Task<DisableAwsOrganizationsManagementResponse> DisableAwsOrganizationsManagementAsync(DisableAwsOrganizationsManagementRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DisableAwsOrganizationsManagementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DisableAwsOrganizationsManagementResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DisableAwsOrganizationsManagementResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Disables EC2 Capacity Manager for your account. This stops data ingestion and removes
         /// access to capacity analytics and optimization recommendations. Previously collected
         /// data is retained but no new data will be processed.
@@ -37198,6 +37376,158 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Enables the specified feature of the Amazon EC2 integration with Amazon Web Services
+        /// Organizations for your organization in the specified Amazon Web Services Region. Feature
+        /// enablement is per Region, so enable the feature in each Region where you want it to
+        /// apply. Call this operation from the management account or the delegated administrator
+        /// for Amazon EC2. You must first turn on the integration with <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html">EnableAwsOrganizationsManagement</a>.
+        /// 
+        ///  
+        /// <para>
+        /// After you enable image organization path stamping, you can see the organization path
+        /// of the owning account on AMIs that accounts in your organization create in that Region.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+        /// image organization path stamping</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableAwsOrganizationsFeature service method.</param>
+        /// <returns>The response from the EnableAwsOrganizationsFeature service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsFeature">REST API Reference for EnableAwsOrganizationsFeature Operation</seealso>
+        public virtual EnableAwsOrganizationsFeatureResponse EnableAwsOrganizationsFeature(EnableAwsOrganizationsFeatureRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableAwsOrganizationsFeatureRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableAwsOrganizationsFeatureResponseUnmarshaller.Instance;
+
+            return Invoke<EnableAwsOrganizationsFeatureResponse>(request, options);
+        }
+#else
+        internal virtual EnableAwsOrganizationsFeatureResponse EnableAwsOrganizationsFeature(EnableAwsOrganizationsFeatureRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableAwsOrganizationsFeatureRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableAwsOrganizationsFeatureResponseUnmarshaller.Instance;
+
+            return Invoke<EnableAwsOrganizationsFeatureResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Enables the specified feature of the Amazon EC2 integration with Amazon Web Services
+        /// Organizations for your organization in the specified Amazon Web Services Region. Feature
+        /// enablement is per Region, so enable the feature in each Region where you want it to
+        /// apply. Call this operation from the management account or the delegated administrator
+        /// for Amazon EC2. You must first turn on the integration with <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html">EnableAwsOrganizationsManagement</a>.
+        /// 
+        ///  
+        /// <para>
+        /// After you enable image organization path stamping, you can see the organization path
+        /// of the owning account on AMIs that accounts in your organization create in that Region.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+        /// image organization path stamping</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableAwsOrganizationsFeature service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the EnableAwsOrganizationsFeature service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsFeature">REST API Reference for EnableAwsOrganizationsFeature Operation</seealso>
+        public virtual Task<EnableAwsOrganizationsFeatureResponse> EnableAwsOrganizationsFeatureAsync(EnableAwsOrganizationsFeatureRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableAwsOrganizationsFeatureRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableAwsOrganizationsFeatureResponseUnmarshaller.Instance;
+
+            return InvokeAsync<EnableAwsOrganizationsFeatureResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Enables the Amazon EC2 integration with Amazon Web Services Organizations for your
+        /// organization in the specified Amazon Web Services Region. Call this operation from
+        /// the management account, after you enable trusted access for the service principal
+        /// <c>organizations.ec2.amazonaws.com</c> in Amazon Web Services Organizations.
+        /// 
+        ///  
+        /// <para>
+        /// This operation creates the service-linked role <c>AWSServiceRoleForEC2Organizations</c>
+        /// in the management account if it doesn't exist yet. No feature is enabled by default.
+        /// To enable image organization path stamping in the same call, pass <c>image-organization-path-stamping</c>
+        /// in the <c>Features</c> parameter.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html">Set
+        /// up the Amazon EC2 integration with Amazon Web Services Organizations</a> in the <i>Amazon
+        /// EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableAwsOrganizationsManagement service method.</param>
+        /// <returns>The response from the EnableAwsOrganizationsManagement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsManagement">REST API Reference for EnableAwsOrganizationsManagement Operation</seealso>
+        public virtual EnableAwsOrganizationsManagementResponse EnableAwsOrganizationsManagement(EnableAwsOrganizationsManagementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableAwsOrganizationsManagementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableAwsOrganizationsManagementResponseUnmarshaller.Instance;
+
+            return Invoke<EnableAwsOrganizationsManagementResponse>(request, options);
+        }
+#else
+        internal virtual EnableAwsOrganizationsManagementResponse EnableAwsOrganizationsManagement(EnableAwsOrganizationsManagementRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableAwsOrganizationsManagementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableAwsOrganizationsManagementResponseUnmarshaller.Instance;
+
+            return Invoke<EnableAwsOrganizationsManagementResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Enables the Amazon EC2 integration with Amazon Web Services Organizations for your
+        /// organization in the specified Amazon Web Services Region. Call this operation from
+        /// the management account, after you enable trusted access for the service principal
+        /// <c>organizations.ec2.amazonaws.com</c> in Amazon Web Services Organizations.
+        /// 
+        ///  
+        /// <para>
+        /// This operation creates the service-linked role <c>AWSServiceRoleForEC2Organizations</c>
+        /// in the management account if it doesn't exist yet. No feature is enabled by default.
+        /// To enable image organization path stamping in the same call, pass <c>image-organization-path-stamping</c>
+        /// in the <c>Features</c> parameter.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html">Set
+        /// up the Amazon EC2 integration with Amazon Web Services Organizations</a> in the <i>Amazon
+        /// EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the EnableAwsOrganizationsManagement service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the EnableAwsOrganizationsManagement service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsManagement">REST API Reference for EnableAwsOrganizationsManagement Operation</seealso>
+        public virtual Task<EnableAwsOrganizationsManagementResponse> EnableAwsOrganizationsManagementAsync(EnableAwsOrganizationsManagementRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = EnableAwsOrganizationsManagementRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = EnableAwsOrganizationsManagementResponseUnmarshaller.Instance;
+
+            return InvokeAsync<EnableAwsOrganizationsManagementResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Enables EC2 Capacity Manager for your account. This starts data ingestion for your
         /// EC2 capacity usage across On-Demand, Spot, and Capacity Reservations. Initial data
         /// processing may take several hours to complete.
@@ -39140,6 +39470,68 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = GetAwsNetworkPerformanceDataResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetAwsNetworkPerformanceDataResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Gets the state of the specified feature of the Amazon EC2 integration with Amazon
+        /// Web Services Organizations for your organization in the specified Amazon Web Services
+        /// Region. Call this operation from the management account or the delegated administrator
+        /// for Amazon EC2.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+        /// image organization path stamping</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAwsOrganizationsFeatureState service method.</param>
+        /// <returns>The response from the GetAwsOrganizationsFeatureState service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetAwsOrganizationsFeatureState">REST API Reference for GetAwsOrganizationsFeatureState Operation</seealso>
+        public virtual GetAwsOrganizationsFeatureStateResponse GetAwsOrganizationsFeatureState(GetAwsOrganizationsFeatureStateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetAwsOrganizationsFeatureStateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetAwsOrganizationsFeatureStateResponseUnmarshaller.Instance;
+
+            return Invoke<GetAwsOrganizationsFeatureStateResponse>(request, options);
+        }
+#else
+        internal virtual GetAwsOrganizationsFeatureStateResponse GetAwsOrganizationsFeatureState(GetAwsOrganizationsFeatureStateRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetAwsOrganizationsFeatureStateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetAwsOrganizationsFeatureStateResponseUnmarshaller.Instance;
+
+            return Invoke<GetAwsOrganizationsFeatureStateResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Gets the state of the specified feature of the Amazon EC2 integration with Amazon
+        /// Web Services Organizations for your organization in the specified Amazon Web Services
+        /// Region. Call this operation from the management account or the delegated administrator
+        /// for Amazon EC2.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage
+        /// image organization path stamping</a> in the <i>Amazon EC2 User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetAwsOrganizationsFeatureState service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetAwsOrganizationsFeatureState service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetAwsOrganizationsFeatureState">REST API Reference for GetAwsOrganizationsFeatureState Operation</seealso>
+        public virtual Task<GetAwsOrganizationsFeatureStateResponse> GetAwsOrganizationsFeatureStateAsync(GetAwsOrganizationsFeatureStateRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetAwsOrganizationsFeatureStateRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetAwsOrganizationsFeatureStateResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetAwsOrganizationsFeatureStateResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -47310,6 +47702,90 @@ namespace Amazon.EC2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Modifies an attribute of the specified security group. To modify the maximum number
+        /// of inbound or outbound rules, specify <c>MaxRules</c>. If you don't specify an attribute,
+        /// the request fails. Use <c>MaxRules</c> to set a limit for one security group that
+        /// differs from your quota for inbound or outbound rules per security group. The value
+        /// applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound
+        /// rules.
+        /// 
+        ///  
+        /// <para>
+        /// The update is asynchronous. The operation returns <c>maxRulesUpdate</c> with a status
+        /// of <c>modify-in-progress</c>. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The update fails if the security group has more rules than the new value, or if a
+        /// network interface that uses the security group would exceed its quota for security
+        /// group rules per network interface. If another update is in progress, the request fails
+        /// with an <c>IncorrectState</c> error. To remove <c>MaxRules</c>, use <a>ResetSecurityGroupAttribute</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifySecurityGroupAttribute service method.</param>
+        /// <returns>The response from the ModifySecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttribute">REST API Reference for ModifySecurityGroupAttribute Operation</seealso>
+        public virtual ModifySecurityGroupAttributeResponse ModifySecurityGroupAttribute(ModifySecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ModifySecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ModifySecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ModifySecurityGroupAttributeResponse>(request, options);
+        }
+#else
+        internal virtual ModifySecurityGroupAttributeResponse ModifySecurityGroupAttribute(ModifySecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ModifySecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ModifySecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ModifySecurityGroupAttributeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Modifies an attribute of the specified security group. To modify the maximum number
+        /// of inbound or outbound rules, specify <c>MaxRules</c>. If you don't specify an attribute,
+        /// the request fails. Use <c>MaxRules</c> to set a limit for one security group that
+        /// differs from your quota for inbound or outbound rules per security group. The value
+        /// applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound
+        /// rules.
+        /// 
+        ///  
+        /// <para>
+        /// The update is asynchronous. The operation returns <c>maxRulesUpdate</c> with a status
+        /// of <c>modify-in-progress</c>. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The update fails if the security group has more rules than the new value, or if a
+        /// network interface that uses the security group would exceed its quota for security
+        /// group rules per network interface. If another update is in progress, the request fails
+        /// with an <c>IncorrectState</c> error. To remove <c>MaxRules</c>, use <a>ResetSecurityGroupAttribute</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ModifySecurityGroupAttribute service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ModifySecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifySecurityGroupAttribute">REST API Reference for ModifySecurityGroupAttribute Operation</seealso>
+        public virtual Task<ModifySecurityGroupAttributeResponse> ModifySecurityGroupAttributeAsync(ModifySecurityGroupAttributeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ModifySecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ModifySecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ModifySecurityGroupAttributeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Modifies the rules of a security group.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ModifySecurityGroupRules service method.</param>
@@ -50142,8 +50618,8 @@ namespace Amazon.EC2
         /// advertise it. You must ensure that the address range is registered to you and that
         /// you created an RPKI ROA to authorize Amazon ASNs 16509 and 14618 to advertise the
         /// address range. For the Amazon Web Services GovCloud (US) Regions, authorize only ASN
-        /// 8987. For the Amazon Web Services European Sovereign Cloud, authorize ASNs 16509 and
-        /// 214101. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">Bring
+        /// 8987. For the Amazon Web Services European Sovereign Cloud, authorize only ASN 214101.
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">Bring
         /// your own IP addresses (BYOIP)</a> in the <i>Amazon EC2 User Guide</i>.
         /// </para>
         ///  
@@ -50187,8 +50663,8 @@ namespace Amazon.EC2
         /// advertise it. You must ensure that the address range is registered to you and that
         /// you created an RPKI ROA to authorize Amazon ASNs 16509 and 14618 to advertise the
         /// address range. For the Amazon Web Services GovCloud (US) Regions, authorize only ASN
-        /// 8987. For the Amazon Web Services European Sovereign Cloud, authorize ASNs 16509 and
-        /// 214101. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">Bring
+        /// 8987. For the Amazon Web Services European Sovereign Cloud, authorize only ASN 214101.
+        /// For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">Bring
         /// your own IP addresses (BYOIP)</a> in the <i>Amazon EC2 User Guide</i>.
         /// </para>
         ///  
@@ -52930,6 +53406,82 @@ namespace Amazon.EC2
             options.ResponseUnmarshaller = ResetNetworkInterfaceAttributeResponseUnmarshaller.Instance;
 
             return InvokeAsync<ResetNetworkInterfaceAttributeResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Resets an attribute of the specified security group to its default value. To reset
+        /// <c>MaxRules</c> and use your account-level quota for inbound or outbound rules per
+        /// security group, specify <c>maxRules</c> for <c>Attribute</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The reset is asynchronous. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The reset fails if the security group has more rules than that quota, or if a network
+        /// interface that uses the security group would exceed one of its security group quotas.
+        /// If another update is in progress, the request fails with an <c>IncorrectState</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ResetSecurityGroupAttribute service method.</param>
+        /// <returns>The response from the ResetSecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttribute">REST API Reference for ResetSecurityGroupAttribute Operation</seealso>
+        public virtual ResetSecurityGroupAttributeResponse ResetSecurityGroupAttribute(ResetSecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ResetSecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ResetSecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ResetSecurityGroupAttributeResponse>(request, options);
+        }
+#else
+        internal virtual ResetSecurityGroupAttributeResponse ResetSecurityGroupAttribute(ResetSecurityGroupAttributeRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ResetSecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ResetSecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return Invoke<ResetSecurityGroupAttributeResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Resets an attribute of the specified security group to its default value. To reset
+        /// <c>MaxRules</c> and use your account-level quota for inbound or outbound rules per
+        /// security group, specify <c>maxRules</c> for <c>Attribute</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The reset is asynchronous. To check the result, use <a>DescribeSecurityGroups</a>.
+        /// The reset fails if the security group has more rules than that quota, or if a network
+        /// interface that uses the security group would exceed one of its security group quotas.
+        /// If another update is in progress, the request fails with an <c>IncorrectState</c>
+        /// error.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about <c>MaxRules</c> and security group quotas, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups">Amazon
+        /// VPC quotas</a> in the <i>Amazon VPC User Guide</i>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ResetSecurityGroupAttribute service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ResetSecurityGroupAttribute service method, as returned by EC2.</returns>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ResetSecurityGroupAttribute">REST API Reference for ResetSecurityGroupAttribute Operation</seealso>
+        public virtual Task<ResetSecurityGroupAttributeResponse> ResetSecurityGroupAttributeAsync(ResetSecurityGroupAttributeRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ResetSecurityGroupAttributeRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ResetSecurityGroupAttributeResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ResetSecurityGroupAttributeResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

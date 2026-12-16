@@ -49,6 +49,21 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetActionId() => this.ActionId != null;
 
         /// <summary>
+        /// Gets and sets the property ActionName. 
+        /// <para>
+        /// The name of the action within the test template. Present for custom test templates
+        /// only.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 255)]
+        public string ActionName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ActionName property is set.
+        /// </summary>
+        internal bool IsSetActionName() => this.ActionName != null;
+
+        /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
         /// A description of the fault action.
@@ -60,6 +75,26 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the Description property is set.
         /// </summary>
         internal bool IsSetDescription() => this.Description != null;
+
+        /// <summary>
+        /// Gets and sets the property Parameters. 
+        /// <para>
+        /// The parameters of the FIS action. Present for custom test templates only.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 60)]
+        public Dictionary<string, string> Parameters { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Parameters property is set.
+        /// </summary>
+        internal bool IsSetParameters() => this.Parameters != null && (this.Parameters.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
         /// Gets and sets the property ResourceType. 
@@ -74,5 +109,26 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the ResourceType property is set.
         /// </summary>
         internal bool IsSetResourceType() => this.ResourceType != null;
+
+        /// <summary>
+        /// Gets and sets the property StartAfter. 
+        /// <para>
+        /// The names of the actions in the same test template that must finish before this action
+        /// starts.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 9)]
+        public List<string> StartAfter { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the StartAfter property is set.
+        /// </summary>
+        internal bool IsSetStartAfter() => this.StartAfter != null && (this.StartAfter.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

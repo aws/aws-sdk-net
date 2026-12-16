@@ -1133,6 +1133,36 @@ namespace Amazon.PaymentCryptography
         /// </para>
         ///  
         /// <para>
+        /// You can use the <c>CreateKey</c> operation to generate a <c>TR31_11_ZKA_MASTER_KEY</c>
+        /// key used for session key derivation.
+        /// </para>
+        ///  
+        /// <para>
+        /// Set the following parameters:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>KeyClass</c>: <c>SYMMETRIC_KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyAlgorithm</c>: <c>TDES_2KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyModesOfUse</c>: <c>DeriveKey</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyUsage</c>: <c>TR31_11_ZKA_MASTER_KEY</c> 
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>TDES_2KEY</c> is the only key algorithm allowed, and <c>DeriveKey</c> is the only
+        /// key mode of use allowed, for this key usage.
+        /// </para>
+        ///  
+        /// <para>
         ///  <b>Cross-account use</b>: This operation can't be used across different Amazon Web
         /// Services accounts.
         /// </para>
@@ -1303,6 +1333,36 @@ namespace Amazon.PaymentCryptography
         /// Web Services Payment Cryptography you can optionally set the <c>DeriveKeyUsage</c>
         /// parameter, which defines the key usage bound to the symmetric key that will be derived
         /// using the ECC key pair.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can use the <c>CreateKey</c> operation to generate a <c>TR31_11_ZKA_MASTER_KEY</c>
+        /// key used for session key derivation.
+        /// </para>
+        ///  
+        /// <para>
+        /// Set the following parameters:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>KeyClass</c>: <c>SYMMETRIC_KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyAlgorithm</c>: <c>TDES_2KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyModesOfUse</c>: <c>DeriveKey</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyUsage</c>: <c>TR31_11_ZKA_MASTER_KEY</c> 
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        ///  <c>TDES_2KEY</c> is the only key algorithm allowed, and <c>DeriveKey</c> is the only
+        /// key mode of use allowed, for this key usage.
         /// </para>
         ///  
         /// <para>
@@ -5892,6 +5952,41 @@ namespace Amazon.PaymentCryptography
         /// </para>
         ///  </li> </ul> 
         /// <para>
+        ///  <b>To import keys with key usage <c>TR31_11_ZKA_MASTER_KEY</c> </b> 
+        /// </para>
+        ///  
+        /// <para>
+        /// Using this operation, you can import a <c>TR31_11_ZKA_MASTER_KEY</c> key as a <c>Tr31KeyBlock</c>,
+        /// <c>DiffieHellmanTr31KeyBlock</c>, <c>Tr34KeyBlock</c>, or <c>KeyCryptogram</c>. You
+        /// can use the imported key for session key derivation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The key under import must have the following attributes:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>KeyClass</c>: <c>SYMMETRIC_KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyAlgorithm</c>: <c>TDES_2KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyModesOfUse</c>: <c>DeriveKey</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyUsage</c>: <c>TR31_11_ZKA_MASTER_KEY</c> 
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// When you use <c>KeyCryptogram</c>, provide these values in <c>KeyAttributes</c> for
+        /// the key under import.
+        /// </para>
+        ///  
+        /// <para>
         ///  <b>Cross-account use:</b> This operation supports cross-account use when the key
         /// has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based
         /// policies</a>.
@@ -6265,6 +6360,41 @@ namespace Amazon.PaymentCryptography
         /// signed the public key certificate of the receiving ECC key pair.
         /// </para>
         ///  </li> </ul> 
+        /// <para>
+        ///  <b>To import keys with key usage <c>TR31_11_ZKA_MASTER_KEY</c> </b> 
+        /// </para>
+        ///  
+        /// <para>
+        /// Using this operation, you can import a <c>TR31_11_ZKA_MASTER_KEY</c> key as a <c>Tr31KeyBlock</c>,
+        /// <c>DiffieHellmanTr31KeyBlock</c>, <c>Tr34KeyBlock</c>, or <c>KeyCryptogram</c>. You
+        /// can use the imported key for session key derivation.
+        /// </para>
+        ///  
+        /// <para>
+        /// The key under import must have the following attributes:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>KeyClass</c>: <c>SYMMETRIC_KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyAlgorithm</c>: <c>TDES_2KEY</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyModesOfUse</c>: <c>DeriveKey</c> 
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>KeyUsage</c>: <c>TR31_11_ZKA_MASTER_KEY</c> 
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// When you use <c>KeyCryptogram</c>, provide these values in <c>KeyAttributes</c> for
+        /// the key under import.
+        /// </para>
+        ///  
         /// <para>
         ///  <b>Cross-account use:</b> This operation supports cross-account use when the key
         /// has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based

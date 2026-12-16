@@ -96,6 +96,41 @@ namespace Amazon.WorkSpaces.Model
         internal bool IsSetAgenticContextIds() => this.AgenticContextIds != null && (this.AgenticContextIds.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property AgenticManagementMode. 
+        /// <para>
+        /// The management mode of WorkSpaces that you create with this persona configuration.
+        /// The management mode specifies who manages the agent. Valid values:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>AMAZON_MANAGED</c> – WorkSpaces applies the configuration's models, connectors,
+        /// contexts, and policies to the WorkSpace, and routes the agent's model requests through
+        /// the WorkSpaces gateway.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SELF_MANAGED</c> – You manage how the agent is configured and used, and users
+        /// sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't
+        /// apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this
+        /// configuration don't enforce its WorkSpace-enforced or agent-enforced policies.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// If you don't specify a management mode, the persona configuration is <c>AMAZON_MANAGED</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can't change the management mode after you create the configuration.
+        /// </para>
+        /// </summary>
+        public AgenticManagementMode AgenticManagementMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AgenticManagementMode property is set.
+        /// </summary>
+        internal bool IsSetAgenticManagementMode() => this.AgenticManagementMode != null;
+
+        /// <summary>
         /// Gets and sets the property ClientToken. 
         /// <para>
         /// A unique, case-sensitive identifier that you provide to ensure that the operation

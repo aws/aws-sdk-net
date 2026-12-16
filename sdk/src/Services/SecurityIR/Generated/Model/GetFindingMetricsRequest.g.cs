@@ -31,12 +31,20 @@ namespace Amazon.SecurityIR.Model
 {
     /// <summary>
     /// Container for the parameters to the GetFindingMetrics operation. Returns finding-lifecycle
-    /// metrics for a membership over a date range.
+    /// metrics for a membership over a specified date range. This read-only operation provides
+    /// aggregate counts that describe how security findings progressed through the finding
+    /// lifecycle, from ingestion through triage, investigation, and escalation, including
+    /// false-positive, true-positive, and in-progress counts. The metrics are scoped to a
+    /// single membership and to a day-aligned UTC date range.
     /// </summary>
     public partial class GetFindingMetricsRequest : AmazonSecurityIRRequest
     {
         /// <summary>
-        /// Gets and sets the property EndDate. The end of the day-aligned UTC window, inclusive.
+        /// Gets and sets the property EndDate. 
+        /// <para>
+        /// The end of the date range to retrieve metrics for. This value is the end of a day-aligned
+        /// UTC window and is inclusive.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? EndDate { get; set; }
@@ -47,7 +55,10 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetEndDate() => this.EndDate.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MembershipId. The membership ID to retrieve metrics for.
+        /// Gets and sets the property MembershipId. 
+        /// <para>
+        /// The unique identifier of the membership to retrieve finding-lifecycle metrics for.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 34)]
         public string MembershipId { get; set; }
@@ -58,7 +69,11 @@ namespace Amazon.SecurityIR.Model
         internal bool IsSetMembershipId() => this.MembershipId != null;
 
         /// <summary>
-        /// Gets and sets the property StartDate. The start of the day-aligned UTC window, inclusive.
+        /// Gets and sets the property StartDate. 
+        /// <para>
+        /// The start of the date range to retrieve metrics for. This value is the beginning of
+        /// a day-aligned UTC window and is inclusive.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? StartDate { get; set; }

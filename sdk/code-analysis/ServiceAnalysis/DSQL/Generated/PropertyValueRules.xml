@@ -18,6 +18,11 @@
     <max>20480</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.DSQL.Model.CreateClusterRequest.RecoveryPeriodInDays</property>
+    <min>0</min>
+    <max>35</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.DSQL.Model.CreateClusterResponse.Arn</property>
     <pattern>^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}$</pattern>
   </property-value-rule>
@@ -112,6 +117,11 @@
   <property-value-rule>
     <property>Amazon.DSQL.Model.GetClusterResponse.Arn</property>
     <pattern>^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.GetClusterResponse.CreationProgressPercent</property>
+    <min>0</min>
+    <max>100</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.DSQL.Model.GetClusterResponse.Endpoint</property>
@@ -228,6 +238,11 @@
     <pattern>^[a-zA-Z0-9:/_-]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.DSQL.Model.UpdateClusterRequest.RecoveryPeriodInDays</property>
+    <min>0</min>
+    <max>35</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.DSQL.Model.UpdateClusterResponse.Arn</property>
     <pattern>^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}$</pattern>
   </property-value-rule>
@@ -260,6 +275,20 @@
     <max>50</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.DSQL.Model.PointInTimeSource.SourceClusterIdentifier</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.PointInTimeSourceDetails.SourceClusterArn</property>
+    <pattern>^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.RecoveryDetails.RecoveryPeriodInDays</property>
+    <min>0</min>
+    <max>35</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.DSQL.Model.StreamSummary.Arn</property>
     <pattern>^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}/stream/[a-z0-9]{26}$</pattern>
   </property-value-rule>
@@ -270,5 +299,15 @@
   <property-value-rule>
     <property>Amazon.DSQL.Model.StreamSummary.StreamIdentifier</property>
     <pattern>^[a-z0-9]{26}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.Timespec.Nanoseconds</property>
+    <min>0</min>
+    <max>999999999</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.DSQL.Model.Timespec.Seconds</property>
+    <min>0</min>
+    <max>253402300799</max>
   </property-value-rule>
 </property-value-rules>

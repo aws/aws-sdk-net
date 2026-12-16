@@ -126,7 +126,7 @@ public sealed class PaginatorClassWriter(GenerationContext context, string model
         return variables;
     }
 
-    // The first token decides whether to continue, as in C2J's multi-token paginators.
+    // The first token decides whether to continue.
     private static string LoopCondition(PaginatedOperation paginatedOp, string token)
     {
         if (paginatedOp.TokensAreMaps)

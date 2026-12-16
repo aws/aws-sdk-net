@@ -60,7 +60,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property MaxResults. 
         /// <para>
-        ///  The number of entries a paginated response contains. 
+        ///  The number of entries a paginated response contains. The default is 100. To get the
+        /// next page of results, use <c>NextToken</c>. 
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 100)]

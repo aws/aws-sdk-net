@@ -128,5 +128,21 @@ namespace Amazon.Resiliencehubv2.Model
         /// Checks to see if the TestTemplateArn property is set.
         /// </summary>
         internal bool IsSetTestTemplateArn() => this.TestTemplateArn != null;
+
+        /// <summary>
+        /// Gets and sets the property TestTemplateVersion. 
+        /// <para>
+        /// The version of a custom test template to create the test from. If you don't specify
+        /// a version, the test uses the latest version. Member accounts can use only the latest
+        /// version of a shared test template, and recommended test templates have only version
+        /// 1.
+        /// </para>
+        /// </summary>
+        public string TestTemplateVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TestTemplateVersion property is set.
+        /// </summary>
+        internal bool IsSetTestTemplateVersion() => this.TestTemplateVersion != null;
     }
 }

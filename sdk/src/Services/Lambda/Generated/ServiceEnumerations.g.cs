@@ -344,6 +344,103 @@ namespace Amazon.Lambda
     }
 
     /// <summary>
+    /// Constants used for properties of type DurableExecutionJobStatus.
+    /// </summary>
+    public class DurableExecutionJobStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CANCELLED for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus CANCELLED = new DurableExecutionJobStatus("CANCELLED");
+
+        /// <summary>
+        /// Constant CANCELLING for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus CANCELLING = new DurableExecutionJobStatus("CANCELLING");
+
+        /// <summary>
+        /// Constant COMPLETED for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus COMPLETED = new DurableExecutionJobStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus FAILED = new DurableExecutionJobStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus IN_PROGRESS = new DurableExecutionJobStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant TIMED_OUT for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus TIMED_OUT = new DurableExecutionJobStatus("TIMED_OUT");
+
+        /// <summary>
+        /// Constructs a custom DurableExecutionJobStatus for a value not among the defined constants.
+        /// </summary>
+        public DurableExecutionJobStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DurableExecutionJobStatus FindValue(string value)
+        {
+            return FindValue<DurableExecutionJobStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DurableExecutionJobStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DurableExecutionJobType.
+    /// </summary>
+    public class DurableExecutionJobType : ConstantClass
+    {
+        /// <summary>
+        /// Constant StopDurableExecutionsByFunction for DurableExecutionJobType
+        /// </summary>
+        public static readonly DurableExecutionJobType StopDurableExecutionsByFunction = new DurableExecutionJobType("StopDurableExecutionsByFunction");
+
+        /// <summary>
+        /// Constructs a custom DurableExecutionJobType for a value not among the defined constants.
+        /// </summary>
+        public DurableExecutionJobType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DurableExecutionJobType FindValue(string value)
+        {
+            return FindValue<DurableExecutionJobType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DurableExecutionJobType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EndPointType.
     /// </summary>
     public class EndPointType : ConstantClass
@@ -1416,6 +1513,185 @@ namespace Amazon.Lambda
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator LastUpdateStatusReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LayerLastUpdateStatusReasonCode.
+    /// </summary>
+    public class LayerLastUpdateStatusReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant InternalError for LayerLastUpdateStatusReasonCode
+        /// </summary>
+        public static readonly LayerLastUpdateStatusReasonCode InternalError = new LayerLastUpdateStatusReasonCode("InternalError");
+
+        /// <summary>
+        /// Constructs a custom LayerLastUpdateStatusReasonCode for a value not among the defined constants.
+        /// </summary>
+        public LayerLastUpdateStatusReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LayerLastUpdateStatusReasonCode FindValue(string value)
+        {
+            return FindValue<LayerLastUpdateStatusReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LayerLastUpdateStatusReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LayerState.
+    /// </summary>
+    public class LayerState : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for LayerState
+        /// </summary>
+        public static readonly LayerState Active = new LayerState("Active");
+
+        /// <summary>
+        /// Constant Deleting for LayerState
+        /// </summary>
+        public static readonly LayerState Deleting = new LayerState("Deleting");
+
+        /// <summary>
+        /// Constant Failed for LayerState
+        /// </summary>
+        public static readonly LayerState Failed = new LayerState("Failed");
+
+        /// <summary>
+        /// Constant Pending for LayerState
+        /// </summary>
+        public static readonly LayerState Pending = new LayerState("Pending");
+
+        /// <summary>
+        /// Constructs a custom LayerState for a value not among the defined constants.
+        /// </summary>
+        public LayerState(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LayerState FindValue(string value)
+        {
+            return FindValue<LayerState>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LayerState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LayerStateFilter.
+    /// </summary>
+    public class LayerStateFilter : ConstantClass
+    {
+        /// <summary>
+        /// Constant Active for LayerStateFilter
+        /// </summary>
+        public static readonly LayerStateFilter Active = new LayerStateFilter("Active");
+
+        /// <summary>
+        /// Constant Deleting for LayerStateFilter
+        /// </summary>
+        public static readonly LayerStateFilter Deleting = new LayerStateFilter("Deleting");
+
+        /// <summary>
+        /// Constant Failed for LayerStateFilter
+        /// </summary>
+        public static readonly LayerStateFilter Failed = new LayerStateFilter("Failed");
+
+        /// <summary>
+        /// Constant None for LayerStateFilter
+        /// </summary>
+        public static readonly LayerStateFilter None = new LayerStateFilter("None");
+
+        /// <summary>
+        /// Constant Pending for LayerStateFilter
+        /// </summary>
+        public static readonly LayerStateFilter Pending = new LayerStateFilter("Pending");
+
+        /// <summary>
+        /// Constructs a custom LayerStateFilter for a value not among the defined constants.
+        /// </summary>
+        public LayerStateFilter(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LayerStateFilter FindValue(string value)
+        {
+            return FindValue<LayerStateFilter>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LayerStateFilter(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type LayerStateReasonCode.
+    /// </summary>
+    public class LayerStateReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant InternalError for LayerStateReasonCode
+        /// </summary>
+        public static readonly LayerStateReasonCode InternalError = new LayerStateReasonCode("InternalError");
+
+        /// <summary>
+        /// Constructs a custom LayerStateReasonCode for a value not among the defined constants.
+        /// </summary>
+        public LayerStateReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static LayerStateReasonCode FindValue(string value)
+        {
+            return FindValue<LayerStateReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator LayerStateReasonCode(string value)
         {
             return FindValue(value);
         }
@@ -2770,6 +3046,47 @@ namespace Amazon.Lambda
     }
 
     /// <summary>
+    /// Constants used for properties of type StopDurableExecutionsByFunctionStatusFilter.
+    /// </summary>
+    public class StopDurableExecutionsByFunctionStatusFilter : ConstantClass
+    {
+        /// <summary>
+        /// Constant PAUSED for StopDurableExecutionsByFunctionStatusFilter
+        /// </summary>
+        public static readonly StopDurableExecutionsByFunctionStatusFilter PAUSED = new StopDurableExecutionsByFunctionStatusFilter("PAUSED");
+
+        /// <summary>
+        /// Constant RUNNING for StopDurableExecutionsByFunctionStatusFilter
+        /// </summary>
+        public static readonly StopDurableExecutionsByFunctionStatusFilter RUNNING = new StopDurableExecutionsByFunctionStatusFilter("RUNNING");
+
+        /// <summary>
+        /// Constructs a custom StopDurableExecutionsByFunctionStatusFilter for a value not among the defined constants.
+        /// </summary>
+        public StopDurableExecutionsByFunctionStatusFilter(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StopDurableExecutionsByFunctionStatusFilter FindValue(string value)
+        {
+            return FindValue<StopDurableExecutionsByFunctionStatusFilter>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StopDurableExecutionsByFunctionStatusFilter(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SystemLogLevel.
     /// </summary>
     public class SystemLogLevel : ConstantClass
@@ -2865,6 +3182,11 @@ namespace Amazon.Lambda
         /// Constant ConcurrentInvocationLimitExceeded for ThrottleReason
         /// </summary>
         public static readonly ThrottleReason ConcurrentInvocationLimitExceeded = new ThrottleReason("ConcurrentInvocationLimitExceeded");
+
+        /// <summary>
+        /// Constant ConcurrentJobLimitExceeded for ThrottleReason
+        /// </summary>
+        public static readonly ThrottleReason ConcurrentJobLimitExceeded = new ThrottleReason("ConcurrentJobLimitExceeded");
 
         /// <summary>
         /// Constant ConcurrentSnapshotCreateLimitExceeded for ThrottleReason

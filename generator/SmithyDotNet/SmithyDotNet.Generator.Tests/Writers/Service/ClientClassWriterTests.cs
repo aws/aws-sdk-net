@@ -102,9 +102,6 @@ public class ClientClassWriterTests
     public void EmitsRegionEndpointConstructor()
     {
         Assert.Contains("public AmazonCloudTrailDataClient(RegionEndpoint region)", _output);
-        // Brace spacing is Roslyn-formatter-determined (the existing C2J-generated client has tight braces; the
-        // formatter normalizes to spaced). Whitespace inside the initializer is not load-bearing surface
-        // and is stripped by the GATE B normalized diff.
         Assert.Contains(": base(new AmazonCloudTrailDataConfig { RegionEndpoint = region })", _output);
     }
 
@@ -141,7 +138,6 @@ public class ClientClassWriterTests
     [Fact]
     public void EmitsAllTwelveConstructors()
     {
-        // The existing C2J-generated client has exactly 12 constructors, all unconditional (identical across both TFMs).
         Assert.Equal(12, CountConstructors(_output));
     }
 
@@ -165,9 +161,9 @@ public class ClientClassWriterTests
     [Fact]
     public void EmitsConstructorsWhenMetadataOmitsTheKeyOrIsAbsentEntirely()
     {
-        // Most metadata.json files omit the key (Batch, already migrated, is one) and the sidecar
-        // itself is optional. Both must keep the constructors, matching C2J's absent-means-true
-        // default - anything else silently deletes 12 public constructors from a shipped client.
+        // Most metadata.json files omit the key (Batch is one) and the sidecar itself is
+        // optional. Both must keep the constructors, matching C2J's absent-means-true default -
+        // anything else silently deletes 12 public constructors from a shipped client.
         var keyOmitted = JsonSerializer.Deserialize<ServiceMetadata>("""{"active": true}""")
             ?? throw new InvalidOperationException("Metadata deserialized to null.");
 
@@ -224,10 +220,10 @@ public class ClientClassWriterTests
     {
         // The CustomizeRuntimePipeline doc text differs by TFM in the hand-written SDK (_bcl:
         // "Customize the pipeline" + empty <param>; _netstandard: "Customizes the runtime pipeline."
-        // + populated <param>). Per generator-owner review, the writer emits ONE doc for all TFMs
-        // rather than reproducing that per-TFM split: the wording is XML-doc-only (no API or behavior
-        // impact), and a single doc keeps the generator simpler. This is a deliberate, documented
-        // cosmetic divergence from the C2J output. The fuller _netstandard wording is the one emitted.
+        // + populated <param>). The writer emits ONE doc for all TFMs rather than reproducing that
+        // per-TFM split: the wording is XML-doc-only (no API or behavior impact), and a single doc
+        // keeps the generator simpler. This is a deliberate, documented cosmetic divergence from the
+        // C2J output. The fuller _netstandard wording is the one emitted.
         Assert.Contains("/// Customizes the runtime pipeline.", _output);
         Assert.Contains("""/// <param name="pipeline">Runtime pipeline for the current client.</param>""", _output);
 
@@ -342,7 +338,7 @@ public class ClientClassWriterTests
     public void EmitsNetstandardInternalSyncOverloadInElseBranch()
     {
         // The _netstandard client ships the sync overload as `internal virtual` with NO doc comment
-        // (existing C2J client, _netstandard:261), a universal C2J convention; the _bcl form is `public virtual` with
+        // (C2J's client, _netstandard:261), a universal C2J convention; the _bcl form is `public virtual` with
         // docs. The single-file writer emits both via #if NETFRAMEWORK / #else, so the netstandard build
         // keeps the internal overload rather than dropping the sync method entirely.
         Assert.Contains("internal virtual PutAuditEventsResponse PutAuditEvents(PutAuditEventsRequest request)", _output);
@@ -363,13 +359,7 @@ public class ClientClassWriterTests
     [Fact]
     public void OmitsRegionDirectivesMatchingMergedWriterFamily()
     {
-        // The merged StructureWriter, ExceptionWriter, and ClientInterfaceWriter emit no #region
-        // blocks, even though the existing C2J clients carry them (the existing C2J interface has 2; the interface
-        // writer drops them). #region markers are IDE-navigation scaffolding, not customer-facing
-        // API surface, and the existing C2J client's own region spacing is internally inconsistent
-        // (#region Constructors = one space, #region  PutAuditEvents = two). The client writer
-        // follows the merged family and emits none; region scaffolding is a localized add if a
-        // reviewer later wants it for navigability on large clients.
+        // C2J's clients carried #region blocks; they are not API surface, so none are emitted.
         Assert.DoesNotContain("#region", _output);
         Assert.DoesNotContain("#endregion", _output);
     }

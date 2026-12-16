@@ -1,53 +1,5 @@
 {
-    "_comment": "The compiled target framework set emitted into the generated .csproj files is owned solely by the Sdk*Targets properties in sdk\\Directory.Build.props (SdkNetFrameworkTargets, SdkNetTargets, SdkTestTargets, SdkMSTestAllTestTargets, SdkMSTestNetTestTargets); neither the projects[] items nor the unittestprojects block carry a targetFrameworks list. Each project maps to its Sdk*Targets property in the generator (TargetFrameworkProperties). 'defineConstants' are the UNCONDITIONAL compile constants for that project type (e.g. BCL for .NET Framework, NETSTANDARD for the netstandard project). Note: per-target-framework conditionals (AWS_ASYNC_ENUMERABLES_API, IsTrimmable, unit-test project-type reference/exclude groups, etc.) are expressed using framework-identifier comparisons ($([MSBuild]::GetTargetFrameworkIdentifier(...))), so they do not hardcode specific TFM names.",
-    "projects": [
-        {
-            "name": "NetFramework",
-            "defineConstants": [ "BCL", "CODE_ANALYSIS" ],
-            "template": "VS2017ProjectFile",
-            "excludeFolders": [ "_netstandard", "obj"],
-            "nugetTargetPlatform": "net472",
-            "frameworkReferences" : [
-                {"name": "System.Configuration"}
-            ],
-            "packageReferences": [
-              {
-                "include": "Microsoft.CodeAnalysis.FxCopAnalyzers",
-                "version": "2.9.3",
-                "privateAssets": "all",
-                "analyzer": true
-              },
-              {
-                "include": "Microsoft.DotNet.Analyzers.Compatibility",
-                "version": "0.2.12-alpha",
-                "privateAssets": "all",
-                "analyzer": true
-              }
-            ]
-        },
-        {
-            "name": "NetStandard",
-            "defineConstants": [ "NETSTANDARD"],
-            "template": "VS2017ProjectFile",
-            "binSubFolder" : "",
-            "configurations" : [],
-            "excludeFolders": ["_bcl", "obj"],
-            "packageReferences": [
-              {
-                "include": "Microsoft.CodeAnalysis.FxCopAnalyzers",
-                "version": "2.9.3",
-                "privateAssets": "all",
-                "analyzer": true
-              },
-              {
-                "include": "Microsoft.DotNet.Analyzers.Compatibility",
-                "version": "0.2.12-alpha",
-                "privateAssets": "all",
-                "analyzer": true
-              }
-            ]
-        }        
-    ],
+    "_comment": "The compiled target framework set emitted into the generated .csproj files is owned solely by the Sdk*Targets properties in sdk\\Directory.Build.props (SdkNetFrameworkTargets, SdkNetTargets, SdkTestTargets, SdkMSTestAllTestTargets, SdkMSTestNetTestTargets); the unittestprojects block carries no targetFrameworks list. 'defineConstants' are the UNCONDITIONAL compile constants for the unit-test projects. Note: per-target-framework conditionals (AWS_ASYNC_ENUMERABLES_API, IsTrimmable, unit-test project-type reference/exclude groups, etc.) are expressed using framework-identifier comparisons ($([MSBuild]::GetTargetFrameworkIdentifier(...))), so they do not hardcode specific TFM names.",
     "unittestprojects":[
         {
             "defineConstants": [],
@@ -59,6 +11,7 @@
                 "Custom\\Runtime\\TestEndpoints\\*.json",
                 "Custom\\TestTools\\ComparerTest.json",
                 "Custom\\Runtime\\Signing\\reference\\sigv4_test_cases.json",
+                "Custom\\Runtime\\Credentials\\reference\\credential-refresh-tests.json",
                 "..\\Services\\S3\\UnitTests\\Custom\\EmbeddedResource\\*"
             ],
             "packageReferences": [

@@ -61,6 +61,19 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetAvailabilitySlo() => this.AvailabilitySlo != null;
 
         /// <summary>
+        /// Gets and sets the property DataRecoveryTimeBetweenBackups. 
+        /// <para>
+        /// Specifies the updated achievability status of the data recovery time between backups.
+        /// </para>
+        /// </summary>
+        public string DataRecoveryTimeBetweenBackups { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataRecoveryTimeBetweenBackups property is set.
+        /// </summary>
+        internal bool IsSetDataRecoveryTimeBetweenBackups() => this.DataRecoveryTimeBetweenBackups != null;
+
+        /// <summary>
         /// Gets and sets the property MultiAzRtoRpo. 
         /// <para>
         /// The updated achievability status of the multi-AZ RTO and RPO targets.

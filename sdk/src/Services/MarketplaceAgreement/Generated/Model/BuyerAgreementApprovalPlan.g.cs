@@ -84,5 +84,19 @@ namespace Amazon.MarketplaceAgreement.Model
         /// Checks to see if the PlanReference property is set.
         /// </summary>
         internal bool IsSetPlanReference() => this.PlanReference != null;
+
+        /// <summary>
+        /// Gets and sets the property PolicySource. 
+        /// <para>
+        /// The approval policy that requires this approval plan, and the approval rules in it
+        /// that matched the agreement request.
+        /// </para>
+        /// </summary>
+        public BuyerAgreementApprovalPolicySource PolicySource { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PolicySource property is set.
+        /// </summary>
+        internal bool IsSetPolicySource() => this.PolicySource != null;
     }
 }

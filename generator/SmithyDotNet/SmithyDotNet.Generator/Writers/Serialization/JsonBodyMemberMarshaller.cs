@@ -58,7 +58,7 @@ public static class JsonBodyMemberMarshaller
         }
         else if (member.Type.IsBlob)
         {
-            // A blob body member base64-encodes into the JSON string, matching C2J (see Textract's
+            // A blob body member base64-encodes into the JSON string (see Textract's
             // DocumentMarshaller).
             writer.OpenBlock($"if ({objectVar}.IsSet{member.PropertyName}())", () =>
             {
@@ -105,7 +105,7 @@ public static class JsonBodyMemberMarshaller
         else if (type.IsDocument)
         {
             // A document value delegates wholesale to the runtime document transform — bare write, no
-            // object wrapping (unlike a structure value), matching C2J's emitted collection elements.
+            // object wrapping (unlike a structure value).
             writer.WriteLine($"Amazon.Runtime.Documents.Internal.Transform.DocumentMarshaller.Instance.Write(context.Writer, {valueExpr});");
         }
         else if (type.IsBlob)
@@ -121,7 +121,7 @@ public static class JsonBodyMemberMarshaller
             writer.OpenBlock($"foreach (var {loopVar} in {valueExpr})", () =>
             {
                 // A @sparse list null-guards value-type and blob elements: a null string already writes
-                // JSON null and a null structure writes {} (C2J parity), but WriteNonNullScalar and
+                // JSON null and a null structure writes {}, but WriteNonNullScalar and
                 // WriteBase64StringValue both dereference their argument.
                 if (element.IsSparse && (IsValueTypeScalar(element) || element.IsBlob))
                 {
@@ -158,7 +158,7 @@ public static class JsonBodyMemberMarshaller
                 var valueVar = $"{baseName}Value";
                 writer.WriteLine($"var {valueVar} = {kvpVar}.Value;");
 
-                // A @sparse map null-guards every value kind, unlike the list path (C2J parity).
+                // A @sparse map null-guards every value kind, unlike the list path.
                 if (mapValue.IsSparse)
                 {
                     writer.OpenBlock($"if ({valueVar} == null)", () =>

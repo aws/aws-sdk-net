@@ -344,7 +344,7 @@ public class TypeMapperTests
         Assert.Equal("Amazon.Runtime.Documents.Document", config.Type.DotNetType);
         Assert.True(config.Type.IsDocument);
         Assert.False(config.Type.IsScalar);
-        // Document is a struct: IsSet must use IsNull() (matching C2J), never a reference-null check.
+        // Document is a struct: IsSet must use IsNull(), never a reference-null check.
         Assert.Equal("!this.Config.IsNull()", config.IsSetExpression);
 
         var attachments = members.Single(m => m.ModeledName == "attachments");

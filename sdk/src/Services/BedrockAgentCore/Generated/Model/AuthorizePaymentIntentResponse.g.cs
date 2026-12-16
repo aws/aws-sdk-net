@@ -35,8 +35,10 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class AuthorizePaymentIntentResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Capture. The capture created when captureStrategy=INSTANT
-        /// (funds captured at authorization).
+        /// Gets and sets the property Capture. 
+        /// <para>
+        /// The capture created at authorization, for the <c>INSTANT</c> capture strategy.
+        /// </para>
         /// </summary>
         public Capture Capture { get; set; }
 
@@ -46,11 +48,19 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCapture() => this.Capture != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntent. The updated payment intent (status AUTHORIZED
-        /// for FUTURE, CAPTURED for INSTANT). For INSTANT, if the provider accepted the capture
-        /// but has not settled it (capture status CAPTURE_PENDING), the intent stays INITIATED;
-        /// call AuthorizePaymentIntent again to refresh it. Its partnerAuthorizationReference
-        /// carries the provider authorization reference.
+        /// Gets and sets the property PaymentIntent. 
+        /// <para>
+        /// The updated payment intent. Its status is <c>AUTHORIZED</c> for the <c>FUTURE</c>
+        /// capture strategy and <c>CAPTURED</c> for the <c>INSTANT</c> capture strategy. Its
+        /// <c>partnerAuthorizationReference</c> contains the payment provider's authorization
+        /// reference.
+        /// </para>
+        ///  
+        /// <para>
+        /// For the <c>INSTANT</c> capture strategy, if the payment provider accepted the capture
+        /// but hasn't settled it (capture status <c>CAPTURE_PENDING</c>), the payment intent
+        /// stays <c>INITIATED</c>. Call <c>AuthorizePaymentIntent</c> again to refresh it.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntent PaymentIntent { get; set; }

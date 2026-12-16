@@ -1,0 +1,3122 @@
+{
+    "smithy": "2.0",
+    "metadata": {
+        "suppressions": [
+            {
+                "id": "HttpMethodSemantics",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "These models mirror the wire shape of existing AWS operations so that\nserialization and deserialization can be measured against realistic\npayloads. Matching those operations takes priority over HTTP method\nsemantics."
+            },
+            {
+                "id": "HttpResponseCodeSemantics",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "These models mirror the response codes of existing AWS operations, which\ndo not always follow the recommended semantics."
+            },
+            {
+                "id": "PaginatedTrait",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "Pagination is not exercised by these benchmarks, so the operations they\nmodel are not marked as paginated even where the real operations are."
+            },
+            {
+                "id": "HttpHeaderTrait",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "These models use the same headers as the AWS operations they mirror,\nincluding headers that are otherwise discouraged."
+            },
+            {
+                "id": "HttpUriConflict",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "The same operations are modeled once per protocol so that the same\nworkload can be compared across protocols, which necessarily reuses\nURIs."
+            },
+            {
+                "id": "Service",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "These services exist only to host benchmark operations and are never\ndeployed, so they do not follow all service modeling recommendations."
+            },
+            {
+                "id": "UnstableTrait",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "Benchmarking protocol serialization requires applying protocol traits\nthat are still marked unstable."
+            },
+            {
+                "id": "HttpChecksumTrait",
+                "namespace": "smithy.benchmark.serde",
+                "reason": "Checksum behavior is benchmarked as the AWS operations define it, which\ndoes not always match the trait's recommendations."
+            }
+        ]
+    },
+    "shapes": {
+        "aws.api#ArnNamespace": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A string representing a service's ARN namespace.",
+                "smithy.api#pattern": "^[a-z0-9.\\-]{1,63}$",
+                "smithy.api#private": {}
+            }
+        },
+        "aws.api#CloudFormationName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A string representing a CloudFormation service name.",
+                "smithy.api#pattern": "^[A-Z][A-Za-z0-9]+$",
+                "smithy.api#private": {}
+            }
+        },
+        "aws.api#CloudWatchMetricNamespace": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[^:].*$",
+                "smithy.api#private": {}
+            }
+        },
+        "aws.api#service": {
+            "type": "structure",
+            "members": {
+                "sdkId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The `sdkId` property is a required string value that specifies the AWS\nSDK service ID (e.g., \"API Gateway\"). This value is used for generating\nclient names in SDKs and for linking between services.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arnNamespace": {
+                    "target": "aws.api#ArnNamespace",
+                    "traits": {
+                        "smithy.api#documentation": "The `arnNamespace` property is a string value that defines the ARN service\nnamespace of the service (e.g., \"apigateway\"). This value is used in\nARNs assigned to resources in the service. If not set, this value\ndefaults to the lowercase name of the service shape."
+                    }
+                },
+                "cloudFormationName": {
+                    "target": "aws.api#CloudFormationName",
+                    "traits": {
+                        "smithy.api#documentation": "The `cloudFormationName` property is a string value that specifies the\nAWS CloudFormation service name (e.g., `ApiGateway`). When not set,\nthis value defaults to the name of the service shape. This value is\npart of the CloudFormation resource type name that is automatically\nassigned to resources in the service (e.g., `AWS::<NAME>::resourceName`)."
+                    }
+                },
+                "cloudTrailEventSource": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The `cloudTrailEventSource` property is a string value that defines the\nAWS customer-facing eventSource property contained in CloudTrail event\nrecords emitted by the service. If not specified, this value defaults\nto the `arnNamespace` plus `.amazonaws.com`."
+                    }
+                },
+                "docId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The `docId` property is a string value that defines the identifier\nused to implement linking between service and SDK documentation for\nAWS services. If not specified, this value defaults to the `sdkId` in\nlower case plus the service `version` property, separated by dashes."
+                    }
+                },
+                "endpointPrefix": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The `endpointPrefix` property is a string value that identifies which\nendpoint in a given region should be used to connect to the service.\nFor example, most services in the AWS standard partition have endpoints\nwhich follow the format: `{endpointPrefix}.{region}.amazonaws.com`. A\nservice with the endpoint prefix example in the region us-west-2 might\nhave the endpoint example.us-west-2.amazonaws.com.\n\nThis value is not unique across services and is subject to change.\nTherefore, it MUST NOT be used for client naming or for any other\npurpose that requires a static, unique identifier. sdkId should be used\nfor those purposes. Additionally, this value can be used to attempt to\nresolve endpoints."
+                    }
+                },
+                "cloudWatchNamespace": {
+                    "target": "aws.api#CloudWatchMetricNamespace",
+                    "traits": {
+                        "smithy.api#documentation": "The `cloudWatchNamespace` property is a string value that defines the\nAWS customer-facing namespace of most metrics emitted by the service."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "An AWS service is defined using the `aws.api#service` trait. This trait\nprovides information about the service like the name used to generate AWS\nSDK client classes and the namespace used in ARNs.",
+                "smithy.api#trait": {
+                    "selector": "service"
+                }
+            }
+        },
+        "aws.auth#sigv4": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The signature version 4 service signing name to use in the credential\nscope when signing requests. This value SHOULD match the `arnNamespace`\nproperty of the `aws.api#service` trait if present and the `name`\nproperty of the `aws.api#sigv4a` trait if present.",
+                        "smithy.api#externalDocumentation": {
+                            "Reference": "https://docs.aws.amazon.com/general/latest/gr/sigv4-create-string-to-sign.html"
+                        },
+                        "smithy.api#length": {
+                            "min": 1
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#authDefinition": {},
+                "smithy.api#documentation": "[Signature Version 4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html)\nis the process to add authentication information to AWS requests sent by HTTP. For\nsecurity, most requests to AWS must be signed with an access key, which consists\nof an access key ID and secret access key. These two keys are commonly referred to\nas your security credentials.",
+                "smithy.api#externalDocumentation": {
+                    "Reference": "https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html"
+                },
+                "smithy.api#trait": {
+                    "selector": "service",
+                    "breakingChanges": [
+                        {
+                            "change": "remove",
+                            "message": "Removing the existing authentication scheme is not backward compatible and can break existing clients' authentication."
+                        }
+                    ]
+                }
+            }
+        },
+        "aws.protocols#ChecksumAlgorithm": {
+            "type": "enum",
+            "members": {
+                "CRC32": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "CRC32",
+                        "smithy.api#enumValue": "CRC32"
+                    }
+                },
+                "CRC32C": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "CRC32C",
+                        "smithy.api#enumValue": "CRC32C"
+                    }
+                },
+                "CRC64NVME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "CRC64NVME",
+                        "smithy.api#enumValue": "CRC64NVME"
+                    }
+                },
+                "MD5": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "MD5",
+                        "smithy.api#enumValue": "MD5"
+                    }
+                },
+                "SHA1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "SHA1",
+                        "smithy.api#enumValue": "SHA1"
+                    }
+                },
+                "SHA256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "SHA256",
+                        "smithy.api#enumValue": "SHA256"
+                    }
+                },
+                "SHA512": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "SHA512",
+                        "smithy.api#enumValue": "SHA512"
+                    }
+                },
+                "XXHASH64": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "XXHASH64",
+                        "smithy.api#enumValue": "XXHASH64"
+                    }
+                },
+                "XXHASH3": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "XXHASH3",
+                        "smithy.api#enumValue": "XXHASH3"
+                    }
+                },
+                "XXHASH128": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "XXHASH128",
+                        "smithy.api#enumValue": "XXHASH128"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#private": {}
+            }
+        },
+        "aws.protocols#ChecksumAlgorithmSet": {
+            "type": "list",
+            "member": {
+                "target": "aws.protocols#ChecksumAlgorithm"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1
+                },
+                "smithy.api#private": {},
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "aws.protocols#HttpConfiguration": {
+            "type": "structure",
+            "members": {
+                "http": {
+                    "target": "aws.protocols#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "The priority ordered list of supported HTTP protocol versions."
+                    }
+                },
+                "eventStreamHttp": {
+                    "target": "aws.protocols#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "The priority ordered list of supported HTTP protocol versions that\nare required when using event streams with the service. If not set,\nthis value defaults to the value of the `http` member. Any entry in\n`eventStreamHttp` MUST also appear in `http`."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Contains HTTP protocol configuration for HTTP-based protocols.",
+                "smithy.api#mixin": {
+                    "localTraits": [
+                        "smithy.api#private"
+                    ]
+                },
+                "smithy.api#private": {}
+            }
+        },
+        "aws.protocols#StringList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#private": {}
+            }
+        },
+        "aws.protocols#httpChecksum": {
+            "type": "structure",
+            "members": {
+                "requestAlgorithmMember": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "Defines a top-level operation input member that is used to configure\nrequest checksum behavior."
+                    }
+                },
+                "requestChecksumRequired": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "Indicates an operation requires a checksum in its HTTP request."
+                    }
+                },
+                "requestValidationModeMember": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "Defines a top-level operation input member used to opt-in to response\nchecksum validation."
+                    }
+                },
+                "responseAlgorithms": {
+                    "target": "aws.protocols#ChecksumAlgorithmSet",
+                    "traits": {
+                        "smithy.api#documentation": "Defines the checksum algorithms clients should look for when performing\nHTTP response checksum validation."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Indicates that an operation supports checksum validation.",
+                "smithy.api#trait": {
+                    "selector": "operation",
+                    "breakingChanges": [
+                        {
+                            "change": "remove",
+                            "severity": "DANGER",
+                            "message": "Removing the trait removes the ability for clients to do request or response checksums. The service MUST continue to support old clients by supporting the `httpChecksum` trait."
+                        },
+                        {
+                            "change": "remove",
+                            "path": "/requestAlgorithmMember",
+                            "severity": "DANGER",
+                            "message": "`requestAlgorithmMember` was removed, so newly generated clients will no longer be able to pick the request checksum algorithms The service MUST continue to support old clients by supporting `requestAlgorithmMember`."
+                        },
+                        {
+                            "change": "remove",
+                            "path": "/requestValidationModeMember",
+                            "severity": "DANGER",
+                            "message": "`requestValidationModeMember` was removed, so newly generated clients will no longer validate response checksums. The service MUST continue to support old clients by supporting `requestValidationModeMember`."
+                        },
+                        {
+                            "change": "remove",
+                            "path": "/responseAlgorithms/member",
+                            "severity": "DANGER",
+                            "message": "Members of `responseAlgorithms` were removed, so newly generated clients will no longer validate response checksums for the removed algorithms. The service MUST continue to support old clients by supporting removed compression algorithms."
+                        }
+                    ]
+                },
+                "smithy.api#unstable": {}
+            }
+        },
+        "aws.protocols#restJson1": {
+            "type": "structure",
+            "mixins": [
+                {
+                    "target": "aws.protocols#HttpConfiguration"
+                }
+            ],
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "A RESTful protocol that sends JSON in structured payloads.",
+                "smithy.api#protocolDefinition": {
+                    "traits": [
+                        "smithy.api#timestampFormat",
+                        "smithy.api#cors",
+                        "smithy.api#endpoint",
+                        "smithy.api#hostLabel",
+                        "smithy.api#http",
+                        "smithy.api#httpError",
+                        "smithy.api#httpHeader",
+                        "smithy.api#httpLabel",
+                        "smithy.api#httpPayload",
+                        "smithy.api#httpPrefixHeaders",
+                        "smithy.api#httpQuery",
+                        "smithy.api#httpQueryParams",
+                        "smithy.api#httpResponseCode",
+                        "aws.protocols#httpChecksum",
+                        "smithy.api#httpChecksumRequired",
+                        "smithy.api#jsonName"
+                    ]
+                },
+                "smithy.api#trait": {
+                    "selector": "service"
+                }
+            }
+        },
+        "smithy.benchmark.serde#AwsRestJsonDataPlane": {
+            "type": "service",
+            "version": "1999-12-31",
+            "operations": [
+                {
+                    "target": "smithy.benchmark.serde#GetObjectStreaming"
+                },
+                {
+                    "target": "smithy.benchmark.serde#Healthcheck"
+                }
+            ],
+            "resources": [
+                {
+                    "target": "smithy.benchmark.serde#CloudWatchMetric"
+                },
+                {
+                    "target": "smithy.benchmark.serde#S3Object"
+                }
+            ],
+            "traits": {
+                "aws.api#service": {
+                    "sdkId": "RestJsonDataPlane"
+                },
+                "aws.auth#sigv4": {
+                    "name": "example"
+                },
+                "aws.protocols#restJson1": {},
+                "smithy.api#title": "AWS REST JSON Data Plane",
+                "smithy.rules#endpointRuleSet": {
+                    "version": "1.0",
+                    "parameters": {
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request. Unused.",
+                            "type": "String"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request. Unused.",
+                            "type": "String"
+                        }
+                    },
+                    "rules": [
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://example.com"
+                            },
+                            "type": "endpoint"
+                        }
+                    ]
+                }
+            }
+        },
+        "smithy.benchmark.serde#ChecksumAlgorithm": {
+            "type": "enum",
+            "members": {
+                "CRC32": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRC32"
+                    }
+                },
+                "CRC32C": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRC32C"
+                    }
+                },
+                "SHA1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA1"
+                    }
+                },
+                "SHA256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SHA256"
+                    }
+                },
+                "CRC64NVME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRC64NVME"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#ChecksumMode": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#CloudWatchMetric": {
+            "type": "resource",
+            "operations": [
+                {
+                    "target": "smithy.benchmark.serde#GetMetricData"
+                },
+                {
+                    "target": "smithy.benchmark.serde#PutMetricData"
+                }
+            ]
+        },
+        "smithy.benchmark.serde#CopyObject": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#CopyObjectRequest"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#CopyObjectOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "    From Amazon S3.\n    CopyObject serializes a large set of headers.\n",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/{Bucket}/{Key+}?x-id=CopyObject",
+                    "code": 200
+                }
+            }
+        },
+        "smithy.benchmark.serde#CopyObjectOutput": {
+            "type": "structure",
+            "members": {
+                "Expiration": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expiration"
+                    }
+                },
+                "CopySourceVersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-version-id"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-version-id"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "SSEKMSEncryptionContext": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-context"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "RequestCharged": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-charged"
+                    }
+                },
+                "ETag": {
+                    "target": "smithy.api#String"
+                },
+                "LastModified": {
+                    "target": "smithy.api#Timestamp"
+                },
+                "ChecksumType": {
+                    "target": "smithy.api#String"
+                },
+                "ChecksumCRC32": {
+                    "target": "smithy.api#String"
+                },
+                "ChecksumCRC32C": {
+                    "target": "smithy.api#String"
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "smithy.api#String"
+                },
+                "ChecksumSHA1": {
+                    "target": "smithy.api#String"
+                },
+                "ChecksumSHA256": {
+                    "target": "smithy.api#String"
+                }
+            }
+        },
+        "smithy.benchmark.serde#CopyObjectRequest": {
+            "type": "structure",
+            "members": {
+                "ACL": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-acl"
+                    }
+                },
+                "Bucket": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "CacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Cache-Control"
+                    }
+                },
+                "ChecksumAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-algorithm"
+                    }
+                },
+                "ContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Disposition"
+                    }
+                },
+                "ContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Encoding"
+                    }
+                },
+                "ContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Language"
+                    }
+                },
+                "ContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Type"
+                    }
+                },
+                "CopySource": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CopySourceIfMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-if-match"
+                    }
+                },
+                "CopySourceIfModifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-if-modified-since"
+                    }
+                },
+                "CopySourceIfNoneMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-if-none-match"
+                    }
+                },
+                "CopySourceIfUnmodifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-if-unmodified-since"
+                    }
+                },
+                "Expires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Expires"
+                    }
+                },
+                "GrantFullControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-full-control"
+                    }
+                },
+                "GrantRead": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-read"
+                    }
+                },
+                "GrantReadACP": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-read-acp"
+                    }
+                },
+                "GrantWriteACP": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-write-acp"
+                    }
+                },
+                "IfMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Match"
+                    }
+                },
+                "IfNoneMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-None-Match"
+                    }
+                },
+                "Key": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "MetadataDirective": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-metadata-directive"
+                    }
+                },
+                "TaggingDirective": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-tagging-directive"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "StorageClass": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-storage-class"
+                    }
+                },
+                "WebsiteRedirectLocation": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-website-redirect-location"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "SSEKMSEncryptionContext": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-context"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "CopySourceSSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "CopySourceSSECustomerKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-server-side-encryption-customer-key"
+                    }
+                },
+                "CopySourceSSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-copy-source-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "RequestPayer": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-payer"
+                    }
+                },
+                "Tagging": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-tagging"
+                    }
+                },
+                "ObjectLockMode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-mode"
+                    }
+                },
+                "ObjectLockRetainUntilDate": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-retain-until-date"
+                    }
+                },
+                "ObjectLockLegalHoldStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-legal-hold"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                },
+                "ExpectedSourceBucketOwner": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-source-expected-bucket-owner"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#Counts": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#Double"
+            }
+        },
+        "smithy.benchmark.serde#Dimension": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 255
+                        },
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 1024
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#Dimensions": {
+            "type": "list",
+            "member": {
+                "target": "smithy.benchmark.serde#Dimension"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 30
+                }
+            }
+        },
+        "smithy.benchmark.serde#Entity": {
+            "type": "structure",
+            "members": {
+                "KeyAttributes": {
+                    "target": "smithy.benchmark.serde#EntityKeyAttributesMap"
+                },
+                "Attributes": {
+                    "target": "smithy.benchmark.serde#EntityAttributesMap"
+                }
+            }
+        },
+        "smithy.benchmark.serde#EntityAttributesMap": {
+            "type": "map",
+            "key": {
+                "target": "smithy.api#String",
+                "traits": {
+                    "smithy.api#length": {
+                        "min": 1,
+                        "max": 256
+                    }
+                }
+            },
+            "value": {
+                "target": "smithy.api#String",
+                "traits": {
+                    "smithy.api#length": {
+                        "min": 1,
+                        "max": 2048
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "smithy.benchmark.serde#EntityKeyAttributesMap": {
+            "type": "map",
+            "key": {
+                "target": "smithy.api#String",
+                "traits": {
+                    "smithy.api#length": {
+                        "min": 1,
+                        "max": 32
+                    }
+                }
+            },
+            "value": {
+                "target": "smithy.api#String",
+                "traits": {
+                    "smithy.api#length": {
+                        "min": 1,
+                        "max": 2048
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 2,
+                    "max": 4
+                }
+            }
+        },
+        "smithy.benchmark.serde#EntityMetricDataList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.benchmark.serde#EntityMetricDatum"
+            }
+        },
+        "smithy.benchmark.serde#EntityMetricDatum": {
+            "type": "structure",
+            "members": {
+                "Entity": {
+                    "target": "smithy.benchmark.serde#Entity"
+                },
+                "MetricData": {
+                    "target": "smithy.benchmark.serde#MetricData"
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetMetricData": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#GetMetricDataInput"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#GetMetricDataOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "    As seen in Amazon CloudWatch\n",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/GetMetricData"
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetMetricDataInput": {
+            "type": "structure",
+            "members": {
+                "MetricDataQueries": {
+                    "target": "smithy.benchmark.serde#MetricDataQueries",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "StartTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "EndTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "smithy.api#String"
+                },
+                "ScanBy": {
+                    "target": "smithy.benchmark.serde#ScanBy"
+                },
+                "MaxDatapoints": {
+                    "target": "smithy.api#Integer"
+                },
+                "LabelOptions": {
+                    "target": "smithy.benchmark.serde#LabelOptions"
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetMetricDataOutput": {
+            "type": "structure",
+            "members": {
+                "MetricDataResults": {
+                    "target": "smithy.benchmark.serde#MetricDataResults"
+                },
+                "NextToken": {
+                    "target": "smithy.api#String"
+                },
+                "Messages": {
+                    "target": "smithy.benchmark.serde#MetricDataResultMessages"
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetObject": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#GetObjectRequest"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#GetObjectOutput"
+            },
+            "traits": {
+                "aws.protocols#httpChecksum": {
+                    "requestValidationModeMember": "ChecksumMode",
+                    "responseAlgorithms": [
+                        "CRC64NVME",
+                        "CRC32",
+                        "CRC32C",
+                        "SHA256",
+                        "SHA1"
+                    ]
+                },
+                "smithy.api#documentation": "As seen in Amazon S3 but with a buffered response payload to benchmark that\npath as well.\n",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/{Bucket}/{Key}"
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetObjectOutput": {
+            "type": "structure",
+            "members": {
+                "Body": {
+                    "target": "smithy.api#Blob",
+                    "traits": {
+                        "smithy.api#httpPayload": {}
+                    }
+                },
+                "DeleteMarker": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-delete-marker"
+                    }
+                },
+                "AcceptRanges": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "accept-ranges"
+                    }
+                },
+                "Expiration": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expiration"
+                    }
+                },
+                "Restore": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-restore"
+                    }
+                },
+                "LastModified": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Last-Modified"
+                    }
+                },
+                "ContentLength": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Length"
+                    }
+                },
+                "ETag": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "ETag"
+                    }
+                },
+                "ChecksumCRC32": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32"
+                    }
+                },
+                "ChecksumCRC32C": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32c"
+                    }
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc64nvme"
+                    }
+                },
+                "ChecksumSHA1": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha1"
+                    }
+                },
+                "ChecksumSHA256": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha256"
+                    }
+                },
+                "ChecksumType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-type"
+                    }
+                },
+                "MissingMeta": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-missing-meta"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-version-id"
+                    }
+                },
+                "CacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Cache-Control"
+                    }
+                },
+                "ContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Disposition"
+                    }
+                },
+                "ContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Encoding"
+                    }
+                },
+                "ContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Language"
+                    }
+                },
+                "ContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Type"
+                    }
+                },
+                "Expires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Expires"
+                    }
+                },
+                "WebsiteRedirectLocation": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-website-redirect-location"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "StorageClass": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-storage-class"
+                    }
+                },
+                "RequestCharged": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-charged"
+                    }
+                },
+                "ReplicationStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-replication-status"
+                    }
+                },
+                "PartsCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-mp-parts-count"
+                    }
+                },
+                "TagCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-tagging-count"
+                    }
+                },
+                "ObjectLockMode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-mode"
+                    }
+                },
+                "ObjectLockRetainUntilDate": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-retain-until-date"
+                    }
+                },
+                "ObjectLockLegalHoldStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-legal-hold"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetObjectRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Key": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IfMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Match"
+                    }
+                },
+                "IfModifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Modified-Since"
+                    }
+                },
+                "IfNoneMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-None-Match"
+                    }
+                },
+                "IfUnmodifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Unmodified-Since"
+                    }
+                },
+                "Range": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Range"
+                    }
+                },
+                "ResponseCacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-cache-control"
+                    }
+                },
+                "ResponseContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-disposition"
+                    }
+                },
+                "ResponseContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-encoding"
+                    }
+                },
+                "ResponseContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-language"
+                    }
+                },
+                "ResponseContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-type"
+                    }
+                },
+                "ResponseExpires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-expires"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "versionId"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "RequestPayer": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-payer"
+                    }
+                },
+                "PartNumber": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpQuery": "partNumber"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                },
+                "ChecksumMode": {
+                    "target": "smithy.benchmark.serde#ChecksumMode",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-mode"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetObjectStreaming": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#GetObjectStreamingRequest"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#GetObjectStreamingOutput"
+            },
+            "traits": {
+                "aws.protocols#httpChecksum": {
+                    "requestValidationModeMember": "ChecksumMode",
+                    "responseAlgorithms": [
+                        "CRC64NVME",
+                        "CRC32",
+                        "CRC32C",
+                        "SHA256",
+                        "SHA1"
+                    ]
+                },
+                "smithy.api#documentation": "As seen in Amazon S3.\n\nObject I/O is HTTP payload I/O, and is more of a function of network and\nchecksum performance than serde. It is here because it's an important\noperation, for completeness.\n",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/streaming/{Bucket}/{Key}"
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetObjectStreamingOutput": {
+            "type": "structure",
+            "members": {
+                "Body": {
+                    "target": "smithy.benchmark.serde#StreamingObjectBody",
+                    "traits": {
+                        "smithy.api#default": "",
+                        "smithy.api#httpPayload": {}
+                    }
+                },
+                "DeleteMarker": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-delete-marker"
+                    }
+                },
+                "AcceptRanges": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "accept-ranges"
+                    }
+                },
+                "Expiration": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expiration"
+                    }
+                },
+                "Restore": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-restore"
+                    }
+                },
+                "LastModified": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Last-Modified"
+                    }
+                },
+                "ContentLength": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Length"
+                    }
+                },
+                "ETag": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "ETag"
+                    }
+                },
+                "ChecksumCRC32": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32"
+                    }
+                },
+                "ChecksumCRC32C": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32c"
+                    }
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc64nvme"
+                    }
+                },
+                "ChecksumSHA1": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha1"
+                    }
+                },
+                "ChecksumSHA256": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha256"
+                    }
+                },
+                "ChecksumType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-type"
+                    }
+                },
+                "MissingMeta": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-missing-meta"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-version-id"
+                    }
+                },
+                "CacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Cache-Control"
+                    }
+                },
+                "ContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Disposition"
+                    }
+                },
+                "ContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Encoding"
+                    }
+                },
+                "ContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Language"
+                    }
+                },
+                "ContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Type"
+                    }
+                },
+                "Expires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Expires"
+                    }
+                },
+                "WebsiteRedirectLocation": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-website-redirect-location"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "StorageClass": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-storage-class"
+                    }
+                },
+                "RequestCharged": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-charged"
+                    }
+                },
+                "ReplicationStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-replication-status"
+                    }
+                },
+                "PartsCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-mp-parts-count"
+                    }
+                },
+                "TagCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-tagging-count"
+                    }
+                },
+                "ObjectLockMode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-mode"
+                    }
+                },
+                "ObjectLockRetainUntilDate": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-retain-until-date"
+                    }
+                },
+                "ObjectLockLegalHoldStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-legal-hold"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#GetObjectStreamingRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Key": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IfMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Match"
+                    }
+                },
+                "IfModifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Modified-Since"
+                    }
+                },
+                "IfNoneMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-None-Match"
+                    }
+                },
+                "IfUnmodifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Unmodified-Since"
+                    }
+                },
+                "Range": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Range"
+                    }
+                },
+                "ResponseCacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-cache-control"
+                    }
+                },
+                "ResponseContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-disposition"
+                    }
+                },
+                "ResponseContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-encoding"
+                    }
+                },
+                "ResponseContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-language"
+                    }
+                },
+                "ResponseContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-type"
+                    }
+                },
+                "ResponseExpires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-expires"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "versionId"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "RequestPayer": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-payer"
+                    }
+                },
+                "PartNumber": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpQuery": "partNumber"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                },
+                "ChecksumMode": {
+                    "target": "smithy.benchmark.serde#ChecksumMode",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-mode"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#HeadObject": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#HeadObjectRequest"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#HeadObjectOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "    From Amazon S3.\n    HeadObject deserializes a large set of headers.\n",
+                "smithy.api#http": {
+                    "method": "HEAD",
+                    "uri": "/{Bucket}/{Key+}",
+                    "code": 200
+                }
+            }
+        },
+        "smithy.benchmark.serde#HeadObjectOutput": {
+            "type": "structure",
+            "members": {
+                "DeleteMarker": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-delete-marker"
+                    }
+                },
+                "AcceptRanges": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "accept-ranges"
+                    }
+                },
+                "Expiration": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expiration"
+                    }
+                },
+                "Restore": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-restore"
+                    }
+                },
+                "ArchiveStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-archive-status"
+                    }
+                },
+                "LastModified": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Last-Modified"
+                    }
+                },
+                "ContentLength": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Length"
+                    }
+                },
+                "ChecksumCRC32": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32"
+                    }
+                },
+                "ChecksumCRC32C": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32c"
+                    }
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc64nvme"
+                    }
+                },
+                "ChecksumSHA1": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha1"
+                    }
+                },
+                "ChecksumSHA256": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha256"
+                    }
+                },
+                "ChecksumType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-type"
+                    }
+                },
+                "ETag": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "ETag"
+                    }
+                },
+                "MissingMeta": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-missing-meta"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-version-id"
+                    }
+                },
+                "CacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Cache-Control"
+                    }
+                },
+                "ContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Disposition"
+                    }
+                },
+                "ContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Encoding"
+                    }
+                },
+                "ContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Language"
+                    }
+                },
+                "ContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Type"
+                    }
+                },
+                "ContentRange": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Range"
+                    }
+                },
+                "Expires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Expires"
+                    }
+                },
+                "WebsiteRedirectLocation": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-website-redirect-location"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "StorageClass": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-storage-class"
+                    }
+                },
+                "RequestCharged": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-charged"
+                    }
+                },
+                "ReplicationStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-replication-status"
+                    }
+                },
+                "PartsCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-mp-parts-count"
+                    }
+                },
+                "TagCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-tagging-count"
+                    }
+                },
+                "ObjectLockMode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-mode"
+                    }
+                },
+                "ObjectLockRetainUntilDate": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-retain-until-date"
+                    }
+                },
+                "ObjectLockLegalHoldStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-legal-hold"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#HeadObjectRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IfMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Match"
+                    }
+                },
+                "IfModifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Modified-Since"
+                    }
+                },
+                "IfNoneMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-None-Match"
+                    }
+                },
+                "IfUnmodifiedSince": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Unmodified-Since"
+                    }
+                },
+                "Key": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Range": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Range"
+                    }
+                },
+                "ResponseCacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-cache-control"
+                    }
+                },
+                "ResponseContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-disposition"
+                    }
+                },
+                "ResponseContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-encoding"
+                    }
+                },
+                "ResponseContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-language"
+                    }
+                },
+                "ResponseContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-content-type"
+                    }
+                },
+                "ResponseExpires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpQuery": "response-expires"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpQuery": "versionId"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "RequestPayer": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-payer"
+                    }
+                },
+                "PartNumber": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#httpQuery": "partNumber"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                },
+                "ChecksumMode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-mode"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#Healthcheck": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.api#Unit"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#HealthcheckOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "    A response that only says \"OK\", if it can.\n",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/Healthcheck",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "smithy.benchmark.serde#HealthcheckOutput": {
+            "type": "structure",
+            "members": {
+                "ok": {
+                    "target": "smithy.api#String"
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "smithy.benchmark.serde#LabelOptions": {
+            "type": "structure",
+            "members": {
+                "Timezone": {
+                    "target": "smithy.api#String"
+                }
+            }
+        },
+        "smithy.benchmark.serde#MessageData": {
+            "type": "structure",
+            "members": {
+                "Code": {
+                    "target": "smithy.api#String"
+                },
+                "Value": {
+                    "target": "smithy.api#String"
+                }
+            }
+        },
+        "smithy.benchmark.serde#Metadata": {
+            "type": "map",
+            "key": {
+                "target": "smithy.api#String"
+            },
+            "value": {
+                "target": "smithy.api#String"
+            }
+        },
+        "smithy.benchmark.serde#Metric": {
+            "type": "structure",
+            "members": {
+                "Namespace": {
+                    "target": "smithy.api#String"
+                },
+                "MetricName": {
+                    "target": "smithy.api#String"
+                },
+                "Dimensions": {
+                    "target": "smithy.benchmark.serde#Dimensions"
+                }
+            }
+        },
+        "smithy.benchmark.serde#MetricData": {
+            "type": "list",
+            "member": {
+                "target": "smithy.benchmark.serde#MetricDatum"
+            }
+        },
+        "smithy.benchmark.serde#MetricDataQueries": {
+            "type": "list",
+            "member": {
+                "target": "smithy.benchmark.serde#MetricDataQuery"
+            }
+        },
+        "smithy.benchmark.serde#MetricDataQuery": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 255
+                        },
+                        "smithy.api#required": {}
+                    }
+                },
+                "MetricStat": {
+                    "target": "smithy.benchmark.serde#MetricStat"
+                },
+                "Expression": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 2048
+                        }
+                    }
+                },
+                "Label": {
+                    "target": "smithy.api#String"
+                },
+                "ReturnData": {
+                    "target": "smithy.api#Boolean"
+                },
+                "Period": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#range": {
+                            "min": 1
+                        }
+                    }
+                },
+                "AccountId": {
+                    "target": "smithy.api#String"
+                }
+            }
+        },
+        "smithy.benchmark.serde#MetricDataResult": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "smithy.api#String"
+                },
+                "Label": {
+                    "target": "smithy.api#String"
+                },
+                "Timestamps": {
+                    "target": "smithy.benchmark.serde#Timestamps"
+                },
+                "Values": {
+                    "target": "smithy.benchmark.serde#Values"
+                },
+                "StatusCode": {
+                    "target": "smithy.benchmark.serde#StatusCode"
+                },
+                "Messages": {
+                    "target": "smithy.benchmark.serde#MetricDataResultMessages"
+                }
+            }
+        },
+        "smithy.benchmark.serde#MetricDataResultMessages": {
+            "type": "list",
+            "member": {
+                "target": "smithy.benchmark.serde#MessageData"
+            }
+        },
+        "smithy.benchmark.serde#MetricDataResults": {
+            "type": "list",
+            "member": {
+                "target": "smithy.benchmark.serde#MetricDataResult"
+            }
+        },
+        "smithy.benchmark.serde#MetricDatum": {
+            "type": "structure",
+            "members": {
+                "MetricName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "Dimensions": {
+                    "target": "smithy.benchmark.serde#Dimensions"
+                },
+                "Timestamp": {
+                    "target": "smithy.api#Timestamp"
+                },
+                "Value": {
+                    "target": "smithy.api#Double"
+                },
+                "StatisticValues": {
+                    "target": "smithy.benchmark.serde#StatisticSet"
+                },
+                "Values": {
+                    "target": "smithy.benchmark.serde#Values"
+                },
+                "Counts": {
+                    "target": "smithy.benchmark.serde#Counts"
+                },
+                "Unit": {
+                    "target": "smithy.benchmark.serde#StandardUnit"
+                },
+                "StorageResolution": {
+                    "target": "smithy.api#Integer"
+                }
+            }
+        },
+        "smithy.benchmark.serde#MetricStat": {
+            "type": "structure",
+            "members": {
+                "Metric": {
+                    "target": "smithy.benchmark.serde#Metric",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Period": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Stat": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Unit": {
+                    "target": "smithy.benchmark.serde#StandardUnit"
+                }
+            }
+        },
+        "smithy.benchmark.serde#PutMetricData": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#PutMetricDataInput"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "traits": {
+                "smithy.api#documentation": "    As seen in Amazon CloudWatch.\n",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/PutMetricData"
+                }
+            }
+        },
+        "smithy.benchmark.serde#PutMetricDataInput": {
+            "type": "structure",
+            "members": {
+                "Namespace": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "MetricData": {
+                    "target": "smithy.benchmark.serde#MetricData"
+                },
+                "EntityMetricData": {
+                    "target": "smithy.benchmark.serde#EntityMetricDataList"
+                },
+                "StrictEntityValidation": {
+                    "target": "smithy.api#Boolean"
+                }
+            }
+        },
+        "smithy.benchmark.serde#PutObject": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.benchmark.serde#PutObjectRequest"
+            },
+            "output": {
+                "target": "smithy.benchmark.serde#PutObjectOutput"
+            },
+            "traits": {
+                "aws.protocols#httpChecksum": {
+                    "requestAlgorithmMember": "ChecksumAlgorithm"
+                },
+                "smithy.api#documentation": "As seen in Amazon S3.\nObject I/O is HTTP payload I/O, and is more of a function of network and checksum performance than serde.\nIt is here because it's an important operation, for completeness.\n",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/{Bucket}/{Key}"
+                }
+            }
+        },
+        "smithy.benchmark.serde#PutObjectOutput": {
+            "type": "structure",
+            "members": {
+                "Expiration": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expiration"
+                    }
+                },
+                "ETag": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "ETag"
+                    }
+                },
+                "ChecksumCRC32": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32"
+                    }
+                },
+                "ChecksumCRC32C": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32c"
+                    }
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc64nvme"
+                    }
+                },
+                "ChecksumSHA1": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha1"
+                    }
+                },
+                "ChecksumSHA256": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha256"
+                    }
+                },
+                "ChecksumType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-type"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "VersionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-version-id"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "SSEKMSEncryptionContext": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-context"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "Size": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-size"
+                    }
+                },
+                "RequestCharged": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-charged"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#PutObjectRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Key": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Body": {
+                    "target": "smithy.api#Blob",
+                    "traits": {
+                        "smithy.api#httpPayload": {}
+                    }
+                },
+                "ACL": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-acl"
+                    }
+                },
+                "CacheControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Cache-Control"
+                    }
+                },
+                "ContentDisposition": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Disposition"
+                    }
+                },
+                "ContentEncoding": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Encoding"
+                    }
+                },
+                "ContentLanguage": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Language"
+                    }
+                },
+                "ContentLength": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Length"
+                    }
+                },
+                "ContentMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-MD5"
+                    }
+                },
+                "ContentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "Content-Type"
+                    }
+                },
+                "ChecksumAlgorithm": {
+                    "target": "smithy.benchmark.serde#ChecksumAlgorithm",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm"
+                    }
+                },
+                "ChecksumCRC32": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32"
+                    }
+                },
+                "ChecksumCRC32C": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32c"
+                    }
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-crc64nvme"
+                    }
+                },
+                "ChecksumSHA1": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha1"
+                    }
+                },
+                "ChecksumSHA256": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-checksum-sha256"
+                    }
+                },
+                "Expires": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "Expires"
+                    }
+                },
+                "IfMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-Match"
+                    }
+                },
+                "IfNoneMatch": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "If-None-Match"
+                    }
+                },
+                "GrantFullControl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-full-control"
+                    }
+                },
+                "GrantRead": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-read"
+                    }
+                },
+                "GrantReadACP": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-read-acp"
+                    }
+                },
+                "GrantWriteACP": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-grant-write-acp"
+                    }
+                },
+                "WriteOffsetBytes": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-write-offset-bytes"
+                    }
+                },
+                "Metadata": {
+                    "target": "smithy.benchmark.serde#Metadata",
+                    "traits": {
+                        "smithy.api#httpPrefixHeaders": "x-amz-meta-"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "StorageClass": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-storage-class"
+                    }
+                },
+                "WebsiteRedirectLocation": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-website-redirect-location"
+                    }
+                },
+                "SSECustomerAlgorithm": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
+                    }
+                },
+                "SSECustomerKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
+                    }
+                },
+                "SSECustomerKeyMD5": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "SSEKMSEncryptionContext": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-context"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "RequestPayer": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-payer"
+                    }
+                },
+                "Tagging": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-tagging"
+                    }
+                },
+                "ObjectLockMode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-mode"
+                    }
+                },
+                "ObjectLockRetainUntilDate": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-retain-until-date"
+                    }
+                },
+                "ObjectLockLegalHoldStatus": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-object-lock-legal-hold"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#S3Object": {
+            "type": "resource",
+            "operations": [
+                {
+                    "target": "smithy.benchmark.serde#CopyObject"
+                },
+                {
+                    "target": "smithy.benchmark.serde#GetObject"
+                },
+                {
+                    "target": "smithy.benchmark.serde#HeadObject"
+                },
+                {
+                    "target": "smithy.benchmark.serde#PutObject"
+                }
+            ]
+        },
+        "smithy.benchmark.serde#ScanBy": {
+            "type": "enum",
+            "members": {
+                "TIMESTAMP_DESCENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TimestampDescending"
+                    }
+                },
+                "TIMESTAMP_ASCENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TimestampAscending"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#StandardUnit": {
+            "type": "enum",
+            "members": {
+                "SECONDS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Seconds"
+                    }
+                },
+                "MICROSECONDS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Microseconds"
+                    }
+                },
+                "MILLISECONDS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Milliseconds"
+                    }
+                },
+                "BYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Bytes"
+                    }
+                },
+                "KILOBYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Kilobytes"
+                    }
+                },
+                "MEGABYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Megabytes"
+                    }
+                },
+                "GIGABYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Gigabytes"
+                    }
+                },
+                "TERABYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Terabytes"
+                    }
+                },
+                "BITS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Bits"
+                    }
+                },
+                "KILOBITS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Kilobits"
+                    }
+                },
+                "MEGABITS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Megabits"
+                    }
+                },
+                "GIGABITS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Gigabits"
+                    }
+                },
+                "TERABITS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Terabits"
+                    }
+                },
+                "PERCENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Percent"
+                    }
+                },
+                "COUNT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Count"
+                    }
+                },
+                "BYTES_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Bytes/Second"
+                    }
+                },
+                "KILOBYTES_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Kilobytes/Second"
+                    }
+                },
+                "MEGABYTES_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Megabytes/Second"
+                    }
+                },
+                "GIGABYTES_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Gigabytes/Second"
+                    }
+                },
+                "TERABYTES_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Terabytes/Second"
+                    }
+                },
+                "BITS_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Bits/Second"
+                    }
+                },
+                "KILOBITS_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Kilobits/Second"
+                    }
+                },
+                "MEGABITS_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Megabits/Second"
+                    }
+                },
+                "GIGABITS_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Gigabits/Second"
+                    }
+                },
+                "TERABITS_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Terabits/Second"
+                    }
+                },
+                "COUNT_SECOND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Count/Second"
+                    }
+                },
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "None"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#StatisticSet": {
+            "type": "structure",
+            "members": {
+                "SampleCount": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "Sum": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "Minimum": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "Maximum": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#StatusCode": {
+            "type": "enum",
+            "members": {
+                "COMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Complete"
+                    }
+                },
+                "INTERNAL_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InternalError"
+                    }
+                },
+                "PARTIAL_DATA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PartialData"
+                    }
+                },
+                "FORBIDDEN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Forbidden"
+                    }
+                }
+            }
+        },
+        "smithy.benchmark.serde#StreamingObjectBody": {
+            "type": "blob",
+            "traits": {
+                "smithy.api#streaming": {}
+            }
+        },
+        "smithy.benchmark.serde#Timestamps": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#Timestamp"
+            }
+        },
+        "smithy.benchmark.serde#Values": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#Double"
+            }
+        },
+        "smithy.rules#endpointRuleSet": {
+            "type": "document",
+            "traits": {
+                "smithy.api#documentation": "Defines an endpoint rule-set used to resolve the client's transport endpoint.",
+                "smithy.api#trait": {
+                    "selector": "service"
+                },
+                "smithy.api#unstable": {}
+            }
+        }
+    }
+}

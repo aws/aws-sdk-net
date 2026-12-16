@@ -32,14 +32,16 @@ namespace Amazon.Continuum.Model
     /// <summary>
     /// Container for the parameters to the UpdateEnvironment operation. Updates the customer-controlled
     /// mutable properties of an environment. Only the name, the environment's S3 integration
-    /// source and repository selections, its scan frequency, its network policy, its patch
-    /// creation policy, its focus mode, and its pentest configuration can be changed.
+    /// source and repository selections, its scan frequency, its network policy, and its
+    /// patch creation policy can be changed.
     /// </summary>
     public partial class UpdateEnvironmentRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property Configuration. Type-specific configuration changes. Omission
-        /// preserves the configuration.
+        /// Gets and sets the property Configuration. 
+        /// <para>
+        /// The configuration.
+        /// </para>
         /// </summary>
         public UpdateEnvironmentConfiguration Configuration { get; set; }
 
@@ -49,8 +51,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfiguration() => this.Configuration != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the environment
-        /// to update.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -61,7 +65,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property Name. The new customer-visible name.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 255)]
         public string Name { get; set; }

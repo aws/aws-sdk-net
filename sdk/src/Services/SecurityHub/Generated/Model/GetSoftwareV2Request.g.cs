@@ -44,7 +44,9 @@ namespace Amazon.SecurityHub.Model
     /// that contain a specific package, use <c>GetSoftwareResourcesV2</c>. To get counts
     /// of software grouped by a field, use <c>GetSoftwareStatisticsV2</c>. </para> <para>
     /// This operation returns paginated results. To retrieve additional results, use the
-    /// <c>NextToken</c> value from the previous response. </para>
+    /// <c>NextToken</c> value from the previous response. </para> <para> If the Security
+    /// Hub Essentials plan isn't enabled for your account, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     public partial class GetSoftwareV2Request : AmazonSecurityHubRequest
     {

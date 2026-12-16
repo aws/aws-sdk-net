@@ -51,7 +51,8 @@ namespace Amazon.CostExplorer.Model
         /// <summary>
         /// Gets and sets the property TagKey. 
         /// <para>
-        /// The key for the cost allocation tag. 
+        /// The key identifies the cost allocation tag. Use the key exactly as <c>ListCostAllocationTags</c>
+        /// returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 1024)]

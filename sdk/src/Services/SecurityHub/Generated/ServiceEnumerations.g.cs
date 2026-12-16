@@ -5441,6 +5441,47 @@ namespace Amazon.SecurityHub
     }
 
     /// <summary>
+    /// Constants used for properties of type SecurityHubPlan.
+    /// </summary>
+    public class SecurityHubPlan : ConstantClass
+    {
+        /// <summary>
+        /// Constant SECURITYHUB for SecurityHubPlan
+        /// </summary>
+        public static readonly SecurityHubPlan SECURITYHUB = new SecurityHubPlan("SECURITYHUB");
+
+        /// <summary>
+        /// Constant SECURITYHUB_ESSENTIALS for SecurityHubPlan
+        /// </summary>
+        public static readonly SecurityHubPlan SECURITYHUB_ESSENTIALS = new SecurityHubPlan("SECURITYHUB_ESSENTIALS");
+
+        /// <summary>
+        /// Constructs a custom SecurityHubPlan for a value not among the defined constants.
+        /// </summary>
+        public SecurityHubPlan(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecurityHubPlan FindValue(string value)
+        {
+            return FindValue<SecurityHubPlan>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecurityHubPlan(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SeverityLabel.
     /// </summary>
     public class SeverityLabel : ConstantClass

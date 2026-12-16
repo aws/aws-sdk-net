@@ -78,7 +78,6 @@ public class ServiceSpecificSolutionFileWriterTests : IDisposable
     public void SlnxContainsTestFolderDependencies()
     {
         AssertHelper("""<Folder Name="/Test/">""");
-        AssertHelper("""<Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />""");
         AssertHelper("""<Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />""");
         AssertHelper("""<Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />""");
         AssertHelper("""<Project Path="../../../test/Services/CloudTrailData/IntegrationTests/AWSSDK.IntegrationTests.CloudTrailData.csproj" />""");
@@ -109,7 +108,7 @@ public class ServiceSpecificSolutionFileWriterTests : IDisposable
         AssertHelper("""<Project Path="../Kinesis/AWSSDK.Kinesis.NetStandard.csproj" />""");
     }
 
-    // As in C2J, a service dependency the core unit tests also reference (SQS) is listed once, under /Services/.
+    // A service dependency the core unit tests also reference (SQS) is listed once, under /Services/.
     [Fact]
     public void ServiceDependencyIsNotRepeatedUnderTestDependencies()
     {

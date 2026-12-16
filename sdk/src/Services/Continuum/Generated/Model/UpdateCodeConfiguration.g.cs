@@ -30,18 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Mutable source and operating-policy settings for a code environment.
+    /// The update Code Configuration.
     /// </summary>
     public partial class UpdateCodeConfiguration
     {
         /// <summary>
-        /// Gets and sets the property EnvironmentConfiguration. Operating-policy changes. network
-        /// replaces the environment's network policy; a network without allowedDomains allows
-        /// no domains. Builds accepted before the change keep the domains they were accepted
-        /// with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates
-        /// scan cadence. focusMode replaces the focus mode and applies only to findings created
-        /// after the change; findings created before it are unaffected. Omitted members preserve
-        /// their stored values.
+        /// Gets and sets the property EnvironmentConfiguration. 
+        /// <para>
+        /// Environment-level operating policy.
+        /// </para>
         /// </summary>
         public EnvironmentConfiguration EnvironmentConfiguration { get; set; }
 
@@ -51,8 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentConfiguration() => this.EnvironmentConfiguration != null;
 
         /// <summary>
-        /// Gets and sets the property SourceConfiguration. Source changes. s3Sources replaces
-        /// the environment's S3 source, and repositorySources replaces its repository selections.
+        /// Gets and sets the property SourceConfiguration. 
+        /// <para>
+        /// GA source configuration for code and customer-authored context.
+        /// </para>
         /// </summary>
         public EnvironmentSourceConfiguration SourceConfiguration { get; set; }
 

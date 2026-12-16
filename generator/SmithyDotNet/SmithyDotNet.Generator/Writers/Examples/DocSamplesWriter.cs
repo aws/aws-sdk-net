@@ -92,7 +92,7 @@ public sealed class DocSamplesWriter(GenerationContext context)
             return;
         }
 
-        // The comma test counts keys that match no member, as C2J's does.
+        // The comma test counts keys that match no member.
         var members = TypeMapper.ResolveMembers(input, context);
         var properties = SortedProperties(data);
         for (var i = 0; i < properties.Count; i++)
@@ -135,7 +135,7 @@ public sealed class DocSamplesWriter(GenerationContext context)
     private static Member? FindMember(IReadOnlyList<Member> members, string key) =>
         members.FirstOrDefault(member => string.Equals(member.PropertyName, key, StringComparison.OrdinalIgnoreCase));
 
-    // Writes "{prefix}{value}{suffix}". A collection opens "{" at the end of its first line, as C2J lays it out.
+    // Writes "{prefix}{value}{suffix}". A collection opens "{" at the end of its first line.
     private void WriteValue(CodeWriter writer, string prefix, Shape shape, JsonElement data, string suffix)
     {
         switch (shape)
@@ -165,7 +165,7 @@ public sealed class DocSamplesWriter(GenerationContext context)
         }
     }
 
-    // Keys that match no member still count toward the brace style and the comma test, as in C2J.
+    // Keys that match no member still count toward the brace style and the comma test.
     private void WriteStructure(CodeWriter writer, string prefix, StructureShape structure, JsonElement data, string suffix)
     {
         var members = TypeMapper.ResolveMembers(structure, context);
@@ -249,7 +249,7 @@ public sealed class DocSamplesWriter(GenerationContext context)
         // A fractional literal is a double in C#, which doesn't convert to float implicitly.
         FloatShape => NumberLiteral(data) is { } number ? (long.TryParse(number, out _) ? number : number + "f") : "<data>",
         TimestampShape => TimestampLiteral(data),
-        // Unquoted, as C2J writes it: the value is a placeholder such as "<binary data>".
+        // Unquoted: the value is a placeholder such as "<binary data>".
         BlobShape when data.ValueKind == JsonValueKind.String => $"new MemoryStream({data.GetString()})",
         _ => "<data>",
     };

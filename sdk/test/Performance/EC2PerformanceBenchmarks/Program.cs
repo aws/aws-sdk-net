@@ -35,7 +35,6 @@ namespace AWSSDK.Benchmarks
             // Use BenchmarkSwitcher to support --filter across all benchmark classes.
             // This allows running specific benchmarks via:
             //   dotnet run -c Release -- --filter *EndpointResolution*
-            //   dotnet run -c Release -- --filter *Marshall*
             //   dotnet run -c Release -- --filter *S3*
             // Without --filter, all benchmarks will run.
             BenchmarkSwitcher.FromTypes(new[]
@@ -43,7 +42,6 @@ namespace AWSSDK.Benchmarks
                 typeof(EndpointResolutionBenchmarks),
                 typeof(DynamoDBLatencyBenchmarks),
                 typeof(S3ThroughputBenchmarks),
-                typeof(MarshallAndUnmarshallBenchmarks),
                 typeof(SQSBenchmarks),
                 typeof(SNSBenchmarks),
                 typeof(CloudwatchBenchmarks),

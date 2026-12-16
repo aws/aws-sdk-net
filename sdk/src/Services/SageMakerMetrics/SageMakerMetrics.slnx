@@ -10,7 +10,6 @@
     <Project Path="AWSSDK.SageMakerMetrics.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/SageMakerMetrics/UnitTests/AWSSDK.UnitTests.SageMakerMetrics.csproj" />

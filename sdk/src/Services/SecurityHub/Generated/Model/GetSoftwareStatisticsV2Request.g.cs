@@ -40,7 +40,9 @@ namespace Amazon.SecurityHub.Model
     /// With <c>AwsOrganizations</c>, you can aggregate software from your entire organization
     /// or from specific organizational units. Only the delegated administrator account can
     /// use <c>Scopes</c>. </para> <para> This operation doesn't paginate. Use <c>MaxStatisticResults</c>
-    /// to control how many grouping values are returned. </para>
+    /// to control how many grouping values are returned. </para> <para> If the Security Hub
+    /// Essentials plan isn't enabled for your account, this operation returns an <c>AccessDeniedException</c>.
+    /// </para>
     /// </summary>
     public partial class GetSoftwareStatisticsV2Request : AmazonSecurityHubRequest
     {

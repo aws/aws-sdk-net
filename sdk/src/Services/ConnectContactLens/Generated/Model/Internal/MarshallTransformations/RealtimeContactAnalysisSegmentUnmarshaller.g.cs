@@ -53,6 +53,13 @@ namespace Amazon.ConnectContactLens.Model.Internal.MarshallTransformations
             int targetDepth = context.CurrentDepth;
             while (context.ReadAtDepth(targetDepth, ref reader))
             {
+                if (context.TestExpression("AutomatedInteractionSummary", targetDepth, ref reader))
+                {
+                    var unmarshaller = AutomatedInteractionSummaryUnmarshaller.Instance;
+                    unmarshalledObject.AutomatedInteractionSummary = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Categories", targetDepth, ref reader))
                 {
                     var unmarshaller = CategoriesUnmarshaller.Instance;

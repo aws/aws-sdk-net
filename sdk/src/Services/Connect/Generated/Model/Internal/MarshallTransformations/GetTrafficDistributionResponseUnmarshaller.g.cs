@@ -66,6 +66,13 @@ namespace Amazon.Connect.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("ChannelsConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = ChannelsConfigUnmarshaller.Instance;
+                    unmarshalledObject.ChannelsConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("Id", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

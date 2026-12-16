@@ -31,16 +31,18 @@ namespace Amazon.Continuum.Model
 {
     /// <summary>
     /// Container for the parameters to the StartIntegrationAuthorization operation. Starts
-    /// an OAuth authorization for a new Continuum integration. Returns a server-stored OAuth
-    /// `state` nonce and the PKCE code challenge for the matching code verifier HoFES retains.
-    /// The caller sends the state and code challenge to the provider's authorize endpoint;
-    /// CreateIntegration redeems the authorization code with the matching state.
+    /// an OAuth authorization for a new integration and returns the values the caller sends
+    /// to the provider's authorization endpoint. The authorization belongs to the calling
+    /// AWS account, can be redeemed once by CreateIntegration from that same account, and
+    /// expires after ten minutes.
     /// </summary>
     public partial class StartIntegrationAuthorizationRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property Name. Optional name the resulting integration will be created
-        /// with. When set, the service pre-reserves the name against the forwarded customer account.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -51,7 +53,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property ProviderType. Provider to authorize.
+        /// Gets and sets the property ProviderType. 
+        /// <para>
+        /// Provider to authorize.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public IntegrationAuthorizationProviderType ProviderType { get; set; }

@@ -125,6 +125,23 @@ namespace Amazon.EC2.Model
         internal bool IsSetGroupName() => this.GroupName != null;
 
         /// <summary>
+        /// Gets and sets the property MaxRules. 
+        /// <para>
+        /// The maximum number of inbound or outbound rules for the security group. Use this parameter
+        /// to set a limit that differs from your quota for inbound or outbound rules per security
+        /// group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound,
+        /// and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota
+        /// for security group rules per network interface.
+        /// </para>
+        /// </summary>
+        public int? MaxRules { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxRules property is set.
+        /// </summary>
+        internal bool IsSetMaxRules() => this.MaxRules.HasValue;
+
+        /// <summary>
         /// Gets and sets the property TagSpecifications. 
         /// <para>
         /// The tags to assign to the security group.

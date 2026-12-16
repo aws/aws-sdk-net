@@ -89,6 +89,11 @@ namespace Amazon.VPCLattice.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("idleTimeoutSeconds");
                 context.Writer.WriteNumberValue(publicRequest.IdleTimeoutSeconds.Value);
             }
+            if (publicRequest.IsSetMaxRequestDurationSeconds())
+            {
+                context.Writer.WritePropertyName("maxRequestDurationSeconds");
+                context.Writer.WriteNumberValue(publicRequest.MaxRequestDurationSeconds.Value);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

@@ -93,6 +93,60 @@ namespace Amazon.Continuum.Model
         IListPackageDecisionsPaginator ListPackageDecisions(ListPackageDecisionsRequest request);
 
         /// <summary>
+        /// Paginator for ListPentestActorMessages operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestActorMessagesPaginator ListPentestActorMessages(ListPentestActorMessagesRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestDiscoveredEndpoints operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestDiscoveredEndpointsPaginator ListPentestDiscoveredEndpoints(ListPentestDiscoveredEndpointsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestFindings operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestFindingsPaginator ListPentestFindings(ListPentestFindingsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestIntegratedResources operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestIntegratedResourcesPaginator ListPentestIntegratedResources(ListPentestIntegratedResourcesRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestJobTasks operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestJobTasksPaginator ListPentestJobTasks(ListPentestJobTasksRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestJobs operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestJobsPaginator ListPentestJobs(ListPentestJobsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestThreatModelRuns operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestThreatModelRunsPaginator ListPentestThreatModelRuns(ListPentestThreatModelRunsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentestThreats operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestThreatsPaginator ListPentestThreats(ListPentestThreatsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPentests operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPentestsPaginator ListPentests(ListPentestsRequest request);
+
+        /// <summary>
         /// Paginator for ListSupplyChainPolicies operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
@@ -103,5 +157,11 @@ namespace Amazon.Continuum.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListSupplyChainPolicyExceptionsPaginator ListSupplyChainPolicyExceptions(ListSupplyChainPolicyExceptionsRequest request);
+
+        /// <summary>
+        /// Paginator for ListTargetDomains operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListTargetDomainsPaginator ListTargetDomains(ListTargetDomainsRequest request);
     }
 }

@@ -162,6 +162,39 @@ namespace AWSSDKDocSamples.Amazon.Invoicing.Generated
             #endregion
         }
 
+        public void InvoicingGetEinvoiceDocument()
+        {
+            #region GetEinvoiceDocument-1
+
+            var client = new AmazonInvoicingClient();
+            var response = client.GetEinvoiceDocument(new GetEinvoiceDocumentRequest
+            {
+                DocumentFormat = "UBL_2_1",
+                EinvoiceId = "1111111111"
+            });
+
+            string document = response.Document;
+            DocumentFormat documentFormat = response.DocumentFormat;
+            string einvoiceId = response.EinvoiceId;
+
+            #endregion
+        }
+
+        public void InvoicingGetEinvoiceDocument()
+        {
+            #region GetEinvoiceDocument-2
+
+            var client = new AmazonInvoicingClient();
+            var response = client.GetEinvoiceDocument(new GetEinvoiceDocumentRequest
+            {
+                DocumentFormat = "UBL_2_1",
+                EinvoiceId = "2222222222"
+            });
+
+
+            #endregion
+        }
+
         public void InvoicingGetInvoicePDF()
         {
             #region GetInvoicePDF-1

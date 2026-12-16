@@ -90,6 +90,17 @@ namespace Amazon.MediaTailor.Model.Internal.MarshallTransformations
                 context.Writer.WriteNumberValue(requestObject.ScheduledStartTimeMillis.Value);
             }
 
+            if (requestObject.IsSetScte35Markers())
+            {
+                context.Writer.WritePropertyName("Scte35Markers");
+                context.Writer.WriteStartObject();
+
+                var marshaller = Scte35MarkersMarshaller.Instance;
+                marshaller.Marshall(requestObject.Scte35Markers, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetSourceLocationName())
             {
                 context.Writer.WritePropertyName("SourceLocationName");

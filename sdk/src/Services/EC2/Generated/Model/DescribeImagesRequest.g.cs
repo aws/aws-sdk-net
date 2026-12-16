@@ -266,6 +266,11 @@ namespace Amazon.EC2.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        ///  <c>owner-organization-path</c> - The organization path of the owning account, in
+        /// the format of the <c>aws:PrincipalOrgPaths</c> condition key (for example, <c>o-123/r-xxx/ou-def/ou-abc/</c>).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         ///  <c>platform</c> - The platform. The only supported value is <c>windows</c>.
         /// </para>
         ///  </li> <li> 

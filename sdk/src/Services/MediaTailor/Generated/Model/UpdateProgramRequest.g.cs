@@ -114,5 +114,20 @@ namespace Amazon.MediaTailor.Model
         /// Checks to see if the ScheduleConfiguration property is set.
         /// </summary>
         internal bool IsSetScheduleConfiguration() => this.ScheduleConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property Scte35Markers. 
+        /// <para>
+        /// The SCTE-35 marker configuration for the program. To emit program start and end boundary
+        /// markers in the output manifests, specify <c>ProgramStartEndMarkers</c>. Omitting <c>Scte35Markers</c>
+        /// removes any existing marker configuration from the program.
+        /// </para>
+        /// </summary>
+        public Scte35Markers Scte35Markers { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Scte35Markers property is set.
+        /// </summary>
+        internal bool IsSetScte35Markers() => this.Scte35Markers != null;
     }
 }

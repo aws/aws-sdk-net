@@ -77,6 +77,20 @@ namespace Amazon.MailManager.Model
         internal bool IsSetIngressPointName() => this.IngressPointName != null;
 
         /// <summary>
+        /// Gets and sets the property RuleSetId. 
+        /// <para>
+        /// The identifier of the rule set resource associated with the ingress endpoint.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string RuleSetId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RuleSetId property is set.
+        /// </summary>
+        internal bool IsSetRuleSetId() => this.RuleSetId != null;
+
+        /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
         /// The status of the ingress endpoint resource.
@@ -89,6 +103,20 @@ namespace Amazon.MailManager.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status != null;
+
+        /// <summary>
+        /// Gets and sets the property TrafficPolicyId. 
+        /// <para>
+        /// The identifier of the traffic policy resource associated with the ingress endpoint.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string TrafficPolicyId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrafficPolicyId property is set.
+        /// </summary>
+        internal bool IsSetTrafficPolicyId() => this.TrafficPolicyId != null;
 
         /// <summary>
         /// Gets and sets the property Type. 

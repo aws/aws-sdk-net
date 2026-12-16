@@ -80,7 +80,8 @@ namespace Amazon.Invoicing.Model
         /// <summary>
         /// Gets and sets the property Contacts. 
         /// <para>
-        /// List of contact information for portal administrators and technical contacts.
+        /// List of contact information for portal administrators and technical contacts. This
+        /// list is empty for a <c>CUSTOM</c> preference.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -89,7 +90,7 @@ namespace Amazon.Invoicing.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1)]
+        [AWSProperty(Min = 0, Max = 1)]
         public List<Contact> Contacts { get; set; } = AWSConfigs.InitializeCollections ? new List<Contact>() : null;
 
         /// <summary>

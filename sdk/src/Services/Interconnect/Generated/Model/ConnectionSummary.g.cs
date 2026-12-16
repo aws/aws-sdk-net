@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// Summarized view of a Connection object.
+    /// Summarized view of a <a>Connection</a> object.
     /// </summary>
     public partial class ConnectionSummary
     {
@@ -51,7 +51,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property AttachPoint. 
         /// <para>
-        /// The Attach Point to which the connection should be associated.
+        /// The Attach Point to which the <a>Connection</a> should be associated.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -79,7 +79,7 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property BillingTier. 
         /// <para>
-        /// The billing tier this connection is currently assigned.
+        /// The billing tier this <a>Connection</a> is currently assigned.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 0, Max = 8)]
@@ -163,7 +163,8 @@ namespace Amazon.Interconnect.Model
         /// <summary>
         /// Gets and sets the property SharedId. 
         /// <para>
-        /// An identifier used by both AWS and the remote partner to identify the specific connection.
+        /// An identifier used by both Amazon Web Services and the remote partner to identify
+        /// the specific <a>Connection</a>.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 36, Max = 36)]
@@ -183,11 +184,12 @@ namespace Amazon.Interconnect.Model
         ///  </li> <li> 
         /// <para>
         ///  <c>pending</c>: The connection has been accepted and is being provisioned between
-        /// AWS and the Partner.
+        /// Amazon Web Services and the Partner.
         /// </para>
         ///  </li> <li> 
         /// <para>
-        ///  <c>available</c>: The connection has been fully provisioned between AWS and the Partner.
+        ///  <c>available</c>: The connection has been fully provisioned between Amazon Web Services
+        /// and the Partner.
         /// </para>
         ///  </li> <li> 
         /// <para>

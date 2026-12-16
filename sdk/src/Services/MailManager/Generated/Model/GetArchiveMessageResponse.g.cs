@@ -72,5 +72,19 @@ namespace Amazon.MailManager.Model
         /// Checks to see if the Metadata property is set.
         /// </summary>
         internal bool IsSetMetadata() => this.Metadata != null;
+
+        /// <summary>
+        /// Gets and sets the property Thread. 
+        /// <para>
+        /// The conversation of the message in this archive. This member is absent when the message
+        /// has no conversation.
+        /// </para>
+        /// </summary>
+        public ArchiveMessageThread Thread { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Thread property is set.
+        /// </summary>
+        internal bool IsSetThread() => this.Thread != null;
     }
 }

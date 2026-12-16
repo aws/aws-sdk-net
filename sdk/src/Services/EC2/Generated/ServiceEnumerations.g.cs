@@ -2110,6 +2110,83 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type AwsOrganizationsFeature.
+    /// </summary>
+    public class AwsOrganizationsFeature : ConstantClass
+    {
+        /// <summary>
+        /// Constant ImageOrganizationPathStamping for AwsOrganizationsFeature
+        /// </summary>
+        public static readonly AwsOrganizationsFeature ImageOrganizationPathStamping = new AwsOrganizationsFeature("image-organization-path-stamping");
+
+        /// <summary>
+        /// Constructs a custom AwsOrganizationsFeature for a value not among the defined constants.
+        /// </summary>
+        public AwsOrganizationsFeature(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AwsOrganizationsFeature FindValue(string value)
+        {
+            return FindValue<AwsOrganizationsFeature>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AwsOrganizationsFeature(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AwsOrganizationsFeatureStateValue.
+    /// </summary>
+    public class AwsOrganizationsFeatureStateValue : ConstantClass
+    {
+        /// <summary>
+        /// Constant Disabled for AwsOrganizationsFeatureStateValue
+        /// </summary>
+        public static readonly AwsOrganizationsFeatureStateValue Disabled = new AwsOrganizationsFeatureStateValue("disabled");
+
+        /// <summary>
+        /// Constant Enabled for AwsOrganizationsFeatureStateValue
+        /// </summary>
+        public static readonly AwsOrganizationsFeatureStateValue Enabled = new AwsOrganizationsFeatureStateValue("enabled");
+
+        /// <summary>
+        /// Constructs a custom AwsOrganizationsFeatureStateValue for a value not among the defined constants.
+        /// </summary>
+        public AwsOrganizationsFeatureStateValue(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AwsOrganizationsFeatureStateValue FindValue(string value)
+        {
+            return FindValue<AwsOrganizationsFeatureStateValue>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AwsOrganizationsFeatureStateValue(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type BandwidthWeightingType.
     /// </summary>
     public class BandwidthWeightingType : ConstantClass
@@ -21669,6 +21746,52 @@ namespace Amazon.EC2
     }
 
     /// <summary>
+    /// Constants used for properties of type MaxRulesUpdateStatusCode.
+    /// </summary>
+    public class MaxRulesUpdateStatusCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant ModifyComplete for MaxRulesUpdateStatusCode
+        /// </summary>
+        public static readonly MaxRulesUpdateStatusCode ModifyComplete = new MaxRulesUpdateStatusCode("modify-complete");
+
+        /// <summary>
+        /// Constant ModifyFailed for MaxRulesUpdateStatusCode
+        /// </summary>
+        public static readonly MaxRulesUpdateStatusCode ModifyFailed = new MaxRulesUpdateStatusCode("modify-failed");
+
+        /// <summary>
+        /// Constant ModifyInProgress for MaxRulesUpdateStatusCode
+        /// </summary>
+        public static readonly MaxRulesUpdateStatusCode ModifyInProgress = new MaxRulesUpdateStatusCode("modify-in-progress");
+
+        /// <summary>
+        /// Constructs a custom MaxRulesUpdateStatusCode for a value not among the defined constants.
+        /// </summary>
+        public MaxRulesUpdateStatusCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static MaxRulesUpdateStatusCode FindValue(string value)
+        {
+            return FindValue<MaxRulesUpdateStatusCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator MaxRulesUpdateStatusCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type MembershipType.
     /// </summary>
     public class MembershipType : ConstantClass
@@ -27516,6 +27639,42 @@ namespace Amazon.EC2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SecondarySubnetState(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SecurityGroupAttributeName.
+    /// </summary>
+    public class SecurityGroupAttributeName : ConstantClass
+    {
+        /// <summary>
+        /// Constant MaxRules for SecurityGroupAttributeName
+        /// </summary>
+        public static readonly SecurityGroupAttributeName MaxRules = new SecurityGroupAttributeName("maxRules");
+
+        /// <summary>
+        /// Constructs a custom SecurityGroupAttributeName for a value not among the defined constants.
+        /// </summary>
+        public SecurityGroupAttributeName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SecurityGroupAttributeName FindValue(string value)
+        {
+            return FindValue<SecurityGroupAttributeName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SecurityGroupAttributeName(string value)
         {
             return FindValue(value);
         }

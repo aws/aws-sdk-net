@@ -105,7 +105,6 @@ public sealed class JsonRequestMarshallerWriter(GenerationContext context, strin
             {
                 // awsJson1.x routes on X-Amz-Target and always sends a JSON body (see below) unless an input
                 // event stream replaces it, in which case WriteEventStreamPublisher sets the Content-Type.
-                // Same two-statement shape as C2J.
                 writer.WriteLine($"""string target = "{context.ServiceShapeName}.{operation.Name}";""");
                 writer.WriteLine("""request.Headers["X-Amz-Target"] = target;""");
                 if (partitioned.PayloadMember is not { Type.IsEventStream: true })
@@ -168,7 +167,7 @@ public sealed class JsonRequestMarshallerWriter(GenerationContext context, strin
                 MarshallerCommon.WriteRequestChecksum(writer, context, operation);
             }
 
-            // @unsignedPayload disables SigV4 body signing regardless of body kind (matches C2J).
+            // @unsignedPayload disables SigV4 body signing regardless of body kind.
             if (unsignedPayload)
             {
                 writer.WriteLine("request.DisablePayloadSigning = true;");
@@ -199,7 +198,7 @@ public sealed class JsonRequestMarshallerWriter(GenerationContext context, strin
         _ => throw new GeneratorException($"Protocol '{protocol}' has no awsJson version."),
     };
 
-    // restJson1 only. Omitted for GET/DELETE and for body-less operations, matching C2J. A blob payload
+    // restJson1 only. Omitted for GET/DELETE and for body-less operations. A blob payload
     // is the exception: its block always sets Content-Type, so when a modeled Content-Type header must
     // win the blob default is emitted here, ahead of the header, on every method. Returns whether that
     // happened (see WriteBlobPayloadSerialization). The OverrideContentType customization replaces the
@@ -282,8 +281,8 @@ public sealed class JsonRequestMarshallerWriter(GenerationContext context, strin
     // a document payload delegates the whole body to the runtime DocumentMarshaller (no braces — the
     // document IS the complete JSON value); a string/enum payload is the raw UTF-8 body (text/plain; an
     // enum is a string shape in C2J and its ConstantClass converts implicitly to string); a blob payload
-    // is the raw octet-stream body. Matches C2J output where one exists. A union is a structure (structure
-    // path); a list/map payload fails loud below.
+    // is the raw octet-stream body. A union is a structure (structure path); a list/map payload fails
+    // loud below.
     private void WritePayloadSerialization(CodeWriter writer, Member payload, bool unsignedPayload, bool blobContentTypeEmitted)
     {
         if (payload.Type.MarshalsAsString)

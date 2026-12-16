@@ -78,9 +78,30 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetDeploymentConfiguration() => this.DeploymentConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property EstimatedCost. 
+        /// <para>
+        /// What the whole deployment costs at the public on-demand price when the job ran. Present
+        /// only for jobs with numeric performance targets, and only when the Amazon Web Services
+        /// Price List returned the instance's price: a price from any other source is never reported,
+        /// so an instance the Price List doesn't price in the job's Region has no <c>EstimatedCost</c>.
+        /// </para>
+        /// </summary>
+        public AIRecommendationEstimatedCost EstimatedCost { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EstimatedCost property is set.
+        /// </summary>
+        internal bool IsSetEstimatedCost() => this.EstimatedCost != null;
+
+        /// <summary>
         /// Gets and sets the property ExpectedPerformance. 
         /// <para>
-        /// The expected performance metrics for this recommendation.
+        /// The expected performance metrics for this recommendation, measured on one model copy
+        /// at the load for each copy in its <c>ClientSideConcurrency</c> entry. Rates are for
+        /// each copy. The deployment's rates at full capacity are these values times <c>InstanceCount</c>
+        /// times <c>CopyCountPerInstance</c>, a projection. A deployment of several copies holds
+        /// the measured latency when it routes requests as <c>DeploymentConfiguration</c> <c>RoutingConfig</c>
+        /// says.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -131,7 +152,16 @@ namespace Amazon.SageMaker.Model
         /// <summary>
         /// Gets and sets the property RecommendationDescription. 
         /// <para>
-        /// A description of the recommendation.
+        /// A description of the recommendation. When an <c>AcceleratorLimits</c> cap keeps the
+        /// deployment from carrying the workload's concurrency, it names the accelerator devices
+        /// the instance type needs and the cap. Such a deployment carries less than the workload
+        /// needs. On a job with a numeric performance target, its <c>concurrency</c> target evaluation
+        /// is <c>NOT_MET</c> and the service doesn't publish it. On a job without one, the service
+        /// returns and publishes it like the other recommendations. On a job with a numeric performance
+        /// target that names its instance types, the first recommendation's description also
+        /// says, for each named instance type with no recommendation, what happened to it. For
+        /// example, the instance type was benchmarked and its best values were further from the
+        /// target, no capacity was available, or the model doesn't fit on it.
         /// </para>
         /// </summary>
         public string RecommendationDescription { get; set; }
@@ -140,5 +170,34 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the RecommendationDescription property is set.
         /// </summary>
         internal bool IsSetRecommendationDescription() => this.RecommendationDescription != null;
+
+        /// <summary>
+        /// Gets and sets the property TargetEvaluations. 
+        /// <para>
+        /// How this recommendation did against each numeric target, one entry per constraint,
+        /// plus, when the <c>AIWorkloadConfig</c> states a <c>concurrency</c>, or a <c>concurrency_min</c>
+        /// above 1 without a <c>search_recipe</c>, a last <c>concurrency</c> entry for the concurrency
+        /// the deployment must carry. It meets the targets when the list is non-empty and every
+        /// <c>Result</c> is <c>MET</c>. Recommendations that meet every target are listed first,
+        /// so the job met its targets exactly when the first item does. Present only for jobs
+        /// with numeric performance targets. A job whose recommendations all fall short of the
+        /// targets still completes, with no <c>FailureReason</c>. When an <c>AcceleratorLimits</c>
+        /// cap is why a deployment can't carry the workload's concurrency, its <c>RecommendationDescription</c>
+        /// names the accelerator devices it needs and the cap.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Max = 3)]
+        public List<AIRecommendationTargetEvaluation> TargetEvaluations { get; set; } = AWSConfigs.InitializeCollections ? new List<AIRecommendationTargetEvaluation>() : null;
+
+        /// <summary>
+        /// Checks to see if the TargetEvaluations property is set.
+        /// </summary>
+        internal bool IsSetTargetEvaluations() => this.TargetEvaluations != null && (this.TargetEvaluations.Count > 0 || !AWSConfigs.InitializeCollections);
     }
 }

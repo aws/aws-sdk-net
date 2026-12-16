@@ -224,6 +224,10 @@ namespace Amazon.RDS.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("Iops", StringUtils.FromInt(publicRequest.Iops.Value));
             }
+            if (publicRequest.IsSetKmsKeyId())
+            {
+                request.Parameters.Add("KmsKeyId", StringUtils.FromString(publicRequest.KmsKeyId));
+            }
             if (publicRequest.IsSetLicenseModel())
             {
                 request.Parameters.Add("LicenseModel", StringUtils.FromString(publicRequest.LicenseModel));

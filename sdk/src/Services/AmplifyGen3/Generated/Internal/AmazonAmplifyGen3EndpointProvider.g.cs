@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.AmplifyGen3.Endpoints;
 
 namespace Amazon.AmplifyGen3.Internal
@@ -31,10 +33,24 @@ namespace Amazon.AmplifyGen3.Internal
     /// Resolves endpoint for given set of <see cref="AmplifyGen3EndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonAmplifyGen3EndpointProvider : IEndpointProvider
+    public class AmazonAmplifyGen3EndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonAmplifyGen3EndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public AmplifyGen3EndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(AmplifyGen3EndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAAAYAAAADAAAAAQAAAAQF9eEFAAAAAgAAAAUF9eEFAAAAAwX14QMF9eEEAAAAAwX14QEF9eEC");
+        private const int Root = 2;
+
         /// <summary>
-        /// Resolve endpoint for AmplifyGen3EndpointParameters
+        /// Resolves the endpoint for AmplifyGen3EndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,37 +58,49 @@ namespace Amazon.AmplifyGen3.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseFIPS"] == null)
+            var typed = (AmplifyGen3EndpointParameters)parameters;
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-                ["Region"] = parameters["Region"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 2:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 3:
+                    return new Endpoint($"https://amplifygen3-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 4:
+                    return new Endpoint($"https://amplifygen3.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
+                case 5:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(refs["UseFIPS"], true))
-                    {
-                        return new Endpoint(Interpolate(@"https://amplifygen3-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                    }
-                    return new Endpoint(Interpolate(@"https://amplifygen3.{Region}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

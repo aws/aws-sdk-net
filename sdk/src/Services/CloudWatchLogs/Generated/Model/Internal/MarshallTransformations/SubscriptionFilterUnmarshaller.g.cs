@@ -116,6 +116,13 @@ namespace Amazon.CloudWatchLogs.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("otlpDestination", targetDepth, ref reader))
+                {
+                    var unmarshaller = OtlpDestinationConfigurationUnmarshaller.Instance;
+                    unmarshalledObject.OtlpDestination = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("roleArn", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

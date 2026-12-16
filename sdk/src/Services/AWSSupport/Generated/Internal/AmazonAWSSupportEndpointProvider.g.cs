@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.AWSSupport.Endpoints;
 
 namespace Amazon.AWSSupport.Internal
@@ -31,10 +33,25 @@ namespace Amazon.AWSSupport.Internal
     /// Resolves endpoint for given set of <see cref="AWSSupportEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonAWSSupportEndpointProvider : IEndpointProvider
+    public class AmazonAWSSupportEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonAWSSupportEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public AWSSupportEndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(AWSSupportEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAABAAAAADAAAAAQAAAAQF9eEPAAAAAgAAAAUF9eEPAAAAAwAAAAoAAAAGAAAABAAAAAkAAAAHAAAABQAAAAgF9eEOAAAABgX14QwF9eENAAAABQX14QYF9eEEAAAABAAAAA8AAAALAAAABQAAAA0AAAAMAAAABwX14QoF9eELAAAABgAAAA4F9eEJAAAABwX14QgF9eEJAAAABQX14QcF9eEFAAAAAwX14QEAAAARAAAABQX14QIF9eED");
+        private const int Root = 2;
+        private static readonly EndpointAuthScheme[] AuthSchemes1 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, "cn-north-1", null, null) };
+
         /// <summary>
-        /// Resolve endpoint for AWSSupportEndpointParameters
+        /// Resolves the endpoint for AWSSupportEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,138 +59,105 @@ namespace Amazon.AWSSupport.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseDualStack"] == null)
+            var typed = (AWSSupportEndpointParameters)parameters;
+            if (typed.UseDualStack == null)
             {
                 throw new AmazonClientException("UseDualStack parameter must be set for endpoint resolution");
             }
-            if (parameters["UseFIPS"] == null)
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["UseDualStack"] = parameters["UseDualStack"],
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-                ["Region"] = parameters["Region"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                if (Equals(refs["UseDualStack"], true))
-                {
+                case 2:
                     throw new AmazonClientException("Invalid Configuration: Dualstack and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 3:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 4:
+                    return new Endpoint("https://support.cn-north-1.amazonaws.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 5:
+                    return new Endpoint("https://support-fips.cn-north-1.amazonaws.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 6:
+                    return new Endpoint("https://support.cn-north-1.api.amazonwebservices.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 7:
+                    return new Endpoint("https://support-fips.cn-north-1.api.amazonwebservices.com.cn")
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 8:
+                    return new Endpoint($"https://support-fips.{context.PartitionResult?.implicitGlobalRegion}.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 9:
+                    throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
+                case 10:
+                    return new Endpoint($"https://support-fips.{context.PartitionResult?.implicitGlobalRegion}.{context.PartitionResult?.dnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 11:
+                    throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
+                case 12:
+                    return new Endpoint($"https://support.{context.PartitionResult?.implicitGlobalRegion}.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 13:
+                    throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
+                case 14:
+                    return new Endpoint($"https://support.{context.PartitionResult?.implicitGlobalRegion}.{context.PartitionResult?.dnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 15:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-cn") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://support.cn-north-1.amazonaws.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""cn-north-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-cn") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        return new Endpoint("https://support-fips.cn-north-1.amazonaws.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""cn-north-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-cn") && Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://support.cn-north-1.api.amazonwebservices.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""cn-north-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-cn") && Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        return new Endpoint("https://support-fips.cn-north-1.api.amazonwebservices.com.cn", InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""cn-north-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsFIPS")) && Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            return new Endpoint(Interpolate(@"https://support-fips.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                                            ""authSchemes"": [
-                                                                                {
-                                                                                    ""name"": ""sigv4"",
-                                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                                }
-                                                                            ]
-                                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS and DualStack are enabled, but this partition does not support one or both");
-                    }
-                    if (Equals(refs["UseFIPS"], true) && Equals(refs["UseDualStack"], false))
-                    {
-                        if (Equals(GetAttr(refs["PartitionResult"], "supportsFIPS"), true))
-                        {
-                            return new Endpoint(Interpolate(@"https://support-fips.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"{
-                                                                            ""authSchemes"": [
-                                                                                {
-                                                                                    ""name"": ""sigv4"",
-                                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                                }
-                                                                            ]
-                                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("FIPS is enabled but this partition does not support FIPS");
-                    }
-                    if (Equals(refs["UseFIPS"], false) && Equals(refs["UseDualStack"], true))
-                    {
-                        if (Equals(true, GetAttr(refs["PartitionResult"], "supportsDualStack")))
-                        {
-                            return new Endpoint(Interpolate(@"https://support.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                                            ""authSchemes"": [
-                                                                                {
-                                                                                    ""name"": ""sigv4"",
-                                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                                }
-                                                                            ]
-                                                                        }", refs), InterpolateJson(@"", refs));
-                        }
-                        throw new AmazonClientException("DualStack is enabled but this partition does not support DualStack");
-                    }
-                    return new Endpoint(Interpolate(@"https://support.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dnsSuffix}", refs), InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                case 4:
+                    return StringEquals(context.PartitionResult?.name, "aws-cn");
+                case 5:
+                    return BooleanEquals(context.Parameters.UseDualStack, true);
+                case 6:
+                    return BooleanEquals(context.PartitionResult?.supportsDualStack, true);
+                case 7:
+                    return BooleanEquals(context.PartitionResult?.supportsFIPS, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

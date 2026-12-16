@@ -3,10 +3,7 @@ using SmithyDotNet.Generator.Generation;
 namespace SmithyDotNet.Generator.Writers.ProjectFiles;
 
 /// <summary>
-/// Emits <c>Properties/AssemblyInfo.cs</c> for a service assembly. The output mirrors the
-/// legacy T4 template (<c>AssemblyInfo.tt</c>): assembly title, platform-conditional description,
-/// <c>[InternalsVisibleTo]</c> grants from metadata.json's <c>internals-visible-to</c>, and version
-/// attributes sourced from <c>_sdk-versions.json</c>.
+/// Emits <c>Properties/AssemblyInfo.cs</c> for a service assembly.
 /// <para/>
 /// The <c>AssemblyDescription</c> uses the Smithy <c>@title</c> trait rather than the service
 /// synopsis. The synopsis is a stale snapshot of initial release notes; the title tracks the
@@ -21,8 +18,7 @@ public sealed class AssemblyInfoWriter(GenerationContext context, string service
         var writer = new CodeWriter();
         FileHeader.WriteUsings(writer, FileHeader.AssemblyInfoUsings);
 
-        // Test services have no _sdk-versions.json entry; they get the default assembly version,
-        // matching C2J.
+        // Test services have no _sdk-versions.json entry; they get the default assembly version.
         var assemblyVersion = context.IsTestService
             ? context.Manifest.DefaultAssemblyVersion ?? throw new GeneratorException($"'{context.Manifest.SourcePath}' has no 'DefaultAssemblyVersion' for test service '{context.ServiceName}'.")
             : context.Manifest.GetServiceAssemblyVersion(context.ServiceName);

@@ -37,6 +37,11 @@ namespace Amazon.PartnerCentralAccount
         public static readonly AccessDeniedExceptionReason INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE = new AccessDeniedExceptionReason("INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE");
 
         /// <summary>
+        /// Constant INCOMPATIBLE_PARTNER_STATE for AccessDeniedExceptionReason
+        /// </summary>
+        public static readonly AccessDeniedExceptionReason INCOMPATIBLE_PARTNER_STATE = new AccessDeniedExceptionReason("INCOMPATIBLE_PARTNER_STATE");
+
+        /// <summary>
         /// Constructs a custom AccessDeniedExceptionReason for a value not among the defined constants.
         /// </summary>
         public AccessDeniedExceptionReason(string value) : base(value) { }
@@ -109,10 +114,1982 @@ namespace Amazon.PartnerCentralAccount
     }
 
     /// <summary>
+    /// Constants used for properties of type AttachmentSource.
+    /// </summary>
+    public class AttachmentSource : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS for AttachmentSource
+        /// </summary>
+        public static readonly AttachmentSource AWS = new AttachmentSource("AWS");
+
+        /// <summary>
+        /// Constant PARTNER for AttachmentSource
+        /// </summary>
+        public static readonly AttachmentSource PARTNER = new AttachmentSource("PARTNER");
+
+        /// <summary>
+        /// Constructs a custom AttachmentSource for a value not among the defined constants.
+        /// </summary>
+        public AttachmentSource(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AttachmentSource FindValue(string value)
+        {
+            return FindValue<AttachmentSource>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AttachmentSource(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type AwsEngagement.
+    /// </summary>
+    public class AwsEngagement : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for AwsEngagement
+        /// </summary>
+        public static readonly AwsEngagement DISABLED = new AwsEngagement("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for AwsEngagement
+        /// </summary>
+        public static readonly AwsEngagement ENABLED = new AwsEngagement("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom AwsEngagement for a value not among the defined constants.
+        /// </summary>
+        public AwsEngagement(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static AwsEngagement FindValue(string value)
+        {
+            return FindValue<AwsEngagement>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator AwsEngagement(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanAttachmentImportTaskStatus.
+    /// </summary>
+    public class BusinessPlanAttachmentImportTaskStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CANCELED for BusinessPlanAttachmentImportTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanAttachmentImportTaskStatus CANCELED = new BusinessPlanAttachmentImportTaskStatus("CANCELED");
+
+        /// <summary>
+        /// Constant FAILED for BusinessPlanAttachmentImportTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanAttachmentImportTaskStatus FAILED = new BusinessPlanAttachmentImportTaskStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for BusinessPlanAttachmentImportTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanAttachmentImportTaskStatus IN_PROGRESS = new BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant SUCCEEDED for BusinessPlanAttachmentImportTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanAttachmentImportTaskStatus SUCCEEDED = new BusinessPlanAttachmentImportTaskStatus("SUCCEEDED");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanAttachmentImportTaskStatus for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanAttachmentImportTaskStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanAttachmentImportTaskStatus FindValue(string value)
+        {
+            return FindValue<BusinessPlanAttachmentImportTaskStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanAttachmentImportTaskStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanHistoryAction.
+    /// </summary>
+    public class BusinessPlanHistoryAction : ConstantClass
+    {
+        /// <summary>
+        /// Constant CREATE for BusinessPlanHistoryAction
+        /// </summary>
+        public static readonly BusinessPlanHistoryAction CREATE = new BusinessPlanHistoryAction("CREATE");
+
+        /// <summary>
+        /// Constant DELETE for BusinessPlanHistoryAction
+        /// </summary>
+        public static readonly BusinessPlanHistoryAction DELETE = new BusinessPlanHistoryAction("DELETE");
+
+        /// <summary>
+        /// Constant UPDATE for BusinessPlanHistoryAction
+        /// </summary>
+        public static readonly BusinessPlanHistoryAction UPDATE = new BusinessPlanHistoryAction("UPDATE");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanHistoryAction for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanHistoryAction(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanHistoryAction FindValue(string value)
+        {
+            return FindValue<BusinessPlanHistoryAction>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanHistoryAction(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanHistoryChangeActor.
+    /// </summary>
+    public class BusinessPlanHistoryChangeActor : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS for BusinessPlanHistoryChangeActor
+        /// </summary>
+        public static readonly BusinessPlanHistoryChangeActor AWS = new BusinessPlanHistoryChangeActor("AWS");
+
+        /// <summary>
+        /// Constant PARTNER for BusinessPlanHistoryChangeActor
+        /// </summary>
+        public static readonly BusinessPlanHistoryChangeActor PARTNER = new BusinessPlanHistoryChangeActor("PARTNER");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanHistoryChangeActor for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanHistoryChangeActor(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanHistoryChangeActor FindValue(string value)
+        {
+            return FindValue<BusinessPlanHistoryChangeActor>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanHistoryChangeActor(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanHistoryScope.
+    /// </summary>
+    public class BusinessPlanHistoryScope : ConstantClass
+    {
+        /// <summary>
+        /// Constant ITEM for BusinessPlanHistoryScope
+        /// </summary>
+        public static readonly BusinessPlanHistoryScope ITEM = new BusinessPlanHistoryScope("ITEM");
+
+        /// <summary>
+        /// Constant PLAN for BusinessPlanHistoryScope
+        /// </summary>
+        public static readonly BusinessPlanHistoryScope PLAN = new BusinessPlanHistoryScope("PLAN");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanHistoryScope for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanHistoryScope(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanHistoryScope FindValue(string value)
+        {
+            return FindValue<BusinessPlanHistoryScope>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanHistoryScope(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanItemStage.
+    /// </summary>
+    public class BusinessPlanItemStage : ConstantClass
+    {
+        /// <summary>
+        /// Constant BUILD for BusinessPlanItemStage
+        /// </summary>
+        public static readonly BusinessPlanItemStage BUILD = new BusinessPlanItemStage("BUILD");
+
+        /// <summary>
+        /// Constant MARKET for BusinessPlanItemStage
+        /// </summary>
+        public static readonly BusinessPlanItemStage MARKET = new BusinessPlanItemStage("MARKET");
+
+        /// <summary>
+        /// Constant ONBOARD for BusinessPlanItemStage
+        /// </summary>
+        public static readonly BusinessPlanItemStage ONBOARD = new BusinessPlanItemStage("ONBOARD");
+
+        /// <summary>
+        /// Constant SELL for BusinessPlanItemStage
+        /// </summary>
+        public static readonly BusinessPlanItemStage SELL = new BusinessPlanItemStage("SELL");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanItemStage for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanItemStage(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanItemStage FindValue(string value)
+        {
+            return FindValue<BusinessPlanItemStage>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanItemStage(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanItemStatus.
+    /// </summary>
+    public class BusinessPlanItemStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant AT_RISK for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus AT_RISK = new BusinessPlanItemStatus("AT_RISK");
+
+        /// <summary>
+        /// Constant COMPLETED for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus COMPLETED = new BusinessPlanItemStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant DROPPED for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus DROPPED = new BusinessPlanItemStatus("DROPPED");
+
+        /// <summary>
+        /// Constant MISSED for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus MISSED = new BusinessPlanItemStatus("MISSED");
+
+        /// <summary>
+        /// Constant NOT_COMPLETE for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus NOT_COMPLETE = new BusinessPlanItemStatus("NOT_COMPLETE");
+
+        /// <summary>
+        /// Constant NOT_STARTED for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus NOT_STARTED = new BusinessPlanItemStatus("NOT_STARTED");
+
+        /// <summary>
+        /// Constant ON_TRACK for BusinessPlanItemStatus
+        /// </summary>
+        public static readonly BusinessPlanItemStatus ON_TRACK = new BusinessPlanItemStatus("ON_TRACK");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanItemStatus for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanItemStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanItemStatus FindValue(string value)
+        {
+            return FindValue<BusinessPlanItemStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanItemStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanItemType.
+    /// </summary>
+    public class BusinessPlanItemType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVITY for BusinessPlanItemType
+        /// </summary>
+        public static readonly BusinessPlanItemType ACTIVITY = new BusinessPlanItemType("ACTIVITY");
+
+        /// <summary>
+        /// Constant GOAL for BusinessPlanItemType
+        /// </summary>
+        public static readonly BusinessPlanItemType GOAL = new BusinessPlanItemType("GOAL");
+
+        /// <summary>
+        /// Constant INITIATIVE for BusinessPlanItemType
+        /// </summary>
+        public static readonly BusinessPlanItemType INITIATIVE = new BusinessPlanItemType("INITIATIVE");
+
+        /// <summary>
+        /// Constant KPI for BusinessPlanItemType
+        /// </summary>
+        public static readonly BusinessPlanItemType KPI = new BusinessPlanItemType("KPI");
+
+        /// <summary>
+        /// Constant PARTNERSHIP_GOAL for BusinessPlanItemType
+        /// </summary>
+        public static readonly BusinessPlanItemType PARTNERSHIP_GOAL = new BusinessPlanItemType("PARTNERSHIP_GOAL");
+
+        /// <summary>
+        /// Constant STRATEGIC_GOAL for BusinessPlanItemType
+        /// </summary>
+        public static readonly BusinessPlanItemType STRATEGIC_GOAL = new BusinessPlanItemType("STRATEGIC_GOAL");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanItemType for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanItemType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanItemType FindValue(string value)
+        {
+            return FindValue<BusinessPlanItemType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanItemType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanLocation.
+    /// </summary>
+    public class BusinessPlanLocation : ConstantClass
+    {
+        /// <summary>
+        /// Constant AD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AD = new BusinessPlanLocation("AD");
+
+        /// <summary>
+        /// Constant AE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AE = new BusinessPlanLocation("AE");
+
+        /// <summary>
+        /// Constant AF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AF = new BusinessPlanLocation("AF");
+
+        /// <summary>
+        /// Constant AG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AG = new BusinessPlanLocation("AG");
+
+        /// <summary>
+        /// Constant AI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AI = new BusinessPlanLocation("AI");
+
+        /// <summary>
+        /// Constant AL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AL = new BusinessPlanLocation("AL");
+
+        /// <summary>
+        /// Constant AM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AM = new BusinessPlanLocation("AM");
+
+        /// <summary>
+        /// Constant AO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AO = new BusinessPlanLocation("AO");
+
+        /// <summary>
+        /// Constant AQ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AQ = new BusinessPlanLocation("AQ");
+
+        /// <summary>
+        /// Constant AR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AR = new BusinessPlanLocation("AR");
+
+        /// <summary>
+        /// Constant AS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AS = new BusinessPlanLocation("AS");
+
+        /// <summary>
+        /// Constant ASIA_PACIFIC_AND_JAPAN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ASIA_PACIFIC_AND_JAPAN = new BusinessPlanLocation("ASIA_PACIFIC_AND_JAPAN");
+
+        /// <summary>
+        /// Constant AT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AT = new BusinessPlanLocation("AT");
+
+        /// <summary>
+        /// Constant AU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AU = new BusinessPlanLocation("AU");
+
+        /// <summary>
+        /// Constant AUSTRALIA_AND_NEW_ZEALAND for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AUSTRALIA_AND_NEW_ZEALAND = new BusinessPlanLocation("AUSTRALIA_AND_NEW_ZEALAND");
+
+        /// <summary>
+        /// Constant AW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AW = new BusinessPlanLocation("AW");
+
+        /// <summary>
+        /// Constant AX for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AX = new BusinessPlanLocation("AX");
+
+        /// <summary>
+        /// Constant AZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation AZ = new BusinessPlanLocation("AZ");
+
+        /// <summary>
+        /// Constant BA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BA = new BusinessPlanLocation("BA");
+
+        /// <summary>
+        /// Constant BB for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BB = new BusinessPlanLocation("BB");
+
+        /// <summary>
+        /// Constant BD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BD = new BusinessPlanLocation("BD");
+
+        /// <summary>
+        /// Constant BE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BE = new BusinessPlanLocation("BE");
+
+        /// <summary>
+        /// Constant BF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BF = new BusinessPlanLocation("BF");
+
+        /// <summary>
+        /// Constant BG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BG = new BusinessPlanLocation("BG");
+
+        /// <summary>
+        /// Constant BH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BH = new BusinessPlanLocation("BH");
+
+        /// <summary>
+        /// Constant BI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BI = new BusinessPlanLocation("BI");
+
+        /// <summary>
+        /// Constant BJ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BJ = new BusinessPlanLocation("BJ");
+
+        /// <summary>
+        /// Constant BL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BL = new BusinessPlanLocation("BL");
+
+        /// <summary>
+        /// Constant BM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BM = new BusinessPlanLocation("BM");
+
+        /// <summary>
+        /// Constant BN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BN = new BusinessPlanLocation("BN");
+
+        /// <summary>
+        /// Constant BO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BO = new BusinessPlanLocation("BO");
+
+        /// <summary>
+        /// Constant BQ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BQ = new BusinessPlanLocation("BQ");
+
+        /// <summary>
+        /// Constant BR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BR = new BusinessPlanLocation("BR");
+
+        /// <summary>
+        /// Constant BRAZIL_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BRAZIL_SUB_REGION = new BusinessPlanLocation("BRAZIL_SUB_REGION");
+
+        /// <summary>
+        /// Constant BS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BS = new BusinessPlanLocation("BS");
+
+        /// <summary>
+        /// Constant BT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BT = new BusinessPlanLocation("BT");
+
+        /// <summary>
+        /// Constant BV for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BV = new BusinessPlanLocation("BV");
+
+        /// <summary>
+        /// Constant BW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BW = new BusinessPlanLocation("BW");
+
+        /// <summary>
+        /// Constant BY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BY = new BusinessPlanLocation("BY");
+
+        /// <summary>
+        /// Constant BZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation BZ = new BusinessPlanLocation("BZ");
+
+        /// <summary>
+        /// Constant CA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CA = new BusinessPlanLocation("CA");
+
+        /// <summary>
+        /// Constant CANADA_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CANADA_SUB_REGION = new BusinessPlanLocation("CANADA_SUB_REGION");
+
+        /// <summary>
+        /// Constant CD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CD = new BusinessPlanLocation("CD");
+
+        /// <summary>
+        /// Constant CF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CF = new BusinessPlanLocation("CF");
+
+        /// <summary>
+        /// Constant CG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CG = new BusinessPlanLocation("CG");
+
+        /// <summary>
+        /// Constant CH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CH = new BusinessPlanLocation("CH");
+
+        /// <summary>
+        /// Constant CHINA_MAINLAND_AND_HONG_KONG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CHINA_MAINLAND_AND_HONG_KONG = new BusinessPlanLocation("CHINA_MAINLAND_AND_HONG_KONG");
+
+        /// <summary>
+        /// Constant CI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CI = new BusinessPlanLocation("CI");
+
+        /// <summary>
+        /// Constant CL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CL = new BusinessPlanLocation("CL");
+
+        /// <summary>
+        /// Constant CM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CM = new BusinessPlanLocation("CM");
+
+        /// <summary>
+        /// Constant CN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CN = new BusinessPlanLocation("CN");
+
+        /// <summary>
+        /// Constant CO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CO = new BusinessPlanLocation("CO");
+
+        /// <summary>
+        /// Constant CR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CR = new BusinessPlanLocation("CR");
+
+        /// <summary>
+        /// Constant CU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CU = new BusinessPlanLocation("CU");
+
+        /// <summary>
+        /// Constant CV for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CV = new BusinessPlanLocation("CV");
+
+        /// <summary>
+        /// Constant CW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CW = new BusinessPlanLocation("CW");
+
+        /// <summary>
+        /// Constant CY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CY = new BusinessPlanLocation("CY");
+
+        /// <summary>
+        /// Constant CZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation CZ = new BusinessPlanLocation("CZ");
+
+        /// <summary>
+        /// Constant DE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation DE = new BusinessPlanLocation("DE");
+
+        /// <summary>
+        /// Constant DJ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation DJ = new BusinessPlanLocation("DJ");
+
+        /// <summary>
+        /// Constant DK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation DK = new BusinessPlanLocation("DK");
+
+        /// <summary>
+        /// Constant DM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation DM = new BusinessPlanLocation("DM");
+
+        /// <summary>
+        /// Constant DO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation DO = new BusinessPlanLocation("DO");
+
+        /// <summary>
+        /// Constant DZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation DZ = new BusinessPlanLocation("DZ");
+
+        /// <summary>
+        /// Constant EC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EC = new BusinessPlanLocation("EC");
+
+        /// <summary>
+        /// Constant EE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EE = new BusinessPlanLocation("EE");
+
+        /// <summary>
+        /// Constant EG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EG = new BusinessPlanLocation("EG");
+
+        /// <summary>
+        /// Constant EH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EH = new BusinessPlanLocation("EH");
+
+        /// <summary>
+        /// Constant ER for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ER = new BusinessPlanLocation("ER");
+
+        /// <summary>
+        /// Constant ES for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ES = new BusinessPlanLocation("ES");
+
+        /// <summary>
+        /// Constant ET for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ET = new BusinessPlanLocation("ET");
+
+        /// <summary>
+        /// Constant EUROPE_CENTRAL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EUROPE_CENTRAL = new BusinessPlanLocation("EUROPE_CENTRAL");
+
+        /// <summary>
+        /// Constant EUROPE_MIDDLE_EAST_AND_AFRICA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EUROPE_MIDDLE_EAST_AND_AFRICA = new BusinessPlanLocation("EUROPE_MIDDLE_EAST_AND_AFRICA");
+
+        /// <summary>
+        /// Constant EUROPE_NORTH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EUROPE_NORTH = new BusinessPlanLocation("EUROPE_NORTH");
+
+        /// <summary>
+        /// Constant EUROPE_SOUTH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation EUROPE_SOUTH = new BusinessPlanLocation("EUROPE_SOUTH");
+
+        /// <summary>
+        /// Constant FI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FI = new BusinessPlanLocation("FI");
+
+        /// <summary>
+        /// Constant FJ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FJ = new BusinessPlanLocation("FJ");
+
+        /// <summary>
+        /// Constant FK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FK = new BusinessPlanLocation("FK");
+
+        /// <summary>
+        /// Constant FM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FM = new BusinessPlanLocation("FM");
+
+        /// <summary>
+        /// Constant FO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FO = new BusinessPlanLocation("FO");
+
+        /// <summary>
+        /// Constant FR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FR = new BusinessPlanLocation("FR");
+
+        /// <summary>
+        /// Constant FRANCE_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation FRANCE_SUB_REGION = new BusinessPlanLocation("FRANCE_SUB_REGION");
+
+        /// <summary>
+        /// Constant GA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GA = new BusinessPlanLocation("GA");
+
+        /// <summary>
+        /// Constant GB for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GB = new BusinessPlanLocation("GB");
+
+        /// <summary>
+        /// Constant GD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GD = new BusinessPlanLocation("GD");
+
+        /// <summary>
+        /// Constant GE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GE = new BusinessPlanLocation("GE");
+
+        /// <summary>
+        /// Constant GERMANY_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GERMANY_SUB_REGION = new BusinessPlanLocation("GERMANY_SUB_REGION");
+
+        /// <summary>
+        /// Constant GF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GF = new BusinessPlanLocation("GF");
+
+        /// <summary>
+        /// Constant GG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GG = new BusinessPlanLocation("GG");
+
+        /// <summary>
+        /// Constant GH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GH = new BusinessPlanLocation("GH");
+
+        /// <summary>
+        /// Constant GI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GI = new BusinessPlanLocation("GI");
+
+        /// <summary>
+        /// Constant GL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GL = new BusinessPlanLocation("GL");
+
+        /// <summary>
+        /// Constant GLOBAL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GLOBAL = new BusinessPlanLocation("GLOBAL");
+
+        /// <summary>
+        /// Constant GM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GM = new BusinessPlanLocation("GM");
+
+        /// <summary>
+        /// Constant GN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GN = new BusinessPlanLocation("GN");
+
+        /// <summary>
+        /// Constant GP for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GP = new BusinessPlanLocation("GP");
+
+        /// <summary>
+        /// Constant GQ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GQ = new BusinessPlanLocation("GQ");
+
+        /// <summary>
+        /// Constant GR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GR = new BusinessPlanLocation("GR");
+
+        /// <summary>
+        /// Constant GREATER_CHINA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GREATER_CHINA = new BusinessPlanLocation("GREATER_CHINA");
+
+        /// <summary>
+        /// Constant GS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GS = new BusinessPlanLocation("GS");
+
+        /// <summary>
+        /// Constant GT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GT = new BusinessPlanLocation("GT");
+
+        /// <summary>
+        /// Constant GU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GU = new BusinessPlanLocation("GU");
+
+        /// <summary>
+        /// Constant GW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GW = new BusinessPlanLocation("GW");
+
+        /// <summary>
+        /// Constant GY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation GY = new BusinessPlanLocation("GY");
+
+        /// <summary>
+        /// Constant HK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation HK = new BusinessPlanLocation("HK");
+
+        /// <summary>
+        /// Constant HN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation HN = new BusinessPlanLocation("HN");
+
+        /// <summary>
+        /// Constant HR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation HR = new BusinessPlanLocation("HR");
+
+        /// <summary>
+        /// Constant HT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation HT = new BusinessPlanLocation("HT");
+
+        /// <summary>
+        /// Constant HU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation HU = new BusinessPlanLocation("HU");
+
+        /// <summary>
+        /// Constant ID for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ID = new BusinessPlanLocation("ID");
+
+        /// <summary>
+        /// Constant IE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IE = new BusinessPlanLocation("IE");
+
+        /// <summary>
+        /// Constant IL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IL = new BusinessPlanLocation("IL");
+
+        /// <summary>
+        /// Constant IM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IM = new BusinessPlanLocation("IM");
+
+        /// <summary>
+        /// Constant IN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IN = new BusinessPlanLocation("IN");
+
+        /// <summary>
+        /// Constant INDIA_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation INDIA_SUB_REGION = new BusinessPlanLocation("INDIA_SUB_REGION");
+
+        /// <summary>
+        /// Constant IO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IO = new BusinessPlanLocation("IO");
+
+        /// <summary>
+        /// Constant IQ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IQ = new BusinessPlanLocation("IQ");
+
+        /// <summary>
+        /// Constant IR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IR = new BusinessPlanLocation("IR");
+
+        /// <summary>
+        /// Constant IS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IS = new BusinessPlanLocation("IS");
+
+        /// <summary>
+        /// Constant ISRAEL_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ISRAEL_SUB_REGION = new BusinessPlanLocation("ISRAEL_SUB_REGION");
+
+        /// <summary>
+        /// Constant IT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation IT = new BusinessPlanLocation("IT");
+
+        /// <summary>
+        /// Constant JAPAN_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation JAPAN_SUB_REGION = new BusinessPlanLocation("JAPAN_SUB_REGION");
+
+        /// <summary>
+        /// Constant JE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation JE = new BusinessPlanLocation("JE");
+
+        /// <summary>
+        /// Constant JM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation JM = new BusinessPlanLocation("JM");
+
+        /// <summary>
+        /// Constant JO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation JO = new BusinessPlanLocation("JO");
+
+        /// <summary>
+        /// Constant JP for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation JP = new BusinessPlanLocation("JP");
+
+        /// <summary>
+        /// Constant KE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KE = new BusinessPlanLocation("KE");
+
+        /// <summary>
+        /// Constant KG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KG = new BusinessPlanLocation("KG");
+
+        /// <summary>
+        /// Constant KH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KH = new BusinessPlanLocation("KH");
+
+        /// <summary>
+        /// Constant KI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KI = new BusinessPlanLocation("KI");
+
+        /// <summary>
+        /// Constant KM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KM = new BusinessPlanLocation("KM");
+
+        /// <summary>
+        /// Constant KN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KN = new BusinessPlanLocation("KN");
+
+        /// <summary>
+        /// Constant KOREA_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KOREA_SUB_REGION = new BusinessPlanLocation("KOREA_SUB_REGION");
+
+        /// <summary>
+        /// Constant KR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KR = new BusinessPlanLocation("KR");
+
+        /// <summary>
+        /// Constant KW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KW = new BusinessPlanLocation("KW");
+
+        /// <summary>
+        /// Constant KY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KY = new BusinessPlanLocation("KY");
+
+        /// <summary>
+        /// Constant KZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation KZ = new BusinessPlanLocation("KZ");
+
+        /// <summary>
+        /// Constant LA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LA = new BusinessPlanLocation("LA");
+
+        /// <summary>
+        /// Constant LATIN_AMERICA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LATIN_AMERICA = new BusinessPlanLocation("LATIN_AMERICA");
+
+        /// <summary>
+        /// Constant LB for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LB = new BusinessPlanLocation("LB");
+
+        /// <summary>
+        /// Constant LC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LC = new BusinessPlanLocation("LC");
+
+        /// <summary>
+        /// Constant LI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LI = new BusinessPlanLocation("LI");
+
+        /// <summary>
+        /// Constant LK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LK = new BusinessPlanLocation("LK");
+
+        /// <summary>
+        /// Constant LR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LR = new BusinessPlanLocation("LR");
+
+        /// <summary>
+        /// Constant LS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LS = new BusinessPlanLocation("LS");
+
+        /// <summary>
+        /// Constant LT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LT = new BusinessPlanLocation("LT");
+
+        /// <summary>
+        /// Constant LU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LU = new BusinessPlanLocation("LU");
+
+        /// <summary>
+        /// Constant LV for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LV = new BusinessPlanLocation("LV");
+
+        /// <summary>
+        /// Constant LY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation LY = new BusinessPlanLocation("LY");
+
+        /// <summary>
+        /// Constant MA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MA = new BusinessPlanLocation("MA");
+
+        /// <summary>
+        /// Constant MC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MC = new BusinessPlanLocation("MC");
+
+        /// <summary>
+        /// Constant MD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MD = new BusinessPlanLocation("MD");
+
+        /// <summary>
+        /// Constant ME for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ME = new BusinessPlanLocation("ME");
+
+        /// <summary>
+        /// Constant MEXICO_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MEXICO_SUB_REGION = new BusinessPlanLocation("MEXICO_SUB_REGION");
+
+        /// <summary>
+        /// Constant MF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MF = new BusinessPlanLocation("MF");
+
+        /// <summary>
+        /// Constant MG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MG = new BusinessPlanLocation("MG");
+
+        /// <summary>
+        /// Constant MH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MH = new BusinessPlanLocation("MH");
+
+        /// <summary>
+        /// Constant MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY = new BusinessPlanLocation("MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY");
+
+        /// <summary>
+        /// Constant MK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MK = new BusinessPlanLocation("MK");
+
+        /// <summary>
+        /// Constant ML for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ML = new BusinessPlanLocation("ML");
+
+        /// <summary>
+        /// Constant MM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MM = new BusinessPlanLocation("MM");
+
+        /// <summary>
+        /// Constant MN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MN = new BusinessPlanLocation("MN");
+
+        /// <summary>
+        /// Constant MO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MO = new BusinessPlanLocation("MO");
+
+        /// <summary>
+        /// Constant MP for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MP = new BusinessPlanLocation("MP");
+
+        /// <summary>
+        /// Constant MQ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MQ = new BusinessPlanLocation("MQ");
+
+        /// <summary>
+        /// Constant MR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MR = new BusinessPlanLocation("MR");
+
+        /// <summary>
+        /// Constant MS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MS = new BusinessPlanLocation("MS");
+
+        /// <summary>
+        /// Constant MT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MT = new BusinessPlanLocation("MT");
+
+        /// <summary>
+        /// Constant MU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MU = new BusinessPlanLocation("MU");
+
+        /// <summary>
+        /// Constant MV for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MV = new BusinessPlanLocation("MV");
+
+        /// <summary>
+        /// Constant MW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MW = new BusinessPlanLocation("MW");
+
+        /// <summary>
+        /// Constant MX for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MX = new BusinessPlanLocation("MX");
+
+        /// <summary>
+        /// Constant MY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MY = new BusinessPlanLocation("MY");
+
+        /// <summary>
+        /// Constant MZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation MZ = new BusinessPlanLocation("MZ");
+
+        /// <summary>
+        /// Constant NA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NA = new BusinessPlanLocation("NA");
+
+        /// <summary>
+        /// Constant NC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NC = new BusinessPlanLocation("NC");
+
+        /// <summary>
+        /// Constant NE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NE = new BusinessPlanLocation("NE");
+
+        /// <summary>
+        /// Constant NF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NF = new BusinessPlanLocation("NF");
+
+        /// <summary>
+        /// Constant NG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NG = new BusinessPlanLocation("NG");
+
+        /// <summary>
+        /// Constant NI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NI = new BusinessPlanLocation("NI");
+
+        /// <summary>
+        /// Constant NL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NL = new BusinessPlanLocation("NL");
+
+        /// <summary>
+        /// Constant NO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NO = new BusinessPlanLocation("NO");
+
+        /// <summary>
+        /// Constant NORTHERN_LATIN_AMERICA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NORTHERN_LATIN_AMERICA = new BusinessPlanLocation("NORTHERN_LATIN_AMERICA");
+
+        /// <summary>
+        /// Constant NORTH_AMERICA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NORTH_AMERICA = new BusinessPlanLocation("NORTH_AMERICA");
+
+        /// <summary>
+        /// Constant NP for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NP = new BusinessPlanLocation("NP");
+
+        /// <summary>
+        /// Constant NR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NR = new BusinessPlanLocation("NR");
+
+        /// <summary>
+        /// Constant NU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NU = new BusinessPlanLocation("NU");
+
+        /// <summary>
+        /// Constant NZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation NZ = new BusinessPlanLocation("NZ");
+
+        /// <summary>
+        /// Constant OM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation OM = new BusinessPlanLocation("OM");
+
+        /// <summary>
+        /// Constant PA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PA = new BusinessPlanLocation("PA");
+
+        /// <summary>
+        /// Constant PE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PE = new BusinessPlanLocation("PE");
+
+        /// <summary>
+        /// Constant PF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PF = new BusinessPlanLocation("PF");
+
+        /// <summary>
+        /// Constant PG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PG = new BusinessPlanLocation("PG");
+
+        /// <summary>
+        /// Constant PH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PH = new BusinessPlanLocation("PH");
+
+        /// <summary>
+        /// Constant PK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PK = new BusinessPlanLocation("PK");
+
+        /// <summary>
+        /// Constant PL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PL = new BusinessPlanLocation("PL");
+
+        /// <summary>
+        /// Constant PM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PM = new BusinessPlanLocation("PM");
+
+        /// <summary>
+        /// Constant PN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PN = new BusinessPlanLocation("PN");
+
+        /// <summary>
+        /// Constant PR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PR = new BusinessPlanLocation("PR");
+
+        /// <summary>
+        /// Constant PS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PS = new BusinessPlanLocation("PS");
+
+        /// <summary>
+        /// Constant PT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PT = new BusinessPlanLocation("PT");
+
+        /// <summary>
+        /// Constant PW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PW = new BusinessPlanLocation("PW");
+
+        /// <summary>
+        /// Constant PY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation PY = new BusinessPlanLocation("PY");
+
+        /// <summary>
+        /// Constant QA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation QA = new BusinessPlanLocation("QA");
+
+        /// <summary>
+        /// Constant RE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation RE = new BusinessPlanLocation("RE");
+
+        /// <summary>
+        /// Constant RO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation RO = new BusinessPlanLocation("RO");
+
+        /// <summary>
+        /// Constant RS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation RS = new BusinessPlanLocation("RS");
+
+        /// <summary>
+        /// Constant RU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation RU = new BusinessPlanLocation("RU");
+
+        /// <summary>
+        /// Constant RW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation RW = new BusinessPlanLocation("RW");
+
+        /// <summary>
+        /// Constant SA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SA = new BusinessPlanLocation("SA");
+
+        /// <summary>
+        /// Constant SB for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SB = new BusinessPlanLocation("SB");
+
+        /// <summary>
+        /// Constant SC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SC = new BusinessPlanLocation("SC");
+
+        /// <summary>
+        /// Constant SD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SD = new BusinessPlanLocation("SD");
+
+        /// <summary>
+        /// Constant SE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SE = new BusinessPlanLocation("SE");
+
+        /// <summary>
+        /// Constant SG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SG = new BusinessPlanLocation("SG");
+
+        /// <summary>
+        /// Constant SH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SH = new BusinessPlanLocation("SH");
+
+        /// <summary>
+        /// Constant SI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SI = new BusinessPlanLocation("SI");
+
+        /// <summary>
+        /// Constant SK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SK = new BusinessPlanLocation("SK");
+
+        /// <summary>
+        /// Constant SL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SL = new BusinessPlanLocation("SL");
+
+        /// <summary>
+        /// Constant SM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SM = new BusinessPlanLocation("SM");
+
+        /// <summary>
+        /// Constant SN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SN = new BusinessPlanLocation("SN");
+
+        /// <summary>
+        /// Constant SO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SO = new BusinessPlanLocation("SO");
+
+        /// <summary>
+        /// Constant SOUTHEAST_ASIA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SOUTHEAST_ASIA = new BusinessPlanLocation("SOUTHEAST_ASIA");
+
+        /// <summary>
+        /// Constant SOUTHERN_LATIN_AMERICA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SOUTHERN_LATIN_AMERICA = new BusinessPlanLocation("SOUTHERN_LATIN_AMERICA");
+
+        /// <summary>
+        /// Constant SR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SR = new BusinessPlanLocation("SR");
+
+        /// <summary>
+        /// Constant SS for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SS = new BusinessPlanLocation("SS");
+
+        /// <summary>
+        /// Constant ST for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ST = new BusinessPlanLocation("ST");
+
+        /// <summary>
+        /// Constant SUB_SAHARAN_AFRICA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SUB_SAHARAN_AFRICA = new BusinessPlanLocation("SUB_SAHARAN_AFRICA");
+
+        /// <summary>
+        /// Constant SV for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SV = new BusinessPlanLocation("SV");
+
+        /// <summary>
+        /// Constant SX for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SX = new BusinessPlanLocation("SX");
+
+        /// <summary>
+        /// Constant SY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SY = new BusinessPlanLocation("SY");
+
+        /// <summary>
+        /// Constant SZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation SZ = new BusinessPlanLocation("SZ");
+
+        /// <summary>
+        /// Constant TAIWAN_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TAIWAN_SUB_REGION = new BusinessPlanLocation("TAIWAN_SUB_REGION");
+
+        /// <summary>
+        /// Constant TC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TC = new BusinessPlanLocation("TC");
+
+        /// <summary>
+        /// Constant TD for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TD = new BusinessPlanLocation("TD");
+
+        /// <summary>
+        /// Constant TF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TF = new BusinessPlanLocation("TF");
+
+        /// <summary>
+        /// Constant TG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TG = new BusinessPlanLocation("TG");
+
+        /// <summary>
+        /// Constant TH for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TH = new BusinessPlanLocation("TH");
+
+        /// <summary>
+        /// Constant TJ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TJ = new BusinessPlanLocation("TJ");
+
+        /// <summary>
+        /// Constant TK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TK = new BusinessPlanLocation("TK");
+
+        /// <summary>
+        /// Constant TL for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TL = new BusinessPlanLocation("TL");
+
+        /// <summary>
+        /// Constant TM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TM = new BusinessPlanLocation("TM");
+
+        /// <summary>
+        /// Constant TN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TN = new BusinessPlanLocation("TN");
+
+        /// <summary>
+        /// Constant TO for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TO = new BusinessPlanLocation("TO");
+
+        /// <summary>
+        /// Constant TR for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TR = new BusinessPlanLocation("TR");
+
+        /// <summary>
+        /// Constant TT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TT = new BusinessPlanLocation("TT");
+
+        /// <summary>
+        /// Constant TV for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TV = new BusinessPlanLocation("TV");
+
+        /// <summary>
+        /// Constant TW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TW = new BusinessPlanLocation("TW");
+
+        /// <summary>
+        /// Constant TZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation TZ = new BusinessPlanLocation("TZ");
+
+        /// <summary>
+        /// Constant UA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UA = new BusinessPlanLocation("UA");
+
+        /// <summary>
+        /// Constant UG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UG = new BusinessPlanLocation("UG");
+
+        /// <summary>
+        /// Constant UM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UM = new BusinessPlanLocation("UM");
+
+        /// <summary>
+        /// Constant UNITED_KINGDOM_AND_IRELAND for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UNITED_KINGDOM_AND_IRELAND = new BusinessPlanLocation("UNITED_KINGDOM_AND_IRELAND");
+
+        /// <summary>
+        /// Constant UNITED_STATES_SUB_REGION for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UNITED_STATES_SUB_REGION = new BusinessPlanLocation("UNITED_STATES_SUB_REGION");
+
+        /// <summary>
+        /// Constant US for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation US = new BusinessPlanLocation("US");
+
+        /// <summary>
+        /// Constant UY for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UY = new BusinessPlanLocation("UY");
+
+        /// <summary>
+        /// Constant UZ for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation UZ = new BusinessPlanLocation("UZ");
+
+        /// <summary>
+        /// Constant VA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VA = new BusinessPlanLocation("VA");
+
+        /// <summary>
+        /// Constant VC for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VC = new BusinessPlanLocation("VC");
+
+        /// <summary>
+        /// Constant VE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VE = new BusinessPlanLocation("VE");
+
+        /// <summary>
+        /// Constant VG for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VG = new BusinessPlanLocation("VG");
+
+        /// <summary>
+        /// Constant VI for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VI = new BusinessPlanLocation("VI");
+
+        /// <summary>
+        /// Constant VN for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VN = new BusinessPlanLocation("VN");
+
+        /// <summary>
+        /// Constant VU for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation VU = new BusinessPlanLocation("VU");
+
+        /// <summary>
+        /// Constant WF for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation WF = new BusinessPlanLocation("WF");
+
+        /// <summary>
+        /// Constant XK for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation XK = new BusinessPlanLocation("XK");
+
+        /// <summary>
+        /// Constant YE for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation YE = new BusinessPlanLocation("YE");
+
+        /// <summary>
+        /// Constant YT for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation YT = new BusinessPlanLocation("YT");
+
+        /// <summary>
+        /// Constant ZA for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ZA = new BusinessPlanLocation("ZA");
+
+        /// <summary>
+        /// Constant ZM for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ZM = new BusinessPlanLocation("ZM");
+
+        /// <summary>
+        /// Constant ZW for BusinessPlanLocation
+        /// </summary>
+        public static readonly BusinessPlanLocation ZW = new BusinessPlanLocation("ZW");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanLocation for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanLocation(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanLocation FindValue(string value)
+        {
+            return FindValue<BusinessPlanLocation>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanLocation(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanStatus.
+    /// </summary>
+    public class BusinessPlanStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for BusinessPlanStatus
+        /// </summary>
+        public static readonly BusinessPlanStatus ACTIVE = new BusinessPlanStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant CANCELED for BusinessPlanStatus
+        /// </summary>
+        public static readonly BusinessPlanStatus CANCELED = new BusinessPlanStatus("CANCELED");
+
+        /// <summary>
+        /// Constant COMPLETED for BusinessPlanStatus
+        /// </summary>
+        public static readonly BusinessPlanStatus COMPLETED = new BusinessPlanStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant DRAFT for BusinessPlanStatus
+        /// </summary>
+        public static readonly BusinessPlanStatus DRAFT = new BusinessPlanStatus("DRAFT");
+
+        /// <summary>
+        /// Constant IN_REVIEW for BusinessPlanStatus
+        /// </summary>
+        public static readonly BusinessPlanStatus IN_REVIEW = new BusinessPlanStatus("IN_REVIEW");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanStatus for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanStatus FindValue(string value)
+        {
+            return FindValue<BusinessPlanStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type BusinessPlanSubmissionTaskStatus.
+    /// </summary>
+    public class BusinessPlanSubmissionTaskStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CANCELED for BusinessPlanSubmissionTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanSubmissionTaskStatus CANCELED = new BusinessPlanSubmissionTaskStatus("CANCELED");
+
+        /// <summary>
+        /// Constant FAILED for BusinessPlanSubmissionTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanSubmissionTaskStatus FAILED = new BusinessPlanSubmissionTaskStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for BusinessPlanSubmissionTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanSubmissionTaskStatus IN_PROGRESS = new BusinessPlanSubmissionTaskStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant SUCCEEDED for BusinessPlanSubmissionTaskStatus
+        /// </summary>
+        public static readonly BusinessPlanSubmissionTaskStatus SUCCEEDED = new BusinessPlanSubmissionTaskStatus("SUCCEEDED");
+
+        /// <summary>
+        /// Constructs a custom BusinessPlanSubmissionTaskStatus for a value not among the defined constants.
+        /// </summary>
+        public BusinessPlanSubmissionTaskStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static BusinessPlanSubmissionTaskStatus FindValue(string value)
+        {
+            return FindValue<BusinessPlanSubmissionTaskStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator BusinessPlanSubmissionTaskStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type BusinessValidationCode.
     /// </summary>
     public class BusinessValidationCode : ConstantClass
     {
+        /// <summary>
+        /// Constant INCOMPATIBLE_ANALYSIS_DOCUMENT for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_ANALYSIS_DOCUMENT = new BusinessValidationCode("INCOMPATIBLE_ANALYSIS_DOCUMENT");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_ASSOCIATION_RESOURCE for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_ASSOCIATION_RESOURCE = new BusinessValidationCode("INCOMPATIBLE_ASSOCIATION_RESOURCE");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION = new BusinessValidationCode("INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_DATE for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_BUSINESS_PLAN_DATE = new BusinessValidationCode("INCOMPATIBLE_BUSINESS_PLAN_DATE");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_ITEM for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_BUSINESS_PLAN_ITEM = new BusinessValidationCode("INCOMPATIBLE_BUSINESS_PLAN_ITEM");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM = new BusinessValidationCode("INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM = new BusinessValidationCode("INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_CATALOG for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_CATALOG = new BusinessValidationCode("INCOMPATIBLE_CATALOG");
+
         /// <summary>
         /// Constant INCOMPATIBLE_CONNECTION_INVITATION_REQUEST for BusinessValidationCode
         /// </summary>
@@ -139,9 +2116,19 @@ namespace Amazon.PartnerCentralAccount
         public static readonly BusinessValidationCode INCOMPATIBLE_LEGAL_NAME = new BusinessValidationCode("INCOMPATIBLE_LEGAL_NAME");
 
         /// <summary>
+        /// Constant INCOMPATIBLE_LOCATION for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_LOCATION = new BusinessValidationCode("INCOMPATIBLE_LOCATION");
+
+        /// <summary>
         /// Constant INCOMPATIBLE_PRIMARY_PARTNER for BusinessValidationCode
         /// </summary>
         public static readonly BusinessValidationCode INCOMPATIBLE_PRIMARY_PARTNER = new BusinessValidationCode("INCOMPATIBLE_PRIMARY_PARTNER");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION = new BusinessValidationCode("INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION");
 
         /// <summary>
         /// Constant INCOMPATIBLE_SUBSIDIARY_CONNECTION for BusinessValidationCode
@@ -154,6 +2141,11 @@ namespace Amazon.PartnerCentralAccount
         public static readonly BusinessValidationCode INELIGIBLE_ACCOUNT_TIER = new BusinessValidationCode("INELIGIBLE_ACCOUNT_TIER");
 
         /// <summary>
+        /// Constant INTERNAL_PROCESSING_ERROR for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INTERNAL_PROCESSING_ERROR = new BusinessValidationCode("INTERNAL_PROCESSING_ERROR");
+
+        /// <summary>
         /// Constant INVALID_ACCOUNT_LINKING_STATUS for BusinessValidationCode
         /// </summary>
         public static readonly BusinessValidationCode INVALID_ACCOUNT_LINKING_STATUS = new BusinessValidationCode("INVALID_ACCOUNT_LINKING_STATUS");
@@ -162,6 +2154,11 @@ namespace Amazon.PartnerCentralAccount
         /// Constant INVALID_ACCOUNT_STATE for BusinessValidationCode
         /// </summary>
         public static readonly BusinessValidationCode INVALID_ACCOUNT_STATE = new BusinessValidationCode("INVALID_ACCOUNT_STATE");
+
+        /// <summary>
+        /// Constant INVALID_VALUE for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode INVALID_VALUE = new BusinessValidationCode("INVALID_VALUE");
 
         /// <summary>
         /// Constant MISSING_ACTIVE_SUBSIDIARY_CONNECTION for BusinessValidationCode
@@ -182,6 +2179,11 @@ namespace Amazon.PartnerCentralAccount
         /// Constant QUALIFICATIONS_ASSOCIATION_NOT_FOUND for BusinessValidationCode
         /// </summary>
         public static readonly BusinessValidationCode QUALIFICATIONS_ASSOCIATION_NOT_FOUND = new BusinessValidationCode("QUALIFICATIONS_ASSOCIATION_NOT_FOUND");
+
+        /// <summary>
+        /// Constant REWORK_NEEDED for BusinessValidationCode
+        /// </summary>
+        public static readonly BusinessValidationCode REWORK_NEEDED = new BusinessValidationCode("REWORK_NEEDED");
 
         /// <summary>
         /// Constructs a custom BusinessValidationCode for a value not among the defined constants.
@@ -210,6 +2212,47 @@ namespace Amazon.PartnerCentralAccount
     }
 
     /// <summary>
+    /// Constants used for properties of type CompletionStatus.
+    /// </summary>
+    public class CompletionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for CompletionStatus
+        /// </summary>
+        public static readonly CompletionStatus COMPLETED = new CompletionStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant DID_NOT_MEET for CompletionStatus
+        /// </summary>
+        public static readonly CompletionStatus DID_NOT_MEET = new CompletionStatus("DID_NOT_MEET");
+
+        /// <summary>
+        /// Constructs a custom CompletionStatus for a value not among the defined constants.
+        /// </summary>
+        public CompletionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static CompletionStatus FindValue(string value)
+        {
+            return FindValue<CompletionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator CompletionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ConflictExceptionReason.
     /// </summary>
     public class ConflictExceptionReason : ConstantClass
@@ -225,6 +2268,11 @@ namespace Amazon.PartnerCentralAccount
         public static readonly ConflictExceptionReason CONFLICT_CLIENT_TOKEN = new ConflictExceptionReason("CONFLICT_CLIENT_TOKEN");
 
         /// <summary>
+        /// Constant DUPLICATE_BUSINESS_PLAN_NAME for ConflictExceptionReason
+        /// </summary>
+        public static readonly ConflictExceptionReason DUPLICATE_BUSINESS_PLAN_NAME = new ConflictExceptionReason("DUPLICATE_BUSINESS_PLAN_NAME");
+
+        /// <summary>
         /// Constant DUPLICATE_CONNECTION for ConflictExceptionReason
         /// </summary>
         public static readonly ConflictExceptionReason DUPLICATE_CONNECTION = new ConflictExceptionReason("DUPLICATE_CONNECTION");
@@ -235,9 +2283,24 @@ namespace Amazon.PartnerCentralAccount
         public static readonly ConflictExceptionReason DUPLICATE_CONNECTION_INVITATION = new ConflictExceptionReason("DUPLICATE_CONNECTION_INVITATION");
 
         /// <summary>
+        /// Constant DUPLICATE_METRIC_NAME for ConflictExceptionReason
+        /// </summary>
+        public static readonly ConflictExceptionReason DUPLICATE_METRIC_NAME = new ConflictExceptionReason("DUPLICATE_METRIC_NAME");
+
+        /// <summary>
         /// Constant DUPLICATE_PARTNER for ConflictExceptionReason
         /// </summary>
         public static readonly ConflictExceptionReason DUPLICATE_PARTNER = new ConflictExceptionReason("DUPLICATE_PARTNER");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM for ConflictExceptionReason
+        /// </summary>
+        public static readonly ConflictExceptionReason INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM = new ConflictExceptionReason("INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_BUSINESS_PLAN_STATE for ConflictExceptionReason
+        /// </summary>
+        public static readonly ConflictExceptionReason INCOMPATIBLE_BUSINESS_PLAN_STATE = new ConflictExceptionReason("INCOMPATIBLE_BUSINESS_PLAN_STATE");
 
         /// <summary>
         /// Constant INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER for ConflictExceptionReason
@@ -273,6 +2336,11 @@ namespace Amazon.PartnerCentralAccount
         /// Constant INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE for ConflictExceptionReason
         /// </summary>
         public static readonly ConflictExceptionReason INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE = new ConflictExceptionReason("INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE");
+
+        /// <summary>
+        /// Constant INCOMPATIBLE_TASK_STATE for ConflictExceptionReason
+        /// </summary>
+        public static readonly ConflictExceptionReason INCOMPATIBLE_TASK_STATE = new ConflictExceptionReason("INCOMPATIBLE_TASK_STATE");
 
         /// <summary>
         /// Constant VERIFICATION_ALREADY_IN_PROGRESS for ConflictExceptionReason
@@ -401,6 +2469,11 @@ namespace Amazon.PartnerCentralAccount
         /// Constant DUPLICATE_VALUE for FieldValidationCode
         /// </summary>
         public static readonly FieldValidationCode DUPLICATE_VALUE = new FieldValidationCode("DUPLICATE_VALUE");
+
+        /// <summary>
+        /// Constant INVALID_DATE_RANGE for FieldValidationCode
+        /// </summary>
+        public static readonly FieldValidationCode INVALID_DATE_RANGE = new FieldValidationCode("INVALID_DATE_RANGE");
 
         /// <summary>
         /// Constant INVALID_ENUM_VALUE for FieldValidationCode
@@ -1124,6 +3197,31 @@ namespace Amazon.PartnerCentralAccount
     public class ResourceNotFoundExceptionReason : ConstantClass
     {
         /// <summary>
+        /// Constant BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND for ResourceNotFoundExceptionReason
+        /// </summary>
+        public static readonly ResourceNotFoundExceptionReason BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND = new ResourceNotFoundExceptionReason("BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND");
+
+        /// <summary>
+        /// Constant BUSINESS_PLAN_ATTACHMENT_NOT_FOUND for ResourceNotFoundExceptionReason
+        /// </summary>
+        public static readonly ResourceNotFoundExceptionReason BUSINESS_PLAN_ATTACHMENT_NOT_FOUND = new ResourceNotFoundExceptionReason("BUSINESS_PLAN_ATTACHMENT_NOT_FOUND");
+
+        /// <summary>
+        /// Constant BUSINESS_PLAN_ITEM_NOT_FOUND for ResourceNotFoundExceptionReason
+        /// </summary>
+        public static readonly ResourceNotFoundExceptionReason BUSINESS_PLAN_ITEM_NOT_FOUND = new ResourceNotFoundExceptionReason("BUSINESS_PLAN_ITEM_NOT_FOUND");
+
+        /// <summary>
+        /// Constant BUSINESS_PLAN_NOT_FOUND for ResourceNotFoundExceptionReason
+        /// </summary>
+        public static readonly ResourceNotFoundExceptionReason BUSINESS_PLAN_NOT_FOUND = new ResourceNotFoundExceptionReason("BUSINESS_PLAN_NOT_FOUND");
+
+        /// <summary>
+        /// Constant BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND for ResourceNotFoundExceptionReason
+        /// </summary>
+        public static readonly ResourceNotFoundExceptionReason BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND = new ResourceNotFoundExceptionReason("BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND");
+
+        /// <summary>
         /// Constant CONNECTION_INVITATION_NOT_FOUND for ResourceNotFoundExceptionReason
         /// </summary>
         public static readonly ResourceNotFoundExceptionReason CONNECTION_INVITATION_NOT_FOUND = new ResourceNotFoundExceptionReason("CONNECTION_INVITATION_NOT_FOUND");
@@ -1215,6 +3313,16 @@ namespace Amazon.PartnerCentralAccount
         public static readonly ServiceQuotaExceededExceptionReason LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION = new ServiceQuotaExceededExceptionReason("LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION");
 
         /// <summary>
+        /// Constant LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN for ServiceQuotaExceededExceptionReason
+        /// </summary>
+        public static readonly ServiceQuotaExceededExceptionReason LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN = new ServiceQuotaExceededExceptionReason("LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN");
+
+        /// <summary>
+        /// Constant LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR for ServiceQuotaExceededExceptionReason
+        /// </summary>
+        public static readonly ServiceQuotaExceededExceptionReason LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR = new ServiceQuotaExceededExceptionReason("LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR");
+
+        /// <summary>
         /// Constant LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY for ServiceQuotaExceededExceptionReason
         /// </summary>
         public static readonly ServiceQuotaExceededExceptionReason LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY = new ServiceQuotaExceededExceptionReason("LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY");
@@ -1228,6 +3336,11 @@ namespace Amazon.PartnerCentralAccount
         /// Constant LIMIT_EXCEEDED_NUMBER_OF_EMAIL for ServiceQuotaExceededExceptionReason
         /// </summary>
         public static readonly ServiceQuotaExceededExceptionReason LIMIT_EXCEEDED_NUMBER_OF_EMAIL = new ServiceQuotaExceededExceptionReason("LIMIT_EXCEEDED_NUMBER_OF_EMAIL");
+
+        /// <summary>
+        /// Constant LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN for ServiceQuotaExceededExceptionReason
+        /// </summary>
+        public static readonly ServiceQuotaExceededExceptionReason LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN = new ServiceQuotaExceededExceptionReason("LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN");
 
         /// <summary>
         /// Constant LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION for ServiceQuotaExceededExceptionReason

@@ -30,14 +30,25 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and
-    /// no raw token value.
+    /// Amazon Pay configuration output, with the ARN of the secret that holds the authorization
+    /// token.
     /// </summary>
     public partial class AmazonPayConfigurationOutput
     {
         /// <summary>
-        /// Gets and sets the property AmazonPayRegion. The Amazon Pay region the merchant's authorization
-        /// token belongs to (NA or EU).
+        /// Gets and sets the property AmazonPayRegion. 
+        /// <para>
+        /// The Amazon Pay region that the merchant's authorization token belongs to.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>NA</c> - North America.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EU</c> - Europe.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public AmazonPayRegionType AmazonPayRegion { get; set; }
 
@@ -59,8 +70,11 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetAuthorizationTokenArn() => this.AuthorizationTokenArn != null;
 
         /// <summary>
-        /// Gets and sets the property AuthorizationTokenJsonKey. JSON key of the authorization
-        /// token inside the secret value, for an EXTERNAL secret.
+        /// Gets and sets the property AuthorizationTokenJsonKey. 
+        /// <para>
+        /// The key in the secret's JSON value that holds the authorization token. Present only
+        /// when the secret stores the authorization token under a named key.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string AuthorizationTokenJsonKey { get; set; }
@@ -71,8 +85,20 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetAuthorizationTokenJsonKey() => this.AuthorizationTokenJsonKey != null;
 
         /// <summary>
-        /// Gets and sets the property AuthorizationTokenSource. Where the authorization token
-        /// is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+        /// Gets and sets the property AuthorizationTokenSource. 
+        /// <para>
+        /// Where the authorization token is stored.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MANAGED</c> - AgentCore stores the authorization token.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EXTERNAL</c> - The authorization token is in your own Amazon Web Services Secrets
+        /// Manager secret.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public SecretSourceType AuthorizationTokenSource { get; set; }
 
@@ -82,7 +108,19 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetAuthorizationTokenSource() => this.AuthorizationTokenSource != null;
 
         /// <summary>
-        /// Gets and sets the property Environment. Amazon Pay environment: LIVE or SANDBOX.
+        /// Gets and sets the property Environment. 
+        /// <para>
+        /// The Amazon Pay environment of the merchant account.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>LIVE</c> - The Amazon Pay production environment.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SANDBOX</c> - The Amazon Pay sandbox environment, for testing.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public AmazonPayEnvironmentType Environment { get; set; }
@@ -93,8 +131,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetEnvironment() => this.Environment != null;
 
         /// <summary>
-        /// Gets and sets the property MerchantId. Amazon Pay merchant ID (Seller ID) of the merchant
-        /// account.
+        /// Gets and sets the property MerchantId. 
+        /// <para>
+        /// The Amazon Pay merchant ID (Seller ID) of the merchant account.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string MerchantId { get; set; }
@@ -105,7 +145,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetMerchantId() => this.MerchantId != null;
 
         /// <summary>
-        /// Gets and sets the property StoreId. Amazon Pay client store ID of the merchant's store.
+        /// Gets and sets the property StoreId. 
+        /// <para>
+        /// The Amazon Pay client store ID of the merchant's store.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 128)]
         public string StoreId { get; set; }

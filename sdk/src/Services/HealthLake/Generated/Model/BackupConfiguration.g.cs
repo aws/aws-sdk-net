@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.HealthLake.Model
 {
     /// <summary>
-    /// The backup configuration for the data store.
+    /// The backup configuration for the data store. Backup is in preview and is available
+    /// only to allowlisted accounts.
     /// </summary>
     public partial class BackupConfiguration
     {

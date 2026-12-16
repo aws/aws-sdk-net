@@ -18,8 +18,7 @@ public sealed record TargetPlatform(string Tfm, string Symbol, string Label);
 /// <c>sdk/Directory.Build.props</c> (the single source of truth added by
 /// <see href="https://github.com/aws/aws-sdk-net/pull/4465"/>), so adding or removing a target only
 /// requires editing that file. <see cref="Initialize"/> must be called once at generator startup
-/// before any accessor is used; the tests do this from their shared fixture. The loader mirrors the
-/// C2J generator's <c>AssemblyInfoPlatforms</c>.
+/// before any accessor is used; the tests do this from their shared fixture.
 /// </summary>
 public static class TargetPlatforms
 {
@@ -96,7 +95,6 @@ public static class TargetPlatforms
 
     /// <summary>
     /// Human-readable label for the AssemblyDescription, derived mechanically from the TFM.
-    /// Matches the logic in the C2J generator's <c>AssemblyInfoPlatforms.FriendlyName</c>.
     /// </summary>
     public static string FriendlyName(string tfm)
     {

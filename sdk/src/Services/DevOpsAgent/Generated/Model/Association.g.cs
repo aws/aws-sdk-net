@@ -111,6 +111,19 @@ namespace Amazon.DevOpsAgent.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
+        /// Gets and sets the property NotificationPolicy. 
+        /// <para>
+        /// The notification policy stored on the association, if it has one.
+        /// </para>
+        /// </summary>
+        public NotificationPolicy NotificationPolicy { get; set; }
+
+        /// <summary>
+        /// Checks to see if the NotificationPolicy property is set.
+        /// </summary>
+        internal bool IsSetNotificationPolicy() => this.NotificationPolicy != null;
+
+        /// <summary>
         /// Gets and sets the property ServiceId. 
         /// <para>
         /// The identifier for associated service

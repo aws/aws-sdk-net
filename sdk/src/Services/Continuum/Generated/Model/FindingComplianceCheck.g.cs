@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class FindingComplianceCheck
     {
         /// <summary>
-        /// Gets and sets the property Description.
+        /// Gets and sets the property Description. 
+        /// <para>
+        /// The description.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string Description { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDescription() => this.Description != null;
 
         /// <summary>
-        /// Gets and sets the property Name.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Name { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property Uid.
+        /// Gets and sets the property Uid. 
+        /// <para>
+        /// The identifier of the uid.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string Uid { get; set; }

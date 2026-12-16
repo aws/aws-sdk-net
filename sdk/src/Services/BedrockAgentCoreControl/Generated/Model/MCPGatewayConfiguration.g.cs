@@ -68,6 +68,23 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetInstructions() => this.Instructions != null;
 
         /// <summary>
+        /// Gets and sets the property ListingFailureMode. 
+        /// <para>
+        /// Specifies what the gateway does when an MCP server target that lists its capabilities
+        /// dynamically fails during a Model Context Protocol (MCP) list operation (<c>tools/list</c>,
+        /// <c>prompts/list</c>, <c>resources/list</c>, or <c>resources/templates/list</c>). The
+        /// setting applies to all such targets on the gateway. If you don't specify a value,
+        /// the gateway uses <c>FAIL_FAST</c>.
+        /// </para>
+        /// </summary>
+        public ListingFailureMode ListingFailureMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ListingFailureMode property is set.
+        /// </summary>
+        internal bool IsSetListingFailureMode() => this.ListingFailureMode != null;
+
+        /// <summary>
         /// Gets and sets the property SearchType. 
         /// <para>
         /// The search type for the Model Context Protocol gateway. This field specifies how the

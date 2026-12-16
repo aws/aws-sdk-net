@@ -121,8 +121,8 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property OptInFeatures. 
         /// <para>
-        /// Optional element to enable the monitoring and investigation opt-in features for the
-        /// service.
+        /// A list of optional features to enable for the membership. These features provide additional
+        /// capabilities beyond the standard membership functionality.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

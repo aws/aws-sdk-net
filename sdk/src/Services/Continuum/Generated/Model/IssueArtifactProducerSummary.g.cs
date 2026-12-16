@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The agent that produced an artifact.
+    /// The issue Artifact Producer Summary.
     /// </summary>
     public partial class IssueArtifactProducerSummary
     {
         /// <summary>
-        /// Gets and sets the property Agent. Stable producer name, such as ContinuumValidation.
+        /// Gets and sets the property Agent. 
+        /// <para>
+        /// The agent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 128)]
         public string Agent { get; set; }

@@ -10,7 +10,6 @@
     <Project Path="AWSSDK.DataZone.NetStandard.csproj" />
   </Folder>
   <Folder Name="/Test/">
-    <Project Path="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <Project Path="../../../test/Common/AWSSDK.CommonTest.csproj" />
     <Project Path="../../../test/IntegrationTests/AWSSDK.IntegrationTestUtilities.csproj" />
     <Project Path="../../../test/Services/DataZone/UnitTests/AWSSDK.UnitTests.DataZone.csproj" />

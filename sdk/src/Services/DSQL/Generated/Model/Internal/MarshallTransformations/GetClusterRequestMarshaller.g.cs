@@ -57,6 +57,11 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2018-05-10";
             request.HttpMethod = "GET";
 
+            if (publicRequest.IsSetIncludeDeleted())
+            {
+                request.Parameters.Add("include-deleted", StringUtils.FromBool(publicRequest.IncludeDeleted.Value));
+            }
+
             if (!publicRequest.IsSetIdentifier())
             {
                 throw new AmazonDSQLException("Request object does not have required field Identifier set");
@@ -64,6 +69,8 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
             request.AddPathResource("{identifier}", StringUtils.FromString(publicRequest.Identifier));
 
             request.ResourcePath = "/cluster/{identifier}";
+
+            request.UseQueryString = true;
 
             return request;
         }

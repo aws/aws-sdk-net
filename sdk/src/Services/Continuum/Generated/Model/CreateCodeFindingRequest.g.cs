@@ -44,9 +44,11 @@ namespace Amazon.Continuum.Model
     public partial class CreateCodeFindingRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ClientToken. Caller-provided idempotency token. A retry
-        /// with the same token and an identical finding document replays the original result;
-        /// the same token with different content is rejected.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string ClientToken { get; set; }
@@ -57,7 +59,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The environment to ingest the finding into.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -68,14 +73,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property OcsfDocument. The OCSF finding document to ingest, verbatim.
-        /// Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application
-        /// Security Posture Finding) and validate against the vendored OCSF JSON Schema for that
-        /// class, including the Continuum overlay requirements that finding_info.uid be present
-        /// and that vulnerabilities[0].affected_code[0].file identify the code location. With
-        /// several repositories in the environment, the file path must begin with the repository
-        /// name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members
-        /// returned by GetCodeFinding. GetCodeFinding does not return the document itself.
+        /// Gets and sets the property OcsfDocument. 
+        /// <para>
+        /// The ocsf Document.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public Amazon.Runtime.Documents.Document OcsfDocument { get; set; }

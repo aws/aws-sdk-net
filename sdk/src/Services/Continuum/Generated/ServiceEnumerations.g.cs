@@ -829,6 +829,52 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type DomainVerificationMethod.
+    /// </summary>
+    public class DomainVerificationMethod : ConstantClass
+    {
+        /// <summary>
+        /// Constant DNS_TXT for DomainVerificationMethod
+        /// </summary>
+        public static readonly DomainVerificationMethod DNS_TXT = new DomainVerificationMethod("DNS_TXT");
+
+        /// <summary>
+        /// Constant HTTP_ROUTE for DomainVerificationMethod
+        /// </summary>
+        public static readonly DomainVerificationMethod HTTP_ROUTE = new DomainVerificationMethod("HTTP_ROUTE");
+
+        /// <summary>
+        /// Constant PRIVATE_VPC for DomainVerificationMethod
+        /// </summary>
+        public static readonly DomainVerificationMethod PRIVATE_VPC = new DomainVerificationMethod("PRIVATE_VPC");
+
+        /// <summary>
+        /// Constructs a custom DomainVerificationMethod for a value not among the defined constants.
+        /// </summary>
+        public DomainVerificationMethod(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DomainVerificationMethod FindValue(string value)
+        {
+            return FindValue<DomainVerificationMethod>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DomainVerificationMethod(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EnforcementMode.
     /// </summary>
     public class EnforcementMode : ConstantClass
@@ -2432,6 +2478,1408 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type PentestAuthenticationProviderType.
+    /// </summary>
+    public class PentestAuthenticationProviderType : ConstantClass
+    {
+        /// <summary>
+        /// Constant AWS_IAM_ROLE for PentestAuthenticationProviderType
+        /// </summary>
+        public static readonly PentestAuthenticationProviderType AWS_IAM_ROLE = new PentestAuthenticationProviderType("AWS_IAM_ROLE");
+
+        /// <summary>
+        /// Constant AWS_LAMBDA for PentestAuthenticationProviderType
+        /// </summary>
+        public static readonly PentestAuthenticationProviderType AWS_LAMBDA = new PentestAuthenticationProviderType("AWS_LAMBDA");
+
+        /// <summary>
+        /// Constant SECRETS_MANAGER for PentestAuthenticationProviderType
+        /// </summary>
+        public static readonly PentestAuthenticationProviderType SECRETS_MANAGER = new PentestAuthenticationProviderType("SECRETS_MANAGER");
+
+        /// <summary>
+        /// Constructs a custom PentestAuthenticationProviderType for a value not among the defined constants.
+        /// </summary>
+        public PentestAuthenticationProviderType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestAuthenticationProviderType FindValue(string value)
+        {
+            return FindValue<PentestAuthenticationProviderType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestAuthenticationProviderType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestCleanUpStrategy.
+    /// </summary>
+    public class PentestCleanUpStrategy : ConstantClass
+    {
+        /// <summary>
+        /// Constant BEST_EFFORT_DELETE for PentestCleanUpStrategy
+        /// </summary>
+        public static readonly PentestCleanUpStrategy BEST_EFFORT_DELETE = new PentestCleanUpStrategy("BEST_EFFORT_DELETE");
+
+        /// <summary>
+        /// Constant RETAIN_ALL for PentestCleanUpStrategy
+        /// </summary>
+        public static readonly PentestCleanUpStrategy RETAIN_ALL = new PentestCleanUpStrategy("RETAIN_ALL");
+
+        /// <summary>
+        /// Constructs a custom PentestCleanUpStrategy for a value not among the defined constants.
+        /// </summary>
+        public PentestCleanUpStrategy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestCleanUpStrategy FindValue(string value)
+        {
+            return FindValue<PentestCleanUpStrategy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestCleanUpStrategy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestCodeRemediationJobStatus.
+    /// </summary>
+    public class PentestCodeRemediationJobStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for PentestCodeRemediationJobStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationJobStatus COMPLETED = new PentestCodeRemediationJobStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for PentestCodeRemediationJobStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationJobStatus FAILED = new PentestCodeRemediationJobStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for PentestCodeRemediationJobStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationJobStatus IN_PROGRESS = new PentestCodeRemediationJobStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant NO_CHANGE_REQUIRED for PentestCodeRemediationJobStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationJobStatus NO_CHANGE_REQUIRED = new PentestCodeRemediationJobStatus("NO_CHANGE_REQUIRED");
+
+        /// <summary>
+        /// Constant UNKNOWN for PentestCodeRemediationJobStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationJobStatus UNKNOWN = new PentestCodeRemediationJobStatus("UNKNOWN");
+
+        /// <summary>
+        /// Constructs a custom PentestCodeRemediationJobStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestCodeRemediationJobStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestCodeRemediationJobStatus FindValue(string value)
+        {
+            return FindValue<PentestCodeRemediationJobStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestCodeRemediationJobStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestCodeRemediationStrategy.
+    /// </summary>
+    public class PentestCodeRemediationStrategy : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTOMATIC for PentestCodeRemediationStrategy
+        /// </summary>
+        public static readonly PentestCodeRemediationStrategy AUTOMATIC = new PentestCodeRemediationStrategy("AUTOMATIC");
+
+        /// <summary>
+        /// Constant DISABLED for PentestCodeRemediationStrategy
+        /// </summary>
+        public static readonly PentestCodeRemediationStrategy DISABLED = new PentestCodeRemediationStrategy("DISABLED");
+
+        /// <summary>
+        /// Constructs a custom PentestCodeRemediationStrategy for a value not among the defined constants.
+        /// </summary>
+        public PentestCodeRemediationStrategy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestCodeRemediationStrategy FindValue(string value)
+        {
+            return FindValue<PentestCodeRemediationStrategy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestCodeRemediationStrategy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestCodeRemediationTaskStatus.
+    /// </summary>
+    public class PentestCodeRemediationTaskStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for PentestCodeRemediationTaskStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationTaskStatus COMPLETED = new PentestCodeRemediationTaskStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for PentestCodeRemediationTaskStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationTaskStatus FAILED = new PentestCodeRemediationTaskStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for PentestCodeRemediationTaskStatus
+        /// </summary>
+        public static readonly PentestCodeRemediationTaskStatus IN_PROGRESS = new PentestCodeRemediationTaskStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constructs a custom PentestCodeRemediationTaskStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestCodeRemediationTaskStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestCodeRemediationTaskStatus FindValue(string value)
+        {
+            return FindValue<PentestCodeRemediationTaskStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestCodeRemediationTaskStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestConfidenceLevel.
+    /// </summary>
+    public class PentestConfidenceLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant FALSE_POSITIVE for PentestConfidenceLevel
+        /// </summary>
+        public static readonly PentestConfidenceLevel FALSE_POSITIVE = new PentestConfidenceLevel("FALSE_POSITIVE");
+
+        /// <summary>
+        /// Constant HIGH for PentestConfidenceLevel
+        /// </summary>
+        public static readonly PentestConfidenceLevel HIGH = new PentestConfidenceLevel("HIGH");
+
+        /// <summary>
+        /// Constant LOW for PentestConfidenceLevel
+        /// </summary>
+        public static readonly PentestConfidenceLevel LOW = new PentestConfidenceLevel("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for PentestConfidenceLevel
+        /// </summary>
+        public static readonly PentestConfidenceLevel MEDIUM = new PentestConfidenceLevel("MEDIUM");
+
+        /// <summary>
+        /// Constant UNCONFIRMED for PentestConfidenceLevel
+        /// </summary>
+        public static readonly PentestConfidenceLevel UNCONFIRMED = new PentestConfidenceLevel("UNCONFIRMED");
+
+        /// <summary>
+        /// Constructs a custom PentestConfidenceLevel for a value not among the defined constants.
+        /// </summary>
+        public PentestConfidenceLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestConfidenceLevel FindValue(string value)
+        {
+            return FindValue<PentestConfidenceLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestConfidenceLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestContextType.
+    /// </summary>
+    public class PentestContextType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CLIENT_ERROR for PentestContextType
+        /// </summary>
+        public static readonly PentestContextType CLIENT_ERROR = new PentestContextType("CLIENT_ERROR");
+
+        /// <summary>
+        /// Constant ERROR for PentestContextType
+        /// </summary>
+        public static readonly PentestContextType ERROR = new PentestContextType("ERROR");
+
+        /// <summary>
+        /// Constant INFO for PentestContextType
+        /// </summary>
+        public static readonly PentestContextType INFO = new PentestContextType("INFO");
+
+        /// <summary>
+        /// Constant WARNING for PentestContextType
+        /// </summary>
+        public static readonly PentestContextType WARNING = new PentestContextType("WARNING");
+
+        /// <summary>
+        /// Constructs a custom PentestContextType for a value not among the defined constants.
+        /// </summary>
+        public PentestContextType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestContextType FindValue(string value)
+        {
+            return FindValue<PentestContextType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestContextType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestErrorCode.
+    /// </summary>
+    public class PentestErrorCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant CLIENT_ERROR for PentestErrorCode
+        /// </summary>
+        public static readonly PentestErrorCode CLIENT_ERROR = new PentestErrorCode("CLIENT_ERROR");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for PentestErrorCode
+        /// </summary>
+        public static readonly PentestErrorCode INTERNAL_ERROR = new PentestErrorCode("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant STOPPED_BY_USER for PentestErrorCode
+        /// </summary>
+        public static readonly PentestErrorCode STOPPED_BY_USER = new PentestErrorCode("STOPPED_BY_USER");
+
+        /// <summary>
+        /// Constructs a custom PentestErrorCode for a value not among the defined constants.
+        /// </summary>
+        public PentestErrorCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestErrorCode FindValue(string value)
+        {
+            return FindValue<PentestErrorCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestErrorCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestFindingStatus.
+    /// </summary>
+    public class PentestFindingStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCEPTED for PentestFindingStatus
+        /// </summary>
+        public static readonly PentestFindingStatus ACCEPTED = new PentestFindingStatus("ACCEPTED");
+
+        /// <summary>
+        /// Constant ACTIVE for PentestFindingStatus
+        /// </summary>
+        public static readonly PentestFindingStatus ACTIVE = new PentestFindingStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant FALSE_POSITIVE for PentestFindingStatus
+        /// </summary>
+        public static readonly PentestFindingStatus FALSE_POSITIVE = new PentestFindingStatus("FALSE_POSITIVE");
+
+        /// <summary>
+        /// Constant RESOLVED for PentestFindingStatus
+        /// </summary>
+        public static readonly PentestFindingStatus RESOLVED = new PentestFindingStatus("RESOLVED");
+
+        /// <summary>
+        /// Constructs a custom PentestFindingStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestFindingStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestFindingStatus FindValue(string value)
+        {
+            return FindValue<PentestFindingStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestFindingStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestFindingValidationStatus.
+    /// </summary>
+    public class PentestFindingValidationStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONFIRMED for PentestFindingValidationStatus
+        /// </summary>
+        public static readonly PentestFindingValidationStatus CONFIRMED = new PentestFindingValidationStatus("CONFIRMED");
+
+        /// <summary>
+        /// Constant NOT_REPRODUCED for PentestFindingValidationStatus
+        /// </summary>
+        public static readonly PentestFindingValidationStatus NOT_REPRODUCED = new PentestFindingValidationStatus("NOT_REPRODUCED");
+
+        /// <summary>
+        /// Constant NOT_VALIDATED for PentestFindingValidationStatus
+        /// </summary>
+        public static readonly PentestFindingValidationStatus NOT_VALIDATED = new PentestFindingValidationStatus("NOT_VALIDATED");
+
+        /// <summary>
+        /// Constant VALIDATING for PentestFindingValidationStatus
+        /// </summary>
+        public static readonly PentestFindingValidationStatus VALIDATING = new PentestFindingValidationStatus("VALIDATING");
+
+        /// <summary>
+        /// Constant VALIDATION_FAILED for PentestFindingValidationStatus
+        /// </summary>
+        public static readonly PentestFindingValidationStatus VALIDATION_FAILED = new PentestFindingValidationStatus("VALIDATION_FAILED");
+
+        /// <summary>
+        /// Constructs a custom PentestFindingValidationStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestFindingValidationStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestFindingValidationStatus FindValue(string value)
+        {
+            return FindValue<PentestFindingValidationStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestFindingValidationStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestJobStatus.
+    /// </summary>
+    public class PentestJobStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for PentestJobStatus
+        /// </summary>
+        public static readonly PentestJobStatus COMPLETED = new PentestJobStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for PentestJobStatus
+        /// </summary>
+        public static readonly PentestJobStatus FAILED = new PentestJobStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for PentestJobStatus
+        /// </summary>
+        public static readonly PentestJobStatus IN_PROGRESS = new PentestJobStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant STOPPED for PentestJobStatus
+        /// </summary>
+        public static readonly PentestJobStatus STOPPED = new PentestJobStatus("STOPPED");
+
+        /// <summary>
+        /// Constant STOPPING for PentestJobStatus
+        /// </summary>
+        public static readonly PentestJobStatus STOPPING = new PentestJobStatus("STOPPING");
+
+        /// <summary>
+        /// Constructs a custom PentestJobStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestJobStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestJobStatus FindValue(string value)
+        {
+            return FindValue<PentestJobStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestJobStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestJobType.
+    /// </summary>
+    public class PentestJobType : ConstantClass
+    {
+        /// <summary>
+        /// Constant FULL for PentestJobType
+        /// </summary>
+        public static readonly PentestJobType FULL = new PentestJobType("FULL");
+
+        /// <summary>
+        /// Constant REVALIDATION for PentestJobType
+        /// </summary>
+        public static readonly PentestJobType REVALIDATION = new PentestJobType("REVALIDATION");
+
+        /// <summary>
+        /// Constructs a custom PentestJobType for a value not among the defined constants.
+        /// </summary>
+        public PentestJobType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestJobType FindValue(string value)
+        {
+            return FindValue<PentestJobType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestJobType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestLogType.
+    /// </summary>
+    public class PentestLogType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CLOUDWATCH for PentestLogType
+        /// </summary>
+        public static readonly PentestLogType CLOUDWATCH = new PentestLogType("CLOUDWATCH");
+
+        /// <summary>
+        /// Constructs a custom PentestLogType for a value not among the defined constants.
+        /// </summary>
+        public PentestLogType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestLogType FindValue(string value)
+        {
+            return FindValue<PentestLogType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestLogType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestNetworkTrafficRuleEffect.
+    /// </summary>
+    public class PentestNetworkTrafficRuleEffect : ConstantClass
+    {
+        /// <summary>
+        /// Constant ALLOW for PentestNetworkTrafficRuleEffect
+        /// </summary>
+        public static readonly PentestNetworkTrafficRuleEffect ALLOW = new PentestNetworkTrafficRuleEffect("ALLOW");
+
+        /// <summary>
+        /// Constant DENY for PentestNetworkTrafficRuleEffect
+        /// </summary>
+        public static readonly PentestNetworkTrafficRuleEffect DENY = new PentestNetworkTrafficRuleEffect("DENY");
+
+        /// <summary>
+        /// Constructs a custom PentestNetworkTrafficRuleEffect for a value not among the defined constants.
+        /// </summary>
+        public PentestNetworkTrafficRuleEffect(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestNetworkTrafficRuleEffect FindValue(string value)
+        {
+            return FindValue<PentestNetworkTrafficRuleEffect>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestNetworkTrafficRuleEffect(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestNetworkTrafficRuleType.
+    /// </summary>
+    public class PentestNetworkTrafficRuleType : ConstantClass
+    {
+        /// <summary>
+        /// Constant URL for PentestNetworkTrafficRuleType
+        /// </summary>
+        public static readonly PentestNetworkTrafficRuleType URL = new PentestNetworkTrafficRuleType("URL");
+
+        /// <summary>
+        /// Constructs a custom PentestNetworkTrafficRuleType for a value not among the defined constants.
+        /// </summary>
+        public PentestNetworkTrafficRuleType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestNetworkTrafficRuleType FindValue(string value)
+        {
+            return FindValue<PentestNetworkTrafficRuleType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestNetworkTrafficRuleType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestRepositoryAccessType.
+    /// </summary>
+    public class PentestRepositoryAccessType : ConstantClass
+    {
+        /// <summary>
+        /// Constant PRIVATE for PentestRepositoryAccessType
+        /// </summary>
+        public static readonly PentestRepositoryAccessType PRIVATE = new PentestRepositoryAccessType("PRIVATE");
+
+        /// <summary>
+        /// Constant PUBLIC for PentestRepositoryAccessType
+        /// </summary>
+        public static readonly PentestRepositoryAccessType PUBLIC = new PentestRepositoryAccessType("PUBLIC");
+
+        /// <summary>
+        /// Constructs a custom PentestRepositoryAccessType for a value not among the defined constants.
+        /// </summary>
+        public PentestRepositoryAccessType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestRepositoryAccessType FindValue(string value)
+        {
+            return FindValue<PentestRepositoryAccessType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestRepositoryAccessType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestResourceType.
+    /// </summary>
+    public class PentestResourceType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CODE_REPOSITORY for PentestResourceType
+        /// </summary>
+        public static readonly PentestResourceType CODE_REPOSITORY = new PentestResourceType("CODE_REPOSITORY");
+
+        /// <summary>
+        /// Constructs a custom PentestResourceType for a value not among the defined constants.
+        /// </summary>
+        public PentestResourceType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestResourceType FindValue(string value)
+        {
+            return FindValue<PentestResourceType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestResourceType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestRiskLevel.
+    /// </summary>
+    public class PentestRiskLevel : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRITICAL for PentestRiskLevel
+        /// </summary>
+        public static readonly PentestRiskLevel CRITICAL = new PentestRiskLevel("CRITICAL");
+
+        /// <summary>
+        /// Constant HIGH for PentestRiskLevel
+        /// </summary>
+        public static readonly PentestRiskLevel HIGH = new PentestRiskLevel("HIGH");
+
+        /// <summary>
+        /// Constant INFORMATIONAL for PentestRiskLevel
+        /// </summary>
+        public static readonly PentestRiskLevel INFORMATIONAL = new PentestRiskLevel("INFORMATIONAL");
+
+        /// <summary>
+        /// Constant LOW for PentestRiskLevel
+        /// </summary>
+        public static readonly PentestRiskLevel LOW = new PentestRiskLevel("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for PentestRiskLevel
+        /// </summary>
+        public static readonly PentestRiskLevel MEDIUM = new PentestRiskLevel("MEDIUM");
+
+        /// <summary>
+        /// Constant UNKNOWN for PentestRiskLevel
+        /// </summary>
+        public static readonly PentestRiskLevel UNKNOWN = new PentestRiskLevel("UNKNOWN");
+
+        /// <summary>
+        /// Constructs a custom PentestRiskLevel for a value not among the defined constants.
+        /// </summary>
+        public PentestRiskLevel(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestRiskLevel FindValue(string value)
+        {
+            return FindValue<PentestRiskLevel>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestRiskLevel(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestRiskType.
+    /// </summary>
+    public class PentestRiskType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ARBITRARY_FILE_UPLOAD for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType ARBITRARY_FILE_UPLOAD = new PentestRiskType("ARBITRARY_FILE_UPLOAD");
+
+        /// <summary>
+        /// Constant BUSINESS_LOGIC_VULNERABILITIES for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType BUSINESS_LOGIC_VULNERABILITIES = new PentestRiskType("BUSINESS_LOGIC_VULNERABILITIES");
+
+        /// <summary>
+        /// Constant CODE_INJECTION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType CODE_INJECTION = new PentestRiskType("CODE_INJECTION");
+
+        /// <summary>
+        /// Constant COMMAND_INJECTION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType COMMAND_INJECTION = new PentestRiskType("COMMAND_INJECTION");
+
+        /// <summary>
+        /// Constant CROSS_SITE_SCRIPTING for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType CROSS_SITE_SCRIPTING = new PentestRiskType("CROSS_SITE_SCRIPTING");
+
+        /// <summary>
+        /// Constant CRYPTOGRAPHIC_VULNERABILITIES for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType CRYPTOGRAPHIC_VULNERABILITIES = new PentestRiskType("CRYPTOGRAPHIC_VULNERABILITIES");
+
+        /// <summary>
+        /// Constant DATABASE_ACCESS for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType DATABASE_ACCESS = new PentestRiskType("DATABASE_ACCESS");
+
+        /// <summary>
+        /// Constant DATABASE_MODIFICATION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType DATABASE_MODIFICATION = new PentestRiskType("DATABASE_MODIFICATION");
+
+        /// <summary>
+        /// Constant DEFAULT_CREDENTIALS for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType DEFAULT_CREDENTIALS = new PentestRiskType("DEFAULT_CREDENTIALS");
+
+        /// <summary>
+        /// Constant DENIAL_OF_SERVICE for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType DENIAL_OF_SERVICE = new PentestRiskType("DENIAL_OF_SERVICE");
+
+        /// <summary>
+        /// Constant FILE_ACCESS for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType FILE_ACCESS = new PentestRiskType("FILE_ACCESS");
+
+        /// <summary>
+        /// Constant FILE_CREATION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType FILE_CREATION = new PentestRiskType("FILE_CREATION");
+
+        /// <summary>
+        /// Constant FILE_DELETION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType FILE_DELETION = new PentestRiskType("FILE_DELETION");
+
+        /// <summary>
+        /// Constant GRAPHQL_VULNERABILITIES for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType GRAPHQL_VULNERABILITIES = new PentestRiskType("GRAPHQL_VULNERABILITIES");
+
+        /// <summary>
+        /// Constant INFORMATION_DISCLOSURE for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType INFORMATION_DISCLOSURE = new PentestRiskType("INFORMATION_DISCLOSURE");
+
+        /// <summary>
+        /// Constant INSECURE_DESERIALIZATION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType INSECURE_DESERIALIZATION = new PentestRiskType("INSECURE_DESERIALIZATION");
+
+        /// <summary>
+        /// Constant INSECURE_DIRECT_OBJECT_REFERENCE for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType INSECURE_DIRECT_OBJECT_REFERENCE = new PentestRiskType("INSECURE_DIRECT_OBJECT_REFERENCE");
+
+        /// <summary>
+        /// Constant JSON_WEB_TOKEN_VULNERABILITIES for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType JSON_WEB_TOKEN_VULNERABILITIES = new PentestRiskType("JSON_WEB_TOKEN_VULNERABILITIES");
+
+        /// <summary>
+        /// Constant LOCAL_FILE_INCLUSION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType LOCAL_FILE_INCLUSION = new PentestRiskType("LOCAL_FILE_INCLUSION");
+
+        /// <summary>
+        /// Constant OTHER for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType OTHER = new PentestRiskType("OTHER");
+
+        /// <summary>
+        /// Constant OUTBOUND_SERVICE_REQUEST for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType OUTBOUND_SERVICE_REQUEST = new PentestRiskType("OUTBOUND_SERVICE_REQUEST");
+
+        /// <summary>
+        /// Constant PATH_TRAVERSAL for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType PATH_TRAVERSAL = new PentestRiskType("PATH_TRAVERSAL");
+
+        /// <summary>
+        /// Constant PRIVILEGE_ESCALATION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType PRIVILEGE_ESCALATION = new PentestRiskType("PRIVILEGE_ESCALATION");
+
+        /// <summary>
+        /// Constant SERVER_SIDE_REQUEST_FORGERY for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType SERVER_SIDE_REQUEST_FORGERY = new PentestRiskType("SERVER_SIDE_REQUEST_FORGERY");
+
+        /// <summary>
+        /// Constant SERVER_SIDE_TEMPLATE_INJECTION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType SERVER_SIDE_TEMPLATE_INJECTION = new PentestRiskType("SERVER_SIDE_TEMPLATE_INJECTION");
+
+        /// <summary>
+        /// Constant SQL_INJECTION for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType SQL_INJECTION = new PentestRiskType("SQL_INJECTION");
+
+        /// <summary>
+        /// Constant UNKNOWN for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType UNKNOWN = new PentestRiskType("UNKNOWN");
+
+        /// <summary>
+        /// Constant XML_EXTERNAL_ENTITY for PentestRiskType
+        /// </summary>
+        public static readonly PentestRiskType XML_EXTERNAL_ENTITY = new PentestRiskType("XML_EXTERNAL_ENTITY");
+
+        /// <summary>
+        /// Constructs a custom PentestRiskType for a value not among the defined constants.
+        /// </summary>
+        public PentestRiskType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestRiskType FindValue(string value)
+        {
+            return FindValue<PentestRiskType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestRiskType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestSkillType.
+    /// </summary>
+    public class PentestSkillType : ConstantClass
+    {
+        /// <summary>
+        /// Constant FINDING_PERSONALIZATION for PentestSkillType
+        /// </summary>
+        public static readonly PentestSkillType FINDING_PERSONALIZATION = new PentestSkillType("FINDING_PERSONALIZATION");
+
+        /// <summary>
+        /// Constant LOGIN_OPTIMIZATION for PentestSkillType
+        /// </summary>
+        public static readonly PentestSkillType LOGIN_OPTIMIZATION = new PentestSkillType("LOGIN_OPTIMIZATION");
+
+        /// <summary>
+        /// Constructs a custom PentestSkillType for a value not among the defined constants.
+        /// </summary>
+        public PentestSkillType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestSkillType FindValue(string value)
+        {
+            return FindValue<PentestSkillType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestSkillType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestStepName.
+    /// </summary>
+    public class PentestStepName : ConstantClass
+    {
+        /// <summary>
+        /// Constant FINALIZING for PentestStepName
+        /// </summary>
+        public static readonly PentestStepName FINALIZING = new PentestStepName("FINALIZING");
+
+        /// <summary>
+        /// Constant PENTEST for PentestStepName
+        /// </summary>
+        public static readonly PentestStepName PENTEST = new PentestStepName("PENTEST");
+
+        /// <summary>
+        /// Constant PREFLIGHT for PentestStepName
+        /// </summary>
+        public static readonly PentestStepName PREFLIGHT = new PentestStepName("PREFLIGHT");
+
+        /// <summary>
+        /// Constant STATIC_ANALYSIS for PentestStepName
+        /// </summary>
+        public static readonly PentestStepName STATIC_ANALYSIS = new PentestStepName("STATIC_ANALYSIS");
+
+        /// <summary>
+        /// Constructs a custom PentestStepName for a value not among the defined constants.
+        /// </summary>
+        public PentestStepName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestStepName FindValue(string value)
+        {
+            return FindValue<PentestStepName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestStepName(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestStepStatus.
+    /// </summary>
+    public class PentestStepStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant COMPLETED for PentestStepStatus
+        /// </summary>
+        public static readonly PentestStepStatus COMPLETED = new PentestStepStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for PentestStepStatus
+        /// </summary>
+        public static readonly PentestStepStatus FAILED = new PentestStepStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for PentestStepStatus
+        /// </summary>
+        public static readonly PentestStepStatus IN_PROGRESS = new PentestStepStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant NOT_STARTED for PentestStepStatus
+        /// </summary>
+        public static readonly PentestStepStatus NOT_STARTED = new PentestStepStatus("NOT_STARTED");
+
+        /// <summary>
+        /// Constant STOPPED for PentestStepStatus
+        /// </summary>
+        public static readonly PentestStepStatus STOPPED = new PentestStepStatus("STOPPED");
+
+        /// <summary>
+        /// Constructs a custom PentestStepStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestStepStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestStepStatus FindValue(string value)
+        {
+            return FindValue<PentestStepStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestStepStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestTaskExecutionStatus.
+    /// </summary>
+    public class PentestTaskExecutionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ABORTED for PentestTaskExecutionStatus
+        /// </summary>
+        public static readonly PentestTaskExecutionStatus ABORTED = new PentestTaskExecutionStatus("ABORTED");
+
+        /// <summary>
+        /// Constant COMPLETED for PentestTaskExecutionStatus
+        /// </summary>
+        public static readonly PentestTaskExecutionStatus COMPLETED = new PentestTaskExecutionStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for PentestTaskExecutionStatus
+        /// </summary>
+        public static readonly PentestTaskExecutionStatus FAILED = new PentestTaskExecutionStatus("FAILED");
+
+        /// <summary>
+        /// Constant INTERNAL_ERROR for PentestTaskExecutionStatus
+        /// </summary>
+        public static readonly PentestTaskExecutionStatus INTERNAL_ERROR = new PentestTaskExecutionStatus("INTERNAL_ERROR");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for PentestTaskExecutionStatus
+        /// </summary>
+        public static readonly PentestTaskExecutionStatus IN_PROGRESS = new PentestTaskExecutionStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constructs a custom PentestTaskExecutionStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestTaskExecutionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestTaskExecutionStatus FindValue(string value)
+        {
+            return FindValue<PentestTaskExecutionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestTaskExecutionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestThreatActor.
+    /// </summary>
+    public class PentestThreatActor : ConstantClass
+    {
+        /// <summary>
+        /// Constant AGENT for PentestThreatActor
+        /// </summary>
+        public static readonly PentestThreatActor AGENT = new PentestThreatActor("AGENT");
+
+        /// <summary>
+        /// Constant CUSTOMER for PentestThreatActor
+        /// </summary>
+        public static readonly PentestThreatActor CUSTOMER = new PentestThreatActor("CUSTOMER");
+
+        /// <summary>
+        /// Constructs a custom PentestThreatActor for a value not among the defined constants.
+        /// </summary>
+        public PentestThreatActor(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestThreatActor FindValue(string value)
+        {
+            return FindValue<PentestThreatActor>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestThreatActor(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestThreatModelingStrategy.
+    /// </summary>
+    public class PentestThreatModelingStrategy : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for PentestThreatModelingStrategy
+        /// </summary>
+        public static readonly PentestThreatModelingStrategy DISABLED = new PentestThreatModelingStrategy("DISABLED");
+
+        /// <summary>
+        /// Constant EVERY_RUN for PentestThreatModelingStrategy
+        /// </summary>
+        public static readonly PentestThreatModelingStrategy EVERY_RUN = new PentestThreatModelingStrategy("EVERY_RUN");
+
+        /// <summary>
+        /// Constant ONCE for PentestThreatModelingStrategy
+        /// </summary>
+        public static readonly PentestThreatModelingStrategy ONCE = new PentestThreatModelingStrategy("ONCE");
+
+        /// <summary>
+        /// Constructs a custom PentestThreatModelingStrategy for a value not among the defined constants.
+        /// </summary>
+        public PentestThreatModelingStrategy(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestThreatModelingStrategy FindValue(string value)
+        {
+            return FindValue<PentestThreatModelingStrategy>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestThreatModelingStrategy(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestThreatSeverity.
+    /// </summary>
+    public class PentestThreatSeverity : ConstantClass
+    {
+        /// <summary>
+        /// Constant CRITICAL for PentestThreatSeverity
+        /// </summary>
+        public static readonly PentestThreatSeverity CRITICAL = new PentestThreatSeverity("CRITICAL");
+
+        /// <summary>
+        /// Constant HIGH for PentestThreatSeverity
+        /// </summary>
+        public static readonly PentestThreatSeverity HIGH = new PentestThreatSeverity("HIGH");
+
+        /// <summary>
+        /// Constant INFO for PentestThreatSeverity
+        /// </summary>
+        public static readonly PentestThreatSeverity INFO = new PentestThreatSeverity("INFO");
+
+        /// <summary>
+        /// Constant LOW for PentestThreatSeverity
+        /// </summary>
+        public static readonly PentestThreatSeverity LOW = new PentestThreatSeverity("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for PentestThreatSeverity
+        /// </summary>
+        public static readonly PentestThreatSeverity MEDIUM = new PentestThreatSeverity("MEDIUM");
+
+        /// <summary>
+        /// Constructs a custom PentestThreatSeverity for a value not among the defined constants.
+        /// </summary>
+        public PentestThreatSeverity(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestThreatSeverity FindValue(string value)
+        {
+            return FindValue<PentestThreatSeverity>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestThreatSeverity(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type PentestThreatStatus.
+    /// </summary>
+    public class PentestThreatStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISMISSED for PentestThreatStatus
+        /// </summary>
+        public static readonly PentestThreatStatus DISMISSED = new PentestThreatStatus("DISMISSED");
+
+        /// <summary>
+        /// Constant OPEN for PentestThreatStatus
+        /// </summary>
+        public static readonly PentestThreatStatus OPEN = new PentestThreatStatus("OPEN");
+
+        /// <summary>
+        /// Constant RESOLVED for PentestThreatStatus
+        /// </summary>
+        public static readonly PentestThreatStatus RESOLVED = new PentestThreatStatus("RESOLVED");
+
+        /// <summary>
+        /// Constructs a custom PentestThreatStatus for a value not among the defined constants.
+        /// </summary>
+        public PentestThreatStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static PentestThreatStatus FindValue(string value)
+        {
+            return FindValue<PentestThreatStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator PentestThreatStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type PolicyEnforcementMode.
     /// </summary>
     public class PolicyEnforcementMode : ConstantClass
@@ -3110,6 +4558,67 @@ namespace Amazon.Continuum
     }
 
     /// <summary>
+    /// Constants used for properties of type StrideCategory.
+    /// </summary>
+    public class StrideCategory : ConstantClass
+    {
+        /// <summary>
+        /// Constant DENIAL_OF_SERVICE for StrideCategory
+        /// </summary>
+        public static readonly StrideCategory DENIAL_OF_SERVICE = new StrideCategory("DENIAL_OF_SERVICE");
+
+        /// <summary>
+        /// Constant ELEVATION_OF_PRIVILEGE for StrideCategory
+        /// </summary>
+        public static readonly StrideCategory ELEVATION_OF_PRIVILEGE = new StrideCategory("ELEVATION_OF_PRIVILEGE");
+
+        /// <summary>
+        /// Constant INFORMATION_DISCLOSURE for StrideCategory
+        /// </summary>
+        public static readonly StrideCategory INFORMATION_DISCLOSURE = new StrideCategory("INFORMATION_DISCLOSURE");
+
+        /// <summary>
+        /// Constant REPUDIATION for StrideCategory
+        /// </summary>
+        public static readonly StrideCategory REPUDIATION = new StrideCategory("REPUDIATION");
+
+        /// <summary>
+        /// Constant SPOOFING for StrideCategory
+        /// </summary>
+        public static readonly StrideCategory SPOOFING = new StrideCategory("SPOOFING");
+
+        /// <summary>
+        /// Constant TAMPERING for StrideCategory
+        /// </summary>
+        public static readonly StrideCategory TAMPERING = new StrideCategory("TAMPERING");
+
+        /// <summary>
+        /// Constructs a custom StrideCategory for a value not among the defined constants.
+        /// </summary>
+        public StrideCategory(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StrideCategory FindValue(string value)
+        {
+            return FindValue<StrideCategory>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StrideCategory(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SupplyChainPolicyType.
     /// </summary>
     public class SupplyChainPolicyType : ConstantClass
@@ -3145,6 +4654,93 @@ namespace Amazon.Continuum
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SupplyChainPolicyType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TargetDomainDnsRecordType.
+    /// </summary>
+    public class TargetDomainDnsRecordType : ConstantClass
+    {
+        /// <summary>
+        /// Constant TXT for TargetDomainDnsRecordType
+        /// </summary>
+        public static readonly TargetDomainDnsRecordType TXT = new TargetDomainDnsRecordType("TXT");
+
+        /// <summary>
+        /// Constructs a custom TargetDomainDnsRecordType for a value not among the defined constants.
+        /// </summary>
+        public TargetDomainDnsRecordType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TargetDomainDnsRecordType FindValue(string value)
+        {
+            return FindValue<TargetDomainDnsRecordType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TargetDomainDnsRecordType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type TargetDomainStatus.
+    /// </summary>
+    public class TargetDomainStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for TargetDomainStatus
+        /// </summary>
+        public static readonly TargetDomainStatus FAILED = new TargetDomainStatus("FAILED");
+
+        /// <summary>
+        /// Constant PENDING for TargetDomainStatus
+        /// </summary>
+        public static readonly TargetDomainStatus PENDING = new TargetDomainStatus("PENDING");
+
+        /// <summary>
+        /// Constant UNREACHABLE for TargetDomainStatus
+        /// </summary>
+        public static readonly TargetDomainStatus UNREACHABLE = new TargetDomainStatus("UNREACHABLE");
+
+        /// <summary>
+        /// Constant VERIFIED for TargetDomainStatus
+        /// </summary>
+        public static readonly TargetDomainStatus VERIFIED = new TargetDomainStatus("VERIFIED");
+
+        /// <summary>
+        /// Constructs a custom TargetDomainStatus for a value not among the defined constants.
+        /// </summary>
+        public TargetDomainStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static TargetDomainStatus FindValue(string value)
+        {
+            return FindValue<TargetDomainStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator TargetDomainStatus(string value)
         {
             return FindValue(value);
         }

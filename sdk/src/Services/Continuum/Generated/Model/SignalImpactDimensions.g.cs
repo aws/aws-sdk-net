@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class SignalImpactDimensions
     {
         /// <summary>
-        /// Gets and sets the property AttackerGains. What the attacker gains from exploitation.
+        /// Gets and sets the property AttackerGains. 
+        /// <para>
+        /// The assessed attacker-gains dimension with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalAttackerGainsDimension AttackerGains { get; set; }
 
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAttackerGains() => this.AttackerGains != null;
 
         /// <summary>
-        /// Gets and sets the property BlastRadius. How far the consequences reach.
+        /// Gets and sets the property BlastRadius. 
+        /// <para>
+        /// The assessed blast-radius dimension with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalBlastRadiusDimension BlastRadius { get; set; }
 
@@ -56,8 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBlastRadius() => this.BlastRadius != null;
 
         /// <summary>
-        /// Gets and sets the property TargetValue. How valuable the target is, which can shift
-        /// the band off its base value.
+        /// Gets and sets the property TargetValue. 
+        /// <para>
+        /// The assessed target-value dimension with the basis behind it.
+        /// </para>
         /// </summary>
         public SignalTargetValueDimension TargetValue { get; set; }
 

@@ -115,6 +115,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("DetailedObservabilityConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = DetailedObservabilityConfigUnmarshaller.Instance;
+                    unmarshalledObject.DetailedObservabilityConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("EnableInterContainerTrafficEncryption", targetDepth, ref reader))
                 {
                     var unmarshaller = NullableBoolUnmarshaller.Instance;

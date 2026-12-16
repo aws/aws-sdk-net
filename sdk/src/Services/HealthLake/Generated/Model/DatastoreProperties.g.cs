@@ -49,7 +49,7 @@ namespace Amazon.HealthLake.Model
 
         /// <summary>
         /// Gets and sets the property BackupStatusInfo. The backup status information for the
-        /// data store.
+        /// data store. Backup is in preview and is available only to allowlisted accounts.
         /// </summary>
         public DatastoreBackupStatus BackupStatusInfo { get; set; }
 

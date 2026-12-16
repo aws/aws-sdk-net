@@ -52,8 +52,14 @@ namespace Amazon.RedshiftDataAPIService.Model
     /// operation is required. </para> </li> <li> <para> When connecting to a cluster as a
     /// database user, specify the cluster identifier, the database name, and the database
     /// user name. Also, permission to call the <c>redshift:GetClusterCredentials</c> operation
-    /// is required. </para> </li> </ul> </li> </ul> <para> For more information about the
-    /// Amazon Redshift Data API and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using
+    /// is required. </para> </li> </ul> </li> <li> <para> Express configuration - to run
+    /// SQL on Amazon Redshift Serverless with express configuration, omit <c>ClusterIdentifier</c>
+    /// and <c>WorkgroupName</c>, or set <c>WorkgroupName</c> to <c>express-default</c>. The
+    /// Data API signs in with your IAM identity. Also, permission to call the <c>redshift-serverless:GetCredentials</c>
+    /// operation is required. <c>SecretArn</c> isn't supported. Omit <c>Database</c> to use
+    /// <c>dev</c>, or specify <c>dev</c> or an external database in the format <c>database@catalog</c>.
+    /// </para> </li> </ul> <para> For more information about the Amazon Redshift Data API
+    /// and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using
     /// the Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>. </para>
     /// </summary>
     public partial class ExecuteStatementRequest : AmazonRedshiftDataAPIServiceRequest
@@ -92,7 +98,9 @@ namespace Amazon.RedshiftDataAPIService.Model
         /// Gets and sets the property Database. 
         /// <para>
         /// The name of the database. This parameter is required when authenticating using either
-        /// Secrets Manager or temporary credentials. 
+        /// Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless
+        /// with express configuration, this parameter is optional and defaults to <c>dev</c>;
+        /// you can also specify <c>dev</c> or an external database in the format <c>database@catalog</c>.
         /// </para>
         /// </summary>
         public string Database { get; set; }

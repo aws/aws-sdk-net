@@ -76,6 +76,12 @@ namespace Amazon.AppStream.Model
         /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2.
         /// Set to false to enable both IMDSv1 and IMDSv2.
         /// </para>
+        ///  <note> 
+        /// <para>
+        /// Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter
+        /// is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.
+        /// </para>
+        ///  </note>
         /// </summary>
         public bool? DisableIMDSV1 { get; set; }
 

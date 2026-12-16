@@ -117,7 +117,7 @@ public static class PaginationResolver
                     // (CollectionElementTarget, then MapScalarElement), so the enumerable always agrees
                     // with the property: enum collapses to string, scalars non-nullable unless @sparse.
                     // When the element is a map, nested list, or document, elementType is null and the
-                    // paginator gets no flattened enumerable - same as C2J, which drops those result keys.
+                    // paginator gets no flattened enumerable.
                     var elementTarget = TypeMapper.CollectionElementTarget(ResolveShape(index, list.Member.Target));
                     var elementType = elementTarget is StructureShape // includes UnionShape
                         ? index.ToDotNetName(list.Member.Target)

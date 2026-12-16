@@ -100,6 +100,21 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetAssignedGroupPatterns() => this.AssignedGroupPatterns != null && (this.AssignedGroupPatterns.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property EventBridgeConfiguration. 
+        /// <para>
+        /// The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert
+        /// events to. Supported only for Comet apps. If you don't specify this parameter, the
+        /// app publishes to the default event bus in your account.
+        /// </para>
+        /// </summary>
+        public PartnerAppEventBridgeConfiguration EventBridgeConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EventBridgeConfiguration property is set.
+        /// </summary>
+        internal bool IsSetEventBridgeConfiguration() => this.EventBridgeConfiguration != null;
+
+        /// <summary>
         /// Gets and sets the property RoleGroupAssignments. 
         /// <para>
         /// A map of in-app roles to Amazon Web Services IAM Identity Center group patterns. Groups

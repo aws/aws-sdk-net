@@ -125,6 +125,11 @@ namespace Amazon.Resiliencehubv2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("testId");
                 context.Writer.WriteStringValue(publicRequest.TestId);
             }
+            if (publicRequest.IsSetTestTemplateVersion())
+            {
+                context.Writer.WritePropertyName("testTemplateVersion");
+                context.Writer.WriteStringValue(publicRequest.TestTemplateVersion);
+            }
 
             writer.WriteEndObject();
             writer.Flush();

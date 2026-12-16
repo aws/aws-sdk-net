@@ -77,6 +77,35 @@ namespace Amazon.SimpleEmailV2.Model
         internal bool IsSetDisplayName() => this.DisplayName != null;
 
         /// <summary>
+        /// Gets and sets the property SubscriptionManagement. 
+        /// <para>
+        /// Specifies whether Amazon SES manages subscriptions for the topic. If the value is
+        /// <c>DISABLED</c>, Amazon SES doesn't add an unsubscribe link or unsubscribe headers
+        /// for the topic to your emails, and doesn't check subscriptions to the topic before
+        /// it sends. If you don't specify a value, the topic uses <c>ENABLED</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// You set this value when you create the topic. An <c>UpdateContactList</c> request
+        /// that specifies a different value for an existing topic fails. If you don't specify
+        /// a value, or you specify the stored value, the stored value doesn't change.
+        /// </para>
+        ///  
+        /// <para>
+        /// A topic whose value is <c>DISABLED</c> isn't in <c>TopicDefaultPreferences</c>, and
+        /// isn't in the <c>TopicPreferences</c> of a <c>GetContact</c> or <c>ListContacts</c>
+        /// response, even when the contact has an explicit preference for it. Amazon SES still
+        /// stores that preference.
+        /// </para>
+        /// </summary>
+        public FeatureStatus SubscriptionManagement { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubscriptionManagement property is set.
+        /// </summary>
+        internal bool IsSetSubscriptionManagement() => this.SubscriptionManagement != null;
+
+        /// <summary>
         /// Gets and sets the property TopicName. 
         /// <para>
         /// The name of the topic.

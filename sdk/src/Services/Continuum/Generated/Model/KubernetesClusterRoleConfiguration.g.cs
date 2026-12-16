@@ -30,15 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Complete configuration for the IAM role Continuum assumes to collect Kubernetes cluster
-    /// metadata.
+    /// The kubernetes Cluster Role Configuration.
     /// </summary>
     public partial class KubernetesClusterRoleConfiguration
     {
         /// <summary>
-        /// Gets and sets the property ExternalId. Optional external ID Continuum supplies when
-        /// assuming roleArn. This must match the role trust policy when configured and does not
-        /// replace the caller's iam:PassRole permission.
+        /// Gets and sets the property ExternalId. 
+        /// <para>
+        /// The identifier of the external.
+        /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 2, Max = 1224)]
         public string ExternalId { get; set; }
@@ -49,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExternalId() => this.ExternalId != null;
 
         /// <summary>
-        /// Gets and sets the property RoleArn. IAM role the authenticated caller passes to Continuum.
+        /// Gets and sets the property RoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the role.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string RoleArn { get; set; }

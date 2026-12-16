@@ -44,7 +44,13 @@ namespace Amazon.Organizations.Model
     /// features request (<c>ENABLE_ALL_FEATURES</c>) </para> </li> </ul> <para> For more
     /// information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html">Responding
     /// to invitations</a> and <a href="https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite">Enabling
-    /// all features</a> in the <i>Organizations User Guide</i>. </para> <para> When a handshake
+    /// all features</a> in the <i>Organizations User Guide</i>. </para> <para> Some invitation
+    /// handshakes require a one-time passcode to join an organization. For these invitations,
+    /// the handshake's <c>Resources</c> includes a <c>VERIFICATION_METHOD</c> entry with
+    /// the value <c>ONE_TIME_PASSCODE</c>, and we send a one-time passcode to the primary
+    /// email address of the invited account. To accept the invitation, specify the passcode
+    /// in the <c>OneTimePasscode</c> parameter. A passcode is valid for 15 minutes. To get
+    /// a new passcode, call <a>ResendOneTimePasscode</a>. </para> <para> When a handshake
     /// is accepted, Organizations logs membership events in CloudTrail, available only in
     /// the management account's event history. If the account was standalone and joined a
     /// new organization, an <c>AccountJoinedOrganization</c> event is logged with <c>joinedMethod:INVITED</c>
@@ -79,5 +85,24 @@ namespace Amazon.Organizations.Model
         /// Checks to see if the HandshakeId property is set.
         /// </summary>
         internal bool IsSetHandshakeId() => this.HandshakeId != null;
+
+        /// <summary>
+        /// Gets and sets the property OneTimePasscode. 
+        /// <para>
+        /// The one-time passcode that we sent to the primary email address of the invited account.
+        /// Required only when the handshake's <c>Resources</c> includes a <c>VERIFICATION_METHOD</c>
+        /// entry with the value <c>ONE_TIME_PASSCODE</c>. If you requested a new passcode, specify
+        /// the most recent one. If you specify this parameter for a handshake that doesn't require
+        /// a passcode, the operation fails with <c>ConstraintViolationException</c> and the reason
+        /// <c>ONE_TIME_PASSCODE_NOT_APPLICABLE</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 0, Max = 20)]
+        public string OneTimePasscode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OneTimePasscode property is set.
+        /// </summary>
+        internal bool IsSetOneTimePasscode() => this.OneTimePasscode != null;
     }
 }

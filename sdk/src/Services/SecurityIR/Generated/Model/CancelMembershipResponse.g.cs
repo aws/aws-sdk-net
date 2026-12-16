@@ -37,7 +37,7 @@ namespace Amazon.SecurityIR.Model
         /// <summary>
         /// Gets and sets the property MembershipId. 
         /// <para>
-        /// The response element providing responses for requests to CancelMembershipRequest.
+        /// The unique identifier of the membership that was canceled.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 34)]

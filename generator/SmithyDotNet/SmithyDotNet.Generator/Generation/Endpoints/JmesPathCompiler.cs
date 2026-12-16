@@ -166,8 +166,8 @@ public static partial class JmesPathCompiler
         current = target;
     }
 
-    // Ports C2J's SplitJMESPath: "." and "*" separate tokens outside brackets ("*" becoming a token of
-    // its own), and a bracketed group is one token so a multi-select list's commas stay intact.
+    // "." and "*" separate tokens outside brackets ("*" becoming a token of its own), and a
+    // bracketed group is one token so a multi-select list's commas stay intact.
     private static List<string> Tokenize(string path)
     {
         var tokens = new List<string>();

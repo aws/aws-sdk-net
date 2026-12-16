@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// One Collector associated with an Environment.
+    /// The associated Collector.
     /// </summary>
     public partial class AssociatedCollector
     {
         /// <summary>
-        /// Gets and sets the property CollectorArn. The ARN of the associated Collector. The
-        /// account and Region encoded in this ARN identify cross-account and cross-Region associations.
+        /// Gets and sets the property CollectorArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string CollectorArn { get; set; }
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorArn() => this.CollectorArn != null;
 
         /// <summary>
-        /// Gets and sets the property CollectorId. The unique identifier of the associated Collector.
+        /// Gets and sets the property CollectorId. 
+        /// <para>
+        /// The identifier of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string CollectorId { get; set; }

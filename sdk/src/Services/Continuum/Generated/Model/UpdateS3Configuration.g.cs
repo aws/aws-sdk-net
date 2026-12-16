@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class UpdateS3Configuration
     {
         /// <summary>
-        /// Gets and sets the property ExternalId. If omitted, the existing external ID is preserved.
-        /// Sensitive; never included on read.
+        /// Gets and sets the property ExternalId. 
+        /// <para>
+        /// The identifier of the external.
+        /// </para>
         /// </summary>
         [AWSProperty(Sensitive = true, Min = 2, Max = 1224)]
         public string ExternalId { get; set; }
@@ -48,8 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExternalId() => this.ExternalId != null;
 
         /// <summary>
-        /// Gets and sets the property RoleArn. Role to use. Supply the current role when rotating
-        /// only the external ID.
+        /// Gets and sets the property RoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the role.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string RoleArn { get; set; }

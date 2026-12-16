@@ -73,6 +73,16 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ConfigurationSetName");
                 context.Writer.WriteStringValue(publicRequest.ConfigurationSetName);
             }
+            if (publicRequest.IsSetContactListOptions())
+            {
+                context.Writer.WritePropertyName("ContactListOptions");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ContactListOptionsMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ContactListOptions, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetMessageSecurityOptions())
             {
                 context.Writer.WritePropertyName("MessageSecurityOptions");
@@ -80,6 +90,16 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
 
                 var marshaller = MessageSecurityOptionsMarshaller.Instance;
                 marshaller.Marshall(publicRequest.MessageSecurityOptions, context);
+
+                context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetTrackingOptions())
+            {
+                context.Writer.WritePropertyName("TrackingOptions");
+                context.Writer.WriteStartObject();
+
+                var marshaller = TrackingOptionsMarshaller.Instance;
+                marshaller.Marshall(publicRequest.TrackingOptions, context);
 
                 context.Writer.WriteEndObject();
             }

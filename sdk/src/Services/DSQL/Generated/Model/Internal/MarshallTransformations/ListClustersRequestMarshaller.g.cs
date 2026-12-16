@@ -57,6 +57,11 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2018-05-10";
             request.HttpMethod = "GET";
 
+            if (publicRequest.IsSetIncludeDeleted())
+            {
+                request.Parameters.Add("include-deleted", StringUtils.FromBool(publicRequest.IncludeDeleted.Value));
+            }
+
             if (publicRequest.IsSetMaxResults())
             {
                 request.Parameters.Add("max-results", StringUtils.FromInt(publicRequest.MaxResults.Value));

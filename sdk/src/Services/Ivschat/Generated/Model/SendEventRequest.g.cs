@@ -40,7 +40,7 @@ namespace Amazon.Ivschat.Model
         /// Gets and sets the property Attributes. 
         /// <para>
         /// Application-defined metadata to attach to the event sent to clients. The maximum length
-        /// of the metadata is 1 KB total.
+        /// of the metadata is 4 KB total.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

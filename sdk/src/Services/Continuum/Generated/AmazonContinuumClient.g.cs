@@ -44,7 +44,36 @@ namespace Amazon.Continuum
     /// </para>
     ///
     /// AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across
-    /// the source repositories and AWS resources in your environments.
+    /// the source repositories and AWS resources in your environments. Continuum ingests
+    /// security findings, confirms which ones are genuinely exploitable, ranks them by risk,
+    /// and produces patches you can review and apply.
+    /// 
+    ///  
+    /// <para>
+    /// An <i>environment</i> is the unit of analysis in AWS Continuum. It brings together
+    /// the code sources you select from your integrations, an operating policy that governs
+    /// scanning and patch creation, and the state of the work Continuum performs. An <i>integration</i>
+    /// connects an environment to an external source provider, such as GitHub or Amazon S3.
+    /// A <i>collector</i> registers AWS Config in your account and forwards infrastructure
+    /// state to the environments it is associated with.
+    /// </para>
+    ///  
+    /// <para>
+    /// As Continuum processes an environment, it records <i>scans</i>, <i>findings</i>, and
+    /// <i>issues</i>. A scan builds the selected source and analyzes it. A finding is a single
+    /// reported vulnerability, which Continuum validates for exploitability. A confirmed
+    /// finding is promoted into an issue, a remediation work item that carries severity,
+    /// validation evidence, and the patches Continuum produces to resolve it.
+    /// </para>
+    ///  
+    /// <para>
+    /// This API reference describes the operations and data types for AWS Continuum.
+    /// </para>
+    ///  
+    /// <para>
+    /// For more information, see the <a href="https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html">AWS
+    /// Continuum User Guide</a>. For information about service quotas, see <a href="https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html">Quotas</a>.
+    /// </para>
     /// </summary>
     public partial class AmazonContinuumClient : AmazonServiceClient, IAmazonContinuum
     {
@@ -345,6 +374,630 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes multiple penetration tests in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchDeletePentests service method.</param>
+        /// <returns>The response from the BatchDeletePentests service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchDeletePentests">REST API Reference for BatchDeletePentests Operation</seealso>
+        public virtual BatchDeletePentestsResponse BatchDeletePentests(BatchDeletePentestsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchDeletePentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchDeletePentestsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchDeletePentestsResponse>(request, options);
+        }
+#else
+        internal virtual BatchDeletePentestsResponse BatchDeletePentests(BatchDeletePentestsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchDeletePentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchDeletePentestsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchDeletePentestsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes multiple penetration tests in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchDeletePentests service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchDeletePentests service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchDeletePentests">REST API Reference for BatchDeletePentests Operation</seealso>
+        public virtual Task<BatchDeletePentestsResponse> BatchDeletePentestsAsync(BatchDeletePentestsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchDeletePentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchDeletePentestsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchDeletePentestsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves multiple security testing findings in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestFindings service method.</param>
+        /// <returns>The response from the BatchGetPentestFindings service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestFindings">REST API Reference for BatchGetPentestFindings Operation</seealso>
+        public virtual BatchGetPentestFindingsResponse BatchGetPentestFindings(BatchGetPentestFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestFindingsResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetPentestFindingsResponse BatchGetPentestFindings(BatchGetPentestFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestFindingsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves multiple security testing findings in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestFindings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetPentestFindings service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestFindings">REST API Reference for BatchGetPentestFindings Operation</seealso>
+        public virtual Task<BatchGetPentestFindingsResponse> BatchGetPentestFindingsAsync(BatchGetPentestFindingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestFindingsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetPentestFindingsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves multiple security testing tasks for a pentest job in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestJobTasks service method.</param>
+        /// <returns>The response from the BatchGetPentestJobTasks service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobTasks">REST API Reference for BatchGetPentestJobTasks Operation</seealso>
+        public virtual BatchGetPentestJobTasksResponse BatchGetPentestJobTasks(BatchGetPentestJobTasksRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestJobTasksRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestJobTasksResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestJobTasksResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetPentestJobTasksResponse BatchGetPentestJobTasks(BatchGetPentestJobTasksRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestJobTasksRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestJobTasksResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestJobTasksResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves multiple security testing tasks for a pentest job in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestJobTasks service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetPentestJobTasks service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobTasks">REST API Reference for BatchGetPentestJobTasks Operation</seealso>
+        public virtual Task<BatchGetPentestJobTasksResponse> BatchGetPentestJobTasksAsync(BatchGetPentestJobTasksRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestJobTasksRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestJobTasksResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetPentestJobTasksResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves multiple security testing jobs in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestJobs service method.</param>
+        /// <returns>The response from the BatchGetPentestJobs service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobs">REST API Reference for BatchGetPentestJobs Operation</seealso>
+        public virtual BatchGetPentestJobsResponse BatchGetPentestJobs(BatchGetPentestJobsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestJobsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestJobsResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetPentestJobsResponse BatchGetPentestJobs(BatchGetPentestJobsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestJobsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestJobsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves multiple security testing jobs in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestJobs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetPentestJobs service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobs">REST API Reference for BatchGetPentestJobs Operation</seealso>
+        public virtual Task<BatchGetPentestJobsResponse> BatchGetPentestJobsAsync(BatchGetPentestJobsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestJobsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetPentestJobsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves details for one or more pentest threat model runs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestThreatModelRuns service method.</param>
+        /// <returns>The response from the BatchGetPentestThreatModelRuns service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatModelRuns">REST API Reference for BatchGetPentestThreatModelRuns Operation</seealso>
+        public virtual BatchGetPentestThreatModelRunsResponse BatchGetPentestThreatModelRuns(BatchGetPentestThreatModelRunsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestThreatModelRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestThreatModelRunsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestThreatModelRunsResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetPentestThreatModelRunsResponse BatchGetPentestThreatModelRuns(BatchGetPentestThreatModelRunsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestThreatModelRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestThreatModelRunsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestThreatModelRunsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves details for one or more pentest threat model runs.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestThreatModelRuns service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetPentestThreatModelRuns service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatModelRuns">REST API Reference for BatchGetPentestThreatModelRuns Operation</seealso>
+        public virtual Task<BatchGetPentestThreatModelRunsResponse> BatchGetPentestThreatModelRunsAsync(BatchGetPentestThreatModelRunsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestThreatModelRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestThreatModelRunsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetPentestThreatModelRunsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves details for one or more threats.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestThreats service method.</param>
+        /// <returns>The response from the BatchGetPentestThreats service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreats">REST API Reference for BatchGetPentestThreats Operation</seealso>
+        public virtual BatchGetPentestThreatsResponse BatchGetPentestThreats(BatchGetPentestThreatsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestThreatsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestThreatsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestThreatsResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetPentestThreatsResponse BatchGetPentestThreats(BatchGetPentestThreatsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestThreatsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestThreatsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestThreatsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves details for one or more threats.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentestThreats service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetPentestThreats service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreats">REST API Reference for BatchGetPentestThreats Operation</seealso>
+        public virtual Task<BatchGetPentestThreatsResponse> BatchGetPentestThreatsAsync(BatchGetPentestThreatsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestThreatsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestThreatsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetPentestThreatsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves multiple penetration tests in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentests service method.</param>
+        /// <returns>The response from the BatchGetPentests service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentests">REST API Reference for BatchGetPentests Operation</seealso>
+        public virtual BatchGetPentestsResponse BatchGetPentests(BatchGetPentestsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestsResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetPentestsResponse BatchGetPentests(BatchGetPentestsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetPentestsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves multiple penetration tests in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetPentests service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetPentests service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentests">REST API Reference for BatchGetPentests Operation</seealso>
+        public virtual Task<BatchGetPentestsResponse> BatchGetPentestsAsync(BatchGetPentestsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetPentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetPentestsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetPentestsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves multiple target domains in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetTargetDomains service method.</param>
+        /// <returns>The response from the BatchGetTargetDomains service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetTargetDomains">REST API Reference for BatchGetTargetDomains Operation</seealso>
+        public virtual BatchGetTargetDomainsResponse BatchGetTargetDomains(BatchGetTargetDomainsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetTargetDomainsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetTargetDomainsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetTargetDomainsResponse>(request, options);
+        }
+#else
+        internal virtual BatchGetTargetDomainsResponse BatchGetTargetDomains(BatchGetTargetDomainsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetTargetDomainsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetTargetDomainsResponseUnmarshaller.Instance;
+
+            return Invoke<BatchGetTargetDomainsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves multiple target domains in a single request.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the BatchGetTargetDomains service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the BatchGetTargetDomains service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetTargetDomains">REST API Reference for BatchGetTargetDomains Operation</seealso>
+        public virtual Task<BatchGetTargetDomainsResponse> BatchGetTargetDomainsAsync(BatchGetTargetDomainsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = BatchGetTargetDomainsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = BatchGetTargetDomainsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<BatchGetTargetDomainsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Ingests a customer-supplied security finding into an environment. Continuum validates
         /// the document synchronously against the required overlay fields for the declared format;
         /// invalid documents are rejected with a ValidationException. The maximum accepted document
@@ -446,16 +1099,23 @@ namespace Amazon.Continuum
 #if NETFRAMEWORK
         /// <summary>
         /// Creates an explicit scan request for one environment. CP creates durable work before
-        /// any queue delivery occurs. Retrying a request that succeeded, with the same clientToken
-        /// on the same environment, returns the original scan instead of starting another one.
-        /// Token handling is not yet atomic: requests with the same token that run at the same
-        /// time, or a retry after a request that failed partway through, can leave an additional
-        /// scan, which may end in the FAILED state with a message that it was superseded. Deleting
-        /// the environment makes its tokens unusable; a later request with one of them returns
-        /// ResourceNotFoundException. Each environment can have a limited number of scans in
-        /// progress at the same time. Once that limit is enforced, a request that would exceed
-        /// it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans
-        /// shows each scan's status), then retry.
+        /// any queue delivery occurs.
+        /// 
+        ///  
+        /// <para>
+        /// Retrying a request that succeeded, with the same clientToken on the same environment,
+        /// returns the original scan instead of starting another one. Token handling is not yet
+        /// atomic: requests with the same token that run at the same time, or a retry after a
+        /// request that failed partway through, can leave an additional scan, which may end in
+        /// the FAILED state with a message that it was superseded. Deleting the environment makes
+        /// its tokens unusable; a later request with one of them returns ResourceNotFoundException.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each environment can have a limited number of scans in progress at the same time.
+        /// Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException;
+        /// wait for a scan to finish (ListCodeScans shows each scan's status), then retry.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateCodeScan service method.</param>
         /// <returns>The response from the CreateCodeScan service method, as returned by Continuum.</returns>
@@ -505,16 +1165,23 @@ namespace Amazon.Continuum
 
         /// <summary>
         /// Creates an explicit scan request for one environment. CP creates durable work before
-        /// any queue delivery occurs. Retrying a request that succeeded, with the same clientToken
-        /// on the same environment, returns the original scan instead of starting another one.
-        /// Token handling is not yet atomic: requests with the same token that run at the same
-        /// time, or a retry after a request that failed partway through, can leave an additional
-        /// scan, which may end in the FAILED state with a message that it was superseded. Deleting
-        /// the environment makes its tokens unusable; a later request with one of them returns
-        /// ResourceNotFoundException. Each environment can have a limited number of scans in
-        /// progress at the same time. Once that limit is enforced, a request that would exceed
-        /// it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans
-        /// shows each scan's status), then retry.
+        /// any queue delivery occurs.
+        /// 
+        ///  
+        /// <para>
+        /// Retrying a request that succeeded, with the same clientToken on the same environment,
+        /// returns the original scan instead of starting another one. Token handling is not yet
+        /// atomic: requests with the same token that run at the same time, or a retry after a
+        /// request that failed partway through, can leave an additional scan, which may end in
+        /// the FAILED state with a message that it was superseded. Deleting the environment makes
+        /// its tokens unusable; a later request with one of them returns ResourceNotFoundException.
+        /// </para>
+        ///  
+        /// <para>
+        /// Each environment can have a limited number of scans in progress at the same time.
+        /// Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException;
+        /// wait for a scan to finish (ListCodeScans shows each scan's status), then retry.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateCodeScan service method.</param>
         /// <param name="cancellationToken">
@@ -743,8 +1410,29 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards
-        /// the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
+        /// Creates a new integration with an external source provider. Repeating an identical
+        /// request with the same clientToken returns the original integrationId, integrationArn,
+        /// and createdAt. Token records are retained for eight hours after success or terminal
+        /// failure, including after the integration is deleted; replaying a deleted integration's
+        /// token does not recreate it. An identical request with a retained terminal failure
+        /// returns the recorded error.
+        /// 
+        ///  
+        /// <para>
+        /// Reusing a token with different parameters returns ValidationException. A fresh token
+        /// starts a new create attempt; if the name is already owned by another integration,
+        /// ConflictException includes that integration's identifier. An attempt still in progress
+        /// may return ThrottlingException with retryAfterSeconds set to 1; retry with the same
+        /// token and identical parameters.
+        /// </para>
+        ///  
+        /// <para>
+        /// GitHub authorization codes are single use. Retry an unresolved attempt with its original
+        /// token and unchanged parameters first. If the service reports a terminal failure, an
+        /// expired attempt, or a successful token exchange whose integration could not be saved,
+        /// restart GitHub authorization with a fresh token and authorization code. The service
+        /// does not checkpoint provider results for recovery by another request.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateIntegration service method.</param>
         /// <returns>The response from the CreateIntegration service method, as returned by Continuum.</returns>
@@ -790,8 +1478,29 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards
-        /// the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
+        /// Creates a new integration with an external source provider. Repeating an identical
+        /// request with the same clientToken returns the original integrationId, integrationArn,
+        /// and createdAt. Token records are retained for eight hours after success or terminal
+        /// failure, including after the integration is deleted; replaying a deleted integration's
+        /// token does not recreate it. An identical request with a retained terminal failure
+        /// returns the recorded error.
+        /// 
+        ///  
+        /// <para>
+        /// Reusing a token with different parameters returns ValidationException. A fresh token
+        /// starts a new create attempt; if the name is already owned by another integration,
+        /// ConflictException includes that integration's identifier. An attempt still in progress
+        /// may return ThrottlingException with retryAfterSeconds set to 1; retry with the same
+        /// token and identical parameters.
+        /// </para>
+        ///  
+        /// <para>
+        /// GitHub authorization codes are single use. Retry an unresolved attempt with its original
+        /// token and unchanged parameters first. If the service reports a terminal failure, an
+        /// expired attempt, or a successful token exchange whose integration could not be saved,
+        /// restart GitHub authorization with a fresh token and authorization code. The service
+        /// does not checkpoint provider results for recovery by another request.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -901,6 +1610,98 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = CreatePackageDecisionResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreatePackageDecisionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a new penetration test configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePentest service method.</param>
+        /// <returns>The response from the CreatePentest service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePentest">REST API Reference for CreatePentest Operation</seealso>
+        public virtual CreatePentestResponse CreatePentest(CreatePentestRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePentestRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePentestResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePentestResponse>(request, options);
+        }
+#else
+        internal virtual CreatePentestResponse CreatePentest(CreatePentestRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePentestRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePentestResponseUnmarshaller.Instance;
+
+            return Invoke<CreatePentestResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a new penetration test configuration.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreatePentest service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreatePentest service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePentest">REST API Reference for CreatePentest Operation</seealso>
+        public virtual Task<CreatePentestResponse> CreatePentestAsync(CreatePentestRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreatePentestRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreatePentestResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreatePentestResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1069,6 +1870,92 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = CreateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates a target domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateTargetDomain service method.</param>
+        /// <returns>The response from the CreateTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateTargetDomain">REST API Reference for CreateTargetDomain Operation</seealso>
+        public virtual CreateTargetDomainResponse CreateTargetDomain(CreateTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<CreateTargetDomainResponse>(request, options);
+        }
+#else
+        internal virtual CreateTargetDomainResponse CreateTargetDomain(CreateTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<CreateTargetDomainResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates a target domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateTargetDomain service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateTargetDomain">REST API Reference for CreateTargetDomain Operation</seealso>
+        public virtual Task<CreateTargetDomainResponse> CreateTargetDomainAsync(CreateTargetDomainRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateTargetDomainResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateTargetDomainResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -1245,7 +2132,11 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes a Continuum integration owned by the forwarded customer account.
+        /// Deletes an integration and releases its name and account quota. Its retained CreateIntegration
+        /// token receipt can still replay the original result without recreating the integration.
+        /// Shared provider registrations are retained: deleting one integration does not remove
+        /// provider access used by another integration. A fresh GitHub CreateIntegration attempt
+        /// requires a fresh OAuth authorization code and a new clientToken.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegration service method.</param>
         /// <returns>The response from the DeleteIntegration service method, as returned by Continuum.</returns>
@@ -1290,7 +2181,11 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Deletes a Continuum integration owned by the forwarded customer account.
+        /// Deletes an integration and releases its name and account quota. Its retained CreateIntegration
+        /// token receipt can still replay the original result without recreating the integration.
+        /// Shared provider registrations are retained: deleting one integration does not remove
+        /// provider access used by another integration. A fresh GitHub CreateIntegration attempt
+        /// requires a fresh OAuth authorization code and a new clientToken.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -1481,6 +2376,90 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = DeleteSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes a target domain record.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteTargetDomain service method.</param>
+        /// <returns>The response from the DeleteTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteTargetDomain">REST API Reference for DeleteTargetDomain Operation</seealso>
+        public virtual DeleteTargetDomainResponse DeleteTargetDomain(DeleteTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteTargetDomainResponse>(request, options);
+        }
+#else
+        internal virtual DeleteTargetDomainResponse DeleteTargetDomain(DeleteTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteTargetDomainResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes a target domain record.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteTargetDomain service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteTargetDomain">REST API Reference for DeleteTargetDomain Operation</seealso>
+        public virtual Task<DeleteTargetDomainResponse> DeleteTargetDomainAsync(DeleteTargetDomainRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteTargetDomainResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteTargetDomainResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -2115,7 +3094,7 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Reads a Continuum integration owned by the forwarded customer account.
+        /// Retrieves information about an integration.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetIntegration service method.</param>
         /// <returns>The response from the GetIntegration service method, as returned by Continuum.</returns>
@@ -2156,7 +3135,7 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Reads a Continuum integration owned by the forwarded customer account.
+        /// Retrieves information about an integration.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -3281,9 +4260,7 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists all environments in your account in descending environmentId order. This complete-inventory
-        /// operation intentionally has no response filters; see the input documentation for the
-        /// API standards justification.
+        /// Lists all environments in your account in descending environmentId order.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListEnvironments service method.</param>
         /// <returns>The response from the ListEnvironments service method, as returned by Continuum.</returns>
@@ -3321,9 +4298,7 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Lists all environments in your account in descending environmentId order. This complete-inventory
-        /// operation intentionally has no response filters; see the input documentation for the
-        /// API standards justification.
+        /// Lists all environments in your account in descending environmentId order.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListEnvironments service method.</param>
         /// <param name="cancellationToken">
@@ -3355,7 +4330,7 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists Continuum integrations owned by the forwarded customer account.
+        /// Lists the integrations in your account in descending integrationId order.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListIntegrations service method.</param>
         /// <returns>The response from the ListIntegrations service method, as returned by Continuum.</returns>
@@ -3393,7 +4368,7 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Lists Continuum integrations owned by the forwarded customer account.
+        /// Lists the integrations in your account in descending integrationId order.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListIntegrations service method.</param>
         /// <param name="cancellationToken">
@@ -3493,6 +4468,694 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = ListPackageDecisionsResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListPackageDecisionsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the MFA messages received for an actor at its server-generated address.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestActorMessages service method.</param>
+        /// <returns>The response from the ListPentestActorMessages service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestActorMessages">REST API Reference for ListPentestActorMessages Operation</seealso>
+        public virtual ListPentestActorMessagesResponse ListPentestActorMessages(ListPentestActorMessagesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestActorMessagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestActorMessagesResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestActorMessagesResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestActorMessagesResponse ListPentestActorMessages(ListPentestActorMessagesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestActorMessagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestActorMessagesResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestActorMessagesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the MFA messages received for an actor at its server-generated address.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestActorMessages service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestActorMessages service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestActorMessages">REST API Reference for ListPentestActorMessages Operation</seealso>
+        public virtual Task<ListPentestActorMessagesResponse> ListPentestActorMessagesAsync(ListPentestActorMessagesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestActorMessagesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestActorMessagesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestActorMessagesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists discovered endpoints associated with a pentest job with optional URI prefix
+        /// filtering.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestDiscoveredEndpoints service method.</param>
+        /// <returns>The response from the ListPentestDiscoveredEndpoints service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestDiscoveredEndpoints">REST API Reference for ListPentestDiscoveredEndpoints Operation</seealso>
+        public virtual ListPentestDiscoveredEndpointsResponse ListPentestDiscoveredEndpoints(ListPentestDiscoveredEndpointsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestDiscoveredEndpointsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestDiscoveredEndpointsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestDiscoveredEndpointsResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestDiscoveredEndpointsResponse ListPentestDiscoveredEndpoints(ListPentestDiscoveredEndpointsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestDiscoveredEndpointsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestDiscoveredEndpointsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestDiscoveredEndpointsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists discovered endpoints associated with a pentest job with optional URI prefix
+        /// filtering.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestDiscoveredEndpoints service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestDiscoveredEndpoints service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestDiscoveredEndpoints">REST API Reference for ListPentestDiscoveredEndpoints Operation</seealso>
+        public virtual Task<ListPentestDiscoveredEndpointsResponse> ListPentestDiscoveredEndpointsAsync(ListPentestDiscoveredEndpointsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestDiscoveredEndpointsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestDiscoveredEndpointsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestDiscoveredEndpointsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists findings with filtering and pagination support. When filters are applied, the
+        /// actual number of results returned may be less than the specified limit.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestFindings service method.</param>
+        /// <returns>The response from the ListPentestFindings service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestFindings">REST API Reference for ListPentestFindings Operation</seealso>
+        public virtual ListPentestFindingsResponse ListPentestFindings(ListPentestFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestFindingsResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestFindingsResponse ListPentestFindings(ListPentestFindingsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestFindingsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestFindingsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists findings with filtering and pagination support. When filters are applied, the
+        /// actual number of results returned may be less than the specified limit.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestFindings service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestFindings service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestFindings">REST API Reference for ListPentestFindings Operation</seealso>
+        public virtual Task<ListPentestFindingsResponse> ListPentestFindingsAsync(ListPentestFindingsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestFindingsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestFindingsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestFindingsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the integrated resources for an Environment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestIntegratedResources service method.</param>
+        /// <returns>The response from the ListPentestIntegratedResources service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestIntegratedResources">REST API Reference for ListPentestIntegratedResources Operation</seealso>
+        public virtual ListPentestIntegratedResourcesResponse ListPentestIntegratedResources(ListPentestIntegratedResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestIntegratedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestIntegratedResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestIntegratedResourcesResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestIntegratedResourcesResponse ListPentestIntegratedResources(ListPentestIntegratedResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestIntegratedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestIntegratedResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestIntegratedResourcesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the integrated resources for an Environment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestIntegratedResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestIntegratedResources service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestIntegratedResources">REST API Reference for ListPentestIntegratedResources Operation</seealso>
+        public virtual Task<ListPentestIntegratedResourcesResponse> ListPentestIntegratedResourcesAsync(ListPentestIntegratedResourcesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestIntegratedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestIntegratedResourcesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestIntegratedResourcesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists tasks associated with a specific pentest job.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestJobTasks service method.</param>
+        /// <returns>The response from the ListPentestJobTasks service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobTasks">REST API Reference for ListPentestJobTasks Operation</seealso>
+        public virtual ListPentestJobTasksResponse ListPentestJobTasks(ListPentestJobTasksRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestJobTasksRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestJobTasksResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestJobTasksResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestJobTasksResponse ListPentestJobTasks(ListPentestJobTasksRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestJobTasksRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestJobTasksResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestJobTasksResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists tasks associated with a specific pentest job.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestJobTasks service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestJobTasks service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobTasks">REST API Reference for ListPentestJobTasks Operation</seealso>
+        public virtual Task<ListPentestJobTasksResponse> ListPentestJobTasksAsync(ListPentestJobTasksRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestJobTasksRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestJobTasksResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestJobTasksResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists penetration test jobs associated with a penetration test.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestJobs service method.</param>
+        /// <returns>The response from the ListPentestJobs service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobs">REST API Reference for ListPentestJobs Operation</seealso>
+        public virtual ListPentestJobsResponse ListPentestJobs(ListPentestJobsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestJobsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestJobsResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestJobsResponse ListPentestJobs(ListPentestJobsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestJobsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestJobsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists penetration test jobs associated with a penetration test.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestJobs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestJobs service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobs">REST API Reference for ListPentestJobs Operation</seealso>
+        public virtual Task<ListPentestJobsResponse> ListPentestJobsAsync(ListPentestJobsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestJobsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestJobsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists pentest threat model runs for a pentest.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestThreatModelRuns service method.</param>
+        /// <returns>The response from the ListPentestThreatModelRuns service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatModelRuns">REST API Reference for ListPentestThreatModelRuns Operation</seealso>
+        public virtual ListPentestThreatModelRunsResponse ListPentestThreatModelRuns(ListPentestThreatModelRunsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestThreatModelRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestThreatModelRunsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestThreatModelRunsResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestThreatModelRunsResponse ListPentestThreatModelRuns(ListPentestThreatModelRunsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestThreatModelRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestThreatModelRunsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestThreatModelRunsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists pentest threat model runs for a pentest.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestThreatModelRuns service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestThreatModelRuns service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatModelRuns">REST API Reference for ListPentestThreatModelRuns Operation</seealso>
+        public virtual Task<ListPentestThreatModelRunsResponse> ListPentestThreatModelRunsAsync(ListPentestThreatModelRunsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestThreatModelRunsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestThreatModelRunsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestThreatModelRunsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists the threats from a pentest threat model run.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestThreats service method.</param>
+        /// <returns>The response from the ListPentestThreats service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreats">REST API Reference for ListPentestThreats Operation</seealso>
+        public virtual ListPentestThreatsResponse ListPentestThreats(ListPentestThreatsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestThreatsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestThreatsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestThreatsResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestThreatsResponse ListPentestThreats(ListPentestThreatsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestThreatsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestThreatsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestThreatsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the threats from a pentest threat model run.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentestThreats service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentestThreats service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreats">REST API Reference for ListPentestThreats Operation</seealso>
+        public virtual Task<ListPentestThreatsResponse> ListPentestThreatsAsync(ListPentestThreatsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestThreatsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestThreatsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestThreatsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists penetration tests in an Environment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentests service method.</param>
+        /// <returns>The response from the ListPentests service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentests">REST API Reference for ListPentests Operation</seealso>
+        public virtual ListPentestsResponse ListPentests(ListPentestsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestsResponse>(request, options);
+        }
+#else
+        internal virtual ListPentestsResponse ListPentests(ListPentestsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestsResponseUnmarshaller.Instance;
+
+            return Invoke<ListPentestsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists penetration tests in an Environment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPentests service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPentests service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentests">REST API Reference for ListPentests Operation</seealso>
+        public virtual Task<ListPentestsResponse> ListPentestsAsync(ListPentestsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPentestsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPentestsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPentestsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -3715,6 +5378,76 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists target domains.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTargetDomains service method.</param>
+        /// <returns>The response from the ListTargetDomains service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTargetDomains">REST API Reference for ListTargetDomains Operation</seealso>
+        public virtual ListTargetDomainsResponse ListTargetDomains(ListTargetDomainsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTargetDomainsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTargetDomainsResponseUnmarshaller.Instance;
+
+            return Invoke<ListTargetDomainsResponse>(request, options);
+        }
+#else
+        internal virtual ListTargetDomainsResponse ListTargetDomains(ListTargetDomainsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTargetDomainsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTargetDomainsResponseUnmarshaller.Instance;
+
+            return Invoke<ListTargetDomainsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists target domains.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListTargetDomains service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListTargetDomains service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTargetDomains">REST API Reference for ListTargetDomains Operation</seealso>
+        public virtual Task<ListTargetDomainsResponse> ListTargetDomainsAsync(ListTargetDomainsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListTargetDomainsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListTargetDomainsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListTargetDomainsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Creates or replaces the resource policy attached to a Continuum resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutResourcePolicy service method.</param>
@@ -3799,10 +5532,10 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Starts an OAuth authorization for a new Continuum integration. Returns a server-stored
-        /// OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES
-        /// retains. The caller sends the state and code challenge to the provider's authorize
-        /// endpoint; CreateIntegration redeems the authorization code with the matching state.
+        /// Starts an OAuth authorization for a new integration and returns the values the caller
+        /// sends to the provider's authorization endpoint. The authorization belongs to the calling
+        /// AWS account, can be redeemed once by CreateIntegration from that same account, and
+        /// expires after ten minutes.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StartIntegrationAuthorization service method.</param>
         /// <returns>The response from the StartIntegrationAuthorization service method, as returned by Continuum.</returns>
@@ -3816,6 +5549,10 @@ namespace Amazon.Continuum
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
         /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
         /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
@@ -3844,10 +5581,10 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Starts an OAuth authorization for a new Continuum integration. Returns a server-stored
-        /// OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES
-        /// retains. The caller sends the state and code challenge to the provider's authorize
-        /// endpoint; CreateIntegration redeems the authorization code with the matching state.
+        /// Starts an OAuth authorization for a new integration and returns the values the caller
+        /// sends to the provider's authorization endpoint. The authorization belongs to the calling
+        /// AWS account, can be redeemed once by CreateIntegration from that same account, and
+        /// expires after ten minutes.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StartIntegrationAuthorization service method.</param>
         /// <param name="cancellationToken">
@@ -3865,6 +5602,10 @@ namespace Amazon.Continuum
         /// <exception cref="Amazon.Continuum.Model.InternalServerException">
         /// An unexpected error occurred on the server. Try the request again.
         /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
         /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
@@ -3879,6 +5620,450 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = StartIntegrationAuthorizationResponseUnmarshaller.Instance;
 
             return InvokeAsync<StartIntegrationAuthorizationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Start code remediation for the findings.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPentestCodeRemediation service method.</param>
+        /// <returns>The response from the StartPentestCodeRemediation service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestCodeRemediation">REST API Reference for StartPentestCodeRemediation Operation</seealso>
+        public virtual StartPentestCodeRemediationResponse StartPentestCodeRemediation(StartPentestCodeRemediationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestCodeRemediationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestCodeRemediationResponseUnmarshaller.Instance;
+
+            return Invoke<StartPentestCodeRemediationResponse>(request, options);
+        }
+#else
+        internal virtual StartPentestCodeRemediationResponse StartPentestCodeRemediation(StartPentestCodeRemediationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestCodeRemediationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestCodeRemediationResponseUnmarshaller.Instance;
+
+            return Invoke<StartPentestCodeRemediationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Start code remediation for the findings.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPentestCodeRemediation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartPentestCodeRemediation service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestCodeRemediation">REST API Reference for StartPentestCodeRemediation Operation</seealso>
+        public virtual Task<StartPentestCodeRemediationResponse> StartPentestCodeRemediationAsync(StartPentestCodeRemediationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestCodeRemediationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestCodeRemediationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StartPentestCodeRemediationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Initiates the execution of a penetration test.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPentestJob service method.</param>
+        /// <returns>The response from the StartPentestJob service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestJob">REST API Reference for StartPentestJob Operation</seealso>
+        public virtual StartPentestJobResponse StartPentestJob(StartPentestJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestJobResponseUnmarshaller.Instance;
+
+            return Invoke<StartPentestJobResponse>(request, options);
+        }
+#else
+        internal virtual StartPentestJobResponse StartPentestJob(StartPentestJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestJobResponseUnmarshaller.Instance;
+
+            return Invoke<StartPentestJobResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Initiates the execution of a penetration test.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPentestJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartPentestJob service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestJob">REST API Reference for StartPentestJob Operation</seealso>
+        public virtual Task<StartPentestJobResponse> StartPentestJobAsync(StartPentestJobRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestJobResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StartPentestJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a threat model run for a pentest.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPentestThreatModelRun service method.</param>
+        /// <returns>The response from the StartPentestThreatModelRun service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestThreatModelRun">REST API Reference for StartPentestThreatModelRun Operation</seealso>
+        public virtual StartPentestThreatModelRunResponse StartPentestThreatModelRun(StartPentestThreatModelRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestThreatModelRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestThreatModelRunResponseUnmarshaller.Instance;
+
+            return Invoke<StartPentestThreatModelRunResponse>(request, options);
+        }
+#else
+        internal virtual StartPentestThreatModelRunResponse StartPentestThreatModelRun(StartPentestThreatModelRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestThreatModelRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestThreatModelRunResponseUnmarshaller.Instance;
+
+            return Invoke<StartPentestThreatModelRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Starts a threat model run for a pentest.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPentestThreatModelRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartPentestThreatModelRun service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. Request a quota increase or reduce your
+        /// usage, then try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestThreatModelRun">REST API Reference for StartPentestThreatModelRun Operation</seealso>
+        public virtual Task<StartPentestThreatModelRunResponse> StartPentestThreatModelRunAsync(StartPentestThreatModelRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPentestThreatModelRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPentestThreatModelRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StartPentestThreatModelRunResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Stops the execution of a running penetration test.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopPentestJob service method.</param>
+        /// <returns>The response from the StopPentestJob service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestJob">REST API Reference for StopPentestJob Operation</seealso>
+        public virtual StopPentestJobResponse StopPentestJob(StopPentestJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopPentestJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopPentestJobResponseUnmarshaller.Instance;
+
+            return Invoke<StopPentestJobResponse>(request, options);
+        }
+#else
+        internal virtual StopPentestJobResponse StopPentestJob(StopPentestJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopPentestJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopPentestJobResponseUnmarshaller.Instance;
+
+            return Invoke<StopPentestJobResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Stops the execution of a running penetration test.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopPentestJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StopPentestJob service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestJob">REST API Reference for StopPentestJob Operation</seealso>
+        public virtual Task<StopPentestJobResponse> StopPentestJobAsync(StopPentestJobRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopPentestJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopPentestJobResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StopPentestJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Stops a running pentest threat model run.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopPentestThreatModelRun service method.</param>
+        /// <returns>The response from the StopPentestThreatModelRun service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestThreatModelRun">REST API Reference for StopPentestThreatModelRun Operation</seealso>
+        public virtual StopPentestThreatModelRunResponse StopPentestThreatModelRun(StopPentestThreatModelRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopPentestThreatModelRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopPentestThreatModelRunResponseUnmarshaller.Instance;
+
+            return Invoke<StopPentestThreatModelRunResponse>(request, options);
+        }
+#else
+        internal virtual StopPentestThreatModelRunResponse StopPentestThreatModelRun(StopPentestThreatModelRunRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopPentestThreatModelRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopPentestThreatModelRunResponseUnmarshaller.Instance;
+
+            return Invoke<StopPentestThreatModelRunResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Stops a running pentest threat model run.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopPentestThreatModelRun service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StopPentestThreatModelRun service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestThreatModelRun">REST API Reference for StopPentestThreatModelRun Operation</seealso>
+        public virtual Task<StopPentestThreatModelRunResponse> StopPentestThreatModelRunAsync(StopPentestThreatModelRunRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StopPentestThreatModelRunRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StopPentestThreatModelRunResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StopPentestThreatModelRunResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4125,8 +6310,7 @@ namespace Amazon.Continuum
         /// <summary>
         /// Updates the customer-controlled mutable properties of an environment. Only the name,
         /// the environment's S3 integration source and repository selections, its scan frequency,
-        /// its network policy, its patch creation policy, its focus mode, and its pentest configuration
-        /// can be changed.
+        /// its network policy, and its patch creation policy can be changed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateEnvironment service method.</param>
         /// <returns>The response from the UpdateEnvironment service method, as returned by Continuum.</returns>
@@ -4173,8 +6357,7 @@ namespace Amazon.Continuum
         /// <summary>
         /// Updates the customer-controlled mutable properties of an environment. Only the name,
         /// the environment's S3 integration source and repository selections, its scan frequency,
-        /// its network policy, its patch creation policy, its focus mode, and its pentest configuration
-        /// can be changed.
+        /// its network policy, and its patch creation policy can be changed.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateEnvironment service method.</param>
         /// <param name="cancellationToken">
@@ -4213,9 +6396,19 @@ namespace Amazon.Continuum
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Updates a Continuum integration. Only S3 integrations can be updated today; GitHub
-        /// integrations cannot be modified. The integration's name, provider type, and bucket
-        /// remain fixed.
+        /// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can
+        /// be updated; GitHub integrations cannot be modified. The integration's name, provider
+        /// type, and bucket remain fixed.
+        /// 
+        ///  
+        /// <para>
+        /// The caller must have iam:PassRole permission for the supplied role, including when
+        /// only the external ID changes. Continuum verifies that the role can be assumed with
+        /// the requested external ID and can access the existing bucket before saving both credentials
+        /// atomically. Omitting externalId preserves its current value. Repeating both current
+        /// credentials leaves updatedAt unchanged, but still requires authorization and access
+        /// validation.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateIntegration service method.</param>
         /// <returns>The response from the UpdateIntegration service method, as returned by Continuum.</returns>
@@ -4260,9 +6453,19 @@ namespace Amazon.Continuum
 #endif
 
         /// <summary>
-        /// Updates a Continuum integration. Only S3 integrations can be updated today; GitHub
-        /// integrations cannot be modified. The integration's name, provider type, and bucket
-        /// remain fixed.
+        /// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can
+        /// be updated; GitHub integrations cannot be modified. The integration's name, provider
+        /// type, and bucket remain fixed.
+        /// 
+        ///  
+        /// <para>
+        /// The caller must have iam:PassRole permission for the supplied role, including when
+        /// only the external ID changes. Continuum verifies that the role can be assumed with
+        /// the requested external ID and can access the existing bucket before saving both credentials
+        /// atomically. Omitting externalId preserves its current value. Repeating both current
+        /// credentials leaves updatedAt unchanged, but still requires authorization and access
+        /// validation.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateIntegration service method.</param>
         /// <param name="cancellationToken">
@@ -4297,6 +6500,258 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = UpdateIntegrationResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateIntegrationResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates an existing penetration test with new configuration or settings.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdatePentest service method.</param>
+        /// <returns>The response from the UpdatePentest service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentest">REST API Reference for UpdatePentest Operation</seealso>
+        public virtual UpdatePentestResponse UpdatePentest(UpdatePentestRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestResponseUnmarshaller.Instance;
+
+            return Invoke<UpdatePentestResponse>(request, options);
+        }
+#else
+        internal virtual UpdatePentestResponse UpdatePentest(UpdatePentestRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestResponseUnmarshaller.Instance;
+
+            return Invoke<UpdatePentestResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates an existing penetration test with new configuration or settings.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdatePentest service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdatePentest service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentest">REST API Reference for UpdatePentest Operation</seealso>
+        public virtual Task<UpdatePentestResponse> UpdatePentestAsync(UpdatePentestRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdatePentestResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates an existing security finding with new details or status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdatePentestFinding service method.</param>
+        /// <returns>The response from the UpdatePentestFinding service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestFinding">REST API Reference for UpdatePentestFinding Operation</seealso>
+        public virtual UpdatePentestFindingResponse UpdatePentestFinding(UpdatePentestFindingRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestFindingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestFindingResponseUnmarshaller.Instance;
+
+            return Invoke<UpdatePentestFindingResponse>(request, options);
+        }
+#else
+        internal virtual UpdatePentestFindingResponse UpdatePentestFinding(UpdatePentestFindingRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestFindingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestFindingResponseUnmarshaller.Instance;
+
+            return Invoke<UpdatePentestFindingResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates an existing security finding with new details or status.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdatePentestFinding service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdatePentestFinding service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestFinding">REST API Reference for UpdatePentestFinding Operation</seealso>
+        public virtual Task<UpdatePentestFindingResponse> UpdatePentestFindingAsync(UpdatePentestFindingRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestFindingRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestFindingResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdatePentestFindingResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the integrated resources for an Environment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdatePentestIntegratedResources service method.</param>
+        /// <returns>The response from the UpdatePentestIntegratedResources service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestIntegratedResources">REST API Reference for UpdatePentestIntegratedResources Operation</seealso>
+        public virtual UpdatePentestIntegratedResourcesResponse UpdatePentestIntegratedResources(UpdatePentestIntegratedResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestIntegratedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestIntegratedResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<UpdatePentestIntegratedResourcesResponse>(request, options);
+        }
+#else
+        internal virtual UpdatePentestIntegratedResourcesResponse UpdatePentestIntegratedResources(UpdatePentestIntegratedResourcesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestIntegratedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestIntegratedResourcesResponseUnmarshaller.Instance;
+
+            return Invoke<UpdatePentestIntegratedResourcesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates the integrated resources for an Environment.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdatePentestIntegratedResources service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdatePentestIntegratedResources service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestIntegratedResources">REST API Reference for UpdatePentestIntegratedResources Operation</seealso>
+        public virtual Task<UpdatePentestIntegratedResourcesResponse> UpdatePentestIntegratedResourcesAsync(UpdatePentestIntegratedResourcesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdatePentestIntegratedResourcesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdatePentestIntegratedResourcesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdatePentestIntegratedResourcesResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4477,6 +6932,174 @@ namespace Amazon.Continuum
             options.ResponseUnmarshaller = UpdateSupplyChainPolicyExceptionResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateSupplyChainPolicyExceptionResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates a target domain record.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateTargetDomain service method.</param>
+        /// <returns>The response from the UpdateTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateTargetDomain">REST API Reference for UpdateTargetDomain Operation</seealso>
+        public virtual UpdateTargetDomainResponse UpdateTargetDomain(UpdateTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateTargetDomainResponse>(request, options);
+        }
+#else
+        internal virtual UpdateTargetDomainResponse UpdateTargetDomain(UpdateTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateTargetDomainResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Updates a target domain record.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateTargetDomain service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateTargetDomain">REST API Reference for UpdateTargetDomain Operation</seealso>
+        public virtual Task<UpdateTargetDomainResponse> UpdateTargetDomainAsync(UpdateTargetDomainRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateTargetDomainResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateTargetDomainResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Verify ownership for a registered target domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the VerifyTargetDomain service method.</param>
+        /// <returns>The response from the VerifyTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/VerifyTargetDomain">REST API Reference for VerifyTargetDomain Operation</seealso>
+        public virtual VerifyTargetDomainResponse VerifyTargetDomain(VerifyTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = VerifyTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = VerifyTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<VerifyTargetDomainResponse>(request, options);
+        }
+#else
+        internal virtual VerifyTargetDomainResponse VerifyTargetDomain(VerifyTargetDomainRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = VerifyTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = VerifyTargetDomainResponseUnmarshaller.Instance;
+
+            return Invoke<VerifyTargetDomainResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Verify ownership for a registered target domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the VerifyTargetDomain service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the VerifyTargetDomain service method, as returned by Continuum.</returns>
+        /// <exception cref="Amazon.Continuum.Model.AccessDeniedException">
+        /// You don't have permission to perform this action. Verify that your IAM policy includes
+        /// the required permissions.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ConflictException">
+        /// The request conflicts with the current state of the resource. Check the state of the
+        /// resource and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.InternalServerException">
+        /// An unexpected error occurred on the server. Try the request again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ResourceNotFoundException">
+        /// The resource you requested doesn't exist. Check the identifier and try again.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <exception cref="Amazon.Continuum.Model.ValidationException">
+        /// The request isn't valid. Check the request parameters and try again.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/VerifyTargetDomain">REST API Reference for VerifyTargetDomain Operation</seealso>
+        public virtual Task<VerifyTargetDomainResponse> VerifyTargetDomainAsync(VerifyTargetDomainRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = VerifyTargetDomainRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = VerifyTargetDomainResponseUnmarshaller.Instance;
+
+            return InvokeAsync<VerifyTargetDomainResponse>(request, options, cancellationToken);
         }
 
         /// <summary>

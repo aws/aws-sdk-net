@@ -11,7 +11,6 @@ using System.IO;
 using Amazon.Runtime.Documents;
 using Amazon.Runtime.Internal.Util;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using ServiceClientGenerator;
 using System.Collections.ObjectModel;
 using Amazon;
 using AWSSDK.UnitTests;

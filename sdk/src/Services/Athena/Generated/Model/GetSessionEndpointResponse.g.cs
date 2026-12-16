@@ -40,7 +40,7 @@ namespace Amazon.Athena.Model
         /// Authentication token for the connection
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
+        [AWSProperty(Required = true, Sensitive = true)]
         public string AuthToken { get; set; }
 
         /// <summary>

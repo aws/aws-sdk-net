@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.PartnerCentralRevenueMeasurement.Endpoints;
 
 namespace Amazon.PartnerCentralRevenueMeasurement.Internal
@@ -31,10 +33,26 @@ namespace Amazon.PartnerCentralRevenueMeasurement.Internal
     /// Resolves endpoint for given set of <see cref="PartnerCentralRevenueMeasurementEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonPartnerCentralRevenueMeasurementEndpointProvider : IEndpointProvider
+    public class AmazonPartnerCentralRevenueMeasurementEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonPartnerCentralRevenueMeasurementEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public PartnerCentralRevenueMeasurementEndpointParameters Parameters { get; }
+            public global::Amazon.Runtime.Internal.Endpoints.StandardLibrary.Partition PartitionResult { get; set; }
+
+            public Context(PartnerCentralRevenueMeasurementEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAAAAAgAAAADAAAAAQAAAAQF9eEHAAAAAgAAAAUF9eEHAAAAAwAAAAcAAAAGAAAABAX14QUF9eEGAAAABAX14QQF9eEDAAAABAX14QEF9eEC");
+        private const int Root = 2;
+        private static readonly EndpointAuthScheme[] AuthSchemes1 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4a", null, null, new List<string> { "*" }, null), new EndpointAuthScheme("sigv4", null, null, null, null) };
+        private static readonly EndpointAuthScheme[] AuthSchemes2 = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4a", null, null, new List<string> { "*" }, null), new EndpointAuthScheme("sigv4", null, "us-gov-west-1", null, null) };
+
         /// <summary>
-        /// Resolve endpoint for PartnerCentralRevenueMeasurementEndpointParameters
+        /// Resolves the endpoint for PartnerCentralRevenueMeasurementEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,109 +60,70 @@ namespace Amazon.PartnerCentralRevenueMeasurement.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
-            if (parameters["UseFIPS"] == null)
+            var typed = (PartnerCentralRevenueMeasurementEndpointParameters)parameters;
+            if (typed.UseFIPS == null)
             {
                 throw new AmazonClientException("UseFIPS parameter must be set for endpoint resolution");
             }
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["UseFIPS"] = parameters["UseFIPS"],
-                ["Endpoint"] = parameters["Endpoint"],
-                ["Region"] = parameters["Region"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                if (Equals(refs["UseFIPS"], true))
-                {
+                case 1:
                     throw new AmazonClientException("Invalid Configuration: FIPS and custom endpoint are not supported");
-                }
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"{
-                                            ""authSchemes"": [
-                                                {
-                                                    ""name"": ""sigv4a"",
-                                                    ""signingRegionSet"": [
-                                                        ""*""
-                                                    ]
-                                                },
-                                                {
-                                                    ""name"": ""sigv4""
-                                                }
-                                            ]
-                                        }", refs), InterpolateJson(@"", refs));
+                case 2:
+                    return new Endpoint(context.Parameters.Endpoint)
+                    {
+                        AuthSchemes = AuthSchemes1,
+                    };
+                case 3:
+                    return new Endpoint($"https://partnercentral-prm.us-gov.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = AuthSchemes2,
+                    };
+                case 4:
+                    return new Endpoint($"https://partnercentral-prm-fips.us-gov.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = AuthSchemes2,
+                    };
+                case 5:
+                    return new Endpoint($"https://partnercentral-prm-fips.global.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4a", null, null, new List<string> { "*" }, null), new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 6:
+                    return new Endpoint($"https://partnercentral-prm.global.{context.PartitionResult?.dualStackDnsSuffix}")
+                    {
+                        AuthSchemes = new EndpointAuthScheme[] { new EndpointAuthScheme("sigv4a", null, null, new List<string> { "*" }, null), new EndpointAuthScheme("sigv4", null, $"{context.PartitionResult?.implicitGlobalRegion}", null, null) },
+                    };
+                case 7:
+                    throw new AmazonClientException("Invalid Configuration: Missing Region");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            if (IsSet(refs["Region"]))
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
             {
-                if ((refs["PartitionResult"] = Partition((string)refs["Region"])) != null)
-                {
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], false))
-                    {
-                        return new Endpoint(Interpolate(@"https://partnercentral-prm.us-gov.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4a"",
-                                                                    ""signingRegionSet"": [
-                                                                        ""*""
-                                                                    ]
-                                                                },
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-gov-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(GetAttr(refs["PartitionResult"], "name"), "aws-us-gov") && Equals(refs["UseFIPS"], true))
-                    {
-                        return new Endpoint(Interpolate(@"https://partnercentral-prm-fips.us-gov.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4a"",
-                                                                    ""signingRegionSet"": [
-                                                                        ""*""
-                                                                    ]
-                                                                },
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""us-gov-west-1""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    if (Equals(refs["UseFIPS"], true))
-                    {
-                        return new Endpoint(Interpolate(@"https://partnercentral-prm-fips.global.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4a"",
-                                                                    ""signingRegionSet"": [
-                                                                        ""*""
-                                                                    ]
-                                                                },
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                    }
-                    return new Endpoint(Interpolate(@"https://partnercentral-prm.global.{PartitionResult#dualStackDnsSuffix}", refs), InterpolateJson(@"{
-                                                            ""authSchemes"": [
-                                                                {
-                                                                    ""name"": ""sigv4a"",
-                                                                    ""signingRegionSet"": [
-                                                                        ""*""
-                                                                    ]
-                                                                },
-                                                                {
-                                                                    ""name"": ""sigv4"",
-                                                                    ""signingRegion"": ""{PartitionResult#implicitGlobalRegion}""
-                                                                }
-                                                            ]
-                                                        }", refs), InterpolateJson(@"", refs));
-                }
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                case 1:
+                    return IsSet(context.Parameters.Region);
+                case 2:
+                    return (context.PartitionResult = Partition(context.Parameters.Region)) != null;
+                case 3:
+                    return StringEquals(context.PartitionResult?.name, "aws-us-gov");
+                case 4:
+                    return BooleanEquals(context.Parameters.UseFIPS, true);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
             }
-            throw new AmazonClientException("Invalid Configuration: Missing Region");
         }
     }
 }

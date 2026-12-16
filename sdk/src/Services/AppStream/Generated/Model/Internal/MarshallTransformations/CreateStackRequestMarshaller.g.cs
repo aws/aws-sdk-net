@@ -142,6 +142,16 @@ namespace Amazon.AppStream.Model.Internal.MarshallTransformations
                     context.Writer.WriteTextString("Name");
                     context.Writer.WriteTextString(publicRequest.Name);
                 }
+                if (publicRequest.IsSetNetworkOptimizerConfiguration())
+                {
+                    context.Writer.WriteTextString("NetworkOptimizerConfiguration");
+                    context.Writer.WriteStartMap(null);
+
+                    var marshaller = NetworkOptimizerConfigurationMarshaller.Instance;
+                    marshaller.Marshall(publicRequest.NetworkOptimizerConfiguration, context);
+
+                    context.Writer.WriteEndMap();
+                }
                 if (publicRequest.IsSetRedirectURL())
                 {
                     context.Writer.WriteTextString("RedirectURL");

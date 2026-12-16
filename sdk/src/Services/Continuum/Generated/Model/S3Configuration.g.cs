@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class S3Configuration
     {
         /// <summary>
-        /// Gets and sets the property Bucket. Customer-managed source bucket name.
+        /// Gets and sets the property Bucket. 
+        /// <para>
+        /// The bucket.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 3, Max = 63)]
         public string Bucket { get; set; }
@@ -46,8 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBucket() => this.Bucket != null;
 
         /// <summary>
-        /// Gets and sets the property ExternalId. Caller-provided external ID required by the
-        /// role's trust policy. Sensitive; never returned on read operations.
+        /// Gets and sets the property ExternalId. 
+        /// <para>
+        /// The identifier of the external.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 2, Max = 1224)]
         public string ExternalId { get; set; }
@@ -58,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExternalId() => this.ExternalId != null;
 
         /// <summary>
-        /// Gets and sets the property RoleArn. IAM role Continuum assumes to read from the source
-        /// bucket.
+        /// Gets and sets the property RoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the role.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string RoleArn { get; set; }

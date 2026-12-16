@@ -88,6 +88,21 @@ namespace Amazon.DataZone.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
+        /// Gets and sets the property DefaultSubscribedLocation. 
+        /// <para>
+        /// The default location in which subscription grants for this subscription request are
+        /// fulfilled. If you don't specify a location, grants are fulfilled in place, in the
+        /// same account and Region as the published resource.
+        /// </para>
+        /// </summary>
+        public SubscribedLocation DefaultSubscribedLocation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultSubscribedLocation property is set.
+        /// </summary>
+        internal bool IsSetDefaultSubscribedLocation() => this.DefaultSubscribedLocation != null;
+
+        /// <summary>
         /// Gets and sets the property DomainIdentifier. 
         /// <para>
         /// The ID of the Amazon DataZone domain in which the subscription request is created.

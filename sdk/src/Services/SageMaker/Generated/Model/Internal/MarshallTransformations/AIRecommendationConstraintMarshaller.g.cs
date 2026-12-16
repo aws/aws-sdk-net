@@ -50,6 +50,25 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("Metric");
                 context.Writer.WriteStringValue(requestObject.Metric);
             }
+
+            if (requestObject.IsSetStat())
+            {
+                context.Writer.WritePropertyName("Stat");
+                context.Writer.WriteStringValue(requestObject.Stat);
+            }
+
+            if (requestObject.IsSetTarget())
+            {
+                context.Writer.WritePropertyName("Target");
+                if (StringUtils.IsSpecialFloatValue(requestObject.Target.Value))
+                {
+                    context.Writer.WriteStringValue(StringUtils.FromSpecialFloatValue(requestObject.Target.Value));
+                }
+                else
+                {
+                    context.Writer.WriteNumberValue(requestObject.Target.Value);
+                }
+            }
         }
 
         /// <summary>

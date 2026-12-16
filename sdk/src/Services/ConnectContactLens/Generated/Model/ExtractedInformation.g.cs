@@ -134,5 +134,20 @@ namespace Amazon.ConnectContactLens.Model
         /// Checks to see if the FailureCode property is set.
         /// </summary>
         internal bool IsSetFailureCode() => this.FailureCode != null;
+
+        /// <summary>
+        /// Gets and sets the property InteractionStage. 
+        /// <para>
+        /// The stage of the contact from which the information was extracted. For extracted information,
+        /// the value is <c>AGENT_INTERACTION</c>: the part of the contact after an agent joins
+        /// and before the contact disconnects or the agent starts after contact work (ACW).
+        /// </para>
+        /// </summary>
+        public InteractionStage InteractionStage { get; set; }
+
+        /// <summary>
+        /// Checks to see if the InteractionStage property is set.
+        /// </summary>
+        internal bool IsSetInteractionStage() => this.InteractionStage != null;
     }
 }

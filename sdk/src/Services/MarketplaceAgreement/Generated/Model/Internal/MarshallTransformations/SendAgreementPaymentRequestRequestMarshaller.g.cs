@@ -92,6 +92,11 @@ namespace Amazon.MarketplaceAgreement.Model.Internal.MarshallTransformations
                     context.Writer.WriteTextString("description");
                     context.Writer.WriteTextString(publicRequest.Description);
                 }
+                if (publicRequest.IsSetInvoiceDescription())
+                {
+                    context.Writer.WriteTextString("invoiceDescription");
+                    context.Writer.WriteTextString(publicRequest.InvoiceDescription);
+                }
                 if (publicRequest.IsSetName())
                 {
                     context.Writer.WriteTextString("name");

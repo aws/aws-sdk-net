@@ -52,6 +52,33 @@ namespace Amazon.SimpleEmailV2.Model
         internal bool IsSetConfigurationSetName() => this.ConfigurationSetName != null;
 
         /// <summary>
+        /// Gets and sets the property ContactListOptions. 
+        /// <para>
+        /// An object that contains the contact list, and optionally the topic, that Amazon SES
+        /// applies to emails that you send using the configuration set. If you specify this value,
+        /// it replaces the stored value. To stop applying a contact list or topic, specify <c>NoContactListOptions</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the contact list or the topic that you specify doesn't exist, the request fails
+        /// with a <c>NotFoundException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// When you specify a contact list, Amazon SES API v2 authorizes the request against
+        /// both the configuration set and the contact list. Your IAM policy must allow <c>ses:UpdateConfigurationSet</c>
+        /// on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the
+        /// request fails with an <c>AccessDeniedException</c>.
+        /// </para>
+        /// </summary>
+        public ContactListOptions ContactListOptions { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContactListOptions property is set.
+        /// </summary>
+        internal bool IsSetContactListOptions() => this.ContactListOptions != null;
+
+        /// <summary>
         /// Gets and sets the property MessageSecurityOptions. 
         /// <para>
         /// The security options that apply to the MIME message itself for messages sent with
@@ -64,5 +91,25 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the MessageSecurityOptions property is set.
         /// </summary>
         internal bool IsSetMessageSecurityOptions() => this.MessageSecurityOptions != null;
+
+        /// <summary>
+        /// Gets and sets the property TrackingOptions. 
+        /// <para>
+        /// The tracking options to update for the configuration set. Use the <c>MessageThreading</c>
+        /// member to change the message threading options. You can specify only the message threading
+        /// members that you want to change. Amazon SES API v2 does not change the members that
+        /// you omit.
+        /// </para>
+        ///  
+        /// <para>
+        /// To change the custom tracking domain, use <c>PutConfigurationSetTrackingOptions</c>.
+        /// </para>
+        /// </summary>
+        public TrackingOptions TrackingOptions { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TrackingOptions property is set.
+        /// </summary>
+        internal bool IsSetTrackingOptions() => this.TrackingOptions != null;
     }
 }

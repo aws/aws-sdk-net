@@ -195,6 +195,19 @@ namespace Amazon.MarketplaceCatalog.Model
         internal bool IsSetOfferSummary() => this.OfferSummary != null;
 
         /// <summary>
+        /// Gets and sets the property PrincipalOfferSummary. 
+        /// <para>
+        /// An object that contains summary information about the principal offer.
+        /// </para>
+        /// </summary>
+        public PrincipalOfferSummary PrincipalOfferSummary { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PrincipalOfferSummary property is set.
+        /// </summary>
+        internal bool IsSetPrincipalOfferSummary() => this.PrincipalOfferSummary != null;
+
+        /// <summary>
         /// Gets and sets the property ResaleAuthorizationSummary. 
         /// <para>
         /// An object that contains summary information about the Resale Authorization.

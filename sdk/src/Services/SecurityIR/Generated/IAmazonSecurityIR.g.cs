@@ -56,6 +56,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -70,6 +77,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/BatchGetMemberAccountDetails">REST API Reference for BatchGetMemberAccountDetails Operation</seealso>
         BatchGetMemberAccountDetailsResponse BatchGetMemberAccountDetails(BatchGetMemberAccountDetailsRequest request);
@@ -94,6 +108,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -108,6 +129,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/BatchGetMemberAccountDetails">REST API Reference for BatchGetMemberAccountDetails Operation</seealso>
         Task<BatchGetMemberAccountDetailsResponse> BatchGetMemberAccountDetailsAsync(BatchGetMemberAccountDetailsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -115,12 +143,26 @@ namespace Amazon.SecurityIR
 #if NETFRAMEWORK
         /// <summary>
         /// Cancels an existing membership.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// When you cancel a membership, it will be closed immediately. You will lose access
+        /// to all membership features and services right away.
+        /// </para>
+        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CancelMembership service method.</param>
         /// <returns>The response from the CancelMembership service method, as returned by SecurityIR.</returns>
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -135,6 +177,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CancelMembership">REST API Reference for CancelMembership Operation</seealso>
         CancelMembershipResponse CancelMembership(CancelMembershipRequest request);
@@ -142,6 +191,13 @@ namespace Amazon.SecurityIR
 
         /// <summary>
         /// Cancels an existing membership.
+        /// 
+        ///  <note> 
+        /// <para>
+        /// When you cancel a membership, it will be closed immediately. You will lose access
+        /// to all membership features and services right away.
+        /// </para>
+        ///  </note>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CancelMembership service method.</param>
         /// <param name="cancellationToken">
@@ -151,6 +207,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -165,6 +228,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CancelMembership">REST API Reference for CancelMembership Operation</seealso>
         Task<CancelMembershipResponse> CancelMembershipAsync(CancelMembershipRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -178,6 +248,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -192,6 +269,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CloseCase">REST API Reference for CloseCase Operation</seealso>
         CloseCaseResponse CloseCase(CloseCaseRequest request);
@@ -208,6 +292,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -222,6 +313,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CloseCase">REST API Reference for CloseCase Operation</seealso>
         Task<CloseCaseResponse> CloseCaseAsync(CloseCaseRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -235,6 +333,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -249,6 +354,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CreateCase">REST API Reference for CreateCase Operation</seealso>
         CreateCaseResponse CreateCase(CreateCaseRequest request);
@@ -265,6 +377,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -279,6 +398,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CreateCase">REST API Reference for CreateCase Operation</seealso>
         Task<CreateCaseResponse> CreateCaseAsync(CreateCaseRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -292,6 +418,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -306,6 +439,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CreateCaseComment">REST API Reference for CreateCaseComment Operation</seealso>
         CreateCaseCommentResponse CreateCaseComment(CreateCaseCommentRequest request);
@@ -322,6 +462,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -336,6 +483,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CreateCaseComment">REST API Reference for CreateCaseComment Operation</seealso>
         Task<CreateCaseCommentResponse> CreateCaseCommentAsync(CreateCaseCommentRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -349,6 +503,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -363,6 +524,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CreateMembership">REST API Reference for CreateMembership Operation</seealso>
         CreateMembershipResponse CreateMembership(CreateMembershipRequest request);
@@ -379,6 +547,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -393,6 +568,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CreateMembership">REST API Reference for CreateMembership Operation</seealso>
         Task<CreateMembershipResponse> CreateMembershipAsync(CreateMembershipRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -406,6 +588,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -420,6 +609,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetCase">REST API Reference for GetCase Operation</seealso>
         GetCaseResponse GetCase(GetCaseRequest request);
@@ -436,6 +632,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -450,6 +653,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetCase">REST API Reference for GetCase Operation</seealso>
         Task<GetCaseResponse> GetCaseAsync(GetCaseRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -463,6 +673,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -477,6 +694,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetCaseAttachmentDownloadUrl">REST API Reference for GetCaseAttachmentDownloadUrl Operation</seealso>
         GetCaseAttachmentDownloadUrlResponse GetCaseAttachmentDownloadUrl(GetCaseAttachmentDownloadUrlRequest request);
@@ -493,6 +717,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -507,6 +738,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetCaseAttachmentDownloadUrl">REST API Reference for GetCaseAttachmentDownloadUrl Operation</seealso>
         Task<GetCaseAttachmentDownloadUrlResponse> GetCaseAttachmentDownloadUrlAsync(GetCaseAttachmentDownloadUrlRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -520,6 +758,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -534,6 +779,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetCaseAttachmentUploadUrl">REST API Reference for GetCaseAttachmentUploadUrl Operation</seealso>
         GetCaseAttachmentUploadUrlResponse GetCaseAttachmentUploadUrl(GetCaseAttachmentUploadUrlRequest request);
@@ -550,6 +802,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -564,19 +823,37 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetCaseAttachmentUploadUrl">REST API Reference for GetCaseAttachmentUploadUrl Operation</seealso>
         Task<GetCaseAttachmentUploadUrlResponse> GetCaseAttachmentUploadUrlAsync(GetCaseAttachmentUploadUrlRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns finding-lifecycle metrics for a membership over a date range.
+        /// Returns finding-lifecycle metrics for a membership over a specified date range. This
+        /// read-only operation provides aggregate counts that describe how security findings
+        /// progressed through the finding lifecycle, from ingestion through triage, investigation,
+        /// and escalation, including false-positive, true-positive, and in-progress counts. The
+        /// metrics are scoped to a single membership and to a day-aligned UTC date range.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetFindingMetrics service method.</param>
         /// <returns>The response from the GetFindingMetrics service method, as returned by SecurityIR.</returns>
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -591,13 +868,24 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetrics">REST API Reference for GetFindingMetrics Operation</seealso>
         GetFindingMetricsResponse GetFindingMetrics(GetFindingMetricsRequest request);
 #endif
 
         /// <summary>
-        /// Returns finding-lifecycle metrics for a membership over a date range.
+        /// Returns finding-lifecycle metrics for a membership over a specified date range. This
+        /// read-only operation provides aggregate counts that describe how security findings
+        /// progressed through the finding lifecycle, from ingestion through triage, investigation,
+        /// and escalation, including false-positive, true-positive, and in-progress counts. The
+        /// metrics are scoped to a single membership and to a day-aligned UTC date range.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetFindingMetrics service method.</param>
         /// <param name="cancellationToken">
@@ -607,6 +895,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -621,6 +916,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetrics">REST API Reference for GetFindingMetrics Operation</seealso>
         Task<GetFindingMetricsResponse> GetFindingMetricsAsync(GetFindingMetricsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -634,6 +936,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -648,6 +957,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetMembership">REST API Reference for GetMembership Operation</seealso>
         GetMembershipResponse GetMembership(GetMembershipRequest request);
@@ -664,6 +980,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -678,6 +1001,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetMembership">REST API Reference for GetMembership Operation</seealso>
         Task<GetMembershipResponse> GetMembershipAsync(GetMembershipRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -691,6 +1021,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -705,6 +1042,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListCaseEdits">REST API Reference for ListCaseEdits Operation</seealso>
         ListCaseEditsResponse ListCaseEdits(ListCaseEditsRequest request);
@@ -721,6 +1065,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -735,6 +1086,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListCaseEdits">REST API Reference for ListCaseEdits Operation</seealso>
         Task<ListCaseEditsResponse> ListCaseEditsAsync(ListCaseEditsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -748,6 +1106,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -762,6 +1127,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListCases">REST API Reference for ListCases Operation</seealso>
         ListCasesResponse ListCases(ListCasesRequest request);
@@ -778,6 +1150,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -792,6 +1171,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListCases">REST API Reference for ListCases Operation</seealso>
         Task<ListCasesResponse> ListCasesAsync(ListCasesRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -805,6 +1191,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -819,6 +1212,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListComments">REST API Reference for ListComments Operation</seealso>
         ListCommentsResponse ListComments(ListCommentsRequest request);
@@ -835,6 +1235,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -849,19 +1256,34 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListComments">REST API Reference for ListComments Operation</seealso>
         Task<ListCommentsResponse> ListCommentsAsync(ListCommentsRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Investigation performed by an agent for a security incident...
+        /// Lists all investigations associated with cases that the requester has access to. Investigations
+        /// are performed by agents to analyze and respond to security incidents.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListInvestigations service method.</param>
         /// <returns>The response from the ListInvestigations service method, as returned by SecurityIR.</returns>
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -876,13 +1298,21 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListInvestigations">REST API Reference for ListInvestigations Operation</seealso>
         ListInvestigationsResponse ListInvestigations(ListInvestigationsRequest request);
 #endif
 
         /// <summary>
-        /// Investigation performed by an agent for a security incident...
+        /// Lists all investigations associated with cases that the requester has access to. Investigations
+        /// are performed by agents to analyze and respond to security incidents.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListInvestigations service method.</param>
         /// <param name="cancellationToken">
@@ -892,6 +1322,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -906,6 +1343,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListInvestigations">REST API Reference for ListInvestigations Operation</seealso>
         Task<ListInvestigationsResponse> ListInvestigationsAsync(ListInvestigationsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -919,6 +1363,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -933,6 +1384,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListMemberships">REST API Reference for ListMemberships Operation</seealso>
         ListMembershipsResponse ListMemberships(ListMembershipsRequest request);
@@ -949,6 +1407,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -963,6 +1428,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListMemberships">REST API Reference for ListMemberships Operation</seealso>
         Task<ListMembershipsResponse> ListMembershipsAsync(ListMembershipsRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -976,6 +1448,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -990,6 +1469,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         ListTagsForResourceResponse ListTagsForResource(ListTagsForResourceRequest request);
@@ -1006,6 +1492,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1020,19 +1513,35 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListTagsForResource">REST API Reference for ListTagsForResource Operation</seealso>
         Task<ListTagsForResourceResponse> ListTagsForResourceAsync(ListTagsForResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Send feedback based on response investigation action
+        /// Submits feedback about an investigation action or result. This operation allows users
+        /// to provide usefulness ratings and comments to help improve the quality of investigation
+        /// recommendations and actions.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SendFeedback service method.</param>
         /// <returns>The response from the SendFeedback service method, as returned by SecurityIR.</returns>
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1047,13 +1556,22 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/SendFeedback">REST API Reference for SendFeedback Operation</seealso>
         SendFeedbackResponse SendFeedback(SendFeedbackRequest request);
 #endif
 
         /// <summary>
-        /// Send feedback based on response investigation action
+        /// Submits feedback about an investigation action or result. This operation allows users
+        /// to provide usefulness ratings and comments to help improve the quality of investigation
+        /// recommendations and actions.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the SendFeedback service method.</param>
         /// <param name="cancellationToken">
@@ -1063,6 +1581,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1077,6 +1602,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/SendFeedback">REST API Reference for SendFeedback Operation</seealso>
         Task<SendFeedbackResponse> SendFeedbackAsync(SendFeedbackRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1090,6 +1622,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1104,6 +1643,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/TagResource">REST API Reference for TagResource Operation</seealso>
         TagResourceResponse TagResource(TagResourceRequest request);
@@ -1120,6 +1666,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1134,6 +1687,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/TagResource">REST API Reference for TagResource Operation</seealso>
         Task<TagResourceResponse> TagResourceAsync(TagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1147,6 +1707,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1161,6 +1728,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UntagResource">REST API Reference for UntagResource Operation</seealso>
         UntagResourceResponse UntagResource(UntagResourceRequest request);
@@ -1177,6 +1751,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1191,6 +1772,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UntagResource">REST API Reference for UntagResource Operation</seealso>
         Task<UntagResourceResponse> UntagResourceAsync(UntagResourceRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1204,6 +1792,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1218,6 +1813,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCase">REST API Reference for UpdateCase Operation</seealso>
         UpdateCaseResponse UpdateCase(UpdateCaseRequest request);
@@ -1234,6 +1836,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1248,6 +1857,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCase">REST API Reference for UpdateCase Operation</seealso>
         Task<UpdateCaseResponse> UpdateCaseAsync(UpdateCaseRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1261,6 +1877,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1275,6 +1898,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCaseComment">REST API Reference for UpdateCaseComment Operation</seealso>
         UpdateCaseCommentResponse UpdateCaseComment(UpdateCaseCommentRequest request);
@@ -1291,6 +1921,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1305,6 +1942,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCaseComment">REST API Reference for UpdateCaseComment Operation</seealso>
         Task<UpdateCaseCommentResponse> UpdateCaseCommentAsync(UpdateCaseCommentRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1323,6 +1967,14 @@ namespace Amazon.SecurityIR
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// Submitted → Post-incident Activities
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Submitted → Containment, Eradication, and Recovery
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// Detection and Analysis → Containment, Eradication, and Recovery
         /// </para>
         ///  </li> <li> 
@@ -1359,6 +2011,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1373,6 +2032,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCaseStatus">REST API Reference for UpdateCaseStatus Operation</seealso>
         UpdateCaseStatusResponse UpdateCaseStatus(UpdateCaseStatusRequest request);
@@ -1391,6 +2057,14 @@ namespace Amazon.SecurityIR
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// Submitted → Post-incident Activities
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Submitted → Containment, Eradication, and Recovery
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// Detection and Analysis → Containment, Eradication, and Recovery
         /// </para>
         ///  </li> <li> 
@@ -1430,6 +2104,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1444,6 +2125,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCaseStatus">REST API Reference for UpdateCaseStatus Operation</seealso>
         Task<UpdateCaseStatusResponse> UpdateCaseStatusAsync(UpdateCaseStatusRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1457,6 +2145,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1471,6 +2166,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateMembership">REST API Reference for UpdateMembership Operation</seealso>
         UpdateMembershipResponse UpdateMembership(UpdateMembershipRequest request);
@@ -1487,6 +2189,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1501,6 +2210,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateMembership">REST API Reference for UpdateMembership Operation</seealso>
         Task<UpdateMembershipResponse> UpdateMembershipAsync(UpdateMembershipRequest request, CancellationToken cancellationToken = default(CancellationToken));
@@ -1511,7 +2227,8 @@ namespace Amazon.SecurityIR
         /// 
         ///  <important> 
         /// <para>
-        /// This is a one-way action and cannot be reversed.
+        /// This operation only supports changing a case from Self-managed to AWS-supported resolution.
+        /// Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
         /// </para>
         ///  </important>
         /// </summary>
@@ -1520,6 +2237,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1534,6 +2258,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateResolverType">REST API Reference for UpdateResolverType Operation</seealso>
         UpdateResolverTypeResponse UpdateResolverType(UpdateResolverTypeRequest request);
@@ -1544,7 +2275,8 @@ namespace Amazon.SecurityIR
         /// 
         ///  <important> 
         /// <para>
-        /// This is a one-way action and cannot be reversed.
+        /// This operation only supports changing a case from Self-managed to AWS-supported resolution.
+        /// Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
         /// </para>
         ///  </important>
         /// </summary>
@@ -1556,6 +2288,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.AccessDeniedException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ConflictException">
+        /// Returned when there is a conflict with the current state of the resource.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting to change an AWS-supported
+        /// case to Self-managed, which is not supported.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.InternalServerException">
         /// </exception>
@@ -1570,6 +2309,13 @@ namespace Amazon.SecurityIR
         /// <exception cref="Amazon.SecurityIR.Model.ThrottlingException">
         /// </exception>
         /// <exception cref="Amazon.SecurityIR.Model.ValidationException">
+        /// Returned when the request contains invalid parameters.
+        /// 
+        ///  
+        /// <para>
+        /// For UpdateResolverType, this error may occur when attempting an unsupported resolver
+        /// type transition.
+        /// </para>
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateResolverType">REST API Reference for UpdateResolverType Operation</seealso>
         Task<UpdateResolverTypeResponse> UpdateResolverTypeAsync(UpdateResolverTypeRequest request, CancellationToken cancellationToken = default(CancellationToken));

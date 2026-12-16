@@ -108,6 +108,20 @@ namespace Amazon.DataZone.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("subscribedLocation", targetDepth, ref reader))
+                {
+                    var unmarshaller = SubscribedLocationUnmarshaller.Instance;
+                    unmarshalledObject.SubscribedLocation = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
+                if (context.TestExpression("subscribedPrincipal", targetDepth, ref reader))
+                {
+                    var unmarshaller = SubscribedPrincipalUnmarshaller.Instance;
+                    unmarshalledObject.SubscribedPrincipal = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("subscriptionId", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

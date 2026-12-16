@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class CreateIntegrationResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CreatedAt. Time at which the integration was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property IntegrationArn. ARN of the created integration.
+        /// Gets and sets the property IntegrationArn. 
+        /// <para>
+        /// ARN of a Continuum integration, of the form <c>arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string IntegrationArn { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationArn() => this.IntegrationArn != null;
 
         /// <summary>
-        /// Gets and sets the property IntegrationId. Unique identifier of the created integration.
+        /// Gets and sets the property IntegrationId. 
+        /// <para>
+        /// Unique identifier of a Continuum integration.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IntegrationId { get; set; }
@@ -68,9 +77,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetIntegrationId() => this.IntegrationId != null;
 
         /// <summary>
-        /// Gets and sets the property KmsKeyId. Identifier of the customer managed KMS key, in
-        /// key ARN form, resolved from the request's kmsKeyId. As in KMS responses, the key ID
-        /// is returned as the key ARN. Present only when the request supplied kmsKeyId.
+        /// Gets and sets the property KmsKeyId. 
+        /// <para>
+        /// Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias
+        /// name, or alias ARN. On read, the service returns the resolved key ARN.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string KmsKeyId { get; set; }
@@ -81,7 +92,12 @@ namespace Amazon.Continuum.Model
         internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
 
         /// <summary>
-        /// Gets and sets the property Tags. The tags on the integration.
+        /// Gets and sets the property Tags. 
+        /// <para>
+        /// The tags on a resource, as a map of tag keys to tag values. A resource carries at
+        /// most 50 tags of your own, plus up to 3 <c>aws:cloudformation:</c> tags when a CloudFormation
+        /// stack creates it.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

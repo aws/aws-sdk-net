@@ -122,6 +122,17 @@ namespace Amazon.MarketplaceCatalog.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndObject();
             }
 
+            if (requestObject.IsSetPrincipalOfferFilters())
+            {
+                context.Writer.WritePropertyName("PrincipalOfferFilters");
+                context.Writer.WriteStartObject();
+
+                var marshaller = PrincipalOfferFiltersMarshaller.Instance;
+                marshaller.Marshall(requestObject.PrincipalOfferFilters, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetResaleAuthorizationFilters())
             {
                 context.Writer.WritePropertyName("ResaleAuthorizationFilters");

@@ -94,6 +94,28 @@ namespace Amazon.PaymentCryptographyData.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+
+            if (requestObject.IsSetZkaGenerate())
+            {
+                context.Writer.WritePropertyName("ZkaGenerate");
+                context.Writer.WriteStartObject();
+
+                var marshaller = MacAlgorithmZkaGenerateMarshaller.Instance;
+                marshaller.Marshall(requestObject.ZkaGenerate, context);
+
+                context.Writer.WriteEndObject();
+            }
+
+            if (requestObject.IsSetZkaVerify())
+            {
+                context.Writer.WritePropertyName("ZkaVerify");
+                context.Writer.WriteStartObject();
+
+                var marshaller = MacAlgorithmZkaVerifyMarshaller.Instance;
+                marshaller.Marshall(requestObject.ZkaVerify, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

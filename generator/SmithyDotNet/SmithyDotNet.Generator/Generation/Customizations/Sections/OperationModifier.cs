@@ -8,7 +8,7 @@ public sealed record OperationModifier
     /// <summary>
     /// The operation's C# name: client methods, request/response classes and marshallers. restXml and restJson1 only, as
     /// their wire carries no operation name. <c>simpleMethods</c>, <c>noArgOverloads</c> and <c>simpleConstructors</c> key the
-    /// operation by this name, as C2J does; every other hook keys the modeled one.
+    /// operation by this name; every other hook keys the modeled one.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
@@ -38,7 +38,7 @@ public sealed record OperationModifier
 
     /// <summary>
     /// Emits only the operation's client methods; its request/response classes, marshallers and the structures only it
-    /// uses are hand-written (S3 <c>SelectObjectContent</c>). C2J: <c>S3ExcludeListOperations</c>.
+    /// uses are hand-written (S3 <c>SelectObjectContent</c>).
     /// </summary>
     [JsonPropertyName("clientMethodOnly")]
     public bool ClientMethodOnly { get; init; }

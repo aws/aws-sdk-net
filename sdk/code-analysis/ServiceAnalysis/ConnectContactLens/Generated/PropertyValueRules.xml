@@ -30,6 +30,11 @@
     <pattern>.*\S.*</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectContactLens.Model.AutomatedInteractionSummary.Content</property>
+    <min>1</min>
+    <max>1762</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectContactLens.Model.CategoryDetails.RuleId</property>
     <min>1</min>
     <max>256</max>

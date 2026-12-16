@@ -95,6 +95,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("RoutingConfig", targetDepth, ref reader))
+                {
+                    var unmarshaller = AIRecommendationRoutingConfigUnmarshaller.Instance;
+                    unmarshalledObject.RoutingConfig = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("S3", targetDepth, ref reader))
                 {
                     var unmarshaller = new JsonListUnmarshaller<AIRecommendationDeploymentS3Channel, AIRecommendationDeploymentS3ChannelUnmarshaller>(AIRecommendationDeploymentS3ChannelUnmarshaller.Instance);

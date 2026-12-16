@@ -65,6 +65,10 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
             {
                 request.Parameters.Add("GroupName", StringUtils.FromString(publicRequest.GroupName));
             }
+            if (publicRequest.IsSetMaxRules())
+            {
+                request.Parameters.Add("MaxRules", StringUtils.FromInt(publicRequest.MaxRules.Value));
+            }
             if (publicRequest.IsSetTagSpecifications())
             {
                 if (publicRequest.TagSpecifications.Count == 0)

@@ -45,7 +45,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCollectorDataAccessAuthorizationRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property AccountId. The AWS account that owns the Collector.
+        /// Gets and sets the property AccountId. 
+        /// <para>
+        /// The identifier of the account.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 12, Max = 12)]
         public string AccountId { get; set; }
@@ -56,7 +59,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAccountId() => this.AccountId != null;
 
         /// <summary>
-        /// Gets and sets the property CollectorId. The unique identifier of the Collector.
+        /// Gets and sets the property CollectorId. 
+        /// <para>
+        /// The identifier of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string CollectorId { get; set; }
@@ -67,9 +73,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorId() => this.CollectorId != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentArn. The full ARN of the Environment requesting
-        /// the Collector's data. The Environment must be in the caller's account. Continuum supplies
-        /// this value as the continuum:EnvironmentArn condition key.
+        /// Gets and sets the property EnvironmentArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1011)]
         public string EnvironmentArn { get; set; }

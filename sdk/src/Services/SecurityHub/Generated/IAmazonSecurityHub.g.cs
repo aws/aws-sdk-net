@@ -1880,6 +1880,12 @@ namespace Amazon.SecurityHub
 #if NETFRAMEWORK
         /// <summary>
         /// Grants permission to create a connectorV2 based on input parameters.
+        /// 
+        ///  
+        /// <para>
+        /// To create an Azure connector, the Security Hub Essentials plan must be enabled for
+        /// your account. Otherwise, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateConnectorV2 service method.</param>
         /// <returns>The response from the CreateConnectorV2 service method, as returned by SecurityHub.</returns>
@@ -1911,6 +1917,12 @@ namespace Amazon.SecurityHub
 
         /// <summary>
         /// Grants permission to create a connectorV2 based on input parameters.
+        /// 
+        ///  
+        /// <para>
+        /// To create an Azure connector, the Security Hub Essentials plan must be enabled for
+        /// your account. Otherwise, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the CreateConnectorV2 service method.</param>
         /// <param name="cancellationToken">
@@ -4483,6 +4495,9 @@ namespace Amazon.SecurityHub
         /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
         /// You don't have permission to perform the action specified in the request.
         /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
         /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
         /// The request has failed due to an internal failure of the service.
         /// </exception>
@@ -4509,6 +4524,9 @@ namespace Amazon.SecurityHub
         /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
         /// You don't have permission to perform the action specified in the request.
         /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
         /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
         /// The request has failed due to an internal failure of the service.
         /// </exception>
@@ -4526,6 +4544,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Begins the recommended policy generation to remediate a Security Hub finding. <c>GenerateRecommendedPolicyV2</c>
         /// only supports findings for unused permissions.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+        /// that owns the finding, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GenerateRecommendedPolicyV2 service method.</param>
         /// <returns>The response from the GenerateRecommendedPolicyV2 service method, as returned by SecurityHub.</returns>
@@ -4556,6 +4580,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Begins the recommended policy generation to remediate a Security Hub finding. <c>GenerateRecommendedPolicyV2</c>
         /// only supports findings for unused permissions.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+        /// that owns the finding, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GenerateRecommendedPolicyV2 service method.</param>
         /// <param name="cancellationToken">
@@ -6015,6 +6045,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Retrieves the recommended policy to remediate a Security Hub finding. <c>GetRecommendedPolicyV2</c>
         /// only supports findings for unused permissions.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+        /// that owns the finding, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetRecommendedPolicyV2 service method.</param>
         /// <returns>The response from the GetRecommendedPolicyV2 service method, as returned by SecurityHub.</returns>
@@ -6045,6 +6081,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Retrieves the recommended policy to remediate a Security Hub finding. <c>GetRecommendedPolicyV2</c>
         /// only supports findings for unused permissions.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+        /// that owns the finding, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetRecommendedPolicyV2 service method.</param>
         /// <param name="cancellationToken">
@@ -6080,6 +6122,15 @@ namespace Amazon.SecurityHub
         /// is the delegated administrator. Results are sorted by priority, highest first, and
         /// are paginated. Use <c>TargetUid</c> or <c>MetadataUid</c> to scope the request to
         /// a single target or finding.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>. It also returns an <c>AccessDeniedException</c>
+        /// if you specify a <c>TargetUid</c> that belongs to an account without the Essentials
+        /// plan. If you're the delegated administrator, the results don't include member accounts
+        /// that don't have the Essentials plan enabled.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetRemediationsV2 service method.</param>
         /// <returns>The response from the GetRemediationsV2 service method, as returned by SecurityHub.</returns>
@@ -6108,6 +6159,15 @@ namespace Amazon.SecurityHub
         /// is the delegated administrator. Results are sorted by priority, highest first, and
         /// are paginated. Use <c>TargetUid</c> or <c>MetadataUid</c> to scope the request to
         /// a single target or finding.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>. It also returns an <c>AccessDeniedException</c>
+        /// if you specify a <c>TargetUid</c> that belongs to an account without the Essentials
+        /// plan. If you're the delegated administrator, the results don't include member accounts
+        /// that don't have the Essentials plan enabled.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetRemediationsV2 service method.</param>
         /// <param name="cancellationToken">
@@ -6151,6 +6211,11 @@ namespace Amazon.SecurityHub
         /// or <c>ResourceInfo.AIDetails.CanonicalId</c>, you must include a <c>ResourceCategory</c>
         /// string filter with comparison set to <c>EQUALS</c> and value <c>AI/ML</c> in the corresponding
         /// <c>ResourceGroupByRule</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetResourcesStatisticsV2 service method.</param>
@@ -6204,6 +6269,11 @@ namespace Amazon.SecurityHub
         /// string filter with comparison set to <c>EQUALS</c> and value <c>AI/ML</c> in the corresponding
         /// <c>ResourceGroupByRule</c>.
         /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetResourcesStatisticsV2 service method.</param>
         /// <param name="cancellationToken">
@@ -6244,6 +6314,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Returns resource trend data based on the specified criteria. This operation helps
         /// you analyze patterns and changes in resource compliance over time.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetResourcesTrendsV2 service method.</param>
         /// <returns>The response from the GetResourcesTrendsV2 service method, as returned by SecurityHub.</returns>
@@ -6267,6 +6343,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Returns resource trend data based on the specified criteria. This operation helps
         /// you analyze patterns and changes in resource compliance over time.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetResourcesTrendsV2 service method.</param>
         /// <param name="cancellationToken">
@@ -6320,6 +6402,11 @@ namespace Amazon.SecurityHub
         /// If you filter by <c>ResourceSubCategory</c>, you must also include a <c>ResourceCategory</c>
         /// string filter with comparison set to <c>EQUALS</c> and value <c>AI/ML</c> in the same
         /// request.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetResourcesV2 service method.</param>
@@ -6385,6 +6472,11 @@ namespace Amazon.SecurityHub
         /// If you filter by <c>ResourceSubCategory</c>, you must also include a <c>ResourceCategory</c>
         /// string filter with comparison set to <c>EQUALS</c> and value <c>AI/ML</c> in the same
         /// request.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetResourcesV2 service method.</param>
@@ -6504,6 +6596,11 @@ namespace Amazon.SecurityHub
         /// This operation returns paginated results. To retrieve additional results, use the
         /// <c>NextToken</c> value from the previous response.
         /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetSoftwareResourcesV2 service method.</param>
         /// <returns>The response from the GetSoftwareResourcesV2 service method, as returned by SecurityHub.</returns>
@@ -6559,6 +6656,11 @@ namespace Amazon.SecurityHub
         /// <para>
         /// This operation returns paginated results. To retrieve additional results, use the
         /// <c>NextToken</c> value from the previous response.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetSoftwareResourcesV2 service method.</param>
@@ -6619,6 +6721,11 @@ namespace Amazon.SecurityHub
         /// This operation doesn't paginate. Use <c>MaxStatisticResults</c> to control how many
         /// grouping values are returned.
         /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetSoftwareStatisticsV2 service method.</param>
         /// <returns>The response from the GetSoftwareStatisticsV2 service method, as returned by SecurityHub.</returns>
@@ -6674,6 +6781,11 @@ namespace Amazon.SecurityHub
         /// <para>
         /// This operation doesn't paginate. Use <c>MaxStatisticResults</c> to control how many
         /// grouping values are returned.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetSoftwareStatisticsV2 service method.</param>
@@ -6741,6 +6853,11 @@ namespace Amazon.SecurityHub
         /// This operation returns paginated results. To retrieve additional results, use the
         /// <c>NextToken</c> value from the previous response.
         /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetSoftwareV2 service method.</param>
         /// <returns>The response from the GetSoftwareV2 service method, as returned by SecurityHub.</returns>
@@ -6803,6 +6920,11 @@ namespace Amazon.SecurityHub
         /// <para>
         /// This operation returns paginated results. To retrieve additional results, use the
         /// <c>NextToken</c> value from the previous response.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, this operation
+        /// returns an <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetSoftwareV2 service method.</param>
@@ -7492,6 +7614,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Retrieves the exposure findings tied to a specific remediation target. Results are
         /// sorted by previous severity, highest first, and are paginated.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+        /// that owns the remediation target, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListExposuresByRemediationV2 service method.</param>
         /// <returns>The response from the ListExposuresByRemediationV2 service method, as returned by SecurityHub.</returns>
@@ -7518,6 +7646,12 @@ namespace Amazon.SecurityHub
         /// <summary>
         /// Retrieves the exposure findings tied to a specific remediation target. Results are
         /// sorted by previous severity, highest first, and are paginated.
+        /// 
+        ///  
+        /// <para>
+        /// If the Security Hub Essentials plan isn't enabled for your account, or for the account
+        /// that owns the remediation target, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListExposuresByRemediationV2 service method.</param>
         /// <param name="cancellationToken">
@@ -8763,6 +8897,12 @@ namespace Amazon.SecurityHub
 #if NETFRAMEWORK
         /// <summary>
         /// Grants permission to update a connectorV2 based on its id and input parameters.
+        /// 
+        ///  
+        /// <para>
+        /// To update an Azure connector, the Security Hub Essentials plan must be enabled for
+        /// your account. Otherwise, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateConnectorV2 service method.</param>
         /// <returns>The response from the UpdateConnectorV2 service method, as returned by SecurityHub.</returns>
@@ -8791,6 +8931,12 @@ namespace Amazon.SecurityHub
 
         /// <summary>
         /// Grants permission to update a connectorV2 based on its id and input parameters.
+        /// 
+        ///  
+        /// <para>
+        /// To update an Azure connector, the Security Hub Essentials plan must be enabled for
+        /// your account. Otherwise, this operation returns an <c>AccessDeniedException</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateConnectorV2 service method.</param>
         /// <param name="cancellationToken">
@@ -9258,6 +9404,113 @@ namespace Amazon.SecurityHub
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubConfiguration">REST API Reference for UpdateSecurityHubConfiguration Operation</seealso>
         Task<UpdateSecurityHubConfigurationResponse> UpdateSecurityHubConfigurationAsync(UpdateSecurityHubConfigurationRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Changes the Security Hub plan for your account in the current Amazon Web Services
+        /// Region. To change the plan, you must first enable Security Hub by calling <c>EnableSecurityHubV2</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The operation is idempotent: if the account already uses the plan that you specify,
+        /// no change is made. If another request changes the plan at the same time, the request
+        /// fails with a <c>ConflictException</c>, and you can retry it. After a successful request,
+        /// <c>DescribeSecurityHubV2</c> can take a short time to return the new plan.
+        /// </para>
+        ///  
+        /// <para>
+        /// If an organization policy sets a plan for your account in the current Amazon Web Services
+        /// Region, you must specify that same plan. To use a different plan, update the organization
+        /// policy.
+        /// </para>
+        ///  
+        /// <para>
+        /// Some opt-in features, such as <c>NETWORK_SCANNING</c>, are available only with the
+        /// <c>SECURITYHUB_ESSENTIALS</c> plan. When you change the plan to <c>SECURITYHUB</c>,
+        /// Security Hub disables these features first, which requires permission to call the
+        /// <c>DisableSecurityHubFeatureV2</c> operation; if a feature can't be disabled, for
+        /// example because an organization policy manages it, the request fails with a <c>ConflictException</c>
+        /// and the plan doesn't change.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSecurityHubV2 service method.</param>
+        /// <returns>The response from the UpdateSecurityHubV2 service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubV2">REST API Reference for UpdateSecurityHubV2 Operation</seealso>
+        UpdateSecurityHubV2Response UpdateSecurityHubV2(UpdateSecurityHubV2Request request);
+#endif
+
+        /// <summary>
+        /// Changes the Security Hub plan for your account in the current Amazon Web Services
+        /// Region. To change the plan, you must first enable Security Hub by calling <c>EnableSecurityHubV2</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The operation is idempotent: if the account already uses the plan that you specify,
+        /// no change is made. If another request changes the plan at the same time, the request
+        /// fails with a <c>ConflictException</c>, and you can retry it. After a successful request,
+        /// <c>DescribeSecurityHubV2</c> can take a short time to return the new plan.
+        /// </para>
+        ///  
+        /// <para>
+        /// If an organization policy sets a plan for your account in the current Amazon Web Services
+        /// Region, you must specify that same plan. To use a different plan, update the organization
+        /// policy.
+        /// </para>
+        ///  
+        /// <para>
+        /// Some opt-in features, such as <c>NETWORK_SCANNING</c>, are available only with the
+        /// <c>SECURITYHUB_ESSENTIALS</c> plan. When you change the plan to <c>SECURITYHUB</c>,
+        /// Security Hub disables these features first, which requires permission to call the
+        /// <c>DisableSecurityHubFeatureV2</c> operation; if a feature can't be disabled, for
+        /// example because an organization policy manages it, the request fails with a <c>ConflictException</c>
+        /// and the plan doesn't change.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateSecurityHubV2 service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateSecurityHubV2 service method, as returned by SecurityHub.</returns>
+        /// <exception cref="Amazon.SecurityHub.Model.AccessDeniedException">
+        /// You don't have permission to perform the action specified in the request.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ConflictException">
+        /// The request causes conflict with the current state of the service resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.InternalServerException">
+        /// The request has failed due to an internal failure of the service.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ResourceNotFoundException">
+        /// The request was rejected because we can't find the specified resource.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ThrottlingException">
+        /// The limit on the number of requests per second was exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.SecurityHub.Model.ValidationException">
+        /// The request has failed validation because it's missing required fields or has invalid
+        /// inputs.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/securityhub-2018-10-26/UpdateSecurityHubV2">REST API Reference for UpdateSecurityHubV2 Operation</seealso>
+        Task<UpdateSecurityHubV2Response> UpdateSecurityHubV2Async(UpdateSecurityHubV2Request request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

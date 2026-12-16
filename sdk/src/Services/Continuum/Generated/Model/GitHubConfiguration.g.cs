@@ -35,10 +35,12 @@ namespace Amazon.Continuum.Model
     public partial class GitHubConfiguration
     {
         /// <summary>
-        /// Gets and sets the property Authorization. OAuth authorization used to establish the
-        /// integration. Required on create; not returned on read operations.
+        /// Gets and sets the property Authorization. 
+        /// <para>
+        /// OAuth authorization used to establish the integration. Required on create; not returned
+        /// on read operations.
+        /// </para>
         /// </summary>
-        [AWSProperty(Required = true)]
         public GitHubAuthorizationConfiguration Authorization { get; set; }
 
         /// <summary>
@@ -47,9 +49,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAuthorization() => this.Authorization != null;
 
         /// <summary>
-        /// Gets and sets the property OrganizationName. Optional name of the GitHub organization
-        /// to associate with the integration. If omitted, the integration is associated with
-        /// the authenticated user's personal account.
+        /// Gets and sets the property OrganizationName. 
+        /// <para>
+        /// Optional name of the GitHub organization to associate with the integration. If omitted,
+        /// the integration is associated with the authenticated user's personal account.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 39)]
         public string OrganizationName { get; set; }

@@ -49,154 +49,163 @@ namespace Amazon.S3.Endpoints
         /// <summary>
         /// The S3 bucket used to send the request. This is an optional parameter that will be set automatically for operations that are scoped to an S3 bucket.
         /// </summary>
-        public string Bucket
-        {
-            get => (string)this["Bucket"];
-            set => this["Bucket"] = value;
-        }
+        public string Bucket { get; set; }
 
         /// <summary>
         /// The AWS region used to dispatch the request.
         /// </summary>
-        public string Region
-        {
-            get => (string)this["Region"];
-            set => this["Region"] = value;
-        }
+        public string Region { get; set; }
 
         /// <summary>
         /// When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.
         /// </summary>
-        public bool? UseFIPS
-        {
-            get => (bool?)this["UseFIPS"];
-            set => this["UseFIPS"] = value;
-        }
+        public bool? UseFIPS { get; set; }
 
         /// <summary>
         /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
         /// </summary>
-        public bool? UseDualStack
-        {
-            get => (bool?)this["UseDualStack"];
-            set => this["UseDualStack"] = value;
-        }
+        public bool? UseDualStack { get; set; }
 
         /// <summary>
         /// Override the endpoint used to send this request
         /// </summary>
-        public string Endpoint
-        {
-            get => (string)this["Endpoint"];
-            set => this["Endpoint"] = value;
-        }
+        public string Endpoint { get; set; }
 
         /// <summary>
         /// When true, force a path-style endpoint to be used where the bucket name is part of the path.
         /// </summary>
-        public bool? ForcePathStyle
-        {
-            get => (bool?)this["ForcePathStyle"];
-            set => this["ForcePathStyle"] = value;
-        }
+        public bool? ForcePathStyle { get; set; }
 
         /// <summary>
         /// When true, use S3 Accelerate. NOTE: Not all regions support S3 accelerate.
         /// </summary>
-        public bool? Accelerate
-        {
-            get => (bool?)this["Accelerate"];
-            set => this["Accelerate"] = value;
-        }
+        public bool? Accelerate { get; set; }
 
         /// <summary>
         /// Whether the global endpoint should be used, rather then the regional endpoint for us-east-1.
         /// </summary>
-        public bool? UseGlobalEndpoint
-        {
-            get => (bool?)this["UseGlobalEndpoint"];
-            set => this["UseGlobalEndpoint"] = value;
-        }
+        public bool? UseGlobalEndpoint { get; set; }
 
         /// <summary>
         /// Internal parameter to use object lambda endpoint for an operation (eg: WriteGetObjectResponse)
         /// </summary>
-        public bool? UseObjectLambdaEndpoint
-        {
-            get => (bool?)this["UseObjectLambdaEndpoint"];
-            set => this["UseObjectLambdaEndpoint"] = value;
-        }
+        public bool? UseObjectLambdaEndpoint { get; set; }
 
         /// <summary>
         /// The S3 Key used to send the request. This is an optional parameter that will be set automatically for operations that are scoped to an S3 Key.
         /// </summary>
-        public string Key
-        {
-            get => (string)this["Key"];
-            set => this["Key"] = value;
-        }
+        public string Key { get; set; }
 
         /// <summary>
         /// The S3 Prefix used to send the request. This is an optional parameter that will be set automatically for operations that are scoped to an S3 Prefix.
         /// </summary>
-        public string Prefix
-        {
-            get => (string)this["Prefix"];
-            set => this["Prefix"] = value;
-        }
+        public string Prefix { get; set; }
 
         /// <summary>
         /// The Copy Source used for Copy Object request. This is an optional parameter that will be set automatically for operations that are scoped to Copy Source.
         /// </summary>
-        public string CopySource
-        {
-            get => (string)this["CopySource"];
-            set => this["CopySource"] = value;
-        }
+        public string CopySource { get; set; }
 
         /// <summary>
         /// Internal parameter to disable Access Point Buckets
         /// </summary>
-        public bool? DisableAccessPoints
-        {
-            get => (bool?)this["DisableAccessPoints"];
-            set => this["DisableAccessPoints"] = value;
-        }
+        public bool? DisableAccessPoints { get; set; }
 
         /// <summary>
         /// Whether multi-region access points (MRAP) should be disabled.
         /// </summary>
-        public bool? DisableMultiRegionAccessPoints
-        {
-            get => (bool?)this["DisableMultiRegionAccessPoints"];
-            set => this["DisableMultiRegionAccessPoints"] = value;
-        }
+        public bool? DisableMultiRegionAccessPoints { get; set; }
 
         /// <summary>
         /// When an Access Point ARN is provided and this flag is enabled, the SDK MUST use the ARN's region when constructing the endpoint instead of the client's configured region.
         /// </summary>
-        public bool? UseArnRegion
-        {
-            get => (bool?)this["UseArnRegion"];
-            set => this["UseArnRegion"] = value;
-        }
+        public bool? UseArnRegion { get; set; }
 
         /// <summary>
         /// Internal parameter to indicate whether S3Express operation should use control plane, (ex. CreateBucket)
         /// </summary>
-        public bool? UseS3ExpressControlEndpoint
-        {
-            get => (bool?)this["UseS3ExpressControlEndpoint"];
-            set => this["UseS3ExpressControlEndpoint"] = value;
-        }
+        public bool? UseS3ExpressControlEndpoint { get; set; }
 
         /// <summary>
         /// Parameter to indicate whether S3Express session auth should be disabled
         /// </summary>
-        public bool? DisableS3ExpressSessionAuth
+        public bool? DisableS3ExpressSessionAuth { get; set; }
+
+        /// <summary>
+        /// Gets or sets an endpoint parameter by name. Known parameters read and write the typed
+        /// properties; any other name falls through to the underlying property bag.
+        /// </summary>
+        public override object this[string name]
         {
-            get => (bool?)this["DisableS3ExpressSessionAuth"];
-            set => this["DisableS3ExpressSessionAuth"] = value;
+            get => name switch
+            {
+                "Bucket" => Bucket,
+                "Region" => Region,
+                "UseFIPS" => UseFIPS,
+                "UseDualStack" => UseDualStack,
+                "Endpoint" => Endpoint,
+                "ForcePathStyle" => ForcePathStyle,
+                "Accelerate" => Accelerate,
+                "UseGlobalEndpoint" => UseGlobalEndpoint,
+                "UseObjectLambdaEndpoint" => UseObjectLambdaEndpoint,
+                "Key" => Key,
+                "Prefix" => Prefix,
+                "CopySource" => CopySource,
+                "DisableAccessPoints" => DisableAccessPoints,
+                "DisableMultiRegionAccessPoints" => DisableMultiRegionAccessPoints,
+                "UseArnRegion" => UseArnRegion,
+                "UseS3ExpressControlEndpoint" => UseS3ExpressControlEndpoint,
+                "DisableS3ExpressSessionAuth" => DisableS3ExpressSessionAuth,
+                _ => base[name],
+            };
+            set
+            {
+                switch (name)
+                {
+                    case "Bucket": Bucket = (string)value; break;
+                    case "Region": Region = (string)value; break;
+                    case "UseFIPS": UseFIPS = (bool?)value; break;
+                    case "UseDualStack": UseDualStack = (bool?)value; break;
+                    case "Endpoint": Endpoint = (string)value; break;
+                    case "ForcePathStyle": ForcePathStyle = (bool?)value; break;
+                    case "Accelerate": Accelerate = (bool?)value; break;
+                    case "UseGlobalEndpoint": UseGlobalEndpoint = (bool?)value; break;
+                    case "UseObjectLambdaEndpoint": UseObjectLambdaEndpoint = (bool?)value; break;
+                    case "Key": Key = (string)value; break;
+                    case "Prefix": Prefix = (string)value; break;
+                    case "CopySource": CopySource = (string)value; break;
+                    case "DisableAccessPoints": DisableAccessPoints = (bool?)value; break;
+                    case "DisableMultiRegionAccessPoints": DisableMultiRegionAccessPoints = (bool?)value; break;
+                    case "UseArnRegion": UseArnRegion = (bool?)value; break;
+                    case "UseS3ExpressControlEndpoint": UseS3ExpressControlEndpoint = (bool?)value; break;
+                    case "DisableS3ExpressSessionAuth": DisableS3ExpressSessionAuth = (bool?)value; break;
+                    default: base[name] = value; break;
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        protected override bool ParameterValuesEqual(EndpointParameters other)
+        {
+            var o = (S3EndpointParameters)other;
+            return Bucket == o.Bucket
+                && Region == o.Region
+                && UseFIPS == o.UseFIPS
+                && UseDualStack == o.UseDualStack
+                && Endpoint == o.Endpoint
+                && ForcePathStyle == o.ForcePathStyle
+                && Accelerate == o.Accelerate
+                && UseGlobalEndpoint == o.UseGlobalEndpoint
+                && UseObjectLambdaEndpoint == o.UseObjectLambdaEndpoint
+                && Key == o.Key
+                && Prefix == o.Prefix
+                && CopySource == o.CopySource
+                && DisableAccessPoints == o.DisableAccessPoints
+                && DisableMultiRegionAccessPoints == o.DisableMultiRegionAccessPoints
+                && UseArnRegion == o.UseArnRegion
+                && UseS3ExpressControlEndpoint == o.UseS3ExpressControlEndpoint
+                && DisableS3ExpressSessionAuth == o.DisableS3ExpressSessionAuth
+                && base.ParameterValuesEqual(other);
         }
     }
 }

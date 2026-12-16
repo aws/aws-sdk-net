@@ -63,6 +63,19 @@ namespace Amazon.MarketplaceDiscovery.Model
         internal bool IsSetApiFulfillmentOption() => this.ApiFulfillmentOption != null;
 
         /// <summary>
+        /// Gets and sets the property AwsVpcSseConnectFulfillmentOption. 
+        /// <para>
+        /// An AWS VPC SSE Connect fulfillment option.
+        /// </para>
+        /// </summary>
+        public AwsVpcSseConnectFulfillmentOption AwsVpcSseConnectFulfillmentOption { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AwsVpcSseConnectFulfillmentOption property is set.
+        /// </summary>
+        internal bool IsSetAwsVpcSseConnectFulfillmentOption() => this.AwsVpcSseConnectFulfillmentOption != null;
+
+        /// <summary>
         /// Gets and sets the property CloudFormationFulfillmentOption. 
         /// <para>
         /// An AWS CloudFormation template fulfillment option for infrastructure deployment.
@@ -89,6 +102,20 @@ namespace Amazon.MarketplaceDiscovery.Model
         internal bool IsSetContainerFulfillmentOption() => this.ContainerFulfillmentOption != null;
 
         /// <summary>
+        /// Gets and sets the property DataAsAServiceFulfillmentOption. 
+        /// <para>
+        /// A Data as a Service fulfillment option for data that the seller delivers to you as
+        /// a service.
+        /// </para>
+        /// </summary>
+        public DataAsAServiceFulfillmentOption DataAsAServiceFulfillmentOption { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataAsAServiceFulfillmentOption property is set.
+        /// </summary>
+        internal bool IsSetDataAsAServiceFulfillmentOption() => this.DataAsAServiceFulfillmentOption != null;
+
+        /// <summary>
         /// Gets and sets the property DataExchangeFulfillmentOption. 
         /// <para>
         /// An AWS Data Exchange fulfillment option for data set delivery.
@@ -113,6 +140,20 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// Checks to see if the Ec2ImageBuilderComponentFulfillmentOption property is set.
         /// </summary>
         internal bool IsSetEc2ImageBuilderComponentFulfillmentOption() => this.Ec2ImageBuilderComponentFulfillmentOption != null;
+
+        /// <summary>
+        /// Gets and sets the property EcrPublicFulfillmentOption. 
+        /// <para>
+        /// An Amazon ECR Public fulfillment option for container images that you pull from Amazon
+        /// ECR Public.
+        /// </para>
+        /// </summary>
+        public EcrPublicFulfillmentOption EcrPublicFulfillmentOption { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EcrPublicFulfillmentOption property is set.
+        /// </summary>
+        internal bool IsSetEcrPublicFulfillmentOption() => this.EcrPublicFulfillmentOption != null;
 
         /// <summary>
         /// Gets and sets the property EksAddOnFulfillmentOption. 
@@ -152,6 +193,20 @@ namespace Amazon.MarketplaceDiscovery.Model
         /// Checks to see if the ProfessionalServicesFulfillmentOption property is set.
         /// </summary>
         internal bool IsSetProfessionalServicesFulfillmentOption() => this.ProfessionalServicesFulfillmentOption != null;
+
+        /// <summary>
+        /// Gets and sets the property RtbModuleFulfillmentOption. 
+        /// <para>
+        /// An AWS RTB Fabric Module fulfillment option for a module that you attach to your AWS
+        /// RTB Fabric links.
+        /// </para>
+        /// </summary>
+        public RtbModuleFulfillmentOption RtbModuleFulfillmentOption { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RtbModuleFulfillmentOption property is set.
+        /// </summary>
+        internal bool IsSetRtbModuleFulfillmentOption() => this.RtbModuleFulfillmentOption != null;
 
         /// <summary>
         /// Gets and sets the property SaasFulfillmentOption. 

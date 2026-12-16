@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Source and operating-policy settings for a new code environment.
+    /// The create Code Configuration.
     /// </summary>
     public partial class CreateCodeConfiguration
     {
         /// <summary>
-        /// Gets and sets the property EnvironmentConfiguration. Environment-level operating policy.
+        /// Gets and sets the property EnvironmentConfiguration. 
+        /// <para>
+        /// Environment-level operating policy.
+        /// </para>
         /// </summary>
         public EnvironmentConfiguration EnvironmentConfiguration { get; set; }
 
@@ -45,7 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentConfiguration() => this.EnvironmentConfiguration != null;
 
         /// <summary>
-        /// Gets and sets the property SourceConfiguration. Source configuration for the environment.
+        /// Gets and sets the property SourceConfiguration. 
+        /// <para>
+        /// GA source configuration for code and customer-authored context.
+        /// </para>
         /// </summary>
         public EnvironmentSourceConfiguration SourceConfiguration { get; set; }
 

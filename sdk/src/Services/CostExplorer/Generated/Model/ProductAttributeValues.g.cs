@@ -64,7 +64,8 @@ namespace Amazon.CostExplorer.Model
     /// <para>
     /// The following operations support product attributes: <c>GetCostAndUsage</c>, <c>GetCostAndUsageWithResources</c>,
     /// <c>GetDimensionValues</c> (in the <c>COST_AND_USAGE</c> context), <c>GetTags</c>,
-    /// and <c>GetCostCategories</c>.
+    /// and <c>GetCostCategories</c>. Cost category rules also support product attributes.
+    /// For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>.
     /// </para>
     ///  
     /// <para>

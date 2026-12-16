@@ -37,8 +37,10 @@ namespace Amazon.Continuum.Model
     public partial class ValidationSourceAnalysis
     {
         /// <summary>
-        /// Gets and sets the property Diagram. Mermaid flowchart of the entry-to-sink path. Absent:
-        /// none produced.
+        /// Gets and sets the property Diagram. 
+        /// <para>
+        /// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 16384)]
         public string Diagram { get; set; }
@@ -49,9 +51,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetDiagram() => this.Diagram != null;
 
         /// <summary>
-        /// Gets and sets the property InferredEffect. Effect the agent concluded WOULD occur.
-        /// Deliberately not `effect`: nothing was executed, so this is reasoned from the source
-        /// and must not be read as an observation. See `ValidationExecutedProof.observedEffect`.
+        /// Gets and sets the property InferredEffect. 
+        /// <para>
+        /// The inferred Effect.
+        /// </para>
         /// </summary>
         public ExploitEffect InferredEffect { get; set; }
 
@@ -61,8 +64,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetInferredEffect() => this.InferredEffect != null;
 
         /// <summary>
-        /// Gets and sets the property References. Exact source lines cited by diagram nodes.
-        /// Absent: none retained.
+        /// Gets and sets the property References. 
+        /// <para>
+        /// Exact source lines cited by diagram nodes. Absent: none retained.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -79,8 +84,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetReferences() => this.References != null && (this.References.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Summary. The non-blank analysis as Markdown: the annotated
-        /// entry-to-sink walk, its citations, and why the checked guards are absent or bypassed.
+        /// Gets and sets the property Summary. 
+        /// <para>
+        /// The summary.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 16384)]
         public string Summary { get; set; }

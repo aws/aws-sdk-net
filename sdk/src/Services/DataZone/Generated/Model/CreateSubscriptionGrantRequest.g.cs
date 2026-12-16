@@ -111,6 +111,35 @@ namespace Amazon.DataZone.Model
         internal bool IsSetGrantedEntity() => this.GrantedEntity != null;
 
         /// <summary>
+        /// Gets and sets the property SubscribedLocation. 
+        /// <para>
+        /// The location in which the subscription grant is fulfilled. If you don't specify a
+        /// location, the grant is fulfilled in place, in the same account and Region as the published
+        /// resource. If you specify a location, you must provide both the account ID and the
+        /// Region.
+        /// </para>
+        /// </summary>
+        public SubscribedLocation SubscribedLocation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubscribedLocation property is set.
+        /// </summary>
+        internal bool IsSetSubscribedLocation() => this.SubscribedLocation != null;
+
+        /// <summary>
+        /// Gets and sets the property SubscribedPrincipal. 
+        /// <para>
+        /// The principal to which the subscription grant is given.
+        /// </para>
+        /// </summary>
+        public SubscribedPrincipalInput SubscribedPrincipal { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubscribedPrincipal property is set.
+        /// </summary>
+        internal bool IsSetSubscribedPrincipal() => this.SubscribedPrincipal != null;
+
+        /// <summary>
         /// Gets and sets the property SubscriptionTargetIdentifier. 
         /// <para>
         /// The ID of the subscription target for which the subscription grant is created.

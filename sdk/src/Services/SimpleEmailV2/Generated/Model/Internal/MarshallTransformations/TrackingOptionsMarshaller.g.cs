@@ -56,6 +56,17 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("HttpsPolicy");
                 context.Writer.WriteStringValue(requestObject.HttpsPolicy);
             }
+
+            if (requestObject.IsSetMessageThreading())
+            {
+                context.Writer.WritePropertyName("MessageThreading");
+                context.Writer.WriteStartObject();
+
+                var marshaller = MessageThreadingMarshaller.Instance;
+                marshaller.Marshall(requestObject.MessageThreading, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

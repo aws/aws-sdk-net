@@ -31,7 +31,15 @@
     <max>3600</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ECS.Model.ManagedInstancesStorageConfiguration.Iops</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ECS.Model.ManagedInstancesStorageConfiguration.StorageSizeGiB</property>
+    <min>10</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ECS.Model.ManagedInstancesStorageConfiguration.ThroughputMiBps</property>
     <min>1</min>
   </property-value-rule>
   <property-value-rule>

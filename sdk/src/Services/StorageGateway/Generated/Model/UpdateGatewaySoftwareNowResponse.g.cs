@@ -44,5 +44,19 @@ namespace Amazon.StorageGateway.Model
         /// Checks to see if the GatewayARN property is set.
         /// </summary>
         internal bool IsSetGatewayARN() => this.GatewayARN != null;
+
+        /// <summary>
+        /// Gets and sets the property TargetSoftwareVersion. 
+        /// <para>
+        /// The available software version that you want to update the gateway to.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 5, Max = 32)]
+        public string TargetSoftwareVersion { get; set; }
+
+        /// <summary>
+        /// Checks to see if the TargetSoftwareVersion property is set.
+        /// </summary>
+        internal bool IsSetTargetSoftwareVersion() => this.TargetSoftwareVersion != null;
     }
 }

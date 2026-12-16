@@ -155,6 +155,17 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+
+            if (requestObject.IsSetTokenRefreshConfig())
+            {
+                context.Writer.WritePropertyName("tokenRefreshConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = TokenRefreshConfigTypeMarshaller.Instance;
+                marshaller.Marshall(requestObject.TokenRefreshConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

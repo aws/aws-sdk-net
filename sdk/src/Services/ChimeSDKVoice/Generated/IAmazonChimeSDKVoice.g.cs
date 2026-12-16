@@ -54,6 +54,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -89,6 +92,9 @@ namespace Amazon.ChimeSDKVoice
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -1479,6 +1485,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -1512,6 +1521,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -1541,6 +1553,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorExternalSystemsConfiguration service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -1574,6 +1589,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorExternalSystemsConfiguration service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -1684,6 +1702,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -1724,6 +1745,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorOrigination service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -1834,6 +1858,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -1866,6 +1893,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorStreamingConfiguration service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -1903,6 +1933,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorTermination service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -1944,6 +1977,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -1974,6 +2010,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorTerminationCredentials service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -2008,6 +2047,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DeleteVoiceConnectorTerminationCredentials service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -2192,6 +2234,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -2225,6 +2270,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the DisassociatePhoneNumbersFromVoiceConnector service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -4835,6 +4883,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -4867,6 +4918,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the PutVoiceConnectorEmergencyCallingConfiguration service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -4967,6 +5021,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -5000,6 +5057,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -5032,6 +5092,9 @@ namespace Amazon.ChimeSDKVoice
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -5068,6 +5131,9 @@ namespace Amazon.ChimeSDKVoice
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -5184,6 +5250,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -5217,6 +5286,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -5249,6 +5321,9 @@ namespace Amazon.ChimeSDKVoice
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -5286,6 +5361,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -5315,6 +5393,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the PutVoiceConnectorTerminationCredentials service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -5348,6 +5429,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the PutVoiceConnectorTerminationCredentials service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
@@ -6532,6 +6616,9 @@ namespace Amazon.ChimeSDKVoice
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
         /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
+        /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.
         /// </exception>
@@ -6564,6 +6651,9 @@ namespace Amazon.ChimeSDKVoice
         /// <returns>The response from the UpdateVoiceConnector service method, as returned by ChimeSDKVoice.</returns>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.BadRequestException">
         /// The input parameters don't match the service's restrictions.
+        /// </exception>
+        /// <exception cref="Amazon.ChimeSDKVoice.Model.ConflictException">
+        /// Multiple instances of the same request were made simultaneously.
         /// </exception>
         /// <exception cref="Amazon.ChimeSDKVoice.Model.ForbiddenException">
         /// The client is permanently forbidden from making the request.

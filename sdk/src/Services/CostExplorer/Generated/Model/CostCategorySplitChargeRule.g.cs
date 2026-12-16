@@ -43,17 +43,17 @@ namespace Amazon.CostExplorer.Model
         /// </para>
         ///  
         /// <para>
-        ///  <c>Proportional</c> - Allocates charges across your targets based on the proportional
+        ///  <c>Proportional</c> – Allocates charges across your targets based on the proportional
         /// weighted cost of each target.
         /// </para>
         ///  
         /// <para>
-        ///  <c>Fixed</c> - Allocates charges across your targets based on your defined allocation
+        ///  <c>Fixed</c> – Allocates charges across your targets based on your defined allocation
         /// percentage.
         /// </para>
         ///  
         /// <para>
-        /// ><c>Even</c> - Allocates costs evenly across all targets.
+        ///  <c>Even</c> – Allocates costs evenly across all targets.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
@@ -69,6 +69,13 @@ namespace Amazon.CostExplorer.Model
         /// <para>
         /// The parameters for a split charge method. This is only required for the <c>FIXED</c>
         /// method. 
+        /// </para>
+        ///  
+        /// <para>
+        /// For the <c>FIXED</c> method, specify one <c>ALLOCATION_PERCENTAGES</c> parameter with
+        /// one value for each target, in the same order as <c>Targets</c>. Each value must be
+        /// a positive number, and the values must add up to 100. Use <c>ALLOCATION_PERCENTAGES</c>
+        /// only with the <c>FIXED</c> method.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

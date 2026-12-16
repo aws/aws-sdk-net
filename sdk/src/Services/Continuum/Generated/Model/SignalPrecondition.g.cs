@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class SignalPrecondition
     {
         /// <summary>
-        /// Gets and sets the property Basis. Where the producer's determination came from.
+        /// Gets and sets the property Basis. 
+        /// <para>
+        /// The basis.
+        /// </para>
         /// </summary>
         public SignalBasis Basis { get; set; }
 
@@ -45,8 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBasis() => this.Basis != null;
 
         /// <summary>
-        /// Gets and sets the property MissingInfo. What the producer could not determine, when
-        /// anything was missing.
+        /// Gets and sets the property MissingInfo. 
+        /// <para>
+        /// The missing Info.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 8192)]
         public string MissingInfo { get; set; }
@@ -57,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMissingInfo() => this.MissingInfo != null;
 
         /// <summary>
-        /// Gets and sets the property Reason. The producer's explanation.
+        /// Gets and sets the property Reason. 
+        /// <para>
+        /// The reason.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 8192)]
         public string Reason { get; set; }
@@ -68,13 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetReason() => this.Reason != null;
 
         /// <summary>
-        /// Gets and sets the property Value. The producer's determination. A Boolean rather than
-        /// an enum, against the Common Terms preference for enums on extensibility grounds. The
-        /// question each precondition answers is closed — is the code reachable, is configuration
-        /// required, must a user other than the attacker interact — and the only third state,
-        /// "not determined", is already expressed by omitting this member, which the projection
-        /// does whenever the stored value is not a bool. An enum would give two ways to say the
-        /// same thing, while `basis` and `missingInfo` already qualify how firm the answer is.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The value.
+        /// </para>
         /// </summary>
         public bool? Value { get; set; }
 

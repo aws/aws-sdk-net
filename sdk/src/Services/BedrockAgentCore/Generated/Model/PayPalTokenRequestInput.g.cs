@@ -30,8 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// PayPal token request. Takes no parameters. The service mints a short-lived OAuth2
-    /// bearer from the credential provider's PayPal client ID and client secret.
+    /// PayPal token request parameters. This structure has no members. Set it to request
+    /// a short-lived PayPal OAuth 2.0 access token, which the service creates from the client
+    /// ID and client secret that the payment credential provider stores.
     /// </summary>
     public partial class PayPalTokenRequestInput
     {

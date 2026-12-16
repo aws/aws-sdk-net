@@ -435,8 +435,7 @@ public static class FileHeader
     }
 
     /// <summary>
-    /// Writes the license header of Core's generated files, which C2J's templates carry and the service files don't.
-    /// It stays while C2J writes the same files, since both outputs must match.
+    /// Writes the license header of Core's generated files, which C2J's templates carried and the service files don't.
     /// </summary>
     public static void WriteCoreLicense(CodeWriter writer)
     {

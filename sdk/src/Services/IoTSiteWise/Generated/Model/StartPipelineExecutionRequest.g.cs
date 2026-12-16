@@ -58,6 +58,20 @@ namespace Amazon.IoTSiteWise.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
+        /// Gets and sets the property ExecutionArtifactsPersistenceConfigurationOverrides. 
+        /// <para>
+        /// Overrides the pipeline's artifacts persistence configuration for this execution. When
+        /// omitted, the execution uses the configuration defined on the pipeline.
+        /// </para>
+        /// </summary>
+        public ArtifactsPersistenceConfiguration ExecutionArtifactsPersistenceConfigurationOverrides { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ExecutionArtifactsPersistenceConfigurationOverrides property is set.
+        /// </summary>
+        internal bool IsSetExecutionArtifactsPersistenceConfigurationOverrides() => this.ExecutionArtifactsPersistenceConfigurationOverrides != null;
+
+        /// <summary>
         /// Gets and sets the property ExecutionEnvironmentVariableOverrides. 
         /// <para>
         /// Runtime environment variable overrides for the execution. Includes global variables

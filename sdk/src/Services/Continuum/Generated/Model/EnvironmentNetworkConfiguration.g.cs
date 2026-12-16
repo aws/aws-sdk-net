@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class EnvironmentNetworkConfiguration
     {
         /// <summary>
-        /// Gets and sets the property AllowedDomains. Domains that an environment's agent execution
-        /// may contact.
+        /// Gets and sets the property AllowedDomains. 
+        /// <para>
+        /// The allowed Domains.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

@@ -45,6 +45,17 @@ namespace Amazon.GroundStation.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetBandwidth())
+            {
+                context.Writer.WritePropertyName("bandwidth");
+                context.Writer.WriteStartObject();
+
+                var marshaller = FrequencyBandwidthMarshaller.Instance;
+                marshaller.Marshall(requestObject.Bandwidth, context);
+
+                context.Writer.WriteEndObject();
+            }
+
             if (requestObject.IsSetCenterFrequency())
             {
                 context.Writer.WritePropertyName("centerFrequency");

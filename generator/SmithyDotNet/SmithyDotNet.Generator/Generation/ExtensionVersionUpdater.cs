@@ -7,8 +7,8 @@ namespace SmithyDotNet.Generator.Generation;
 // TODO: Remove once the extensions move to unified projects; their versions will then flow as the services' do.
 /// <summary>
 /// Stamps each extension's nuspec and <c>Properties/AssemblyInfo.cs</c> with its <c>_sdk-versions.json</c> entry. The
-/// files are hand-written, so they're edited in place, as C2J's <c>GeneratorExtensionsDriver</c> does: the nuspec is
-/// saved through <see cref="XmlDocument"/> only when its version changes, which keeps C2J's formatting.
+/// files are hand-written, so they're edited in place: the nuspec is saved through <see cref="XmlDocument"/> only
+/// when its version changes, which keeps its formatting.
 /// </summary>
 public static partial class ExtensionVersionUpdater
 {

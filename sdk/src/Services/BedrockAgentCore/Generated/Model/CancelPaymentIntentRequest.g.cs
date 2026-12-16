@@ -30,17 +30,21 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// Container for the parameters to the CancelPaymentIntent operation. Cancel a payment
-    /// intent. Cancels an intent that has not been captured: a pre-authorization intent is
-    /// abandoned (CANCELLED), and an authorized (held) intent has its authorization released
-    /// / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
-    /// Authentication: IAM or OAuth
+    /// Container for the parameters to the CancelPaymentIntent operation. Cancels a payment
+    /// intent that hasn't been captured. You can cancel a payment intent in the <c>CREATED</c>,
+    /// <c>INITIATED</c>, or <c>AUTHORIZED</c> status. A payment intent that the payment provider
+    /// has authorized has its authorization released (voided). The payment intent moves to
+    /// <c>CANCELLED</c>. <para> Supported for Stripe, PayPal, and Amazon Pay payment connectors.
+    /// For the <c>SETUP</c> capture strategy, cancellation is supported for Stripe only.
+    /// </para>
     /// </summary>
     public partial class CancelPaymentIntentRequest : AmazonBedrockAgentCoreRequest
     {
         /// <summary>
-        /// Gets and sets the property AgentName. The agent name associated with this request,
-        /// used for observability.
+        /// Gets and sets the property AgentName. 
+        /// <para>
+        /// The agent name associated with this request, used for observability.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 256)]
         public string AgentName { get; set; }
@@ -51,7 +55,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetAgentName() => this.AgentName != null;
 
         /// <summary>
-        /// Gets and sets the property ClientToken. Idempotency token to ensure request uniqueness.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 33, Max = 256)]
         public string ClientToken { get; set; }
@@ -62,7 +70,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntentId. The ID of the payment intent to cancel.
+        /// Gets and sets the property PaymentIntentId. 
+        /// <para>
+        /// The ID of the payment intent to cancel.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 30, Max = 30)]
         public string PaymentIntentId { get; set; }
@@ -73,8 +84,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentIntentId() => this.PaymentIntentId != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentManagerArn. The ARN of the payment manager that
-        /// owns this payment intent.
+        /// Gets and sets the property PaymentManagerArn. 
+        /// <para>
+        /// The ARN of the payment manager that owns this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 66, Max = 2048)]
         public string PaymentManagerArn { get; set; }
@@ -85,7 +98,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetPaymentManagerArn() => this.PaymentManagerArn != null;
 
         /// <summary>
-        /// Gets and sets the property UserId. The user ID associated with this payment intent.
+        /// Gets and sets the property UserId. 
+        /// <para>
+        /// The user ID associated with this payment intent.
+        /// </para>
         /// </summary>
         [AWSProperty(Max = 120)]
         public string UserId { get; set; }

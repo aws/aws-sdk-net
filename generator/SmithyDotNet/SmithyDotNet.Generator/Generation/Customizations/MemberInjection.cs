@@ -8,7 +8,7 @@ namespace SmithyDotNet.Generator.Generation.Customizations;
 /// <summary>
 /// The <c>shapeModifiers</c> <c>inject</c> hook. An injected member is a real model member, so every writer handles it.
 /// Without a <c>location</c>, its <c>locationName</c> is its XML name, from which ec2Query's request and response names
-/// derive (upper- and lower-cased, as C2J does).
+/// derive (upper- and lower-cased).
 /// </summary>
 internal static class MemberInjection
 {

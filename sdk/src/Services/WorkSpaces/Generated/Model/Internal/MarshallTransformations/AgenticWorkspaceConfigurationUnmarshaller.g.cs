@@ -74,6 +74,12 @@ namespace Amazon.WorkSpaces.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "AgenticManagementMode":
+                        context.AddPathSegment("AgenticManagementMode");
+                        unmarshalledObject.AgenticManagementMode = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "AgenticRuntimeState":
                         context.AddPathSegment("AgenticRuntimeState");
                         unmarshalledObject.AgenticRuntimeState = AgenticRuntimeStateUnmarshaller.Instance.Unmarshall(context);

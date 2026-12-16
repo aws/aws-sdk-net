@@ -49,5 +49,11 @@ namespace Amazon.Interconnect.Model
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
         IListEnvironmentsPaginator ListEnvironments(ListEnvironmentsRequest request);
+
+        /// <summary>
+        /// Paginator for ListPartnerAvailabilitySearches operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]
+        IListPartnerAvailabilitySearchesPaginator ListPartnerAvailabilitySearches(ListPartnerAvailabilitySearchesRequest request);
     }
 }

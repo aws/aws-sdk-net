@@ -82,6 +82,38 @@
   </doc>
   <doc>
     <members>
+      <member name="M:Amazon.Invoicing.IAmazonInvoicing.GetEinvoiceDocument(Amazon.Invoicing.Model.GetEinvoiceDocumentRequest)" />
+      <member name="M:Amazon.Invoicing.AmazonInvoicingClient.GetEinvoiceDocument(Amazon.Invoicing.Model.GetEinvoiceDocumentRequest)" />
+      <member name="T:Amazon.Invoicing.Model.GetEinvoiceDocumentRequest" />
+      <member name="T:Amazon.Invoicing.Model.GetEinvoiceDocumentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="GetEinvoiceDocument in UBL 2.1 format" source=".\AWSSDKDocSamples\Invoicing\Invoicing.GeneratedSamples.cs" region="GetEinvoiceDocument-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.Invoicing.IAmazonInvoicing.GetEinvoiceDocument(Amazon.Invoicing.Model.GetEinvoiceDocumentRequest)" />
+      <member name="M:Amazon.Invoicing.AmazonInvoicingClient.GetEinvoiceDocument(Amazon.Invoicing.Model.GetEinvoiceDocumentRequest)" />
+      <member name="T:Amazon.Invoicing.Model.GetEinvoiceDocumentRequest" />
+      <member name="T:Amazon.Invoicing.Model.GetEinvoiceDocumentResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+
+        </para>
+        <code title="GetEinvoiceDocument for an e-invoice that does not belong to the caller" source=".\AWSSDKDocSamples\Invoicing\Invoicing.GeneratedSamples.cs" region="GetEinvoiceDocument-2" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.Invoicing.IAmazonInvoicing.GetInvoicePDF(Amazon.Invoicing.Model.GetInvoicePDFRequest)" />
       <member name="M:Amazon.Invoicing.AmazonInvoicingClient.GetInvoicePDF(Amazon.Invoicing.Model.GetInvoicePDFRequest)" />
       <member name="T:Amazon.Invoicing.Model.GetInvoicePDFRequest" />

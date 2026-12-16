@@ -30,8 +30,10 @@ using Amazon.Runtime.Internal;
 namespace Amazon.MarketplaceDiscovery.Model
 {
     /// <summary>
-    /// You don't have sufficient access to perform this action. Verify that you have the
-    /// required permissions.
+    /// You don't have sufficient access to perform this operation. For the permissions that
+    /// each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access
+    /// control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer
+    /// Guide</i>.
     /// </summary>
 #if !NETSTANDARD
     [Serializable]

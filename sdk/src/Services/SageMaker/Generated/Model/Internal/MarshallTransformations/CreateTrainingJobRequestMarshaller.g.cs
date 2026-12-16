@@ -115,6 +115,16 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+            if (publicRequest.IsSetDetailedObservabilityConfig())
+            {
+                context.Writer.WritePropertyName("DetailedObservabilityConfig");
+                context.Writer.WriteStartObject();
+
+                var marshaller = DetailedObservabilityConfigMarshaller.Instance;
+                marshaller.Marshall(publicRequest.DetailedObservabilityConfig, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetEnableInterContainerTrafficEncryption())
             {
                 context.Writer.WritePropertyName("EnableInterContainerTrafficEncryption");

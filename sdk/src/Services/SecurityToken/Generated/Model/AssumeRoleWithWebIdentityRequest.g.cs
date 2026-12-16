@@ -136,6 +136,22 @@ namespace Amazon.SecurityToken.Model
         /// <para>
         /// By default, the value is set to <c>3600</c> seconds. 
         /// </para>
+        ///  
+        /// <para>
+        /// Your identity provider can limit the session instead, by including the <c>https://aws.amazon.com/session_duration</c>
+        /// claim in the identity token. When the token carries that claim, STS uses the lower
+        /// of the claim and the duration the request asks for, so the <c>session_duration</c>
+        /// claim can shorten a session but never lengthen one. Because this operation defaults
+        /// to one hour, a claim above <c>3600</c> has no effect on a request that omits the <c>DurationSeconds</c>
+        /// parameter.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>session_duration</c> claim must be a whole number of seconds from 900 seconds
+        /// (15 minutes) to 43200 seconds (12 hours), supplied either as a JSON number or as a
+        /// numeric string. STS returns <c>InvalidIdentityToken</c> when the claim falls outside
+        /// that range or is not a whole number.
+        /// </para>
         ///  <note> 
         /// <para>
         /// The <c>DurationSeconds</c> parameter is separate from the duration of a console session
@@ -272,6 +288,21 @@ namespace Amazon.SecurityToken.Model
         /// <para>
         /// The Amazon Resource Name (ARN) of the role that the caller is assuming.
         /// </para>
+        ///  
+        /// <para>
+        /// Your identity provider can limit which roles you can assume, by including the <c>https://aws.amazon.com/roles</c>
+        /// claim in the identity token. When the token carries that claim, the claim's list of
+        /// role ARNs must include the value of this parameter. Otherwise, STS returns <c>InvalidIdentityToken</c>.
+        /// When the token does not carry the claim, only the role's trust policy limits which
+        /// roles you can assume.
+        /// </para>
+        ///  
+        /// <para>
+        /// When the claim authorizes the role, STS sets the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-sts">
+        /// <c>sts:RoleAuthorizedByIdp</c> </a> condition key to <c>true</c> for the request.
+        /// A role trust policy or a resource control policy can require that value. Requiring
+        /// it means you can assume the role only when your provider named the role in the token.
+        /// </para>
         ///  <note> 
         /// <para>
         /// Additional considerations apply to Amazon Cognito identity pools that assume <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html">cross-account
@@ -305,6 +336,22 @@ namespace Amazon.SecurityToken.Model
         /// </para>
         ///  
         /// <para>
+        /// Your identity provider can name the session instead, by including the <c>https://aws.amazon.com/role_session_name</c>
+        /// claim in the identity token. When the token carries that claim, its value names the
+        /// session; otherwise the <c>RoleSessionName</c> parameter names it. You must supply
+        /// one or the other, and if you supply both they must match exactly, including letter
+        /// case. STS returns <c>ValidationError</c> when the request omits the <c>RoleSessionName</c>
+        /// parameter and the token carries no <c>role_session_name</c> claim, or when the two
+        /// disagree.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>role_session_name</c> claim must meet the same length and character constraints
+        /// as the <c>RoleSessionName</c> parameter. STS returns <c>InvalidIdentityToken</c> when
+        /// the claim falls outside them.
+        /// </para>
+        ///  
+        /// <para>
         /// For security purposes, administrators can view this field in <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration_signin-tempcreds">CloudTrail
         /// logs</a> to help identify who performed an action in Amazon Web Services. Your administrator
         /// might require that you specify your user name as the session name when you assume
@@ -318,7 +365,7 @@ namespace Amazon.SecurityToken.Model
         /// underscores or any of the following characters: =,.@-
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 2, Max = 64)]
+        [AWSProperty(Min = 2, Max = 64)]
         public string RoleSessionName { get; set; }
 
         /// <summary>

@@ -137,6 +137,13 @@ namespace Amazon.MarketplaceCatalog.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("PrincipalOfferSummary", targetDepth, ref reader))
+                {
+                    var unmarshaller = PrincipalOfferSummaryUnmarshaller.Instance;
+                    unmarshalledObject.PrincipalOfferSummary = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("ResaleAuthorizationSummary", targetDepth, ref reader))
                 {
                     var unmarshaller = ResaleAuthorizationSummaryUnmarshaller.Instance;

@@ -11,7 +11,7 @@ namespace SmithyDotNet.Generator.Writers.Serialization;
 /// members serialized into <c>request.Parameters</c> by <see cref="QueryBodyMemberMarshaller"/> (inline and
 /// recursive — awsQuery has no per-structure marshaller class). The runtime writes the parameters to the
 /// request body. There are no HTTP binding traits, no XML body, and no per-operation Content-Type (the
-/// runtime sets <c>application/x-www-form-urlencoded</c>). Mirrors C2J's <c>AWSQueryRequestMarshaller.tt</c>.
+/// runtime sets <c>application/x-www-form-urlencoded</c>).
 /// </summary>
 public sealed class QueryRequestMarshallerWriter(GenerationContext context, string modelFileName)
 {

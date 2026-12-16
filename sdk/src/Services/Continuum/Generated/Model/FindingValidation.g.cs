@@ -30,14 +30,17 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// A validator's assessment of a finding. Present only when validation actually ran --
+    /// A validator's assessment of a finding. Present only when validation actually ran —
     /// absent for finding types that are ingested untested, rather than reporting a verdict
     /// Continuum did not reach.
     /// </summary>
     public partial class FindingValidation
     {
         /// <summary>
-        /// Gets and sets the property BlockingReason. Why the validator reached that verdict.
+        /// Gets and sets the property BlockingReason. 
+        /// <para>
+        /// Why a validator rejected a finding. NONE accompanies a true positive.
+        /// </para>
         /// </summary>
         public FindingBlockingReason BlockingReason { get; set; }
 
@@ -47,10 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBlockingReason() => this.BlockingReason != null;
 
         /// <summary>
-        /// Gets and sets the property Confidence. The validator's confidence, from 0.0 to 1.0
-        /// inclusive. Advisory: it does not drive Continuum's own routing decisions. The range
-        /// is enforced server-side, not by a @range trait -- the smithy-rs server SDK does not
-        /// support range constraints on double shapes (smithy-rs#2007).
+        /// Gets and sets the property Confidence. 
+        /// <para>
+        /// The confidence.
+        /// </para>
         /// </summary>
         public double? Confidence { get; set; }
 
@@ -60,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfidence() => this.Confidence.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Evidence. Code citations supporting the verdict.
+        /// Gets and sets the property Evidence. 
+        /// <para>
+        /// The evidence.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -77,8 +83,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEvidence() => this.Evidence != null && (this.Evidence.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property MitigatingControls. Controls the validator found that reduce
-        /// exploitability.
+        /// Gets and sets the property MitigatingControls. 
+        /// <para>
+        /// The mitigating Controls.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -95,8 +103,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMitigatingControls() => this.MitigatingControls != null && (this.MitigatingControls.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Preconditions. Conditions exploitation depends on, which
-        /// bound the severity.
+        /// Gets and sets the property Preconditions. 
+        /// <para>
+        /// The preconditions.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -113,7 +123,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPreconditions() => this.Preconditions != null && (this.Preconditions.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property Rationale. The validator's reasoning.
+        /// Gets and sets the property Rationale. 
+        /// <para>
+        /// The rationale.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 65536)]
         public string Rationale { get; set; }
@@ -124,7 +137,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetRationale() => this.Rationale != null;
 
         /// <summary>
-        /// Gets and sets the property SeverityAdjustment. The validator's severity conclusion.
+        /// Gets and sets the property SeverityAdjustment. 
+        /// <para>
+        /// A validator's severity conclusion. UNCHANGED means the producer's reported severity
+        /// stands.
+        /// </para>
         /// </summary>
         public FindingSeverityAdjustment SeverityAdjustment { get; set; }
 
@@ -134,7 +151,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetSeverityAdjustment() => this.SeverityAdjustment != null;
 
         /// <summary>
-        /// Gets and sets the property Verdict. The validator's conclusion.
+        /// Gets and sets the property Verdict. 
+        /// <para>
+        /// A validator's conclusion about whether a finding is real.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public FindingVerdict Verdict { get; set; }

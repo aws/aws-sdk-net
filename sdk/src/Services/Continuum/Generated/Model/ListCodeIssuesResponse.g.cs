@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ListCodeIssuesResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Items. The issues in the environment, ordered by issueId
-        /// descending.
+        /// Gets and sets the property Items. 
+        /// <para>
+        /// The items.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This

@@ -31,8 +31,8 @@ namespace Amazon.PaymentCryptographyData.Model
 {
     /// <summary>
     /// Container for the parameters to the EncryptData operation. Encrypts plaintext data
-    /// to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or
-    /// EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
+    /// to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT,
+    /// EMV, or DK (ZKA)) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
     /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. <para>
     /// You can generate an encryption key within Amazon Web Services Payment Cryptography
     /// by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a>.
@@ -60,8 +60,11 @@ namespace Amazon.PaymentCryptographyData.Model
     /// with <c>KeyModesOfUse</c> set to <c>DeriveKey</c>, or you can generate a new DUKPT
     /// key by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a>.
     /// To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your
-    /// account with <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. </para> <para> For information
-    /// about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
+    /// account with <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. </para> <para> To encrypt
+    /// using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your
+    /// account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+    /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. </para>
+    /// <para> For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
     /// User Guide</i>. </para> <para> <b>Cross-account use</b>: This operation supports cross-account

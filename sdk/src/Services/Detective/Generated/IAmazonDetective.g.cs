@@ -50,7 +50,7 @@ namespace Amazon.Detective
     /// </para>
     ///  
     /// <para>
-    /// Detective is also integrated with Organizations. The organization management account
+    ///  Detective is also integrated with Organizations. The organization management account
     /// designates the Detective administrator account for the organization. That account
     /// becomes the administrator account for the organization behavior graph. The Detective
     /// administrator account is also the delegated administrator account for Detective in
@@ -135,7 +135,7 @@ namespace Amazon.Detective
     ///  </li> </ul> 
     /// <para>
     /// All API actions are logged as CloudTrail events. See <a href="https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html">Logging
-    /// Detective API Calls with CloudTrail</a>.
+    /// Detective API Calls with CloudTrail </a>.
     /// </para>
     ///  <note> 
     /// <para>
@@ -1539,6 +1539,12 @@ namespace Amazon.Detective
         /// <summary>
         /// Returns information about the Detective administrator account for an organization.
         /// Can only be called by the organization management account.
+        /// 
+        ///  
+        /// <para>
+        /// ListOrganizationAdminAccounts is authorized on the <c>detective:ListOrganizationAdminAccount</c>
+        /// identity-based action.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListOrganizationAdminAccounts service method.</param>
         /// <returns>The response from the ListOrganizationAdminAccounts service method, as returned by Detective.</returns>
@@ -1563,6 +1569,12 @@ namespace Amazon.Detective
         /// <summary>
         /// Returns information about the Detective administrator account for an organization.
         /// Can only be called by the organization management account.
+        /// 
+        ///  
+        /// <para>
+        /// ListOrganizationAdminAccounts is authorized on the <c>detective:ListOrganizationAdminAccount</c>
+        /// identity-based action.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListOrganizationAdminAccounts service method.</param>
         /// <param name="cancellationToken">

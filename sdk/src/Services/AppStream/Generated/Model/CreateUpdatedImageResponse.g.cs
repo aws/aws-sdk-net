@@ -48,7 +48,10 @@ namespace Amazon.AppStream.Model
         internal bool IsSetCanUpdateImage() => this.CanUpdateImage.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Image.
+        /// Gets and sets the property Image. 
+        /// <para>
+        /// Information about the image.
+        /// </para>
         /// </summary>
         public Image Image { get; set; }
 

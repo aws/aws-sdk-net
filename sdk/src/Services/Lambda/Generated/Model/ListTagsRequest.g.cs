@@ -30,17 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Lambda.Model
 {
     /// <summary>
-    /// Container for the parameters to the ListTags operation. Returns a function, event
-    /// source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>.
-    /// You can also view function tags with <a>GetFunction</a>.
+    /// Container for the parameters to the ListTags operation. Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
+    /// of a function, event source mapping, code signing configuration, capacity provider,
+    /// network connector, customer-managed runtime, or layer. You can also view function
+    /// tags with <a>GetFunction</a>.
     /// </summary>
     public partial class ListTagsRequest : AmazonLambdaRequest
     {
         /// <summary>
         /// Gets and sets the property Resource. 
         /// <para>
-        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags
-        /// to function aliases or versions.
+        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions
+        /// or aliases, for example function versions or function aliases.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 10000)]

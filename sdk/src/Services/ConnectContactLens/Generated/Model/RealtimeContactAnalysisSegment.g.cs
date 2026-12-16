@@ -35,6 +35,20 @@ namespace Amazon.ConnectContactLens.Model
     public partial class RealtimeContactAnalysisSegment
     {
         /// <summary>
+        /// Gets and sets the property AutomatedInteractionSummary. 
+        /// <para>
+        /// Information about the automated interaction summary. This summary describes the self-service
+        /// part of the contact, before the contact reaches an agent.
+        /// </para>
+        /// </summary>
+        public AutomatedInteractionSummary AutomatedInteractionSummary { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AutomatedInteractionSummary property is set.
+        /// </summary>
+        internal bool IsSetAutomatedInteractionSummary() => this.AutomatedInteractionSummary != null;
+
+        /// <summary>
         /// Gets and sets the property Categories. 
         /// <para>
         /// The matched category rules.

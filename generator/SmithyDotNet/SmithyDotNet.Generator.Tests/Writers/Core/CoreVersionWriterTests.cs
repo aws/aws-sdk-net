@@ -49,4 +49,12 @@ public class CoreVersionWriterTests
 
         Assert.Equal(TargetPlatforms.Platforms.Count, Writer.WriteNuspec().Split(dependency).Length - 1);
     }
+
+    // Core references System.IO.Hashing on every target, so a framework the dependency table has no entry for (a new
+    // target, or a mistyped one as in https://github.com/aws/aws-sdk-net/issues/4621) must still depend on it.
+    [Fact]
+    public void UnlistedTargetFrameworkStillDependsOnHashing()
+    {
+        Assert.Contains(CoreNuspecDependencies.For("unlisted"), dependency => dependency.Id == "System.IO.Hashing");
+    }
 }

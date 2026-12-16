@@ -2797,6 +2797,11 @@ namespace Amazon.CleanRooms
         public static readonly ProtectedJobWorkerComputeType CR4X = new ProtectedJobWorkerComputeType("CR.4X");
 
         /// <summary>
+        /// Constant CR8X for ProtectedJobWorkerComputeType
+        /// </summary>
+        public static readonly ProtectedJobWorkerComputeType CR8X = new ProtectedJobWorkerComputeType("CR.8X");
+
+        /// <summary>
         /// Constructs a custom ProtectedJobWorkerComputeType for a value not among the defined constants.
         /// </summary>
         public ProtectedJobWorkerComputeType(string value) : base(value) { }

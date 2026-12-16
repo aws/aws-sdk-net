@@ -21,6 +21,8 @@ using System.Collections.Generic;
 using Amazon.Runtime;
 using Amazon.Runtime.Endpoints;
 using static Amazon.Runtime.Internal.Endpoints.StandardLibrary.Fn;
+using Amazon.Runtime.Internal.Endpoints;
+using Amazon.Runtime.Internal.Endpoints.StandardLibrary;
 using Amazon.AppConfigCloudExtension.Endpoints;
 
 namespace Amazon.AppConfigCloudExtension.Internal
@@ -31,10 +33,23 @@ namespace Amazon.AppConfigCloudExtension.Internal
     /// Resolves endpoint for given set of <see cref="AppConfigCloudExtensionEndpointParameters"/>.
     /// Can throw <see cref="AmazonClientException"/> if endpoint resolution is unsuccessful.
     /// </summary>
-    public class AmazonAppConfigCloudExtensionEndpointProvider : IEndpointProvider
+    public class AmazonAppConfigCloudExtensionEndpointProvider : IEndpointProvider, IBddConditionEvaluator<AmazonAppConfigCloudExtensionEndpointProvider.Context>
     {
+        private sealed class Context
+        {
+            public AppConfigCloudExtensionEndpointParameters Parameters { get; }
+
+            public Context(AppConfigCloudExtensionEndpointParameters parameters)
+            {
+                Parameters = parameters;
+            }
+        }
+
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAX14QEF9eEC");
+        private const int Root = 2;
+
         /// <summary>
-        /// Resolve endpoint for AppConfigCloudExtensionEndpointParameters
+        /// Resolves the endpoint for AppConfigCloudExtensionEndpointParameters.
         /// </summary>
         public Endpoint ResolveEndpoint(EndpointParameters parameters)
         {
@@ -42,16 +57,33 @@ namespace Amazon.AppConfigCloudExtension.Internal
             {
                 throw new ArgumentNullException("parameters");
             }
+            var typed = (AppConfigCloudExtensionEndpointParameters)parameters;
 
-            var refs = new Dictionary<string, object>()
+            var context = new Context(typed);
+            var result = BddEvaluator.Evaluate(Nodes, Root, this, context);
+            switch (result)
             {
-                ["Endpoint"] = parameters["Endpoint"],
-            };
-            if (IsSet(refs["Endpoint"]))
-            {
-                return new Endpoint((string)refs["Endpoint"], InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+                case 1:
+                    return new Endpoint(context.Parameters.Endpoint);
+                case 2:
+                    return new Endpoint("http://localhost:5333/appconfig");
+                default:
+                    throw new AmazonClientException("Cannot resolve endpoint");
             }
-            return new Endpoint("http://localhost:5333/appconfig", InterpolateJson(@"", refs), InterpolateJson(@"", refs));
+        }
+
+        /// <summary>
+        /// Evaluates the BDD condition at <paramref name="conditionIndex"/> against the context.
+        /// </summary>
+        bool IBddConditionEvaluator<Context>.EvaluateCondition(int conditionIndex, Context context)
+        {
+            switch (conditionIndex)
+            {
+                case 0:
+                    return IsSet(context.Parameters.Endpoint);
+                default:
+                    throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
+            }
         }
     }
 }

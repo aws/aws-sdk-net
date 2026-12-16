@@ -30,15 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCore.Model
 {
     /// <summary>
-    /// A merchant (payee) that receives the payment. Copied into the Payment Mandate `payee`
-    /// from trusted server state when the buyer confirms; the agent does not supply it at
-    /// authorization.
+    /// The merchant (payee) that receives a payment.
     /// </summary>
     public partial class Merchant
     {
         /// <summary>
-        /// Gets and sets the property Name. The merchant name. The widget shows it to the buyer
-        /// on the Trusted Surface.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the merchant. The buyer approval widget shows it to the buyer.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 256)]
         public string Name { get; set; }
@@ -49,8 +49,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property Website. The optional website URL. The widget shows it
-        /// so the buyer can confirm the payee.
+        /// Gets and sets the property Website. 
+        /// <para>
+        /// The website URL of the merchant. The buyer approval widget shows it so that the buyer
+        /// can confirm who they are paying.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string Website { get; set; }

@@ -64,6 +64,12 @@ namespace Amazon.BedrockAgentCoreControl.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.DefaultReturnUrl);
             }
 
+            if (requestObject.IsSetEnableScopeDiscovery())
+            {
+                context.Writer.WritePropertyName("enableScopeDiscovery");
+                context.Writer.WriteBooleanValue(requestObject.EnableScopeDiscovery.Value);
+            }
+
             if (requestObject.IsSetGrantType())
             {
                 context.Writer.WritePropertyName("grantType");

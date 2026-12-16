@@ -51,7 +51,7 @@ namespace Amazon.SageMaker.Model
         /// Gets and sets the property InstanceTypes. 
         /// <para>
         /// The list of instance types to consider for recommendations. You can specify up to
-        /// 3 instance types.
+        /// 3 instance types, each at most once.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -67,5 +67,20 @@ namespace Amazon.SageMaker.Model
         /// Checks to see if the InstanceTypes property is set.
         /// </summary>
         internal bool IsSetInstanceTypes() => this.InstanceTypes != null && (this.InstanceTypes.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property ResourceLimits. 
+        /// <para>
+        /// Limits on the resources a recommended deployment may use. The service chooses each
+        /// candidate's layout within them. Available where numeric performance targets are enabled.
+        /// Absent means no limit. These limits cap the recommended deployment.
+        /// </para>
+        /// </summary>
+        public AIRecommendationResourceLimits ResourceLimits { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResourceLimits property is set.
+        /// </summary>
+        internal bool IsSetResourceLimits() => this.ResourceLimits != null;
     }
 }

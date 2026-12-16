@@ -48,5 +48,19 @@ namespace Amazon.S3Tables.Model
         /// Checks to see if the DestinationTableBucketARN property is set.
         /// </summary>
         internal bool IsSetDestinationTableBucketARN() => this.DestinationTableBucketARN != null;
+
+        /// <summary>
+        /// Gets and sets the property Metrics. 
+        /// <para>
+        /// The replication metrics configuration for a destination. If you don't specify <c>metrics</c>,
+        /// Amazon S3 Tables doesn't publish replication metrics for the destination.
+        /// </para>
+        /// </summary>
+        public ReplicationMetrics Metrics { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Metrics property is set.
+        /// </summary>
+        internal bool IsSetMetrics() => this.Metrics != null;
     }
 }

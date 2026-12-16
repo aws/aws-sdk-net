@@ -36,7 +36,10 @@ namespace Amazon.SageMaker.Model
     public partial class LeaderboardCandidateDimension
     {
         /// <summary>
-        /// Gets and sets the property Key. The dimension key.
+        /// Gets and sets the property Key. 
+        /// <para>
+        /// The dimension key.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string Key { get; set; }
@@ -47,8 +50,10 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetKey() => this.Key != null;
 
         /// <summary>
-        /// Gets and sets the property Value. The dimension value. The required format depends
-        /// on the key.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The dimension value. The required format depends on the key.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 2048)]
         public string Value { get; set; }

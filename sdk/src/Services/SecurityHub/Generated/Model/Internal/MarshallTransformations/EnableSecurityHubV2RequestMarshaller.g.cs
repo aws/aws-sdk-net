@@ -68,6 +68,11 @@ namespace Amazon.SecurityHub.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetSecurityHubPlan())
+            {
+                context.Writer.WritePropertyName("SecurityHubPlan");
+                context.Writer.WriteStringValue(publicRequest.SecurityHubPlan);
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("Tags");

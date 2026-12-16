@@ -50,7 +50,8 @@ namespace Amazon.PaymentCryptographyData
 #if NETFRAMEWORK
         /// <summary>
         /// Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA),
-        /// or derived (DUKPT or EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html">Decrypt
+        /// or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information,
+        /// see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html">Decrypt
         /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
         /// 
         ///  
@@ -80,6 +81,12 @@ namespace Amazon.PaymentCryptographyData
         /// <c>TDES</c> and <c>AES</c> algorithms. For EMV decryption, Amazon Web Services Payment
         /// Cryptography supports <c>TDES</c> algorithms. For asymmetric decryption, Amazon Web
         /// Services Payment Cryptography supports <c>RSA</c>. 
+        /// </para>
+        ///  
+        /// <para>
+        /// To decrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA)
+        /// key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+        /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
         /// </para>
         ///  
         /// <para>
@@ -143,7 +150,8 @@ namespace Amazon.PaymentCryptographyData
 
         /// <summary>
         /// Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA),
-        /// or derived (DUKPT or EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html">Decrypt
+        /// or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information,
+        /// see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html">Decrypt
         /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
         /// 
         ///  
@@ -173,6 +181,12 @@ namespace Amazon.PaymentCryptographyData
         /// <c>TDES</c> and <c>AES</c> algorithms. For EMV decryption, Amazon Web Services Payment
         /// Cryptography supports <c>TDES</c> algorithms. For asymmetric decryption, Amazon Web
         /// Services Payment Cryptography supports <c>RSA</c>. 
+        /// </para>
+        ///  
+        /// <para>
+        /// To decrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA)
+        /// key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+        /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
         /// </para>
         ///  
         /// <para>
@@ -239,7 +253,8 @@ namespace Amazon.PaymentCryptographyData
 #if NETFRAMEWORK
         /// <summary>
         /// Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA),
-        /// or derived (DUKPT or EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
+        /// or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information,
+        /// see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
         /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
         /// 
         ///  
@@ -287,6 +302,12 @@ namespace Amazon.PaymentCryptographyData
         /// DUKPT key by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a>.
         /// To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your
         /// account with <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To encrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA)
+        /// key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+        /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
         /// </para>
         ///  
         /// <para>
@@ -348,7 +369,8 @@ namespace Amazon.PaymentCryptographyData
 
         /// <summary>
         /// Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA),
-        /// or derived (DUKPT or EMV) encryption key scheme. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
+        /// or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information,
+        /// see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html">Encrypt
         /// data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
         /// 
         ///  
@@ -396,6 +418,12 @@ namespace Amazon.PaymentCryptographyData
         /// DUKPT key by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a>.
         /// To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your
         /// account with <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To encrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA)
+        /// key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+        /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
         /// </para>
         ///  
         /// <para>
@@ -891,6 +919,12 @@ namespace Amazon.PaymentCryptographyData
         /// </para>
         ///  
         /// <para>
+        /// To generate a MAC using DK (ZKA) session key derivation, you must already have a DK
+        /// (ZKA) key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>,
+        /// <c>KeyAlgorithm</c> set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
         /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
         /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
@@ -952,6 +986,12 @@ namespace Amazon.PaymentCryptographyData
         /// attributes and algorithm to the associated values. The MAC generation encryption key
         /// must have valid values for <c>KeyUsage</c> such as <c>TR31_M7_HMAC_KEY</c> for HMAC
         /// generation, and the key must have <c>KeyModesOfUse</c> set to <c>Generate</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To generate a MAC using DK (ZKA) session key derivation, you must already have a DK
+        /// (ZKA) key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>,
+        /// <c>KeyAlgorithm</c> set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
         /// </para>
         ///  
         /// <para>
@@ -1693,8 +1733,9 @@ namespace Amazon.PaymentCryptographyData
         /// </para>
         ///  
         /// <para>
-        /// Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH
-        /// (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+        /// Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH (Elliptic
+        /// Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key derivation
+        /// for this operation.
         /// </para>
         ///  
         /// <para>
@@ -1716,6 +1757,15 @@ namespace Amazon.PaymentCryptographyData
         /// to a ECDH derived encryption key. For more information on establishing ECDH derived
         /// keys, see the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html">Creating
         /// keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key in your
+        /// account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+        /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. Only one
+        /// side of the translation can use a DK (ZKA) key, and the PIN block on that side must
+        /// use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies
+        /// <c>IncomingAs2805Attributes</c>.
         /// </para>
         ///  
         /// <para>
@@ -1794,8 +1844,9 @@ namespace Amazon.PaymentCryptographyData
         /// </para>
         ///  
         /// <para>
-        /// Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH
-        /// (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+        /// Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH (Elliptic
+        /// Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key derivation
+        /// for this operation.
         /// </para>
         ///  
         /// <para>
@@ -1817,6 +1868,15 @@ namespace Amazon.PaymentCryptographyData
         /// to a ECDH derived encryption key. For more information on establishing ECDH derived
         /// keys, see the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html">Creating
         /// keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key in your
+        /// account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+        /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. Only one
+        /// side of the translation can use a DK (ZKA) key, and the PIN block on that side must
+        /// use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies
+        /// <c>IncomingAs2805Attributes</c>.
         /// </para>
         ///  
         /// <para>
@@ -2186,6 +2246,12 @@ namespace Amazon.PaymentCryptographyData
         /// </para>
         ///  
         /// <para>
+        /// To verify a MAC using DK (ZKA) session key derivation, you must already have a DK
+        /// (ZKA) key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>,
+        /// <c>KeyAlgorithm</c> set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
         /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
         /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
@@ -2244,6 +2310,12 @@ namespace Amazon.PaymentCryptographyData
         /// </para>
         ///  
         /// <para>
+        /// To verify a MAC using DK (ZKA) session key derivation, you must already have a DK
+        /// (ZKA) key in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>,
+        /// <c>KeyAlgorithm</c> set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
         /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
         /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
@@ -2294,16 +2366,18 @@ namespace Amazon.PaymentCryptographyData
 #if NETFRAMEWORK
         /// <summary>
         /// Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA
-        /// PVV and IBM3624. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
+        /// PVV, IBM3624, and stored PIN block comparison. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
         /// PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// This operation verifies PIN data for user payment card. A card holder PIN data is
-        /// never transmitted in clear to or from Amazon Web Services Payment Cryptography. This
-        /// operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then
-        /// encrypts it using PIN Encryption Key (PEK) to create an <c>EncryptedPinBlock</c> for
-        /// transmission from Amazon Web Services Payment Cryptography. 
+        /// A card holder PIN data is never transmitted in clear to or from Amazon Web Services
+        /// Payment Cryptography. For VISA PVV and IBM3624 methods, this operation uses a PIN
+        /// Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key
+        /// (PEK) to decrypt the incoming <c>EncryptedPinBlock</c>. For the stored PIN block comparison
+        /// method, both keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+        /// Cryptography compares the PIN in the incoming <c>EncryptedPinBlock</c> with the PIN
+        /// in the stored encrypted PIN block.
         /// </para>
         ///  
         /// <para>
@@ -2358,16 +2432,18 @@ namespace Amazon.PaymentCryptographyData
 
         /// <summary>
         /// Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA
-        /// PVV and IBM3624. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
+        /// PVV, IBM3624, and stored PIN block comparison. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html">Verify
         /// PIN data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
         /// 
         ///  
         /// <para>
-        /// This operation verifies PIN data for user payment card. A card holder PIN data is
-        /// never transmitted in clear to or from Amazon Web Services Payment Cryptography. This
-        /// operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then
-        /// encrypts it using PIN Encryption Key (PEK) to create an <c>EncryptedPinBlock</c> for
-        /// transmission from Amazon Web Services Payment Cryptography. 
+        /// A card holder PIN data is never transmitted in clear to or from Amazon Web Services
+        /// Payment Cryptography. For VISA PVV and IBM3624 methods, this operation uses a PIN
+        /// Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key
+        /// (PEK) to decrypt the incoming <c>EncryptedPinBlock</c>. For the stored PIN block comparison
+        /// method, both keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+        /// Cryptography compares the PIN in the incoming <c>EncryptedPinBlock</c> with the PIN
+        /// in the stored encrypted PIN block.
         /// </para>
         ///  
         /// <para>

@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class AssociateCollectorResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property AssociatedCollector. The Collector identifier and ARN validated
-        /// by this operation.
+        /// Gets and sets the property AssociatedCollector. 
+        /// <para>
+        /// The associated Collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public AssociatedCollector AssociatedCollector { get; set; }
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetAssociatedCollector() => this.AssociatedCollector != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentArn. The ARN of the Environment making the association.
+        /// Gets and sets the property EnvironmentArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string EnvironmentArn { get; set; }
@@ -58,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentArn() => this.EnvironmentArn != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the Environment
-        /// making the association.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }

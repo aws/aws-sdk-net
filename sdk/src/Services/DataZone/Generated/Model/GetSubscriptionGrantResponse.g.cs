@@ -151,6 +151,32 @@ namespace Amazon.DataZone.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
+        /// Gets and sets the property SubscribedLocation. 
+        /// <para>
+        /// The location in which the subscription grant is fulfilled.
+        /// </para>
+        /// </summary>
+        public SubscribedLocation SubscribedLocation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubscribedLocation property is set.
+        /// </summary>
+        internal bool IsSetSubscribedLocation() => this.SubscribedLocation != null;
+
+        /// <summary>
+        /// Gets and sets the property SubscribedPrincipal. 
+        /// <para>
+        /// The principal that has the subscription grant.
+        /// </para>
+        /// </summary>
+        public SubscribedPrincipal SubscribedPrincipal { get; set; }
+
+        /// <summary>
+        /// Checks to see if the SubscribedPrincipal property is set.
+        /// </summary>
+        internal bool IsSetSubscribedPrincipal() => this.SubscribedPrincipal != null;
+
+        /// <summary>
         /// Gets and sets the property SubscriptionId. 
         /// <para>
         /// The identifier of the subscription.

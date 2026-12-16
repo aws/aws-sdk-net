@@ -37,6 +37,48 @@
     <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchDeletePentestsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchGetPentestFindingsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchGetPentestJobTasksRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchGetPentestJobsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchGetPentestThreatModelRunsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchGetPentestThreatsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.BatchGetPentestsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.CreateCodeFindingRequest.ClientToken</property>
     <min>1</min>
     <max>128</max>
@@ -169,6 +211,20 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePentestRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePentestRequest.ServiceRole</property>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/(service-role/)?[a-zA-Z0-9+=,.@_/-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.CreatePentestResponse.ServiceRole</property>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/(service-role/)?[a-zA-Z0-9+=,.@_/-]{1,64}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.CreateSupplyChainPolicyRequest.ClientToken</property>
@@ -905,6 +961,195 @@
     <max>2048</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestActorMessagesRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestActorMessagesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestActorMessagesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestActorMessagesResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestDiscoveredEndpointsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestDiscoveredEndpointsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestDiscoveredEndpointsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestDiscoveredEndpointsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestFindingsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestFindingsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestFindingsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestFindingsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestIntegratedResourcesRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestIntegratedResourcesRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestIntegratedResourcesRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestIntegratedResourcesResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobTasksRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobTasksRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobTasksRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobTasksResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestJobsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatModelRunsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatModelRunsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatModelRunsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatModelRunsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestThreatsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestsRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListPentestsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Continuum.Model.ListSupplyChainPoliciesRequest.MaxResults</property>
     <min>1</min>
     <max>100</max>
@@ -939,6 +1184,21 @@
     <min>1</min>
     <max>2048</max>
     <pattern>^arn:aws(-[a-z]+)*:continuum:[a-z0-9-]+:[0-9]{12}:[a-z][a-z-]*/.+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListTargetDomainsRequest.MaxResults</property>
+    <min>1</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListTargetDomainsRequest.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.ListTargetDomainsResponse.NextToken</property>
+    <min>1</min>
+    <max>2048</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.PutResourcePolicyRequest.Arn</property>
@@ -987,6 +1247,36 @@
     <property>Amazon.Continuum.Model.StartIntegrationAuthorizationResponse.State</property>
     <min>1</min>
     <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.StartPentestCodeRemediationRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.StartPentestJobRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.StartPentestThreatModelRunRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.StopPentestJobRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.StopPentestThreatModelRunRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.TagResourceRequest.ResourceArn</property>
@@ -1092,6 +1382,32 @@
     <property>Amazon.Continuum.Model.UpdateIntegrationResponse.Name</property>
     <min>1</min>
     <max>255</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdatePentestRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdatePentestRequest.ServiceRole</property>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/(service-role/)?[a-zA-Z0-9+=,.@_/-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdatePentestResponse.ServiceRole</property>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/(service-role/)?[a-zA-Z0-9+=,.@_/-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdatePentestFindingRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.UpdatePentestIntegratedResourcesRequest.EnvironmentId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-z0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.UpdateSupplyChainPolicyRequest.Id</property>
@@ -1772,6 +2088,133 @@
     <min>1</min>
     <max>128</max>
     <pattern>^[a-zA-Z0-9_-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.Pentest.ServiceRole</property>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/(service-role/)?[a-zA-Z0-9+=,.@_/-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestCaCertificateSource.InlinePem</property>
+    <min>1</min>
+    <max>16384</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestClientCertificate.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[A-Za-z0-9][A-Za-z0-9\-_]*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryMetadata.InstanceUrl</property>
+    <min>8</min>
+    <max>2048</max>
+    <pattern>^https://[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]{1,5})?(/[a-zA-Z0-9._-]+)?/?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryMetadata.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryMetadata.Owner</property>
+    <min>1</min>
+    <max>40</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryMetadata.ProviderResourceId</property>
+    <min>1</min>
+    <max>200</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryMetadata.Reference</property>
+    <min>1</min>
+    <max>244</max>
+    <pattern>^[a-zA-Z0-9/._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryResource.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryResource.Owner</property>
+    <min>1</min>
+    <max>40</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitHubRepositoryResource.ProviderResourceId</property>
+    <min>1</min>
+    <max>200</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryMetadata.InstanceUrl</property>
+    <min>8</min>
+    <max>2048</max>
+    <pattern>^https://[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]{1,5})?(/[a-zA-Z0-9._-]+)?/?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryMetadata.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryMetadata.Namespace</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9/._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryMetadata.ProviderResourceId</property>
+    <min>1</min>
+    <max>200</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryMetadata.Reference</property>
+    <min>1</min>
+    <max>244</max>
+    <pattern>^[a-zA-Z0-9/._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryResource.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryResource.Namespace</property>
+    <min>1</min>
+    <max>255</max>
+    <pattern>^[a-zA-Z0-9/._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestGitLabRepositoryResource.ProviderResourceId</property>
+    <min>1</min>
+    <max>200</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestIntegratedRepository.ProviderResourceId</property>
+    <min>1</min>
+    <max>200</max>
+    <pattern>^[a-zA-Z0-9._-]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestJob.ServiceRole</property>
+    <pattern>^arn:(aws|aws-cn|aws-us-gov):iam::[0-9]{12}:role/(service-role/)?[a-zA-Z0-9+=,.@_/-]{1,64}$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Continuum.Model.PentestVpc.VpcArn</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^arn:[a-z0-9-]+:ec2:[a-z0-9-]+:[0-9]{12}:vpc/vpc-[a-z0-9]{8,17}$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Continuum.Model.PerFindingResult.FindingId</property>

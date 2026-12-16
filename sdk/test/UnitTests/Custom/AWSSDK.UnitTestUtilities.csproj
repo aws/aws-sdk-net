@@ -57,7 +57,6 @@
     <Compile Include="Runtime/PooledContentStreamTests.cs" />
     <Compile Include="Runtime/XMLEncodedBufferTextWriterTests.cs" />
     <Compile Include="Utils.cs" />
-    <Compile Include="ConstantClassTestBase.cs" />
     <Compile Include="CapacityManagerTests.cs" />
     <Compile Include="TestTools/**" />
     <Compile Remove="TestTools/Credentials" />
@@ -79,7 +78,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../../../generator/ServiceClientGeneratorLib/ServiceClientGeneratorLib.csproj" />
     <ProjectReference Include="../../Common/AWSSDK.CommonTest.csproj" />
   </ItemGroup>
   <ItemGroup Condition="$([MSBuild]::GetTargetFrameworkIdentifier('$(TargetFramework)')) == '.NETFramework'">

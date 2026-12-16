@@ -61,6 +61,20 @@ namespace Amazon.Connect.Model
         internal bool IsSetArn() => this.Arn != null;
 
         /// <summary>
+        /// Gets and sets the property ChannelsConfig. 
+        /// <para>
+        /// The Amazon Web Services Regions that are enabled for all channels, including queued
+        /// callbacks.
+        /// </para>
+        /// </summary>
+        public ChannelsConfig ChannelsConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ChannelsConfig property is set.
+        /// </summary>
+        internal bool IsSetChannelsConfig() => this.ChannelsConfig != null;
+
+        /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
         /// The identifier of the traffic distribution group. This can be the ID or the ARN if

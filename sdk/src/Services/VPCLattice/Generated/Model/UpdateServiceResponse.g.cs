@@ -119,6 +119,21 @@ namespace Amazon.VPCLattice.Model
         internal bool IsSetIdleTimeoutSeconds() => this.IdleTimeoutSeconds.HasValue;
 
         /// <summary>
+        /// Gets and sets the property MaxRequestDurationSeconds. 
+        /// <para>
+        /// The maximum amount of time, in seconds, that a request to the service can take before
+        /// VPC Lattice ends it.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 60, Max = 1800)]
+        public int? MaxRequestDurationSeconds { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MaxRequestDurationSeconds property is set.
+        /// </summary>
+        internal bool IsSetMaxRequestDurationSeconds() => this.MaxRequestDurationSeconds.HasValue;
+
+        /// <summary>
         /// Gets and sets the property Name. 
         /// <para>
         /// The name of the service.

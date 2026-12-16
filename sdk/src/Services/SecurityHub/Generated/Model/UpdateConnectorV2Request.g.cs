@@ -31,7 +31,9 @@ namespace Amazon.SecurityHub.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateConnectorV2 operation. Grants permission
-    /// to update a connectorV2 based on its id and input parameters.
+    /// to update a connectorV2 based on its id and input parameters. <para> To update an
+    /// Azure connector, the Security Hub Essentials plan must be enabled for your account.
+    /// Otherwise, this operation returns an <c>AccessDeniedException</c>. </para>
     /// </summary>
     public partial class UpdateConnectorV2Request : AmazonSecurityHubRequest
     {

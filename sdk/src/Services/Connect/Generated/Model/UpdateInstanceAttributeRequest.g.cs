@@ -58,6 +58,16 @@ namespace Amazon.Connect.Model
         /// automatically mutes agents while they're on hold and unmutes them when they resume
         /// the contact. Agents can't change their mute state while on hold.
         /// </para>
+        ///  </note> <note> 
+        /// <para>
+        /// If you set the attribute type <c>LIVE_SCREEN_MONITORING</c> to <c>true</c>, Amazon
+        /// Connect records live screen monitoring sessions. The instance must also have a storage
+        /// configuration for the <c>SCREEN_RECORDINGS</c> resource type.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.
+        /// </para>
         ///  </note>
         /// </summary>
         [AWSProperty(Required = true)]

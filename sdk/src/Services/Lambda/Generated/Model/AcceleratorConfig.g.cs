@@ -31,7 +31,9 @@ namespace Amazon.Lambda.Model
 {
     /// <summary>
     /// The accelerator resource settings for a Lambda execution environment, including the
-    /// amount of accelerator memory to allocate.
+    /// amount of accelerator memory to allocate. To use an accelerator, the function must
+    /// also have a capacity provider configuration (<c>CapacityProviderConfig</c>) for Lambda
+    /// Managed Instances.
     /// </summary>
     public partial class AcceleratorConfig
     {
@@ -40,7 +42,7 @@ namespace Amazon.Lambda.Model
         /// <para>
         /// The minimum amount of memory (in GB) of each accelerator device exposed to the execution
         /// environment. Lambda might allocate more, depending on the accelerator instance types
-        /// available.
+        /// available. Valid values: 3, 6, 12, 16, 24, 48.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

@@ -59,6 +59,13 @@ namespace Amazon.S3Tables.Model.Internal.MarshallTransformations
                     unmarshalledObject.DestinationTableBucketARN = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("metrics", targetDepth, ref reader))
+                {
+                    var unmarshaller = ReplicationMetricsUnmarshaller.Instance;
+                    unmarshalledObject.Metrics = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

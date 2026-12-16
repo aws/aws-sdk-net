@@ -31,12 +31,17 @@ namespace Amazon.InspectorScan.Model
 {
     /// <summary>
     /// Container for the parameters to the ScanSbom operation. Scans a provided CycloneDX
-    /// 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate
-    /// compatible SBOMs for your resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon
-    /// Inspector SBOM generator</a>. <note> <para> The output of this action reports NVD
-    /// and CVSS scores when NVD and CVSS scores are available. Because the output reports
-    /// both scores, you might notice a discrepency between them. However, you can triage
-    /// the severity of either score depending on the vendor of your choosing. </para> </note>
+    /// 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible
+    /// SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon
+    /// Inspector SBOM generator</a>. <para> The output of this action reports NVD and CVSS
+    /// scores when NVD and CVSS scores are available. Because the output reports both scores,
+    /// you might notice a discrepency between them. However, you can triage the severity
+    /// of either score depending on your chosen vendor. </para> <note> <para> This action
+    /// supports a maximum of 5,000 components per request and supports a maximum response
+    /// size of 10MB (compressed or uncompressed). </para> </note> <para> For information
+    /// about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported
+    /// operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>.
+    /// </para>
     /// </summary>
     public partial class ScanSbomRequest : AmazonInspectorScanRequest
     {
@@ -57,7 +62,7 @@ namespace Amazon.InspectorScan.Model
         /// Gets and sets the property Sbom. 
         /// <para>
         /// The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format.
-        /// This format limits you to passing 2000 components before throwing a <c>ValidException</c>
+        /// This format limits you to passing 5000 components before throwing a <c>ValidException</c>
         /// error.
         /// </para>
         /// </summary>
@@ -68,5 +73,47 @@ namespace Amazon.InspectorScan.Model
         /// Checks to see if the Sbom property is set.
         /// </summary>
         internal bool IsSetSbom() => !this.Sbom.IsNull();
+
+        /// <summary>
+        /// Gets and sets the property ScanDuplicates. 
+        /// <para>
+        /// Specifies whether to scan components that the SBOM identifies as duplicates. If <c>true</c>,
+        /// the scan includes them. If <c>false</c> or not set, the scan skips them.
+        /// </para>
+        /// </summary>
+        public bool? ScanDuplicates { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ScanDuplicates property is set.
+        /// </summary>
+        internal bool IsSetScanDuplicates() => this.ScanDuplicates.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property Truncated. 
+        /// <para>
+        /// Specifies whether to return only the ID and affected components for each vulnerability.
+        /// The default is <c>false</c>.
+        /// </para>
+        /// </summary>
+        public bool? Truncated { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Truncated property is set.
+        /// </summary>
+        internal bool IsSetTruncated() => this.Truncated.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property UseVendorAdvisories. 
+        /// <para>
+        /// Specifies whether to return vendor advisory IDs as vulnerabilities when available.
+        /// Currently supported for Amazon Linux 2023 only. The default is <c>false</c>.
+        /// </para>
+        /// </summary>
+        public bool? UseVendorAdvisories { get; set; }
+
+        /// <summary>
+        /// Checks to see if the UseVendorAdvisories property is set.
+        /// </summary>
+        internal bool IsSetUseVendorAdvisories() => this.UseVendorAdvisories.HasValue;
     }
 }

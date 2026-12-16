@@ -60,6 +60,13 @@ namespace Amazon.MarketplaceDiscovery.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("commitmentTerm", targetDepth, ref reader))
+                {
+                    var unmarshaller = CommitmentTermUnmarshaller.Instance;
+                    unmarshalledObject.CommitmentTerm = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("configurableUpfrontPricingTerm", targetDepth, ref reader))
                 {
                     var unmarshaller = ConfigurableUpfrontPricingTermUnmarshaller.Instance;

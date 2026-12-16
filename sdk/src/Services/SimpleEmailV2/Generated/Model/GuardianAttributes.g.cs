@@ -36,6 +36,31 @@ namespace Amazon.SimpleEmailV2.Model
     public partial class GuardianAttributes
     {
         /// <summary>
+        /// Gets and sets the property ActionMode. 
+        /// <para>
+        /// Eligible accounts can set the action mode for recommendations.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MANUAL</c> – Every change waits for you to accept it.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>AUTO</c> – Amazon SES applies eligible changes itself.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The default for eligible accounts is <c>MANUAL</c>.
+        /// </para>
+        /// </summary>
+        public RecommendationActionMode ActionMode { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ActionMode property is set.
+        /// </summary>
+        internal bool IsSetActionMode() => this.ActionMode != null;
+
+        /// <summary>
         /// Gets and sets the property OptimizedSharedDelivery. 
         /// <para>
         /// Specifies the status of your VDM optimized shared delivery. Can be one of the following:

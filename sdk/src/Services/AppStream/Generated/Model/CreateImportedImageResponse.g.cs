@@ -35,7 +35,10 @@ namespace Amazon.AppStream.Model
     public partial class CreateImportedImageResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Image.
+        /// Gets and sets the property Image. 
+        /// <para>
+        /// Information about the image.
+        /// </para>
         /// </summary>
         public Image Image { get; set; }
 

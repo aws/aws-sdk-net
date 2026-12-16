@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class SignalAttackerGainsDimension
     {
         /// <summary>
-        /// Gets and sets the property Basis. Where the producer's determination came from.
+        /// Gets and sets the property Basis. 
+        /// <para>
+        /// The basis.
+        /// </para>
         /// </summary>
         public SignalBasis Basis { get; set; }
 
@@ -45,8 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBasis() => this.Basis != null;
 
         /// <summary>
-        /// Gets and sets the property MissingInfo. What the producer could not determine, when
-        /// anything was missing.
+        /// Gets and sets the property MissingInfo. 
+        /// <para>
+        /// The missing Info.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 8192)]
         public string MissingInfo { get; set; }
@@ -57,7 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMissingInfo() => this.MissingInfo != null;
 
         /// <summary>
-        /// Gets and sets the property Reason. The producer's explanation.
+        /// Gets and sets the property Reason. 
+        /// <para>
+        /// The reason.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 8192)]
         public string Reason { get; set; }
@@ -68,8 +76,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetReason() => this.Reason != null;
 
         /// <summary>
-        /// Gets and sets the property Value. The capability exploitation grants. Absent when
-        /// the producer reported a value with no mapping yet.
+        /// Gets and sets the property Value. 
+        /// <para>
+        /// The value.
+        /// </para>
         /// </summary>
         public SignalAttackerGains Value { get; set; }
 

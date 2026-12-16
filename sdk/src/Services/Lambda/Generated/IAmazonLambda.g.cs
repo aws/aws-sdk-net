@@ -406,6 +406,91 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Cancels a job. The job status changes to <c>CANCELLING</c>, and then to <c>CANCELLED</c>.
+        /// If the job finishes before Lambda processes the cancellation, its status changes to
+        /// <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c> instead. Executions that the
+        /// job already stopped stay stopped.
+        /// 
+        ///  
+        /// <para>
+        /// If the job status is already <c>CANCELLING</c> or <c>CANCELLED</c>, this operation
+        /// returns a successful response with the current status. If the job already finished
+        /// with the status <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c>, this operation
+        /// returns a <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling
+        /// a job</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelDurableExecutionJob service method.</param>
+        /// <returns>The response from the CancelDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJob">REST API Reference for CancelDurableExecutionJob Operation</seealso>
+        CancelDurableExecutionJobResponse CancelDurableExecutionJob(CancelDurableExecutionJobRequest request);
+#endif
+
+        /// <summary>
+        /// Cancels a job. The job status changes to <c>CANCELLING</c>, and then to <c>CANCELLED</c>.
+        /// If the job finishes before Lambda processes the cancellation, its status changes to
+        /// <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c> instead. Executions that the
+        /// job already stopped stay stopped.
+        /// 
+        ///  
+        /// <para>
+        /// If the job status is already <c>CANCELLING</c> or <c>CANCELLED</c>, this operation
+        /// returns a successful response with the current status. If the job already finished
+        /// with the status <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c>, this operation
+        /// returns a <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling
+        /// a job</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelDurableExecutionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CancelDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJob">REST API Reference for CancelDurableExecutionJob Operation</seealso>
+        Task<CancelDurableExecutionJobResponse> CancelDurableExecutionJobAsync(CancelDurableExecutionJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Saves the progress of a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable
         /// function</a> execution during runtime. This API is used by the Lambda durable functions
         /// SDK to checkpoint completed steps and schedule asynchronous operations. You typically
@@ -1263,6 +1348,89 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. You can add a description and tags to the layer. You can use tags
+        /// with attribute-based access control (ABAC) to control access to the layer and its
+        /// versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
+        /// permissions based on attributes with ABAC authorization</a>. To add a version to the
+        /// layer, use <a>PublishLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, those versions become versions
+        /// of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions.
+        /// The versions and their permissions don't change. If a layer with this name already
+        /// exists, <c>CreateLayer</c> returns <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
+        /// to check when the <c>State</c> is <c>Active</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLayer service method.</param>
+        /// <returns>The response from the CreateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer">REST API Reference for CreateLayer Operation</seealso>
+        CreateLayerResponse CreateLayer(CreateLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. You can add a description and tags to the layer. You can use tags
+        /// with attribute-based access control (ABAC) to control access to the layer and its
+        /// versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
+        /// permissions based on attributes with ABAC authorization</a>. To add a version to the
+        /// layer, use <a>PublishLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, those versions become versions
+        /// of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions.
+        /// The versions and their permissions don't change. If a layer with this name already
+        /// exists, <c>CreateLayer</c> returns <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
+        /// to check when the <c>State</c> is <c>Active</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer">REST API Reference for CreateLayer Operation</seealso>
+        Task<CreateLayerResponse> CreateLayerAsync(CreateLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteAlias service method.</param>
@@ -1962,6 +2130,79 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource and all of its versions. Lambda also deletes the permissions of
+        /// each version and the tags of the layer.
+        /// 
+        ///  
+        /// <para>
+        /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
+        /// can't recover a deleted layer. After you delete a layer, it can take several minutes
+        /// before you can create a layer with the same name. If the layer name has versions but
+        /// no layer resource, <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLayer service method.</param>
+        /// <returns>The response from the DeleteLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer">REST API Reference for DeleteLayer Operation</seealso>
+        DeleteLayerResponse DeleteLayer(DeleteLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource and all of its versions. Lambda also deletes the permissions of
+        /// each version and the tags of the layer.
+        /// 
+        ///  
+        /// <para>
+        /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
+        /// can't recover a deleted layer. After you delete a layer, it can take several minutes
+        /// before you can create a layer with the same name. If the layer name has versions but
+        /// no layer resource, <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer">REST API Reference for DeleteLayer Operation</seealso>
+        Task<DeleteLayerResponse> DeleteLayerAsync(DeleteLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
         /// layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid
         /// breaking functions, a copy of the version remains in Lambda until no functions refer
@@ -2160,6 +2401,9 @@ namespace Amazon.Lambda
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetAccountSettings service method.</param>
         /// <returns>The response from the GetAccountSettings service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
         /// <exception cref="Amazon.Lambda.Model.ServiceException">
         /// The Lambda service encountered an internal error.
         /// </exception>
@@ -2180,6 +2424,9 @@ namespace Amazon.Lambda
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the GetAccountSettings service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
         /// <exception cref="Amazon.Lambda.Model.ServiceException">
         /// The Lambda service encountered an internal error.
         /// </exception>
@@ -2504,6 +2751,69 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionHistory">REST API Reference for GetDurableExecutionHistory Operation</seealso>
         Task<GetDurableExecutionHistoryResponse> GetDurableExecutionHistoryAsync(GetDurableExecutionHistoryRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns details about a job, including its status. For a <c>StopDurableExecutionsByFunction</c>
+        /// job, the response also includes the filters that you specified and how many executions
+        /// the job has stopped. Lambda keeps a job for at least 90 days after it finishes.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDurableExecutionJob service method.</param>
+        /// <returns>The response from the GetDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJob">REST API Reference for GetDurableExecutionJob Operation</seealso>
+        GetDurableExecutionJobResponse GetDurableExecutionJob(GetDurableExecutionJobRequest request);
+#endif
+
+        /// <summary>
+        /// Returns details about a job, including its status. For a <c>StopDurableExecutionsByFunction</c>
+        /// job, the response also includes the filters that you specified and how many executions
+        /// the job has stopped. Lambda keeps a job for at least 90 days after it finishes.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDurableExecutionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJob">REST API Reference for GetDurableExecutionJob Operation</seealso>
+        Task<GetDurableExecutionJobResponse> GetDurableExecutionJobAsync(GetDurableExecutionJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -3174,6 +3484,69 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetFunctionUrlConfig">REST API Reference for GetFunctionUrlConfig Operation</seealso>
         Task<GetFunctionUrlConfigResponse> GetFunctionUrlConfigAsync(GetFunctionUrlConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource, including its state and description. To get information about
+        /// a version of the layer, use <a>GetLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, GetLayer returns <c>ResourceNotFoundException</c>.
+        /// To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLayer service method.</param>
+        /// <returns>The response from the GetLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayer">REST API Reference for GetLayer Operation</seealso>
+        GetLayerResponse GetLayer(GetLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource, including its state and description. To get information about
+        /// a version of the layer, use <a>GetLayerVersion</a>.
+        /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, GetLayer returns <c>ResourceNotFoundException</c>.
+        /// To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayer">REST API Reference for GetLayer Operation</seealso>
+        Task<GetLayerResponse> GetLayerAsync(GetLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4535,6 +4908,83 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the jobs for a Lambda durable function, newest first. You can filter the results
+        /// by job status, job type, and whether the job is a dry run.
+        /// 
+        ///  
+        /// <para>
+        /// If you specify a version in <c>FunctionName</c> or <c>Qualifier</c>, this operation
+        /// returns only the jobs that you started for that version, not jobs that cover all versions.
+        /// If you don't specify a version, this operation returns every job for the function.
+        /// A job that you just started might not appear right away. To get a job by ID, call
+        /// <c>GetDurableExecutionJob</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDurableExecutionJobs service method.</param>
+        /// <returns>The response from the ListDurableExecutionJobs service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobs">REST API Reference for ListDurableExecutionJobs Operation</seealso>
+        ListDurableExecutionJobsResponse ListDurableExecutionJobs(ListDurableExecutionJobsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the jobs for a Lambda durable function, newest first. You can filter the results
+        /// by job status, job type, and whether the job is a dry run.
+        /// 
+        ///  
+        /// <para>
+        /// If you specify a version in <c>FunctionName</c> or <c>Qualifier</c>, this operation
+        /// returns only the jobs that you started for that version, not jobs that cover all versions.
+        /// If you don't specify a version, this operation returns every job for the function.
+        /// A job that you just started might not appear right away. To get a job by ID, call
+        /// <c>GetDurableExecutionJob</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDurableExecutionJobs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListDurableExecutionJobs service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobs">REST API Reference for ListDurableExecutionJobs Operation</seealso>
+        Task<ListDurableExecutionJobsResponse> ListDurableExecutionJobsAsync(ListDurableExecutionJobsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable
         /// executions</a> for a specified Lambda function. You can filter the results by execution
         /// name, status, and start time range. This API supports pagination for large result
@@ -5128,8 +5578,10 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns a function, event source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>.
-        /// You can also view function tags with <a>GetFunction</a>.
+        /// Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
+        /// of a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer. You can also view function
+        /// tags with <a>GetFunction</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTags service method.</param>
         /// <returns>The response from the ListTags service method, as returned by Lambda.</returns>
@@ -5151,8 +5603,10 @@ namespace Amazon.Lambda
 #endif
 
         /// <summary>
-        /// Returns a function, event source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>.
-        /// You can also view function tags with <a>GetFunction</a>.
+        /// Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
+        /// of a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer. You can also view function
+        /// tags with <a>GetFunction</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTags service method.</param>
         /// <param name="cancellationToken">
@@ -5272,6 +5726,12 @@ namespace Amazon.Lambda
         /// <exception cref="Amazon.Lambda.Model.ServiceException">
         /// The Lambda service encountered an internal error.
         /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. For more information about Lambda service
+        /// quotas, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html">Lambda
+        /// quotas</a>. To request a quota increase, see <a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html">Requesting
+        /// a quota increase</a> in the <i>Service Quotas User Guide</i>.
+        /// </exception>
         /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
         /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
         /// quotas</a>.
@@ -5327,6 +5787,12 @@ namespace Amazon.Lambda
         /// </exception>
         /// <exception cref="Amazon.Lambda.Model.ServiceException">
         /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. For more information about Lambda service
+        /// quotas, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html">Lambda
+        /// quotas</a>. To request a quota increase, see <a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html">Requesting
+        /// a quota increase</a> in the <i>Service Quotas User Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
         /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
@@ -6296,6 +6762,9 @@ namespace Amazon.Lambda
         /// The resource-based policy you tried to add to the Lambda resource would grant public
         /// access to it, which isn't allowed.
         /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
         /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
         /// The resource specified in the request does not exist.
         /// </exception>
@@ -6341,6 +6810,9 @@ namespace Amazon.Lambda
         /// <exception cref="Amazon.Lambda.Model.PublicPolicyException">
         /// The resource-based policy you tried to add to the Lambda resource would grant public
         /// access to it, which isn't allowed.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
         /// </exception>
         /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
         /// The resource specified in the request does not exist.
@@ -6788,8 +7260,132 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Starts a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable
+        /// execution job</a> that stops the durable executions of a Lambda durable function that
+        /// match the filters. Stopped executions change to <c>STOPPED</c> and can't be resumed.
+        /// You get a job ID back right away. To track the job, call <c>GetDurableExecutionJob</c>,
+        /// and to stop it, call <c>CancelDurableExecutionJob</c>.
+        /// 
+        ///  
+        /// <para>
+        /// To use this operation, you must also have permission for <c>lambda:StopDurableExecution</c>
+        /// on the function's durable executions, because the job stops each execution by calling
+        /// <c>StopDurableExecution</c> as you. If a stop request is denied or fails with an error
+        /// that can't be retried, the job fails, and <c>FailureReason</c> says why. Executions
+        /// that the job already stopped stay stopped. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions
+        /// for durable execution jobs</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The job can miss an execution that changes status while the job runs, or one that
+        /// started shortly before the job and isn't listed yet. If matching executions remain
+        /// after the job finishes, start another job.
+        /// </para>
+        ///  
+        /// <para>
+        /// A function version can have one active job (status <c>IN_PROGRESS</c> or <c>CANCELLING</c>),
+        /// and a job that covers all versions blocks every other job for the function. A conflicting
+        /// request returns a <c>ResourceConflictException</c>. An account can have up to 5 active
+        /// jobs in each Amazon Web Services Region. Beyond that, this operation returns a <c>TooManyRequestsException</c>
+        /// with the reason <c>ConcurrentJobLimitExceeded</c>. Wait for a job to finish, or cancel
+        /// one, before you start another. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop
+        /// job limits</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping
+        /// executions in bulk</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopDurableExecutionsByFunction service method.</param>
+        /// <returns>The response from the StopDurableExecutionsByFunction service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunction">REST API Reference for StopDurableExecutionsByFunction Operation</seealso>
+        StopDurableExecutionsByFunctionResponse StopDurableExecutionsByFunction(StopDurableExecutionsByFunctionRequest request);
+#endif
+
+        /// <summary>
+        /// Starts a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable
+        /// execution job</a> that stops the durable executions of a Lambda durable function that
+        /// match the filters. Stopped executions change to <c>STOPPED</c> and can't be resumed.
+        /// You get a job ID back right away. To track the job, call <c>GetDurableExecutionJob</c>,
+        /// and to stop it, call <c>CancelDurableExecutionJob</c>.
+        /// 
+        ///  
+        /// <para>
+        /// To use this operation, you must also have permission for <c>lambda:StopDurableExecution</c>
+        /// on the function's durable executions, because the job stops each execution by calling
+        /// <c>StopDurableExecution</c> as you. If a stop request is denied or fails with an error
+        /// that can't be retried, the job fails, and <c>FailureReason</c> says why. Executions
+        /// that the job already stopped stay stopped. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions
+        /// for durable execution jobs</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The job can miss an execution that changes status while the job runs, or one that
+        /// started shortly before the job and isn't listed yet. If matching executions remain
+        /// after the job finishes, start another job.
+        /// </para>
+        ///  
+        /// <para>
+        /// A function version can have one active job (status <c>IN_PROGRESS</c> or <c>CANCELLING</c>),
+        /// and a job that covers all versions blocks every other job for the function. A conflicting
+        /// request returns a <c>ResourceConflictException</c>. An account can have up to 5 active
+        /// jobs in each Amazon Web Services Region. Beyond that, this operation returns a <c>TooManyRequestsException</c>
+        /// with the reason <c>ConcurrentJobLimitExceeded</c>. Wait for a job to finish, or cancel
+        /// one, before you start another. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop
+        /// job limits</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping
+        /// executions in bulk</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopDurableExecutionsByFunction service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StopDurableExecutionsByFunction service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunction">REST API Reference for StopDurableExecutionsByFunction Operation</seealso>
+        Task<StopDurableExecutionsByFunctionResponse> StopDurableExecutionsByFunctionAsync(StopDurableExecutionsByFunctionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// to a function, event source mapping, or code signing configuration.
+        /// to a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <returns>The response from the TagResource service method, as returned by Lambda.</returns>
@@ -6815,7 +7411,8 @@ namespace Amazon.Lambda
 
         /// <summary>
         /// Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// to a function, event source mapping, or code signing configuration.
+        /// to a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <param name="cancellationToken">
@@ -6844,7 +7441,8 @@ namespace Amazon.Lambda
 #if NETFRAMEWORK
         /// <summary>
         /// Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// from a function, event source mapping, or code signing configuration.
+        /// from a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <returns>The response from the UntagResource service method, as returned by Lambda.</returns>
@@ -6870,7 +7468,8 @@ namespace Amazon.Lambda
 
         /// <summary>
         /// Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>
-        /// from a function, event source mapping, or code signing configuration.
+        /// from a function, event source mapping, code signing configuration, capacity provider,
+        /// network connector, customer-managed runtime, or layer.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <param name="cancellationToken">
@@ -7833,6 +8432,75 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateFunctionUrlConfig">REST API Reference for UpdateFunctionUrlConfig Operation</seealso>
         Task<UpdateFunctionUrlConfigResponse> UpdateFunctionUrlConfigAsync(UpdateFunctionUrlConfigRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Updates the description of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. The layer must be in the <c>Active</c> state. To change the layer's
+        /// tags, use <a>TagResource</a>.
+        /// 
+        ///  
+        /// <para>
+        /// The layer's <c>LastUpdateStatus</c> is <c>InProgress</c> until the update finishes.
+        /// Use <a>GetLayer</a> to check when the <c>LastUpdateStatus</c> is <c>Successful</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateLayer service method.</param>
+        /// <returns>The response from the UpdateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayer">REST API Reference for UpdateLayer Operation</seealso>
+        UpdateLayerResponse UpdateLayer(UpdateLayerRequest request);
+#endif
+
+        /// <summary>
+        /// Updates the description of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda
+        /// layer</a> resource. The layer must be in the <c>Active</c> state. To change the layer's
+        /// tags, use <a>TagResource</a>.
+        /// 
+        ///  
+        /// <para>
+        /// The layer's <c>LastUpdateStatus</c> is <c>InProgress</c> until the update finishes.
+        /// Use <a>GetLayer</a> to check when the <c>LastUpdateStatus</c> is <c>Successful</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateLayer service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateLayer service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayer">REST API Reference for UpdateLayer Operation</seealso>
+        Task<UpdateLayerResponse> UpdateLayerAsync(UpdateLayerRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Returns the endpoint that will be used for a particular request.

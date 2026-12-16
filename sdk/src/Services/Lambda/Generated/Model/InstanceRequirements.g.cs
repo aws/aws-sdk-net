@@ -38,8 +38,9 @@ namespace Amazon.Lambda.Model
         /// <summary>
         /// Gets and sets the property AllowedInstanceTypes. 
         /// <para>
-        /// A list of EC2 instance types that the capacity provider is allowed to use. If not
-        /// specified, all compatible instance types are allowed.
+        /// A list of EC2 instance types that the capacity provider is allowed to use. You can
+        /// use wildcards to specify an instance family, for example <c>g6.*</c>. If not specified,
+        /// all compatible instance types are allowed.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -81,7 +82,8 @@ namespace Amazon.Lambda.Model
         /// Gets and sets the property ExcludedInstanceTypes. 
         /// <para>
         /// A list of EC2 instance types that the capacity provider should not use, even if they
-        /// meet other requirements.
+        /// meet other requirements. You can use wildcards to specify an instance family, for
+        /// example <c>g6.*</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

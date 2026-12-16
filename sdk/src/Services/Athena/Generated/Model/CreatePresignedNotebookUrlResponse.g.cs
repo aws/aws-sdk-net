@@ -40,7 +40,7 @@ namespace Amazon.Athena.Model
         /// The authentication token for the notebook.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 0, Max = 2048)]
+        [AWSProperty(Required = true, Sensitive = true, Min = 0, Max = 2048)]
         public string AuthToken { get; set; }
 
         /// <summary>

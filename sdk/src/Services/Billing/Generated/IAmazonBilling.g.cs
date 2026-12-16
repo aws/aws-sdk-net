@@ -1797,6 +1797,10 @@ namespace Amazon.Billing
         /// <exception cref="Amazon.Billing.Model.ResourceNotFoundException">
         /// The specified ARN in the request doesn't exist.
         /// </exception>
+        /// <exception cref="Amazon.Billing.Model.ServiceQuotaExceededException">
+        /// You've reached the limit of resources you can create, or exceeded the size of an
+        /// individual resource.
+        /// </exception>
         /// <exception cref="Amazon.Billing.Model.ThrottlingException">
         /// The request was denied due to request throttling.
         /// </exception>
@@ -1823,6 +1827,10 @@ namespace Amazon.Billing
         /// </exception>
         /// <exception cref="Amazon.Billing.Model.ResourceNotFoundException">
         /// The specified ARN in the request doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.Billing.Model.ServiceQuotaExceededException">
+        /// You've reached the limit of resources you can create, or exceeded the size of an
+        /// individual resource.
         /// </exception>
         /// <exception cref="Amazon.Billing.Model.ThrottlingException">
         /// The request was denied due to request throttling.

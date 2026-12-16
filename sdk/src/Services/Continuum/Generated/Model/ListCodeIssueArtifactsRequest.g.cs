@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class ListCodeIssueArtifactsRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ArtifactType. Optional filter for a semantic artifact category.
-        /// Omit to list all artifacts attached to the issue.
+        /// Gets and sets the property ArtifactType. 
+        /// <para>
+        /// The artifact Type.
+        /// </para>
         /// </summary>
         public IssueArtifactType ArtifactType { get; set; }
 
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArtifactType() => this.ArtifactType != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The environment that owns the issue.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -58,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property IssueId. The issue whose artifacts to list.
+        /// Gets and sets the property IssueId. 
+        /// <para>
+        /// The identifier of the issue.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string IssueId { get; set; }

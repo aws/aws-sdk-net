@@ -145,6 +145,24 @@ Any change to a specific service requires a service specific DevConfig value. It
 - **`type`**  (Required) the part of the version string to increment for the change. The valid accepted values are currently minor and patch. The .NET SDK README.md specifies the version as w.x.y.z where x is major, y is minor, and z is patch. The specified type will increment that segment by one.
 - **`changeLogMessages`** (Required) an array of messages to include in the changelog under the specific service name section. Multiple change log messages will be listed each in their own bullet point in the changelog.
 
+#### Extensions Section
+
+Any change to a package under `extensions/` requires an entry in the extensions section. It has the same fields as a services entry, except that the name field is `extensionName`: the package name without the "AWSSDK." prefix.
+
+```json
+{
+    "extensions": [
+        {
+            "extensionName": "Extensions.NETCore.Setup",
+            "type": "patch",
+            "changeLogMessages": [
+                "Fixed a bug where xyz."
+            ]
+        }
+    ]
+}
+```
+
 #### Other special sections
 
 - **`overrideVersion`** allows the developer to specify a specific version to use for all services in the release. Once a version is overridden the this will be the new starting version for all new services. This value when used is written to the _sdk-version.json file within the SDK under the NewServiceVersion field. CAUTION: This field should never be used unless we are trying to set a specific version across the entire .NET SDK based off of some major work done such as when we added Endpoints 2.0 or added NET8.0. We typically will use a specific version so we can easily identify the version at which a major change was added. Usage example:

@@ -118,6 +118,16 @@ namespace Amazon.PaymentCryptographyData.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetIncomingZkaAttributes())
+            {
+                context.Writer.WritePropertyName("IncomingZkaAttributes");
+                context.Writer.WriteStartObject();
+
+                var marshaller = IncomingZkaPekDerivationAttributesMarshaller.Instance;
+                marshaller.Marshall(publicRequest.IncomingZkaAttributes, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetOutgoingDukptAttributes())
             {
                 context.Writer.WritePropertyName("OutgoingDukptAttributes");
@@ -150,6 +160,16 @@ namespace Amazon.PaymentCryptographyData.Model.Internal.MarshallTransformations
 
                 var marshaller = WrappedKeyMarshaller.Instance;
                 marshaller.Marshall(publicRequest.OutgoingWrappedKey, context);
+
+                context.Writer.WriteEndObject();
+            }
+            if (publicRequest.IsSetOutgoingZkaAttributes())
+            {
+                context.Writer.WritePropertyName("OutgoingZkaAttributes");
+                context.Writer.WriteStartObject();
+
+                var marshaller = OutgoingZkaPekDerivationAttributesMarshaller.Instance;
+                marshaller.Marshall(publicRequest.OutgoingZkaAttributes, context);
 
                 context.Writer.WriteEndObject();
             }

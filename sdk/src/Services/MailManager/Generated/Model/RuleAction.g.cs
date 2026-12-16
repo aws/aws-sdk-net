@@ -166,6 +166,21 @@ namespace Amazon.MailManager.Model
         internal bool IsSetReplaceRecipient() => this.ReplaceRecipient != null;
 
         /// <summary>
+        /// Gets and sets the property Reply. 
+        /// <para>
+        /// This action sends a reply to the sender of the email. An engine that you specify generates
+        /// the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock
+        /// AgentCore Runtime.
+        /// </para>
+        /// </summary>
+        public ReplyAction Reply { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Reply property is set.
+        /// </summary>
+        internal bool IsSetReply() => this.Reply != null;
+
+        /// <summary>
         /// Gets and sets the property Send. 
         /// <para>
         /// This action sends the email to the internet.

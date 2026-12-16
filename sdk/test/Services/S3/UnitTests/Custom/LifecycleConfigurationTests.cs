@@ -23,7 +23,6 @@ using Amazon.S3.Model.Internal.MarshallTransformations;
 using AWSSDK_DotNet.IntegrationTests.Utils;
 using AWSSDK_DotNet.UnitTests.TestTools;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using ServiceClientGenerator.Endpoints;
 using System;
 using System.Collections.Generic;
 using System.Globalization;

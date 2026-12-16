@@ -111,7 +111,9 @@ namespace Amazon.Deadline.Model
         /// </para>
         ///  <important> 
         /// <para>
-        /// All accelerator types support <c>grid:r595</c> and <c>grid:r580</c>.
+        /// Most accelerator types support <c>grid:r595</c> and <c>grid:r580</c>. The <c>rtx-pro-4500</c>
+        /// accelerator requires the <c>latest</c> runtime and does not support setting <c>grid:r595</c>
+        /// or <c>grid:r580</c> directly.
         /// </para>
         ///  
         /// <para>

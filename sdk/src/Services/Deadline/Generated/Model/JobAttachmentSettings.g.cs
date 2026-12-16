@@ -36,6 +36,21 @@ namespace Amazon.Deadline.Model
     public partial class JobAttachmentSettings
     {
         /// <summary>
+        /// Gets and sets the property MultiRegionSettings. The job attachment storage for additional
+        /// Amazon Web Services Regions when the queue is associated with a multi-Region fleet.
+        /// Workers in each additional Region read job attachments data from the bucket configured
+        /// for that Region instead of accessing the home Region's bucket. If not provided, the
+        /// queue has no additional-Region job attachment storage and can't be associated with
+        /// a multi-Region fleet.
+        /// </summary>
+        public MultiRegionJobAttachmentSettings MultiRegionSettings { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiRegionSettings property is set.
+        /// </summary>
+        internal bool IsSetMultiRegionSettings() => this.MultiRegionSettings != null;
+
+        /// <summary>
         /// Gets and sets the property RootPrefix. The root prefix.
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 63)]

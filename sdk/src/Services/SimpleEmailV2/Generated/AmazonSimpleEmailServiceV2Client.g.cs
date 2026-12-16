@@ -1131,6 +1131,244 @@ namespace Amazon.SimpleEmailV2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns a DNS setup URL that you open at the DNS provider of a domain identity to
+        /// review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't
+        /// write any DNS records itself. Your DNS provider publishes them only after you approve
+        /// them there.
+        /// 
+        ///  
+        /// <para>
+        /// To choose which record sets to request, supply the matching block in the request.
+        /// You can request the following record sets:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>Dkim</c> – Easy DKIM.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>MailFrom</c> – A custom MAIL FROM domain.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Dmarc</c> – Domain-based Message Authentication, Reporting, and Conformance (DMARC).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Tracking</c> – Open and click tracking.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Bimi</c> – Brand Indicators for Message Identification (BIMI).
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// You must supply at least one of these blocks. If you don't, the request returns a
+        /// <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For each record set that you request, the <c>SetupRecords</c> field in the response
+        /// reports whether that set was <c>INCLUDED</c> in the URL or <c>SKIPPED</c>. When a
+        /// set is skipped, the field also reports the reason.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon SES skips a record set for one of the following reasons:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The records already exist, and Amazon SES keeps them.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The records would conflict with records that Amazon SES manages, or Amazon SES can't
+        /// resolve the DNS name.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The identity has nothing to publish for the set.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The identity doesn't use Easy DKIM for signing.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The response includes <c>SetupUrl</c> only when at least one requested record set
+        /// is <c>INCLUDED</c>. When no record set is included, the response omits <c>SetupUrl</c>
+        /// and reports the outcome for each requested set. For manual setup, get the DKIM tokens
+        /// and MAIL FROM domain from <c>GetEmailIdentity</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>EmailIdentity</c> that you specify must be a domain identity in your account.
+        /// If you specify an email address identity, the request returns a <c>BadRequestException</c>.
+        /// If the domain identity doesn't exist in your account, the request returns a <c>NotFoundException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the domain's DNS provider doesn't support automatic setup, the request returns
+        /// a <c>DnsSetupNotSupportedException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDnsSetupUrl service method.</param>
+        /// <returns>The response from the CreateDnsSetupUrl service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.DnsSetupNotSupportedException">
+        /// The DNS provider of the domain doesn't support automatic setup. This can happen because
+        /// Amazon SES couldn't identify a provider that offers automatic setup for the domain,
+        /// or the provider it found isn't one Amazon SES supports.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateDnsSetupUrl">REST API Reference for CreateDnsSetupUrl Operation</seealso>
+        public virtual CreateDnsSetupUrlResponse CreateDnsSetupUrl(CreateDnsSetupUrlRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateDnsSetupUrlRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateDnsSetupUrlResponseUnmarshaller.Instance;
+
+            return Invoke<CreateDnsSetupUrlResponse>(request, options);
+        }
+#else
+        internal virtual CreateDnsSetupUrlResponse CreateDnsSetupUrl(CreateDnsSetupUrlRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateDnsSetupUrlRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateDnsSetupUrlResponseUnmarshaller.Instance;
+
+            return Invoke<CreateDnsSetupUrlResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns a DNS setup URL that you open at the DNS provider of a domain identity to
+        /// review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't
+        /// write any DNS records itself. Your DNS provider publishes them only after you approve
+        /// them there.
+        /// 
+        ///  
+        /// <para>
+        /// To choose which record sets to request, supply the matching block in the request.
+        /// You can request the following record sets:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>Dkim</c> – Easy DKIM.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>MailFrom</c> – A custom MAIL FROM domain.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Dmarc</c> – Domain-based Message Authentication, Reporting, and Conformance (DMARC).
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Tracking</c> – Open and click tracking.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>Bimi</c> – Brand Indicators for Message Identification (BIMI).
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// You must supply at least one of these blocks. If you don't, the request returns a
+        /// <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For each record set that you request, the <c>SetupRecords</c> field in the response
+        /// reports whether that set was <c>INCLUDED</c> in the URL or <c>SKIPPED</c>. When a
+        /// set is skipped, the field also reports the reason.
+        /// </para>
+        ///  
+        /// <para>
+        /// Amazon SES skips a record set for one of the following reasons:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The records already exist, and Amazon SES keeps them.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The records would conflict with records that Amazon SES manages, or Amazon SES can't
+        /// resolve the DNS name.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The identity has nothing to publish for the set.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The identity doesn't use Easy DKIM for signing.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// The response includes <c>SetupUrl</c> only when at least one requested record set
+        /// is <c>INCLUDED</c>. When no record set is included, the response omits <c>SetupUrl</c>
+        /// and reports the outcome for each requested set. For manual setup, get the DKIM tokens
+        /// and MAIL FROM domain from <c>GetEmailIdentity</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The <c>EmailIdentity</c> that you specify must be a domain identity in your account.
+        /// If you specify an email address identity, the request returns a <c>BadRequestException</c>.
+        /// If the domain identity doesn't exist in your account, the request returns a <c>NotFoundException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the domain's DNS provider doesn't support automatic setup, the request returns
+        /// a <c>DnsSetupNotSupportedException</c>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateDnsSetupUrl service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateDnsSetupUrl service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.DnsSetupNotSupportedException">
+        /// The DNS provider of the domain doesn't support automatic setup. This can happen because
+        /// Amazon SES couldn't identify a provider that offers automatic setup for the domain,
+        /// or the provider it found isn't one Amazon SES supports.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/CreateDnsSetupUrl">REST API Reference for CreateDnsSetupUrl Operation</seealso>
+        public virtual Task<CreateDnsSetupUrlResponse> CreateDnsSetupUrlAsync(CreateDnsSetupUrlRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateDnsSetupUrlRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateDnsSetupUrlResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateDnsSetupUrlResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Starts the process of verifying an email identity. An <i>identity</i> is an email
         /// address or domain that you use when you send email. Before you can use an identity
         /// to send email, you first have to verify it. By verifying an identity, you demonstrate
@@ -2148,6 +2386,12 @@ namespace Amazon.SimpleEmailV2
 #if NETFRAMEWORK
         /// <summary>
         /// Deletes a contact list and all of the contacts on that list.
+        /// 
+        ///  
+        /// <para>
+        /// While a configuration set uses the contact list in its <c>ContactListOptions</c>,
+        /// the request fails.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteContactList service method.</param>
         /// <returns>The response from the DeleteContactList service method, as returned by SimpleEmailServiceV2.</returns>
@@ -2185,6 +2429,12 @@ namespace Amazon.SimpleEmailV2
 
         /// <summary>
         /// Deletes a contact list and all of the contacts on that list.
+        /// 
+        ///  
+        /// <para>
+        /// While a configuration set uses the contact list in its <c>ContactListOptions</c>,
+        /// the request fails.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteContactList service method.</param>
         /// <param name="cancellationToken">
@@ -4325,6 +4575,82 @@ namespace Amazon.SimpleEmailV2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Retrieves the health of your Amazon SES account in the current Amazon Web Services
+        /// Region: a score out of 100, its status, and the state of each vital. For each vital,
+        /// the response lists the issues that lower its score and the recommendations that fix
+        /// them.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetHealth service method.</param>
+        /// <returns>The response from the GetHealth service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetHealth">REST API Reference for GetHealth Operation</seealso>
+        public virtual GetHealthResponse GetHealth(GetHealthRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetHealthRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetHealthResponseUnmarshaller.Instance;
+
+            return Invoke<GetHealthResponse>(request, options);
+        }
+#else
+        internal virtual GetHealthResponse GetHealth(GetHealthRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetHealthRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetHealthResponseUnmarshaller.Instance;
+
+            return Invoke<GetHealthResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the health of your Amazon SES account in the current Amazon Web Services
+        /// Region: a score out of 100, its status, and the state of each vital. For each vital,
+        /// the response lists the issues that lower its score and the recommendations that fix
+        /// them.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetHealth service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetHealth service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetHealth">REST API Reference for GetHealth Operation</seealso>
+        public virtual Task<GetHealthResponse> GetHealthAsync(GetHealthRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetHealthRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetHealthResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetHealthResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Provides information about an import job.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetImportJob service method.</param>
@@ -4531,6 +4857,78 @@ namespace Amazon.SimpleEmailV2
             options.ResponseUnmarshaller = GetMultiRegionEndpointResponseUnmarshaller.Instance;
 
             return InvokeAsync<GetMultiRegionEndpointResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Retrieves details about a recommendation for your Amazon SES account in the current
+        /// Amazon Web Services Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetRecommendation service method.</param>
+        /// <returns>The response from the GetRecommendation service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetRecommendation">REST API Reference for GetRecommendation Operation</seealso>
+        public virtual GetRecommendationResponse GetRecommendation(GetRecommendationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetRecommendationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetRecommendationResponseUnmarshaller.Instance;
+
+            return Invoke<GetRecommendationResponse>(request, options);
+        }
+#else
+        internal virtual GetRecommendationResponse GetRecommendation(GetRecommendationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetRecommendationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetRecommendationResponseUnmarshaller.Instance;
+
+            return Invoke<GetRecommendationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves details about a recommendation for your Amazon SES account in the current
+        /// Amazon Web Services Region.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetRecommendation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetRecommendation service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/GetRecommendation">REST API Reference for GetRecommendation Operation</seealso>
+        public virtual Task<GetRecommendationResponse> GetRecommendationAsync(GetRecommendationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetRecommendationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetRecommendationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetRecommendationResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -5621,6 +6019,80 @@ namespace Amazon.SimpleEmailV2
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Lists the history of a recommendation in your Amazon SES account in the current Amazon
+        /// Web Services Region: what Amazon SES observed, each decision and change, and what
+        /// Amazon SES observed after a change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListRecommendationEvents service method.</param>
+        /// <returns>The response from the ListRecommendationEvents service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendationEvents">REST API Reference for ListRecommendationEvents Operation</seealso>
+        public virtual ListRecommendationEventsResponse ListRecommendationEvents(ListRecommendationEventsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListRecommendationEventsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListRecommendationEventsResponseUnmarshaller.Instance;
+
+            return Invoke<ListRecommendationEventsResponse>(request, options);
+        }
+#else
+        internal virtual ListRecommendationEventsResponse ListRecommendationEvents(ListRecommendationEventsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListRecommendationEventsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListRecommendationEventsResponseUnmarshaller.Instance;
+
+            return Invoke<ListRecommendationEventsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the history of a recommendation in your Amazon SES account in the current Amazon
+        /// Web Services Region: what Amazon SES observed, each decision and change, and what
+        /// Amazon SES observed after a change.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListRecommendationEvents service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListRecommendationEvents service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/ListRecommendationEvents">REST API Reference for ListRecommendationEvents Operation</seealso>
+        public virtual Task<ListRecommendationEventsResponse> ListRecommendationEventsAsync(ListRecommendationEventsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListRecommendationEventsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListRecommendationEventsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListRecommendationEventsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Lists the recommendations present in your Amazon SES account in the current Amazon
         /// Web Services Region.
         /// 
@@ -6631,8 +7103,9 @@ namespace Amazon.SimpleEmailV2
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools
-        /// to create groups of dedicated IP addresses for sending specific types of email.
+        /// Specify the delivery options for a configuration set. You can associate the configuration
+        /// set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared
+        /// pool delivery mode.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutConfigurationSetDeliveryOptions service method.</param>
         /// <returns>The response from the PutConfigurationSetDeliveryOptions service method, as returned by SimpleEmailServiceV2.</returns>
@@ -6666,8 +7139,9 @@ namespace Amazon.SimpleEmailV2
 #endif
 
         /// <summary>
-        /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools
-        /// to create groups of dedicated IP addresses for sending specific types of email.
+        /// Specify the delivery options for a configuration set. You can associate the configuration
+        /// set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared
+        /// pool delivery mode.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutConfigurationSetDeliveryOptions service method.</param>
         /// <param name="cancellationToken">
@@ -8709,7 +9183,17 @@ namespace Amazon.SimpleEmailV2
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Updates contact list metadata. This operation does a complete replacement.
+        /// Updates contact list metadata. The request replaces the description and the topics
+        /// of the contact list. If you don't specify <c>Description</c> or <c>Topics</c>, Amazon
+        /// SES API v2 removes it from the contact list. The contact attributes schema changes
+        /// only if you specify <c>AttributesSchema</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The request fails if it removes a topic that a configuration set uses in its <c>ContactListOptions</c>,
+        /// or if it specifies a different <c>SubscriptionManagement</c> value for an existing
+        /// topic.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateContactList service method.</param>
         /// <returns>The response from the UpdateContactList service method, as returned by SimpleEmailServiceV2.</returns>
@@ -8746,7 +9230,17 @@ namespace Amazon.SimpleEmailV2
 #endif
 
         /// <summary>
-        /// Updates contact list metadata. This operation does a complete replacement.
+        /// Updates contact list metadata. The request replaces the description and the topics
+        /// of the contact list. If you don't specify <c>Description</c> or <c>Topics</c>, Amazon
+        /// SES API v2 removes it from the contact list. The contact attributes schema changes
+        /// only if you specify <c>AttributesSchema</c>.
+        /// 
+        ///  
+        /// <para>
+        /// The request fails if it removes a topic that a configuration set uses in its <c>ContactListOptions</c>,
+        /// or if it specifies a different <c>SubscriptionManagement</c> value for an existing
+        /// topic.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UpdateContactList service method.</param>
         /// <param name="cancellationToken">
@@ -9033,6 +9527,126 @@ namespace Amazon.SimpleEmailV2
             options.ResponseUnmarshaller = UpdateEmailTemplateResponseUnmarshaller.Instance;
 
             return InvokeAsync<UpdateEmailTemplateResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Records your decision on a recommendation in your Amazon SES account in the current
+        /// Amazon Web Services Region. <c>ACCEPTED</c> lets Amazon SES make the change that the
+        /// recommendation's action describes. <c>REJECTED</c> declines the change.
+        /// 
+        ///  
+        /// <para>
+        /// A successful response confirms that your decision is recorded. Action execution is
+        /// asynchronous. Use <c>GetRecommendation</c> to check progress. An action status of
+        /// <c>SUCCESS</c> means the action completed. A recommendation status of <c>FIXED</c>
+        /// means the success condition has been met.
+        /// </para>
+        ///  
+        /// <para>
+        /// Retry a failed request with the same decision. Repeating a recorded decision preserves
+        /// it. Retrying <c>ACCEPTED</c> can resume action execution.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>ConflictException</c> indicates that the decision conflicts with the recommendation's
+        /// current state. <c>BadRequestException</c> indicates a request with no decision to
+        /// record, because it omits the optional <c>Status</c>. <c>NotFoundException</c> indicates
+        /// that the recommendation or action is unavailable.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateRecommendation service method.</param>
+        /// <returns>The response from the UpdateRecommendation service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.ConflictException">
+        /// If there is already an ongoing account details update under review.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateRecommendation">REST API Reference for UpdateRecommendation Operation</seealso>
+        public virtual UpdateRecommendationResponse UpdateRecommendation(UpdateRecommendationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateRecommendationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateRecommendationResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateRecommendationResponse>(request, options);
+        }
+#else
+        internal virtual UpdateRecommendationResponse UpdateRecommendation(UpdateRecommendationRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateRecommendationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateRecommendationResponseUnmarshaller.Instance;
+
+            return Invoke<UpdateRecommendationResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Records your decision on a recommendation in your Amazon SES account in the current
+        /// Amazon Web Services Region. <c>ACCEPTED</c> lets Amazon SES make the change that the
+        /// recommendation's action describes. <c>REJECTED</c> declines the change.
+        /// 
+        ///  
+        /// <para>
+        /// A successful response confirms that your decision is recorded. Action execution is
+        /// asynchronous. Use <c>GetRecommendation</c> to check progress. An action status of
+        /// <c>SUCCESS</c> means the action completed. A recommendation status of <c>FIXED</c>
+        /// means the success condition has been met.
+        /// </para>
+        ///  
+        /// <para>
+        /// Retry a failed request with the same decision. Repeating a recorded decision preserves
+        /// it. Retrying <c>ACCEPTED</c> can resume action execution.
+        /// </para>
+        ///  
+        /// <para>
+        ///  <c>ConflictException</c> indicates that the decision conflicts with the recommendation's
+        /// current state. <c>BadRequestException</c> indicates a request with no decision to
+        /// record, because it omits the optional <c>Status</c>. <c>NotFoundException</c> indicates
+        /// that the recommendation or action is unavailable.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the UpdateRecommendation service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the UpdateRecommendation service method, as returned by SimpleEmailServiceV2.</returns>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.BadRequestException">
+        /// The input you provided is invalid.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.ConflictException">
+        /// If there is already an ongoing account details update under review.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.InternalServiceErrorException">
+        /// The request couldn't be processed because an error occurred with the Amazon SES API
+        /// v2.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.NotFoundException">
+        /// The resource you attempted to access doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.SimpleEmailV2.Model.TooManyRequestsException">
+        /// Too many requests have been made to the operation.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/sesv2-2019-09-27/UpdateRecommendation">REST API Reference for UpdateRecommendation Operation</seealso>
+        public virtual Task<UpdateRecommendationResponse> UpdateRecommendationAsync(UpdateRecommendationRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = UpdateRecommendationRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = UpdateRecommendationResponseUnmarshaller.Instance;
+
+            return InvokeAsync<UpdateRecommendationResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

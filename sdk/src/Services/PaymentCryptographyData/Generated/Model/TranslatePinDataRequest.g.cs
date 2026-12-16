@@ -38,15 +38,15 @@ namespace Amazon.PaymentCryptographyData.Model
     /// HSM boundary and PIN data never enters or leaves Amazon Web Services Payment Cryptography
     /// in clear text. The encryption key transformation can be from PEK (Pin Encryption Key)
     /// to BDK (Base Derivation Key) for DUKPT or from BDK for DUKPT to PEK. </para> <para>
-    /// Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH
-    /// (Elliptic Curve Diffie-Hellman) based key exchange for this operation. </para> <para>
-    /// Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be used
-    /// when key material is frequently rotated, such as during every card transaction, and
-    /// there is need to avoid importing short-lived keys into Amazon Web Services Payment
-    /// Cryptography. To translate PIN block using dynamic keys, the <c>keyARN</c> is the
-    /// Key Encryption Key (KEK) of the TR-31 wrapped PEK. The incoming wrapped key shall
-    /// have a key purpose of P0 with a mode of use of B or D. For more information, see <a
-    /// href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/use-cases-acquirers-dynamickeys.html">Using
+    /// Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH (Elliptic
+    /// Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key derivation
+    /// for this operation. </para> <para> Dynamic keys allow you to pass a PEK as a TR-31
+    /// WrappedKeyBlock. They can be used when key material is frequently rotated, such as
+    /// during every card transaction, and there is need to avoid importing short-lived keys
+    /// into Amazon Web Services Payment Cryptography. To translate PIN block using dynamic
+    /// keys, the <c>keyARN</c> is the Key Encryption Key (KEK) of the TR-31 wrapped PEK.
+    /// The incoming wrapped key shall have a key purpose of P0 with a mode of use of B or
+    /// D. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/use-cases-acquirers-dynamickeys.html">Using
     /// Dynamic Keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.
     /// </para> <para> Using ECDH key exchange, you can receive cardholder selectable PINs
     /// into Amazon Web Services Payment Cryptography. The ECDH derived key protects the incoming
@@ -55,12 +55,17 @@ namespace Amazon.PaymentCryptographyData.Model
     /// from PEK to a ECDH derived encryption key. For more information on establishing ECDH
     /// derived keys, see the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html">Creating
     /// keys</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. </para>
-    /// <para> The allowed combinations of PIN block format translations are guided by PCI.
-    /// It is important to note that not all encrypted PIN block formats (example, format
-    /// 1) require PAN (Primary Account Number) as input. And as such, PIN block format that
-    /// requires PAN (example, formats 0,3,4) cannot be translated to a format (format 1)
-    /// that does not require a PAN for generation. </para> <para> For information about valid
-    /// keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
+    /// <para> To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key
+    /// in your account with <c>KeyUsage</c> set to <c>TR31_11_ZKA_MASTER_KEY</c>, <c>KeyAlgorithm</c>
+    /// set to <c>TDES_2KEY</c>, and <c>KeyModesOfUse</c> set to <c>DeriveKey</c>. Only one
+    /// side of the translation can use a DK (ZKA) key, and the PIN block on that side must
+    /// use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies
+    /// <c>IncomingAs2805Attributes</c>. </para> <para> The allowed combinations of PIN block
+    /// format translations are guided by PCI. It is important to note that not all encrypted
+    /// PIN block formats (example, format 1) require PAN (Primary Account Number) as input.
+    /// And as such, PIN block format that requires PAN (example, formats 0,3,4) cannot be
+    /// translated to a format (format 1) that does not require a PAN for generation. </para>
+    /// <para> For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding
     /// key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key
     /// types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography
     /// User Guide</i>. </para> <note> <para> Amazon Web Services Payment Cryptography currently
@@ -118,7 +123,7 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Gets and sets the property IncomingKeyIdentifier. 
         /// <para>
         /// The <c>keyARN</c> of the encryption key under which incoming PIN block data is encrypted.
-        /// This key type can be PEK or BDK.
+        /// This key type can be PEK, BDK, or DK (ZKA) key.
         /// </para>
         ///  
         /// <para>
@@ -164,6 +169,21 @@ namespace Amazon.PaymentCryptographyData.Model
         internal bool IsSetIncomingWrappedKey() => this.IncomingWrappedKey != null;
 
         /// <summary>
+        /// Gets and sets the property IncomingZkaAttributes. 
+        /// <para>
+        /// The attributes and values to use for incoming DK (ZKA) key for PIN block translation.
+        /// These attributes are required when the incoming key is a DK (ZKA) key, and you can't
+        /// use them with any other incoming key.
+        /// </para>
+        /// </summary>
+        public IncomingZkaPekDerivationAttributes IncomingZkaAttributes { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IncomingZkaAttributes property is set.
+        /// </summary>
+        internal bool IsSetIncomingZkaAttributes() => this.IncomingZkaAttributes != null;
+
+        /// <summary>
         /// Gets and sets the property OutgoingDukptAttributes. 
         /// <para>
         /// The attributes and values to use for outgoing DUKPT encryption key after PIN block
@@ -181,7 +201,7 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Gets and sets the property OutgoingKeyIdentifier. 
         /// <para>
         /// The <c>keyARN</c> of the encryption key for encrypting outgoing PIN block data. This
-        /// key type can be PEK or BDK.
+        /// key type can be PEK, BDK, or DK (ZKA) key.
         /// </para>
         ///  
         /// <para>
@@ -224,5 +244,20 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Checks to see if the OutgoingWrappedKey property is set.
         /// </summary>
         internal bool IsSetOutgoingWrappedKey() => this.OutgoingWrappedKey != null;
+
+        /// <summary>
+        /// Gets and sets the property OutgoingZkaAttributes. 
+        /// <para>
+        /// The attributes and values to use for outgoing DK (ZKA) key after PIN block translation.
+        /// These attributes are optional, and you can use them only when the outgoing key is
+        /// a DK (ZKA) key.
+        /// </para>
+        /// </summary>
+        public OutgoingZkaPekDerivationAttributes OutgoingZkaAttributes { get; set; }
+
+        /// <summary>
+        /// Checks to see if the OutgoingZkaAttributes property is set.
+        /// </summary>
+        internal bool IsSetOutgoingZkaAttributes() => this.OutgoingZkaAttributes != null;
     }
 }

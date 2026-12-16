@@ -35,8 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class CreateCodeScanResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Scan. The scan run this request created, or the scan run
-        /// a previous request with the same clientToken already accepted.
+        /// Gets and sets the property Scan. 
+        /// <para>
+        /// The scan.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public CodeScanSummary Scan { get; set; }

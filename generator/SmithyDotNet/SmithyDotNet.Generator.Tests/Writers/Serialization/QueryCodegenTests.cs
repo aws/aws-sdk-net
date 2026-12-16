@@ -161,7 +161,7 @@ public class QueryCodegenTests
         var source = ResponseUnmarshaller("DoThing");
 
         Assert.Contains("public partial class DoThingResponseUnmarshaller : XmlResponseUnmarshaller", source);
-        // The outer loop is bounded to the response element's subtree (C2J AWSQueryResponseUnmarshaller.tt).
+        // The outer loop is bounded to the response element's subtree.
         Assert.Contains("int targetDepth = context.CurrentDepth;", source);
         Assert.Contains("while (context.ReadAtDepth(targetDepth))", source);
         Assert.Contains("""if (context.TestExpression("DoThingResult", 2))""", source);
@@ -189,7 +189,7 @@ public class QueryCodegenTests
         Assert.Contains("""if (context.TestExpression("things/member", targetDepth))""", source);
         Assert.Contains("unmarshalledObject.Things = new List<Thing>();", source);
 
-        // A non-flattened map is matched per entry (props/entry) and built up incrementally (C2J parity), so
+        // A non-flattened map is matched per entry (props/entry) and built up incrementally, so
         // an empty <props/> leaves it unset rather than reading whole through XmlDictionaryUnmarshaller.
         Assert.Contains("""if (context.TestExpression("props/entry", targetDepth))""", source);
         Assert.Contains("unmarshalledObject.Props = new Dictionary<string, string>();", source);
@@ -208,7 +208,7 @@ public class QueryCodegenTests
         Assert.Contains("UnmarshallResult(context, response);", source);
         Assert.Contains("private static void UnmarshallResult(XmlUnmarshallerContext context, NoOutputResponse unmarshalledObject)", source);
         Assert.Contains("while (context.ReadAtDepth(originalDepth))", source);
-        // The object parameter is unused with no members, so the analyzer is suppressed (as C2J does).
+        // The object parameter is unused with no members, so the analyzer is suppressed.
         Assert.Contains("""[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "unmarshalledObject")]""", source);
         Assert.Contains("""if (context.TestExpression("ResponseMetadata", 2))""", source);
     }

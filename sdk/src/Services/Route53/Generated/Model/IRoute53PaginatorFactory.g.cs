@@ -81,6 +81,12 @@ namespace Amazon.Route53.Model
         IListHostedZonesPaginator ListHostedZones(ListHostedZonesRequest request);
 
         /// <summary>
+        /// Paginator for ListHostedZonesByVPC operation
+        /// </summary>
+        [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxItems", OutputToken = ["NextToken"])]
+        IListHostedZonesByVPCPaginator ListHostedZonesByVPC(ListHostedZonesByVPCRequest request);
+
+        /// <summary>
         /// Paginator for ListQueryLoggingConfigs operation
         /// </summary>
         [AWSPaginator(InputToken = ["NextToken"], LimitKey = "MaxResults", OutputToken = ["NextToken"])]

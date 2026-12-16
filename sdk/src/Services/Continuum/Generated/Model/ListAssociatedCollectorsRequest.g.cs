@@ -40,8 +40,10 @@ namespace Amazon.Continuum.Model
     public partial class ListAssociatedCollectorsRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The unique identifier of the Environment
-        /// whose associations to list.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }

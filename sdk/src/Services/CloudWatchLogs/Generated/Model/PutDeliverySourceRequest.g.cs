@@ -133,6 +133,10 @@ namespace Amazon.CloudWatchLogs.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For Claude Managed Agents for Amazon Bedrock, the valid value is <c>TRACES</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For CloudFront, the valid value is <c>ACCESS_LOGS</c>.
         /// </para>
         ///  </li> <li> 
@@ -142,6 +146,10 @@ namespace Amazon.CloudWatchLogs.Model
         ///  </li> <li> 
         /// <para>
         /// For Amazon CodeWhisperer, the valid value is <c>EVENT_LOGS</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For Config, the valid value is <c>AWS_CONFIG_CONFIGURATION_ITEM_LOGS</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -187,6 +195,10 @@ namespace Amazon.CloudWatchLogs.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For Amazon GameLift Servers, the valid value is <c>QUEUE_PLACEMENT_LOGS</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For IAM Identity Center, the valid value is <c>ERROR_LOGS</c>.
         /// </para>
         ///  </li> <li> 
@@ -214,7 +226,7 @@ namespace Amazon.CloudWatchLogs.Model
         ///  </li> <li> 
         /// <para>
         /// For Quick, the valid values are <c>AGENT_HOURS_LOGS</c>, <c>AGENT_METADATA_LOGS</c>,
-        /// <c>CHAT_LOGS</c>, <c>DLP_LOGS</c>, <c>FEEDBACK_LOGS</c>, <c>INDEX_USAGE_LOGS</c>,
+        /// <c>APPS_LOGS</c>, <c>CHAT_LOGS</c>, <c>DLP_LOGS</c>, <c>FEEDBACK_LOGS</c>, <c>INDEX_USAGE_LOGS</c>,
         /// and <c>KB_FILE_SYNC_LOGS</c>.
         /// </para>
         ///  </li> <li> 
@@ -254,6 +266,10 @@ namespace Amazon.CloudWatchLogs.Model
         /// For Amazon WorkMail, the valid values are <c>ACCESS_CONTROL_LOGS</c>, <c>AUTHENTICATION_LOGS</c>,
         /// <c>WORKMAIL_AVAILABILITY_PROVIDER_LOGS</c>, <c>WORKMAIL_MAILBOX_ACCESS_LOGS</c>, and
         /// <c>WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For Amazon WorkSpaces, the valid value is <c>AGENTIC_WS_USAGE_LOGS</c>.
         /// </para>
         ///  </li> </ul>
         /// </summary>

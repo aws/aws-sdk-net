@@ -66,6 +66,13 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                     unmarshalledObject.InstanceTypes = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("ResourceLimits", targetDepth, ref reader))
+                {
+                    var unmarshaller = AIRecommendationResourceLimitsUnmarshaller.Instance;
+                    unmarshalledObject.ResourceLimits = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
             return unmarshalledObject;
         }

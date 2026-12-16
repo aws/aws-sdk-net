@@ -302,6 +302,19 @@ namespace Amazon.Resiliencehubv2.Model
         internal bool IsSetRerunAssessment() => this.RerunAssessment.HasValue;
 
         /// <summary>
+        /// Gets and sets the property ResilienceScore. 
+        /// <para>
+        /// The resilience score of the service.
+        /// </para>
+        /// </summary>
+        public ResilienceScore ResilienceScore { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ResilienceScore property is set.
+        /// </summary>
+        internal bool IsSetResilienceScore() => this.ResilienceScore != null;
+
+        /// <summary>
         /// Gets and sets the property ResolvedFindingsCount. 
         /// <para>
         /// The number of resolved findings for the service.

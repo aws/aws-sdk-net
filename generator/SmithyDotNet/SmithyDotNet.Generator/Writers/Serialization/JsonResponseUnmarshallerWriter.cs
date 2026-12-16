@@ -183,8 +183,8 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
         {
             var memberShape = structure.Members[member.ModeledName];
 
-            // excludeFromUnmarshalling: hand-written code reads the member, so it joins no bucket. As in C2J,
-            // a payload and the status code are still read.
+            // excludeFromUnmarshalling: hand-written code reads the member, so it joins no bucket.
+            // A payload and the status code are still read.
             if (member.IsExcludedFromUnmarshalling && !memberShape.IsHttpPayload() && !memberShape.IsHttpResponseCode())
             {
                 continue;
@@ -285,7 +285,7 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
         foreach (var (member, headerName) in headerMembers)
         {
             // Every protocol with @httpHeader (restJson, restXml) reads response headers here. A swap's Unmarshaller reads a
-            // body, not a header, so it is ignored, as in C2J.
+            // body, not a header, so it is ignored.
             writer.OpenBlock($"""if (context.ResponseData.IsHeaderPresent("{headerName}"))""", () =>
             {
                 // A @mediaType string header is base64 on the wire.
@@ -308,7 +308,7 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
     // map<string, string>, stripping the prefix from each key. An empty prefix (the ".Length > 0"
     // guard is false) collects all headers. Shared with the exception and restXml unmarshallers (all use the
     // `unmarshalledObject` local). Smithy restricts the map value to a string; a non-string value fails
-    // loud. Only assigned when non-empty, matching C2J.
+    // loud. Only assigned when non-empty.
     internal static void WritePrefixHeadersUnmarshaller(CodeWriter writer, Member member, string prefix)
     {
         var value = member.Type.MapValue
@@ -350,7 +350,7 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
     /// </summary>
     internal static string HeaderValueConversion(Member member, string value)
     {
-        // A list<T> @httpHeader is a multi-value header parsed by MultiValueHeaderParser (matches C2J):
+        // A list<T> @httpHeader is a multi-value header parsed by MultiValueHeaderParser:
         // strings/enums via ToStringList, timestamps via ToDateTimeList with the C2J format name,
         // other value types via the generic ToValueTypeList<T>. Handled before the scalar switch.
         if (member.Type.ListElement is { } element)
@@ -388,10 +388,10 @@ public sealed class JsonResponseUnmarshallerWriter(GenerationContext context, st
 
     /// <summary>
     /// The right-hand side that reads a <c>list&lt;T&gt;</c> multi-value header from
-    /// <paramref name="value"/> via <c>MultiValueHeaderParser</c> (matches C2J). A string/enum element
-    /// uses <c>ToStringList</c>; a timestamp element uses <c>ToDateTimeList</c> with the C2J format name
-    /// (header default RFC822 when unset); another value type uses the generic <c>ToValueTypeList&lt;T&gt;</c>
-    /// over the non-nullable element type. A non-scalar element (blob, structure, nested collection) fails loud.
+    /// <paramref name="value"/> via <c>MultiValueHeaderParser</c>. A string/enum element uses
+    /// <c>ToStringList</c>; a timestamp element uses <c>ToDateTimeList</c> with the C2J format name (header
+    /// default RFC822 when unset); another value type uses the generic <c>ToValueTypeList&lt;T&gt;</c> over
+    /// the non-nullable element type. A non-scalar element (blob, structure, nested collection) fails loud.
     /// </summary>
     private static string MultiValueHeaderConversion(Member member, TypeDescriptor element, string value)
     {

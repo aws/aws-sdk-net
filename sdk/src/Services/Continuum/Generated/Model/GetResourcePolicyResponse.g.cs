@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetResourcePolicyResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Arn.
+        /// Gets and sets the property Arn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string Arn { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetArn() => this.Arn != null;
 
         /// <summary>
-        /// Gets and sets the property Policy.
+        /// Gets and sets the property Policy. 
+        /// <para>
+        /// The policy.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Sensitive = true, Min = 0, Max = 131072)]
         public string Policy { get; set; }
@@ -57,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPolicy() => this.Policy != null;
 
         /// <summary>
-        /// Gets and sets the property RevisionId.
+        /// Gets and sets the property RevisionId. 
+        /// <para>
+        /// The identifier of the revision.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string RevisionId { get; set; }

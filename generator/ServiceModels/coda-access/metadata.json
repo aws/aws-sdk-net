@@ -1,0 +1,5 @@
+{
+  "active": true,
+  "synopsis": "Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility.",
+  "generate-client-constructors": true
+}

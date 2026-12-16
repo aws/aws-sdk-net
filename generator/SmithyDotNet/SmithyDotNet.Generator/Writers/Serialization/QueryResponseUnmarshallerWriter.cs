@@ -14,13 +14,11 @@ namespace SmithyDotNet.Generator.Writers.Serialization;
 /// depth 2 — descending into the result to read the output members, and handing <c>ResponseMetadata</c>
 /// to <c>ResponseMetadataUnmarshaller</c>. The member body read and the
 /// error dispatch are the same XML machinery as restXml (<see cref="XmlBodyMemberUnmarshaller"/>,
-/// <c>XmlErrorResponseUnmarshaller</c>); there are no HTTP binding reads. Mirrors C2J's
-/// <c>AWSQueryResponseUnmarshaller.tt</c>.
+/// <c>XmlErrorResponseUnmarshaller</c>); there are no HTTP binding reads.
 /// <para/>
 /// ec2Query has no <c>Result</c> element and no <c>ResponseMetadata</c>: the output members sit directly under
 /// the <c>{Operation}Response</c> root, read by an <c>EC2ResponseUnmarshaller</c> (which takes the request id),
-/// and a modeled error is constructed straight from the error envelope. Mirrors C2J's
-/// <c>AWSQueryEC2ResponseUnmarshaller.tt</c>.
+/// and a modeled error is constructed straight from the error envelope.
 /// </summary>
 public sealed class QueryResponseUnmarshallerWriter(GenerationContext context, string modelFileName)
 {
@@ -113,9 +111,9 @@ public sealed class QueryResponseUnmarshallerWriter(GenerationContext context, s
         }
         else if (members.Count == 0)
         {
-            // An output with no members still gets the method and the dispatch to it (C2J parity): the Result
-            // element is then consumed by this loop rather than the caller's. Its object parameter goes unused,
-            // so the analyzer is suppressed exactly as C2J does.
+            // An output with no members still gets the method and the dispatch to it: the Result element is
+            // then consumed by this loop rather than the caller's. Its object parameter goes unused, so the
+            // analyzer is suppressed.
             writer.WriteLine("""[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "unmarshalledObject")]""");
         }
 

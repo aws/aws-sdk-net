@@ -117,8 +117,7 @@ public static class EndpointRulesCompiler
             throw new GeneratorException($"Endpoint rule function '{fn}' is not supported yet.");
         }
 
-        // "not" negates its single argument (e.g. !IsSet(...)) rather than emitting a call, matching
-        // the legacy generator.
+        // "not" negates its single argument (e.g. !IsSet(...)) rather than emitting a call.
         if (fn == "not")
         {
             if (argv.Count != 1)

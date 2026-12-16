@@ -4,10 +4,9 @@ using SmithyDotNet.Generator.Generation.ProjectFiles;
 namespace SmithyDotNet.Generator.Writers.Core;
 
 /// <summary>
-/// Emits Core's version-stamped files from <c>_sdk-versions.json</c>, as C2J's <c>CoreAssemblyInfo.tt</c>,
-/// <c>InternalSDKUtils.tt</c> and <c>CoreNuspec.tt</c> do. The committed <c>AssemblyInfo.cs</c> and
+/// Emits Core's version-stamped files from <c>_sdk-versions.json</c>. The committed <c>AssemblyInfo.cs</c> and
 /// <c>InternalSDKUtils.generated.cs</c> match C2J's output (trimmed, tabs as four spaces), so they don't change; the
-/// nuspec is git-ignored, and C2J rewrites it after this generator.
+/// nuspec is git-ignored.
 /// </summary>
 public sealed class CoreVersionWriter(SdkVersionManifest manifest)
 {
@@ -102,7 +101,7 @@ public sealed class CoreVersionWriter(SdkVersionManifest manifest)
             {
                 writer.WriteLine("""<file src="..\..\nuget-content\AWSLogo.png" target="images\" />""");
                 writer.WriteLine("""<file src="README.md" target="README.md" />""");
-                writer.WriteLine("""<file src="..\..\nuget-content\account-management.ps1" target="tools" />""");
+                writer.WriteLine("""<file src="..\..\code-analysis\CoreAnalysis\bin\Release\*.dll" target="analyzers\dotnet\cs" exclude="**\Microsoft.CodeAnalysis.*;**\System.Collections.Immutable.*;**\System.Reflection.Metadata.*;**\System.Composition.*" />""");
                 foreach (var platform in TargetPlatforms.Platforms)
                 {
                     foreach (var extension in new[] { "dll", "xml", "pdb" })

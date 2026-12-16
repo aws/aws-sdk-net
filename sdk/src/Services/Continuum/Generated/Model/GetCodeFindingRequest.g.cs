@@ -36,7 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCodeFindingRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property EnvironmentId. The environment that owns the finding.
+        /// Gets and sets the property EnvironmentId. 
+        /// <para>
+        /// The identifier of the environment.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string EnvironmentId { get; set; }
@@ -47,7 +50,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentId() => this.EnvironmentId != null;
 
         /// <summary>
-        /// Gets and sets the property FindingId. The unique identifier of the finding to retrieve.
+        /// Gets and sets the property FindingId. 
+        /// <para>
+        /// The identifier of the finding.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string FindingId { get; set; }

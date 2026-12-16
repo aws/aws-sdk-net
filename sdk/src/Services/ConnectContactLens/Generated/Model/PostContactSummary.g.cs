@@ -78,6 +78,11 @@ namespace Amazon.ConnectContactLens.Model
         /// <para>
         ///  <c>INTERNAL_ERROR</c>: Internal system error.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>CRIS_ONLY_FEATURE</c>: The summary requires cross-Region inference, which is not
+        /// enabled for your instance.
+        /// </para>
         ///  </li> </ul>
         /// </summary>
         public PostContactSummaryFailureCode FailureCode { get; set; }

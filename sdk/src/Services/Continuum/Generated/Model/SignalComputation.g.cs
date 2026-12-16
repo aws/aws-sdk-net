@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class SignalComputation
     {
         /// <summary>
-        /// Gets and sets the property Barriers. How many of the four exploit preconditions act
-        /// as barriers (0-4).
+        /// Gets and sets the property Barriers. 
+        /// <para>
+        /// The barriers.
+        /// </para>
         /// </summary>
         public int? Barriers { get; set; }
 
@@ -47,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetBarriers() => this.Barriers.HasValue;
 
         /// <summary>
-        /// Gets and sets the property ImpactBand. Computed impact band, on an impact signal.
+        /// Gets and sets the property ImpactBand. 
+        /// <para>
+        /// The impact Band.
+        /// </para>
         /// </summary>
         public SignalBand ImpactBand { get; set; }
 
@@ -57,8 +62,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetImpactBand() => this.ImpactBand != null;
 
         /// <summary>
-        /// Gets and sets the property LikelihoodBand. Computed likelihood band, on a likelihood
-        /// signal.
+        /// Gets and sets the property LikelihoodBand. 
+        /// <para>
+        /// The likelihood Band.
+        /// </para>
         /// </summary>
         public SignalBand LikelihoodBand { get; set; }
 

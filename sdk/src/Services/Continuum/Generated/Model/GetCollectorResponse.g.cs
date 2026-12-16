@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class GetCollectorResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property CollectorArn. The ARN of the Collector.
+        /// Gets and sets the property CollectorArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1011)]
         public string CollectorArn { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorArn() => this.CollectorArn != null;
 
         /// <summary>
-        /// Gets and sets the property CollectorId. The unique identifier of the Collector.
+        /// Gets and sets the property CollectorId. 
+        /// <para>
+        /// The identifier of the collector.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string CollectorId { get; set; }
@@ -57,8 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorId() => this.CollectorId != null;
 
         /// <summary>
-        /// Gets and sets the property ConfigRecorderArn. The ARN of the provisioned AWS Config
-        /// Recorder.
+        /// Gets and sets the property ConfigRecorderArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the config Recorder.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1011)]
         public string ConfigRecorderArn { get; set; }
@@ -69,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetConfigRecorderArn() => this.ConfigRecorderArn != null;
 
         /// <summary>
-        /// Gets and sets the property CreatedAt. The timestamp when the Collector was created.
+        /// Gets and sets the property CreatedAt. 
+        /// <para>
+        /// The timestamp when the resource was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? CreatedAt { get; set; }
@@ -80,8 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCreatedAt() => this.CreatedAt.HasValue;
 
         /// <summary>
-        /// Gets and sets the property KubernetesClusterRoleArn. IAM role used to collect Kubernetes
-        /// cluster metadata.
+        /// Gets and sets the property KubernetesClusterRoleArn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1011)]
         public string KubernetesClusterRoleArn { get; set; }
@@ -92,7 +105,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetKubernetesClusterRoleArn() => this.KubernetesClusterRoleArn != null;
 
         /// <summary>
-        /// Gets and sets the property Status. The current lifecycle status.
+        /// Gets and sets the property Status. 
+        /// <para>
+        /// The current status of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public CollectorStatus Status { get; set; }
@@ -103,7 +119,27 @@ namespace Amazon.Continuum.Model
         internal bool IsSetStatus() => this.Status != null;
 
         /// <summary>
-        /// Gets and sets the property Type. The source collected by this Collector.
+        /// Gets and sets the property Tags. The tags on the Collector.
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 53)]
+        public Dictionary<string, string> Tags { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, string>() : null;
+
+        /// <summary>
+        /// Checks to see if the Tags property is set.
+        /// </summary>
+        internal bool IsSetTags() => this.Tags != null && (this.Tags.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property Type. 
+        /// <para>
+        /// The type.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public CollectorType Type { get; set; }
@@ -114,8 +150,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetType() => this.Type != null;
 
         /// <summary>
-        /// Gets and sets the property UpdatedAt. The time of the last successful UpdateCollector
-        /// call, returned at whole-second precision in the same date-time format as createdAt.
+        /// Gets and sets the property UpdatedAt. 
+        /// <para>
+        /// The timestamp when the resource was last updated.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public DateTime? UpdatedAt { get; set; }

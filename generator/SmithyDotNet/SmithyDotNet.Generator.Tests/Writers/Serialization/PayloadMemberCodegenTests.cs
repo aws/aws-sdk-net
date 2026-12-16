@@ -269,8 +269,8 @@ public class PayloadMemberCodegenTests
     [Fact]
     public void StreamingBlobPayload_MarshalsIdenticallyToNonStreamingBlob()
     {
-        // A @streaming blob payload marshals exactly like a non-streaming blob payload (matches C2J -
-        // see CloudSearchDomain UploadDocuments): assign ContentStream, seek if seekable, set
+        // A @streaming blob payload marshals exactly like a non-streaming blob payload
+        // (see CloudSearchDomain UploadDocuments): assign ContentStream, seek if seekable, set
         // Content-Length from .Length, override Content-Type to octet-stream.
         var m = Marshaller("DoStreamingBlobPayload");
 
@@ -286,7 +286,7 @@ public class PayloadMemberCodegenTests
     public void StreamingBlobPayload_UnsignedSendsChunkedWhenNotSeekable()
     {
         // @streaming + @unsignedPayload (no @requiresLength): set Content-Length when seekable, else
-        // fall back to chunked Transfer-Encoding, and disable payload signing (matches C2J).
+        // fall back to chunked Transfer-Encoding, and disable payload signing.
         var m = MarshallStreamingBlob(unsignedPayload: true, requiresLength: false);
 
         Assert.Contains("request.ContentStream = publicRequest.Body ?? new MemoryStream();", m);
@@ -300,7 +300,7 @@ public class PayloadMemberCodegenTests
     public void StreamingBlobPayload_RequiresLengthThrowsWhenNotSeekable()
     {
         // @streaming + @requiresLength: Content-Length is mandatory, so a non-seekable stream throws
-        // rather than sending chunked; no Transfer-Encoding fallback (matches C2J).
+        // rather than sending chunked; no Transfer-Encoding fallback.
         var m = MarshallStreamingBlob(unsignedPayload: false, requiresLength: true);
 
         Assert.Contains("if (!request.ContentStream.CanSeek)", m);
@@ -330,7 +330,7 @@ public class PayloadMemberCodegenTests
     public void StreamingBlobResponsePayload_AssignsRawStreamAndOverridesHasStreamingProperty(string? streamingResponseBaseClass, string property)
     {
         // A @streaming blob output hands back the raw response stream unbuffered and the unmarshaller
-        // overrides HasStreamingProperty (matches C2J - see Polly SynthesizeSpeech). It must NOT buffer
+        // overrides HasStreamingProperty (see Polly SynthesizeSpeech). It must NOT buffer
         // the body into a MemoryStream the way a non-streaming blob does.
         var m = ResponseUnmarshaller("GetStreamingBlobPayload", new ServiceCustomizations { StreamingResponseBaseClass = streamingResponseBaseClass });
 
@@ -439,7 +439,7 @@ public class PayloadMemberCodegenTests
     [Fact]
     public void BodylessPostOperation_OmitsContentType()
     {
-        // C2J omits Content-Type when there are no body/payload members, even for POST.
+        // Content-Type is omitted when there are no body/payload members, even for POST.
         var m = Marshaller("DoNoBody");
 
         Assert.DoesNotContain("Content-Type", m);

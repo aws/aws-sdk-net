@@ -107,6 +107,16 @@ namespace Amazon.DevOpsAgent.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetNotificationPolicy())
+            {
+                context.Writer.WritePropertyName("notificationPolicy");
+                context.Writer.WriteStartObject();
+
+                var marshaller = NotificationPolicyMarshaller.Instance;
+                marshaller.Marshall(publicRequest.NotificationPolicy, context);
+
+                context.Writer.WriteEndObject();
+            }
 
             writer.WriteEndObject();
             writer.Flush();

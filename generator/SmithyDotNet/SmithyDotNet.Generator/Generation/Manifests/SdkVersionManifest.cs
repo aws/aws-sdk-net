@@ -71,7 +71,7 @@ public sealed class SdkVersionManifest
         // Keyed by GenerationContext.ServiceName, which honors the metadata.json overrides.
         if (!ServiceVersions.TryGetValue(serviceName, out var entry))
         {
-            // Test services and not-yet-resolved new services have no entry, as in C2J.
+            // Test services and not-yet-resolved new services have no entry.
             return DefaultAssemblyVersion ?? throw new GeneratorException($"'{SourcePath}' has no version entry for service '{serviceName}' and no 'DefaultAssemblyVersion'.");
         }
 
@@ -140,22 +140,21 @@ public sealed class SdkVersionManifest
     /// <summary>The nuspec range for AWSSDK.Core.</summary>
     public string GetCoreRange() => Range(GetCoreVersion(), inPreview: false);
 
-    // A dependency in preview is pinned to preview builds: the label goes on both bounds, as in C2J.
+    // A dependency in preview is pinned to preview builds: the label goes on both bounds.
     private string Range(string version, bool inPreview)
     {
         var label = Label(inPreview);
         return $"[{version}{label}, {ParseVersion(version).Major + 1}.0{label})";
     }
 
-    // As in C2J, DefaultToPreview puts every package in preview, and the file stores the label without its '-'.
+    // DefaultToPreview puts every package in preview, and the file stores the label without its '-'.
     private string Label(bool inPreview) =>
         (inPreview || DefaultToPreview) && !string.IsNullOrEmpty(PreviewLabel) ? $"-{PreviewLabel}" : "";
 
     /// <summary>
     /// Returns the assembly version for <paramref name="serviceName"/>: the entry's
-    /// <c>AssemblyVersionOverride</c> when present, otherwise <c>major.minor</c> of the file version
-    /// (matching the C2J generator's <c>Utils.GetVersion</c> fallback), or <see cref="DefaultAssemblyVersion"/>
-    /// when the service has no entry.
+    /// <c>AssemblyVersionOverride</c> when present, otherwise <c>major.minor</c> of the file version,
+    /// or <see cref="DefaultAssemblyVersion"/> when the service has no entry.
     /// </summary>
     public string GetServiceAssemblyVersion(string serviceName)
     {
@@ -182,7 +181,6 @@ public sealed class SdkVersionManifest
         return MajorMinor(entry.Version);
     }
 
-    // C2J's Utils.GetVersion.
     private string MajorMinor(string version)
     {
         var parsed = ParseVersion(version);

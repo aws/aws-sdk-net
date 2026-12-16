@@ -45,6 +45,12 @@ namespace Amazon.Lambda.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetClientContext())
+            {
+                context.Writer.WritePropertyName("ClientContext");
+                context.Writer.WriteStringValue(requestObject.ClientContext);
+            }
+
             if (requestObject.IsSetFunctionName())
             {
                 context.Writer.WritePropertyName("FunctionName");

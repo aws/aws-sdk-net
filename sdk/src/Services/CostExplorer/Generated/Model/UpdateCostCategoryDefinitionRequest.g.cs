@@ -31,9 +31,9 @@ namespace Amazon.CostExplorer.Model
 {
     /// <summary>
     /// Container for the parameters to the UpdateCostCategoryDefinition operation. Updates
-    /// an existing cost category. Changes made to the cost category rules will be used to
-    /// categorize the current month’s expenses and future expenses. This won’t change categorization
-    /// for the previous months.
+    /// an existing cost category. Changes apply from <c>EffectiveStart</c>, or from the first
+    /// day of the current month if you don't specify it. To apply changes to earlier months,
+    /// set <c>EffectiveStart</c> to the first day of a month in the previous 12 months.
     /// </summary>
     public partial class UpdateCostCategoryDefinitionRequest : AmazonCostExplorerRequest
     {

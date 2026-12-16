@@ -31,7 +31,8 @@ namespace Amazon.Interconnect.Model
 {
     /// <summary>
     /// Container for the parameters to the DescribeConnectionProposal operation. Describes
-    /// the details of a connection proposal generated at a partner's portal.
+    /// the details of a connection proposal generated at a partner's portal. This proposal
+    /// is delivered in the form of an Activation Key.
     /// </summary>
     public partial class DescribeConnectionProposalRequest : AmazonInterconnectRequest
     {

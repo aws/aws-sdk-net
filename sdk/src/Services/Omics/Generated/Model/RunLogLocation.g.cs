@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Omics.Model
 {
     /// <summary>
-    /// The URI for the run log.
+    /// The log stream Amazon Resource Names (ARNs) for the run.
     /// </summary>
     public partial class RunLogLocation
     {
@@ -46,6 +46,24 @@ namespace Amazon.Omics.Model
         /// Checks to see if the EngineLogStream property is set.
         /// </summary>
         internal bool IsSetEngineLogStream() => this.EngineLogStream != null;
+
+        /// <summary>
+        /// Gets and sets the property ManifestLogStream. 
+        /// <para>
+        /// The log stream ARN for the run manifest. This value is usually available within seconds
+        /// after <c>GetRun</c> returns <c>COMPLETED</c>, <c>FAILED</c>, or <c>CANCELLED</c>,
+        /// and almost always within 2 minutes. If you need the value, call <c>GetRun</c> again
+        /// with backoff and a time limit, such as 5 minutes. A run might end without a value,
+        /// for example, when its log level is <c>OFF</c>. Runs that ended before this field was
+        /// available have no value.
+        /// </para>
+        /// </summary>
+        public string ManifestLogStream { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ManifestLogStream property is set.
+        /// </summary>
+        internal bool IsSetManifestLogStream() => this.ManifestLogStream != null;
 
         /// <summary>
         /// Gets and sets the property RunLogStream. 

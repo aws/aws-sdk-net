@@ -63,6 +63,19 @@ namespace Amazon.DataZone.Model
         internal bool IsSetCreatedBy() => this.CreatedBy != null;
 
         /// <summary>
+        /// Gets and sets the property DefaultSubscribedLocation. 
+        /// <para>
+        /// The default location in which grants for this subscription are fulfilled.
+        /// </para>
+        /// </summary>
+        public SubscribedLocation DefaultSubscribedLocation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultSubscribedLocation property is set.
+        /// </summary>
+        internal bool IsSetDefaultSubscribedLocation() => this.DefaultSubscribedLocation != null;
+
+        /// <summary>
         /// Gets and sets the property DomainId. 
         /// <para>
         /// The identifier of the Amazon DataZone domain in which a subscription exists.

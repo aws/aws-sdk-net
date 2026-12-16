@@ -24,7 +24,7 @@ public static class CustomizationTransform
         // unlike C2J, which keys a renamed structure by its new name.
         ShapeSubstitutions.Apply(model, customizations);
 
-        // Before shapeModifiers, which address a flattened member on its new parent, as C2J does (S3's RestoreObjectRequest.Tier).
+        // Before shapeModifiers, which address a flattened member on its new parent (S3's RestoreObjectRequest.Tier).
         FlattenShapes.Apply(model, customizations);
 
         // Before shapeModifiers, so a merged value is a member of the target like any other.

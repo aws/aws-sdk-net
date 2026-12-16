@@ -113,6 +113,78 @@ namespace Amazon.Continuum.Model
         }
 
         /// <summary>
+        /// Paginator for ListPentestActorMessages operation
+        /// </summary>
+        public IListPentestActorMessagesPaginator ListPentestActorMessages(ListPentestActorMessagesRequest request)
+        {
+            return new ListPentestActorMessagesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestDiscoveredEndpoints operation
+        /// </summary>
+        public IListPentestDiscoveredEndpointsPaginator ListPentestDiscoveredEndpoints(ListPentestDiscoveredEndpointsRequest request)
+        {
+            return new ListPentestDiscoveredEndpointsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestFindings operation
+        /// </summary>
+        public IListPentestFindingsPaginator ListPentestFindings(ListPentestFindingsRequest request)
+        {
+            return new ListPentestFindingsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestIntegratedResources operation
+        /// </summary>
+        public IListPentestIntegratedResourcesPaginator ListPentestIntegratedResources(ListPentestIntegratedResourcesRequest request)
+        {
+            return new ListPentestIntegratedResourcesPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestJobTasks operation
+        /// </summary>
+        public IListPentestJobTasksPaginator ListPentestJobTasks(ListPentestJobTasksRequest request)
+        {
+            return new ListPentestJobTasksPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestJobs operation
+        /// </summary>
+        public IListPentestJobsPaginator ListPentestJobs(ListPentestJobsRequest request)
+        {
+            return new ListPentestJobsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestThreatModelRuns operation
+        /// </summary>
+        public IListPentestThreatModelRunsPaginator ListPentestThreatModelRuns(ListPentestThreatModelRunsRequest request)
+        {
+            return new ListPentestThreatModelRunsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentestThreats operation
+        /// </summary>
+        public IListPentestThreatsPaginator ListPentestThreats(ListPentestThreatsRequest request)
+        {
+            return new ListPentestThreatsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListPentests operation
+        /// </summary>
+        public IListPentestsPaginator ListPentests(ListPentestsRequest request)
+        {
+            return new ListPentestsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListSupplyChainPolicies operation
         /// </summary>
         public IListSupplyChainPoliciesPaginator ListSupplyChainPolicies(ListSupplyChainPoliciesRequest request)
@@ -126,6 +198,14 @@ namespace Amazon.Continuum.Model
         public IListSupplyChainPolicyExceptionsPaginator ListSupplyChainPolicyExceptions(ListSupplyChainPolicyExceptionsRequest request)
         {
             return new ListSupplyChainPolicyExceptionsPaginator(this.client, request);
+        }
+
+        /// <summary>
+        /// Paginator for ListTargetDomains operation
+        /// </summary>
+        public IListTargetDomainsPaginator ListTargetDomains(ListTargetDomainsRequest request)
+        {
+            return new ListTargetDomainsPaginator(this.client, request);
         }
     }
 }

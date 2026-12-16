@@ -81,7 +81,6 @@ public class EndpointContextParamsCodegenTests
         Assert.Contains("result.TerminalList = request.Aliases?.Select(element => element);", block);
         Assert.Contains("result.TerminalMap = request.RequestItems?.Values.Select(element => element);", block);
         Assert.Contains("result.Flattened = request.AliasGroups?.SelectMany(element => element).Where(element => element != null);", block);
-        // C2J emits "new[] {"; the SDK files have the formatted "new[] {".
         Assert.Contains(
             "result.FlatNames = request.TransactItems?.Select(element => new[] { element?.ConditionCheck?.TableName, element?.Put?.TableName })?.SelectMany(element => element).Where(element => element != null);",
             block);
@@ -144,7 +143,6 @@ public class EndpointContextParamsCodegenTests
     [Fact]
     public void ServiceWithoutContextParamsEmitsNoBlocksOrComment()
     {
-        // Emitted only alongside real blocks, so an already-migrated resolver does not churn.
         var context = TestModels.Context("Codegen/hostprefix-model.json");
         Assert.Empty(context.OperationEndpointContexts);
         Assert.Empty(context.ClientContextParameters);

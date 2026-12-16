@@ -48,8 +48,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCoinbaseCdpTokenResponse() => this.CoinbaseCdpTokenResponse != null;
 
         /// <summary>
-        /// Gets and sets the property PayPalTokenResponse. The short-lived PayPal OAuth2 access
-        /// token and the environment it is valid in.
+        /// Gets and sets the property PayPalTokenResponse. 
+        /// <para>
+        /// The PayPal token response, containing a short-lived OAuth 2.0 access token and its
+        /// PayPal environment.
+        /// </para>
         /// </summary>
         public PayPalTokenResponseOutput PayPalTokenResponse { get; set; }
 
@@ -72,8 +75,10 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetStripePrivyTokenResponse() => this.StripePrivyTokenResponse != null;
 
         /// <summary>
-        /// Gets and sets the property StripeTokenResponse. The Stripe restricted key that the
-        /// credential provider stores.
+        /// Gets and sets the property StripeTokenResponse. 
+        /// <para>
+        /// The Stripe token response, containing the Stripe restricted key.
+        /// </para>
         /// </summary>
         public StripeTokenResponseOutput StripeTokenResponse { get; set; }
 

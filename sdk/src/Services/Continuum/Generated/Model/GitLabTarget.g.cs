@@ -36,8 +36,10 @@ namespace Amazon.Continuum.Model
     public partial class GitLabTarget
     {
         /// <summary>
-        /// Gets and sets the property HeadSha. The head commit SHA of the merge request. Absent
-        /// until the merge request is opened.
+        /// Gets and sets the property HeadSha. 
+        /// <para>
+        /// The head commit SHA of the merge request. Absent until the merge request is opened.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 40, Max = 40)]
         public string HeadSha { get; set; }
@@ -48,8 +50,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetHeadSha() => this.HeadSha != null;
 
         /// <summary>
-        /// Gets and sets the property MergeRequestNumber. Project-scoped merge request number
-        /// assigned by GitLab (the `!N` it shows; its API calls it the IID).
+        /// Gets and sets the property MergeRequestNumber. 
+        /// <para>
+        /// Project-scoped merge request number assigned by GitLab (the <c>!N</c> it shows; its
+        /// API calls it the IID).
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1)]
         public long? MergeRequestNumber { get; set; }
@@ -60,8 +65,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMergeRequestNumber() => this.MergeRequestNumber.HasValue;
 
         /// <summary>
-        /// Gets and sets the property MergeRequestUri. Canonical HTTPS URL returned by GitLab
-        /// for the opened merge request. Absent until publication has returned a merge request.
+        /// Gets and sets the property MergeRequestUri. 
+        /// <para>
+        /// Canonical HTTPS URL returned by GitLab for the opened merge request. Absent until
+        /// publication has returned a merge request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 8192)]
         public string MergeRequestUri { get; set; }
@@ -72,8 +80,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetMergeRequestUri() => this.MergeRequestUri != null;
 
         /// <summary>
-        /// Gets and sets the property ProjectPath. The project's full path (for example `group/subgroup/project`)
-        /// as the Build recorded it.
+        /// Gets and sets the property ProjectPath. 
+        /// <para>
+        /// The project's full path (for example <c>group/subgroup/project</c>) as the Build recorded
+        /// it.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string ProjectPath { get; set; }

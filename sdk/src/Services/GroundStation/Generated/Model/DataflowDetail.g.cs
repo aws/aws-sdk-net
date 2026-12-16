@@ -35,6 +35,20 @@ namespace Amazon.GroundStation.Model
     public partial class DataflowDetail
     {
         /// <summary>
+        /// Gets and sets the property DataflowId. 
+        /// <para>
+        /// The UUID of the dataflow.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 36, Max = 36)]
+        public string DataflowId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DataflowId property is set.
+        /// </summary>
+        internal bool IsSetDataflowId() => this.DataflowId != null;
+
+        /// <summary>
         /// Gets and sets the property Destination.
         /// </summary>
         public Destination Destination { get; set; }

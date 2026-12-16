@@ -30,19 +30,21 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CostExplorer.Model
 {
     /// <summary>
-    /// Container for the parameters to the StartCostAllocationTagBackfill operation. Request
-    /// a cost allocation tag backfill. This will backfill the activation status (either <c>active</c>
-    /// or <c>inactive</c>) for all tag keys from <c>para:BackfillFrom</c> up to the time
-    /// this request is made. <para> You can request a backfill once every 24 hours. </para>
+    /// Container for the parameters to the StartCostAllocationTagBackfill operation. Backfills
+    /// the activation status (either <c>active</c> or <c>inactive</c>) of all tag keys from
+    /// <c>BackfillFrom</c> up to the time that you make this request, so that cost data for
+    /// those months uses each tag key's current status. You can request a backfill once every
+    /// 24 hours, and only when no other backfill is in progress. Otherwise, the request fails
+    /// with a <c>BackfillLimitExceededException</c>.
     /// </summary>
     public partial class StartCostAllocationTagBackfillRequest : AmazonCostExplorerRequest
     {
         /// <summary>
         /// Gets and sets the property BackfillFrom. 
         /// <para>
-        ///  The date you want the backfill to start from. The date can only be a first day of
-        /// the month (a billing start date). Dates can't precede the previous twelve months,
-        /// or in the future.
+        ///  The date you want the backfill to start from. The date must be the first day of a
+        /// month at 00:00:00 UTC, for example <c>2024-02-01T00:00:00Z</c>. You can choose the
+        /// current month or any of the previous 12 months. You can't choose a future month.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 20, Max = 25)]

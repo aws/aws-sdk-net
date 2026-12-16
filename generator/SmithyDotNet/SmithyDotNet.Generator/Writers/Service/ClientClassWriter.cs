@@ -224,7 +224,6 @@ public sealed class ClientClassWriter(GenerationContext context, string modelFil
                 };
                 var call = $"pipeline.{method}<{entry.TargetType}>(new {entry.NewType}({entry.ConstructorInput}));";
 
-                // As in C2J, an empty condition means none.
                 if (string.IsNullOrEmpty(entry.Condition))
                 {
                     writer.WriteLine(call);
@@ -236,7 +235,7 @@ public sealed class ClientClassWriter(GenerationContext context, string modelFil
             }
 
             // The endpoint-resolver swap exists only for services with an endpoint rule set (test
-            // services have none), matching C2J.
+            // services have none).
             if (context.HasEndpointRuleSet)
             {
                 writer.WriteLine("pipeline.RemoveHandler<Amazon.Runtime.Internal.EndpointResolver>();");
@@ -276,8 +275,8 @@ public sealed class ClientClassWriter(GenerationContext context, string modelFil
         writer.WriteLine();
     }
 
-    // Core calls this on an endpoint cache miss or refresh (C2J ServiceClientsNetStandard.tt). It shares the
-    // discovery operation's HTTP/2 guard, since it calls that operation.
+    // Core calls this on an endpoint cache miss or refresh. It shares the discovery operation's HTTP/2
+    // guard, since it calls that operation.
     private void WriteEndpointOperation(CodeWriter writer, Operation discoveryOperation)
     {
         var endpoints = DiscoveryMember(TypeMapper.ResolveMembers(discoveryOperation.Output, context), discoveryOperation.Output, "Endpoints");

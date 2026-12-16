@@ -37,7 +37,10 @@ namespace Amazon.Lambda.Model
         /// <summary>
         /// Gets and sets the property AcceleratorConfig. 
         /// <para>
-        /// The accelerator resource settings for a Lambda execution environment.
+        /// The accelerator resource settings for a Lambda execution environment, including the
+        /// amount of accelerator memory to allocate. To use an accelerator, the function must
+        /// also have a capacity provider configuration (<c>CapacityProviderConfig</c>) for Lambda
+        /// Managed Instances.
         /// </para>
         /// </summary>
         public AcceleratorConfig AcceleratorConfig { get; set; }

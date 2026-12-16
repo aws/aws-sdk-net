@@ -43,8 +43,8 @@ namespace Amazon.Interconnect
     /// for the lifetime of your application.
     /// </para>
     ///
-    /// Provides managed connections between your AWS network resources and select partner
-    /// network resources.
+    /// Provides managed connections between your Amazon Web Services network resources and
+    /// select partner network resources.
     /// </summary>
     public partial class AmazonInterconnectClient : AmazonServiceClient, IAmazonInterconnect
     {
@@ -253,14 +253,14 @@ namespace Amazon.Interconnect
         /// 
         ///  
         /// <para>
-        /// The proposal contains the Environment and bandwidth that were chosen on the partner's
-        /// portal and cannot be modified.
+        /// The proposal contains the <a>Environment</a> and bandwidth that were chosen on the
+        /// partner's portal and cannot be modified.
         /// </para>
         ///  
         /// <para>
-        /// Upon accepting the proposal a connection will be made between the AWS network as accessed
-        /// via the selected Attach Point and the network previously selected network on the partner's
-        /// portal.
+        /// Upon accepting the proposal a connection will be made between the Amazon Web Services
+        /// network as accessed via the selected <a>AttachPoint</a> and the network previously
+        /// selected network on the partner's portal.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AcceptConnectionProposal service method.</param>
@@ -268,6 +268,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -313,14 +316,14 @@ namespace Amazon.Interconnect
         /// 
         ///  
         /// <para>
-        /// The proposal contains the Environment and bandwidth that were chosen on the partner's
-        /// portal and cannot be modified.
+        /// The proposal contains the <a>Environment</a> and bandwidth that were chosen on the
+        /// partner's portal and cannot be modified.
         /// </para>
         ///  
         /// <para>
-        /// Upon accepting the proposal a connection will be made between the AWS network as accessed
-        /// via the selected Attach Point and the network previously selected network on the partner's
-        /// portal.
+        /// Upon accepting the proposal a connection will be made between the Amazon Web Services
+        /// network as accessed via the selected <a>AttachPoint</a> and the network previously
+        /// selected network on the partner's portal.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the AcceptConnectionProposal service method.</param>
@@ -331,6 +334,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -373,8 +379,8 @@ namespace Amazon.Interconnect
         /// </para>
         ///  
         /// <para>
-        /// The Attach Point specifies where within the AWS Network your connection will logically
-        /// connect.
+        /// The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your
+        /// connection will logically connect.
         /// </para>
         ///  
         /// <para>
@@ -389,6 +395,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -440,8 +449,8 @@ namespace Amazon.Interconnect
         /// </para>
         ///  
         /// <para>
-        /// The Attach Point specifies where within the AWS Network your connection will logically
-        /// connect.
+        /// The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your
+        /// connection will logically connect.
         /// </para>
         ///  
         /// <para>
@@ -459,6 +468,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -491,7 +503,7 @@ namespace Amazon.Interconnect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Deletes an existing Connection with the supplied identifier.
+        /// Deletes an existing <a>Connection</a> with the supplied identifier.
         /// 
         ///  
         /// <para>
@@ -505,6 +517,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -546,7 +561,7 @@ namespace Amazon.Interconnect
 #endif
 
         /// <summary>
-        /// Deletes an existing Connection with the supplied identifier.
+        /// Deletes an existing <a>Connection</a> with the supplied identifier.
         /// 
         ///  
         /// <para>
@@ -563,6 +578,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -595,13 +613,17 @@ namespace Amazon.Interconnect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Describes the details of a connection proposal generated at a partner's portal.
+        /// Describes the details of a connection proposal generated at a partner's portal. This
+        /// proposal is delivered in the form of an Activation Key.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeConnectionProposal service method.</param>
         /// <returns>The response from the DescribeConnectionProposal service method, as returned by Interconnect.</returns>
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -643,7 +665,8 @@ namespace Amazon.Interconnect
 #endif
 
         /// <summary>
-        /// Describes the details of a connection proposal generated at a partner's portal.
+        /// Describes the details of a connection proposal generated at a partner's portal. This
+        /// proposal is delivered in the form of an Activation Key.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DescribeConnectionProposal service method.</param>
         /// <param name="cancellationToken">
@@ -653,6 +676,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -692,6 +718,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -744,6 +773,9 @@ namespace Amazon.Interconnect
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
         /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
         /// </exception>
@@ -782,6 +814,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -834,6 +869,9 @@ namespace Amazon.Interconnect
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
         /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
         /// </exception>
@@ -865,14 +903,133 @@ namespace Amazon.Interconnect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists all Attach Points the caller has access to that are valid for the specified
-        /// <a>Environment</a>.
+        /// Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.
+        /// 
+        ///  
+        /// <para>
+        /// Partners add results as they respond. While the search is still running, the response
+        /// contains the results received so far.
+        /// </para>
+        ///  
+        /// <para>
+        /// The search and its results remain available for 24 hours after the search starts.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPartnerAvailabilitySearch service method.</param>
+        /// <returns>The response from the GetPartnerAvailabilitySearch service method, as returned by Interconnect.</returns>
+        /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
+        /// The calling principal is not allowed to access the specified resource, or the resource
+        /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
+        /// The request was denied due to incorrect client supplied parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectServerException">
+        /// The request resulted in an exception internal to the service.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectValidationException">
+        /// The input fails to satisfy the constraints specified.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ResourceNotFoundException">
+        /// The request specifies a resource that does not exist on the server.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ServiceQuotaExceededException">
+        /// The requested operation would result in the calling principal exceeding their allotted
+        /// quota.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/GetPartnerAvailabilitySearch">REST API Reference for GetPartnerAvailabilitySearch Operation</seealso>
+        public virtual GetPartnerAvailabilitySearchResponse GetPartnerAvailabilitySearch(GetPartnerAvailabilitySearchRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPartnerAvailabilitySearchRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPartnerAvailabilitySearchResponseUnmarshaller.Instance;
+
+            return Invoke<GetPartnerAvailabilitySearchResponse>(request, options);
+        }
+#else
+        internal virtual GetPartnerAvailabilitySearchResponse GetPartnerAvailabilitySearch(GetPartnerAvailabilitySearchRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPartnerAvailabilitySearchRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPartnerAvailabilitySearchResponseUnmarshaller.Instance;
+
+            return Invoke<GetPartnerAvailabilitySearchResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.
+        /// 
+        ///  
+        /// <para>
+        /// Partners add results as they respond. While the search is still running, the response
+        /// contains the results received so far.
+        /// </para>
+        ///  
+        /// <para>
+        /// The search and its results remain available for 24 hours after the search starts.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetPartnerAvailabilitySearch service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetPartnerAvailabilitySearch service method, as returned by Interconnect.</returns>
+        /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
+        /// The calling principal is not allowed to access the specified resource, or the resource
+        /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
+        /// The request was denied due to incorrect client supplied parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectServerException">
+        /// The request resulted in an exception internal to the service.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectValidationException">
+        /// The input fails to satisfy the constraints specified.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ResourceNotFoundException">
+        /// The request specifies a resource that does not exist on the server.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ServiceQuotaExceededException">
+        /// The requested operation would result in the calling principal exceeding their allotted
+        /// quota.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/GetPartnerAvailabilitySearch">REST API Reference for GetPartnerAvailabilitySearch Operation</seealso>
+        public virtual Task<GetPartnerAvailabilitySearchResponse> GetPartnerAvailabilitySearchAsync(GetPartnerAvailabilitySearchRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetPartnerAvailabilitySearchRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetPartnerAvailabilitySearchResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetPartnerAvailabilitySearchResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Lists all <a>AttachPoint</a> options the caller has access to that are valid for the
+        /// specified <a>Environment</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListAttachPoints service method.</param>
         /// <returns>The response from the ListAttachPoints service method, as returned by Interconnect.</returns>
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -914,8 +1071,8 @@ namespace Amazon.Interconnect
 #endif
 
         /// <summary>
-        /// Lists all Attach Points the caller has access to that are valid for the specified
-        /// <a>Environment</a>.
+        /// Lists all <a>AttachPoint</a> options the caller has access to that are valid for the
+        /// specified <a>Environment</a>.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListAttachPoints service method.</param>
         /// <param name="cancellationToken">
@@ -925,6 +1082,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -989,6 +1149,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1066,6 +1229,9 @@ namespace Amazon.Interconnect
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
         /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
         /// </exception>
@@ -1097,14 +1263,22 @@ namespace Amazon.Interconnect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists all of the environments that can produce connections that will land in the called
-        /// AWS region.
+        /// Provides the list of all <a>Environment</a> objects known to the service.
+        /// 
+        ///  
+        /// <para>
+        /// When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine
+        /// the partner and location the resulting connectivity provides access to.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListEnvironments service method.</param>
         /// <returns>The response from the ListEnvironments service method, as returned by Interconnect.</returns>
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1146,8 +1320,13 @@ namespace Amazon.Interconnect
 #endif
 
         /// <summary>
-        /// Lists all of the environments that can produce connections that will land in the called
-        /// AWS region.
+        /// Provides the list of all <a>Environment</a> objects known to the service.
+        /// 
+        ///  
+        /// <para>
+        /// When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine
+        /// the partner and location the resulting connectivity provides access to.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListEnvironments service method.</param>
         /// <param name="cancellationToken">
@@ -1157,6 +1336,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1189,14 +1371,131 @@ namespace Amazon.Interconnect
 
 #if NETFRAMEWORK
         /// <summary>
-        /// List all current tags on the specified resource. Currently this supports <a>Connection</a>
-        /// resources.
+        /// Lists the partner availability searches that you started in the last 24 hours. Each
+        /// item is a summary that doesn't include the searched address. For more information
+        /// about the address and the partner results, see <a>GetPartnerAvailabilitySearch</a>.
+        /// 
+        ///  
+        /// <para>
+        /// We recommend using pagination to ensure that the operation returns quickly and successfully.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPartnerAvailabilitySearches service method.</param>
+        /// <returns>The response from the ListPartnerAvailabilitySearches service method, as returned by Interconnect.</returns>
+        /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
+        /// The calling principal is not allowed to access the specified resource, or the resource
+        /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
+        /// The request was denied due to incorrect client supplied parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectServerException">
+        /// The request resulted in an exception internal to the service.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectValidationException">
+        /// The input fails to satisfy the constraints specified.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ResourceNotFoundException">
+        /// The request specifies a resource that does not exist on the server.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ServiceQuotaExceededException">
+        /// The requested operation would result in the calling principal exceeding their allotted
+        /// quota.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListPartnerAvailabilitySearches">REST API Reference for ListPartnerAvailabilitySearches Operation</seealso>
+        public virtual ListPartnerAvailabilitySearchesResponse ListPartnerAvailabilitySearches(ListPartnerAvailabilitySearchesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPartnerAvailabilitySearchesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPartnerAvailabilitySearchesResponseUnmarshaller.Instance;
+
+            return Invoke<ListPartnerAvailabilitySearchesResponse>(request, options);
+        }
+#else
+        internal virtual ListPartnerAvailabilitySearchesResponse ListPartnerAvailabilitySearches(ListPartnerAvailabilitySearchesRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPartnerAvailabilitySearchesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPartnerAvailabilitySearchesResponseUnmarshaller.Instance;
+
+            return Invoke<ListPartnerAvailabilitySearchesResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Lists the partner availability searches that you started in the last 24 hours. Each
+        /// item is a summary that doesn't include the searched address. For more information
+        /// about the address and the partner results, see <a>GetPartnerAvailabilitySearch</a>.
+        /// 
+        ///  
+        /// <para>
+        /// We recommend using pagination to ensure that the operation returns quickly and successfully.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListPartnerAvailabilitySearches service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListPartnerAvailabilitySearches service method, as returned by Interconnect.</returns>
+        /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
+        /// The calling principal is not allowed to access the specified resource, or the resource
+        /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
+        /// The request was denied due to incorrect client supplied parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectServerException">
+        /// The request resulted in an exception internal to the service.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectValidationException">
+        /// The input fails to satisfy the constraints specified.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ResourceNotFoundException">
+        /// The request specifies a resource that does not exist on the server.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ServiceQuotaExceededException">
+        /// The requested operation would result in the calling principal exceeding their allotted
+        /// quota.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListPartnerAvailabilitySearches">REST API Reference for ListPartnerAvailabilitySearches Operation</seealso>
+        public virtual Task<ListPartnerAvailabilitySearchesResponse> ListPartnerAvailabilitySearchesAsync(ListPartnerAvailabilitySearchesRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListPartnerAvailabilitySearchesRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListPartnerAvailabilitySearchesResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListPartnerAvailabilitySearchesResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// List all current tags on the specified resource.
+        /// 
+        ///  
+        /// <para>
+        /// Currently this only supports <a>Connection</a> resources. 
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
         /// <returns>The response from the ListTagsForResource service method, as returned by Interconnect.</returns>
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1238,8 +1537,12 @@ namespace Amazon.Interconnect
 #endif
 
         /// <summary>
-        /// List all current tags on the specified resource. Currently this supports <a>Connection</a>
-        /// resources.
+        /// List all current tags on the specified resource.
+        /// 
+        ///  
+        /// <para>
+        /// Currently this only supports <a>Connection</a> resources. 
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
         /// <param name="cancellationToken">
@@ -1249,6 +1552,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1281,13 +1587,149 @@ namespace Amazon.Interconnect
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Starts a search for Last Mile partners that can provide connectivity at the specified
+        /// address.
+        /// 
+        ///  
+        /// <para>
+        /// The search runs in the background. Use <a>GetPartnerAvailabilitySearch</a> with the
+        /// returned identifier to get the results.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// By calling <c>StartPartnerAvailabilitySearch</c>, you authorize Amazon Web Services
+        /// to share the address, Amazon Web Services Region, and bandwidth in your request with
+        /// the partners that Amazon Web Services queries for availability. You certify that you
+        /// have the authority to share this information. Providing the partner with your information
+        /// might involve transferring it to another country or region.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPartnerAvailabilitySearch service method.</param>
+        /// <returns>The response from the StartPartnerAvailabilitySearch service method, as returned by Interconnect.</returns>
+        /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
+        /// The calling principal is not allowed to access the specified resource, or the resource
+        /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
+        /// The request was denied due to incorrect client supplied parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectServerException">
+        /// The request resulted in an exception internal to the service.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectValidationException">
+        /// The input fails to satisfy the constraints specified.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ResourceNotFoundException">
+        /// The request specifies a resource that does not exist on the server.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ServiceQuotaExceededException">
+        /// The requested operation would result in the calling principal exceeding their allotted
+        /// quota.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/StartPartnerAvailabilitySearch">REST API Reference for StartPartnerAvailabilitySearch Operation</seealso>
+        public virtual StartPartnerAvailabilitySearchResponse StartPartnerAvailabilitySearch(StartPartnerAvailabilitySearchRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPartnerAvailabilitySearchRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPartnerAvailabilitySearchResponseUnmarshaller.Instance;
+
+            return Invoke<StartPartnerAvailabilitySearchResponse>(request, options);
+        }
+#else
+        internal virtual StartPartnerAvailabilitySearchResponse StartPartnerAvailabilitySearch(StartPartnerAvailabilitySearchRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPartnerAvailabilitySearchRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPartnerAvailabilitySearchResponseUnmarshaller.Instance;
+
+            return Invoke<StartPartnerAvailabilitySearchResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Starts a search for Last Mile partners that can provide connectivity at the specified
+        /// address.
+        /// 
+        ///  
+        /// <para>
+        /// The search runs in the background. Use <a>GetPartnerAvailabilitySearch</a> with the
+        /// returned identifier to get the results.
+        /// </para>
+        ///  <important> 
+        /// <para>
+        /// By calling <c>StartPartnerAvailabilitySearch</c>, you authorize Amazon Web Services
+        /// to share the address, Amazon Web Services Region, and bandwidth in your request with
+        /// the partners that Amazon Web Services queries for availability. You certify that you
+        /// have the authority to share this information. Providing the partner with your information
+        /// might involve transferring it to another country or region.
+        /// </para>
+        ///  </important>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StartPartnerAvailabilitySearch service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StartPartnerAvailabilitySearch service method, as returned by Interconnect.</returns>
+        /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
+        /// The calling principal is not allowed to access the specified resource, or the resource
+        /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
+        /// The request was denied due to incorrect client supplied parameters.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectServerException">
+        /// The request resulted in an exception internal to the service.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.InterconnectValidationException">
+        /// The input fails to satisfy the constraints specified.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ResourceNotFoundException">
+        /// The request specifies a resource that does not exist on the server.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ServiceQuotaExceededException">
+        /// The requested operation would result in the calling principal exceeding their allotted
+        /// quota.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ThrottlingException">
+        /// The request was denied due to request throttling.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/StartPartnerAvailabilitySearch">REST API Reference for StartPartnerAvailabilitySearch Operation</seealso>
+        public virtual Task<StartPartnerAvailabilitySearchResponse> StartPartnerAvailabilitySearchAsync(StartPartnerAvailabilitySearchRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = StartPartnerAvailabilitySearchRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = StartPartnerAvailabilitySearchResponseUnmarshaller.Instance;
+
+            return InvokeAsync<StartPartnerAvailabilitySearchResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Add new tags to the specified resource.
+        /// 
+        ///  
+        /// <para>
+        /// Currently this only supports <a>Connection</a> resources. 
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <returns>The response from the TagResource service method, as returned by Interconnect.</returns>
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1330,6 +1772,11 @@ namespace Amazon.Interconnect
 
         /// <summary>
         /// Add new tags to the specified resource.
+        /// 
+        ///  
+        /// <para>
+        /// Currently this only supports <a>Connection</a> resources. 
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <param name="cancellationToken">
@@ -1339,6 +1786,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1372,12 +1822,20 @@ namespace Amazon.Interconnect
 #if NETFRAMEWORK
         /// <summary>
         /// Removes tags from the specified resource.
+        /// 
+        ///  
+        /// <para>
+        /// Currently this only supports <a>Connection</a> resources. 
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <returns>The response from the UntagResource service method, as returned by Interconnect.</returns>
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1420,6 +1878,11 @@ namespace Amazon.Interconnect
 
         /// <summary>
         /// Removes tags from the specified resource.
+        /// 
+        ///  
+        /// <para>
+        /// Currently this only supports <a>Connection</a> resources. 
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <param name="cancellationToken">
@@ -1429,6 +1892,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1469,6 +1935,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.
@@ -1521,6 +1990,9 @@ namespace Amazon.Interconnect
         /// <exception cref="Amazon.Interconnect.Model.AccessDeniedException">
         /// The calling principal is not allowed to access the specified resource, or the resource
         /// does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Interconnect.Model.ConflictException">
+        /// The request was denied due to a conflict.
         /// </exception>
         /// <exception cref="Amazon.Interconnect.Model.InterconnectClientException">
         /// The request was denied due to incorrect client supplied parameters.

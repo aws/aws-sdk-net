@@ -1086,6 +1086,98 @@ namespace Amazon.OpenSearchService
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Cancels an in-progress ingestion job. Documents that were already indexed before the
+        /// cancellation remain in the index.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelIngestionJob service method.</param>
+        /// <returns>The response from the CancelIngestionJob service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CancelIngestionJob">REST API Reference for CancelIngestionJob Operation</seealso>
+        public virtual CancelIngestionJobResponse CancelIngestionJob(CancelIngestionJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CancelIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CancelIngestionJobResponseUnmarshaller.Instance;
+
+            return Invoke<CancelIngestionJobResponse>(request, options);
+        }
+#else
+        internal virtual CancelIngestionJobResponse CancelIngestionJob(CancelIngestionJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CancelIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CancelIngestionJobResponseUnmarshaller.Instance;
+
+            return Invoke<CancelIngestionJobResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Cancels an in-progress ingestion job. Documents that were already indexed before the
+        /// cancellation remain in the index.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelIngestionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CancelIngestionJob service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CancelIngestionJob">REST API Reference for CancelIngestionJob Operation</seealso>
+        public virtual Task<CancelIngestionJobResponse> CancelIngestionJobAsync(CancelIngestionJobRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CancelIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CancelIngestionJobResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CancelIngestionJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Cancels a scheduled service software update for an Amazon OpenSearch Service domain.
         /// You can only perform this operation before the <c>AutomatedUpdateDate</c> and when
         /// the domain's <c>UpdateStatus</c> is <c>PENDING_UPDATE</c>. For more information, see
@@ -1526,6 +1618,240 @@ namespace Amazon.OpenSearchService
             options.ResponseUnmarshaller = CreateIndexResponseUnmarshaller.Instance;
 
             return InvokeAsync<CreateIndexResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon
+        /// S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the
+        /// source bucket, indexes the documents it finds, and then completes. To continuously
+        /// ingest new data as it arrives, use <c>CreateIngestionStream</c> instead.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateIngestionJob service method.</param>
+        /// <returns>The response from the CreateIngestionJob service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DependencyFailureException">
+        /// An exception for when a failure in one of the dependencies results in the service
+        /// being unable to fetch details about the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.LimitExceededException">
+        /// An exception for trying to create more than the allowed number of resources or sub-resources.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ServiceQuotaExceededException">
+        /// An exception for when a request would cause a service quota to be exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionJob">REST API Reference for CreateIngestionJob Operation</seealso>
+        public virtual CreateIngestionJobResponse CreateIngestionJob(CreateIngestionJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateIngestionJobResponseUnmarshaller.Instance;
+
+            return Invoke<CreateIngestionJobResponse>(request, options);
+        }
+#else
+        internal virtual CreateIngestionJobResponse CreateIngestionJob(CreateIngestionJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateIngestionJobResponseUnmarshaller.Instance;
+
+            return Invoke<CreateIngestionJobResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon
+        /// S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the
+        /// source bucket, indexes the documents it finds, and then completes. To continuously
+        /// ingest new data as it arrives, use <c>CreateIngestionStream</c> instead.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateIngestionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateIngestionJob service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DependencyFailureException">
+        /// An exception for when a failure in one of the dependencies results in the service
+        /// being unable to fetch details about the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.LimitExceededException">
+        /// An exception for trying to create more than the allowed number of resources or sub-resources.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ServiceQuotaExceededException">
+        /// An exception for when a request would cause a service quota to be exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionJob">REST API Reference for CreateIngestionJob Operation</seealso>
+        public virtual Task<CreateIngestionJobResponse> CreateIngestionJobAsync(CreateIngestionJobRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateIngestionJobResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateIngestionJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Creates an ingestion stream that continuously ingests data from Amazon S3 buckets
+        /// into an index in an OpenSearch Service domain. An ingestion stream processes Amazon
+        /// S3 event notifications delivered to an Amazon SQS queue and ingests new objects as
+        /// they arrive. The stream continues to ingest data until you delete it. To perform a
+        /// one-time bulk ingestion instead, use <c>CreateIngestionJob</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateIngestionStream service method.</param>
+        /// <returns>The response from the CreateIngestionStream service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DependencyFailureException">
+        /// An exception for when a failure in one of the dependencies results in the service
+        /// being unable to fetch details about the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.LimitExceededException">
+        /// An exception for trying to create more than the allowed number of resources or sub-resources.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ServiceQuotaExceededException">
+        /// An exception for when a request would cause a service quota to be exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionStream">REST API Reference for CreateIngestionStream Operation</seealso>
+        public virtual CreateIngestionStreamResponse CreateIngestionStream(CreateIngestionStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateIngestionStreamResponseUnmarshaller.Instance;
+
+            return Invoke<CreateIngestionStreamResponse>(request, options);
+        }
+#else
+        internal virtual CreateIngestionStreamResponse CreateIngestionStream(CreateIngestionStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateIngestionStreamResponseUnmarshaller.Instance;
+
+            return Invoke<CreateIngestionStreamResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Creates an ingestion stream that continuously ingests data from Amazon S3 buckets
+        /// into an index in an OpenSearch Service domain. An ingestion stream processes Amazon
+        /// S3 event notifications delivered to an Amazon SQS queue and ingests new objects as
+        /// they arrive. The stream continues to ingest data until you delete it. To perform a
+        /// one-time bulk ingestion instead, use <c>CreateIngestionJob</c>.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CreateIngestionStream service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CreateIngestionStream service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DependencyFailureException">
+        /// An exception for when a failure in one of the dependencies results in the service
+        /// being unable to fetch details about the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.LimitExceededException">
+        /// An exception for trying to create more than the allowed number of resources or sub-resources.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ServiceQuotaExceededException">
+        /// An exception for when a request would cause a service quota to be exceeded.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionStream">REST API Reference for CreateIngestionStream Operation</seealso>
+        public virtual Task<CreateIngestionStreamResponse> CreateIngestionStreamAsync(CreateIngestionStreamRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = CreateIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = CreateIngestionStreamResponseUnmarshaller.Instance;
+
+            return InvokeAsync<CreateIngestionStreamResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -2240,6 +2566,98 @@ namespace Amazon.OpenSearchService
             options.ResponseUnmarshaller = DeleteIndexResponseUnmarshaller.Instance;
 
             return InvokeAsync<DeleteIndexResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Deletes an ingestion stream. Documents that were already indexed by the stream remain
+        /// in the index.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteIngestionStream service method.</param>
+        /// <returns>The response from the DeleteIngestionStream service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/DeleteIngestionStream">REST API Reference for DeleteIngestionStream Operation</seealso>
+        public virtual DeleteIngestionStreamResponse DeleteIngestionStream(DeleteIngestionStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteIngestionStreamResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteIngestionStreamResponse>(request, options);
+        }
+#else
+        internal virtual DeleteIngestionStreamResponse DeleteIngestionStream(DeleteIngestionStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteIngestionStreamResponseUnmarshaller.Instance;
+
+            return Invoke<DeleteIngestionStreamResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Deletes an ingestion stream. Documents that were already indexed by the stream remain
+        /// in the index.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the DeleteIngestionStream service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the DeleteIngestionStream service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ConflictException">
+        /// An error occurred because the client attempts to remove a resource that is currently
+        /// in use.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/DeleteIngestionStream">REST API Reference for DeleteIngestionStream Operation</seealso>
+        public virtual Task<DeleteIngestionStreamResponse> DeleteIngestionStreamAsync(DeleteIngestionStreamRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = DeleteIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = DeleteIngestionStreamResponseUnmarshaller.Instance;
+
+            return InvokeAsync<DeleteIngestionStreamResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK
@@ -4854,6 +5272,174 @@ namespace Amazon.OpenSearchService
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns information about an ingestion job, including its configuration, status, and
+        /// processing state.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetIngestionJob service method.</param>
+        /// <returns>The response from the GetIngestionJob service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionJob">REST API Reference for GetIngestionJob Operation</seealso>
+        public virtual GetIngestionJobResponse GetIngestionJob(GetIngestionJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetIngestionJobResponseUnmarshaller.Instance;
+
+            return Invoke<GetIngestionJobResponse>(request, options);
+        }
+#else
+        internal virtual GetIngestionJobResponse GetIngestionJob(GetIngestionJobRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetIngestionJobResponseUnmarshaller.Instance;
+
+            return Invoke<GetIngestionJobResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about an ingestion job, including its configuration, status, and
+        /// processing state.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetIngestionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetIngestionJob service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionJob">REST API Reference for GetIngestionJob Operation</seealso>
+        public virtual Task<GetIngestionJobResponse> GetIngestionJobAsync(GetIngestionJobRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetIngestionJobRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetIngestionJobResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetIngestionJobResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns information about an ingestion stream, including its configuration, status,
+        /// and processing state.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetIngestionStream service method.</param>
+        /// <returns>The response from the GetIngestionStream service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionStream">REST API Reference for GetIngestionStream Operation</seealso>
+        public virtual GetIngestionStreamResponse GetIngestionStream(GetIngestionStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetIngestionStreamResponseUnmarshaller.Instance;
+
+            return Invoke<GetIngestionStreamResponse>(request, options);
+        }
+#else
+        internal virtual GetIngestionStreamResponse GetIngestionStream(GetIngestionStreamRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetIngestionStreamResponseUnmarshaller.Instance;
+
+            return Invoke<GetIngestionStreamResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns information about an ingestion stream, including its configuration, status,
+        /// and processing state.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetIngestionStream service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetIngestionStream service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionStream">REST API Reference for GetIngestionStream Operation</seealso>
+        public virtual Task<GetIngestionStreamResponse> GetIngestionStreamAsync(GetIngestionStreamRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = GetIngestionStreamRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = GetIngestionStreamResponseUnmarshaller.Instance;
+
+            return InvokeAsync<GetIngestionStreamResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Retrieves the current status and progress of a migration job, including the number
         /// of exported and imported objects and error details if the migration failed.
         /// </summary>
@@ -5770,6 +6356,170 @@ namespace Amazon.OpenSearchService
             options.ResponseUnmarshaller = ListDomainsForPackageResponseUnmarshaller.Instance;
 
             return InvokeAsync<ListDomainsForPackageResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns a list of ingestion jobs in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListIngestionJobs service method.</param>
+        /// <returns>The response from the ListIngestionJobs service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionJobs">REST API Reference for ListIngestionJobs Operation</seealso>
+        public virtual ListIngestionJobsResponse ListIngestionJobs(ListIngestionJobsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListIngestionJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListIngestionJobsResponseUnmarshaller.Instance;
+
+            return Invoke<ListIngestionJobsResponse>(request, options);
+        }
+#else
+        internal virtual ListIngestionJobsResponse ListIngestionJobs(ListIngestionJobsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListIngestionJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListIngestionJobsResponseUnmarshaller.Instance;
+
+            return Invoke<ListIngestionJobsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns a list of ingestion jobs in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListIngestionJobs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListIngestionJobs service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionJobs">REST API Reference for ListIngestionJobs Operation</seealso>
+        public virtual Task<ListIngestionJobsResponse> ListIngestionJobsAsync(ListIngestionJobsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListIngestionJobsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListIngestionJobsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListIngestionJobsResponse>(request, options, cancellationToken);
+        }
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns a list of ingestion streams in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListIngestionStreams service method.</param>
+        /// <returns>The response from the ListIngestionStreams service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionStreams">REST API Reference for ListIngestionStreams Operation</seealso>
+        public virtual ListIngestionStreamsResponse ListIngestionStreams(ListIngestionStreamsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListIngestionStreamsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListIngestionStreamsResponseUnmarshaller.Instance;
+
+            return Invoke<ListIngestionStreamsResponse>(request, options);
+        }
+#else
+        internal virtual ListIngestionStreamsResponse ListIngestionStreams(ListIngestionStreamsRequest request)
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListIngestionStreamsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListIngestionStreamsResponseUnmarshaller.Instance;
+
+            return Invoke<ListIngestionStreamsResponse>(request, options);
+        }
+#endif
+
+        /// <summary>
+        /// Returns a list of ingestion streams in a domain.
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListIngestionStreams service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListIngestionStreams service method, as returned by OpenSearchService.</returns>
+        /// <exception cref="Amazon.OpenSearchService.Model.AccessDeniedException">
+        /// An error occurred because you don't have permissions to access the resource.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.DisabledOperationException">
+        /// An error occured because the client wanted to access an unsupported operation.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.InternalException">
+        /// Request processing failed because of an unknown error, exception, or internal failure.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ResourceNotFoundException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ThrottlingException">
+        /// The request was denied due to request throttling. Reduce the frequency of your requests
+        /// and try again.
+        /// </exception>
+        /// <exception cref="Amazon.OpenSearchService.Model.ValidationException">
+        /// An exception for accessing or deleting a resource that doesn't exist.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionStreams">REST API Reference for ListIngestionStreams Operation</seealso>
+        public virtual Task<ListIngestionStreamsResponse> ListIngestionStreamsAsync(ListIngestionStreamsRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var options = new Amazon.Runtime.Internal.InvokeOptions();
+            options.RequestMarshaller = ListIngestionStreamsRequestMarshaller.Instance;
+            options.ResponseUnmarshaller = ListIngestionStreamsResponseUnmarshaller.Instance;
+
+            return InvokeAsync<ListIngestionStreamsResponse>(request, options, cancellationToken);
         }
 
 #if NETFRAMEWORK

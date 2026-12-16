@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.SageMaker.Model
 {
     /// <summary>
-    /// A leaderboard in a ListLeaderboards response.
+    /// A leaderboard in a <c>ListLeaderboards</c> response.
     /// </summary>
     public partial class LeaderboardSummary
     {
         /// <summary>
-        /// Gets and sets the property Arn. The ARN of the leaderboard.
+        /// Gets and sets the property Arn. 
+        /// <para>
+        /// The Amazon Resource Name (ARN) of the leaderboard.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 20, Max = 2048)]
         public string Arn { get; set; }
@@ -46,7 +49,10 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetArn() => this.Arn != null;
 
         /// <summary>
-        /// Gets and sets the property CreationTime. When the leaderboard was created.
+        /// Gets and sets the property CreationTime. 
+        /// <para>
+        /// The time when the leaderboard was created.
+        /// </para>
         /// </summary>
         public DateTime? CreationTime { get; set; }
 
@@ -56,7 +62,10 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetCreationTime() => this.CreationTime.HasValue;
 
         /// <summary>
-        /// Gets and sets the property LastModifiedTime. When the leaderboard was last modified.
+        /// Gets and sets the property LastModifiedTime. 
+        /// <para>
+        /// The time when the leaderboard was last modified.
+        /// </para>
         /// </summary>
         public DateTime? LastModifiedTime { get; set; }
 
@@ -66,7 +75,10 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetLastModifiedTime() => this.LastModifiedTime.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Name. The name of the leaderboard.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the leaderboard.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 63)]
         public string Name { get; set; }

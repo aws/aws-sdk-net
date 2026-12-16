@@ -114,6 +114,16 @@ namespace Amazon.DataZone.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("clientToken");
                 context.Writer.WriteStringValue(Guid.NewGuid().ToString());
             }
+            if (publicRequest.IsSetDefaultSubscribedLocation())
+            {
+                context.Writer.WritePropertyName("defaultSubscribedLocation");
+                context.Writer.WriteStartObject();
+
+                var marshaller = SubscribedLocationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.DefaultSubscribedLocation, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetMetadataForms())
             {
                 context.Writer.WritePropertyName("metadataForms");

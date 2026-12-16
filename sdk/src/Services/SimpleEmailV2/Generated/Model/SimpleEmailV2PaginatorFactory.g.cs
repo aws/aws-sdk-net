@@ -145,6 +145,14 @@ namespace Amazon.SimpleEmailV2.Model
         }
 
         /// <summary>
+        /// Paginator for ListRecommendationEvents operation
+        /// </summary>
+        public IListRecommendationEventsPaginator ListRecommendationEvents(ListRecommendationEventsRequest request)
+        {
+            return new ListRecommendationEventsPaginator(this.client, request);
+        }
+
+        /// <summary>
         /// Paginator for ListRecommendations operation
         /// </summary>
         public IListRecommendationsPaginator ListRecommendations(ListRecommendationsRequest request)

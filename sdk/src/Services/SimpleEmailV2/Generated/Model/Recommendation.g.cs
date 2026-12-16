@@ -31,6 +31,11 @@ namespace Amazon.SimpleEmailV2.Model
 {
     /// <summary>
     /// A recommendation generated for your account.
+    /// 
+    ///  
+    /// <para>
+    ///  <c>RecommendationId</c>, <c>Title</c>, and <c>Vital</c> are optional fields.
+    /// </para>
     /// </summary>
     public partial class Recommendation
     {
@@ -50,8 +55,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
-        /// The recommendation description / disambiguator - e.g. <c>DKIM1</c> and <c>DKIM2</c>
-        /// are different recommendations about your DKIM setup.
+        /// A description of the problem or a code identifying the specific issue, such as <c>DKIM1</c>
+        /// or <c>DKIM2</c>.
         /// </para>
         /// </summary>
         public string Description { get; set; }
@@ -64,7 +69,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property Impact. 
         /// <para>
-        /// The recommendation impact, with values like <c>HIGH</c> or <c>LOW</c>.
+        /// How much the recommendation affects your sending. Possible values are <c>NONE</c>,
+        /// <c>LOW</c>, <c>MEDIUM</c>, <c>HIGH</c>, and <c>CRITICAL</c>.
         /// </para>
         /// </summary>
         public RecommendationImpact Impact { get; set; }
@@ -88,9 +94,27 @@ namespace Amazon.SimpleEmailV2.Model
         internal bool IsSetLastUpdatedTimestamp() => this.LastUpdatedTimestamp.HasValue;
 
         /// <summary>
+        /// Gets and sets the property RecommendationId. 
+        /// <para>
+        /// The ID of the recommendation, when available. Use an ID returned by Amazon SES to
+        /// call <c>GetRecommendation</c>, <c>UpdateRecommendation</c>, and <c>ListRecommendationEvents</c>.
+        /// <c>GetHealth</c> also returns IDs for recommendations associated with a health issue.
+        /// The recommendation ID is the only identifier these operations accept.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 64)]
+        public string RecommendationId { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RecommendationId property is set.
+        /// </summary>
+        internal bool IsSetRecommendationId() => this.RecommendationId != null;
+
+        /// <summary>
         /// Gets and sets the property ResourceArn. 
         /// <para>
-        /// The resource affected by the recommendation, with values like <c>arn:aws:ses:us-east-1:123456789012:identity/example.com</c>.
+        /// The optional <c>ARN</c> of the resource affected by the recommendation, for example
+        /// <c>arn:aws:ses:us-east-1:123456789012:identity/example.com</c>.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1)]
@@ -104,7 +128,7 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property Status. 
         /// <para>
-        /// The recommendation status, with values like <c>OPEN</c> or <c>FIXED</c>.
+        /// The status of the recommendation. See <c>RecommendationStatus</c> for possible values.
         /// </para>
         /// </summary>
         public RecommendationStatus Status { get; set; }
@@ -113,6 +137,20 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status != null;
+
+        /// <summary>
+        /// Gets and sets the property Title. 
+        /// <para>
+        /// A one-line summary of the recommendation.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 128)]
+        public string Title { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Title property is set.
+        /// </summary>
+        internal bool IsSetTitle() => this.Title != null;
 
         /// <summary>
         /// Gets and sets the property Type. 
@@ -127,5 +165,19 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the Type property is set.
         /// </summary>
         internal bool IsSetType() => this.Type != null;
+
+        /// <summary>
+        /// Gets and sets the property Vital. 
+        /// <para>
+        /// The aspect of email deliverability that the recommendation concerns: <c>READINESS</c>,
+        /// <c>DELIVERY</c>, or <c>ENGAGEMENT</c>.
+        /// </para>
+        /// </summary>
+        public HealthVitalName Vital { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Vital property is set.
+        /// </summary>
+        internal bool IsSetVital() => this.Vital != null;
     }
 }

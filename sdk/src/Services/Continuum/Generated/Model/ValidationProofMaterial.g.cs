@@ -30,14 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// One proof program file. Further members, such as path and purpose, can be added later
-    /// as optional details.
+    /// The validation Proof Material.
     /// </summary>
     public partial class ValidationProofMaterial
     {
         /// <summary>
-        /// Gets and sets the property Content. Pre-gate file text, including whitespace-only
-        /// files, or the actual command for command-only.
+        /// Gets and sets the property Content. 
+        /// <para>
+        /// The content.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 131072)]
         public string Content { get; set; }
@@ -48,9 +49,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetContent() => this.Content != null;
 
         /// <summary>
-        /// Gets and sets the property Path. Where the file lived, relative to the validation
-        /// workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries
-        /// or when not recorded.
+        /// Gets and sets the property Path. 
+        /// <para>
+        /// Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py".
+        /// Absent on command-only entries or when not recorded.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string Path { get; set; }

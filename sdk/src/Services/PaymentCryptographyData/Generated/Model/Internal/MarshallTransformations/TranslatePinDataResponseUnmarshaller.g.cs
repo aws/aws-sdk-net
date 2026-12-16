@@ -72,6 +72,13 @@ namespace Amazon.PaymentCryptographyData.Model.Internal.MarshallTransformations
                     unmarshalledObject.PinBlock = unmarshaller.Unmarshall(context, ref reader);
                     continue;
                 }
+
+                if (context.TestExpression("RandomValue", targetDepth, ref reader))
+                {
+                    var unmarshaller = StringUnmarshaller.Instance;
+                    unmarshalledObject.RandomValue = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
             }
 
             return unmarshalledObject;

@@ -3,17 +3,13 @@ using SmithyDotNet.Generator.Generation.ProjectFiles;
 
 namespace SmithyDotNet.Generator.Writers.CodeAnalysis;
 
-/// <summary>
-/// Emits the service's CodeAnalysis project file (<c>AWSSDK.{Service}.CodeAnalysis.csproj</c>).
-/// Ported from the legacy generator's <c>CodeAnalysisProjectFile</c> template and
-/// <c>CodeAnalysisProjectCreator.SetupProjectFile</c>.
-/// </summary>
+/// <summary>Emits the service's CodeAnalysis project file (<c>AWSSDK.{Service}.CodeAnalysis.csproj</c>).</summary>
 public sealed class CodeAnalysisProjectFileWriter(GenerationContext context)
 {
     /// <summary>
     /// Writes the csproj. <paramref name="projectFilePath"/> is the path the file will be written to;
     /// when a project already exists there its <c>&lt;ProjectGuid&gt;</c> is preserved, otherwise a new
-    /// one is generated — matching the legacy generator, which never churns an existing GUID.
+    /// one is generated, so an existing GUID never changes.
     /// </summary>
     public string Write(string projectFilePath)
     {

@@ -30,13 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// The whole declared harness and its invocation. Declaration completeness is not guaranteed.
+    /// The validation Proof Code.
     /// </summary>
     public partial class ValidationProofCode
     {
         /// <summary>
-        /// Gets and sets the property Command. Exact command the existing gate ran. Absent: invocation
-        /// was not recorded.
+        /// Gets and sets the property Command. 
+        /// <para>
+        /// Exact command the existing gate ran. Absent: invocation was not recorded.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 131072)]
         public string Command { get; set; }
@@ -47,11 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCommand() => this.Command != null;
 
         /// <summary>
-        /// Gets and sets the property ProofCode. Runtime pre-gate text of declared program files,
-        /// helpers, payloads, fixtures and configuration, in declaration order with the main
-        /// file first when retained. Zero-byte helpers are skipped; whitespace-only nonempty
-        /// files are retained. Legacy content has one unnamed payload entry. Command present
-        /// and no entry having a path means command-only: one actual command entry.
+        /// Gets and sets the property ProofCode. 
+        /// <para>
+        /// The proof Code.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
@@ -68,8 +69,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProofCode() => this.ProofCode != null && (this.ProofCode.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
-        /// Gets and sets the property WorkingDirectory. Repository-relative gate directory; a
-        /// single dot means root. Absent: not recorded.
+        /// Gets and sets the property WorkingDirectory. 
+        /// <para>
+        /// Repository-relative gate directory; a single dot means root. Absent: not recorded.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 1024)]
         public string WorkingDirectory { get; set; }

@@ -74,6 +74,12 @@ namespace Amazon.MarketplaceAgreement.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "principalOfferId":
+                        context.AddPathSegment("PrincipalOfferId");
+                        unmarshalledObject.PrincipalOfferId = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "resources":
                         context.AddPathSegment("Resources");
                         unmarshalledObject.Resources = new CborListUnmarshaller<Resource, ResourceUnmarshaller>(ResourceUnmarshaller.Instance).Unmarshall(context);

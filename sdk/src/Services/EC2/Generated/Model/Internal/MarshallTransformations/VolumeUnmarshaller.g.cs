@@ -231,6 +231,13 @@ namespace Amazon.EC2.Model.Internal.MarshallTransformations
                         continue;
                     }
 
+                    if (context.TestExpression("volumePlacement", targetDepth))
+                    {
+                        var unmarshaller = VolumePlacementResponseUnmarshaller.Instance;
+                        unmarshalledObject.VolumePlacement = unmarshaller.Unmarshall(context);
+                        continue;
+                    }
+
                     if (context.TestExpression("volumeType", targetDepth))
                     {
                         var unmarshaller = StringUnmarshaller.Instance;

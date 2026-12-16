@@ -35,7 +35,10 @@ namespace Amazon.BedrockAgentCore.Model
     public partial class CapturePaymentIntentResponse : AmazonWebServiceResponse
     {
         /// <summary>
-        /// Gets and sets the property Capture. The capture that was created.
+        /// Gets and sets the property Capture. 
+        /// <para>
+        /// The capture that was created.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public Capture Capture { get; set; }
@@ -46,8 +49,11 @@ namespace Amazon.BedrockAgentCore.Model
         internal bool IsSetCapture() => this.Capture != null;
 
         /// <summary>
-        /// Gets and sets the property PaymentIntent. The updated payment intent (status CAPTURED
-        /// or PARTIALLY_CAPTURED; capturedAmount rolled up).
+        /// Gets and sets the property PaymentIntent. 
+        /// <para>
+        /// The updated payment intent, with the status <c>CAPTURED</c> or <c>PARTIALLY_CAPTURED</c>
+        /// and the updated <c>capturedAmount</c>.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public PaymentIntent PaymentIntent { get; set; }

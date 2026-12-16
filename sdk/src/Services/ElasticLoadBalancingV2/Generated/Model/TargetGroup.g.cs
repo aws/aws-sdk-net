@@ -221,6 +221,20 @@ namespace Amazon.ElasticLoadBalancingV2.Model
         internal bool IsSetProtocolVersion() => this.ProtocolVersion != null;
 
         /// <summary>
+        /// Gets and sets the property QuicCidEncryption. 
+        /// <para>
+        /// The QUIC connection ID encryption settings for the target group. This appears only
+        /// if QUIC connection ID encryption is enabled for the target group.
+        /// </para>
+        /// </summary>
+        public QuicCidEncryption QuicCidEncryption { get; set; }
+
+        /// <summary>
+        /// Checks to see if the QuicCidEncryption property is set.
+        /// </summary>
+        internal bool IsSetQuicCidEncryption() => this.QuicCidEncryption != null;
+
+        /// <summary>
         /// Gets and sets the property TargetControlPort. 
         /// <para>
         /// The port on which the target control agent and application load balancer exchange

@@ -86,6 +86,12 @@ namespace Amazon.MarketplaceAgreement.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "paymentRequestApprovalStrategies":
+                        context.AddPathSegment("PaymentRequestApprovalStrategies");
+                        unmarshalledObject.PaymentRequestApprovalStrategies = new CborListUnmarshaller<string, CborStringUnmarshaller>(CborStringUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "type":
                         context.AddPathSegment("Type");
                         unmarshalledObject.Type = CborStringUnmarshaller.Instance.Unmarshall(context);

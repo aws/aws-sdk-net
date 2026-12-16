@@ -43,10 +43,35 @@ namespace Amazon.AppConfigCloudExtension.Endpoints
         /// <summary>
         /// The extension's endpoint on the Cloud Extensions runtime, including its path, such as http://localhost:5333/appconfig.
         /// </summary>
-        public string Endpoint
+        public string Endpoint { get; set; }
+
+        /// <summary>
+        /// Gets or sets an endpoint parameter by name. Known parameters read and write the typed
+        /// properties; any other name falls through to the underlying property bag.
+        /// </summary>
+        public override object this[string name]
         {
-            get => (string)this["Endpoint"];
-            set => this["Endpoint"] = value;
+            get => name switch
+            {
+                "Endpoint" => Endpoint,
+                _ => base[name],
+            };
+            set
+            {
+                switch (name)
+                {
+                    case "Endpoint": Endpoint = (string)value; break;
+                    default: base[name] = value; break;
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        protected override bool ParameterValuesEqual(EndpointParameters other)
+        {
+            var o = (AppConfigCloudExtensionEndpointParameters)other;
+            return Endpoint == o.Endpoint
+                && base.ParameterValuesEqual(other);
         }
     }
 }

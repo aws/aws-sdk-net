@@ -128,6 +128,18 @@ namespace Amazon.MailManager.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "References":
+                        context.AddPathSegment("References");
+                        unmarshalledObject.References = new CborListUnmarshaller<string, CborStringUnmarshaller>(CborStringUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "ReplyTo":
+                        context.AddPathSegment("ReplyTo");
+                        unmarshalledObject.ReplyTo = new CborListUnmarshaller<string, CborStringUnmarshaller>(CborStringUnmarshaller.Instance).Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "SenderHostname":
                         context.AddPathSegment("SenderHostname");
                         unmarshalledObject.SenderHostname = CborStringUnmarshaller.Instance.Unmarshall(context);

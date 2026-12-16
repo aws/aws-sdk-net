@@ -35,7 +35,10 @@ namespace Amazon.Continuum.Model
     public partial class ValidationSourceReference
     {
         /// <summary>
-        /// Gets and sets the property EndLine. Last line, inclusive. Absent means one line.
+        /// Gets and sets the property EndLine. 
+        /// <para>
+        /// Last line, inclusive. Absent means one line.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1)]
         public int? EndLine { get; set; }
@@ -46,8 +49,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEndLine() => this.EndLine.HasValue;
 
         /// <summary>
-        /// Gets and sets the property Excerpt. Exact source text read by the runtime, apart from
-        /// secret redaction.
+        /// Gets and sets the property Excerpt. 
+        /// <para>
+        /// Exact source text read by the runtime, apart from secret redaction.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 16384)]
         public string Excerpt { get; set; }
@@ -58,7 +63,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetExcerpt() => this.Excerpt != null;
 
         /// <summary>
-        /// Gets and sets the property NodeId. The diagram node supported by these lines.
+        /// Gets and sets the property NodeId. 
+        /// <para>
+        /// The diagram node supported by these lines.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 64)]
         public string NodeId { get; set; }
@@ -69,7 +77,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetNodeId() => this.NodeId != null;
 
         /// <summary>
-        /// Gets and sets the property Path. File relative to the validation workspace root.
+        /// Gets and sets the property Path. 
+        /// <para>
+        /// File relative to the validation workspace root.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 1024)]
         public string Path { get; set; }
@@ -80,7 +91,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetPath() => this.Path != null;
 
         /// <summary>
-        /// Gets and sets the property StartLine. First line, one-based and inclusive.
+        /// Gets and sets the property StartLine. 
+        /// <para>
+        /// First line, one-based and inclusive.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1)]
         public int? StartLine { get; set; }

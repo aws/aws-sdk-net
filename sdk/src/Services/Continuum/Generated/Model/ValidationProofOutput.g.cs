@@ -30,14 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Retained run output. Further members, such as completion and outputCompleteness, can
-    /// be added later as optional details.
+    /// The validation Proof Output.
     /// </summary>
     public partial class ValidationProofOutput
     {
         /// <summary>
-        /// Gets and sets the property ConsoleOutput. What the run printed: standard output and
-        /// standard error merged, as retained. The text may be empty.
+        /// Gets and sets the property ConsoleOutput. 
+        /// <para>
+        /// The console Output.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 0, Max = 131072)]
         public string ConsoleOutput { get; set; }

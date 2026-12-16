@@ -30,9 +30,9 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created
-    /// in the PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token
-    /// from these credentials when you request a token. https://developer.paypal.com/api/rest/
+    /// PayPal configuration: the client ID and client secret of the merchant's own PayPal
+    /// REST app, which you create in the PayPal Developer Dashboard. AgentCore uses them
+    /// to get a short-lived OAuth 2.0 access token when you request a payment token.
     /// </summary>
     public partial class PayPalConfigurationInput
     {
@@ -71,8 +71,21 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetClientSecretConfig() => this.ClientSecretConfig != null;
 
         /// <summary>
-        /// Gets and sets the property ClientSecretSource. Where the client secret is stored:
-        /// MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        /// Gets and sets the property ClientSecretSource. 
+        /// <para>
+        /// Where the client secret is stored. If you provide <c>clientSecret</c> and omit this
+        /// field, <c>MANAGED</c> is used.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MANAGED</c> - AgentCore stores the client secret that you provide in <c>clientSecret</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EXTERNAL</c> - The client secret is in your own Amazon Web Services Secrets Manager
+        /// secret, referenced by <c>clientSecretConfig</c>.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public SecretSourceType ClientSecretSource { get; set; }
 
@@ -82,7 +95,19 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetClientSecretSource() => this.ClientSecretSource != null;
 
         /// <summary>
-        /// Gets and sets the property Environment. PayPal environment: LIVE or SANDBOX.
+        /// Gets and sets the property Environment. 
+        /// <para>
+        /// The PayPal environment that the REST app belongs to.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>LIVE</c> - The PayPal production environment.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>SANDBOX</c> - The PayPal sandbox environment, for testing.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         [AWSProperty(Required = true)]
         public PayPalEnvironmentType Environment { get; set; }

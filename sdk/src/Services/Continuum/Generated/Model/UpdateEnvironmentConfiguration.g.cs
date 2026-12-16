@@ -30,12 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Type-specific changes to an environment. Omitted members preserve stored values.
+    /// The update Environment Configuration.
     /// </summary>
     public partial class UpdateEnvironmentConfiguration
     {
         /// <summary>
-        /// Gets and sets the property CodeConfiguration. Changes to a code-scanning environment.
+        /// Gets and sets the property CodeConfiguration. 
+        /// <para>
+        /// The code Configuration.
+        /// </para>
         /// </summary>
         public UpdateCodeConfiguration CodeConfiguration { get; set; }
 
@@ -43,5 +46,20 @@ namespace Amazon.Continuum.Model
         /// Checks to see if the CodeConfiguration property is set.
         /// </summary>
         internal bool IsSetCodeConfiguration() => this.CodeConfiguration != null;
+
+        /// <summary>
+        /// Gets and sets the property PentestConfiguration. 
+        /// <para>
+        /// Changes to the pentest configuration. Omission or null preserves it. An empty object,
+        /// or an object whose members are all null, removes it. Each member that is set replaces
+        /// the stored member; unset members keep their stored values.
+        /// </para>
+        /// </summary>
+        public PentestConfigurationInput PentestConfiguration { get; set; }
+
+        /// <summary>
+        /// Checks to see if the PentestConfiguration property is set.
+        /// </summary>
+        internal bool IsSetPentestConfiguration() => this.PentestConfiguration != null;
     }
 }

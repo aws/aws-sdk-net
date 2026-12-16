@@ -30,11 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.BedrockAgentCoreControl.Model
 {
     /// <summary>
-    /// Stripe configuration output with secret ARNs Stripe configuration output for a MANUAL
-    /// provider. Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access
-    /// and refresh token and no restricted key, so it needs its own output shape rather than
-    /// reusing this one — sharing it would leave a caller unable to tell which credential
-    /// members to expect, since neither shape carries a mode discriminator.
+    /// Stripe configuration output, with the ARN of the secret that holds the restricted
+    /// key.
     /// </summary>
     public partial class StripeConfigurationOutput
     {
@@ -55,9 +52,10 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetConnectedAccountId() => this.ConnectedAccountId != null;
 
         /// <summary>
-        /// Gets and sets the property PublishableKey. Stripe publishable key stored on the provider
-        /// record. Present only when the merchant supplied one at create/update. Public by design,
-        /// so it is echoed in plaintext, not as a secret ARN.
+        /// Gets and sets the property PublishableKey. 
+        /// <para>
+        /// The Stripe publishable key. Present only if you provided one.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 512)]
         public string PublishableKey { get; set; }
@@ -81,9 +79,11 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetRestrictedKeyArn() => this.RestrictedKeyArn != null;
 
         /// <summary>
-        /// Gets and sets the property RestrictedKeyJsonKey. The key within the Secrets Manager
-        /// secret's JSON payload that holds the restricted key. Present only when the secret
-        /// stores the value under a named key rather than as the whole payload.
+        /// Gets and sets the property RestrictedKeyJsonKey. 
+        /// <para>
+        /// The key in the secret's JSON value that holds the restricted key. Present only when
+        /// the secret stores the restricted key under a named key.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 128)]
         public string RestrictedKeyJsonKey { get; set; }
@@ -94,8 +94,20 @@ namespace Amazon.BedrockAgentCoreControl.Model
         internal bool IsSetRestrictedKeyJsonKey() => this.RestrictedKeyJsonKey != null;
 
         /// <summary>
-        /// Gets and sets the property RestrictedKeySource. Where the restricted key is stored:
-        /// MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        /// Gets and sets the property RestrictedKeySource. 
+        /// <para>
+        /// Where the restricted key is stored.
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        ///  <c>MANAGED</c> - AgentCore stores the restricted key.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        ///  <c>EXTERNAL</c> - The restricted key is in your own Amazon Web Services Secrets Manager
+        /// secret.
+        /// </para>
+        ///  </li> </ul>
         /// </summary>
         public SecretSourceType RestrictedKeySource { get; set; }
 

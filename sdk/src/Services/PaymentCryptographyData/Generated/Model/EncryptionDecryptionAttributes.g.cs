@@ -80,5 +80,33 @@ namespace Amazon.PaymentCryptographyData.Model
         /// Checks to see if the Symmetric property is set.
         /// </summary>
         internal bool IsSetSymmetric() => this.Symmetric != null;
+
+        /// <summary>
+        /// Gets and sets the property ZkaDecrypt. 
+        /// <para>
+        /// Parameters for ciphertext decryption using DK (ZKA) keys. You can use these parameters
+        /// only with <c>DecryptData</c>.
+        /// </para>
+        /// </summary>
+        public ZkaDecryptAttributes ZkaDecrypt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ZkaDecrypt property is set.
+        /// </summary>
+        internal bool IsSetZkaDecrypt() => this.ZkaDecrypt != null;
+
+        /// <summary>
+        /// Gets and sets the property ZkaEncrypt. 
+        /// <para>
+        /// Parameters for plaintext encryption using DK (ZKA) keys. You can use these parameters
+        /// only with <c>EncryptData</c>.
+        /// </para>
+        /// </summary>
+        public ZkaEncryptAttributes ZkaEncrypt { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ZkaEncrypt property is set.
+        /// </summary>
+        internal bool IsSetZkaEncrypt() => this.ZkaEncrypt != null;
     }
 }

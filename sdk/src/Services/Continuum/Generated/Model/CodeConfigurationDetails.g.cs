@@ -30,14 +30,15 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Code-specific environment properties. GetEnvironment returns the source and operating
-    /// policy; UpdateEnvironment returns Collector details and the latest scan.
+    /// The code Configuration Details.
     /// </summary>
     public partial class CodeConfigurationDetails
     {
         /// <summary>
-        /// Gets and sets the property CollectorDetails. Collector data access configuration.
-        /// Omitted when no Collector data access role is configured.
+        /// Gets and sets the property CollectorDetails. 
+        /// <para>
+        /// Collector data access configuration returned for an environment.
+        /// </para>
         /// </summary>
         public CollectorDetails CollectorDetails { get; set; }
 
@@ -47,8 +48,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetCollectorDetails() => this.CollectorDetails != null;
 
         /// <summary>
-        /// Gets and sets the property EnvironmentConfiguration. Operating policy in the shape
-        /// accepted by CreateEnvironment and UpdateEnvironment.
+        /// Gets and sets the property EnvironmentConfiguration. 
+        /// <para>
+        /// Environment-level operating policy.
+        /// </para>
         /// </summary>
         public EnvironmentConfiguration EnvironmentConfiguration { get; set; }
 
@@ -58,8 +61,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetEnvironmentConfiguration() => this.EnvironmentConfiguration != null;
 
         /// <summary>
-        /// Gets and sets the property LatestScan. The newest scan requested for this environment,
-        /// if one exists.
+        /// Gets and sets the property LatestScan. 
+        /// <para>
+        /// The latest Scan.
+        /// </para>
         /// </summary>
         public CodeScanSummary LatestScan { get; set; }
 
@@ -69,8 +74,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetLatestScan() => this.LatestScan != null;
 
         /// <summary>
-        /// Gets and sets the property SourceConfiguration. Sources in the shape accepted by CreateEnvironment
-        /// and UpdateEnvironment.
+        /// Gets and sets the property SourceConfiguration. 
+        /// <para>
+        /// GA source configuration for code and customer-authored context.
+        /// </para>
         /// </summary>
         public EnvironmentSourceConfiguration SourceConfiguration { get; set; }
 

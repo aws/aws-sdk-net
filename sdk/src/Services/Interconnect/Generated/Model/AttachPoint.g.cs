@@ -30,7 +30,13 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Interconnect.Model
 {
     /// <summary>
-    /// Identifies an attach point to use with a Connection.
+    /// A generalization of an Amazon Web Services network location to which a <a>Connection</a>
+    /// can be attached.
+    /// 
+    ///  
+    /// <para>
+    /// Currently, the only supported type of AttachPoint is a DirectConnect Gateway.
+    /// </para>
     /// </summary>
     public partial class AttachPoint
     {

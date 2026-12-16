@@ -30,16 +30,31 @@ using Amazon.Runtime.Internal;
 namespace Amazon.Continuum.Model
 {
     /// <summary>
-    /// Container for the parameters to the CreateIntegration operation. Creates a Continuum
-    /// Integration. The ContinuumControlPlane adapter Lambda forwards the API Gateway event
-    /// (customer identity + FAS) to HoFES, which executes this operation.
+    /// Container for the parameters to the CreateIntegration operation. Creates a new integration
+    /// with an external source provider. Repeating an identical request with the same clientToken
+    /// returns the original integrationId, integrationArn, and createdAt. Token records are
+    /// retained for eight hours after success or terminal failure, including after the integration
+    /// is deleted; replaying a deleted integration's token does not recreate it. An identical
+    /// request with a retained terminal failure returns the recorded error. <para> Reusing
+    /// a token with different parameters returns ValidationException. A fresh token starts
+    /// a new create attempt; if the name is already owned by another integration, ConflictException
+    /// includes that integration's identifier. An attempt still in progress may return ThrottlingException
+    /// with retryAfterSeconds set to 1; retry with the same token and identical parameters.
+    /// </para> <para> GitHub authorization codes are single use. Retry an unresolved attempt
+    /// with its original token and unchanged parameters first. If the service reports a terminal
+    /// failure, an expired attempt, or a successful token exchange whose integration could
+    /// not be saved, restart GitHub authorization with a fresh token and authorization code.
+    /// The service does not checkpoint provider results for recovery by another request.
+    /// </para>
     /// </summary>
     public partial class CreateIntegrationRequest : AmazonContinuumRequest
     {
         /// <summary>
-        /// Gets and sets the property ClientToken. Optional idempotency token identifying one
-        /// create attempt within the caller's account, Region, and operation. The service treats
-        /// requests with the same token and identical input as replays of the first attempt.
+        /// Gets and sets the property ClientToken. 
+        /// <para>
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of
+        /// the request.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 64)]
         public string ClientToken { get; set; }
@@ -50,9 +65,11 @@ namespace Amazon.Continuum.Model
         internal bool IsSetClientToken() => this.ClientToken != null;
 
         /// <summary>
-        /// Gets and sets the property KmsKeyId. Optional customer managed KMS key ID. If present,
-        /// Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets
-        /// to it.
+        /// Gets and sets the property KmsKeyId. 
+        /// <para>
+        /// Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias
+        /// name, or alias ARN. On read, the service returns the resolved key ARN.
+        /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 2048)]
         public string KmsKeyId { get; set; }
@@ -63,8 +80,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetKmsKeyId() => this.KmsKeyId != null;
 
         /// <summary>
-        /// Gets and sets the property Name. Caller-provided name for the new integration. Unique
-        /// per account.
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the resource.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]
         public string Name { get; set; }
@@ -75,8 +94,10 @@ namespace Amazon.Continuum.Model
         internal bool IsSetName() => this.Name != null;
 
         /// <summary>
-        /// Gets and sets the property ProviderConfiguration. Provider-specific configuration.
-        /// Exactly one union member is set.
+        /// Gets and sets the property ProviderConfiguration. 
+        /// <para>
+        /// Provider-specific configuration. Exactly one union member is set.
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public ProviderConfiguration ProviderConfiguration { get; set; }
@@ -87,7 +108,12 @@ namespace Amazon.Continuum.Model
         internal bool IsSetProviderConfiguration() => this.ProviderConfiguration != null;
 
         /// <summary>
-        /// Gets and sets the property Tags. Tags to add to the integration when it's created.
+        /// Gets and sets the property Tags. 
+        /// <para>
+        /// The tags on a resource, as a map of tag keys to tag values. A resource carries at
+        /// most 50 tags of your own, plus up to 3 <c>aws:cloudformation:</c> tags when a CloudFormation
+        /// stack creates it.
+        /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
         /// for this property is returned from the service the property will also be null. This
