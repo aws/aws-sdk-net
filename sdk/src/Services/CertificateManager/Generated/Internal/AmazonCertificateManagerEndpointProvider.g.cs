@@ -46,7 +46,7 @@ namespace Amazon.CertificateManager.Internal
             }
         }
 
-        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eEMAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABgX14QoF9eELAAAABgX14QcAAAAJAAAABwX14QgF9eEJAAAABAX14QUF9eEGAAAABAAAAA4AAAAMAAAABQX14QMAAAANAAAABwX14QMF9eEEAAAABQX14QIAAAAPAAAABwX14QIF9eEE");
+        private static readonly int[] Nodes = BddNodeDecoder.Decode("/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eELAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABQX14QkF9eEKAAAABQX14QYAAAAJAAAABgX14QcF9eEIAAAABAX14QQF9eEFAAAABAX14QIF9eED");
         private const int Root = 2;
 
         /// <summary>
@@ -87,22 +87,20 @@ namespace Amazon.CertificateManager.Internal
                 case 3:
                     return new Endpoint($"https://acm-acme.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
                 case 4:
-                    throw new AmazonClientException("ACME operations are only available in the aws and aws-us-gov partitions");
-                case 5:
                     return new Endpoint($"https://acm-inventory-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
-                case 6:
+                case 5:
                     return new Endpoint($"https://acm-inventory.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
-                case 7:
+                case 6:
                     return new Endpoint($"https://acm-fips.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
-                case 8:
+                case 7:
                     return new Endpoint($"https://acm.{context.Parameters.Region}.amazonaws.com");
-                case 9:
+                case 8:
                     return new Endpoint($"https://acm-fips.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
-                case 10:
+                case 9:
                     return new Endpoint($"https://acm.{context.Parameters.Region}.{context.PartitionResult?.dualStackDnsSuffix}");
-                case 11:
+                case 10:
                     return new Endpoint($"https://acm.{context.Parameters.Region}.{context.PartitionResult?.dnsSuffix}");
-                case 12:
+                case 11:
                     throw new AmazonClientException("Region must be set to resolve an endpoint.");
                 default:
                     throw new AmazonClientException("Cannot resolve endpoint");
@@ -127,10 +125,8 @@ namespace Amazon.CertificateManager.Internal
                 case 4:
                     return BooleanEquals(context.Parameters.UseFIPS, true);
                 case 5:
-                    return StringEquals(context.PartitionResult?.name, "aws");
-                case 6:
                     return BooleanEquals(context.Parameters.UseDualStack, true);
-                case 7:
+                case 6:
                     return StringEquals(context.PartitionResult?.name, "aws-us-gov");
                 default:
                     throw new AmazonClientException($"Unknown BDD condition index {conditionIndex}");
