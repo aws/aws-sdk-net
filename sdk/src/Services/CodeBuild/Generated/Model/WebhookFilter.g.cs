@@ -65,6 +65,16 @@ namespace Amazon.CodeBuild.Model
         /// and the pattern <c>^refs/heads/</c> triggers a build when the head reference is a
         /// branch with a reference name <c>refs/heads/branch-name</c>. 
         /// </para>
+        ///  
+        /// <para>
+        ///  CodeBuild evaluates filter patterns using <a href="https://github.com/google/re2/wiki/Syntax">RE2
+        /// regular expression syntax</a>. RE2 does not support lookahead assertions (<c>(?=</c>,
+        /// <c>(?!</c>), lookbehind assertions (<c>(?&lt;=</c>, <c>(?&lt;!</c>), or backreferences
+        /// (<c>\1</c>). <c>CreateWebhook</c> and <c>UpdateWebhook</c> requests that include an
+        /// unsupported pattern fail with an <c>InvalidInputException</c>. To trigger builds only
+        /// on events that do not match a pattern, use a matching pattern with <c>excludeMatchedPattern</c>
+        /// set to <c>true</c> instead of negative lookahead. 
+        /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
         public string Pattern { get; set; }

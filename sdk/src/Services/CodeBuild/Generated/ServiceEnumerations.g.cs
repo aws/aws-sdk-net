@@ -633,6 +633,31 @@ namespace Amazon.CodeBuild
         public static readonly ComputeType BUILD_LAMBDA_8GB = new ComputeType("BUILD_LAMBDA_8GB");
 
         /// <summary>
+        /// Constant BUILD_MICROVM_BASE_1GB for ComputeType
+        /// </summary>
+        public static readonly ComputeType BUILD_MICROVM_BASE_1GB = new ComputeType("BUILD_MICROVM_BASE_1GB");
+
+        /// <summary>
+        /// Constant BUILD_MICROVM_BASE_2GB for ComputeType
+        /// </summary>
+        public static readonly ComputeType BUILD_MICROVM_BASE_2GB = new ComputeType("BUILD_MICROVM_BASE_2GB");
+
+        /// <summary>
+        /// Constant BUILD_MICROVM_BASE_4GB for ComputeType
+        /// </summary>
+        public static readonly ComputeType BUILD_MICROVM_BASE_4GB = new ComputeType("BUILD_MICROVM_BASE_4GB");
+
+        /// <summary>
+        /// Constant BUILD_MICROVM_BASE_512MB for ComputeType
+        /// </summary>
+        public static readonly ComputeType BUILD_MICROVM_BASE_512MB = new ComputeType("BUILD_MICROVM_BASE_512MB");
+
+        /// <summary>
+        /// Constant BUILD_MICROVM_BASE_8GB for ComputeType
+        /// </summary>
+        public static readonly ComputeType BUILD_MICROVM_BASE_8GB = new ComputeType("BUILD_MICROVM_BASE_8GB");
+
+        /// <summary>
         /// Constant CUSTOM_INSTANCE_TYPE for ComputeType
         /// </summary>
         public static readonly ComputeType CUSTOM_INSTANCE_TYPE = new ComputeType("CUSTOM_INSTANCE_TYPE");
@@ -718,6 +743,11 @@ namespace Amazon.CodeBuild
         /// Constant ARM_LAMBDA_CONTAINER for EnvironmentType
         /// </summary>
         public static readonly EnvironmentType ARM_LAMBDA_CONTAINER = new EnvironmentType("ARM_LAMBDA_CONTAINER");
+
+        /// <summary>
+        /// Constant ARM_LAMBDA_MICROVM for EnvironmentType
+        /// </summary>
+        public static readonly EnvironmentType ARM_LAMBDA_MICROVM = new EnvironmentType("ARM_LAMBDA_MICROVM");
 
         /// <summary>
         /// Constant LINUX_CONTAINER for EnvironmentType
@@ -1540,6 +1570,11 @@ namespace Amazon.CodeBuild
         /// Constant AMAZON_LINUX for PlatformType
         /// </summary>
         public static readonly PlatformType AMAZON_LINUX = new PlatformType("AMAZON_LINUX");
+
+        /// <summary>
+        /// Constant ARM_LAMBDA_MICROVM for PlatformType
+        /// </summary>
+        public static readonly PlatformType ARM_LAMBDA_MICROVM = new PlatformType("ARM_LAMBDA_MICROVM");
 
         /// <summary>
         /// Constant DEBIAN for PlatformType
