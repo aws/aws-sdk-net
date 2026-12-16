@@ -1190,6 +1190,12 @@
     <pattern>^[0-9]+$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.PaymentCryptographyData.Model.StoredPinBlockVerification.EncryptedPinBlock</property>
+    <min>16</min>
+    <max>32</max>
+    <pattern>^[0-9a-fA-F]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.PaymentCryptographyData.Model.SymmetricEncryptionAttributes.InitializationVector</property>
     <min>16</min>
     <max>32</max>
