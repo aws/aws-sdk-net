@@ -1,6 +1,8 @@
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Generation.Operations;
+using SmithyDotNet.Generator.Model.Shapes;
 using SmithyDotNet.Generator.Model.Traits;
+using SmithyDotNet.Generator.Writers.Schemas;
 using SmithyDotNet.Generator.Writers.Shapes;
 
 namespace SmithyDotNet.Generator.Writers.Service;
@@ -50,7 +52,8 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         var members = ApplyEventStreamPublisher(operation, TypeMapper.ResolveMembers(operation.Input, context));
         var obsolete = TypeMapper.BuildObsolete(operation.Input);
         var checksum = operation.Shape.GetHttpChecksum();
-        return WriteClass(new OperationRecord(className, baseClass, doc, members, obsolete, HttpChecksum: checksum), cancellationToken);
+        var record = new OperationRecord(className, baseClass, doc, members, operation.Input, obsolete, HttpChecksum: checksum);
+        return WriteClass(record, cancellationToken, writer => OperationSchemaWriter.Write(writer, context, operation, members));
     }
 
     // A request event-stream member (target is a @streaming union) is emitted as a Func publisher property
@@ -118,7 +121,7 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         // TODO: the output structure's @documentation is available here, but across the models it is mostly
         // boilerplate ("The response to the request.") or leaked modeling notes, so the generic line stays.
         var doc = $"This is the response object from the {operation.Name} operation.";
-        var record = new OperationRecord(className, baseClass, doc, members, TypeMapper.BuildObsolete(operation.Output), streamingMembers, hasRequestEventStream);
+        var record = new OperationRecord(className, baseClass, doc, members, operation.Output, TypeMapper.BuildObsolete(operation.Output), streamingMembers, hasRequestEventStream);
         return WriteClass(record, cancellationToken);
     }
 
@@ -131,15 +134,17 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
         string BaseClass,
         string Doc,
         List<Member> Members,
+        StructureShape Shape,
         string? Obsolete = null,
         List<Member>? StreamingMembers = null,
         bool HasRequestEventStream = false,
         HttpChecksumTrait? HttpChecksum = null);
 
     // Core cannot validate the other modeled algorithms (ChecksumUtils.UnsupportedChecksumAlgorithms), so they are left out.
-    private static readonly HashSet<string> ValidatableResponseAlgorithms = ["CRC32C", "CRC32", "SHA256", "SHA1", "CRC64NVME", "SHA512"];
+    internal static readonly HashSet<string> ValidatableResponseAlgorithms = ["CRC32C", "CRC32", "SHA256", "SHA1", "CRC64NVME", "SHA512"];
 
-    private string WriteClass(OperationRecord opRecord, CancellationToken cancellationToken)
+    // writeAfterSchema: what a request adds after its ShapeSchema (its OperationSchema), for a service that uses schema serde.
+    private string WriteClass(OperationRecord opRecord, CancellationToken cancellationToken, Action<CodeWriter>? writeAfterSchema = null)
     {
         var writer = new CodeWriter();
         FileHeader.WriteLicense(writer, modelFileName);
@@ -154,7 +159,7 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
             {
                 writer.WriteLine(obsolete);
             }
-            writer.OpenBlock($"public partial class {opRecord.ClassName} : {opRecord.BaseClass}", () =>
+            writer.OpenBlock($"public partial class {opRecord.ClassName} : {ShapeSchemaWriter.BaseList(context, opRecord.BaseClass)}", () =>
             {
                 SimpleConstructorWriter.Write(writer, context, opRecord.ClassName, opRecord.Members);
                 MemberWriter.WriteMembers(writer, opRecord.Members);
@@ -172,6 +177,13 @@ public sealed class OperationWriter(GenerationContext context, string modelFileN
                 if (streamingMembers.Count > 0 || opRecord.HasRequestEventStream)
                 {
                     WriteDisposePattern(writer, streamingMembers, opRecord.HasRequestEventStream);
+                }
+
+                // From the modeled members, not the property list: a response's ContentLength is read into the inherited property.
+                if (context.UsesSchemaSerde)
+                {
+                    ShapeSchemaWriter.WriteStructure(writer, context, opRecord.Shape, opRecord.ClassName, TypeMapper.ResolveMembers(opRecord.Shape, context), opRecord.Members);
+                    writeAfterSchema?.Invoke(writer);
                 }
             });
         });

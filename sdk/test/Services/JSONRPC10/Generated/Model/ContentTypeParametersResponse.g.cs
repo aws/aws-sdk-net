@@ -32,7 +32,22 @@ namespace Amazon.JSONRPC10.Model
     /// <summary>
     /// This is the response object from the ContentTypeParameters operation.
     /// </summary>
-    public partial class ContentTypeParametersResponse : AmazonWebServiceResponse
+    public partial class ContentTypeParametersResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("ContentTypeParametersOutput")
+        {
+            Create = static () => new ContentTypeParametersResponse(),
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
     }
 }

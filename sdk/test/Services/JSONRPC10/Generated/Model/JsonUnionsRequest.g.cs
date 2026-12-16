@@ -33,7 +33,7 @@ namespace Amazon.JSONRPC10.Model
     /// Container for the parameters to the JsonUnions operation. This operation uses unions
     /// for inputs and outputs.
     /// </summary>
-    public partial class JsonUnionsRequest : AmazonJSONRPC10Request
+    public partial class JsonUnionsRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Contents.
@@ -44,5 +44,39 @@ namespace Amazon.JSONRPC10.Model
         /// Checks to see if the Contents property is set.
         /// </summary>
         internal bool IsSetContents() => this.Contents != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("JsonUnionsInput")
+        {
+            Create = static () => new JsonUnionsRequest(),
+            Members =
+            [
+                new("contents", Amazon.JSONRPC10.Model.MyUnion.ShapeSchema),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetContents())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), Contents);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Contents = reader.ReadStruct<MyUnion>(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("JsonUnions")
+        {
+            Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JSONRPC10.Model.JsonUnionsResponse.ShapeSchema,
+        };
     }
 }

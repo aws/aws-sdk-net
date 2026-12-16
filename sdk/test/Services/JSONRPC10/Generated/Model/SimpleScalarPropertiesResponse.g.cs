@@ -32,7 +32,7 @@ namespace Amazon.JSONRPC10.Model
     /// <summary>
     /// This is the response object from the SimpleScalarProperties operation.
     /// </summary>
-    public partial class SimpleScalarPropertiesResponse : AmazonWebServiceResponse
+    public partial class SimpleScalarPropertiesResponse : AmazonWebServiceResponse, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property DoubleValue.
@@ -53,5 +53,38 @@ namespace Amazon.JSONRPC10.Model
         /// Checks to see if the FloatValue property is set.
         /// </summary>
         internal bool IsSetFloatValue() => this.FloatValue.HasValue;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("SimpleScalarPropertiesOutput")
+        {
+            Create = static () => new SimpleScalarPropertiesResponse(),
+            Members =
+            [
+                new("doubleValue", Amazon.Runtime.Serde.Internal.Prelude.Double),
+                new("floatValue", Amazon.Runtime.Serde.Internal.Prelude.Float),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetDoubleValue())
+            {
+                writer.WriteDouble(ShapeSchema.Member(0), DoubleValue.Value);
+            }
+            if (IsSetFloatValue())
+            {
+                writer.WriteFloat(ShapeSchema.Member(1), FloatValue.Value);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: DoubleValue = reader.ReadDouble(ShapeSchema.Member(0)); break;
+                case 1: FloatValue = reader.ReadFloat(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

@@ -32,7 +32,30 @@ namespace Amazon.JSONRPC10.Model
     /// <summary>
     /// Container for the parameters to the QueryIncompatibleOperation operation.
     /// </summary>
-    public partial class QueryIncompatibleOperationRequest : AmazonJSONRPC10Request
+    public partial class QueryIncompatibleOperationRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new QueryIncompatibleOperationRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("QueryIncompatibleOperation")
+        {
+            Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JSONRPC10.Model.QueryIncompatibleOperationResponse.ShapeSchema,
+        };
     }
 }

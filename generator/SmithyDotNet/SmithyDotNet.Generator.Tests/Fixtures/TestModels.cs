@@ -32,6 +32,16 @@ internal static class TestModels
     public static GenerationContext Context(SmithyModel model) =>
         new(new ServiceIndex(model), TestManifests.Example());
 
+    /// <summary>A context for a service listed in <c>_schema-serde-services.json</c>, with <paramref name="customizations"/> applied as <see cref="Context(SmithyModel, CustomizationsModel)"/> applies them.</summary>
+    public static GenerationContext SchemaSerdeContext(string relativePath, CustomizationsModel? customizations = null)
+    {
+        var model = Load(relativePath);
+        customizations ??= new CustomizationsModel();
+        CustomizationTransform.Apply(model, customizations);
+        CustomizationValidator.Validate(model, customizations);
+        return new(new ServiceIndex(model), TestManifests.Example(), customizations: customizations) { UsesSchemaSerde = true };
+    }
+
     /// <summary>Applies <paramref name="customizations"/> to <paramref name="model"/> in BatchGenerator's order, then builds the context.</summary>
     public static GenerationContext Context(SmithyModel model, CustomizationsModel customizations)
     {

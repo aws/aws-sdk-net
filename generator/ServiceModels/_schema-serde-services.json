@@ -1,0 +1,6 @@
+{
+  "comment": "Generates schemas only: it does not migrate a service to schema-based serde. The SDK service names (ServiceFolderName, e.g. 'DynamoDBv2') listed here also get a schema with Write and ReadMember on each model type and an OperationSchema on each request; their generated marshallers are unchanged and stay the default. A name must be a service the generator generates. Remove a name to stop generating schemas for that service.",
+  "services": [
+    "JSONRPC10"
+  ]
+}

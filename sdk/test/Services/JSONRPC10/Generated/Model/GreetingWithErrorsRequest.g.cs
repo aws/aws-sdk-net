@@ -35,7 +35,7 @@ namespace Amazon.JSONRPC10.Model
     /// 2. An InvalidGreeting error. 3. A ComplexError error. Implementations must be able
     /// to successfully take a response and properly deserialize successful and error responses.
     /// </summary>
-    public partial class GreetingWithErrorsRequest : AmazonJSONRPC10Request
+    public partial class GreetingWithErrorsRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Greeting.
@@ -46,5 +46,40 @@ namespace Amazon.JSONRPC10.Model
         /// Checks to see if the Greeting property is set.
         /// </summary>
         internal bool IsSetGreeting() => this.Greeting != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("GreetingWithErrorsInput")
+        {
+            Create = static () => new GreetingWithErrorsRequest(),
+            Members =
+            [
+                new("greeting", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetGreeting())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Greeting);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Greeting = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("GreetingWithErrors")
+        {
+            Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JSONRPC10.Model.GreetingWithErrorsResponse.ShapeSchema,
+            Errors = [Amazon.JSONRPC10.Model.ComplexErrorException.ShapeSchema, Amazon.JSONRPC10.Model.FooErrorException.ShapeSchema, Amazon.JSONRPC10.Model.InvalidGreetingException.ShapeSchema],
+        };
     }
 }

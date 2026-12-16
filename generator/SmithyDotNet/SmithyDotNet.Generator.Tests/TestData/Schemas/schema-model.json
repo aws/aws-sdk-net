@@ -1,0 +1,409 @@
+{
+  "smithy": "2.0",
+  "shapes": {
+    "com.example#Example": {
+      "type": "service",
+      "version": "2023-01-01",
+      "operations": [
+        {
+          "target": "com.example#PutThing"
+        },
+        {
+          "target": "com.example#GetData"
+        },
+        {
+          "target": "com.example#Ping"
+        },
+        {
+          "target": "com.example#Clash"
+        }
+      ],
+      "traits": {
+        "aws.api#service": {
+          "sdkId": "Example",
+          "endpointPrefix": "example"
+        },
+        "aws.protocols#restJson1": {}
+      },
+      "errors": []
+    },
+    "com.example#PutThing": {
+      "type": "operation",
+      "input": {
+        "target": "com.example#PutThingInput"
+      },
+      "output": {
+        "target": "com.example#PutThingOutput"
+      },
+      "errors": [
+        {
+          "target": "com.example#ThingNotFound"
+        },
+        {
+          "target": "com.example#ThingGoneFault"
+        }
+      ],
+      "traits": {
+        "smithy.api#http": {
+          "uri": "/things/{name}",
+          "method": "PUT"
+        },
+        "smithy.api#endpoint": {
+          "hostPrefix": "{name}."
+        },
+        "aws.protocols#httpChecksum": {
+          "requestAlgorithmMember": "checksumAlgorithm",
+          "requestChecksumRequired": true,
+          "requestValidationModeMember": "validationMode",
+          "responseAlgorithms": [
+            "CRC32",
+            "SHA256"
+          ]
+        },
+        "smithy.api#requestCompression": {
+          "encodings": [
+            "br",
+            "gzip"
+          ]
+        }
+      }
+    },
+    "com.example#GetData": {
+      "type": "operation",
+      "input": {
+        "target": "com.example#GetDataInput"
+      },
+      "output": {
+        "target": "com.example#GetDataOutput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "uri": "/data/{id}",
+          "method": "GET"
+        },
+        "aws.auth#unsignedPayload": {}
+      }
+    },
+    "com.example#Ping": {
+      "type": "operation",
+      "traits": {
+        "smithy.api#http": {
+          "uri": "/ping",
+          "method": "POST",
+          "code": 202
+        },
+        "smithy.api#httpChecksumRequired": {}
+      },
+      "errors": [
+        {
+          "target": "com.example#ThingGoneException"
+        }
+      ]
+    },
+    "com.example#Clash": {
+      "type": "operation",
+      "input": {
+        "target": "com.example#ClashInput"
+      },
+      "traits": {
+        "smithy.api#http": {
+          "uri": "/clash",
+          "method": "POST"
+        }
+      }
+    },
+    "com.example#PutThingInput": {
+      "type": "structure",
+      "members": {
+        "name": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {},
+            "smithy.api#httpLabel": {},
+            "smithy.api#hostLabel": {}
+          }
+        },
+        "token": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#idempotencyToken": {},
+            "smithy.api#httpQuery": "token"
+          }
+        },
+        "alias": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#xmlName": "Alias",
+            "smithy.api#xmlAttribute": {},
+            "smithy.api#xmlNamespace": {
+              "uri": "https://example.com/ns",
+              "prefix": "ex"
+            }
+          }
+        },
+        "level": {
+          "target": "com.example#Level"
+        },
+        "weight": {
+          "target": "smithy.api#Double"
+        },
+        "big": {
+          "target": "smithy.api#BigInteger"
+        },
+        "data": {
+          "target": "smithy.api#Blob"
+        },
+        "doc": {
+          "target": "smithy.api#Document"
+        },
+        "tag": {
+          "target": "com.example#Tag"
+        },
+        "tags": {
+          "target": "com.example#TagList",
+          "traits": {
+            "smithy.api#xmlFlattened": {}
+          }
+        },
+        "node": {
+          "target": "com.example#Node"
+        },
+        "ping": {
+          "target": "com.example#PingPart"
+        },
+        "checksumAlgorithm": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm"
+          }
+        },
+        "validationMode": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "x-amz-checksum-mode"
+          }
+        },
+        "created": {
+          "target": "smithy.api#Timestamp"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.example#PutThingOutput": {
+      "type": "structure",
+      "members": {
+        "media": {
+          "target": "com.example#JsonString",
+          "traits": {
+            "smithy.api#httpHeader": "x-media"
+          }
+        },
+        "ContentLength": {
+          "target": "smithy.api#Long",
+          "traits": {
+            "smithy.api#httpHeader": "Content-Length"
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.example#GetDataInput": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.example#GetDataOutput": {
+      "type": "structure",
+      "members": {
+        "body": {
+          "target": "com.example#StreamingBlob",
+          "traits": {
+            "smithy.api#httpPayload": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.example#ClashInput": {
+      "type": "structure",
+      "members": {
+        "clash": {
+          "target": "com.example#Clashing"
+        },
+        "schema": {
+          "target": "com.example#ShapeSchema"
+        },
+        "operationSchema": {
+          "target": "smithy.api#String"
+        },
+        "hidesAmazon": {
+          "target": "com.example#HidesAmazon"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.example#Clashing": {
+      "type": "structure",
+      "members": {
+        "shapeSchema": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    "com.example#ShapeSchema": {
+      "type": "structure",
+      "members": {
+        "value": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    "com.example#ThingNotFound": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404,
+        "aws.protocols#awsQueryError": {
+          "code": "Thing.NotFound",
+          "httpResponseCode": 404
+        }
+      }
+    },
+    "com.example#Tag": {
+      "type": "structure",
+      "members": {
+        "key": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    "com.example#Node": {
+      "type": "structure",
+      "members": {
+        "label": {
+          "target": "smithy.api#String"
+        },
+        "children": {
+          "target": "com.example#NodeList"
+        }
+      }
+    },
+    "com.example#NodeList": {
+      "type": "list",
+      "member": {
+        "target": "com.example#Node"
+      }
+    },
+    "com.example#PingPart": {
+      "type": "structure",
+      "members": {
+        "pong": {
+          "target": "com.example#PongPart"
+        }
+      }
+    },
+    "com.example#PongPart": {
+      "type": "structure",
+      "members": {
+        "ping": {
+          "target": "com.example#PingPart"
+        }
+      }
+    },
+    "com.example#Choice": {
+      "type": "union",
+      "members": {
+        "text": {
+          "target": "smithy.api#String"
+        },
+        "tag": {
+          "target": "com.example#Tag"
+        }
+      }
+    },
+    "com.example#TagList": {
+      "type": "list",
+      "member": {
+        "target": "com.example#Tag",
+        "traits": {
+          "smithy.api#xmlName": "Entry"
+        }
+      }
+    },
+    "com.example#JsonString": {
+      "type": "string",
+      "traits": {
+        "smithy.api#mediaType": "application/json"
+      }
+    },
+    "com.example#StreamingBlob": {
+      "type": "blob",
+      "traits": {
+        "smithy.api#streaming": {},
+        "smithy.api#requiresLength": {}
+      }
+    },
+    "com.example#Level": {
+      "type": "enum",
+      "members": {
+        "LOW": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "low"
+          }
+        },
+        "HIGH": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "high"
+          }
+        }
+      }
+    },
+    "com.example#ThingGoneFault": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client"
+      }
+    },
+    "com.example#ThingGoneException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String"
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client"
+      }
+    },
+    "com.example#HidesAmazon": {
+      "type": "structure",
+      "members": {
+        "amazon": {
+          "target": "smithy.api#String"
+        }
+      }
+    }
+  }
+}

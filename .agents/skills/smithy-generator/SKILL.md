@@ -1,6 +1,6 @@
 ---
 name: smithy-generator
-description: Why the code generated for the AWS SDK for .NET differs from what the Smithy model or spec alone would give - .NET SDK conventions, output inherited from the previous generator (C2J) that customers depend on, deliberate fixes, and what is not supported. Use before changing type mapping, naming, a writer or a protocol's (un)marshalling under generator/SmithyDotNet, or when generated code looks wrong.
+description: Why the code generated for the AWS SDK for .NET differs from what the Smithy model or spec alone would give - .NET SDK conventions, output inherited from the previous generator (C2J) that customers depend on, deliberate fixes, and what is not supported. Use before changing type mapping, naming, a writer, a protocol's (un)marshalling or the schema serde output under generator/SmithyDotNet, or when generated code looks wrong.
 ---
 
 # Why the generated code is the way it is

@@ -31,7 +31,7 @@ namespace Amazon.JSONRPC10.Model
 {
     /// <summary>
     /// </summary>
-    public partial class ComplexNestedErrorData
+    public partial class ComplexNestedErrorData : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Foo.
@@ -42,5 +42,32 @@ namespace Amazon.JSONRPC10.Model
         /// Checks to see if the Foo property is set.
         /// </summary>
         internal bool IsSetFoo() => this.Foo != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("ComplexNestedErrorData")
+        {
+            Create = static () => new ComplexNestedErrorData(),
+            Members =
+            [
+                new("Foo", Amazon.Runtime.Serde.Internal.Prelude.String) { Json = new() { Name = "Fooooo" } },
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetFoo())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Foo);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Foo = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

@@ -35,7 +35,7 @@ namespace Amazon.JSONRPC10.Model
 #if !NETSTANDARD
     [Serializable]
 #endif
-    public partial class ComplexErrorException : AmazonJSONRPC10Exception
+    public partial class ComplexErrorException : AmazonJSONRPC10Exception, Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Default constructor for ComplexErrorException
@@ -121,5 +121,37 @@ namespace Amazon.JSONRPC10.Model
             info.AddValue("TopLevel", this.TopLevel);
         }
 #endif
+
+        internal static readonly Amazon.Runtime.Serde.Internal.ErrorSchema ShapeSchema = new("ComplexError", static response => new ComplexErrorException(response.Message, response.InnerException, response.Type, response.Code, response.RequestId, response.StatusCode))
+        {
+            Members =
+            [
+                new("Nested", Amazon.JSONRPC10.Model.ComplexNestedErrorData.ShapeSchema),
+                new("TopLevel", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetNested())
+            {
+                writer.WriteStruct(ShapeSchema.Member(0), Nested);
+            }
+            if (IsSetTopLevel())
+            {
+                writer.WriteString(ShapeSchema.Member(1), TopLevel);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Nested = reader.ReadStruct<ComplexNestedErrorData>(ShapeSchema.Member(0)); break;
+                case 1: TopLevel = reader.ReadString(ShapeSchema.Member(1)); break;
+            }
+        }
     }
 }

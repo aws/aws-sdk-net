@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Runtime.ExceptionServices;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using SmithyDotNet.Generator.Generation.Customizations;
 using SmithyDotNet.Generator.Generation.Manifests;
 using SmithyDotNet.Generator.Generation.ProjectFiles;
@@ -13,6 +14,16 @@ using SmithyDotNet.Generator.Writers.Core;
 using SmithyDotNet.Generator.Writers.ProjectFiles;
 
 namespace SmithyDotNet.Generator.Generation;
+
+/// <summary>
+/// The deserialized <c>_schema-serde-services.json</c> control file: the SDK service names (ServiceFolderName, e.g.
+/// <c>JSONRPC10</c>) that are also generated with schema-based serde.
+/// </summary>
+public sealed record SchemaSerdeServicesFile
+{
+    [JsonPropertyName("services")]
+    public IReadOnlyList<string> Services { get; init; } = [];
+}
 
 /// <summary>
 /// Generates every service that has a Smithy model under <c>generator/ServiceModels</c> or
@@ -60,12 +71,14 @@ public sealed class BatchGenerator(string repoRoot)
             Log.Info($"No Smithy models found under '{Relative(_modelsRoot)}'; no services to generate or remove.");
         }
 
+        var schemaSerde = LoadSchemaSerdeServices(discovered);
+
         // Each service writes to its own roots (and its own files in the shared doc-samples tree) and
         // ServiceGenerator's trackers are concurrent, so no shared state needs guarding.
         var generated = new ConcurrentBag<string>();
         ForEachParallel(discovered.Values, ct, service =>
         {
-            GenerateService(service, versionManifest, defaultConfigurationModes, unitTestProject, ct);
+            GenerateService(service, schemaSerde.Contains(service.Name), versionManifest, defaultConfigurationModes, unitTestProject, ct);
             generated.Add(service.Name);
         });
 
@@ -133,6 +146,26 @@ public sealed class BatchGenerator(string repoRoot)
         {
             ExceptionDispatchInfo.Throw(ex.InnerExceptions[0]);
         }
+    }
+
+    // A listed service this run doesn't generate is a typo, so it fails instead of silently getting no schemas.
+    private HashSet<string> LoadSchemaSerdeServices(IReadOnlyDictionary<string, DiscoveredModel> discovered)
+    {
+        var path = Path.Combine(_modelsRoot, SdkTreeLayout.SchemaSerdeServicesFileName);
+        if (!File.Exists(path))
+        {
+            return [];
+        }
+
+        using var stream = File.OpenRead(path);
+        var listed = (JsonSerializer.Deserialize<SchemaSerdeServicesFile>(stream) ?? throw new GeneratorException($"'{path}' deserialized to null.")).Services;
+        var unknown = listed.Where(name => !discovered.ContainsKey(name)).ToList();
+        if (unknown.Count > 0)
+        {
+            throw new GeneratorException($"{SdkTreeLayout.SchemaSerdeServicesFileName} lists service(s) this run does not generate: {string.Join(", ", unknown)}.");
+        }
+
+        return new HashSet<string>(listed, StringComparer.OrdinalIgnoreCase);
     }
 
     private sealed record DiscoveredModel(string Name, string ModelPath, SmithyModel Model, ServiceMetadata Metadata)
@@ -213,7 +246,7 @@ public sealed class BatchGenerator(string repoRoot)
         return model;
     }
 
-    private void GenerateService(DiscoveredModel service, SdkVersionManifest versionManifest, IReadOnlyList<ResolvedDefaultConfigurationMode> defaultConfigurationModes, UnitTestProjectManifest unitTestProject, CancellationToken ct)
+    private void GenerateService(DiscoveredModel service, bool usesSchemaSerde, SdkVersionManifest versionManifest, IReadOnlyList<ResolvedDefaultConfigurationMode> defaultConfigurationModes, UnitTestProjectManifest unitTestProject, CancellationToken ct)
     {
         var codeAnalysisRoot = SdkTreeLayout.ServiceCodeAnalysisRoot(repoRoot, service.Name);
         var testsRoot = SdkTreeLayout.ServiceTestsRoot(repoRoot, service.Name);
@@ -231,7 +264,7 @@ public sealed class BatchGenerator(string repoRoot)
             var index = new ServiceIndex(service.Model);
 
             // Everything that can fail without writing a file happens before any file is touched.
-            var context = new GenerationContext(index, versionManifest, service.Metadata, customizations) { UnitTestProject = unitTestProject };
+            var context = new GenerationContext(index, versionManifest, service.Metadata, customizations) { UnitTestProject = unitTestProject, UsesSchemaSerde = usesSchemaSerde };
             UnsupportedTraitValidator.Validate(index, context.Protocol);
 
             var serviceFileVersion = versionManifest.GetServiceVersion(context.ServiceName);

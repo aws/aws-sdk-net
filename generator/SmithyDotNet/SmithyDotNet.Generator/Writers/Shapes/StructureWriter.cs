@@ -1,6 +1,7 @@
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Model.Shapes;
 using SmithyDotNet.Generator.Model.Traits;
+using SmithyDotNet.Generator.Writers.Schemas;
 
 namespace SmithyDotNet.Generator.Writers.Shapes;
 
@@ -46,6 +47,10 @@ public sealed class StructureWriter(GenerationContext context, string modelFileN
             {
                 bases.Add("Amazon.Runtime.EventStreams.IEventStreamEvent");
             }
+            if (context.UsesSchemaSerde)
+            {
+                bases.Add(ShapeSchemaWriter.InterfaceName);
+            }
             var declaration = bases.Count > 0
                 ? $"public partial class {className} : {string.Join(", ", bases)}"
                 : $"public partial class {className}";
@@ -53,6 +58,10 @@ public sealed class StructureWriter(GenerationContext context, string modelFileN
             {
                 SimpleConstructorWriter.Write(writer, context, className, members);
                 MemberWriter.WriteMembers(writer, members);
+                if (context.UsesSchemaSerde)
+                {
+                    ShapeSchemaWriter.WriteStructure(writer, context, structure, className, members, members);
+                }
             });
         });
 

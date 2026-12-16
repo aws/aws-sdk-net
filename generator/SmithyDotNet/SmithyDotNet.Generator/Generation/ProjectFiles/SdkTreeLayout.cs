@@ -16,6 +16,9 @@ public static class SdkTreeLayout
     /// <summary>The all-inclusive Smithy model each service directory under ModelsRoot carries at a fixed name.</summary>
     public const string SmithyModelFileName = "smithy.json";
 
+    /// <summary>The control file under ModelsRoot listing the services generated with schema-based serde.</summary>
+    public const string SchemaSerdeServicesFileName = "_schema-serde-services.json";
+
     /// <summary>generator/ServiceModels/_sdk-versions.json — also the marker file that identifies the repo root.</summary>
     public static string VersionManifestPath(string repoRoot) => Path.Combine(ModelsRoot(repoRoot), "_sdk-versions.json");
 

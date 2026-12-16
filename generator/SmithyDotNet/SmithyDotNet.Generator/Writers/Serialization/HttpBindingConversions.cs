@@ -34,6 +34,15 @@ internal static class HttpBindingConversions
         _ => throw new GeneratorException($"Unsupported @timestampFormat '{format}'."),
     };
 
+    /// <summary>The <c>Amazon.Runtime.Serde.TimestampFormat</c> member for a resolved Smithy <c>@timestampFormat</c>, for a generated schema.</summary>
+    public static string SchemaTimestampFormat(string format) => format switch
+    {
+        "date-time" => "DateTime",
+        "http-date" => "HttpDate",
+        "epoch-seconds" => "EpochSeconds",
+        _ => throw new GeneratorException($"Unsupported @timestampFormat '{format}'."),
+    };
+
     /// <summary>
     /// The C2J <c>TimestampFormat</c> enum name (<c>RFC822</c>/<c>ISO8601</c>/<c>UnixTimestamp</c>) for a
     /// resolved Smithy <c>@timestampFormat</c>, as the runtime multi-value header parser

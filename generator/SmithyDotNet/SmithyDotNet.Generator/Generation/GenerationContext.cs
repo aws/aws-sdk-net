@@ -8,6 +8,7 @@ using SmithyDotNet.Generator.Generation.Operations;
 using SmithyDotNet.Generator.Generation.Paginators;
 using SmithyDotNet.Generator.Generation.ProjectFiles;
 using SmithyDotNet.Generator.Generation.Protocols;
+using SmithyDotNet.Generator.Generation.Schemas;
 using SmithyDotNet.Generator.Model;
 using SmithyDotNet.Generator.Model.Shapes;
 using SmithyDotNet.Generator.Model.Traits;
@@ -169,6 +170,20 @@ public class GenerationContext
     /// </summary>
     public string ServiceShapeName { get; }
 
+    /// <summary>The service shape's namespace (e.g. <c>com.amazonaws.dynamodb</c>); the generated schemas name a shape's namespace only when it differs.</summary>
+    public string ServiceNamespace { get; }
+
+    private readonly Lazy<IReadOnlyDictionary<ShapeId, int>> _schemaComponents;
+
+    /// <summary>
+    /// Whether a member of <paramref name="from"/> targeting <paramref name="to"/> (directly or through collections) is
+    /// on a cycle, so the generated schema reads <paramref name="to"/>'s schema lazily. See <see cref="SchemaCycles"/>.
+    /// </summary>
+    public bool IsRecursiveReference(ShapeId from, ShapeId to) =>
+        _schemaComponents.Value.TryGetValue(from, out var fromComponent)
+        && _schemaComponents.Value.TryGetValue(to, out var toComponent)
+        && fromComponent == toComponent;
+
     /// <summary>All operations with their input/output/error shapes resolved.</summary>
     public IReadOnlyList<Operation> Operations { get; }
 
@@ -247,6 +262,12 @@ public class GenerationContext
 
     /// <summary>The unit-test project settings from <c>_manifest.json</c>; set by the batch run, which writes the unit-test projects.</summary>
     public UnitTestProjectManifest? UnitTestProject { get; init; }
+
+    /// <summary>
+    /// Whether the service is listed in <c>_schema-serde-services.json</c>: its model types also carry schemas and
+    /// write and read themselves, and its operations carry an <c>OperationSchema</c>. Set by the batch run.
+    /// </summary>
+    public bool UsesSchemaSerde { get; init; }
 
     /// <summary>
     /// The service's customizations, for hooks applied at generation time (enum constant names, member
@@ -386,6 +407,8 @@ public class GenerationContext
         }
         IsAwsQueryCompatible = index.Service.HasAwsQueryCompatible();
         ServiceShapeName = index.ServiceId.Name;
+        ServiceNamespace = index.ServiceId.Namespace;
+        _schemaComponents = new Lazy<IReadOnlyDictionary<ShapeId, int>>(() => SchemaCycles.Components(index.Shapes));
         Operations = OperationResolver.Resolve(index, Protocol, Customizations);
         EndpointDiscoveryOperation = EndpointDiscoveryResolver.ResolveDiscoveryOperation(Operations, index);
         DiscoveredOperations = EndpointDiscoveryResolver.ResolveDiscoveredOperations(Operations, EndpointDiscoveryOperation);

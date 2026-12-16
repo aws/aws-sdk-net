@@ -35,7 +35,30 @@ namespace Amazon.JSONRPC10.Model
     /// because the operation has no input and the output is empty. While this should be rare,
     /// code generators must support this.
     /// </summary>
-    public partial class NoInputAndOutputRequest : AmazonJSONRPC10Request
+    public partial class NoInputAndOutputRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("Unit")
+        {
+            Create = static () => new NoInputAndOutputRequest(),
+            Namespace = "smithy.api",
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("NoInputAndOutput")
+        {
+            Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JSONRPC10.Model.NoInputAndOutputResponse.ShapeSchema,
+        };
     }
 }

@@ -605,6 +605,28 @@ public static class TypeMapper
     public static string? MapScalar(Shape target) => MapNonNullableScalar(target) is string name ? name + "?" : null;
 
     /// <summary>
+    /// The <c>Amazon.Runtime.Serde.Internal.Prelude</c> schema a simple shape collapses to, or null for a list, map or
+    /// structure. An enum is a string on the wire and an intEnum an integer.
+    /// </summary>
+    public static string? MapPreludeSchema(Shape target) => target switch
+    {
+        BlobShape => "Blob",
+        BooleanShape => "Boolean",
+        StringShape or EnumShape => "String",
+        TimestampShape => "Timestamp",
+        ByteShape => "Byte",
+        ShortShape => "Short",
+        IntegerShape or IntEnumShape => "Integer",
+        LongShape => "Long",
+        FloatShape => "Float",
+        DoubleShape => "Double",
+        BigIntegerShape => "BigInteger",
+        BigDecimalShape => "BigDecimal",
+        DocumentShape => "Document",
+        _ => null,
+    };
+
+    /// <summary>
     /// The shape a list element or map value is described as. An enum collapses to a plain string: C2J's
     /// <c>DetermineType</c> passes <c>treatEnumsAsString:true</c> for a list member and a map key/value, so
     /// only a member's own type surfaces the ConstantClass — a <c>list&lt;enum&gt;</c> is

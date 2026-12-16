@@ -31,7 +31,7 @@ namespace Amazon.JSONRPC10.Model
 {
     /// <summary>
     /// </summary>
-    public partial class GreetingStruct
+    public partial class GreetingStruct : Amazon.Runtime.Serde.ISerializableStruct
     {
         /// <summary>
         /// Gets and sets the property Hi.
@@ -42,5 +42,33 @@ namespace Amazon.JSONRPC10.Model
         /// Checks to see if the Hi property is set.
         /// </summary>
         internal bool IsSetHi() => this.Hi != null;
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("GreetingStruct")
+        {
+            Create = static () => new GreetingStruct(),
+            Namespace = "aws.protocoltests.shared",
+            Members =
+            [
+                new("hi", Amazon.Runtime.Serde.Internal.Prelude.String),
+            ],
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+            if (IsSetHi())
+            {
+                writer.WriteString(ShapeSchema.Member(0), Hi);
+            }
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+            switch (index)
+            {
+                case 0: Hi = reader.ReadString(ShapeSchema.Member(0)); break;
+            }
+        }
     }
 }

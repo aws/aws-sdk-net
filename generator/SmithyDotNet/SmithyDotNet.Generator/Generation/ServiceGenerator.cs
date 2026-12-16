@@ -13,6 +13,7 @@ using SmithyDotNet.Generator.Writers.Examples;
 using SmithyDotNet.Generator.Writers.NuGet;
 using SmithyDotNet.Generator.Writers.Paginators;
 using SmithyDotNet.Generator.Writers.ProjectFiles;
+using SmithyDotNet.Generator.Writers.Schemas;
 using SmithyDotNet.Generator.Writers.Serialization;
 using SmithyDotNet.Generator.Writers.Service;
 using SmithyDotNet.Generator.Writers.Shapes;
@@ -119,6 +120,12 @@ public sealed class ServiceGenerator(GenerationContext context, string modelFile
 
         var metadataWriter = new MetadataWriter(context, modelFileName);
         Emit(Path.Combine(@internal, $"{clientName}Metadata.g.cs"), metadataWriter.Write(cancellationToken));
+
+        if (context.UsesSchemaSerde)
+        {
+            var serviceSchemaWriter = new ServiceSchemaWriter(context, modelFileName);
+            Emit(Path.Combine(@internal, $"{ServiceSchemaWriter.ClassName(context)}.g.cs"), serviceSchemaWriter.Write(cancellationToken));
+        }
 
         if (!context.IsTestService && standalone is null)
         {

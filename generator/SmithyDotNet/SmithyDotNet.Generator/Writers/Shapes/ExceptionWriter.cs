@@ -1,6 +1,7 @@
 using SmithyDotNet.Generator.Generation;
 using SmithyDotNet.Generator.Model.Shapes;
 using SmithyDotNet.Generator.Model.Traits;
+using SmithyDotNet.Generator.Writers.Schemas;
 
 namespace SmithyDotNet.Generator.Writers.Shapes;
 
@@ -71,7 +72,7 @@ public sealed class ExceptionWriter(GenerationContext context, string modelFileN
                 writer.WriteLine(obsolete);
             }
             WriteSerializableAttribute(writer);
-            writer.OpenBlock($"public partial class {className} : {baseClassName}", () =>
+            writer.OpenBlock($"public partial class {className} : {ShapeSchemaWriter.BaseList(context, baseClassName)}", () =>
             {
                 WriteConstructors(writer, className, withAmazonIds: context.Customizations.Service?.CustomErrorHandling is not null);
                 if (propertyMembers.Count > 0)
@@ -87,6 +88,11 @@ public sealed class ExceptionWriter(GenerationContext context, string modelFileN
                 {
                     writer.WriteLine();
                     WriteRetryable(writer, retryable);
+                }
+
+                if (context.UsesSchemaSerde)
+                {
+                    ShapeSchemaWriter.WriteError(writer, context, errorShape, className, serializedMembers, propertyMembers);
                 }
             });
         });

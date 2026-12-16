@@ -35,7 +35,29 @@ namespace Amazon.JSONRPC10.Model
     /// payload because the operation has an empty input and empty output structure that reuses
     /// the same shape. While this should be rare, code generators must support this.
     /// </summary>
-    public partial class EmptyInputAndEmptyOutputRequest : AmazonJSONRPC10Request
+    public partial class EmptyInputAndEmptyOutputRequest : AmazonJSONRPC10Request, Amazon.Runtime.Serde.ISerializableStruct
     {
+
+        internal static readonly Amazon.Runtime.Serde.Internal.StructureSchema ShapeSchema = new Amazon.Runtime.Serde.Internal.StructureSchema("EmptyInputAndEmptyOutputInput")
+        {
+            Create = static () => new EmptyInputAndEmptyOutputRequest(),
+        };
+
+        Amazon.Runtime.Serde.Internal.StructureSchema Amazon.Runtime.Serde.ISerializableStruct.Schema => ShapeSchema;
+
+        void Amazon.Runtime.Serde.ISerializableStruct.Write(Amazon.Runtime.Serde.ShapeWriter writer)
+        {
+        }
+
+        void Amazon.Runtime.Serde.ISerializableStruct.ReadMember(int index, Amazon.Runtime.Serde.ShapeReader reader)
+        {
+        }
+
+        internal static readonly Amazon.Runtime.Serde.Internal.OperationSchema OperationSchema = new("EmptyInputAndEmptyOutput")
+        {
+            Service = Amazon.JSONRPC10.Internal.AmazonJSONRPC10ServiceSchema.Service,
+            Input = ShapeSchema,
+            Output = Amazon.JSONRPC10.Model.EmptyInputAndEmptyOutputResponse.ShapeSchema,
+        };
     }
 }

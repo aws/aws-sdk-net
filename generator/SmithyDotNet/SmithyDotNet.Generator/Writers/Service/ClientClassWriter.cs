@@ -503,6 +503,10 @@ public sealed class ClientClassWriter(GenerationContext context, string modelFil
         writer.WriteLine("var options = new Amazon.Runtime.Internal.InvokeOptions();");
         writer.WriteLine($"options.RequestMarshaller = {operation.Name}RequestMarshaller.Instance;");
         writer.WriteLine($"options.ResponseUnmarshaller = {operation.Name}ResponseUnmarshaller.Instance;");
+        if (context.UsesSchemaSerde)
+        {
+            writer.WriteLine($"options.OperationSchema = {context.Namespace}.Model.{operation.Name}Request.OperationSchema;");
+        }
         if (context.DiscoveredOperations.ContainsKey(operation.Shape.Id))
         {
             writer.WriteLine($"options.EndpointDiscoveryMarshaller = {operation.Name}EndpointDiscoveryMarshaller.Instance;");

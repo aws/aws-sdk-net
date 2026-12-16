@@ -252,6 +252,24 @@ public class BatchGeneratorTests : IDisposable
     }
 
     [Fact]
+    public void SchemaSerdeServiceThatIsNotGeneratedFails()
+    {
+        WriteSchemaSerdeFile("cloudtraildata", "NotGenerated");
+
+        var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
+        Assert.Equal($"{SdkTreeLayout.SchemaSerdeServicesFileName} lists service(s) this run does not generate: NotGenerated.", ex.Message);
+    }
+
+    [Fact]
+    public void SchemaSerdeServiceGenerates()
+    {
+        WriteSchemaSerdeFile("CloudTrailData");
+
+        var generated = new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
+        Assert.Equal(["CloudTrailData"], generated);
+    }
+
+    [Fact]
     public void BadCustomizationsFileFailsTheBatch()
     {
         SeedFile(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data", "cloudtrail-data.customizations.json"), """{ "unsupportedHook": {} }""");
@@ -317,6 +335,12 @@ public class BatchGeneratorTests : IDisposable
     }
 
     private void RemoveSeededModel() => Directory.Delete(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data"), recursive: true);
+
+    private void WriteSchemaSerdeFile(params string[] services)
+    {
+        var json = JsonSerializer.Serialize(new SchemaSerdeServicesFile { Services = services });
+        SeedFile(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), SdkTreeLayout.SchemaSerdeServicesFileName), json);
+    }
 
     private static void SeedFile(string path, string contents)
     {

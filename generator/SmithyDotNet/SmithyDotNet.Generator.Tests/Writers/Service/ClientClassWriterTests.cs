@@ -406,6 +406,19 @@ public class ClientClassWriterTests
         return new ClientClassWriter(context, ModelFileName).Write(TestContext.Current.CancellationToken);
     }
 
+    [Fact]
+    public void SchemaSerdeService_SetsTheOperationSchemaOnEveryInvokeOptions()
+    {
+        var listed = new ClientClassWriter(TestModels.SchemaSerdeContext("Schemas/schema-model.json"), "schema-model.json").Write(TestContext.Current.CancellationToken);
+        var unlisted = new ClientClassWriter(TestModels.Context("Schemas/schema-model.json"), "schema-model.json").Write(TestContext.Current.CancellationToken);
+
+        // One per InvokeOptions the client builds: the sync, async and endpoint-resolution paths.
+        var line = "options.OperationSchema = Amazon.Example.Model.PutThingRequest.OperationSchema;";
+        Assert.Equal(System.Text.RegularExpressions.Regex.Count(listed, @"options\.RequestMarshaller = PutThingRequestMarshaller\.Instance;"), System.Text.RegularExpressions.Regex.Count(listed, System.Text.RegularExpressions.Regex.Escape(line)));
+        Assert.Contains(line, listed);
+        Assert.DoesNotContain("options.OperationSchema", unlisted);
+    }
+
     private static int CountConstructors(string output) =>
         System.Text.RegularExpressions.Regex.Count(output, @"public AmazonCloudTrailDataClient\(");
 }
