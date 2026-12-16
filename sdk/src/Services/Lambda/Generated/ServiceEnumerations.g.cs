@@ -344,6 +344,103 @@ namespace Amazon.Lambda
     }
 
     /// <summary>
+    /// Constants used for properties of type DurableExecutionJobStatus.
+    /// </summary>
+    public class DurableExecutionJobStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant CANCELLED for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus CANCELLED = new DurableExecutionJobStatus("CANCELLED");
+
+        /// <summary>
+        /// Constant CANCELLING for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus CANCELLING = new DurableExecutionJobStatus("CANCELLING");
+
+        /// <summary>
+        /// Constant COMPLETED for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus COMPLETED = new DurableExecutionJobStatus("COMPLETED");
+
+        /// <summary>
+        /// Constant FAILED for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus FAILED = new DurableExecutionJobStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus IN_PROGRESS = new DurableExecutionJobStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant TIMED_OUT for DurableExecutionJobStatus
+        /// </summary>
+        public static readonly DurableExecutionJobStatus TIMED_OUT = new DurableExecutionJobStatus("TIMED_OUT");
+
+        /// <summary>
+        /// Constructs a custom DurableExecutionJobStatus for a value not among the defined constants.
+        /// </summary>
+        public DurableExecutionJobStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DurableExecutionJobStatus FindValue(string value)
+        {
+            return FindValue<DurableExecutionJobStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DurableExecutionJobStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DurableExecutionJobType.
+    /// </summary>
+    public class DurableExecutionJobType : ConstantClass
+    {
+        /// <summary>
+        /// Constant StopDurableExecutionsByFunction for DurableExecutionJobType
+        /// </summary>
+        public static readonly DurableExecutionJobType StopDurableExecutionsByFunction = new DurableExecutionJobType("StopDurableExecutionsByFunction");
+
+        /// <summary>
+        /// Constructs a custom DurableExecutionJobType for a value not among the defined constants.
+        /// </summary>
+        public DurableExecutionJobType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DurableExecutionJobType FindValue(string value)
+        {
+            return FindValue<DurableExecutionJobType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DurableExecutionJobType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EndPointType.
     /// </summary>
     public class EndPointType : ConstantClass
@@ -2949,6 +3046,47 @@ namespace Amazon.Lambda
     }
 
     /// <summary>
+    /// Constants used for properties of type StopDurableExecutionsByFunctionStatusFilter.
+    /// </summary>
+    public class StopDurableExecutionsByFunctionStatusFilter : ConstantClass
+    {
+        /// <summary>
+        /// Constant PAUSED for StopDurableExecutionsByFunctionStatusFilter
+        /// </summary>
+        public static readonly StopDurableExecutionsByFunctionStatusFilter PAUSED = new StopDurableExecutionsByFunctionStatusFilter("PAUSED");
+
+        /// <summary>
+        /// Constant RUNNING for StopDurableExecutionsByFunctionStatusFilter
+        /// </summary>
+        public static readonly StopDurableExecutionsByFunctionStatusFilter RUNNING = new StopDurableExecutionsByFunctionStatusFilter("RUNNING");
+
+        /// <summary>
+        /// Constructs a custom StopDurableExecutionsByFunctionStatusFilter for a value not among the defined constants.
+        /// </summary>
+        public StopDurableExecutionsByFunctionStatusFilter(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StopDurableExecutionsByFunctionStatusFilter FindValue(string value)
+        {
+            return FindValue<StopDurableExecutionsByFunctionStatusFilter>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StopDurableExecutionsByFunctionStatusFilter(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type SystemLogLevel.
     /// </summary>
     public class SystemLogLevel : ConstantClass
@@ -3044,6 +3182,11 @@ namespace Amazon.Lambda
         /// Constant ConcurrentInvocationLimitExceeded for ThrottleReason
         /// </summary>
         public static readonly ThrottleReason ConcurrentInvocationLimitExceeded = new ThrottleReason("ConcurrentInvocationLimitExceeded");
+
+        /// <summary>
+        /// Constant ConcurrentJobLimitExceeded for ThrottleReason
+        /// </summary>
+        public static readonly ThrottleReason ConcurrentJobLimitExceeded = new ThrottleReason("ConcurrentJobLimitExceeded");
 
         /// <summary>
         /// Constant ConcurrentSnapshotCreateLimitExceeded for ThrottleReason

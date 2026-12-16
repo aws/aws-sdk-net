@@ -406,6 +406,91 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Cancels a job. The job status changes to <c>CANCELLING</c>, and then to <c>CANCELLED</c>.
+        /// If the job finishes before Lambda processes the cancellation, its status changes to
+        /// <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c> instead. Executions that the
+        /// job already stopped stay stopped.
+        /// 
+        ///  
+        /// <para>
+        /// If the job status is already <c>CANCELLING</c> or <c>CANCELLED</c>, this operation
+        /// returns a successful response with the current status. If the job already finished
+        /// with the status <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c>, this operation
+        /// returns a <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling
+        /// a job</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelDurableExecutionJob service method.</param>
+        /// <returns>The response from the CancelDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJob">REST API Reference for CancelDurableExecutionJob Operation</seealso>
+        CancelDurableExecutionJobResponse CancelDurableExecutionJob(CancelDurableExecutionJobRequest request);
+#endif
+
+        /// <summary>
+        /// Cancels a job. The job status changes to <c>CANCELLING</c>, and then to <c>CANCELLED</c>.
+        /// If the job finishes before Lambda processes the cancellation, its status changes to
+        /// <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c> instead. Executions that the
+        /// job already stopped stay stopped.
+        /// 
+        ///  
+        /// <para>
+        /// If the job status is already <c>CANCELLING</c> or <c>CANCELLED</c>, this operation
+        /// returns a successful response with the current status. If the job already finished
+        /// with the status <c>COMPLETED</c>, <c>FAILED</c>, or <c>TIMED_OUT</c>, this operation
+        /// returns a <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling
+        /// a job</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the CancelDurableExecutionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the CancelDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CancelDurableExecutionJob">REST API Reference for CancelDurableExecutionJob Operation</seealso>
+        Task<CancelDurableExecutionJobResponse> CancelDurableExecutionJobAsync(CancelDurableExecutionJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Saves the progress of a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable
         /// function</a> execution during runtime. This API is used by the Lambda durable functions
         /// SDK to checkpoint completed steps and schedule asynchronous operations. You typically
@@ -1272,6 +1357,13 @@ namespace Amazon.Lambda
         /// 
         ///  
         /// <para>
+        /// If the layer name has versions but no layer resource, those versions become versions
+        /// of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions.
+        /// The versions and their permissions don't change. If a layer with this name already
+        /// exists, <c>CreateLayer</c> returns <c>ResourceConflictException</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
         /// to check when the <c>State</c> is <c>Active</c>.
         /// </para>
@@ -1303,6 +1395,13 @@ namespace Amazon.Lambda
         /// permissions based on attributes with ABAC authorization</a>. To add a version to the
         /// layer, use <a>PublishLayerVersion</a>.
         /// 
+        ///  
+        /// <para>
+        /// If the layer name has versions but no layer resource, those versions become versions
+        /// of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions.
+        /// The versions and their permissions don't change. If a layer with this name already
+        /// exists, <c>CreateLayer</c> returns <c>ResourceConflictException</c>.
+        /// </para>
         ///  
         /// <para>
         /// The layer's <c>State</c> is <c>Pending</c> until the layer is ready. Use <a>GetLayer</a>
@@ -2038,8 +2137,9 @@ namespace Amazon.Lambda
         ///  
         /// <para>
         /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
-        /// can't recover a deleted layer. If the layer name has versions but no layer resource,
-        /// <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+        /// can't recover a deleted layer. After you delete a layer, it can take several minutes
+        /// before you can create a layer with the same name. If the layer name has versions but
+        /// no layer resource, <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteLayer service method.</param>
@@ -2072,8 +2172,9 @@ namespace Amazon.Lambda
         ///  
         /// <para>
         /// The layer enters the <c>Deleting</c> state and might not be deleted immediately. You
-        /// can't recover a deleted layer. If the layer name has versions but no layer resource,
-        /// <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
+        /// can't recover a deleted layer. After you delete a layer, it can take several minutes
+        /// before you can create a layer with the same name. If the layer name has versions but
+        /// no layer resource, <c>DeleteLayer</c> returns <c>ResourceNotFoundException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the DeleteLayer service method.</param>
@@ -2650,6 +2751,69 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionHistory">REST API Reference for GetDurableExecutionHistory Operation</seealso>
         Task<GetDurableExecutionHistoryResponse> GetDurableExecutionHistoryAsync(GetDurableExecutionHistoryRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Returns details about a job, including its status. For a <c>StopDurableExecutionsByFunction</c>
+        /// job, the response also includes the filters that you specified and how many executions
+        /// the job has stopped. Lambda keeps a job for at least 90 days after it finishes.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDurableExecutionJob service method.</param>
+        /// <returns>The response from the GetDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJob">REST API Reference for GetDurableExecutionJob Operation</seealso>
+        GetDurableExecutionJobResponse GetDurableExecutionJob(GetDurableExecutionJobRequest request);
+#endif
+
+        /// <summary>
+        /// Returns details about a job, including its status. For a <c>StopDurableExecutionsByFunction</c>
+        /// job, the response also includes the filters that you specified and how many executions
+        /// the job has stopped. Lambda keeps a job for at least 90 days after it finishes.
+        /// 
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the GetDurableExecutionJob service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the GetDurableExecutionJob service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetDurableExecutionJob">REST API Reference for GetDurableExecutionJob Operation</seealso>
+        Task<GetDurableExecutionJobResponse> GetDurableExecutionJobAsync(GetDurableExecutionJobRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>
@@ -4744,6 +4908,83 @@ namespace Amazon.Lambda
 
 #if NETFRAMEWORK
         /// <summary>
+        /// Returns the jobs for a Lambda durable function, newest first. You can filter the results
+        /// by job status, job type, and whether the job is a dry run.
+        /// 
+        ///  
+        /// <para>
+        /// If you specify a version in <c>FunctionName</c> or <c>Qualifier</c>, this operation
+        /// returns only the jobs that you started for that version, not jobs that cover all versions.
+        /// If you don't specify a version, this operation returns every job for the function.
+        /// A job that you just started might not appear right away. To get a job by ID, call
+        /// <c>GetDurableExecutionJob</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDurableExecutionJobs service method.</param>
+        /// <returns>The response from the ListDurableExecutionJobs service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobs">REST API Reference for ListDurableExecutionJobs Operation</seealso>
+        ListDurableExecutionJobsResponse ListDurableExecutionJobs(ListDurableExecutionJobsRequest request);
+#endif
+
+        /// <summary>
+        /// Returns the jobs for a Lambda durable function, newest first. You can filter the results
+        /// by job status, job type, and whether the job is a dry run.
+        /// 
+        ///  
+        /// <para>
+        /// If you specify a version in <c>FunctionName</c> or <c>Qualifier</c>, this operation
+        /// returns only the jobs that you started for that version, not jobs that cover all versions.
+        /// If you don't specify a version, this operation returns every job for the function.
+        /// A job that you just started might not appear right away. To get a job by ID, call
+        /// <c>GetDurableExecutionJob</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking
+        /// jobs</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the ListDurableExecutionJobs service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the ListDurableExecutionJobs service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListDurableExecutionJobs">REST API Reference for ListDurableExecutionJobs Operation</seealso>
+        Task<ListDurableExecutionJobsResponse> ListDurableExecutionJobsAsync(ListDurableExecutionJobsRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
         /// Returns a list of <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable
         /// executions</a> for a specified Lambda function. You can filter the results by execution
         /// name, status, and start time range. This API supports pagination for large result
@@ -5485,6 +5726,12 @@ namespace Amazon.Lambda
         /// <exception cref="Amazon.Lambda.Model.ServiceException">
         /// The Lambda service encountered an internal error.
         /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. For more information about Lambda service
+        /// quotas, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html">Lambda
+        /// quotas</a>. To request a quota increase, see <a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html">Requesting
+        /// a quota increase</a> in the <i>Service Quotas User Guide</i>.
+        /// </exception>
         /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
         /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
         /// quotas</a>.
@@ -5540,6 +5787,12 @@ namespace Amazon.Lambda
         /// </exception>
         /// <exception cref="Amazon.Lambda.Model.ServiceException">
         /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceQuotaExceededException">
+        /// The request would exceed a service quota. For more information about Lambda service
+        /// quotas, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html">Lambda
+        /// quotas</a>. To request a quota increase, see <a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html">Requesting
+        /// a quota increase</a> in the <i>Service Quotas User Guide</i>.
         /// </exception>
         /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
         /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
@@ -7004,6 +7257,129 @@ namespace Amazon.Lambda
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecution">REST API Reference for StopDurableExecution Operation</seealso>
         Task<StopDurableExecutionResponse> StopDurableExecutionAsync(StopDurableExecutionRequest request, CancellationToken cancellationToken = default(CancellationToken));
+
+#if NETFRAMEWORK
+        /// <summary>
+        /// Starts a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable
+        /// execution job</a> that stops the durable executions of a Lambda durable function that
+        /// match the filters. Stopped executions change to <c>STOPPED</c> and can't be resumed.
+        /// You get a job ID back right away. To track the job, call <c>GetDurableExecutionJob</c>,
+        /// and to stop it, call <c>CancelDurableExecutionJob</c>.
+        /// 
+        ///  
+        /// <para>
+        /// To use this operation, you must also have permission for <c>lambda:StopDurableExecution</c>
+        /// on the function's durable executions, because the job stops each execution by calling
+        /// <c>StopDurableExecution</c> as you. If a stop request is denied or fails with an error
+        /// that can't be retried, the job fails, and <c>FailureReason</c> says why. Executions
+        /// that the job already stopped stay stopped. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions
+        /// for durable execution jobs</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The job can miss an execution that changes status while the job runs, or one that
+        /// started shortly before the job and isn't listed yet. If matching executions remain
+        /// after the job finishes, start another job.
+        /// </para>
+        ///  
+        /// <para>
+        /// A function version can have one active job (status <c>IN_PROGRESS</c> or <c>CANCELLING</c>),
+        /// and a job that covers all versions blocks every other job for the function. A conflicting
+        /// request returns a <c>ResourceConflictException</c>. An account can have up to 5 active
+        /// jobs in each Amazon Web Services Region. Beyond that, this operation returns a <c>TooManyRequestsException</c>
+        /// with the reason <c>ConcurrentJobLimitExceeded</c>. Wait for a job to finish, or cancel
+        /// one, before you start another. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop
+        /// job limits</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping
+        /// executions in bulk</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopDurableExecutionsByFunction service method.</param>
+        /// <returns>The response from the StopDurableExecutionsByFunction service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunction">REST API Reference for StopDurableExecutionsByFunction Operation</seealso>
+        StopDurableExecutionsByFunctionResponse StopDurableExecutionsByFunction(StopDurableExecutionsByFunctionRequest request);
+#endif
+
+        /// <summary>
+        /// Starts a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html">durable
+        /// execution job</a> that stops the durable executions of a Lambda durable function that
+        /// match the filters. Stopped executions change to <c>STOPPED</c> and can't be resumed.
+        /// You get a job ID back right away. To track the job, call <c>GetDurableExecutionJob</c>,
+        /// and to stop it, call <c>CancelDurableExecutionJob</c>.
+        /// 
+        ///  
+        /// <para>
+        /// To use this operation, you must also have permission for <c>lambda:StopDurableExecution</c>
+        /// on the function's durable executions, because the job stops each execution by calling
+        /// <c>StopDurableExecution</c> as you. If a stop request is denied or fails with an error
+        /// that can't be retried, the job fails, and <c>FailureReason</c> says why. Executions
+        /// that the job already stopped stay stopped. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions">Permissions
+        /// for durable execution jobs</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// The job can miss an execution that changes status while the job runs, or one that
+        /// started shortly before the job and isn't listed yet. If matching executions remain
+        /// after the job finishes, start another job.
+        /// </para>
+        ///  
+        /// <para>
+        /// A function version can have one active job (status <c>IN_PROGRESS</c> or <c>CANCELLING</c>),
+        /// and a job that covers all versions blocks every other job for the function. A conflicting
+        /// request returns a <c>ResourceConflictException</c>. An account can have up to 5 active
+        /// jobs in each Amazon Web Services Region. Beyond that, this operation returns a <c>TooManyRequestsException</c>
+        /// with the reason <c>ConcurrentJobLimitExceeded</c>. Wait for a job to finish, or cancel
+        /// one, before you start another. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits">Stop
+        /// job limits</a>.
+        /// </para>
+        ///  
+        /// <para>
+        /// For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html">Stopping
+        /// executions in bulk</a>.
+        /// </para>
+        /// </summary>
+        /// <param name="request">Container for the necessary parameters to execute the StopDurableExecutionsByFunction service method.</param>
+        /// <param name="cancellationToken">
+        ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        /// <returns>The response from the StopDurableExecutionsByFunction service method, as returned by Lambda.</returns>
+        /// <exception cref="Amazon.Lambda.Model.InvalidParameterValueException">
+        /// One of the parameters in the request is not valid.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceConflictException">
+        /// The resource already exists, or another operation is in progress.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ResourceNotFoundException">
+        /// The resource specified in the request does not exist.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.ServiceException">
+        /// The Lambda service encountered an internal error.
+        /// </exception>
+        /// <exception cref="Amazon.Lambda.Model.TooManyRequestsException">
+        /// The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda
+        /// quotas</a>.
+        /// </exception>
+        /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/StopDurableExecutionsByFunction">REST API Reference for StopDurableExecutionsByFunction Operation</seealso>
+        Task<StopDurableExecutionsByFunctionResponse> StopDurableExecutionsByFunctionAsync(StopDurableExecutionsByFunctionRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
 #if NETFRAMEWORK
         /// <summary>

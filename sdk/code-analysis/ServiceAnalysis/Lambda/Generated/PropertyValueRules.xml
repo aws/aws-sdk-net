@@ -85,6 +85,24 @@
     <pattern>^([a-zA-Z0-9-_]+)$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Lambda.Model.CancelDurableExecutionJobRequest.FunctionName</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.CancelDurableExecutionJobRequest.JobId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.CancelDurableExecutionJobResponse.JobId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Lambda.Model.CheckpointDurableExecutionRequest.CheckpointToken</property>
     <min>1</min>
     <max>2048</max>
@@ -761,6 +779,29 @@
     <max>1000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Lambda.Model.GetDurableExecutionJobRequest.FunctionName</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.GetDurableExecutionJobRequest.JobId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.GetDurableExecutionJobResponse.FailureReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.GetDurableExecutionJobResponse.JobId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Lambda.Model.GetDurableExecutionStateRequest.CheckpointToken</property>
     <min>1</min>
     <max>2048</max>
@@ -1332,6 +1373,23 @@
     <max>10000</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Lambda.Model.ListDurableExecutionJobsRequest.FunctionName</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.ListDurableExecutionJobsRequest.MaxItems</property>
+    <min>1</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.ListDurableExecutionJobsRequest.Qualifier</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\$(LATEST(\.PUBLISHED)?)|[a-zA-Z0-9-_$]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Lambda.Model.ListDurableExecutionsByFunctionRequest.DurableExecutionName</property>
     <min>1</min>
     <max>64</max>
@@ -1888,6 +1946,29 @@
     <min>1</min>
     <max>1024</max>
     <pattern>^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\d{12}):function:([a-zA-Z0-9_-]+):(\$LATEST(?:\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.StopDurableExecutionsByFunctionRequest.FunctionName</property>
+    <min>1</min>
+    <max>256</max>
+    <pattern>^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.StopDurableExecutionsByFunctionRequest.Qualifier</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\$(LATEST(\.PUBLISHED)?)|[a-zA-Z0-9-_$]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.StopDurableExecutionsByFunctionRequest.StopReason</property>
+    <min>0</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.StopDurableExecutionsByFunctionResponse.JobId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Lambda.Model.TagResourceRequest.Resource</property>
@@ -2482,6 +2563,11 @@
     <max>6291456</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.Lambda.Model.ChainedInvokeOptions.ClientContext</property>
+    <min>0</min>
+    <max>3583</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.Lambda.Model.ChainedInvokeOptions.FunctionName</property>
     <min>1</min>
     <max>256</max>
@@ -2586,6 +2672,18 @@
     <property>Amazon.Lambda.Model.DurableConfig.RetentionPeriodInDays</property>
     <min>1</min>
     <max>90</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.DurableExecutionJob.JobId</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^[a-zA-Z0-9-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.DurableExecutionJob.Qualifier</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\$(LATEST(\.PUBLISHED)?)|[a-zA-Z0-9-_$]+$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Lambda.Model.EphemeralStorage.Size</property>
@@ -3092,6 +3190,17 @@
     <property>Amazon.Lambda.Model.StepOptions.NextAttemptDelaySeconds</property>
     <min>1</min>
     <max>31622400</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.StopDurableExecutionsByFunctionDetails.Qualifier</property>
+    <min>1</min>
+    <max>128</max>
+    <pattern>^\$(LATEST(\.PUBLISHED)?)|[a-zA-Z0-9-_$]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.Lambda.Model.StopDurableExecutionsByFunctionDetails.StopReason</property>
+    <min>0</min>
+    <max>1024</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.Lambda.Model.TagsError.ErrorCode</property>

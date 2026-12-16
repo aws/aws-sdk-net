@@ -35,9 +35,12 @@ namespace Amazon.Lambda.Model
     /// with attribute-based access control (ABAC) to control access to the layer and its
     /// versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define
     /// permissions based on attributes with ABAC authorization</a>. To add a version to the
-    /// layer, use <a>PublishLayerVersion</a>. <para> The layer's <c>State</c> is <c>Pending</c>
-    /// until the layer is ready. Use <a>GetLayer</a> to check when the <c>State</c> is <c>Active</c>.
-    /// </para>
+    /// layer, use <a>PublishLayerVersion</a>. <para> If the layer name has versions but no
+    /// layer resource, those versions become versions of the new layer. Lambda uses the layer's
+    /// tags for ABAC on requests for those versions. The versions and their permissions don't
+    /// change. If a layer with this name already exists, <c>CreateLayer</c> returns <c>ResourceConflictException</c>.
+    /// </para> <para> The layer's <c>State</c> is <c>Pending</c> until the layer is ready.
+    /// Use <a>GetLayer</a> to check when the <c>State</c> is <c>Active</c>. </para>
     /// </summary>
     public partial class CreateLayerRequest : AmazonLambdaRequest
     {
