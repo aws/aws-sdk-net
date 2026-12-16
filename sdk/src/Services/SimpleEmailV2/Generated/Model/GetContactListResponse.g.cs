@@ -35,6 +35,27 @@ namespace Amazon.SimpleEmailV2.Model
     public partial class GetContactListResponse : AmazonWebServiceResponse
     {
         /// <summary>
+        /// Gets and sets the property AttributesSchemaDetails. 
+        /// <para>
+        /// The contact attributes schema of the contact list. The map contains the type and the
+        /// status of each attribute, keyed by attribute name.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 20)]
+        public Dictionary<string, ContactAttributesSchemaDetail> AttributesSchemaDetails { get; set; } = AWSConfigs.InitializeCollections ? new Dictionary<string, ContactAttributesSchemaDetail>() : null;
+
+        /// <summary>
+        /// Checks to see if the AttributesSchemaDetails property is set.
+        /// </summary>
+        internal bool IsSetAttributesSchemaDetails() => this.AttributesSchemaDetails != null && (this.AttributesSchemaDetails.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property ContactListName. 
         /// <para>
         /// The name of the contact list.

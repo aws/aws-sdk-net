@@ -225,7 +225,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// Gets and sets the property ListManagementOptions. 
         /// <para>
         /// An object used to specify a list or topic to which an email belongs, which will be
-        /// used when a contact chooses to unsubscribe.
+        /// used when a contact chooses to unsubscribe. If the configuration set that the email
+        /// uses specifies <c>ContactListOptions</c>, this value overrides it for this email.
         /// </para>
         /// </summary>
         public ListManagementOptions ListManagementOptions { get; set; }

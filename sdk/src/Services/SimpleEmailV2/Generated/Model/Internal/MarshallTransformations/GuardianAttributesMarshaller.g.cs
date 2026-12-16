@@ -45,6 +45,12 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
         {
             if (requestObject == null) return;
 
+            if (requestObject.IsSetActionMode())
+            {
+                context.Writer.WritePropertyName("ActionMode");
+                context.Writer.WriteStringValue(requestObject.ActionMode);
+            }
+
             if (requestObject.IsSetOptimizedSharedDelivery())
             {
                 context.Writer.WritePropertyName("OptimizedSharedDelivery");

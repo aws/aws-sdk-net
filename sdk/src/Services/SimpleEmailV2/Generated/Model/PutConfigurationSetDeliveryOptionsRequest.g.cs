@@ -31,15 +31,16 @@ namespace Amazon.SimpleEmailV2.Model
 {
     /// <summary>
     /// Container for the parameters to the PutConfigurationSetDeliveryOptions operation.
-    /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools
-    /// to create groups of dedicated IP addresses for sending specific types of email.
+    /// Specify the delivery options for a configuration set. You can associate the configuration
+    /// set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared
+    /// pool delivery mode.
     /// </summary>
     public partial class PutConfigurationSetDeliveryOptionsRequest : AmazonSimpleEmailServiceV2Request
     {
         /// <summary>
         /// Gets and sets the property ConfigurationSetName. 
         /// <para>
-        /// The name of the configuration set to associate with a dedicated IP pool.
+        /// The name of the configuration set to change the delivery options for.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

@@ -73,6 +73,16 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ConfigurationSetName");
                 context.Writer.WriteStringValue(publicRequest.ConfigurationSetName);
             }
+            if (publicRequest.IsSetContactListOptions())
+            {
+                context.Writer.WritePropertyName("ContactListOptions");
+                context.Writer.WriteStartObject();
+
+                var marshaller = ContactListOptionsMarshaller.Instance;
+                marshaller.Marshall(publicRequest.ContactListOptions, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetMessageSecurityOptions())
             {
                 context.Writer.WritePropertyName("MessageSecurityOptions");

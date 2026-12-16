@@ -71,5 +71,21 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the ContactListName property is set.
         /// </summary>
         internal bool IsSetContactListName() => this.ContactListName != null;
+
+        /// <summary>
+        /// Gets and sets the property EmailAddressValidation. 
+        /// <para>
+        /// The email address validation options for the import job. Use these options to import
+        /// only the contacts whose email addresses meet a confidence threshold. You can specify
+        /// these options only when <c>ContactListImportAction</c> is <c>PUT</c>. Otherwise, Amazon
+        /// SES API v2 rejects the request with a <c>BadRequestException</c>.
+        /// </para>
+        /// </summary>
+        public EmailAddressValidation EmailAddressValidation { get; set; }
+
+        /// <summary>
+        /// Checks to see if the EmailAddressValidation property is set.
+        /// </summary>
+        internal bool IsSetEmailAddressValidation() => this.EmailAddressValidation != null;
     }
 }

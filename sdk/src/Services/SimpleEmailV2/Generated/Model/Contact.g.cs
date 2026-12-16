@@ -35,6 +35,53 @@ namespace Amazon.SimpleEmailV2.Model
     public partial class Contact
     {
         /// <summary>
+        /// Gets and sets the property AttributesData. 
+        /// <para>
+        /// The attribute data attached to the contact. In a <c>ListContacts</c> response, this
+        /// value contains only the attributes that the request names in <c>AttributesToGet</c>.
+        /// Without <c>AttributesToGet</c>, <c>ListContacts</c> doesn't return attribute data,
+        /// even if the request contains an <c>AttributeFilter</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Sensitive = true, Min = 0, Max = 1000)]
+        public string AttributesData { get; set; }
+
+        /// <summary>
+        /// Checks to see if the AttributesData property is set.
+        /// </summary>
+        internal bool IsSetAttributesData() => this.AttributesData != null;
+
+        /// <summary>
+        /// Gets and sets the property ContactExpiryTime. 
+        /// <para>
+        /// The time at or after which Amazon SES deletes the contact, unless the contact opts
+        /// in to a topic or you set <c>DefaultSubscriptionStatus</c> to <c>INHERIT</c>. <c>ListContacts</c>
+        /// can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact.
+        /// To check, call <c>GetContact</c>.
+        /// </para>
+        /// </summary>
+        public DateTime? ContactExpiryTime { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContactExpiryTime property is set.
+        /// </summary>
+        internal bool IsSetContactExpiryTime() => this.ContactExpiryTime.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property DefaultSubscriptionStatus. 
+        /// <para>
+        /// The default subscription status of the contact. <c>ListContacts</c> can omit this
+        /// value. A missing value means that the value isn't known. It doesn't mean <c>INHERIT</c>.
+        /// </para>
+        /// </summary>
+        public DefaultContactSubscriptionStatus DefaultSubscriptionStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultSubscriptionStatus property is set.
+        /// </summary>
+        internal bool IsSetDefaultSubscriptionStatus() => this.DefaultSubscriptionStatus != null;
+
+        /// <summary>
         /// Gets and sets the property EmailAddress. 
         /// <para>
         /// The contact's email address.
@@ -63,7 +110,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property TopicDefaultPreferences. 
         /// <para>
-        /// The default topic preferences applied to the contact.
+        /// The default topic preferences applied to the contact. This list doesn't include topics
+        /// whose <c>SubscriptionManagement</c> is <c>DISABLED</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -82,7 +130,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property TopicPreferences. 
         /// <para>
-        /// The contact's preference for being opted-in to or opted-out of a topic.
+        /// The contact's preference for being opted-in to or opted-out of a topic. This list
+        /// doesn't include topics whose <c>SubscriptionManagement</c> is <c>DISABLED</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

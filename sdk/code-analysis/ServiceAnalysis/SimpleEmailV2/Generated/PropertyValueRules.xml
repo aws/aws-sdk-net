@@ -15,8 +15,22 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.CreateContactRequest.AttributesData</property>
+    <min>0</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.CreateCustomVerificationEmailTemplateRequest.TemplateName</property>
     <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.CreateDnsSetupUrlRequest.EmailIdentity</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.CreateDnsSetupUrlResponse.SetupUrl</property>
+    <min>1</min>
+    <max>8000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.CreateEmailIdentityRequest.EmailIdentity</property>
@@ -121,6 +135,11 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.GetContactResponse.AttributesData</property>
+    <min>0</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.GetCustomVerificationEmailTemplateRequest.TemplateName</property>
     <min>1</min>
   </property-value-rule>
@@ -157,6 +176,11 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.GetHealthResponse.Score</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.GetImportJobRequest.JobId</property>
     <min>1</min>
   </property-value-rule>
@@ -185,6 +209,11 @@
     <min>1</min>
     <max>64</max>
     <pattern>^[\w\-_]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.GetRecommendationRequest.RecommendationId</property>
+    <min>1</min>
+    <max>64</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.GetReputationEntityRequest.ReputationEntityReference</property>
@@ -218,6 +247,11 @@
     <min>1</min>
     <max>5000</max>
     <pattern>^^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.ListRecommendationEventsRequest.RecommendationId</property>
+    <min>1</min>
+    <max>64</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.ListResourceTenantsRequest.ResourceArn</property>
@@ -331,6 +365,11 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.UpdateContactRequest.AttributesData</property>
+    <min>0</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.UpdateCustomVerificationEmailTemplateRequest.TemplateName</property>
     <min>1</min>
   </property-value-rule>
@@ -350,6 +389,11 @@
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.UpdateEmailTemplateRequest.TemplateName</property>
     <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.UpdateRecommendationRequest.RecommendationId</property>
+    <min>1</min>
+    <max>64</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.UpdateReputationEntityCustomerManagedStatusRequest.ReputationEntityReference</property>
@@ -406,6 +450,41 @@
     <max>255</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.Contact.AttributesData</property>
+    <min>0</min>
+    <max>1000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.ContactAttributeBooleanExpression.AttributeName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^\A[^\p{C}\p{Z}$]+\z$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.ContactAttributeDateExpression.AttributeName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^\A[^\p{C}\p{Z}$]+\z$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.ContactAttributeExistenceExpression.AttributeName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^\A[^\p{C}\p{Z}$]+\z$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.ContactAttributeNumberExpression.AttributeName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^\A[^\p{C}\p{Z}$]+\z$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.ContactAttributeStringExpression.AttributeName</property>
+    <min>1</min>
+    <max>64</max>
+    <pattern>^\A[^\p{C}\p{Z}$]+\z$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.CustomVerificationEmailTemplateMetadata.TemplateName</property>
     <min>1</min>
   </property-value-rule>
@@ -425,6 +504,22 @@
     <min>1</min>
     <max>63</max>
     <pattern>^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\-]*[a-zA-Z0-9]))$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.DnsSetupBimi.CertificateUrl</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.DnsSetupBimi.LogoUrl</property>
+    <min>1</min>
+    <max>512</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.DnsSetupTracking.SubdomainPrefix</property>
+    <min>1</min>
+    <max>253</max>
+    <pattern>^\A[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\z$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.DomainDeliverabilityCampaign.FromAddress</property>
@@ -450,6 +545,26 @@
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.ExportJobSummary.JobId</property>
     <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.HealthIssue.Points</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.HealthIssue.Title</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.HealthVital.MaxScore</property>
+    <min>0</min>
+    <max>100</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.HealthVital.Score</property>
+    <min>0</min>
+    <max>100</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.IdentityCertificate.CertificateArn</property>
@@ -533,8 +648,32 @@
     <min>1</min>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.Recommendation.RecommendationId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.Recommendation.ResourceArn</property>
     <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.Recommendation.Title</property>
+    <min>1</min>
+    <max>128</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.RecommendationDetails.RecommendationId</property>
+    <min>1</min>
+    <max>64</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.RecommendationDetails.ResourceArn</property>
+    <min>1</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SimpleEmailV2.Model.RecommendationDetails.Title</property>
+    <min>1</min>
+    <max>128</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SimpleEmailV2.Model.ReplacementTemplate.ReplacementTemplateData</property>

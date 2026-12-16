@@ -374,6 +374,374 @@ namespace Amazon.SimpleEmailV2
     }
 
     /// <summary>
+    /// Constants used for properties of type ContactAttributeBooleanOperator.
+    /// </summary>
+    public class ContactAttributeBooleanOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant IS_FALSE for ContactAttributeBooleanOperator
+        /// </summary>
+        public static readonly ContactAttributeBooleanOperator IS_FALSE = new ContactAttributeBooleanOperator("IS_FALSE");
+
+        /// <summary>
+        /// Constant IS_TRUE for ContactAttributeBooleanOperator
+        /// </summary>
+        public static readonly ContactAttributeBooleanOperator IS_TRUE = new ContactAttributeBooleanOperator("IS_TRUE");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeBooleanOperator for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeBooleanOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeBooleanOperator FindValue(string value)
+        {
+            return FindValue<ContactAttributeBooleanOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeBooleanOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributeDateOperator.
+    /// </summary>
+    public class ContactAttributeDateOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant AFTER for ContactAttributeDateOperator
+        /// </summary>
+        public static readonly ContactAttributeDateOperator AFTER = new ContactAttributeDateOperator("AFTER");
+
+        /// <summary>
+        /// Constant BEFORE for ContactAttributeDateOperator
+        /// </summary>
+        public static readonly ContactAttributeDateOperator BEFORE = new ContactAttributeDateOperator("BEFORE");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeDateOperator for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeDateOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeDateOperator FindValue(string value)
+        {
+            return FindValue<ContactAttributeDateOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeDateOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributeExistenceOperator.
+    /// </summary>
+    public class ContactAttributeExistenceOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant EXISTS for ContactAttributeExistenceOperator
+        /// </summary>
+        public static readonly ContactAttributeExistenceOperator EXISTS = new ContactAttributeExistenceOperator("EXISTS");
+
+        /// <summary>
+        /// Constant NOT_EXISTS for ContactAttributeExistenceOperator
+        /// </summary>
+        public static readonly ContactAttributeExistenceOperator NOT_EXISTS = new ContactAttributeExistenceOperator("NOT_EXISTS");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeExistenceOperator for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeExistenceOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeExistenceOperator FindValue(string value)
+        {
+            return FindValue<ContactAttributeExistenceOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeExistenceOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributeLogicalOperator.
+    /// </summary>
+    public class ContactAttributeLogicalOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant AND for ContactAttributeLogicalOperator
+        /// </summary>
+        public static readonly ContactAttributeLogicalOperator AND = new ContactAttributeLogicalOperator("AND");
+
+        /// <summary>
+        /// Constant OR for ContactAttributeLogicalOperator
+        /// </summary>
+        public static readonly ContactAttributeLogicalOperator OR = new ContactAttributeLogicalOperator("OR");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeLogicalOperator for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeLogicalOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeLogicalOperator FindValue(string value)
+        {
+            return FindValue<ContactAttributeLogicalOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeLogicalOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributeNumberOperator.
+    /// </summary>
+    public class ContactAttributeNumberOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant EQUALS for ContactAttributeNumberOperator
+        /// </summary>
+        public static readonly ContactAttributeNumberOperator EQUALS = new ContactAttributeNumberOperator("EQUALS");
+
+        /// <summary>
+        /// Constant GREATER_THAN for ContactAttributeNumberOperator
+        /// </summary>
+        public static readonly ContactAttributeNumberOperator GREATER_THAN = new ContactAttributeNumberOperator("GREATER_THAN");
+
+        /// <summary>
+        /// Constant GREATER_THAN_OR_EQUAL for ContactAttributeNumberOperator
+        /// </summary>
+        public static readonly ContactAttributeNumberOperator GREATER_THAN_OR_EQUAL = new ContactAttributeNumberOperator("GREATER_THAN_OR_EQUAL");
+
+        /// <summary>
+        /// Constant LESS_THAN for ContactAttributeNumberOperator
+        /// </summary>
+        public static readonly ContactAttributeNumberOperator LESS_THAN = new ContactAttributeNumberOperator("LESS_THAN");
+
+        /// <summary>
+        /// Constant LESS_THAN_OR_EQUAL for ContactAttributeNumberOperator
+        /// </summary>
+        public static readonly ContactAttributeNumberOperator LESS_THAN_OR_EQUAL = new ContactAttributeNumberOperator("LESS_THAN_OR_EQUAL");
+
+        /// <summary>
+        /// Constant NOT_EQUALS for ContactAttributeNumberOperator
+        /// </summary>
+        public static readonly ContactAttributeNumberOperator NOT_EQUALS = new ContactAttributeNumberOperator("NOT_EQUALS");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeNumberOperator for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeNumberOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeNumberOperator FindValue(string value)
+        {
+            return FindValue<ContactAttributeNumberOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeNumberOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributeStringOperator.
+    /// </summary>
+    public class ContactAttributeStringOperator : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONTAINS for ContactAttributeStringOperator
+        /// </summary>
+        public static readonly ContactAttributeStringOperator CONTAINS = new ContactAttributeStringOperator("CONTAINS");
+
+        /// <summary>
+        /// Constant EQUALS for ContactAttributeStringOperator
+        /// </summary>
+        public static readonly ContactAttributeStringOperator EQUALS = new ContactAttributeStringOperator("EQUALS");
+
+        /// <summary>
+        /// Constant NOT_CONTAINS for ContactAttributeStringOperator
+        /// </summary>
+        public static readonly ContactAttributeStringOperator NOT_CONTAINS = new ContactAttributeStringOperator("NOT_CONTAINS");
+
+        /// <summary>
+        /// Constant NOT_EQUALS for ContactAttributeStringOperator
+        /// </summary>
+        public static readonly ContactAttributeStringOperator NOT_EQUALS = new ContactAttributeStringOperator("NOT_EQUALS");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeStringOperator for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeStringOperator(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeStringOperator FindValue(string value)
+        {
+            return FindValue<ContactAttributeStringOperator>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeStringOperator(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributeType.
+    /// </summary>
+    public class ContactAttributeType : ConstantClass
+    {
+        /// <summary>
+        /// Constant BOOLEAN for ContactAttributeType
+        /// </summary>
+        public static readonly ContactAttributeType BOOLEAN = new ContactAttributeType("BOOLEAN");
+
+        /// <summary>
+        /// Constant DATE for ContactAttributeType
+        /// </summary>
+        public static readonly ContactAttributeType DATE = new ContactAttributeType("DATE");
+
+        /// <summary>
+        /// Constant NUMBER for ContactAttributeType
+        /// </summary>
+        public static readonly ContactAttributeType NUMBER = new ContactAttributeType("NUMBER");
+
+        /// <summary>
+        /// Constant STRING for ContactAttributeType
+        /// </summary>
+        public static readonly ContactAttributeType STRING = new ContactAttributeType("STRING");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributeType for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributeType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributeType FindValue(string value)
+        {
+            return FindValue<ContactAttributeType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributeType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type ContactAttributesSchemaStatus.
+    /// </summary>
+    public class ContactAttributesSchemaStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTIVE for ContactAttributesSchemaStatus
+        /// </summary>
+        public static readonly ContactAttributesSchemaStatus ACTIVE = new ContactAttributesSchemaStatus("ACTIVE");
+
+        /// <summary>
+        /// Constant PENDING for ContactAttributesSchemaStatus
+        /// </summary>
+        public static readonly ContactAttributesSchemaStatus PENDING = new ContactAttributesSchemaStatus("PENDING");
+
+        /// <summary>
+        /// Constructs a custom ContactAttributesSchemaStatus for a value not among the defined constants.
+        /// </summary>
+        public ContactAttributesSchemaStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static ContactAttributesSchemaStatus FindValue(string value)
+        {
+            return FindValue<ContactAttributesSchemaStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator ContactAttributesSchemaStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type ContactLanguage.
     /// </summary>
     public class ContactLanguage : ConstantClass
@@ -491,6 +859,47 @@ namespace Amazon.SimpleEmailV2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator DataFormat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DefaultContactSubscriptionStatus.
+    /// </summary>
+    public class DefaultContactSubscriptionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant INHERIT for DefaultContactSubscriptionStatus
+        /// </summary>
+        public static readonly DefaultContactSubscriptionStatus INHERIT = new DefaultContactSubscriptionStatus("INHERIT");
+
+        /// <summary>
+        /// Constant OPT_OUT for DefaultContactSubscriptionStatus
+        /// </summary>
+        public static readonly DefaultContactSubscriptionStatus OPT_OUT = new DefaultContactSubscriptionStatus("OPT_OUT");
+
+        /// <summary>
+        /// Constructs a custom DefaultContactSubscriptionStatus for a value not among the defined constants.
+        /// </summary>
+        public DefaultContactSubscriptionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DefaultContactSubscriptionStatus FindValue(string value)
+        {
+            return FindValue<DefaultContactSubscriptionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DefaultContactSubscriptionStatus(string value)
         {
             return FindValue(value);
         }
@@ -974,6 +1383,98 @@ namespace Amazon.SimpleEmailV2
     }
 
     /// <summary>
+    /// Constants used for properties of type DnsSetupRecordsOutcome.
+    /// </summary>
+    public class DnsSetupRecordsOutcome : ConstantClass
+    {
+        /// <summary>
+        /// Constant INCLUDED for DnsSetupRecordsOutcome
+        /// </summary>
+        public static readonly DnsSetupRecordsOutcome INCLUDED = new DnsSetupRecordsOutcome("INCLUDED");
+
+        /// <summary>
+        /// Constant SKIPPED for DnsSetupRecordsOutcome
+        /// </summary>
+        public static readonly DnsSetupRecordsOutcome SKIPPED = new DnsSetupRecordsOutcome("SKIPPED");
+
+        /// <summary>
+        /// Constructs a custom DnsSetupRecordsOutcome for a value not among the defined constants.
+        /// </summary>
+        public DnsSetupRecordsOutcome(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DnsSetupRecordsOutcome FindValue(string value)
+        {
+            return FindValue<DnsSetupRecordsOutcome>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DnsSetupRecordsOutcome(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DnsSetupSkipReason.
+    /// </summary>
+    public class DnsSetupSkipReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant CONFLICT for DnsSetupSkipReason
+        /// </summary>
+        public static readonly DnsSetupSkipReason CONFLICT = new DnsSetupSkipReason("CONFLICT");
+
+        /// <summary>
+        /// Constant EXISTING_RECORD for DnsSetupSkipReason
+        /// </summary>
+        public static readonly DnsSetupSkipReason EXISTING_RECORD = new DnsSetupSkipReason("EXISTING_RECORD");
+
+        /// <summary>
+        /// Constant EXTERNAL_KEY for DnsSetupSkipReason
+        /// </summary>
+        public static readonly DnsSetupSkipReason EXTERNAL_KEY = new DnsSetupSkipReason("EXTERNAL_KEY");
+
+        /// <summary>
+        /// Constant NOT_CONFIGURED for DnsSetupSkipReason
+        /// </summary>
+        public static readonly DnsSetupSkipReason NOT_CONFIGURED = new DnsSetupSkipReason("NOT_CONFIGURED");
+
+        /// <summary>
+        /// Constructs a custom DnsSetupSkipReason for a value not among the defined constants.
+        /// </summary>
+        public DnsSetupSkipReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DnsSetupSkipReason FindValue(string value)
+        {
+            return FindValue<DnsSetupSkipReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DnsSetupSkipReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type EmailAddressInsightsConfidenceVerdict.
     /// </summary>
     public class EmailAddressInsightsConfidenceVerdict : ConstantClass
@@ -1014,6 +1515,52 @@ namespace Amazon.SimpleEmailV2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator EmailAddressInsightsConfidenceVerdict(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type EmailAddressValidationConfidenceVerdictThreshold.
+    /// </summary>
+    public class EmailAddressValidationConfidenceVerdictThreshold : ConstantClass
+    {
+        /// <summary>
+        /// Constant HIGH for EmailAddressValidationConfidenceVerdictThreshold
+        /// </summary>
+        public static readonly EmailAddressValidationConfidenceVerdictThreshold HIGH = new EmailAddressValidationConfidenceVerdictThreshold("HIGH");
+
+        /// <summary>
+        /// Constant MANAGED for EmailAddressValidationConfidenceVerdictThreshold
+        /// </summary>
+        public static readonly EmailAddressValidationConfidenceVerdictThreshold MANAGED = new EmailAddressValidationConfidenceVerdictThreshold("MANAGED");
+
+        /// <summary>
+        /// Constant MEDIUM for EmailAddressValidationConfidenceVerdictThreshold
+        /// </summary>
+        public static readonly EmailAddressValidationConfidenceVerdictThreshold MEDIUM = new EmailAddressValidationConfidenceVerdictThreshold("MEDIUM");
+
+        /// <summary>
+        /// Constructs a custom EmailAddressValidationConfidenceVerdictThreshold for a value not among the defined constants.
+        /// </summary>
+        public EmailAddressValidationConfidenceVerdictThreshold(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static EmailAddressValidationConfidenceVerdictThreshold FindValue(string value)
+        {
+            return FindValue<EmailAddressValidationConfidenceVerdictThreshold>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator EmailAddressValidationConfidenceVerdictThreshold(string value)
         {
             return FindValue(value);
         }
@@ -1218,6 +1765,164 @@ namespace Amazon.SimpleEmailV2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator FeatureStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HealthStatus.
+    /// </summary>
+    public class HealthStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for HealthStatus
+        /// </summary>
+        public static readonly HealthStatus DISABLED = new HealthStatus("DISABLED");
+
+        /// <summary>
+        /// Constant HEALTHY for HealthStatus
+        /// </summary>
+        public static readonly HealthStatus HEALTHY = new HealthStatus("HEALTHY");
+
+        /// <summary>
+        /// Constant INFO for HealthStatus
+        /// </summary>
+        public static readonly HealthStatus INFO = new HealthStatus("INFO");
+
+        /// <summary>
+        /// Constant INSUFFICIENT_DATA for HealthStatus
+        /// </summary>
+        public static readonly HealthStatus INSUFFICIENT_DATA = new HealthStatus("INSUFFICIENT_DATA");
+
+        /// <summary>
+        /// Constant WARNING for HealthStatus
+        /// </summary>
+        public static readonly HealthStatus WARNING = new HealthStatus("WARNING");
+
+        /// <summary>
+        /// Constructs a custom HealthStatus for a value not among the defined constants.
+        /// </summary>
+        public HealthStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HealthStatus FindValue(string value)
+        {
+            return FindValue<HealthStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HealthStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HealthStatusReason.
+    /// </summary>
+    public class HealthStatusReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_APPLICABLE for HealthStatusReason
+        /// </summary>
+        public static readonly HealthStatusReason NOT_APPLICABLE = new HealthStatusReason("NOT_APPLICABLE");
+
+        /// <summary>
+        /// Constant PENDING for HealthStatusReason
+        /// </summary>
+        public static readonly HealthStatusReason PENDING = new HealthStatusReason("PENDING");
+
+        /// <summary>
+        /// Constant PROBATION for HealthStatusReason
+        /// </summary>
+        public static readonly HealthStatusReason PROBATION = new HealthStatusReason("PROBATION");
+
+        /// <summary>
+        /// Constant SHUTDOWN for HealthStatusReason
+        /// </summary>
+        public static readonly HealthStatusReason SHUTDOWN = new HealthStatusReason("SHUTDOWN");
+
+        /// <summary>
+        /// Constant STALE for HealthStatusReason
+        /// </summary>
+        public static readonly HealthStatusReason STALE = new HealthStatusReason("STALE");
+
+        /// <summary>
+        /// Constructs a custom HealthStatusReason for a value not among the defined constants.
+        /// </summary>
+        public HealthStatusReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HealthStatusReason FindValue(string value)
+        {
+            return FindValue<HealthStatusReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HealthStatusReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type HealthVitalName.
+    /// </summary>
+    public class HealthVitalName : ConstantClass
+    {
+        /// <summary>
+        /// Constant DELIVERY for HealthVitalName
+        /// </summary>
+        public static readonly HealthVitalName DELIVERY = new HealthVitalName("DELIVERY");
+
+        /// <summary>
+        /// Constant ENGAGEMENT for HealthVitalName
+        /// </summary>
+        public static readonly HealthVitalName ENGAGEMENT = new HealthVitalName("ENGAGEMENT");
+
+        /// <summary>
+        /// Constant READINESS for HealthVitalName
+        /// </summary>
+        public static readonly HealthVitalName READINESS = new HealthVitalName("READINESS");
+
+        /// <summary>
+        /// Constructs a custom HealthVitalName for a value not among the defined constants.
+        /// </summary>
+        public HealthVitalName(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static HealthVitalName FindValue(string value)
+        {
+            return FindValue<HealthVitalName>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator HealthVitalName(string value)
         {
             return FindValue(value);
         }
@@ -1538,6 +2243,11 @@ namespace Amazon.SimpleEmailV2
         /// Constant TYPE for ListRecommendationsFilterKey
         /// </summary>
         public static readonly ListRecommendationsFilterKey TYPE = new ListRecommendationsFilterKey("TYPE");
+
+        /// <summary>
+        /// Constant VITAL for ListRecommendationsFilterKey
+        /// </summary>
+        public static readonly ListRecommendationsFilterKey VITAL = new ListRecommendationsFilterKey("VITAL");
 
         /// <summary>
         /// Constructs a custom ListRecommendationsFilterKey for a value not among the defined constants.
@@ -2036,10 +2746,281 @@ namespace Amazon.SimpleEmailV2
     }
 
     /// <summary>
+    /// Constants used for properties of type RecommendationActionMode.
+    /// </summary>
+    public class RecommendationActionMode : ConstantClass
+    {
+        /// <summary>
+        /// Constant AUTO for RecommendationActionMode
+        /// </summary>
+        public static readonly RecommendationActionMode AUTO = new RecommendationActionMode("AUTO");
+
+        /// <summary>
+        /// Constant MANUAL for RecommendationActionMode
+        /// </summary>
+        public static readonly RecommendationActionMode MANUAL = new RecommendationActionMode("MANUAL");
+
+        /// <summary>
+        /// Constructs a custom RecommendationActionMode for a value not among the defined constants.
+        /// </summary>
+        public RecommendationActionMode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecommendationActionMode FindValue(string value)
+        {
+            return FindValue<RecommendationActionMode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecommendationActionMode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RecommendationActionReversibility.
+    /// </summary>
+    public class RecommendationActionReversibility : ConstantClass
+    {
+        /// <summary>
+        /// Constant NOT_REVERSIBLE for RecommendationActionReversibility
+        /// </summary>
+        public static readonly RecommendationActionReversibility NOT_REVERSIBLE = new RecommendationActionReversibility("NOT_REVERSIBLE");
+
+        /// <summary>
+        /// Constant REVERSIBLE for RecommendationActionReversibility
+        /// </summary>
+        public static readonly RecommendationActionReversibility REVERSIBLE = new RecommendationActionReversibility("REVERSIBLE");
+
+        /// <summary>
+        /// Constructs a custom RecommendationActionReversibility for a value not among the defined constants.
+        /// </summary>
+        public RecommendationActionReversibility(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecommendationActionReversibility FindValue(string value)
+        {
+            return FindValue<RecommendationActionReversibility>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecommendationActionReversibility(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RecommendationActionStatus.
+    /// </summary>
+    public class RecommendationActionStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant FAILED for RecommendationActionStatus
+        /// </summary>
+        public static readonly RecommendationActionStatus FAILED = new RecommendationActionStatus("FAILED");
+
+        /// <summary>
+        /// Constant IN_PROGRESS for RecommendationActionStatus
+        /// </summary>
+        public static readonly RecommendationActionStatus IN_PROGRESS = new RecommendationActionStatus("IN_PROGRESS");
+
+        /// <summary>
+        /// Constant PENDING for RecommendationActionStatus
+        /// </summary>
+        public static readonly RecommendationActionStatus PENDING = new RecommendationActionStatus("PENDING");
+
+        /// <summary>
+        /// Constant SUCCESS for RecommendationActionStatus
+        /// </summary>
+        public static readonly RecommendationActionStatus SUCCESS = new RecommendationActionStatus("SUCCESS");
+
+        /// <summary>
+        /// Constructs a custom RecommendationActionStatus for a value not among the defined constants.
+        /// </summary>
+        public RecommendationActionStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecommendationActionStatus FindValue(string value)
+        {
+            return FindValue<RecommendationActionStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecommendationActionStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RecommendationActionType.
+    /// </summary>
+    public class RecommendationActionType : ConstantClass
+    {
+        /// <summary>
+        /// Constant CUSTOMER_MANAGED for RecommendationActionType
+        /// </summary>
+        public static readonly RecommendationActionType CUSTOMER_MANAGED = new RecommendationActionType("CUSTOMER_MANAGED");
+
+        /// <summary>
+        /// Constant SES_MANAGED for RecommendationActionType
+        /// </summary>
+        public static readonly RecommendationActionType SES_MANAGED = new RecommendationActionType("SES_MANAGED");
+
+        /// <summary>
+        /// Constructs a custom RecommendationActionType for a value not among the defined constants.
+        /// </summary>
+        public RecommendationActionType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecommendationActionType FindValue(string value)
+        {
+            return FindValue<RecommendationActionType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecommendationActionType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RecommendationDecision.
+    /// </summary>
+    public class RecommendationDecision : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACCEPTED for RecommendationDecision
+        /// </summary>
+        public static readonly RecommendationDecision ACCEPTED = new RecommendationDecision("ACCEPTED");
+
+        /// <summary>
+        /// Constant REJECTED for RecommendationDecision
+        /// </summary>
+        public static readonly RecommendationDecision REJECTED = new RecommendationDecision("REJECTED");
+
+        /// <summary>
+        /// Constant REVERTED for RecommendationDecision
+        /// </summary>
+        public static readonly RecommendationDecision REVERTED = new RecommendationDecision("REVERTED");
+
+        /// <summary>
+        /// Constructs a custom RecommendationDecision for a value not among the defined constants.
+        /// </summary>
+        public RecommendationDecision(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecommendationDecision FindValue(string value)
+        {
+            return FindValue<RecommendationDecision>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecommendationDecision(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type RecommendationEventType.
+    /// </summary>
+    public class RecommendationEventType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ACTION for RecommendationEventType
+        /// </summary>
+        public static readonly RecommendationEventType ACTION = new RecommendationEventType("ACTION");
+
+        /// <summary>
+        /// Constant EVIDENCE for RecommendationEventType
+        /// </summary>
+        public static readonly RecommendationEventType EVIDENCE = new RecommendationEventType("EVIDENCE");
+
+        /// <summary>
+        /// Constant OUTCOME for RecommendationEventType
+        /// </summary>
+        public static readonly RecommendationEventType OUTCOME = new RecommendationEventType("OUTCOME");
+
+        /// <summary>
+        /// Constructs a custom RecommendationEventType for a value not among the defined constants.
+        /// </summary>
+        public RecommendationEventType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static RecommendationEventType FindValue(string value)
+        {
+            return FindValue<RecommendationEventType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator RecommendationEventType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type RecommendationImpact.
     /// </summary>
     public class RecommendationImpact : ConstantClass
     {
+        /// <summary>
+        /// Constant CRITICAL for RecommendationImpact
+        /// </summary>
+        public static readonly RecommendationImpact CRITICAL = new RecommendationImpact("CRITICAL");
+
         /// <summary>
         /// Constant HIGH for RecommendationImpact
         /// </summary>
@@ -2049,6 +3030,16 @@ namespace Amazon.SimpleEmailV2
         /// Constant LOW for RecommendationImpact
         /// </summary>
         public static readonly RecommendationImpact LOW = new RecommendationImpact("LOW");
+
+        /// <summary>
+        /// Constant MEDIUM for RecommendationImpact
+        /// </summary>
+        public static readonly RecommendationImpact MEDIUM = new RecommendationImpact("MEDIUM");
+
+        /// <summary>
+        /// Constant NONE for RecommendationImpact
+        /// </summary>
+        public static readonly RecommendationImpact NONE = new RecommendationImpact("NONE");
 
         /// <summary>
         /// Constructs a custom RecommendationImpact for a value not among the defined constants.
@@ -2082,14 +3073,39 @@ namespace Amazon.SimpleEmailV2
     public class RecommendationStatus : ConstantClass
     {
         /// <summary>
+        /// Constant ACCEPTED for RecommendationStatus
+        /// </summary>
+        public static readonly RecommendationStatus ACCEPTED = new RecommendationStatus("ACCEPTED");
+
+        /// <summary>
         /// Constant FIXED for RecommendationStatus
         /// </summary>
         public static readonly RecommendationStatus FIXED = new RecommendationStatus("FIXED");
 
         /// <summary>
+        /// Constant MONITORING for RecommendationStatus
+        /// </summary>
+        public static readonly RecommendationStatus MONITORING = new RecommendationStatus("MONITORING");
+
+        /// <summary>
         /// Constant OPEN for RecommendationStatus
         /// </summary>
         public static readonly RecommendationStatus OPEN = new RecommendationStatus("OPEN");
+
+        /// <summary>
+        /// Constant PENDING_REVIEW for RecommendationStatus
+        /// </summary>
+        public static readonly RecommendationStatus PENDING_REVIEW = new RecommendationStatus("PENDING_REVIEW");
+
+        /// <summary>
+        /// Constant REJECTED for RecommendationStatus
+        /// </summary>
+        public static readonly RecommendationStatus REJECTED = new RecommendationStatus("REJECTED");
+
+        /// <summary>
+        /// Constant REVERTED for RecommendationStatus
+        /// </summary>
+        public static readonly RecommendationStatus REVERTED = new RecommendationStatus("REVERTED");
 
         /// <summary>
         /// Constructs a custom RecommendationStatus for a value not among the defined constants.
@@ -2536,6 +3552,47 @@ namespace Amazon.SimpleEmailV2
         /// <param name="value">The string value to convert to the constant class.</param>
         /// <returns></returns>
         public static implicit operator SignatureFormat(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type SortOrder.
+    /// </summary>
+    public class SortOrder : ConstantClass
+    {
+        /// <summary>
+        /// Constant ASCENDING for SortOrder
+        /// </summary>
+        public static readonly SortOrder ASCENDING = new SortOrder("ASCENDING");
+
+        /// <summary>
+        /// Constant DESCENDING for SortOrder
+        /// </summary>
+        public static readonly SortOrder DESCENDING = new SortOrder("DESCENDING");
+
+        /// <summary>
+        /// Constructs a custom SortOrder for a value not among the defined constants.
+        /// </summary>
+        public SortOrder(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static SortOrder FindValue(string value)
+        {
+            return FindValue<SortOrder>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator SortOrder(string value)
         {
             return FindValue(value);
         }

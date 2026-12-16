@@ -52,6 +52,33 @@ namespace Amazon.SimpleEmailV2.Model
         internal bool IsSetConfigurationSetName() => this.ConfigurationSetName != null;
 
         /// <summary>
+        /// Gets and sets the property ContactListOptions. 
+        /// <para>
+        /// An object that contains the contact list, and optionally the topic, that Amazon SES
+        /// applies to emails that you send using the configuration set. If you specify this value,
+        /// it replaces the stored value. To stop applying a contact list or topic, specify <c>NoContactListOptions</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the contact list or the topic that you specify doesn't exist, the request fails
+        /// with a <c>NotFoundException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// When you specify a contact list, Amazon SES API v2 authorizes the request against
+        /// both the configuration set and the contact list. Your IAM policy must allow <c>ses:UpdateConfigurationSet</c>
+        /// on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the
+        /// request fails with an <c>AccessDeniedException</c>.
+        /// </para>
+        /// </summary>
+        public ContactListOptions ContactListOptions { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContactListOptions property is set.
+        /// </summary>
+        internal bool IsSetContactListOptions() => this.ContactListOptions != null;
+
+        /// <summary>
         /// Gets and sets the property MessageSecurityOptions. 
         /// <para>
         /// The security options that apply to the MIME message itself for messages sent with

@@ -38,9 +38,39 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property AttributesData. 
         /// <para>
-        /// The attribute data attached to a contact.
+        /// The attribute data attached to a contact. The value can have a maximum of 1,000 characters.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects
+        /// the request with a <c>BadRequestException</c> and doesn't create the contact in any
+        /// of the following cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate
+        /// keys.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// The attribute data has a key, at any nesting level, that isn't in the schema.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// A schema attribute's value isn't of its declared type. Attribute values can't be arrays.
+        /// To store several values, use separate attributes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// A nested schema attribute is sent as one dotted key, such as <c>{"address.city": "Seattle"}</c>
+        /// instead of <c>{"address": {"city": "Seattle"}}</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Schema attributes are optional, and a null value counts as an absent attribute.
         /// </para>
         /// </summary>
+        [AWSProperty(Sensitive = true, Min = 0, Max = 1000)]
         public string AttributesData { get; set; }
 
         /// <summary>
@@ -61,6 +91,20 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the ContactListName property is set.
         /// </summary>
         internal bool IsSetContactListName() => this.ContactListName != null;
+
+        /// <summary>
+        /// Gets and sets the property DefaultSubscriptionStatus. 
+        /// <para>
+        /// The default subscription status of the contact. If you don't specify a value, the
+        /// contact uses <c>INHERIT</c>.
+        /// </para>
+        /// </summary>
+        public DefaultContactSubscriptionStatus DefaultSubscriptionStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultSubscriptionStatus property is set.
+        /// </summary>
+        internal bool IsSetDefaultSubscriptionStatus() => this.DefaultSubscriptionStatus != null;
 
         /// <summary>
         /// Gets and sets the property EmailAddress. 

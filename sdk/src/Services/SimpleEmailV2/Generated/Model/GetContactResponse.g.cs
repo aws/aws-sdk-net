@@ -40,12 +40,28 @@ namespace Amazon.SimpleEmailV2.Model
         /// The attribute data attached to a contact.
         /// </para>
         /// </summary>
+        [AWSProperty(Sensitive = true, Min = 0, Max = 1000)]
         public string AttributesData { get; set; }
 
         /// <summary>
         /// Checks to see if the AttributesData property is set.
         /// </summary>
         internal bool IsSetAttributesData() => this.AttributesData != null;
+
+        /// <summary>
+        /// Gets and sets the property ContactExpiryTime. 
+        /// <para>
+        /// The time at or after which Amazon SES deletes the contact, unless the contact opts
+        /// in to a topic or you set <c>DefaultSubscriptionStatus</c> to <c>INHERIT</c>. If this
+        /// value is absent, Amazon SES doesn't delete the contact.
+        /// </para>
+        /// </summary>
+        public DateTime? ContactExpiryTime { get; set; }
+
+        /// <summary>
+        /// Checks to see if the ContactExpiryTime property is set.
+        /// </summary>
+        internal bool IsSetContactExpiryTime() => this.ContactExpiryTime.HasValue;
 
         /// <summary>
         /// Gets and sets the property ContactListName. 
@@ -72,6 +88,19 @@ namespace Amazon.SimpleEmailV2.Model
         /// Checks to see if the CreatedTimestamp property is set.
         /// </summary>
         internal bool IsSetCreatedTimestamp() => this.CreatedTimestamp.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property DefaultSubscriptionStatus. 
+        /// <para>
+        /// The default subscription status of the contact.
+        /// </para>
+        /// </summary>
+        public DefaultContactSubscriptionStatus DefaultSubscriptionStatus { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultSubscriptionStatus property is set.
+        /// </summary>
+        internal bool IsSetDefaultSubscriptionStatus() => this.DefaultSubscriptionStatus != null;
 
         /// <summary>
         /// Gets and sets the property EmailAddress. 
@@ -102,7 +131,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property TopicDefaultPreferences. 
         /// <para>
-        /// The default topic preferences applied to the contact.
+        /// The default topic preferences applied to the contact. This list doesn't include topics
+        /// whose <c>SubscriptionManagement</c> is <c>DISABLED</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -121,7 +151,8 @@ namespace Amazon.SimpleEmailV2.Model
         /// <summary>
         /// Gets and sets the property TopicPreferences. 
         /// <para>
-        /// The contact's preference for being opted-in to or opted-out of a topic.>
+        /// The contact's preference for being opted-in to or opted-out of a topic. This list
+        /// doesn't include topics whose <c>SubscriptionManagement</c> is <c>DISABLED</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

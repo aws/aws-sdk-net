@@ -63,6 +63,12 @@ namespace Amazon.SimpleEmailV2.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.DisplayName);
             }
 
+            if (requestObject.IsSetSubscriptionManagement())
+            {
+                context.Writer.WritePropertyName("SubscriptionManagement");
+                context.Writer.WriteStringValue(requestObject.SubscriptionManagement);
+            }
+
             if (requestObject.IsSetTopicName())
             {
                 context.Writer.WritePropertyName("TopicName");

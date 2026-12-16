@@ -36,6 +36,59 @@ namespace Amazon.SimpleEmailV2.Model
     public partial class ListContactsRequest : AmazonSimpleEmailServiceV2Request
     {
         /// <summary>
+        /// Gets and sets the property AttributesToGet. 
+        /// <para>
+        /// The names of the contact attributes to return in the <c>AttributesData</c> of each
+        /// contact. You can specify up to 20 names. You can use this parameter with any filter,
+        /// or with no filter. If you don't specify this parameter, or if you specify an empty
+        /// list, <c>ListContacts</c> doesn't return attribute data.
+        /// </para>
+        ///  
+        /// <para>
+        /// To return every attribute in the contact attributes schema of the contact list, specify
+        /// <c>*</c> as the only name in the list. If the list contains <c>*</c> and any other
+        /// name, Amazon SES API v2 rejects the request with a <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the contact list has a contact attributes schema, each name other than <c>*</c>
+        /// must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request
+        /// with a <c>BadRequestException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// If the contact list has no schema, each name other than <c>*</c> must still be a valid
+        /// attribute path, or Amazon SES API v2 rejects the request with a <c>BadRequestException</c>.
+        /// A period (.) separates nesting levels, so <c>address.city</c> names the <c>city</c>
+        /// value inside <c>address</c>, never a key that contains a period. A name can have at
+        /// most 5 levels, and a level can't be empty, contain <c>[</c>, <c>]</c>, or <c>\</c>,
+        /// or have whitespace at its start or end. Amazon SES API v2 returns the value at each
+        /// listed path, nested the same way in <c>AttributesData</c>, and <c>*</c> returns every
+        /// top-level key of each contact. A stored key that itself contains a period can be returned
+        /// only with <c>*</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// A request that specifies one or more names also requires permission for <c>ses:GetContact</c>
+        /// on the contact list, in addition to <c>ses:ListContacts</c>. Without that permission,
+        /// the request fails with an <c>AccessDeniedException</c>.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 20)]
+        public List<string> AttributesToGet { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the AttributesToGet property is set.
+        /// </summary>
+        internal bool IsSetAttributesToGet() => this.AttributesToGet != null && (this.AttributesToGet.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property ContactListName. 
         /// <para>
         /// The name of the contact list.
