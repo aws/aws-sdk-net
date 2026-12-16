@@ -8295,7 +8295,7 @@ namespace Amazon.CloudWatchLogs
         ///  </li> <li> 
         /// <para>
         ///  <i>Subscription filters</i> — Account-level and log-group-level subscription filters
-        /// are additive. A log group can have up to 1 account-level and up to 2 log-group-level
+        /// are additive. A log group can have up to 1 account-level and up to 5 log-group-level
         /// subscription filters.
         /// </para>
         ///  </li> <li> 
@@ -8496,7 +8496,7 @@ namespace Amazon.CloudWatchLogs
         /// <para>
         /// A transformer for a log group is a series of processors, where each processor applies
         /// one type of transformation to the log events ingested into this log group. For more
-        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
         /// Processors that you can use</a>.
         /// </para>
         ///  
@@ -8953,7 +8953,7 @@ namespace Amazon.CloudWatchLogs
         ///  </li> <li> 
         /// <para>
         ///  <i>Subscription filters</i> — Account-level and log-group-level subscription filters
-        /// are additive. A log group can have up to 1 account-level and up to 2 log-group-level
+        /// are additive. A log group can have up to 1 account-level and up to 5 log-group-level
         /// subscription filters.
         /// </para>
         ///  </li> <li> 
@@ -9154,7 +9154,7 @@ namespace Amazon.CloudWatchLogs
         /// <para>
         /// A transformer for a log group is a series of processors, where each processor applies
         /// one type of transformation to the log events ingested into this log group. For more
-        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
         /// Processors that you can use</a>.
         /// </para>
         ///  
@@ -11804,8 +11804,10 @@ namespace Amazon.CloudWatchLogs
         /// Creates or updates a subscription filter and associates it with the specified log
         /// group. With subscription filters, you can subscribe to a real-time stream of log events
         /// ingested through <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html">PutLogEvents</a>
-        /// and have them delivered to a specific destination. When log events are sent to the
-        /// receiving service, they are Base64 encoded and compressed with the GZIP format.
+        /// and have them delivered to a specific destination. CloudWatch Logs Base64 encodes
+        /// log events and compresses them with the GZIP format before it sends them to an Amazon
+        /// Web Services destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch
+        /// Logs sends OTLP protobuf payloads compressed with the GZIP format.
         /// 
         ///  
         /// <para>
@@ -11832,25 +11834,33 @@ namespace Amazon.CloudWatchLogs
         /// An Lambda function that belongs to the same account as the subscription filter, for
         /// same-account delivery.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party
+        /// observability platform. Specify it with <c>otlpDestination</c> instead of <c>destinationArn</c>.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// Each log group can have up to two subscription filters associated with it. If you
+        /// Each log group can have up to five subscription filters associated with it. If you
         /// are updating an existing filter, you must specify the correct name in <c>filterName</c>.
         /// 
         /// </para>
         ///  
         /// <para>
         /// Using regular expressions in filter patterns is supported. For these filters, there
-        /// is a quotas of quota of two regular expression patterns within a single filter pattern.
-        /// There is also a quota of five regular expression patterns per log group. For more
-        /// information about using regular expressions in filter patterns, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html">
+        /// is a quota of two regular expression patterns within a single filter pattern. There
+        /// is also a quota of five regular expression patterns per log group. For more information
+        /// about using regular expressions in filter patterns, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html">
         /// Filter pattern syntax for metric filters, subscription filters, filter log events,
         /// and Live Tail</a>.
         /// </para>
         ///  
         /// <para>
         /// To perform a <c>PutSubscriptionFilter</c> operation for any destination except a Lambda
-        /// function, you must also have the <c>iam:PassRole</c> permission.
+        /// function or an OTLP endpoint, you must also have the <c>iam:PassRole</c> permission.
+        /// For an OTLP endpoint, you don't need <c>iam:PassRole</c>. Instead, you must also have
+        /// permission to read the secret referenced in <c>otlpDestination</c>: <c>secretsmanager:GetSecretValue</c>
+        /// on the secret and <c>kms:Decrypt</c> on its key.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutSubscriptionFilter service method.</param>
@@ -11897,8 +11907,10 @@ namespace Amazon.CloudWatchLogs
         /// Creates or updates a subscription filter and associates it with the specified log
         /// group. With subscription filters, you can subscribe to a real-time stream of log events
         /// ingested through <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html">PutLogEvents</a>
-        /// and have them delivered to a specific destination. When log events are sent to the
-        /// receiving service, they are Base64 encoded and compressed with the GZIP format.
+        /// and have them delivered to a specific destination. CloudWatch Logs Base64 encodes
+        /// log events and compresses them with the GZIP format before it sends them to an Amazon
+        /// Web Services destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch
+        /// Logs sends OTLP protobuf payloads compressed with the GZIP format.
         /// 
         ///  
         /// <para>
@@ -11925,25 +11937,33 @@ namespace Amazon.CloudWatchLogs
         /// An Lambda function that belongs to the same account as the subscription filter, for
         /// same-account delivery.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party
+        /// observability platform. Specify it with <c>otlpDestination</c> instead of <c>destinationArn</c>.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
-        /// Each log group can have up to two subscription filters associated with it. If you
+        /// Each log group can have up to five subscription filters associated with it. If you
         /// are updating an existing filter, you must specify the correct name in <c>filterName</c>.
         /// 
         /// </para>
         ///  
         /// <para>
         /// Using regular expressions in filter patterns is supported. For these filters, there
-        /// is a quotas of quota of two regular expression patterns within a single filter pattern.
-        /// There is also a quota of five regular expression patterns per log group. For more
-        /// information about using regular expressions in filter patterns, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html">
+        /// is a quota of two regular expression patterns within a single filter pattern. There
+        /// is also a quota of five regular expression patterns per log group. For more information
+        /// about using regular expressions in filter patterns, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html">
         /// Filter pattern syntax for metric filters, subscription filters, filter log events,
         /// and Live Tail</a>.
         /// </para>
         ///  
         /// <para>
         /// To perform a <c>PutSubscriptionFilter</c> operation for any destination except a Lambda
-        /// function, you must also have the <c>iam:PassRole</c> permission.
+        /// function or an OTLP endpoint, you must also have the <c>iam:PassRole</c> permission.
+        /// For an OTLP endpoint, you don't need <c>iam:PassRole</c>. Instead, you must also have
+        /// permission to read the secret referenced in <c>otlpDestination</c>: <c>secretsmanager:GetSecretValue</c>
+        /// on the secret and <c>kms:Decrypt</c> on its key.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutSubscriptionFilter service method.</param>
@@ -12092,7 +12112,7 @@ namespace Amazon.CloudWatchLogs
         /// A transformer for a log group is a series of processors, where each processor applies
         /// one type of transformation to the log events ingested into this log group. The processors
         /// work one after another, in the order that you list them, like a pipeline. For more
-        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
         /// Processors that you can use</a>.
         /// </para>
         ///  
@@ -12180,7 +12200,7 @@ namespace Amazon.CloudWatchLogs
         /// A transformer for a log group is a series of processors, where each processor applies
         /// one type of transformation to the log events ingested into this log group. The processors
         /// work one after another, in the order that you list them, like a pipeline. For more
-        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors">
+        /// information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html">
         /// Processors that you can use</a>.
         /// </para>
         ///  

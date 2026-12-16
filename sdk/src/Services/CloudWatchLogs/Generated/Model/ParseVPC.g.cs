@@ -38,7 +38,7 @@ namespace Amazon.CloudWatchLogs.Model
     /// This processor doesn't support custom log formats, such as NAT gateway logs. For more
     /// information about custom log formats in Amazon VPC, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html#flow-log-example-tcp-flag">
     /// parseVPC</a> For more information about this processor including examples, see <a
-    /// href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC">
+    /// href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC">
     /// parseVPC</a>.
     /// </para>
     ///  <important> 

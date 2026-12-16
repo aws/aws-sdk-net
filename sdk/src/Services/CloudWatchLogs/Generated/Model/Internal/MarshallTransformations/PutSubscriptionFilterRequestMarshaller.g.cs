@@ -115,6 +115,16 @@ namespace Amazon.CloudWatchLogs.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("logGroupName");
                 context.Writer.WriteStringValue(publicRequest.LogGroupName);
             }
+            if (publicRequest.IsSetOtlpDestination())
+            {
+                context.Writer.WritePropertyName("otlpDestination");
+                context.Writer.WriteStartObject();
+
+                var marshaller = OtlpDestinationConfigurationMarshaller.Instance;
+                marshaller.Marshall(publicRequest.OtlpDestination, context);
+
+                context.Writer.WriteEndObject();
+            }
             if (publicRequest.IsSetRoleArn())
             {
                 context.Writer.WritePropertyName("roleArn");
