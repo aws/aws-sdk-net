@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "S3",
+      "type": "patch",
+      "changeLogMessages": [
+        "Fix `Amazon.S3.IO` operations that could delete or relocate data when the destination is the source. `S3DirectoryInfo.MoveTo` now throws `ArgumentException` when the destination is the source directory or inside it. `S3FileInfo.Replace` now throws `ArgumentException` when the destination or backup file is the source file, including when the key is written with `/` instead of `\\`."
+      ]
+    }
+  ]
+}

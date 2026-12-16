@@ -1104,12 +1104,22 @@ namespace Amazon.S3.IO
         /// Moves the directory to the target S3 directory.
         /// </summary>
         /// <param name="newLoc">The target directory to copy to.</param>
-        /// <exception cref="T:System.ArgumentException"></exception>
+        /// <exception cref="T:System.ArgumentException">
+        /// The destination does not exist, or the directory would be moved onto itself or into one of its own subdirectories.
+        /// </exception>
         /// <exception cref="T:System.Net.WebException"></exception>
         /// <exception cref="T:Amazon.S3.AmazonS3Exception"></exception>
         /// <returns>S3DirectoryInfo for the target location.</returns>
         public S3DirectoryInfo MoveTo(S3DirectoryInfo newLoc)
         {
+            // The directory is moved to newLoc\Name\. If that is this directory or lies inside it,
+            // the move would recurse into the subdirectories it creates and relocate objects
+            // repeatedly, so reject it before anything is written.
+            if (IsSameOrDescendant(newLoc.GetDirectory(Name)))
+            {
+                throw new ArgumentException("Destination for MoveTo operation is the source directory or inside it.", "newLoc");
+            }
+
             if (!newLoc.Exists)
             {
                 throw new ArgumentException("Destination for MoveTo operation does not exist.", "newLoc");
@@ -1130,6 +1140,21 @@ namespace Amazon.S3.IO
             Delete();
 
             return newLoc;
+        }
+
+        /// <summary>
+        /// Returns true when <paramref name="other"/> names this directory or a directory inside it,
+        /// comparing the bucket and the S3 key ('\' and '/' are the same separator) case-sensitively, as S3 does.
+        /// </summary>
+        private bool IsSameOrDescendant(S3DirectoryInfo other)
+        {
+            if (String.IsNullOrEmpty(bucket) || !String.Equals(bucket, other.bucket, StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            // Directory keys are empty (bucket root) or end in a separator, so "d/" does not match "dd/".
+            return S3Helper.EncodeKey(other.key).StartsWith(S3Helper.EncodeKey(key), StringComparison.Ordinal);
         }
 
         /// <summary>

@@ -797,16 +797,27 @@ namespace Amazon.S3.IO
         /// </summary>
         /// <param name="destFile">Where the contents of this file will be copy to.</param>
         /// <param name="backupFile">If specified the destFile is backup to it.</param>
-        /// <exception cref="T:System.ArgumentException"></exception>
+        /// <exception cref="T:System.ArgumentException">
+        /// The destination file or the backup file is the same S3 object as this file.
+        /// </exception>
         /// <exception cref="T:System.IO.IOException"></exception>
         /// <exception cref="T:System.Net.WebException"></exception>
         /// <exception cref="T:Amazon.S3.AmazonS3Exception"></exception>
         /// <returns>S3FileInfo of the destination file.</returns>
+        /// <remarks>
+        /// Files are compared by bucket name and object key, treating '\' and '/' as the same separator.
+        /// An access point ARN or alias that resolves to the same bucket as this file is not detected.
+        /// </remarks>
         public S3FileInfo Replace(S3FileInfo destFile, S3FileInfo backupFile)
         {
-            if (string.Equals(this.BucketName, destFile.BucketName) && string.Equals(this.ObjectKey, destFile.ObjectKey))
+            if (IsSameObject(destFile))
             {
                 throw new ArgumentException("Destination file can not be the same as the source file when doing a replace.", "destFile");
+            }
+            if (backupFile != null && IsSameObject(backupFile))
+            {
+                // The backup copy would overwrite this file before it is copied to the destination.
+                throw new ArgumentException("Backup file can not be the same as the source file when doing a replace.", "backupFile");
             }
             if (backupFile != null)
             {
@@ -875,7 +886,17 @@ namespace Amazon.S3.IO
         {
             return s3Client.Equals(otherFile.S3Client);
         }
-        
+
+        /// <summary>
+        /// Returns true when <paramref name="otherFile"/> names the same S3 object as this file, whichever client
+        /// it uses. The bucket and the S3 key ('\' and '/' are the same separator) are compared case-sensitively, as S3 does.
+        /// </summary>
+        private bool IsSameObject(S3FileInfo otherFile)
+        {
+            return string.Equals(bucket, otherFile.bucket, StringComparison.Ordinal)
+                && string.Equals(S3Helper.EncodeKey(key), S3Helper.EncodeKey(otherFile.key), StringComparison.Ordinal);
+        }
+
     }
 }
 #endif
