@@ -3400,6 +3400,11 @@ namespace Amazon.Deadline
         public static readonly UsageType COMPUTE = new UsageType("COMPUTE");
 
         /// <summary>
+        /// Constant COMPUTE_IDLE for UsageType
+        /// </summary>
+        public static readonly UsageType COMPUTE_IDLE = new UsageType("COMPUTE_IDLE");
+
+        /// <summary>
         /// Constant LICENSE for UsageType
         /// </summary>
         public static readonly UsageType LICENSE = new UsageType("LICENSE");
