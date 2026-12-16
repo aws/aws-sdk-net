@@ -123,6 +123,26 @@ namespace Amazon.SageMaker.Model
         internal bool IsSetMinCpuMemoryRequiredInMb() => this.MinCpuMemoryRequiredInMb.HasValue;
 
         /// <summary>
+        /// Gets and sets the property RoutingConfig. 
+        /// <para>
+        /// How to route requests across the deployment's model copies. On a SageMaker AI endpoint,
+        /// set it as the production variant's <c>RoutingConfig</c> when you create the endpoint
+        /// configuration. The service recommends <c>LEAST_OUTSTANDING_REQUESTS</c>. <c>ExpectedPerformance</c>
+        /// is measured on one model copy, and least-outstanding-requests routing keeps the load
+        /// on each copy even, so each copy runs at about the load measured. With random routing,
+        /// SageMaker AI's default, some copies get more requests than others, and a deployment
+        /// of several copies can have a tail latency many times the measured one. Absent on recommendations
+        /// from jobs that finished before the service returned it.
+        /// </para>
+        /// </summary>
+        public AIRecommendationRoutingConfig RoutingConfig { get; set; }
+
+        /// <summary>
+        /// Checks to see if the RoutingConfig property is set.
+        /// </summary>
+        internal bool IsSetRoutingConfig() => this.RoutingConfig != null;
+
+        /// <summary>
         /// Gets and sets the property S3. 
         /// <para>
         /// The Amazon S3 data channels for the deployment.

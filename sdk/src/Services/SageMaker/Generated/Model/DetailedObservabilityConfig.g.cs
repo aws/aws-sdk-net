@@ -51,10 +51,10 @@ namespace Amazon.SageMaker.Model
     ///  
     /// <para>
     /// For the Regions where detailed metrics are available, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions">Supported
-    /// AWS Regions</a>. Detailed metrics aren't supported for serverless training jobs, Amazon
-    /// Nova training jobs, or training jobs that use a built-in algorithm or an AWS Marketplace
-    /// algorithm. They also aren't supported for training jobs that another job or platform
-    /// creates, such as hyperparameter tuning jobs.
+    /// Amazon Web Services Regions</a>. Detailed metrics aren't supported for serverless
+    /// training jobs, Amazon Nova training jobs, or training jobs that use a built-in algorithm
+    /// or an Amazon Web Services Marketplace algorithm. They also aren't supported for training
+    /// jobs that another job or platform creates, such as hyperparameter tuning jobs.
     /// </para>
     ///  
     /// <para>

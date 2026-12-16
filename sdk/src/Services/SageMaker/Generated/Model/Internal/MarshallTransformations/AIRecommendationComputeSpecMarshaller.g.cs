@@ -66,6 +66,17 @@ namespace Amazon.SageMaker.Model.Internal.MarshallTransformations
                 }
                 context.Writer.WriteEndArray();
             }
+
+            if (requestObject.IsSetResourceLimits())
+            {
+                context.Writer.WritePropertyName("ResourceLimits");
+                context.Writer.WriteStartObject();
+
+                var marshaller = AIRecommendationResourceLimitsMarshaller.Instance;
+                marshaller.Marshall(requestObject.ResourceLimits, context);
+
+                context.Writer.WriteEndObject();
+            }
         }
 
         /// <summary>

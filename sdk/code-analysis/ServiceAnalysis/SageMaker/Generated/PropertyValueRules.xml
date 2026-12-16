@@ -10234,6 +10234,16 @@
     <pattern>^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:ai-benchmark-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationAcceleratorLimit.MaxAcceleratorDevices</property>
+    <min>1</min>
+    <max>8000</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationConstraint.Target</property>
+    <min>0</min>
+    <max>1000000000</max>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.SageMaker.Model.AIRecommendationDeploymentConfiguration.MinCpuMemoryRequiredInMb</property>
     <min>1</min>
   </property-value-rule>
@@ -10248,6 +10258,14 @@
     <min>0</min>
     <max>1024</max>
     <pattern>^(https|s3)://([^/]+)/?(.*)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationEstimatedCost.CostPerMillionTokens</property>
+    <min>0</min>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationEstimatedCost.HourlyPrice</property>
+    <min>0</min>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.AIRecommendationJobSummary.AIRecommendationJobArn</property>
@@ -10295,6 +10313,26 @@
     <min>0</min>
     <max>1024</max>
     <pattern>^(https|s3)://([^/]+)/?(.*)$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationPriceFilter.Field</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationPriceFilter.Value</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationPriceSource.ServiceCode</property>
+    <min>1</min>
+    <max>1024</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.SageMaker.Model.AIRecommendationTargetEvaluation.Target</property>
+    <min>0</min>
+    <max>1000000000</max>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.SageMaker.Model.AIWorkloadConfigSummary.AIWorkloadConfigArn</property>
