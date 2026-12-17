@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+#if NET8_0_OR_GREATER
+using System.Security.Cryptography;
+#endif
 using System.Text;
 
 using Amazon.Runtime;
@@ -79,86 +82,127 @@ namespace Amazon.SQS.Internal
         private const byte BINARY_TYPE = 2;
         private const byte STRING_LIST_TYPE = 3;
         private const byte BINARY_LIST_TYPE = 4;
+        private const int Md5HashSizeBytes = 16;
 
-        private class SQSWriter : IDisposable
+#if NET8_0_OR_GREATER
+        private static bool _md5HashDataAvailable = true;
+#endif
+
+        private sealed class AttributeKeyComparer : IComparer<KeyValuePair<string, MessageAttributeValue>>
         {
-            private BinaryWriter writer;
-            private Encoding utf8 = Encoding.UTF8;
-            private bool shouldReverseInts;
+            public static readonly AttributeKeyComparer Instance = new AttributeKeyComparer();
 
-            public SQSWriter(Stream stream)
+            public int Compare(KeyValuePair<string, MessageAttributeValue> x, KeyValuePair<string, MessageAttributeValue> y)
+                => string.CompareOrdinal(x.Key, y.Key);
+        }
+
+        private ref struct PooledAttributeWriter
+        {
+            private byte[] _buffer;
+            private int _pos;
+
+            public PooledAttributeWriter(int initialCapacity)
             {
-                writer = new BinaryWriter(stream);
-                shouldReverseInts = BitConverter.IsLittleEndian;
+                _buffer = ArrayPool<byte>.Shared.Rent(initialCapacity);
+                _pos = 0;
             }
+
+            public byte[] Buffer => _buffer;
+            public int Length => _pos;
 
             public void Write(string value)
             {
-                if (value == null) throw new ArgumentNullException("value");
+                if (value == null) throw new ArgumentNullException(nameof(value));
 
-                var valueUtf8 = utf8.GetBytes(value);
-                Write(valueUtf8.Length);
-                Write(valueUtf8);
+                int maxBytes = Encoding.UTF8.GetMaxByteCount(value.Length);
+                EnsureCapacity(4 + maxBytes);
+                int written = Encoding.UTF8.GetBytes(value, 0, value.Length, _buffer, _pos + 4);
+                WriteInt32BigEndian(_buffer, _pos, written);
+                _pos += 4 + written;
             }
+
             public void Write(MemoryStream ms)
             {
-                if (ms == null) throw new ArgumentNullException("ms");
+                if (ms == null) throw new ArgumentNullException(nameof(ms));
 
-                Write((int)ms.Length);
-                if (ms.TryGetBuffer(out var buffer))
-                    Write(buffer.Array, buffer.Offset, buffer.Count);
+                int len = (int)ms.Length;
+                EnsureCapacity(4 + len);
+                WriteInt32BigEndian(_buffer, _pos, len);
+                _pos += 4;
+
+                if (ms.TryGetBuffer(out var segment))
+                {
+                    System.Buffer.BlockCopy(segment.Array, segment.Offset, _buffer, _pos, segment.Count);
+                    _pos += segment.Count;
+                }
                 else
-                    Write(ms.ToArray());
+                {
+                    var bytes = ms.ToArray();
+                    System.Buffer.BlockCopy(bytes, 0, _buffer, _pos, bytes.Length);
+                    _pos += bytes.Length;
+                }
             }
-            public void Write(int value)
-            {
-                var bytes = BitConverter.GetBytes(value);
-                if (shouldReverseInts)
-                    Array.Reverse(bytes);
-                Write(bytes);
-            }
+
             public void Write(byte value)
             {
-                writer.Write(value);
+                EnsureCapacity(1);
+                _buffer[_pos++] = value;
             }
-            public void Write(byte[] bytes)
+
+            private void EnsureCapacity(int additional)
             {
-                writer.Write(bytes);
+                if (_pos + additional <= _buffer.Length)
+                    return;
+
+                int newSize = Math.Max(_buffer.Length * 2, _pos + additional);
+                var next = ArrayPool<byte>.Shared.Rent(newSize);
+                System.Buffer.BlockCopy(_buffer, 0, next, 0, _pos);
+                ArrayPool<byte>.Shared.Return(_buffer);
+                _buffer = next;
             }
-            public void Write(byte[] bytes, int offset, int count)
+
+            private static void WriteInt32BigEndian(byte[] buffer, int offset, int value)
             {
-                writer.Write(bytes, offset, count);
+                buffer[offset] = (byte)(value >> 24);
+                buffer[offset + 1] = (byte)(value >> 16);
+                buffer[offset + 2] = (byte)(value >> 8);
+                buffer[offset + 3] = (byte)value;
             }
 
             public void Dispose()
             {
-                writer.Dispose();
+                if (_buffer != null)
+                {
+                    ArrayPool<byte>.Shared.Return(_buffer);
+                    _buffer = null;
+                }
             }
         }
 
-        /// <summary>
-        /// Calculate the MD5 of the message attributes
-        /// </summary>
-        /// <param name="attributes"></param>
-        /// <returns></returns>
-        public static string CalculateMD5(Dictionary<string, MessageAttributeValue> attributes)
+        private static void WriteAttributes(ref PooledAttributeWriter writer, Dictionary<string, MessageAttributeValue> attributes)
         {
-            var orderedAttributes = new List<KeyValuePair<string, MessageAttributeValue>>(attributes.Count);
-            foreach (var kvp in attributes)
+            int count = attributes.Count;
+            if (count == 0)
+                return;
+
+            var rented = ArrayPool<KeyValuePair<string, MessageAttributeValue>>.Shared.Rent(count);
+            try
             {
-                orderedAttributes.Add(kvp);
-            }
-            orderedAttributes.Sort(delegate(KeyValuePair<string, MessageAttributeValue> kvp1, KeyValuePair<string, MessageAttributeValue> kvp2)
-            {
-                return string.CompareOrdinal(kvp1.Key, kvp2.Key);
-            });
-            var ms = new MemoryStream();
-            using (var writer = new SQSWriter(ms))
-            {
-                foreach (var kvp in orderedAttributes)
+                int idx = 0;
+                foreach (var kvp in attributes)
                 {
-                    var name = kvp.Key;
-                    var value = kvp.Value;
+                    rented[idx++] = kvp;
+                }
+
+                if (count > 1)
+                {
+                    Array.Sort(rented, 0, count, AttributeKeyComparer.Instance);
+                }
+
+                for (int i = 0; i < count; i++)
+                {
+                    var name = rented[i].Key;
+                    var value = rented[i].Value;
                     writer.Write(name);
                     writer.Write(value.DataType);
 
@@ -189,8 +233,73 @@ namespace Amazon.SQS.Internal
                         }
                     }
                 }
+            }
+            finally
+            {
+                ArrayPool<KeyValuePair<string, MessageAttributeValue>>.Shared.Return(rented, clearArray: true);
+            }
+        }
 
-                return CalculateMD5(ms.GetBuffer(), 0, (int)ms.Length);
+        private static void ComputeMD5Into(byte[] data, int offset, int count, Span<byte> destination)
+        {
+#if NET8_0_OR_GREATER
+            if (_md5HashDataAvailable)
+            {
+                try
+                {
+                    MD5.HashData(data.AsSpan(offset, count), destination);
+                    return;
+                }
+                catch (CryptographicException)
+                {
+                    _md5HashDataAvailable = false;
+                }
+            }
+#endif
+            var hash = CryptoUtilFactory.CryptoInstance.ComputeMD5Hash(data, offset, count);
+            hash.AsSpan().CopyTo(destination);
+        }
+
+        private static bool HexEquals(ReadOnlySpan<byte> hash, string md5FromService)
+        {
+            if (md5FromService == null || md5FromService.Length != Md5HashSizeBytes * 2)
+                return false;
+
+            for (int i = 0; i < Md5HashSizeBytes; i++)
+            {
+                byte b = hash[i];
+                int hi = b >> 4;
+                int lo = b & 0xF;
+                char expectedHi = (char)(hi < 10 ? '0' + hi : 'a' + hi - 10);
+                char expectedLo = (char)(lo < 10 ? '0' + lo : 'a' + lo - 10);
+
+                char actualHi = md5FromService[i * 2];
+                if (actualHi >= 'A' && actualHi <= 'F') actualHi = (char)(actualHi | 0x20);
+                if (actualHi != expectedHi) return false;
+
+                char actualLo = md5FromService[i * 2 + 1];
+                if (actualLo >= 'A' && actualLo <= 'F') actualLo = (char)(actualLo | 0x20);
+                if (actualLo != expectedLo) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Calculate the MD5 of the message attributes
+        /// </summary>
+        /// <param name="attributes"></param>
+        /// <returns></returns>
+        public static string CalculateMD5(Dictionary<string, MessageAttributeValue> attributes)
+        {
+            var writer = new PooledAttributeWriter(256);
+            try
+            {
+                WriteAttributes(ref writer, attributes);
+                return CalculateMD5(writer.Buffer, 0, writer.Length);
+            }
+            finally
+            {
+                writer.Dispose();
             }
         }
 
@@ -248,8 +357,20 @@ namespace Amazon.SQS.Internal
         /// <returns></returns>
         public static bool CompareMD5(string message, string md5FromService)
         {
-            var calculatedMd5 = CalculateMD5(message);
-            return (string.Equals(calculatedMd5, md5FromService, StringComparison.OrdinalIgnoreCase));
+            if (message == null) throw new ArgumentNullException(nameof(message));
+
+            var rentedBytes = ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetMaxByteCount(message.Length));
+            try
+            {
+                var written = Encoding.UTF8.GetBytes(message, 0, message.Length, rentedBytes, 0);
+                Span<byte> hash = stackalloc byte[Md5HashSizeBytes];
+                ComputeMD5Into(rentedBytes, 0, written, hash);
+                return HexEquals(hash, md5FromService);
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(rentedBytes);
+            }
         }
 
         /// <summary>
@@ -260,8 +381,18 @@ namespace Amazon.SQS.Internal
         /// <returns></returns>
         public static bool CompareMD5(Dictionary<string, MessageAttributeValue> attributes, string md5FromService)
         {
-            var calculatedMd5 = CalculateMD5(attributes);
-            return (string.Equals(calculatedMd5, md5FromService, StringComparison.OrdinalIgnoreCase));
+            var writer = new PooledAttributeWriter(256);
+            try
+            {
+                WriteAttributes(ref writer, attributes);
+                Span<byte> hash = stackalloc byte[Md5HashSizeBytes];
+                ComputeMD5Into(writer.Buffer, 0, writer.Length, hash);
+                return HexEquals(hash, md5FromService);
+            }
+            finally
+            {
+                writer.Dispose();
+            }
         }
 
         /// <summary>
