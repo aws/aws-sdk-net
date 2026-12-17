@@ -410,6 +410,18 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
+        public void ComputeSignature_SecretsThatCollideWhenConcatenated_UseDistinctKeys()
+        {
+            // The signing key cache is keyed by (secret, region, service). Inputs that are equal when joined with
+            // '/' must still each get their own signing key.
+            var a = Sign("secret/us-east-1", "eu-west-1", SigningTestDate, "canonical-request");
+            var b = Sign("secret", "us-east-1/eu-west-1", SigningTestDate, "canonical-request");
+
+            Assert.AreEqual(IndependentSignature("secret/us-east-1", "eu-west-1", SigningTestDate, "canonical-request"), a.Signature);
+            Assert.AreEqual(IndependentSignature("secret", "us-east-1/eu-west-1", SigningTestDate, "canonical-request"), b.Signature);
+        }
+
+        [TestMethod]
         public void ComputeSignature_ConcurrentScopesAndDates_MatchIndependentHmac()
         {
             // Two regions on two UTC dates, so threads share, replace and alternate cached keys and their HMACs.
@@ -462,6 +474,12 @@ namespace AWSSDK.UnitTests
             {
                 CollectionAssert.AreEqual(sha256.ComputeHash(Encoding.UTF8.GetBytes(data)), AWS4Signer.ComputeHash(data));
             }
+        }
+
+        [TestMethod]
+        public void ComputeHash_NullString_Throws()
+        {
+            Assert.ThrowsExactly<ArgumentNullException>(() => AWS4Signer.ComputeHash((string)null));
         }
 
         [TestMethod]
