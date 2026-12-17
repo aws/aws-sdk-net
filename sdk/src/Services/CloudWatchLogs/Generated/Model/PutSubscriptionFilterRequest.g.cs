@@ -62,6 +62,7 @@ namespace Amazon.CloudWatchLogs.Model
     /// the <c>iam:PassRole</c> permission. For an OTLP endpoint, you don't need <c>iam:PassRole</c>.
     /// Instead, you must also have permission to read the secret referenced in <c>otlpDestination</c>:
     /// <c>secretsmanager:GetSecretValue</c> on the secret and <c>kms:Decrypt</c> on its key.
+    /// If you can't read the secret, the request fails with <c>AccessDeniedException</c>.
     /// </para>
     /// </summary>
     public partial class PutSubscriptionFilterRequest : AmazonCloudWatchLogsRequest

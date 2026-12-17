@@ -8342,7 +8342,10 @@ namespace Amazon.CloudWatchLogs
         ///  </li> <li> 
         /// <para>
         /// To create a subscription filter policy, you must have the <c>logs:PutSubscriptionFilter</c>
-        /// and <c>logs:PutAccountPolicy</c> permissions.
+        /// and <c>logs:PutAccountPolicy</c> permissions. For a policy that delivers to an OpenTelemetry
+        /// Protocol (OTLP) endpoint, you must also have <c>secretsmanager:GetSecretValue</c>
+        /// permission on the secret that the policy references. You must also have <c>kms:Decrypt</c>
+        /// permission on its key. If you can't read the secret, the request fails with <c>AccessDeniedException</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -8433,10 +8436,11 @@ namespace Amazon.CloudWatchLogs
         ///  
         /// <para>
         /// A subscription filter policy sets up a real-time feed of log events from CloudWatch
-        /// Logs to other Amazon Web Services services. Account-level subscription filter policies
-        /// apply to both existing log groups and log groups that are created later in this account.
-        /// Supported destinations are Kinesis Data Streams, Firehose, and Lambda. When log events
-        /// are sent to the receiving service, they are Base64 encoded and compressed with the
+        /// Logs to other Amazon Web Services services or to an OTLP endpoint. Account-level subscription
+        /// filter policies apply to both existing log groups and log groups that are created
+        /// later in this account. CloudWatch Logs Base64 encodes log events and compresses them
+        /// with the GZIP format before it sends them to an Amazon Web Services destination. For
+        /// an OTLP endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the
         /// GZIP format.
         /// </para>
         ///  
@@ -8464,12 +8468,18 @@ namespace Amazon.CloudWatchLogs
         /// for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical
         /// destinations.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An HTTPS endpoint that accepts OTLP data, such as a third-party observability platform.
+        /// Specify it with <c>OtlpDestination</c> instead of <c>DestinationArn</c>.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         /// Each account can have one account-level subscription filter policy per Region. If
         /// you are updating an existing filter, you must specify the correct name in <c>PolicyName</c>.
         /// To perform a <c>PutAccountPolicy</c> subscription filter operation for any destination
-        /// except a Lambda function, you must also have the <c>iam:PassRole</c> permission.
+        /// except a Lambda function or an OTLP endpoint, you must also have the <c>iam:PassRole</c>
+        /// permission.
         /// </para>
         ///  
         /// <para>
@@ -8888,6 +8898,9 @@ namespace Amazon.CloudWatchLogs
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutAccountPolicy service method.</param>
         /// <returns>The response from the PutAccountPolicy service method, as returned by CloudWatchLogs.</returns>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.AccessDeniedException">
+        /// You don't have sufficient permissions to perform this action.
+        /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.InvalidParameterException">
         /// A parameter is specified incorrectly.
         /// </exception>
@@ -8899,6 +8912,9 @@ namespace Amazon.CloudWatchLogs
         /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.ServiceUnavailableException">
         /// The service cannot complete the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.ThrottlingException">
+        /// The request was throttled because of quota limits.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutAccountPolicy">REST API Reference for PutAccountPolicy Operation</seealso>
         public virtual PutAccountPolicyResponse PutAccountPolicy(PutAccountPolicyRequest request)
@@ -9000,7 +9016,10 @@ namespace Amazon.CloudWatchLogs
         ///  </li> <li> 
         /// <para>
         /// To create a subscription filter policy, you must have the <c>logs:PutSubscriptionFilter</c>
-        /// and <c>logs:PutAccountPolicy</c> permissions.
+        /// and <c>logs:PutAccountPolicy</c> permissions. For a policy that delivers to an OpenTelemetry
+        /// Protocol (OTLP) endpoint, you must also have <c>secretsmanager:GetSecretValue</c>
+        /// permission on the secret that the policy references. You must also have <c>kms:Decrypt</c>
+        /// permission on its key. If you can't read the secret, the request fails with <c>AccessDeniedException</c>.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -9091,10 +9110,11 @@ namespace Amazon.CloudWatchLogs
         ///  
         /// <para>
         /// A subscription filter policy sets up a real-time feed of log events from CloudWatch
-        /// Logs to other Amazon Web Services services. Account-level subscription filter policies
-        /// apply to both existing log groups and log groups that are created later in this account.
-        /// Supported destinations are Kinesis Data Streams, Firehose, and Lambda. When log events
-        /// are sent to the receiving service, they are Base64 encoded and compressed with the
+        /// Logs to other Amazon Web Services services or to an OTLP endpoint. Account-level subscription
+        /// filter policies apply to both existing log groups and log groups that are created
+        /// later in this account. CloudWatch Logs Base64 encodes log events and compresses them
+        /// with the GZIP format before it sends them to an Amazon Web Services destination. For
+        /// an OTLP endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the
         /// GZIP format.
         /// </para>
         ///  
@@ -9122,12 +9142,18 @@ namespace Amazon.CloudWatchLogs
         /// for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical
         /// destinations.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// An HTTPS endpoint that accepts OTLP data, such as a third-party observability platform.
+        /// Specify it with <c>OtlpDestination</c> instead of <c>DestinationArn</c>.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         /// Each account can have one account-level subscription filter policy per Region. If
         /// you are updating an existing filter, you must specify the correct name in <c>PolicyName</c>.
         /// To perform a <c>PutAccountPolicy</c> subscription filter operation for any destination
-        /// except a Lambda function, you must also have the <c>iam:PassRole</c> permission.
+        /// except a Lambda function or an OTLP endpoint, you must also have the <c>iam:PassRole</c>
+        /// permission.
         /// </para>
         ///  
         /// <para>
@@ -9549,6 +9575,9 @@ namespace Amazon.CloudWatchLogs
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the PutAccountPolicy service method, as returned by CloudWatchLogs.</returns>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.AccessDeniedException">
+        /// You don't have sufficient permissions to perform this action.
+        /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.InvalidParameterException">
         /// A parameter is specified incorrectly.
         /// </exception>
@@ -9560,6 +9589,9 @@ namespace Amazon.CloudWatchLogs
         /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.ServiceUnavailableException">
         /// The service cannot complete the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.ThrottlingException">
+        /// The request was throttled because of quota limits.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutAccountPolicy">REST API Reference for PutAccountPolicy Operation</seealso>
         public virtual Task<PutAccountPolicyResponse> PutAccountPolicyAsync(PutAccountPolicyRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
@@ -11860,11 +11892,15 @@ namespace Amazon.CloudWatchLogs
         /// function or an OTLP endpoint, you must also have the <c>iam:PassRole</c> permission.
         /// For an OTLP endpoint, you don't need <c>iam:PassRole</c>. Instead, you must also have
         /// permission to read the secret referenced in <c>otlpDestination</c>: <c>secretsmanager:GetSecretValue</c>
-        /// on the secret and <c>kms:Decrypt</c> on its key.
+        /// on the secret and <c>kms:Decrypt</c> on its key. If you can't read the secret, the
+        /// request fails with <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutSubscriptionFilter service method.</param>
         /// <returns>The response from the PutSubscriptionFilter service method, as returned by CloudWatchLogs.</returns>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.AccessDeniedException">
+        /// You don't have sufficient permissions to perform this action.
+        /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.InvalidOperationException">
         /// The operation is not valid on the specified resource.
         /// </exception>
@@ -11882,6 +11918,9 @@ namespace Amazon.CloudWatchLogs
         /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.ServiceUnavailableException">
         /// The service cannot complete the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.ThrottlingException">
+        /// The request was throttled because of quota limits.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutSubscriptionFilter">REST API Reference for PutSubscriptionFilter Operation</seealso>
         public virtual PutSubscriptionFilterResponse PutSubscriptionFilter(PutSubscriptionFilterRequest request)
@@ -11963,7 +12002,8 @@ namespace Amazon.CloudWatchLogs
         /// function or an OTLP endpoint, you must also have the <c>iam:PassRole</c> permission.
         /// For an OTLP endpoint, you don't need <c>iam:PassRole</c>. Instead, you must also have
         /// permission to read the secret referenced in <c>otlpDestination</c>: <c>secretsmanager:GetSecretValue</c>
-        /// on the secret and <c>kms:Decrypt</c> on its key.
+        /// on the secret and <c>kms:Decrypt</c> on its key. If you can't read the secret, the
+        /// request fails with <c>AccessDeniedException</c>.
         /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the PutSubscriptionFilter service method.</param>
@@ -11971,6 +12011,9 @@ namespace Amazon.CloudWatchLogs
         ///     A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <returns>The response from the PutSubscriptionFilter service method, as returned by CloudWatchLogs.</returns>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.AccessDeniedException">
+        /// You don't have sufficient permissions to perform this action.
+        /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.InvalidOperationException">
         /// The operation is not valid on the specified resource.
         /// </exception>
@@ -11988,6 +12031,9 @@ namespace Amazon.CloudWatchLogs
         /// </exception>
         /// <exception cref="Amazon.CloudWatchLogs.Model.ServiceUnavailableException">
         /// The service cannot complete the request.
+        /// </exception>
+        /// <exception cref="Amazon.CloudWatchLogs.Model.ThrottlingException">
+        /// The request was throttled because of quota limits.
         /// </exception>
         /// <seealso href="http://docs.aws.amazon.com/goto/WebAPI/logs-2014-03-28/PutSubscriptionFilter">REST API Reference for PutSubscriptionFilter Operation</seealso>
         public virtual Task<PutSubscriptionFilterResponse> PutSubscriptionFilterAsync(PutSubscriptionFilterRequest request, System.Threading.CancellationToken cancellationToken = default(CancellationToken))
