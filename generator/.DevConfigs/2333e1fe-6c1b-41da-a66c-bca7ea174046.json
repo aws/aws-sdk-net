@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Fixed concurrent Login credential refreshes for the same session failing with ObjectDisposedException, or calling Sign-In at the same time, after another refresh of an expired token failed."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}
