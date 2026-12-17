@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "serviceName": "SQS",
+      "type": "patch",
+      "changeLogMessages": [
+        "Eliminated intermediate stream, buffer, and string allocations during SQS message body and attribute MD5 validation."
+      ]
+    }
+  ]
+}
