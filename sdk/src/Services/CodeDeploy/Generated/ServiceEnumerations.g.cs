@@ -420,6 +420,88 @@ namespace Amazon.CodeDeploy
     }
 
     /// <summary>
+    /// Constants used for properties of type DeploymentPriority.
+    /// </summary>
+    public class DeploymentPriority : ConstantClass
+    {
+        /// <summary>
+        /// Constant EXPEDITED for DeploymentPriority
+        /// </summary>
+        public static readonly DeploymentPriority EXPEDITED = new DeploymentPriority("EXPEDITED");
+
+        /// <summary>
+        /// Constant NORMAL for DeploymentPriority
+        /// </summary>
+        public static readonly DeploymentPriority NORMAL = new DeploymentPriority("NORMAL");
+
+        /// <summary>
+        /// Constructs a custom DeploymentPriority for a value not among the defined constants.
+        /// </summary>
+        public DeploymentPriority(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeploymentPriority FindValue(string value)
+        {
+            return FindValue<DeploymentPriority>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeploymentPriority(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
+    /// Constants used for properties of type DeploymentQueueStatus.
+    /// </summary>
+    public class DeploymentQueueStatus : ConstantClass
+    {
+        /// <summary>
+        /// Constant DISABLED for DeploymentQueueStatus
+        /// </summary>
+        public static readonly DeploymentQueueStatus DISABLED = new DeploymentQueueStatus("DISABLED");
+
+        /// <summary>
+        /// Constant ENABLED for DeploymentQueueStatus
+        /// </summary>
+        public static readonly DeploymentQueueStatus ENABLED = new DeploymentQueueStatus("ENABLED");
+
+        /// <summary>
+        /// Constructs a custom DeploymentQueueStatus for a value not among the defined constants.
+        /// </summary>
+        public DeploymentQueueStatus(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeploymentQueueStatus FindValue(string value)
+        {
+            return FindValue<DeploymentQueueStatus>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeploymentQueueStatus(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DeploymentReadyAction.
     /// </summary>
     public class DeploymentReadyAction : ConstantClass
@@ -624,6 +706,42 @@ namespace Amazon.CodeDeploy
     }
 
     /// <summary>
+    /// Constants used for properties of type DeploymentWaitReason.
+    /// </summary>
+    public class DeploymentWaitReason : ConstantClass
+    {
+        /// <summary>
+        /// Constant TARGET_BUSY for DeploymentWaitReason
+        /// </summary>
+        public static readonly DeploymentWaitReason TARGET_BUSY = new DeploymentWaitReason("TARGET_BUSY");
+
+        /// <summary>
+        /// Constructs a custom DeploymentWaitReason for a value not among the defined constants.
+        /// </summary>
+        public DeploymentWaitReason(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static DeploymentWaitReason FindValue(string value)
+        {
+            return FindValue<DeploymentWaitReason>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator DeploymentWaitReason(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type DeploymentWaitType.
     /// </summary>
     public class DeploymentWaitType : ConstantClass
@@ -764,6 +882,11 @@ namespace Amazon.CodeDeploy
         /// Constant DEPLOYMENT_GROUP_MISSING for ErrorCode
         /// </summary>
         public static readonly ErrorCode DEPLOYMENT_GROUP_MISSING = new ErrorCode("DEPLOYMENT_GROUP_MISSING");
+
+        /// <summary>
+        /// Constant DEPLOYMENT_PREEMPTED for ErrorCode
+        /// </summary>
+        public static readonly ErrorCode DEPLOYMENT_PREEMPTED = new ErrorCode("DEPLOYMENT_PREEMPTED");
 
         /// <summary>
         /// Constant ECS_UPDATE_ERROR for ErrorCode

@@ -163,6 +163,19 @@ namespace Amazon.CodeDeploy.Model
         internal bool IsSetDeploymentGroupName() => this.DeploymentGroupName != null;
 
         /// <summary>
+        /// Gets and sets the property DeploymentQueue. 
+        /// <para>
+        /// Information about deployment queuing for the deployment group.
+        /// </para>
+        /// </summary>
+        public DeploymentQueue DeploymentQueue { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DeploymentQueue property is set.
+        /// </summary>
+        internal bool IsSetDeploymentQueue() => this.DeploymentQueue != null;
+
+        /// <summary>
         /// Gets and sets the property DeploymentStyle. 
         /// <para>
         /// Information about the type of deployment, either in-place or blue/green, you want

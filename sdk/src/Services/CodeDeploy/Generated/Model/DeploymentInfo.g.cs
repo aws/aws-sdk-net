@@ -448,6 +448,24 @@ namespace Amazon.CodeDeploy.Model
         internal bool IsSetPreviousRevision() => this.PreviousRevision != null;
 
         /// <summary>
+        /// Gets and sets the property Priority. 
+        /// <para>
+        /// The priority from the <c>CreateDeployment</c> request. Valid values are <c>NORMAL</c>
+        /// and <c>EXPEDITED</c>. If the request didn't specify a priority, the value is <c>NORMAL</c>.
+        /// This value isn't set for rollbacks, for 'auto-update outdated instances' deployments,
+        /// for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments
+        /// that CloudFormation creates. It also isn't set for deployments that were created before
+        /// CodeDeploy started recording the priority.
+        /// </para>
+        /// </summary>
+        public DeploymentPriority Priority { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Priority property is set.
+        /// </summary>
+        internal bool IsSetPriority() => this.Priority != null;
+
+        /// <summary>
         /// Gets and sets the property RelatedDeployments.
         /// </summary>
         public RelatedDeployments RelatedDeployments { get; set; }
@@ -543,5 +561,21 @@ namespace Amazon.CodeDeploy.Model
         /// Checks to see if the UpdateOutdatedInstancesOnly property is set.
         /// </summary>
         internal bool IsSetUpdateOutdatedInstancesOnly() => this.UpdateOutdatedInstancesOnly.HasValue;
+
+        /// <summary>
+        /// Gets and sets the property WaitInfo. 
+        /// <para>
+        /// Information about why the deployment has not started yet and which deployment it is
+        /// waiting behind. Present only while the deployment's status is <c>Queued</c> and it
+        /// is waiting to start. It can also be absent for a waiting deployment, when its wait
+        /// details could not be read.
+        /// </para>
+        /// </summary>
+        public DeploymentWaitInfo WaitInfo { get; set; }
+
+        /// <summary>
+        /// Checks to see if the WaitInfo property is set.
+        /// </summary>
+        internal bool IsSetWaitInfo() => this.WaitInfo != null;
     }
 }

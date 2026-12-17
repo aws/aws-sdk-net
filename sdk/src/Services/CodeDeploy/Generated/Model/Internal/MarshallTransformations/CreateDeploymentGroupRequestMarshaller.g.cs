@@ -122,6 +122,16 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                     context.Writer.WriteTextString("deploymentGroupName");
                     context.Writer.WriteTextString(publicRequest.DeploymentGroupName);
                 }
+                if (publicRequest.IsSetDeploymentQueue())
+                {
+                    context.Writer.WriteTextString("deploymentQueue");
+                    context.Writer.WriteStartMap(null);
+
+                    var marshaller = DeploymentQueueMarshaller.Instance;
+                    marshaller.Marshall(publicRequest.DeploymentQueue, context);
+
+                    context.Writer.WriteEndMap();
+                }
                 if (publicRequest.IsSetDeploymentStyle())
                 {
                     context.Writer.WriteTextString("deploymentStyle");

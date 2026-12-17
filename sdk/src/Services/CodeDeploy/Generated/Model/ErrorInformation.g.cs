@@ -58,6 +58,12 @@ namespace Amazon.CodeDeploy.Model
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was
+        /// waiting to start. The deployment ends with status <c>Stopped</c>. It didn't change
+        /// any targets, so no rollback is needed.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully
         /// deployed within the instance health constraints specified.
         /// </para>

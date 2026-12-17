@@ -212,6 +212,12 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "priority":
+                        context.AddPathSegment("Priority");
+                        unmarshalledObject.Priority = CborStringUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "relatedDeployments":
                         context.AddPathSegment("RelatedDeployments");
                         unmarshalledObject.RelatedDeployments = RelatedDeploymentsUnmarshaller.Instance.Unmarshall(context);
@@ -251,6 +257,12 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                     case "updateOutdatedInstancesOnly":
                         context.AddPathSegment("UpdateOutdatedInstancesOnly");
                         unmarshalledObject.UpdateOutdatedInstancesOnly = CborNullableBoolUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
+                    case "waitInfo":
+                        context.AddPathSegment("WaitInfo");
+                        unmarshalledObject.WaitInfo = DeploymentWaitInfoUnmarshaller.Instance.Unmarshall(context);
                         context.PopPathSegment();
                         break;
 

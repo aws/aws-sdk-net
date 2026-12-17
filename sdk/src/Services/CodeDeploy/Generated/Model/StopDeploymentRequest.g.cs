@@ -31,7 +31,7 @@ namespace Amazon.CodeDeploy.Model
 {
     /// <summary>
     /// Container for the parameters to the StopDeployment operation. Attempts to stop an
-    /// ongoing deployment.
+    /// ongoing deployment, or a deployment that is waiting to start.
     /// </summary>
     public partial class StopDeploymentRequest : AmazonCodeDeployRequest
     {

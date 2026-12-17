@@ -267,6 +267,34 @@ namespace Amazon.CodeDeploy.Model
         internal bool IsSetOverrideAlarmConfiguration() => this.OverrideAlarmConfiguration != null;
 
         /// <summary>
+        /// Gets and sets the property Priority. 
+        /// <para>
+        /// The priority of the deployment. Valid values are <c>NORMAL</c> and <c>EXPEDITED</c>.
+        /// Values are case-sensitive. If you don't specify a priority, <c>NORMAL</c> is used.
+        /// Any other value is rejected with an <c>InvalidInputException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// To create an <c>EXPEDITED</c> deployment on any deployment group, you need permission
+        /// for <c>codedeploy:StopDeployment</c> on that deployment group, because an expedited
+        /// deployment can stop a waiting deployment. Without it, the request fails with an <c>AccessDeniedException</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// On a deployment group that uses deployment queuing, an <c>EXPEDITED</c> deployment
+        /// replaces the deployment that is waiting, regardless of who created it. The replaced
+        /// deployment ends with status <c>Stopped</c> and error code <c>DEPLOYMENT_PREEMPTED</c>.
+        /// Rollbacks are never replaced. On other deployment groups, the priority has no effect.
+        /// </para>
+        /// </summary>
+        public DeploymentPriority Priority { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Priority property is set.
+        /// </summary>
+        internal bool IsSetPriority() => this.Priority != null;
+
+        /// <summary>
         /// Gets and sets the property Revision. 
         /// <para>
         ///  The type and location of the revision to deploy. 

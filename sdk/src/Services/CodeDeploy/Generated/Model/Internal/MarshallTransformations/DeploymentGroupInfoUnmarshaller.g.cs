@@ -116,6 +116,12 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
                         context.PopPathSegment();
                         break;
 
+                    case "deploymentQueue":
+                        context.AddPathSegment("DeploymentQueue");
+                        unmarshalledObject.DeploymentQueue = DeploymentQueueUnmarshaller.Instance.Unmarshall(context);
+                        context.PopPathSegment();
+                        break;
+
                     case "deploymentStyle":
                         context.AddPathSegment("DeploymentStyle");
                         unmarshalledObject.DeploymentStyle = DeploymentStyleUnmarshaller.Instance.Unmarshall(context);

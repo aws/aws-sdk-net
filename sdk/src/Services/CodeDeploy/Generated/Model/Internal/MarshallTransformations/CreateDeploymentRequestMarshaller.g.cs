@@ -132,6 +132,11 @@ namespace Amazon.CodeDeploy.Model.Internal.MarshallTransformations
 
                     context.Writer.WriteEndMap();
                 }
+                if (publicRequest.IsSetPriority())
+                {
+                    context.Writer.WriteTextString("priority");
+                    context.Writer.WriteTextString(publicRequest.Priority);
+                }
                 if (publicRequest.IsSetRevision())
                 {
                     context.Writer.WriteTextString("revision");

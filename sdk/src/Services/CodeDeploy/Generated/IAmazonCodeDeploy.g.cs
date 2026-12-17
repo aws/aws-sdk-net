@@ -843,6 +843,15 @@ namespace Amazon.CodeDeploy
         /// </exception>
         /// <exception cref="Amazon.CodeDeploy.Model.DeploymentLimitExceededException">
         /// The number of allowed deployments was exceeded.
+        /// 
+        ///  
+        /// <para>
+        /// On a deployment group that uses deployment queuing, only one deployment that you create
+        /// can wait at a time. Rollbacks and updates of outdated instances wait separately and
+        /// start first. A new deployment is rejected with this exception if another deployment
+        /// is already waiting, unless its <c>priority</c> is <c>EXPEDITED</c>. The error message
+        /// names the waiting deployment.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.CodeDeploy.Model.DescriptionTooLongException">
         /// The description is too long.
@@ -997,6 +1006,15 @@ namespace Amazon.CodeDeploy
         /// </exception>
         /// <exception cref="Amazon.CodeDeploy.Model.DeploymentLimitExceededException">
         /// The number of allowed deployments was exceeded.
+        /// 
+        ///  
+        /// <para>
+        /// On a deployment group that uses deployment queuing, only one deployment that you create
+        /// can wait at a time. Rollbacks and updates of outdated instances wait separately and
+        /// start first. A new deployment is rejected with this exception if another deployment
+        /// is already waiting, unless its <c>priority</c> is <c>EXPEDITED</c>. The error message
+        /// names the waiting deployment.
+        /// </para>
         /// </exception>
         /// <exception cref="Amazon.CodeDeploy.Model.DescriptionTooLongException">
         /// The description is too long.
@@ -3245,7 +3263,7 @@ namespace Amazon.CodeDeploy
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Attempts to stop an ongoing deployment.
+        /// Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StopDeployment service method.</param>
         /// <returns>The response from the StopDeployment service method, as returned by CodeDeploy.</returns>
@@ -3272,7 +3290,7 @@ namespace Amazon.CodeDeploy
 #endif
 
         /// <summary>
-        /// Attempts to stop an ongoing deployment.
+        /// Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the StopDeployment service method.</param>
         /// <param name="cancellationToken">
