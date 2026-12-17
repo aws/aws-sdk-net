@@ -37,7 +37,8 @@ namespace Amazon.IdentityManagement.Model
         /// <summary>
         /// Gets and sets the property Role. 
         /// <para>
-        /// A structure that contains details about the IAM role that was created.
+        /// A structure that contains details about the IAM role that <c>AcquireRole</c> created
+        /// or returned.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

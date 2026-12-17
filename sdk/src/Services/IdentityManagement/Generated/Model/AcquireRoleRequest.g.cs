@@ -30,13 +30,14 @@ using Amazon.Runtime.Internal;
 namespace Amazon.IdentityManagement.Model
 {
     /// <summary>
-    /// Container for the parameters to the AcquireRole operation. Creates an IAM role from
-    /// the specified role template. The new role takes its configuration—including its name,
-    /// path, trust policy, inline and managed policies, permissions boundary, tags, and maximum
-    /// session duration—from the role template version that you specify. For more information
-    /// about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM
-    /// roles</a> in the <i>IAM User Guide</i>. <para> If the template version defines parameters,
-    /// use the <c>ReplacementValues</c> parameter to supply the values that the service substitutes
+    /// Container for the parameters to the AcquireRole operation. Acquires an IAM role from
+    /// the specified role template, creating the role if it does not already exist in the
+    /// account. The role takes its configuration—including its name, path, trust policy,
+    /// inline and managed policies, permissions boundary, tags, and maximum session duration—from
+    /// the role template version that you specify. For more information about roles, see
+    /// <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a>
+    /// in the <i>IAM User Guide</i>. <para> If the template version defines parameters, use
+    /// the <c>ReplacementValues</c> parameter to supply the values that the service substitutes
     /// into the role during creation. </para>
     /// </summary>
     public partial class AcquireRoleRequest : AmazonIdentityManagementServiceRequest
