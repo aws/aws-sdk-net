@@ -35,23 +35,36 @@ namespace Amazon.Runtime.Internal.Transform
     {
         #region Private members
 
-        private static HashSet<XmlNodeType> nodesToSkip = new HashSet<XmlNodeType>
+        private static bool ShouldSkipNode(XmlNodeType type)
         {
-            XmlNodeType.None,
-            XmlNodeType.XmlDeclaration,
-            XmlNodeType.Comment,
-            XmlNodeType.DocumentType,
-            XmlNodeType.CDATA,
-            XmlNodeType.Whitespace
-        };
+            switch (type)
+            {
+                case XmlNodeType.None:
+                case XmlNodeType.XmlDeclaration:
+                case XmlNodeType.Comment:
+                case XmlNodeType.DocumentType:
+                case XmlNodeType.CDATA:
+                case XmlNodeType.Whitespace:
+                    return true;
+                default:
+                    return false;
+            }
+        }
 
+        private Stream _baseStream;
         private StreamReader streamReader;
         private XmlTextReader _xmlTextReader;
-        private readonly XmlPathBuffer pathBuffer = new XmlPathBuffer();
+        private Utf8XmlStreamReader _utf8Reader;
+        private XmlPathBuffer pathBuffer;
         private string currentAttributeName;
-        private Dictionary<string, string> attributeValues;
-        private List<string> attributeNames;
-        private IEnumerator<string> attributeEnumerator;
+        private string currentAttributeValue;
+        // Inline slot for the common single-attribute case (e.g. root xmlns="..."), avoiding
+        // Dictionary/List/enumerator allocations on every AWS XML response.
+        private string _attr0Name;
+        private string _attr0Value;
+        private List<KeyValuePair<string, string>> _extraAttributes;
+        private int _attributeCount;
+        private int _attributeIndex = -1;
         private XmlNodeType nodeType;
         private string nodeContent = String.Empty;
         private bool disposed = false;
@@ -61,28 +74,22 @@ namespace Amazon.Runtime.Internal.Transform
         {
             get
             {
-                return streamReader.BaseStream;
+                return _baseStream;
             }
         }
 
         /// <remarks>
-        /// Despite Microsoft's recommendation to use XmlReader for .NET Framework 2.0 or greater 
-        /// (https://docs.microsoft.com/en-us/dotnet/api/system.xml.xmltextreader#remarks), this class
-        /// intentionally uses XmlTextReader to handle the XML related object key constraints 
-        /// for S3 (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html).
+        /// Fallback reader for non-UTF-8 encodings. Despite Microsoft's recommendation to use XmlReader
+        /// for .NET Framework 2.0 or greater, this intentionally uses XmlTextReader to handle S3 object key
+        /// character constraints (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html).
         /// </remarks>
-        private XmlTextReader XmlReader
+        private XmlTextReader ActivateFallbackXmlReader(Stream fallbackStream)
         {
-            get
-            {
-                if (_xmlTextReader == null)
-                {
-                    _xmlTextReader = new XmlTextReader(streamReader);
-                    _xmlTextReader.WhitespaceHandling = WhitespaceHandling.All;
-                    _xmlTextReader.DtdProcessing = DtdProcessing.Ignore;
-                }
-                return _xmlTextReader;
-            }
+            streamReader = new StreamReader(fallbackStream);
+            _xmlTextReader = new XmlTextReader(streamReader);
+            _xmlTextReader.WhitespaceHandling = WhitespaceHandling.All;
+            _xmlTextReader.DtdProcessing = DtdProcessing.Ignore;
+            return _xmlTextReader;
         }
 
         #endregion
@@ -143,7 +150,7 @@ namespace Amazon.Runtime.Internal.Transform
                 }
             }
 
-            streamReader = new StreamReader(this.FlexibleChecksumStream ?? responseStream);
+            _baseStream = this.FlexibleChecksumStream ?? responseStream;
 
             this.WebResponseData = responseData;
             this.MaintainResponseBody = maintainResponseBody;
@@ -206,7 +213,14 @@ namespace Amazon.Runtime.Internal.Transform
         /// </summary>
         public override bool IsStartOfDocument
         {
-            get { return XmlReader.ReadState == ReadState.Initial; }
+            get
+            {
+                if (_xmlTextReader != null)
+                    return _xmlTextReader.ReadState == ReadState.Initial;
+                if (_utf8Reader != null)
+                    return _utf8Reader.ReadState == ReadState.Initial;
+                return !disposed;
+            }
         }
 
         /// <summary>
@@ -274,7 +288,7 @@ namespace Amazon.Runtime.Internal.Transform
         {
             if (this.nodeType == XmlNodeType.Attribute)
             {
-                return (attributeValues[attributeEnumerator.Current]);
+                return currentAttributeValue;
             }
             else
             {
@@ -300,71 +314,158 @@ namespace Amazon.Runtime.Internal.Transform
         /// </returns>
         public virtual bool Read()
         {
-            if (attributeEnumerator != null && attributeEnumerator.MoveNext())
+            if (_attributeIndex >= 0 && _attributeIndex < _attributeCount)
             {
                 this.nodeType = XmlNodeType.Attribute;
                 // Positioned on an attribute: the element path is unchanged; CurrentPath/matching
                 // append "/@{name}" on demand via currentAttributeName.
-                this.currentAttributeName = attributeEnumerator.Current;
-            }
-            else
-            {
-                this.currentAttributeName = null;
-
-                // Skip some nodes
-                if (nodesToSkip.Contains(XmlReader.NodeType))
-                    XmlReader.Read();
-
-                if (currentlyProcessingEmptyElement)
+                if (_attributeIndex == 0)
                 {
-                    nodeType = XmlNodeType.EndElement;
-                    pathBuffer.Pop();
-                    XmlReader.Read();
-                    currentlyProcessingEmptyElement = false;
-                }
-                else if (XmlReader.IsEmptyElement)
-                {
-                    //This is a shorthand form of an empty element <element /> and we want to allow it
-                    nodeType = XmlNodeType.Element;
-                    pathBuffer.Push(XmlReader.LocalName);
-                    currentlyProcessingEmptyElement = true;
-                    nodeContent = String.Empty;
-
-                    //Defer reading so that on next pass we can treat this same element as the end element.
+                    this.currentAttributeName = _attr0Name;
+                    this.currentAttributeValue = _attr0Value;
                 }
                 else
                 {
-                    switch (XmlReader.NodeType)
-                    {
-                        case XmlNodeType.EndElement:
-                            this.nodeType = XmlNodeType.EndElement;
-                            pathBuffer.Pop();
-                            XmlReader.Read();
-                            break;
-                        case XmlNodeType.Element:
-                            nodeType = XmlNodeType.Element;
-                            pathBuffer.Push(XmlReader.LocalName);
-                            this.ReadElement();
-                            break;
-                        default:
-                            // Advance past any unhandled node types (e.g. Text nodes between sibling
-                            // elements in malformed/HTML responses) to prevent an infinite loop.
-                            XmlReader.Read();
+                    var pair = _extraAttributes[_attributeIndex - 1];
+                    this.currentAttributeName = pair.Key;
+                    this.currentAttributeValue = pair.Value;
+                }
+                _attributeIndex++;
+                return GetMoreDataAvailable();
+            }
 
-                            // Ensure the context state does not continue to reflect the previous node
-                            // after advancing the underlying XmlReader past an unhandled node type.
-                            nodeType = XmlNodeType.None;
-                            nodeContent = string.Empty;
-                            break;
-                    }
+            this.currentAttributeName = null;
+            this.currentAttributeValue = null;
+
+            if (_xmlTextReader != null)
+            {
+                return ReadFromXmlTextReader();
+            }
+
+            if (_utf8Reader == null)
+            {
+                _utf8Reader = new Utf8XmlStreamReader(_baseStream);
+            }
+
+            var reader = _utf8Reader;
+
+            // Skip some nodes
+            if (ShouldSkipNode(reader.NodeType))
+            {
+                reader.Read();
+                if (reader.NeedsFallback)
+                {
+                    var fallbackStream = reader.DetachToFallbackStream();
+                    reader.Dispose();
+                    _utf8Reader = null;
+                    ActivateFallbackXmlReader(fallbackStream);
+                    return ReadFromXmlTextReader();
                 }
             }
 
-            bool moreDataAvailable =
-                XmlReader.ReadState != ReadState.EndOfFile &&
-                XmlReader.ReadState != ReadState.Error &&
-                XmlReader.ReadState != ReadState.Closed;
-            return moreDataAvailable;
+            if (currentlyProcessingEmptyElement)
+            {
+                nodeType = XmlNodeType.EndElement;
+                pathBuffer.Pop();
+                reader.Read();
+                currentlyProcessingEmptyElement = false;
+            }
+            else if (reader.IsEmptyElement)
+            {
+                //This is a shorthand form of an empty element <element /> and we want to allow it
+                nodeType = XmlNodeType.Element;
+                pathBuffer.Push(reader.LocalNameSpan);
+                currentlyProcessingEmptyElement = true;
+                nodeContent = String.Empty;
+
+                //Defer reading so that on next pass we can treat this same element as the end element.
+            }
+            else
+            {
+                switch (reader.NodeType)
+                {
+                    case XmlNodeType.EndElement:
+                        this.nodeType = XmlNodeType.EndElement;
+                        pathBuffer.Pop();
+                        reader.Read();
+                        break;
+                    case XmlNodeType.Element:
+                        nodeType = XmlNodeType.Element;
+                        pathBuffer.Push(reader.LocalNameSpan);
+                        this.ReadElementUtf8(reader);
+                        break;
+                    default:
+                        // Advance past any unhandled node types (e.g. Text nodes between sibling
+                        // elements in malformed/HTML responses) to prevent an infinite loop.
+                        reader.Read();
+
+                        // Ensure the context state does not continue to reflect the previous node
+                        // after advancing the underlying reader past an unhandled node type.
+                        nodeType = XmlNodeType.None;
+                        nodeContent = string.Empty;
+                        break;
+                }
+            }
+
+            return GetMoreDataAvailable();
+        }
+
+        private bool GetMoreDataAvailable()
+        {
+            ReadState state = _xmlTextReader != null
+                ? _xmlTextReader.ReadState
+                : _utf8Reader.ReadState;
+
+            return state != ReadState.EndOfFile &&
+                   state != ReadState.Error &&
+                   state != ReadState.Closed;
+        }
+
+        private bool ReadFromXmlTextReader()
+        {
+            var xmlReader = _xmlTextReader;
+
+            // Skip some nodes
+            if (ShouldSkipNode(xmlReader.NodeType))
+                xmlReader.Read();
+
+            if (currentlyProcessingEmptyElement)
+            {
+                nodeType = XmlNodeType.EndElement;
+                pathBuffer.Pop();
+                xmlReader.Read();
+                currentlyProcessingEmptyElement = false;
+            }
+            else if (xmlReader.IsEmptyElement)
+            {
+                nodeType = XmlNodeType.Element;
+                pathBuffer.Push(xmlReader.LocalName.AsSpan());
+                currentlyProcessingEmptyElement = true;
+                nodeContent = String.Empty;
+            }
+            else
+            {
+                switch (xmlReader.NodeType)
+                {
+                    case XmlNodeType.EndElement:
+                        this.nodeType = XmlNodeType.EndElement;
+                        pathBuffer.Pop();
+                        xmlReader.Read();
+                        break;
+                    case XmlNodeType.Element:
+                        nodeType = XmlNodeType.Element;
+                        pathBuffer.Push(xmlReader.LocalName.AsSpan());
+                        this.ReadElementFallback(xmlReader);
+                        break;
+                    default:
+                        xmlReader.Read();
+                        nodeType = XmlNodeType.None;
+                        nodeContent = string.Empty;
+                        break;
+                }
+            }
+
+            return GetMoreDataAvailable();
         }
         /// <summary>
         /// True if <c>NodeType</c> is <c>Attribute</c>.
@@ -378,26 +479,76 @@ namespace Amazon.Runtime.Internal.Transform
 
         #region Private Methods
 
-        // Move to the next element, cache the attributes collection
-        // and attempt to cache the inner text of the element if applicable.
-        private void ReadElement()
+        private void ReadElementUtf8(Utf8XmlStreamReader reader)
         {
-            if (XmlReader.HasAttributes)
+            int count = reader.AttributeCount;
+            if (count > 0)
             {
-                attributeValues = new Dictionary<string, string>();
-                attributeNames = new List<string>();
-                while (XmlReader.MoveToNextAttribute())
+                reader.GetAttribute(0, out _attr0Name, out _attr0Value);
+                if (count > 1)
                 {
-                    attributeValues.Add(XmlReader.LocalName, XmlReader.Value);
-                    attributeNames.Add(XmlReader.LocalName);
-                }
-                attributeEnumerator = attributeNames.GetEnumerator();
-            }
-            XmlReader.MoveToElement();
-            XmlReader.Read();
+                    if (_extraAttributes == null)
+                        _extraAttributes = new List<KeyValuePair<string, string>>(count - 1);
+                    else
+                        _extraAttributes.Clear();
 
-            if (XmlReader.NodeType == XmlNodeType.Text || XmlReader.NodeType == XmlNodeType.Whitespace)
-                nodeContent = XmlReader.ReadContentAsString();
+                    for (int i = 1; i < count; i++)
+                    {
+                        reader.GetAttribute(i, out var name, out var val);
+                        _extraAttributes.Add(new KeyValuePair<string, string>(name, val));
+                    }
+                }
+                _attributeCount = count;
+                _attributeIndex = 0;
+            }
+            else
+            {
+                _attributeCount = 0;
+                _attributeIndex = -1;
+            }
+
+            reader.Read();
+
+            if (reader.NodeType == XmlNodeType.Text || reader.NodeType == XmlNodeType.Whitespace)
+                nodeContent = reader.ReadContentAsString();
+            else
+                nodeContent = String.Empty;
+        }
+
+        private void ReadElementFallback(XmlTextReader xmlReader)
+        {
+            if (xmlReader.HasAttributes)
+            {
+                _attributeCount = 0;
+                _extraAttributes?.Clear();
+                while (xmlReader.MoveToNextAttribute())
+                {
+                    if (_attributeCount == 0)
+                    {
+                        _attr0Name = xmlReader.LocalName;
+                        _attr0Value = xmlReader.Value;
+                    }
+                    else
+                    {
+                        if (_extraAttributes == null)
+                            _extraAttributes = new List<KeyValuePair<string, string>>(4);
+                        _extraAttributes.Add(new KeyValuePair<string, string>(xmlReader.LocalName, xmlReader.Value));
+                    }
+                    _attributeCount++;
+                }
+                _attributeIndex = 0;
+            }
+            else
+            {
+                _attributeCount = 0;
+                _attributeIndex = -1;
+            }
+
+            xmlReader.MoveToElement();
+            xmlReader.Read();
+
+            if (xmlReader.NodeType == XmlNodeType.Text || xmlReader.NodeType == XmlNodeType.Whitespace)
+                nodeContent = xmlReader.ReadContentAsString();
             else
                 nodeContent = String.Empty;
         }
@@ -410,10 +561,17 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 if (disposing)
                 {
+                    if (_utf8Reader != null)
+                    {
+                        _utf8Reader.Dispose();
+                        _utf8Reader = null;
+                        _baseStream = null;
+                    }
                     if (streamReader != null)
                     {
                         streamReader.Dispose();
                         streamReader = null;
+                        _baseStream = null;
                     }
                     if (_xmlTextReader != null)
                     {
@@ -424,6 +582,11 @@ namespace Amazon.Runtime.Internal.Transform
 #endif
                         _xmlTextReader = null;
                     }
+                    if (_baseStream != null)
+                    {
+                        _baseStream.Dispose();
+                        _baseStream = null;
+                    }
                     pathBuffer.Dispose();
                 }
                 disposed = true;
@@ -431,20 +594,21 @@ namespace Amazon.Runtime.Internal.Transform
             base.Dispose(disposing);
         }
 
-        private sealed class XmlPathBuffer : IDisposable
+        private struct XmlPathBuffer : IDisposable
         {
             // The current path as chars, e.g. "/Root/Child/member". Segments are appended on Push and
-            // trimmed (by moving pathLength back) on Pop. The buffer is reused for the whole document.
-            private char[] pathChars = ArrayPool<char>.Shared.Rent(256);
+            // trimmed (by moving pathLength back) on Pop. Both arrays are rented lazily and reused for the whole document.
+            private char[] pathChars;
             private int pathLength;
-            // Length (including the leading '/') of each pushed segment, enabling O(1) Pop.
-            private readonly Stack<int> segmentLengths = new Stack<int>();
+            // Length (including the leading '/') of each pushed segment, enabling O(1) Pop without Stack<int> allocation.
+            private int[] segmentLengths;
+            private int segmentCount;
             private string cached;
 
             /// <summary>Number of element segments on the path (the current depth).</summary>
             public int Count
             {
-                get { return segmentLengths.Count; }
+                get { return segmentCount; }
             }
 
             /// <summary>
@@ -455,24 +619,24 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 get
                 {
-                    return this.cached ??= pathLength == 0 ? "/" : new string(pathChars, 0, pathLength);
+                    return this.cached ??= pathLength == 0 || pathChars == null ? "/" : new string(pathChars, 0, pathLength);
                 }
             }
 
             /// <summary>The path chars without the trailing string allocation, for span matching.</summary>
             public ReadOnlySpan<char> PathSpan
             {
-                get { return pathChars.AsSpan(0, pathLength); }
+                get { return pathChars == null ? ReadOnlySpan<char>.Empty : pathChars.AsSpan(0, pathLength); }
             }
 
             public string TopSegment
             {
                 get
                 {
-                    if (segmentLengths.Count == 0)
+                    if (segmentCount == 0 || pathChars == null)
                         return string.Empty;
 
-                    int seg = segmentLengths.Peek();
+                    int seg = segmentLengths[segmentCount - 1];
                     return new string(pathChars, pathLength - seg + 1, seg - 1);
                 }
             }
@@ -485,28 +649,36 @@ namespace Amazon.Runtime.Internal.Transform
                 return string.Concat(CurrentPath, "/@", attributeName);
             }
 
-            public void Push(string localName)
+            public void Push(ReadOnlySpan<char> localName)
             {
                 int seg = localName.Length + 1; // leading '/'
                 EnsureCapacity(seg);
                 pathChars[pathLength++] = '/';
-                localName.CopyTo(0, pathChars, pathLength, localName.Length);
+                localName.CopyTo(pathChars.AsSpan(pathLength));
                 pathLength += localName.Length;
-                segmentLengths.Push(seg);
+
+                EnsureSegmentCapacity();
+                segmentLengths[segmentCount++] = seg;
                 cached = null;
             }
 
             public void Pop()
             {
-                if (segmentLengths.Count == 0)
+                if (segmentCount == 0)
                     return;
 
-                pathLength -= segmentLengths.Pop();
+                pathLength -= segmentLengths[--segmentCount];
                 cached = null;
             }
 
             private void EnsureCapacity(int additionalChars)
             {
+                if (pathChars == null)
+                {
+                    pathChars = ArrayPool<char>.Shared.Rent(Math.Max(256, additionalChars));
+                    return;
+                }
+
                 if (pathLength + additionalChars <= pathChars.Length)
                     return;
 
@@ -515,6 +687,23 @@ namespace Amazon.Runtime.Internal.Transform
                 Array.Copy(pathChars, 0, newBuffer, 0, pathLength);
                 ArrayPool<char>.Shared.Return(pathChars);
                 pathChars = newBuffer;
+            }
+
+            private void EnsureSegmentCapacity()
+            {
+                if (segmentLengths == null)
+                {
+                    segmentLengths = ArrayPool<int>.Shared.Rent(16);
+                    return;
+                }
+
+                if (segmentCount < segmentLengths.Length)
+                    return;
+
+                int[] newSegments = ArrayPool<int>.Shared.Rent(segmentLengths.Length * 2);
+                Array.Copy(segmentLengths, 0, newSegments, 0, segmentCount);
+                ArrayPool<int>.Shared.Return(segmentLengths);
+                segmentLengths = newSegments;
             }
 
             public void Dispose()
@@ -527,6 +716,11 @@ namespace Amazon.Runtime.Internal.Transform
                     cached ??= pathLength == 0 ? "/" : new string(pathChars, 0, pathLength);
                     ArrayPool<char>.Shared.Return(pathChars);
                     pathChars = null;
+                }
+                if (segmentLengths != null)
+                {
+                    ArrayPool<int>.Shared.Return(segmentLengths);
+                    segmentLengths = null;
                 }
             }
         }
