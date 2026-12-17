@@ -490,39 +490,56 @@ namespace Amazon.Runtime
                 resourcePath = AWSSDKUtils.ResolveResourcePathV2(resourcePath, internalRequest.PathResources);
             }
 
-            // Construct any sub resource/query parameter additions to append to the
-            // resource path. Services like S3 which allow '?' and/or '&' in resource paths 
-            // should use SubResources instead of appending them to the resource path with 
-            // query string delimiters during request marshalling.
+            bool hasSubResources = internalRequest.SubResources?.Count > 0;
+            bool hasQueryParams = internalRequest.UseQueryString && internalRequest.Parameters?.Count > 0;
+            string parameterizedPath;
 
-            var delim = "?";
-            var sb = new StringBuilder();
-
-            if (internalRequest.SubResources?.Count > 0)
+            if (!hasSubResources && !hasQueryParams)
             {
-                foreach (var subResource in internalRequest.SubResources)
+                parameterizedPath = resourcePath;
+            }
+            else
+            {
+                // Construct any sub resource/query parameter additions to append to the
+                // resource path. Services like S3 which allow '?' and/or '&' in resource paths 
+                // should use SubResources instead of appending them to the resource path with 
+                // query string delimiters during request marshalling.
+                var delim = "?";
+                var sb = new StringBuilder();
+
+                if (hasSubResources)
                 {
-                    sb.AppendFormat("{0}{1}", delim, subResource.Key);
-                    if (subResource.Value != null)
-                        sb.AppendFormat("={0}", subResource.Value);
-                    delim = "&";
+                    foreach (var subResource in internalRequest.SubResources)
+                    {
+                        sb.AppendFormat("{0}{1}", delim, subResource.Key);
+                        if (subResource.Value != null)
+                            sb.AppendFormat("={0}", subResource.Value);
+                        delim = "&";
+                    }
                 }
+
+                if (hasQueryParams)
+                {
+                    var queryString = AWSSDKUtils.GetParametersAsString(internalRequest);
+                    sb.AppendFormat("{0}{1}", delim, queryString);
+                }
+
+                parameterizedPath = string.Concat(resourcePath, sb);
             }
 
-            if (internalRequest.UseQueryString && internalRequest.Parameters?.Count > 0)
+            var absoluteUri = url.AbsoluteUri;
+            if (parameterizedPath.Length == 0)
             {
-                var queryString = AWSSDKUtils.GetParametersAsString(internalRequest);
-                sb.AppendFormat("{0}{1}", delim, queryString);
+                return absoluteUri.EndsWith("/", StringComparison.Ordinal)
+                    ? absoluteUri
+                    : absoluteUri + "/";
             }
 
-            var parameterizedPath = string.Concat(resourcePath, sb);
-            var hasSlash = url.AbsoluteUri.EndsWith("/", StringComparison.Ordinal) || parameterizedPath.StartsWith("/", StringComparison.Ordinal);
+            var hasSlash = absoluteUri.EndsWith("/", StringComparison.Ordinal) || parameterizedPath.StartsWith("/", StringComparison.Ordinal);
 
-            var strUri = hasSlash
-                ? url.AbsoluteUri + parameterizedPath
-                : url.AbsoluteUri + "/" + parameterizedPath;
-
-            return strUri;
+            return hasSlash
+                ? absoluteUri + parameterizedPath
+                : absoluteUri + "/" + parameterizedPath;
         }
 
         /// <summary>

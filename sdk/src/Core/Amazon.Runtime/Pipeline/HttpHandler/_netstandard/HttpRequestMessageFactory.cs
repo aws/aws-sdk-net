@@ -456,6 +456,8 @@ namespace Amazon.Runtime
             HeaderKeys.Expires
         };
 
+        private static readonly Task<HttpContent> CompletedNullContentTask = Task.FromResult<HttpContent>(null);
+
         private bool _disposed;
         private HttpRequestMessage _request;
         private HttpClient _httpClient;
@@ -559,10 +561,11 @@ namespace Amazon.Runtime
         /// <param name="requestContext">The request context.</param>
         public void ConfigureRequest(IRequestContext requestContext)
         {
-            // Configure the Expect 100-continue header
-            if (requestContext != null && requestContext.OriginalRequest != null)
+            // Configure the Expect 100-continue header only when enabled; HttpRequestMessage defaults
+            // ExpectContinue to null (disabled), and assigning false eagerly allocates HttpGeneralHeaders.
+            if (requestContext != null && requestContext.OriginalRequest != null && requestContext.OriginalRequest.GetExpect100Continue())
             {
-                _request.Headers.ExpectContinue = requestContext.OriginalRequest.GetExpect100Continue();
+                _request.Headers.ExpectContinue = true;
             }
         }
 
@@ -572,13 +575,38 @@ namespace Amazon.Runtime
         /// <param name="headers">A dictionary of header names and values.</param>
         public void SetRequestHeaders(IDictionary<string, string> headers)
         {
+            var requestHeaders = _request.Headers;
+            if (headers is Dictionary<string, string> dict)
+            {
+                foreach (var kvp in dict)
+                {
+                    if (IsContentHeader(kvp.Key))
+                        continue;
+
+                    requestHeaders.TryAddWithoutValidation(kvp.Key, kvp.Value);
+                }
+                return;
+            }
+
             foreach (var kvp in headers)
             {
-                if (ContentHeaderNames.Contains(kvp.Key))
+                if (IsContentHeader(kvp.Key))
                     continue;
 
-                _request.Headers.TryAddWithoutValidation(kvp.Key, kvp.Value);
+                requestHeaders.TryAddWithoutValidation(kvp.Key, kvp.Value);
             }
+        }
+
+        private static bool IsContentHeader(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return false;
+
+            char first = key[0];
+            if (first != 'C' && first != 'c' && first != 'E' && first != 'e')
+                return false;
+
+            return ContentHeaderNames.Contains(key);
         }
 
         /// <summary>
@@ -835,41 +863,40 @@ namespace Amazon.Runtime
         /// <returns></returns>
         public System.Threading.Tasks.Task<HttpContent> GetRequestContentAsync()
         {
-            return System.Threading.Tasks.Task.FromResult(_request.Content);
+            var content = _request.Content;
+            return content == null ? CompletedNullContentTask : System.Threading.Tasks.Task.FromResult(content);
         }
 
 
         private void WriteContentHeaders(IDictionary<string, string> contentHeaders)
         {
+            var headers = _request.Content.Headers;
             if (contentHeaders.TryGetValue(HeaderKeys.ContentTypeHeader, out var contentTypeHeader))
             {
-                _request.Content.Headers.ContentType =
-                    MediaTypeHeaderValue.Parse(contentTypeHeader);
+                if (!headers.TryAddWithoutValidation(HeaderKeys.ContentTypeHeader, contentTypeHeader))
+                {
+                    headers.ContentType = MediaTypeHeaderValue.Parse(contentTypeHeader);
+                }
             }
 
             if (contentHeaders.TryGetValue(HeaderKeys.ContentRangeHeader, out var contentRangeHeader))
-                _request.Content.Headers.TryAddWithoutValidation(HeaderKeys.ContentRangeHeader,
-                    contentRangeHeader);
+                headers.TryAddWithoutValidation(HeaderKeys.ContentRangeHeader, contentRangeHeader);
 
             if (contentHeaders.TryGetValue(HeaderKeys.ContentMD5Header, out var contentMd5Header))
-                _request.Content.Headers.TryAddWithoutValidation(HeaderKeys.ContentMD5Header,
-                    contentMd5Header);
+                headers.TryAddWithoutValidation(HeaderKeys.ContentMD5Header, contentMd5Header);
 
             if (contentHeaders.TryGetValue(HeaderKeys.ContentEncodingHeader, out var contentEncodingHeader))
-                _request.Content.Headers.TryAddWithoutValidation(HeaderKeys.ContentEncodingHeader,
-                    contentEncodingHeader);
+                headers.TryAddWithoutValidation(HeaderKeys.ContentEncodingHeader, contentEncodingHeader);
 
             if (contentHeaders.TryGetValue(HeaderKeys.ContentLanguageHeader, out var contentLanguageHeader))
-                _request.Content.Headers.TryAddWithoutValidation(HeaderKeys.ContentLanguageHeader,
-                    contentLanguageHeader);
+                headers.TryAddWithoutValidation(HeaderKeys.ContentLanguageHeader, contentLanguageHeader);
 
             if (contentHeaders.TryGetValue(HeaderKeys.ContentDispositionHeader, out var contentDispositionHeader))
-                _request.Content.Headers.TryAddWithoutValidation(HeaderKeys.ContentDispositionHeader,
-                    contentDispositionHeader);
+                headers.TryAddWithoutValidation(HeaderKeys.ContentDispositionHeader, contentDispositionHeader);
 
             if (contentHeaders.TryGetValue(HeaderKeys.Expires, out var expiresHeaderValue) &&
                 DateTime.TryParse(expiresHeaderValue, CultureInfo.InvariantCulture, DateTimeStyles.None, out var expires))
-                _request.Content.Headers.Expires = expires;
+                headers.Expires = expires;
         }
 
         /// <summary>
