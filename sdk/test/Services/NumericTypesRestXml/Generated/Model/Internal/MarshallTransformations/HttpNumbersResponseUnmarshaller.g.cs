@@ -47,19 +47,19 @@ namespace Amazon.NumericTypesRestXml.Model.Internal.MarshallTransformations
             HttpNumbersResponse unmarshalledObject = new HttpNumbersResponse();
             if (context.ResponseData.IsHeaderPresent("X-BigDecimal"))
             {
-                unmarshalledObject.HeaderBigDecimal = Amazon.Extensions.Numerics.BigDecimal.Parse(context.ResponseData.GetHeaderValue("X-BigDecimal"), CultureInfo.InvariantCulture);
+                unmarshalledObject.HeaderBigDecimal = StringUtils.ParseBigDecimal(context.ResponseData.GetHeaderValue("X-BigDecimal"), context.MaxNumericConversionDigits);
             }
             if (context.ResponseData.IsHeaderPresent("X-BigDecimalList"))
             {
-                unmarshalledObject.HeaderBigDecimalList = MultiValueHeaderParser.ToValueTypeList<Amazon.Extensions.Numerics.BigDecimal>(context.ResponseData.GetHeaderValue("X-BigDecimalList"), s => Amazon.Extensions.Numerics.BigDecimal.Parse(s, CultureInfo.InvariantCulture));
+                unmarshalledObject.HeaderBigDecimalList = MultiValueHeaderParser.ToValueTypeList<Amazon.Extensions.Numerics.BigDecimal>(context.ResponseData.GetHeaderValue("X-BigDecimalList"), s => StringUtils.ParseBigDecimal(s, context.MaxNumericConversionDigits));
             }
             if (context.ResponseData.IsHeaderPresent("X-BigInteger"))
             {
-                unmarshalledObject.HeaderBigInteger = System.Numerics.BigInteger.Parse(context.ResponseData.GetHeaderValue("X-BigInteger"), CultureInfo.InvariantCulture);
+                unmarshalledObject.HeaderBigInteger = StringUtils.ParseBigInteger(context.ResponseData.GetHeaderValue("X-BigInteger"), context.MaxNumericConversionDigits);
             }
             if (context.ResponseData.IsHeaderPresent("X-BigIntegerList"))
             {
-                unmarshalledObject.HeaderBigIntegerList = MultiValueHeaderParser.ToValueTypeList<System.Numerics.BigInteger>(context.ResponseData.GetHeaderValue("X-BigIntegerList"), s => System.Numerics.BigInteger.Parse(s, CultureInfo.InvariantCulture));
+                unmarshalledObject.HeaderBigIntegerList = MultiValueHeaderParser.ToValueTypeList<System.Numerics.BigInteger>(context.ResponseData.GetHeaderValue("X-BigIntegerList"), s => StringUtils.ParseBigInteger(s, context.MaxNumericConversionDigits));
             }
             if (context.ResponseData.IsHeaderPresent("X-Byte"))
             {

@@ -667,6 +667,29 @@ namespace Amazon.Runtime
             }
         }
 
+        private int maxNumericConversionDigits = NumericConversionLimits.DefaultMaxNumericConversionDigits;
+
+        /// <summary>
+        /// Gets or sets the maximum number of decimal digits the SDK will convert when reading or writing a
+        /// modeled <c>bigInteger</c> or the coefficient of a <c>bigDecimal</c>. The default is 4,300.
+        /// <para />
+        /// Converting between decimal text and a binary integer costs more than linear time per digit, so this
+        /// limit bounds the work a single value can cause. A value needing more digits fails with an
+        /// <see cref="System.OverflowException"/> rather than being expanded. Raise this value to read or send
+        /// larger numbers.
+        /// </summary>
+        public int MaxNumericConversionDigits
+        {
+            get { return this.maxNumericConversionDigits; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(value), "MaxNumericConversionDigits must be a positive integer.");
+
+                this.maxNumericConversionDigits = value;
+            }
+        }
+
         /// <summary>
         /// <para>
         /// Gets or sets the interval at which progress update events are raised
