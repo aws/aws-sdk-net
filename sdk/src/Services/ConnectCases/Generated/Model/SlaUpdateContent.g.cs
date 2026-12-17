@@ -30,7 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ConnectCases.Model
 {
     /// <summary>
-    /// Represents the updated content of an SLA related item.
+    /// Contains the updated configuration, such as the new target duration, for an SLA related
+    /// item on a case.
     /// </summary>
     public partial class SlaUpdateContent
     {

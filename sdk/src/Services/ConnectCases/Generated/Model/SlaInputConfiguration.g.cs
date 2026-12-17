@@ -50,6 +50,21 @@ namespace Amazon.ConnectCases.Model
         internal bool IsSetFieldId() => this.FieldId != null;
 
         /// <summary>
+        /// Gets and sets the property FieldName. 
+        /// <para>
+        /// The name of the field that the SLA tracks. You can provide <c>fieldName</c> instead
+        /// of <c>fieldId</c>, but not both.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string FieldName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the FieldName property is set.
+        /// </summary>
+        internal bool IsSetFieldName() => this.FieldName != null;
+
+        /// <summary>
         /// Gets and sets the property Name. 
         /// <para>
         /// Name of an SLA.
@@ -68,7 +83,8 @@ namespace Amazon.ConnectCases.Model
         /// <para>
         /// Represents a list of target field values for the fieldId specified in SlaInputConfiguration.
         /// The SLA is considered met if any one of these target field values matches the actual
-        /// field value.
+        /// field value. You can specify up to 50 values. Each value must be an option of the
+        /// field.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -77,7 +93,7 @@ namespace Amazon.ConnectCases.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1)]
+        [AWSProperty(Min = 1, Max = 50)]
         public List<FieldValueUnion> TargetFieldValues { get; set; } = AWSConfigs.InitializeCollections ? new List<FieldValueUnion>() : null;
 
         /// <summary>

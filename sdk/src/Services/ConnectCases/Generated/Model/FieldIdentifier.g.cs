@@ -30,22 +30,37 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ConnectCases.Model
 {
     /// <summary>
-    /// Object for unique identifier of a field.
+    /// Object for unique identifier of a field. Identify the field by <c>id</c> or <c>name</c>.
     /// </summary>
     public partial class FieldIdentifier
     {
         /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
-        /// Unique identifier of a field.
+        /// Unique identifier of a field. Provide <c>id</c> or <c>name</c>, not both.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 500)]
+        [AWSProperty(Min = 1, Max = 500)]
         public string Id { get; set; }
 
         /// <summary>
         /// Checks to see if the Id property is set.
         /// </summary>
         internal bool IsSetId() => this.Id != null;
+
+        /// <summary>
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the field. You can provide <c>name</c> instead of <c>id</c>. <c>PutCaseEventConfiguration</c>
+        /// and <c>StartMergeCases</c> don't support <c>name</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Name property is set.
+        /// </summary>
+        internal bool IsSetName() => this.Name != null;
     }
 }

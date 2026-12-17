@@ -50,6 +50,12 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("defaultLayout");
                 context.Writer.WriteStringValue(requestObject.DefaultLayout);
             }
+
+            if (requestObject.IsSetDefaultLayoutName())
+            {
+                context.Writer.WritePropertyName("defaultLayoutName");
+                context.Writer.WriteStringValue(requestObject.DefaultLayoutName);
+            }
         }
 
         /// <summary>

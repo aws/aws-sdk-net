@@ -37,7 +37,8 @@ namespace Amazon.ConnectCases.Model
         /// <summary>
         /// Gets and sets the property DefaultLayout. 
         /// <para>
-        ///  Unique identifier of a layout. 
+        ///  Unique identifier of a layout. In a request, provide <c>defaultLayout</c> or <c>defaultLayoutName</c>,
+        /// not both.
         /// </para>
         /// </summary>
         [AWSProperty(Min = 1, Max = 500)]
@@ -47,5 +48,20 @@ namespace Amazon.ConnectCases.Model
         /// Checks to see if the DefaultLayout property is set.
         /// </summary>
         internal bool IsSetDefaultLayout() => this.DefaultLayout != null;
+
+        /// <summary>
+        /// Gets and sets the property DefaultLayoutName. 
+        /// <para>
+        /// The name of the default layout. In a request, you can provide <c>defaultLayoutName</c>
+        /// instead of <c>defaultLayout</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string DefaultLayoutName { get; set; }
+
+        /// <summary>
+        /// Checks to see if the DefaultLayoutName property is set.
+        /// </summary>
+        internal bool IsSetDefaultLayoutName() => this.DefaultLayoutName != null;
     }
 }

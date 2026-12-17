@@ -37,14 +37,14 @@ namespace Amazon.ConnectCases.Model
     /// can add, modify, and remove fields from a custom related item. There's a quota for
     /// the number of fields allowed in a Custom type related item. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
     /// Customer Cases quotas</a>. </para> </li> <li> <para> <b>Sla</b> - Update the target
-    /// duration (<c>targetSlaMinutes</c>) of an SLA. The new deadline is counted from when
-    /// the SLA was created. The SLA status is recalculated against the new deadline: an open
-    /// SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet. </para>
-    /// </li> </ul> <para> <b>Important things to know</b> </para> <ul> <li> <para> When updating
-    /// a Custom related item, all existing and new fields, and their associated values should
-    /// be included in the request. Fields not included as part of this request will be removed.
-    /// </para> </li> <li> <para> If you provide a value for <c>performedBy.userArn</c>, you
-    /// must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a>
+    /// duration (<c>targetSlaMinutes</c>) of an SLA. The new deadline counts from the SLA's
+    /// creation time, not from when you make the update. When you update the SLA, Cases recalculates
+    /// its status against the new deadline: an open SLA becomes Active or Overdue, and a
+    /// completed SLA becomes Met or NotMet. </para> </li> </ul> <para> <b>Important things
+    /// to know</b> </para> <ul> <li> <para> When updating a Custom related item, all existing
+    /// and new fields, and their associated values should be included in the request. Fields
+    /// not included as part of this request will be removed. </para> </li> <li> <para> If
+    /// you provide a value for <c>performedBy.userArn</c>, you must also have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html">DescribeUser</a>
     /// permission on the ARN of the user that you provide. </para> </li> <li> <para> <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html#system-case-fields">System
     /// case fields</a> cannot be used in a custom related item. </para> </li> <li> <para>
     /// If the case is the secondary case of a merge that is running, the request fails with
@@ -95,6 +95,20 @@ namespace Amazon.ConnectCases.Model
         /// Checks to see if the DomainId property is set.
         /// </summary>
         internal bool IsSetDomainId() => this.DomainId != null;
+
+        /// <summary>
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.
+        /// </para>
+        /// </summary>
+        public IdentifierType IdentifierType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentifierType property is set.
+        /// </summary>
+        internal bool IsSetIdentifierType() => this.IdentifierType != null;
 
         /// <summary>
         /// Gets and sets the property PerformedBy. 

@@ -132,12 +132,11 @@ namespace Amazon.ConnectCases.Model
         /// Gets and sets the property Fields. 
         /// <para>
         /// An array of objects, each with a <c>fieldIdentifier</c> and a <c>value</c>. You can
-        /// identify each field by its ID or by its name; identifying a field by name is supported
-        /// only in <c>BatchUpdateCase</c>. The same field values are applied to every case in
-        /// the request. This field must be present, but can be an empty list when you provide
-        /// the top-level <c>title</c>, <c>status</c>, or <c>customerId</c> parameters. Do not
-        /// include <c>title</c>, <c>status</c>, or <c>customerId</c> in this list; set those
-        /// values only through their top-level parameters. Duplicating them in <c>fields</c>
+        /// identify each field by its ID or by its name. The same field values are applied to
+        /// every case in the request. This field must be present, but can be an empty list when
+        /// you provide the top-level <c>title</c>, <c>status</c>, or <c>customerId</c> parameters.
+        /// Do not include <c>title</c>, <c>status</c>, or <c>customerId</c> in this list; set
+        /// those values only through their top-level parameters. Duplicating them in <c>fields</c>
         /// results in a validation error.
         /// </para>
         /// <para />

@@ -85,6 +85,20 @@ namespace Amazon.ConnectCases.Model
         internal bool IsSetFilters() => this.Filters != null && (this.Filters.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.
+        /// </para>
+        /// </summary>
+        public IdentifierType IdentifierType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentifierType property is set.
+        /// </summary>
+        internal bool IsSetIdentifierType() => this.IdentifierType != null;
+
+        /// <summary>
         /// Gets and sets the property MaxResults. 
         /// <para>
         /// The maximum number of results to return per page.

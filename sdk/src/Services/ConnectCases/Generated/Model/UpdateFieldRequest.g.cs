@@ -91,6 +91,20 @@ namespace Amazon.ConnectCases.Model
         internal bool IsSetFieldId() => this.FieldId != null;
 
         /// <summary>
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// Specifies how to read <c>fieldId</c>. To identify the field by its name, set this
+        /// to <c>NAME</c>. The default is <c>ID</c>.
+        /// </para>
+        /// </summary>
+        public IdentifierType IdentifierType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentifierType property is set.
+        /// </summary>
+        internal bool IsSetIdentifierType() => this.IdentifierType != null;
+
+        /// <summary>
         /// Gets and sets the property Name. 
         /// <para>
         /// The name of the field.

@@ -57,6 +57,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2022-10-03";
             request.HttpMethod = "DELETE";
 
+            if (publicRequest.IsSetIdentifierType())
+            {
+                request.Parameters.Add("identifierType", StringUtils.FromString(publicRequest.IdentifierType));
+            }
+
             if (!publicRequest.IsSetCaseId())
             {
                 throw new AmazonConnectCasesException("Request object does not have required field CaseId set");
@@ -76,6 +81,8 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.AddPathResource("{relatedItemId}", StringUtils.FromString(publicRequest.RelatedItemId));
 
             request.ResourcePath = "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}";
+
+            request.UseQueryString = true;
 
             return request;
         }

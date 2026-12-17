@@ -58,6 +58,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2022-10-03";
             request.HttpMethod = "PUT";
 
+            if (publicRequest.IsSetIdentifierType())
+            {
+                request.Parameters.Add("identifierType", StringUtils.FromString(publicRequest.IdentifierType));
+            }
+
             if (!publicRequest.IsSetDomainId())
             {
                 throw new AmazonConnectCasesException("Request object does not have required field DomainId set");
@@ -101,6 +106,8 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
 #if NETFRAMEWORK
             request.Content = memoryStream.ToArray();
 #endif
+
+            request.UseQueryString = true;
 
             return request;
         }

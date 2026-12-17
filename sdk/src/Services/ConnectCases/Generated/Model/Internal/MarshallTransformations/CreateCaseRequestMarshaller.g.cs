@@ -84,6 +84,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("clientToken");
                 context.Writer.WriteStringValue(Guid.NewGuid().ToString());
             }
+            if (publicRequest.IsSetCustomerId())
+            {
+                context.Writer.WritePropertyName("customerId");
+                context.Writer.WriteStringValue(publicRequest.CustomerId);
+            }
             if (publicRequest.IsSetFields())
             {
                 context.Writer.WritePropertyName("fields");
@@ -109,6 +114,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetStatus())
+            {
+                context.Writer.WritePropertyName("status");
+                context.Writer.WriteStringValue(publicRequest.Status);
+            }
             if (publicRequest.IsSetTags())
             {
                 context.Writer.WritePropertyName("tags");
@@ -125,6 +135,16 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             {
                 context.Writer.WritePropertyName("templateId");
                 context.Writer.WriteStringValue(publicRequest.TemplateId);
+            }
+            if (publicRequest.IsSetTemplateName())
+            {
+                context.Writer.WritePropertyName("templateName");
+                context.Writer.WriteStringValue(publicRequest.TemplateName);
+            }
+            if (publicRequest.IsSetTitle())
+            {
+                context.Writer.WritePropertyName("title");
+                context.Writer.WriteStringValue(publicRequest.Title);
             }
 
             writer.WriteEndObject();

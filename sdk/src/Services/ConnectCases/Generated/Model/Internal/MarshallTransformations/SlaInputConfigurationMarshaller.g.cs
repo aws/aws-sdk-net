@@ -51,6 +51,12 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
                 context.Writer.WriteStringValue(requestObject.FieldId);
             }
 
+            if (requestObject.IsSetFieldName())
+            {
+                context.Writer.WritePropertyName("fieldName");
+                context.Writer.WriteStringValue(requestObject.FieldName);
+            }
+
             if (requestObject.IsSetName())
             {
                 context.Writer.WritePropertyName("name");

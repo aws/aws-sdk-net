@@ -318,6 +318,47 @@ namespace Amazon.ConnectCases
     }
 
     /// <summary>
+    /// Constants used for properties of type IdentifierType.
+    /// </summary>
+    public class IdentifierType : ConstantClass
+    {
+        /// <summary>
+        /// Constant ID for IdentifierType
+        /// </summary>
+        public static readonly IdentifierType ID = new IdentifierType("ID");
+
+        /// <summary>
+        /// Constant NAME for IdentifierType
+        /// </summary>
+        public static readonly IdentifierType NAME = new IdentifierType("NAME");
+
+        /// <summary>
+        /// Constructs a custom IdentifierType for a value not among the defined constants.
+        /// </summary>
+        public IdentifierType(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static IdentifierType FindValue(string value)
+        {
+            return FindValue<IdentifierType>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator IdentifierType(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type MergeStatus.
     /// </summary>
     public class MergeStatus : ConstantClass

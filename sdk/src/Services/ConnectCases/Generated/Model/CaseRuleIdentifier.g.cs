@@ -30,22 +30,37 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ConnectCases.Model
 {
     /// <summary>
-    /// Object containing case rule identifier information.
+    /// Object containing case rule identifier information. Identify the case rule by <c>id</c>
+    /// or <c>name</c>.
     /// </summary>
     public partial class CaseRuleIdentifier
     {
         /// <summary>
         /// Gets and sets the property Id. 
         /// <para>
-        /// Unique identifier of a case rule.
+        /// Unique identifier of a case rule. Provide <c>id</c> or <c>name</c>, not both.
         /// </para>
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 500)]
+        [AWSProperty(Min = 1, Max = 500)]
         public string Id { get; set; }
 
         /// <summary>
         /// Checks to see if the Id property is set.
         /// </summary>
         internal bool IsSetId() => this.Id != null;
+
+        /// <summary>
+        /// Gets and sets the property Name. 
+        /// <para>
+        /// The name of the case rule. You can provide <c>name</c> instead of <c>id</c>.
+        /// </para>
+        /// </summary>
+        [AWSProperty(Min = 1, Max = 100)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Checks to see if the Name property is set.
+        /// </summary>
+        internal bool IsSetName() => this.Name != null;
     }
 }

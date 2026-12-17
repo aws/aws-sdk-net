@@ -31,7 +31,9 @@ namespace Amazon.ConnectCases.Model
 {
     /// <summary>
     /// Container for the parameters to the GetCase operation. Returns information about a
-    /// specific case if it exists.
+    /// specific case if it exists. <para> To return all fields on the case, omit <c>fields</c>
+    /// or provide an empty list. For a case with many fields, the response can be large.
+    /// If you need only some fields, list them in <c>fields</c>. </para>
     /// </summary>
     public partial class GetCaseRequest : AmazonConnectCasesRequest
     {
@@ -66,7 +68,9 @@ namespace Amazon.ConnectCases.Model
         /// <summary>
         /// Gets and sets the property Fields. 
         /// <para>
-        /// A list of unique field identifiers. 
+        /// A list of unique field identifiers. To return all fields on the case, omit this list
+        /// or provide an empty list. To return all fields, you must have permission to access
+        /// every field on the case.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -75,13 +79,27 @@ namespace Amazon.ConnectCases.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Required = true, Min = 1, Max = 220)]
+        [AWSProperty(Min = 0, Max = 220)]
         public List<FieldIdentifier> Fields { get; set; } = AWSConfigs.InitializeCollections ? new List<FieldIdentifier>() : null;
 
         /// <summary>
         /// Checks to see if the Fields property is set.
         /// </summary>
         internal bool IsSetFields() => this.Fields != null && (this.Fields.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// Specifies how to read <c>caseId</c>. To identify the case by its reference ID, set
+        /// this to <c>NAME</c>. The default is <c>ID</c>.
+        /// </para>
+        /// </summary>
+        public IdentifierType IdentifierType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentifierType property is set.
+        /// </summary>
+        internal bool IsSetIdentifierType() => this.IdentifierType != null;
 
         /// <summary>
         /// Gets and sets the property NextToken. 

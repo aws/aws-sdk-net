@@ -57,6 +57,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2022-10-03";
             request.HttpMethod = "DELETE";
 
+            if (publicRequest.IsSetIdentifierType())
+            {
+                request.Parameters.Add("identifierType", StringUtils.FromString(publicRequest.IdentifierType));
+            }
+
             if (!publicRequest.IsSetDomainId())
             {
                 throw new AmazonConnectCasesException("Request object does not have required field DomainId set");
@@ -70,6 +75,8 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.AddPathResource("{templateId}", StringUtils.FromString(publicRequest.TemplateId));
 
             request.ResourcePath = "/domains/{domainId}/templates/{templateId}";
+
+            request.UseQueryString = true;
 
             return request;
         }

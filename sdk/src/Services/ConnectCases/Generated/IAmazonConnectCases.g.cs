@@ -48,6 +48,18 @@ namespace Amazon.ConnectCases
     /// taken to resolve the issue, and the outcome. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/cases.html">Connect
     /// Customer Cases</a> in the <i>Connect Customer Administrator Guide</i>.
     /// </para>
+    ///  
+    /// <para>
+    /// Some operations accept a name in place of an ID. You can use the name of a field,
+    /// template, layout, or case rule, or the reference ID of a case. Cases finds the ID
+    /// for the name before it checks permissions.
+    /// </para>
+    ///  
+    /// <para>
+    /// Cases checks permissions on the resource ID, not on the name. Your IAM policies and
+    /// tag conditions apply the same way as when you send the ID. For example, to use a field
+    /// by its name, you need permission on that field's ID.
+    /// </para>
     /// </summary>
     public partial interface IAmazonConnectCases : IAmazonService, IDisposable
     {
@@ -599,6 +611,12 @@ namespace Amazon.ConnectCases
         /// </para>
         ///  
         /// <para>
+        /// You can also set the title, status, and customer profile of the case through the top-level
+        /// <c>title</c>, <c>status</c>, and <c>customerId</c> parameters. Don't set the same
+        /// value both at the top level and in <c>fields</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// When creating a case from a template that has tag propagation configurations, the
         /// specified tags are automatically applied to the case.
         /// </para>
@@ -608,7 +626,8 @@ namespace Amazon.ConnectCases
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>title</c> 
+        ///  <c>title</c> - Provide it in <c>fields</c> or through the top-level <c>title</c>
+        /// parameter.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -665,6 +684,12 @@ namespace Amazon.ConnectCases
         /// </para>
         ///  
         /// <para>
+        /// You can also set the title, status, and customer profile of the case through the top-level
+        /// <c>title</c>, <c>status</c>, and <c>customerId</c> parameters. Don't set the same
+        /// value both at the top level and in <c>fields</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// When creating a case from a template that has tag propagation configurations, the
         /// specified tags are automatically applied to the case.
         /// </para>
@@ -674,7 +699,8 @@ namespace Amazon.ConnectCases
         /// </para>
         ///  <ul> <li> 
         /// <para>
-        ///  <c>title</c> 
+        ///  <c>title</c> - Provide it in <c>fields</c> or through the top-level <c>title</c>
+        /// parameter.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -1070,13 +1096,9 @@ namespace Amazon.ConnectCases
         /// 
         ///  
         /// <para>
-        /// There's a quota for the number of fields allowed in a Custom type related item. See
-        /// <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
-        /// Customer Cases quotas</a>.
-        /// </para>
-        ///  
-        /// <para>
-        /// There's a quota for the number of SLAs that can be attached to a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
+        /// There are quotas for the number of fields that you can add to a Custom type related
+        /// item and for the number of service level agreements (SLAs) that you can attach to
+        /// a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
         /// Customer Cases quotas</a>.
         /// </para>
         ///  
@@ -1182,13 +1204,9 @@ namespace Amazon.ConnectCases
         /// 
         ///  
         /// <para>
-        /// There's a quota for the number of fields allowed in a Custom type related item. See
-        /// <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
-        /// Customer Cases quotas</a>.
-        /// </para>
-        ///  
-        /// <para>
-        /// There's a quota for the number of SLAs that can be attached to a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
+        /// There are quotas for the number of fields that you can add to a Custom type related
+        /// item and for the number of service level agreements (SLAs) that you can attach to
+        /// a case. See <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas">Connect
         /// Customer Cases quotas</a>.
         /// </para>
         ///  
@@ -2183,7 +2201,14 @@ namespace Amazon.ConnectCases
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Returns information about a specific case if it exists.
+        /// Returns information about a specific case if it exists. 
+        /// 
+        ///  
+        /// <para>
+        /// To return all fields on the case, omit <c>fields</c> or provide an empty list. For
+        /// a case with many fields, the response can be large. If you need only some fields,
+        /// list them in <c>fields</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetCase service method.</param>
         /// <returns>The response from the GetCase service method, as returned by ConnectCases.</returns>
@@ -2209,7 +2234,14 @@ namespace Amazon.ConnectCases
 #endif
 
         /// <summary>
-        /// Returns information about a specific case if it exists.
+        /// Returns information about a specific case if it exists. 
+        /// 
+        ///  
+        /// <para>
+        /// To return all fields on the case, omit <c>fields</c> or provide an empty list. For
+        /// a case with many fields, the response can be large. If you need only some fields,
+        /// list them in <c>fields</c>.
+        /// </para>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetCase service method.</param>
         /// <param name="cancellationToken">
@@ -3857,6 +3889,12 @@ namespace Amazon.ConnectCases
         /// </para>
         ///  
         /// <para>
+        /// You can also update the title, status, and customer profile of the case through the
+        /// top-level <c>title</c>, <c>status</c>, and <c>customerId</c> parameters. Don't set
+        /// the same value both at the top level and in <c>fields</c>.
+        /// </para>
+        ///  
+        /// <para>
         /// If the case is the secondary case of a merge that is running, the request fails with
         /// a <c>ConflictException</c>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.
         /// </para>
@@ -3904,6 +3942,12 @@ namespace Amazon.ConnectCases
         /// <para>
         /// Updates the values of fields on a case. Fields to be updated are received as an array
         /// of id/value pairs identical to the <c>CreateCase</c> input.
+        /// </para>
+        ///  
+        /// <para>
+        /// You can also update the title, status, and customer profile of the case through the
+        /// top-level <c>title</c>, <c>status</c>, and <c>customerId</c> parameters. Don't set
+        /// the same value both at the top level and in <c>fields</c>.
         /// </para>
         ///  
         /// <para>
@@ -4214,9 +4258,9 @@ namespace Amazon.ConnectCases
         ///  </li> <li> 
         /// <para>
         ///  <b>Sla</b> - Update the target duration (<c>targetSlaMinutes</c>) of an SLA. The
-        /// new deadline is counted from when the SLA was created. The SLA status is recalculated
-        /// against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA
-        /// becomes Met or NotMet.
+        /// new deadline counts from the SLA's creation time, not from when you make the update.
+        /// When you update the SLA, Cases recalculates its status against the new deadline: an
+        /// open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -4299,9 +4343,9 @@ namespace Amazon.ConnectCases
         ///  </li> <li> 
         /// <para>
         ///  <b>Sla</b> - Update the target duration (<c>targetSlaMinutes</c>) of an SLA. The
-        /// new deadline is counted from when the SLA was created. The SLA status is recalculated
-        /// against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA
-        /// becomes Met or NotMet.
+        /// new deadline counts from the SLA's creation time, not from when you make the update.
+        /// When you update the SLA, Cases recalculates its status against the new deadline: an
+        /// open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
         /// </para>
         ///  </li> </ul> 
         /// <para>

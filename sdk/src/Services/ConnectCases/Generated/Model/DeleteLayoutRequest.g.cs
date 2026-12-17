@@ -55,6 +55,20 @@ namespace Amazon.ConnectCases.Model
         internal bool IsSetDomainId() => this.DomainId != null;
 
         /// <summary>
+        /// Gets and sets the property IdentifierType. 
+        /// <para>
+        /// Specifies how to read <c>layoutId</c>. To identify the layout by its name, set this
+        /// to <c>NAME</c>. The default is <c>ID</c>.
+        /// </para>
+        /// </summary>
+        public IdentifierType IdentifierType { get; set; }
+
+        /// <summary>
+        /// Checks to see if the IdentifierType property is set.
+        /// </summary>
+        internal bool IsSetIdentifierType() => this.IdentifierType != null;
+
+        /// <summary>
         /// Gets and sets the property LayoutId. 
         /// <para>
         /// The unique identifier of the layout.

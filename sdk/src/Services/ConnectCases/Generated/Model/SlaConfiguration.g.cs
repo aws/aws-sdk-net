@@ -92,7 +92,8 @@ namespace Amazon.ConnectCases.Model
         /// <summary>
         /// Gets and sets the property TargetFieldValues. 
         /// <para>
-        /// Represents a list of target field values for the fieldId specified in SlaConfiguration.
+        /// The target field values of the SLA, in the order they were provided. The SLA is met
+        /// when the field reaches any one of these values.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -101,7 +102,7 @@ namespace Amazon.ConnectCases.Model
         /// a property not set or a property being empty to clear out a value. To retain the previous
         /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
         /// </summary>
-        [AWSProperty(Min = 1, Max = 1)]
+        [AWSProperty(Min = 1, Max = 50)]
         public List<FieldValueUnion> TargetFieldValues { get; set; } = AWSConfigs.InitializeCollections ? new List<FieldValueUnion>() : null;
 
         /// <summary>

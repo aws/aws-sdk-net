@@ -58,6 +58,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2022-10-03";
             request.HttpMethod = "PUT";
 
+            if (publicRequest.IsSetIdentifierType())
+            {
+                request.Parameters.Add("identifierType", StringUtils.FromString(publicRequest.IdentifierType));
+            }
+
             if (!publicRequest.IsSetCaseId())
             {
                 throw new AmazonConnectCasesException("Request object does not have required field CaseId set");
@@ -112,6 +117,8 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
 #if NETFRAMEWORK
             request.Content = memoryStream.ToArray();
 #endif
+
+            request.UseQueryString = true;
 
             return request;
         }

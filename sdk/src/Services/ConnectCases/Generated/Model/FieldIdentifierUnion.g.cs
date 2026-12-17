@@ -30,8 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.ConnectCases.Model
 {
     /// <summary>
-    /// Identifies a field by its ID or by its name. Specify only one member. Identifying
-    /// a field by name is supported only in <c>BatchUpdateCase</c>.
+    /// Identifies a field by its ID or by its name. Specify only one member.
     /// </summary>
     public partial class FieldIdentifierUnion
     {

@@ -61,14 +61,38 @@
     <max>64</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectCases.Model.CreateCaseRequest.CustomerId</property>
+    <min>1</min>
+    <max>500</max>
+    <pattern>^[a-zA-Z0-9/_\-:.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectCases.Model.CreateCaseRequest.DomainId</property>
     <min>1</min>
     <max>500</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectCases.Model.CreateCaseRequest.Status</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9_\-\s]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectCases.Model.CreateCaseRequest.TemplateId</property>
     <min>1</min>
     <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.CreateCaseRequest.TemplateName</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.CreateCaseRequest.Title</property>
+    <min>1</min>
+    <max>500</max>
+    <pattern>^[\s\S]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ConnectCases.Model.CreateCaseResponse.CaseArn</property>
@@ -695,9 +719,27 @@
     <pattern>^[A-Za-z0-9\-._/:#=+-]*$</pattern>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectCases.Model.UpdateCaseRequest.CustomerId</property>
+    <min>1</min>
+    <max>500</max>
+    <pattern>^[a-zA-Z0-9/_\-:.]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectCases.Model.UpdateCaseRequest.DomainId</property>
     <min>1</min>
     <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.UpdateCaseRequest.Status</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^[a-zA-Z0-9_\-\s]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.UpdateCaseRequest.Title</property>
+    <min>1</min>
+    <max>500</max>
+    <pattern>^[\s\S]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ConnectCases.Model.UpdateCaseRuleRequest.CaseRuleId</property>
@@ -888,6 +930,12 @@
     <max>500</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectCases.Model.CaseRuleIdentifier.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectCases.Model.CaseRuleSummary.CaseRuleArn</property>
     <min>1</min>
     <max>500</max>
@@ -997,6 +1045,12 @@
     <max>500</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectCases.Model.FieldIdentifier.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectCases.Model.FieldIdentifierUnion.Id</property>
     <min>1</min>
     <max>500</max>
@@ -1011,6 +1065,12 @@
     <property>Amazon.ConnectCases.Model.FieldItem.Id</property>
     <min>1</min>
     <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.FieldItem.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ConnectCases.Model.FieldOption.Name</property>
@@ -1060,6 +1120,12 @@
     <property>Amazon.ConnectCases.Model.FieldValue.Id</property>
     <min>1</min>
     <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.FieldValue.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ConnectCases.Model.FieldValueUnion.StringValue</property>
@@ -1127,6 +1193,12 @@
     <max>500</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.ConnectCases.Model.LayoutConfiguration.DefaultLayoutName</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.ConnectCases.Model.LayoutSummary.LayoutArn</property>
     <min>1</min>
     <max>500</max>
@@ -1162,6 +1234,12 @@
     <property>Amazon.ConnectCases.Model.RequiredField.FieldId</property>
     <min>1</min>
     <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.RequiredField.Name</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ConnectCases.Model.SearchAllRelatedItemsResponseItem.CaseId</property>
@@ -1211,6 +1289,12 @@
     <property>Amazon.ConnectCases.Model.SlaInputConfiguration.FieldId</property>
     <min>1</min>
     <max>500</max>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.ConnectCases.Model.SlaInputConfiguration.FieldName</property>
+    <min>1</min>
+    <max>100</max>
+    <pattern>^.*[\S]$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.ConnectCases.Model.SlaInputConfiguration.Name</property>

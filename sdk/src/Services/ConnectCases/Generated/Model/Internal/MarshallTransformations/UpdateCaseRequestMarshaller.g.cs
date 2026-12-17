@@ -58,6 +58,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
             request.Headers[Amazon.Util.HeaderKeys.XAmzApiVersion] = "2022-10-03";
             request.HttpMethod = "PUT";
 
+            if (publicRequest.IsSetIdentifierType())
+            {
+                request.Parameters.Add("identifierType", StringUtils.FromString(publicRequest.IdentifierType));
+            }
+
             if (!publicRequest.IsSetCaseId())
             {
                 throw new AmazonConnectCasesException("Request object does not have required field CaseId set");
@@ -80,6 +85,11 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
 #endif
             writer.WriteStartObject();
             var context = new JsonMarshallerContext(request, writer);
+            if (publicRequest.IsSetCustomerId())
+            {
+                context.Writer.WritePropertyName("customerId");
+                context.Writer.WriteStringValue(publicRequest.CustomerId);
+            }
             if (publicRequest.IsSetFields())
             {
                 context.Writer.WritePropertyName("fields");
@@ -105,12 +115,24 @@ namespace Amazon.ConnectCases.Model.Internal.MarshallTransformations
 
                 context.Writer.WriteEndObject();
             }
+            if (publicRequest.IsSetStatus())
+            {
+                context.Writer.WritePropertyName("status");
+                context.Writer.WriteStringValue(publicRequest.Status);
+            }
+            if (publicRequest.IsSetTitle())
+            {
+                context.Writer.WritePropertyName("title");
+                context.Writer.WriteStringValue(publicRequest.Title);
+            }
 
             writer.WriteEndObject();
             writer.Flush();
 #if NETFRAMEWORK
             request.Content = memoryStream.ToArray();
 #endif
+
+            request.UseQueryString = true;
 
             return request;
         }
