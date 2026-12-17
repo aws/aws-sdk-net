@@ -29,6 +29,10 @@ using System.Threading;
 using System.Buffers.Binary;
 #endif
 
+#if NETSTANDARD
+using System.Runtime.InteropServices;
+#endif
+
 #if !NET7_0_OR_GREATER
 using System.Diagnostics;
 using System.Formats.Asn1;
@@ -399,7 +403,17 @@ namespace Amazon.Runtime.Internal.Auth
                 Array.Clear(keyBlob, 0, keyBlob.Length);
             }
 #else
-            return ECDsa.Create(new ECParameters { Curve = SigningCurve, D = privateKey });
+            var parameters = new ECParameters { Curve = SigningCurve, D = privateKey };
+
+            // The netstandard2.0 build also runs on .NET Framework (for example AWS.Tools in Windows
+            // PowerShell 5.1), which rejects ECParameters without Q. Zeroes are enough: CNG gets the
+            // same key blob as the NETFRAMEWORK path above.
+            if (RuntimeInformation.FrameworkDescription.StartsWith(".NET Framework", StringComparison.Ordinal))
+            {
+                parameters.Q = new ECPoint { X = new byte[privateKey.Length], Y = new byte[privateKey.Length] };
+            }
+
+            return ECDsa.Create(parameters);
 #endif
         }
 
