@@ -1,9 +1,0 @@
-{
-  "core": {
-    "changeLogMessages": [
-      "Fixed adaptive retry mode stalling requests after the system clock is set back. The client-side rate limiter now measures elapsed time with a monotonic clock (Stopwatch) instead of DateTime.UtcNow."
-    ],
-    "type": "patch",
-    "updateMinimum": false
-  }
-}

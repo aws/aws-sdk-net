@@ -1,3 +1,38 @@
+### 4.1.26.0 (2026-12-17 19:12 UTC)
+* CloudFront (4.1.101.0)
+	* CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.
+* CloudWatchLogs (4.1.102.0)
+	* Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.
+* CodeDeploy (4.1.101.0)
+	* Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.
+* ConnectCases (4.1.101.0)
+	* This release lets you use names in place of IDs for fields, templates, layouts, and case rules, and reference IDs in place of case IDs. CreateCase and UpdateCase now accept top-level title, status, and customerId, GetCase can return all fields, and SLAs can have up to 50 target values.
+* Continuum (4.1.101.0)
+	* Minor model reformatting, no functional change
+* DevOpsAgent (4.1.101.0)
+	* AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.
+* DSQL (4.1.101.0)
+	* Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.
+* GameLift (4.1.100.1)
+	* Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+* IAMToolbox (4.1.101.0)
+	* AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+* IdentityManagement (4.1.100.1)
+	* Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+* Invoicing (4.1.101.0)
+	* Add Jaggaer as an AWS-supported 3rd party procurement portal.
+* S3 (4.1.100.1)
+	* Fix `Amazon.S3.IO` operations that could delete or relocate data when the destination is the source. `S3DirectoryInfo.MoveTo` now throws `ArgumentException` when the destination is the source directory or inside it. `S3FileInfo.Replace` now throws `ArgumentException` when the destination or backup file is the source file, including when the key is written with `/` instead of `\`.
+* SSOAdmin (4.1.101.0)
+	* AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.
+* Core 4.1.100.1
+	* Fixed adaptive retry mode stalling requests after the system clock is set back. The client-side rate limiter now measures elapsed time with a monotonic clock (Stopwatch) instead of DateTime.UtcNow.
+	* Improved the performance of building the request URL for REST requests: AWSSDKUtils.ResolveResourcePathV2 resolves and encodes the resource path in one pass instead of building intermediate segment lists and strings.
+	* Reduced allocations and CPU time in SigV4 signing by hashing the canonical request and the string to sign without building strings for them when request metrics are disabled, and fixed the signing-key cache so that secret key, region and service combinations that are equal when joined with '/' no longer share a cached signing key.
+	* Reduced CPU time and allocations for failed requests when tracing is not configured, by not building exception details (including the stack trace string) for the no-op trace span.
+	* Reduced CPU time and allocations in SigV4 signing by building the canonical resource path in one pass in AWSSDKUtils.CanonicalizeResourcePathV2.
+	* Reduced CPU time in SigV4 signing by using a vectorized search in AWSSDKUtils.CompressSpaces to check header values that need no changes.
+
 ### 4.1.25.0 (2026-12-16 19:12 UTC)
 * BedrockAgentCoreControl (4.1.101.0)
 	* You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value.
