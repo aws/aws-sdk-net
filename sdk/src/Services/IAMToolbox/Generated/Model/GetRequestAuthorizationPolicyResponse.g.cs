@@ -41,9 +41,14 @@ namespace Amazon.IAMToolbox.Model
         /// </para>
         ///  
         /// <para>
-        /// For some AWS services and policy types, this document includes all actions relevant
-        /// to the service that processed the denied request, but might omit actions for other
-        /// services.
+        /// For some AWS services and policy types, this document might be an optimized version
+        /// of the policy. Statements that apply to services that aren't involved in the authorization
+        /// might be missing, and the <c>Action</c> element of the remaining statements might
+        /// list only the actions required by the service to authorize your request. If no statement
+        /// is necessary to evaluate the request, IAM might replace the entire content of the
+        /// policy with a single statement that has the <c>Sid</c> value <c>DummyImplicitDeny</c>.
+        /// This statement allows nothing, and doesn't mean that your policy is empty. The optimization
+        /// doesn't change the result of the evaluation.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

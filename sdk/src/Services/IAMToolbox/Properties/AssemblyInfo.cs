@@ -8,15 +8,15 @@ using System.Runtime.CompilerServices;
 // associated with an assembly.
 [assembly: AssemblyTitle("AWSSDK.IAMToolbox")]
 #if NET472
-[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET Framework 4.7.2) - IAM Toolbox (Preview).")]
+[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET Framework 4.7.2) - IAM Toolbox.")]
 #elif NETSTANDARD2_0
-[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (NetStandard 2.0) - IAM Toolbox (Preview).")]
+[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (NetStandard 2.0) - IAM Toolbox.")]
 #elif NET8_0
-[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET 8.0) - IAM Toolbox (Preview).")]
+[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET 8.0) - IAM Toolbox.")]
 #elif NET10_0
-[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET 10.0) - IAM Toolbox (Preview).")]
+[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET 10.0) - IAM Toolbox.")]
 #elif NET11_0
-[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET 11.0) - IAM Toolbox (Preview).")]
+[assembly: AssemblyDescription("The Amazon Web Services SDK for .NET (.NET 11.0) - IAM Toolbox.")]
 #else
 #error Unknown platform constant - unable to set correct AssemblyDescription
 #endif

@@ -16,7 +16,17 @@
     <max>2048</max>
   </property-value-rule>
   <property-value-rule>
+    <property>Amazon.IAMToolbox.Model.TestRequestAuthorizationPoliciesRequest.AuthorizationId</property>
+    <max>256</max>
+    <pattern>^[0123456789abcdefghijklmnopqrstuvwxyz]+$</pattern>
+  </property-value-rule>
+  <property-value-rule>
     <property>Amazon.IAMToolbox.Model.AttachedTo.Arn</property>
     <pattern>^arn:[^:]*:[^:]*:[^:]*:[^:]*:.*$</pattern>
+  </property-value-rule>
+  <property-value-rule>
+    <property>Amazon.IAMToolbox.Model.PolicyOverride.PolicyUri</property>
+    <min>1</min>
+    <max>2048</max>
   </property-value-rule>
 </property-value-rules>

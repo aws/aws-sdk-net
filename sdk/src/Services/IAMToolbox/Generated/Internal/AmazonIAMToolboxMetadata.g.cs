@@ -22,7 +22,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.IAMToolbox.Internal
 {
     /// <summary>
-    /// Service metadata for IAM Toolbox (Preview)
+    /// Service metadata for IAM Toolbox
     /// </summary>
     public partial class AmazonIAMToolboxMetadata : IServiceMetadata
     {

@@ -120,10 +120,11 @@ namespace Amazon.IAMToolbox.Model
         /// <summary>
         /// Gets and sets the property MatchedPolicies. 
         /// <para>
-        /// Policies in this list have statements that matched for this check. Each URI corresponds
-        /// to an entry in the top-level <c>policies</c> list. Only policies in the top-level
-        /// list are included. The check effect can reflect a matched policy omitted from this
-        /// list, so this list can be empty even when the effect is <c>ALLOW</c>.
+        /// The policies with statements that matched for this check. For <c>GetRequestAuthorizationDetails</c>,
+        /// each URI corresponds to an entry in the top-level <c>policies</c> list. For <c>TestRequestAuthorizationPolicies</c>,
+        /// each URI identifies a replacement or captured policy used for the test. The check's
+        /// result accounts for every evaluated policy, but this list includes only policies with
+        /// matching statements. It can be empty even when the result is <c>ALLOW</c>.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

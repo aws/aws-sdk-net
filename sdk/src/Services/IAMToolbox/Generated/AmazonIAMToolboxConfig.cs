@@ -27,7 +27,7 @@ using Amazon.IAMToolbox.Internal;
 namespace Amazon.IAMToolbox
 {
     /// <summary>
-    /// Configuration for accessing IAM Toolbox (Preview)
+    /// Configuration for accessing IAM Toolbox
     /// </summary>
     public partial class AmazonIAMToolboxConfig : ClientConfig
     {

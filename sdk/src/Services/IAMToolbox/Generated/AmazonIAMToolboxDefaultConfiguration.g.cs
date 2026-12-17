@@ -24,7 +24,7 @@ using Amazon.Runtime;
 namespace Amazon.IAMToolbox
 {
     /// <summary>
-    /// Configuration for accessing IAM Toolbox (Preview)
+    /// Configuration for accessing IAM Toolbox
     /// </summary>
     public static class AmazonIAMToolboxDefaultConfiguration
     {
