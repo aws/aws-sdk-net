@@ -27,7 +27,7 @@ namespace Amazon.Runtime.Internal
 {
     public abstract class BaseAuthResolverHandler : PipelineHandler
     {
-        private readonly HashSet<IAuthScheme<BaseIdentity>> _supportedSchemes = new()
+        private readonly IAuthScheme<BaseIdentity>[] _supportedSchemes =
         {
             new AnonymousAuthScheme(),
             new AwsV4aAuthScheme(),
@@ -35,16 +35,84 @@ namespace Amazon.Runtime.Internal
             new BearerAuthScheme(),
         };
 
+        private IAuthScheme<BaseIdentity> FindSupportedScheme(string schemeId)
+        {
+            for (int i = 0; i < _supportedSchemes.Length; i++)
+            {
+                if (_supportedSchemes[i].SchemeId == schemeId)
+                {
+                    return _supportedSchemes[i];
+                }
+            }
+            return null;
+        }
+
         public override void InvokeSync(IExecutionContext executionContext)
         {
             PreInvoke(executionContext);
             base.InvokeSync(executionContext);
         }
 
-        public override async Task<T> InvokeAsync<T>(IExecutionContext executionContext)
+        public override Task<T> InvokeAsync<T>(IExecutionContext executionContext)
+        {
+            if (TryPreInvokeFastPath(executionContext))
+            {
+                return base.InvokeAsync<T>(executionContext);
+            }
+            return InvokeAsyncCore<T>(executionContext);
+        }
+
+        private async Task<T> InvokeAsyncCore<T>(IExecutionContext executionContext)
+            where T : AmazonWebServiceResponse, new()
         {
             await PreInvokeAsync(executionContext).ConfigureAwait(false);
             return await base.InvokeAsync<T>(executionContext).ConfigureAwait(false);
+        }
+
+        private bool TryPreInvokeFastPath(IExecutionContext executionContext)
+        {
+            var requestContext = executionContext.RequestContext;
+            var clientConfig = requestContext.ClientConfig;
+            if (clientConfig.AuthSchemePreference != null && clientConfig.AuthSchemePreference.Count > 0)
+            {
+                return false;
+            }
+
+            var defaultCredentials = requestContext.ExplicitAWSCredentials ?? clientConfig.DefaultAWSCredentials;
+            if (defaultCredentials == null)
+            {
+                return false;
+            }
+
+            var authOptions = ResolveAuthOptions(executionContext);
+            if (authOptions == null || authOptions.Count == 0)
+            {
+                return false;
+            }
+
+            var firstOption = authOptions[0];
+            var scheme = FindSupportedScheme(firstOption.SchemeId);
+            if (scheme is AwsV4AuthScheme || scheme is AwsV4aAuthScheme)
+            {
+                try
+                {
+                    requestContext.Signer = GetSigner(scheme);
+                }
+#pragma warning disable CA1031
+                catch
+#pragma warning restore CA1031
+                {
+                    return false;
+                }
+
+                requestContext.Identity = defaultCredentials;
+                requestContext.Request.ChosenAuthScheme = firstOption;
+                AddUserAgentDetails(executionContext);
+                ApplySigningRegionSetOverrides(requestContext);
+                return true;
+            }
+
+            return false;
         }
 
         protected void PreInvoke(IExecutionContext executionContext)
@@ -63,7 +131,7 @@ namespace Amazon.Runtime.Internal
 
             for (int i = 0; i < preferredOptions.Count; i++)
             {
-                var scheme = _supportedSchemes.FirstOrDefault(s => s.SchemeId == preferredOptions[i].SchemeId);
+                var scheme = FindSupportedScheme(preferredOptions[i].SchemeId);
                 if (scheme == null)
                 {
                     // Current auth scheme option is not enabled / supported, continue iterating.
@@ -159,7 +227,7 @@ namespace Amazon.Runtime.Internal
 
             for (int i = 0; i < preferredOptions.Count; i++)
             {
-                var scheme = _supportedSchemes.FirstOrDefault(s => s.SchemeId == preferredOptions[i].SchemeId);
+                var scheme = FindSupportedScheme(preferredOptions[i].SchemeId);
                 if (scheme == null)
                 {
                     // Current auth scheme option is not enabled / supported, continue iterating.

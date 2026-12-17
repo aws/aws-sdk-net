@@ -37,6 +37,13 @@ namespace Amazon.Runtime.Internal
         public override void InvokeSync(IExecutionContext executionContext)
         {
             var requestContext = executionContext.RequestContext;
+            var options = requestContext.Options;
+            if (options?.EndpointDiscoveryMarshaller == null || options.EndpointOperation == null)
+            {
+                base.InvokeSync(executionContext);
+                return;
+            }
+
             var regionalEndpoint = requestContext.Request.Endpoint;
             
             ImmutableCredentials immutableCredentials = null;
@@ -71,7 +78,19 @@ namespace Amazon.Runtime.Internal
         /// <param name="executionContext">The execution context, it contains the
         /// request and response context.</param>
         /// <returns>A task that represents the asynchronous operation.</returns>
-        public override async System.Threading.Tasks.Task<T> InvokeAsync<T>(IExecutionContext executionContext)
+        public override System.Threading.Tasks.Task<T> InvokeAsync<T>(IExecutionContext executionContext)
+        {
+            var options = executionContext.RequestContext.Options;
+            if (options?.EndpointDiscoveryMarshaller == null || options.EndpointOperation == null)
+            {
+                return base.InvokeAsync<T>(executionContext);
+            }
+
+            return InvokeAsyncCore<T>(executionContext);
+        }
+
+        private async System.Threading.Tasks.Task<T> InvokeAsyncCore<T>(IExecutionContext executionContext)
+            where T : AmazonWebServiceResponse, new()
         {
             var requestContext = executionContext.RequestContext;
             var regionalEndpoint = requestContext.Request.Endpoint;
@@ -88,7 +107,9 @@ namespace Amazon.Runtime.Internal
             {
                 return await base.InvokeAsync<T>(executionContext).ConfigureAwait(false);    
             }
+#pragma warning disable CA1031
             catch (Exception exception)
+#pragma warning restore CA1031
             {
                 var capturedException = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exception);
                 if (IsInvalidEndpointException(capturedException.SourceException))

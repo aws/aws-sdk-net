@@ -400,11 +400,13 @@ namespace Amazon.Runtime.Internal.Auth
             }
 
             request.DeterminedSigningRegion = DetermineSigningRegion(clientConfig, clientConfig.RegionEndpointServiceName, request.AlternateEndpoint, request);
-            SetXAmzTrailerHeader(request.Headers, request.TrailingHeaders);
+            var trailingHeaders = request.GetTrailingHeadersIfCreated();
+            SetXAmzTrailerHeader(request.Headers, trailingHeaders);
 
             string canonicalParameters;
-            if ((request.SubResources == null || request.SubResources.Count == 0) &&
-                (!request.UseQueryString || request.Parameters == null || request.Parameters.Count == 0))
+            var subResources = request.GetSubResourcesIfCreated();
+            if ((subResources == null || subResources.Count == 0) &&
+                (!request.UseQueryString || !request.HasParameters()))
             {
                 canonicalParameters = string.Empty;
             }
@@ -415,7 +417,7 @@ namespace Amazon.Runtime.Internal.Auth
             }
 
             // If the request should use a fixed x-amz-content-sha256 header value, determine the appropriate one
-            var bodySha = request.TrailingHeaders?.Count > 0
+            var bodySha = trailingHeaders?.Count > 0
                 ? StreamingBodySha256WithTrailer
                 : StreamingBodySha256;
 
@@ -481,7 +483,7 @@ namespace Amazon.Runtime.Internal.Auth
                 {
                     canonicalRequest.Append(request.HttpMethod);
                     canonicalRequest.Append('\n');
-                    canonicalRequest.Append(AWSSDKUtils.CanonicalizeResourcePathV2(request.Endpoint, request.ResourcePath, request.UseDoubleEncoding, request.PathResources));
+                    canonicalRequest.Append(AWSSDKUtils.CanonicalizeResourcePathV2(request.Endpoint, request.ResourcePath, request.UseDoubleEncoding, request.GetPathResourcesIfCreated()));
                     canonicalRequest.Append('\n');
                     canonicalRequest.Append(canonicalParameters);
                     canonicalRequest.Append('\n');
@@ -983,7 +985,8 @@ namespace Amazon.Runtime.Internal.Auth
             // If unsigned payload, set the appropriate magic string in the header and return it
             if (request.DisablePayloadSigning != null ? request.DisablePayloadSigning.Value : !signPayload)
             {
-                if (request.TrailingHeaders?.Count > 0)
+                var trailingHeaders = request.GetTrailingHeadersIfCreated();
+                if (trailingHeaders?.Count > 0)
                 {
                     // Set X-Amz-Decoded-Content-Length with the true size of the data
                     request.Headers[HeaderKeys.XAmzDecodedContentLengthHeader] = request.Headers[HeaderKeys.ContentLengthHeader];
@@ -991,7 +994,7 @@ namespace Amazon.Runtime.Internal.Auth
                     // Substitute the originally declared content length with the inflated length due to trailing headers
                     var originalContentLength = long.Parse(request.Headers[HeaderKeys.ContentLengthHeader], CultureInfo.InvariantCulture);
                     request.Headers[HeaderKeys.ContentLengthHeader]
-                        = TrailingHeadersWrapperStream.CalculateLength(request.TrailingHeaders, request.SelectedChecksum, originalContentLength).ToString(CultureInfo.InvariantCulture);
+                        = TrailingHeadersWrapperStream.CalculateLength(trailingHeaders, request.SelectedChecksum, originalContentLength).ToString(CultureInfo.InvariantCulture);
 
                     SetContentEncodingHeader(request);
 
@@ -1532,15 +1535,16 @@ namespace Amazon.Runtime.Internal.Auth
         {
             var parametersToCanonicalize = new List<KeyValuePair<string, string>>();
 
-            if (request.SubResources != null && request.SubResources.Count > 0)
+            var subResources = request.GetSubResourcesIfCreated();
+            if (subResources != null && subResources.Count > 0)
             {
-                foreach (var subResource in request.SubResources)
+                foreach (var subResource in subResources)
                 {
                     parametersToCanonicalize.Add(new KeyValuePair<string,string>(subResource.Key, subResource.Value));
                 }
             }
 
-            if (request.UseQueryString && request.Parameters != null && request.Parameters.Count > 0)
+            if (request.UseQueryString && request.HasParameters())
             {
                 var requestParameters = request.ParameterCollection.GetSortedParametersList();
                 foreach (var queryParameter in requestParameters.Where(queryParameter => queryParameter.Value != null))

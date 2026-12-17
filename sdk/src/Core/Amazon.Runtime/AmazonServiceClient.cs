@@ -276,6 +276,9 @@ namespace Amazon.Runtime
         protected void ProcessRequestHandlers(IExecutionContext executionContext)
         {
             var request = executionContext.RequestContext.Request;
+            if (mBeforeRequestEvent == null && (request.OriginalRequest == null || request.OriginalRequest.mBeforeRequestEvent == null))
+                return;
+
             WebServiceRequestEventArgs args = WebServiceRequestEventArgs.Create(request);
 
             if (request.OriginalRequest != null)
@@ -487,11 +490,12 @@ namespace Amazon.Runtime
             {
                 if (resourcePath.StartsWith("/", StringComparison.Ordinal))
                     resourcePath = resourcePath.Substring(1);
-                resourcePath = AWSSDKUtils.ResolveResourcePathV2(resourcePath, internalRequest.PathResources);
+                resourcePath = AWSSDKUtils.ResolveResourcePathV2(resourcePath, internalRequest.GetPathResourcesIfCreated());
             }
 
-            bool hasSubResources = internalRequest.SubResources?.Count > 0;
-            bool hasQueryParams = internalRequest.UseQueryString && internalRequest.Parameters?.Count > 0;
+            var subResources = internalRequest.GetSubResourcesIfCreated();
+            bool hasSubResources = subResources?.Count > 0;
+            bool hasQueryParams = internalRequest.UseQueryString && internalRequest.HasParameters();
             string parameterizedPath;
 
             if (!hasSubResources && !hasQueryParams)
@@ -509,7 +513,7 @@ namespace Amazon.Runtime
 
                 if (hasSubResources)
                 {
-                    foreach (var subResource in internalRequest.SubResources)
+                    foreach (var subResource in subResources)
                     {
                         sb.AppendFormat("{0}{1}", delim, subResource.Key);
                         if (subResource.Value != null)

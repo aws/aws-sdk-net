@@ -640,5 +640,65 @@ namespace AWSSDK.UnitTests
                 return results;
             }
         }
+
+        [TestMethod]
+        public void UserAgentDetails_PreservesOrderDeduplicatesAndHandlesOverflowBeyondFourItems()
+        {
+            var details = new UserAgentDetails();
+            for (int i = 1; i <= 6; i++)
+            {
+                details.AddUserAgentComponent($"comp/{i}");
+                details.AddUserAgentComponent($" comp/{i} "); // duplicate with whitespace
+                details.AddFeature(new UserAgentFeatureId($"F{i}"));
+                details.AddFeature(new UserAgentFeatureId($"F{i}")); // duplicate
+            }
+
+            Assert.AreEqual("comp/1 comp/2 comp/3 comp/4 comp/5 comp/6", details.GetCustomUserAgentComponents());
+            CollectionAssert.AreEqual(new[] { "F1", "F2", "F3", "F4", "F5", "F6" }, details.TrackedFeatureIds.ToArray());
+            Assert.AreEqual("comp/1 comp/2 comp/3 comp/4 comp/5 comp/6 m/F1,F2,F3,F4,F5,F6", details.GenerateUserAgentWithMetrics());
+
+            var generated = details.CreateGeneratedUserAgent();
+            Assert.IsTrue(details.Matches(generated));
+
+            details.AddFeature(new UserAgentFeatureId("F7"));
+            Assert.IsFalse(details.Matches(generated));
+        }
+
+        [TestMethod]
+        public void ReplaceInvalidUserAgentCharacters_FastPathMatchesRegexForValidAndInvalidInputs()
+        {
+            var valid = "aws-sdk-dotnet-core/4.0 ua/2.1 os/linux#6.8 lang/dotnet#10.0 md/ClientAsync cfg/init-coll#0";
+            Assert.AreSame(valid, Amazon.Util.Internal.InternalSDKUtils.ReplaceInvalidUserAgentCharacters(valid));
+            Assert.AreEqual("foo-bar-baz", Amazon.Util.Internal.InternalSDKUtils.ReplaceInvalidUserAgentCharacters("foo(bar)baz"));
+            Assert.AreEqual("a-b", Amazon.Util.Internal.InternalSDKUtils.ReplaceInvalidUserAgentCharacters("a@b"));
+        }
+
+        [TestMethod]
+        public void DefaultRequest_LazyCollectionsInitializeOnAccess()
+        {
+            var req = new DefaultRequest(new ListObjectsV2Request(), "Amazon.S3");
+            Assert.IsFalse(req.HasParameters);
+            Assert.IsNull(req.SubResourcesIfCreated);
+            Assert.IsNull(req.PathResourcesIfCreated);
+            Assert.IsNull(req.TrailingHeadersIfCreated);
+
+            req.Parameters["k"] = "v";
+            Assert.IsTrue(req.HasParameters);
+            Assert.AreEqual("v", req.Parameters["k"]);
+
+            req.AddSubResource("acl");
+            Assert.IsNotNull(req.SubResourcesIfCreated);
+            Assert.IsTrue(req.SubResources.ContainsKey("acl"));
+
+            req.AddPathResource("{Key}", "obj");
+            Assert.IsNotNull(req.PathResourcesIfCreated);
+            Assert.AreEqual("obj", req.PathResources["{Key}"]);
+
+            req.TrailingHeaders["x-amz-checksum-crc32"] = "abc";
+            Assert.IsNotNull(req.TrailingHeadersIfCreated);
+            Assert.AreEqual("abc", req.TrailingHeaders["x-amz-checksum-crc32"]);
+
+            Assert.IsNotNull(req.EventHeaders);
+        }
     }
 }

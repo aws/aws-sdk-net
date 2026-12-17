@@ -13,8 +13,9 @@
  * permissions and limitations under the License.
  */
 
-using System.Text;
+using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace Amazon.Runtime.Internal.UserAgent
 {
@@ -26,13 +27,13 @@ namespace Amazon.Runtime.Internal.UserAgent
     public class UserAgentDetails
     {
         private const int MaxSizeBytes = 1024; // 1 KB size limit
-        private readonly HashSet<string> _trackedFeatureIds = new HashSet<string>();
-        private readonly HashSet<string> _userAgentCustomComponents = new HashSet<string>();
+        private CompactStringSet _trackedFeatureIds;
+        private CompactStringSet _userAgentCustomComponents;
 
         /// <summary>
         /// Gets the list of tracked feature IDs.
         /// </summary>
-        public IEnumerable<string> TrackedFeatureIds => _trackedFeatureIds;
+        public IEnumerable<string> TrackedFeatureIds => _trackedFeatureIds.ToEnumerable();
 
         /// <summary>
         /// Adds a component to the user-agent string. 
@@ -62,7 +63,7 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// </summary>
         public string GetCustomUserAgentComponents()
         {
-            return string.Join(" ", _userAgentCustomComponents);
+            return _userAgentCustomComponents.Join(" ");
         }
 
         /// <summary>
@@ -71,7 +72,7 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// <returns>The final user-agent string including metrics data.</returns>
         public string GenerateUserAgentWithMetrics()
         {
-            var customComponents = string.Join(" ", _userAgentCustomComponents);
+            var customComponents = _userAgentCustomComponents.Join(" ");
             if (_trackedFeatureIds.Count == 0)
             {
                 return customComponents;
@@ -85,11 +86,10 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// </summary>
         internal GeneratedUserAgent CreateGeneratedUserAgent()
         {
-            var components = new string[_userAgentCustomComponents.Count];
-            _userAgentCustomComponents.CopyTo(components);
-            var featureIds = new string[_trackedFeatureIds.Count];
-            _trackedFeatureIds.CopyTo(featureIds);
-            return new GeneratedUserAgent(components, featureIds, GenerateUserAgentWithMetrics());
+            return new GeneratedUserAgent(
+                _userAgentCustomComponents.ToArray(),
+                _trackedFeatureIds.ToArray(),
+                GenerateUserAgentWithMetrics());
         }
 
         /// <summary>
@@ -99,22 +99,8 @@ namespace Amazon.Runtime.Internal.UserAgent
         internal bool Matches(GeneratedUserAgent cached)
         {
             return cached != null &&
-                SequenceEqual(_userAgentCustomComponents, cached.Components) &&
-                SequenceEqual(_trackedFeatureIds, cached.FeatureIds);
-        }
-
-        private static bool SequenceEqual(HashSet<string> set, string[] values)
-        {
-            if (set.Count != values.Length)
-                return false;
-
-            int i = 0;
-            foreach (var item in set)
-            {
-                if (!string.Equals(item, values[i++], System.StringComparison.Ordinal))
-                    return false;
-            }
-            return true;
+                _userAgentCustomComponents.SequenceEqual(cached.Components) &&
+                _trackedFeatureIds.SequenceEqual(cached.FeatureIds);
         }
 
         /// <summary>
@@ -124,13 +110,18 @@ namespace Amazon.Runtime.Internal.UserAgent
         /// </summary>
         internal void MergeFrom(UserAgentDetails source)
         {
+            if (source == null)
+                return;
+
             if (source._userAgentCustomComponents.Count > 0)
             {
                 AddUserAgentComponent(source.GetCustomUserAgentComponents());
             }
-            foreach (var featureId in source._trackedFeatureIds)
+
+            int featureCount = source._trackedFeatureIds.Count;
+            for (int i = 0; i < featureCount; i++)
             {
-                _trackedFeatureIds.Add(featureId);
+                _trackedFeatureIds.Add(source._trackedFeatureIds[i]);
             }
         }
 
@@ -145,7 +136,7 @@ namespace Amazon.Runtime.Internal.UserAgent
             {
                 return string.Empty;
             }
-            var metricsString = "m/" + string.Join(",", _trackedFeatureIds);
+            var metricsString = "m/" + _trackedFeatureIds.Join(",");
             metricsString = TruncateToSize(metricsString);
 
             return metricsString;
@@ -171,6 +162,107 @@ namespace Amazon.Runtime.Internal.UserAgent
             }
 
             return Encoding.UTF8.GetString(bytes, 0, cutOffIndex - 1); // Remove last comma
+        }
+
+        /// <summary>
+        /// Insertion-ordered string set storing up to 4 items inline without heap allocations,
+        /// spilling to a list for larger sets. Typical AWS requests track 2-4 components and 2-4 feature IDs.
+        /// </summary>
+        private struct CompactStringSet
+        {
+            private string _item0;
+            private string _item1;
+            private string _item2;
+            private string _item3;
+            private List<string> _overflow;
+            private int _count;
+
+            public int Count => _count;
+
+            public string this[int index] => index switch
+            {
+                0 => _item0,
+                1 => _item1,
+                2 => _item2,
+                3 => _item3,
+                _ => _overflow[index - 4]
+            };
+
+            public void Add(string value)
+            {
+                for (int i = 0; i < _count; i++)
+                {
+                    if (string.Equals(this[i], value, StringComparison.Ordinal))
+                        return;
+                }
+
+                switch (_count)
+                {
+                    case 0: _item0 = value; break;
+                    case 1: _item1 = value; break;
+                    case 2: _item2 = value; break;
+                    case 3: _item3 = value; break;
+                    default:
+                        _overflow ??= new List<string>(4);
+                        _overflow.Add(value);
+                        break;
+                }
+                _count++;
+            }
+
+            public bool SequenceEqual(string[] values)
+            {
+                if (_count != values.Length)
+                    return false;
+
+                for (int i = 0; i < _count; i++)
+                {
+                    if (!string.Equals(this[i], values[i], StringComparison.Ordinal))
+                        return false;
+                }
+                return true;
+            }
+
+            public string[] ToArray()
+            {
+                if (_count == 0)
+                    return Array.Empty<string>();
+
+                var result = new string[_count];
+                for (int i = 0; i < _count; i++)
+                {
+                    result[i] = this[i];
+                }
+                return result;
+            }
+
+            public IEnumerable<string> ToEnumerable()
+            {
+                if (_count == 0)
+                    return Array.Empty<string>();
+
+                return ToArray();
+            }
+
+            public string Join(string separator)
+            {
+                switch (_count)
+                {
+                    case 0: return string.Empty;
+                    case 1: return _item0;
+                    case 2: return string.Concat(_item0, separator, _item1);
+                    case 3: return string.Concat(_item0, separator, _item1, separator, _item2);
+                    default:
+                        var sb = new StringBuilder();
+                        sb.Append(_item0);
+                        for (int i = 1; i < _count; i++)
+                        {
+                            sb.Append(separator);
+                            sb.Append(this[i]);
+                        }
+                        return sb.ToString();
+                }
+            }
         }
     }
 

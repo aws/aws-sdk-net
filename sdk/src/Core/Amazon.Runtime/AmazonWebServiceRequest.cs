@@ -26,7 +26,14 @@ namespace Amazon.Runtime
         private readonly object _lock = new object();
 
         internal RequestEventHandler mBeforeRequestEvent;
-        UserAgentDetails Amazon.Runtime.Internal.IAmazonWebServiceRequest.UserAgentDetails { get; } = new UserAgentDetails();
+        private UserAgentDetails _userAgentDetails;
+#pragma warning disable CA1033
+        UserAgentDetails Amazon.Runtime.Internal.IAmazonWebServiceRequest.UserAgentDetails
+        {
+            get { return _userAgentDetails ?? (_userAgentDetails = new UserAgentDetails()); }
+        }
+#pragma warning restore CA1033
+        internal UserAgentDetails UserAgentDetailsIfCreated => _userAgentDetails;
 
         internal event RequestEventHandler BeforeRequestEvent
         {

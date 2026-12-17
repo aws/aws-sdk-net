@@ -594,7 +594,8 @@ namespace Amazon.Runtime.Internal
             var requestHasConfigForChunkStream = wrappedRequest.UseChunkEncoding && (wrappedRequest.AWS4SignerResult != null || wrappedRequest.AWS4aSignerResult != null);
             var hasTransferEncodingHeader = wrappedRequest.Headers.ContainsKey(HeaderKeys.TransferEncodingHeader);
             var isTransferEncodingHeaderChunked = hasTransferEncodingHeader && wrappedRequest.Headers[HeaderKeys.TransferEncodingHeader] == "chunked";
-            var hasTrailingHeaders = wrappedRequest.TrailingHeaders?.Count > 0;
+            var trailingHeaders = wrappedRequest.GetTrailingHeadersIfCreated();
+            var hasTrailingHeaders = trailingHeaders != null && trailingHeaders.Count > 0;
 
             // The goal of this logic is to wrap the request's ContentStream with:
             //   ChunkedUploadWrapperStream - if using chunked signing (with or without trailing checksums)
@@ -691,9 +692,11 @@ namespace Amazon.Runtime.Internal
             if (requestContext.Request.SignatureVersion == SignatureVersion.SigV4a)
                 requestContext.UserAgentDetails.AddFeature(UserAgentFeatureId.SIGV4A_SIGNING);
 
-            var originalRequest = (IAmazonWebServiceRequest)requestContext.OriginalRequest;
-
-            requestContext.UserAgentDetails.MergeFrom(originalRequest.UserAgentDetails);
+            var originalRequestDetails = requestContext.OriginalRequest?.UserAgentDetailsIfCreated;
+            if (originalRequestDetails != null)
+            {
+                requestContext.UserAgentDetails.MergeFrom(originalRequestDetails);
+            }
 
             var metricsUserAgent = GetUserAgent(requestContext.UserAgentDetails);
             Logger.DebugFormat("User-Agent Header: {0}", metricsUserAgent);
