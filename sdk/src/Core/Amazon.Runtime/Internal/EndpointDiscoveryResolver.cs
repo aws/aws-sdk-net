@@ -124,7 +124,11 @@ namespace Amazon.Runtime.Internal
                 endpoints = InvokeEndpointOperation();
                 if (endpoints != null && endpoints.Count > 0)
                 {
-                    _cache.AddOrUpdate(cacheKey, endpoints);
+                    // Cache writes take the evict path's lock, so an eviction cannot put back the list these replace.
+                    lock (objectCacheLock)
+                    {
+                        _cache.AddOrUpdate(cacheKey, endpoints);
+                    }
                 }
                 else
                 {
@@ -136,7 +140,10 @@ namespace Amazon.Runtime.Internal
                         //excessively sent.
                         var cacheEndpoints = new List<DiscoveryEndpointBase>();
                         cacheEndpoints.Add(new DiscoveryEndpoint(null, 1));            
-                        _cache.AddOrUpdate(cacheKey, cacheEndpoints);
+                        lock (objectCacheLock)
+                        {
+                            _cache.AddOrUpdate(cacheKey, cacheEndpoints);
+                        }
                     }
                     _logger.DebugFormat("The request to discover endpoints did not return any endpoints.");
                 }
@@ -188,22 +195,32 @@ namespace Amazon.Runtime.Internal
                 var testAddress = evictUri.ToString();
                 lock (objectCacheLock)
                 {
+                    // Other requests enumerate the cached list without this lock, so replace it instead of modifying it.
+                    endpoints = GetDiscoveryEndpointsFromCache(cacheKey);
+                    if (endpoints == null)
+                    {
+                        return null;
+                    }
+
                     for (var i = 0; i < endpoints.Count; i++)
                     {
                         var endpoint = endpoints[i];
                         if (endpoint.Address != null && endpoint.Address.Equals(testAddress, StringComparison.OrdinalIgnoreCase))
                         {
-                            endpoints.RemoveAt(i);
+                            var remaining = new List<DiscoveryEndpointBase>(endpoints);
+                            remaining.RemoveAt(i);
+                            if (remaining.Count == 0)
+                            {
+                                _cache.Evict(cacheKey);
+                                return null;
+                            }
+
+                            _cache.AddOrUpdate(cacheKey, remaining);
+                            endpoints = remaining;
                             break;
                         }
                     }
                 }
-
-                if (endpoints.Count == 0)
-                {
-                    _cache.Evict(cacheKey);
-                    return null;
-                }                
             }
 
             //Check to see if we have cached endpoints            

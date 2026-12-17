@@ -149,6 +149,31 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Runtime")]
+        public void EvictDoesNotModifyEndpointsBeingEnumerated()
+        {
+            var resolver = new EndpointDiscoveryResolver(SetupConfig(), Logger.GetLogger(typeof(EndpointDiscoveryTests)));
+            Func<IList<DiscoveryEndpointBase>> fetch = () => new List<DiscoveryEndpointBase>
+            {
+                new DiscoveryEndpoint("https://a.example.com/", 60),
+                new DiscoveryEndpoint("https://b.example.com/", 60)
+            };
+            var context = new EndpointOperationContext(CACHEKEY, string.Empty, new EndpointDiscoveryData(true), false, null);
+            var evictContext = new EndpointOperationContext(CACHEKEY, string.Empty, new EndpointDiscoveryData(true), true, new Uri("https://b.example.com/"));
+
+            using (var enumerator = resolver.ResolveEndpoints(context, fetch).GetEnumerator())
+            {
+                Assert.IsTrue(enumerator.MoveNext());
+                resolver.ResolveEndpoints(evictContext, fetch);
+                Assert.IsTrue(enumerator.MoveNext());
+            }
+
+            CollectionAssert.AreEqual(new[] { "https://a.example.com/" },
+                resolver.ResolveEndpoints(context, fetch).Select(e => e.Address).ToList());
+        }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
         public void RequiredWithIdentifiers()
         {
             var config = SetupConfig();

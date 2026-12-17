@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Fixed endpoint discovery requests intermittently failing with \"Collection was modified\" when another request evicted an invalid discovered endpoint at the same time."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}
