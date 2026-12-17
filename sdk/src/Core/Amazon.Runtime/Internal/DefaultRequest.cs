@@ -376,7 +376,9 @@ namespace Amazon.Runtime.Internal
                 {
                     var memory = pooledStream.Content;
 #if NET8_0_OR_GREATER
-                    byte[] payloadHashBytes = System.Security.Cryptography.SHA256.HashData(memory.Span);
+                    Span<byte> payloadHashBytes = stackalloc byte[System.Security.Cryptography.SHA256.HashSizeInBytes];
+                    System.Security.Cryptography.SHA256.HashData(memory.Span, payloadHashBytes);
+                    this.contentStreamHash = AWSSDKUtils.ToHex(payloadHashBytes, true);
 #else
                     byte[] payloadHashBytes;
                     if (System.Runtime.InteropServices.MemoryMarshal.TryGetArray(memory, out var segment))
@@ -387,8 +389,8 @@ namespace Amazon.Runtime.Internal
                     {
                         payloadHashBytes = CryptoUtilFactory.CryptoInstance.ComputeSHA256Hash(memory.ToArray());
                     }
-#endif
                     this.contentStreamHash = AWSSDKUtils.ToHex(payloadHashBytes, true);
+#endif
                 }
                 else
 #endif
