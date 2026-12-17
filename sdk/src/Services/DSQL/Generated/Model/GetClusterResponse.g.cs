@@ -170,8 +170,8 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property MultiRegionProperties. 
         /// <para>
-        /// Returns the current multi-Region cluster configuration, including witness region and
-        /// linked cluster information.
+        /// The current multi-Region cluster configuration, which includes the linked clusters
+        /// and, for a cluster that has a witness Region, the witness Region.
         /// </para>
         /// </summary>
         public MultiRegionProperties MultiRegionProperties { get; set; }

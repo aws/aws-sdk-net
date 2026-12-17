@@ -30,16 +30,18 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DSQL.Model
 {
     /// <summary>
-    /// Defines the structure for multi-Region cluster configurations, containing the witness
-    /// region and linked cluster settings.
+    /// Defines the structure for multi-Region cluster configurations, including the set of
+    /// linked clusters and, for a cluster that has a witness Region, the witness Region.
     /// </summary>
     public partial class MultiRegionProperties
     {
         /// <summary>
         /// Gets and sets the property Clusters. 
         /// <para>
-        /// The set of peered clusters that form the multi-Region cluster configuration. Each
-        /// peered cluster represents a database instance in a different Amazon Web Services Region.
+        /// The Amazon Resource Names (ARNs) of the clusters in the multi-Region cluster, one
+        /// cluster per Amazon Web Services Region. In a request, specify the ARNs of the peer
+        /// clusters. <i>GetCluster</i> returns the ARNs of all the clusters in the multi-Region
+        /// cluster, including the cluster that you requested.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data
@@ -56,10 +58,61 @@ namespace Amazon.DSQL.Model
         internal bool IsSetClusters() => this.Clusters != null && (this.Clusters.Count > 0 || !AWSConfigs.InitializeCollections);
 
         /// <summary>
+        /// Gets and sets the property MultiRegionEnabled. 
+        /// <para>
+        /// Specifies whether to create the cluster as part of a multi-Region cluster. To create
+        /// a multi-Region cluster that has three peer Regions and no witness Region, set this
+        /// property to <c>true</c> and omit <c>witnessRegion</c>. The cluster stays in the <c>PENDING_SETUP</c>
+        /// state until you peer it with the other clusters by using <i>UpdateCluster</i>. For
+        /// the steps, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/multi-region-aws-cli.html#creating-three-region-clusters">Create
+        /// a three-Region cluster</a> in the <i>Aurora DSQL User Guide</i>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Specify this property only in requests. <i>GetCluster</i> doesn't return <c>multiRegionEnabled</c>.
+        /// </para>
+        ///  
+        /// <para>
+        /// Aurora DSQL rejects the request in the following cases:
+        /// </para>
+        ///  <ul> <li> 
+        /// <para>
+        /// You provide <c>multiRegionProperties</c> without <c>multiRegionEnabled</c>, a <c>witnessRegion</c>,
+        /// or <c>clusters</c>. To create a single-Region cluster, omit <c>multiRegionProperties</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// In <i>CreateCluster</i>, you set <c>multiRegionEnabled</c> to <c>false</c> and also
+        /// provide a <c>witnessRegion</c> or a non-empty <c>clusters</c> list.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// In <i>UpdateCluster</i>, you set <c>multiRegionEnabled</c> to <c>false</c>.
+        /// </para>
+        ///  </li> </ul> 
+        /// <para>
+        /// Removing <c>multiRegionProperties</c> doesn't change a multi-Region cluster into a
+        /// single-Region cluster.
+        /// </para>
+        /// </summary>
+        public bool? MultiRegionEnabled { get; set; }
+
+        /// <summary>
+        /// Checks to see if the MultiRegionEnabled property is set.
+        /// </summary>
+        internal bool IsSetMultiRegionEnabled() => this.MultiRegionEnabled.HasValue;
+
+        /// <summary>
         /// Gets and sets the property WitnessRegion. 
         /// <para>
         /// The Amazon Web Services Region that serves as the witness region for a multi-Region
         /// cluster. The witness Region helps maintain cluster consistency and quorum.
+        /// </para>
+        ///  
+        /// <para>
+        /// This property applies only to a multi-Region cluster that has two peer Regions and
+        /// a witness Region. A multi-Region cluster that has three peer Regions has no witness
+        /// Region and doesn't include this property.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 50)]

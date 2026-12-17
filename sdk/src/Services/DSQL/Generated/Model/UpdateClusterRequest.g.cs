@@ -32,16 +32,16 @@ namespace Amazon.DSQL.Model
     /// <summary>
     /// Container for the parameters to the UpdateCluster operation. The <i>UpdateCluster</i>
     /// API allows you to modify both single-Region and multi-Region cluster configurations.
-    /// With the <i>multiRegionProperties</i> parameter, you can set the witness Region and
-    /// peer clusters of a multi-Region cluster. <note> <para> <i>UpdateCluster</i> accepts
-    /// <i>multiRegionProperties</i> when a multi-Region cluster is in the <c>PENDING_SETUP</c>
-    /// state. After peering completes, <i>UpdateCluster</i> rejects any request that includes
-    /// <i>multiRegionProperties</i>. To use a different witness Region or peer clusters,
-    /// create a new multi-Region cluster. </para> <para> Note that updating multi-Region
-    /// clusters requires additional IAM permissions beyond those needed for standard cluster
-    /// updates, as detailed in the Permissions section. </para> </note> <para> <b>Required
-    /// permissions</b> </para> <dl> <dt>dsql:UpdateCluster</dt> <dd> <para> Permission to
-    /// update a DSQL cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+    /// Use the <i>multiRegionProperties</i> parameter to set the peer clusters of a multi-Region
+    /// cluster. For a cluster that has a witness Region, you can also set the witness Region.
+    /// <note> <para> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region
+    /// cluster is in the <c>PENDING_SETUP</c> state. After peering completes, <i>UpdateCluster</i>
+    /// rejects any request that includes <i>multiRegionProperties</i>. To use a different
+    /// witness Region or peer clusters, create a new multi-Region cluster. </para> <para>
+    /// Note that updating multi-Region clusters requires additional IAM permissions beyond
+    /// those needed for standard cluster updates, as detailed in the Permissions section.
+    /// </para> </note> <para> <b>Required permissions</b> </para> <dl> <dt>dsql:UpdateCluster</dt>
+    /// <dd> <para> Permission to update a DSQL cluster. </para> <para> Resources: <c>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
     /// </c> </para> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd>
     /// <para> With this permission, you can set the cluster's recovery period. You need this
     /// permission when you specify <c>recoveryPeriodInDays</c>. </para> <para> Resources:

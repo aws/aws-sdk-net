@@ -56,6 +56,12 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                 context.Writer.WriteEndArray();
             }
 
+            if (requestObject.IsSetMultiRegionEnabled())
+            {
+                context.Writer.WritePropertyName("multiRegionEnabled");
+                context.Writer.WriteBooleanValue(requestObject.MultiRegionEnabled.Value);
+            }
+
             if (requestObject.IsSetWitnessRegion())
             {
                 context.Writer.WritePropertyName("witnessRegion");

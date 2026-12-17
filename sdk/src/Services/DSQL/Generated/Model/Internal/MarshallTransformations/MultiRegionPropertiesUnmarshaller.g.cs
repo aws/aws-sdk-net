@@ -60,6 +60,13 @@ namespace Amazon.DSQL.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("multiRegionEnabled", targetDepth, ref reader))
+                {
+                    var unmarshaller = NullableBoolUnmarshaller.Instance;
+                    unmarshalledObject.MultiRegionEnabled = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("witnessRegion", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;

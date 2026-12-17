@@ -31,15 +31,15 @@ namespace Amazon.DSQL.Model
 {
     /// <summary>
     /// Container for the parameters to the CreateCluster operation. The CreateCluster API
-    /// allows you to create both single-Region clusters and multi-Region clusters. With the
-    /// addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with
-    /// witness Region support and establish peer relationships with clusters in other Regions
-    /// during creation. <note> <para> Creating multi-Region clusters requires additional
-    /// IAM permissions beyond those needed for single-Region clusters, as detailed in the
-    /// <b>Required permissions</b> section below. </para> </note> <para> <b>Required permissions</b>
-    /// </para> <dl> <dt>dsql:CreateCluster</dt> <dd> <para> Required to create a cluster.
-    /// </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c> </para>
-    /// </dd> <dt>dsql:TagResource</dt> <dd> <para> Permission to add tags to a resource.
+    /// allows you to create both single-Region clusters and multi-Region clusters. Use the
+    /// <i>multiRegionProperties</i> parameter to create a cluster that is part of a multi-Region
+    /// cluster. A multi-Region cluster has either two peer Regions and a witness Region,
+    /// or three peer Regions and no witness Region. <note> <para> Creating multi-Region clusters
+    /// requires additional IAM permissions beyond those needed for single-Region clusters,
+    /// as detailed in the <b>Required permissions</b> section below. </para> </note> <para>
+    /// <b>Required permissions</b> </para> <dl> <dt>dsql:CreateCluster</dt> <dd> <para> Required
+    /// to create a cluster. </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c>
+    /// </para> </dd> <dt>dsql:TagResource</dt> <dd> <para> Permission to add tags to a resource.
     /// </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c> </para>
     /// </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <para> Permission to configure multi-Region
     /// properties for a cluster. </para> <para> Resources: <c>arn:aws:dsql:region:account-id:cluster/*</c>
@@ -156,8 +156,9 @@ namespace Amazon.DSQL.Model
         /// <summary>
         /// Gets and sets the property MultiRegionProperties. 
         /// <para>
-        /// The configuration settings when creating a multi-Region cluster, including the witness
-        /// region and linked cluster properties.
+        /// Specifies the multi-Region cluster configuration for the new cluster, such as the
+        /// <c>multiRegionEnabled</c> setting, a witness Region, or a set of linked clusters.
+        /// The members you provide depend on the cluster's topology.
         /// </para>
         /// </summary>
         public MultiRegionProperties MultiRegionProperties { get; set; }

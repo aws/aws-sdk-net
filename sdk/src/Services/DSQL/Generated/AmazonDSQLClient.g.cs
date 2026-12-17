@@ -268,9 +268,9 @@ namespace Amazon.DSQL
 #if NETFRAMEWORK
         /// <summary>
         /// The CreateCluster API allows you to create both single-Region clusters and multi-Region
-        /// clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can
-        /// create a cluster with witness Region support and establish peer relationships with
-        /// clusters in other Regions during creation.
+        /// clusters. Use the <i>multiRegionProperties</i> parameter to create a cluster that
+        /// is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions
+        /// and a witness Region, or three peer Regions and no witness Region.
         /// 
         ///  <note> 
         /// <para>
@@ -405,9 +405,9 @@ namespace Amazon.DSQL
 
         /// <summary>
         /// The CreateCluster API allows you to create both single-Region clusters and multi-Region
-        /// clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can
-        /// create a cluster with witness Region support and establish peer relationships with
-        /// clusters in other Regions during creation.
+        /// clusters. Use the <i>multiRegionProperties</i> parameter to create a cluster that
+        /// is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions
+        /// and a witness Region, or three peer Regions and no witness Region.
         /// 
         ///  <note> 
         /// <para>
@@ -1690,8 +1690,9 @@ namespace Amazon.DSQL
 #if NETFRAMEWORK
         /// <summary>
         /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
-        /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set
-        /// the witness Region and peer clusters of a multi-Region cluster.
+        /// cluster configurations. Use the <i>multiRegionProperties</i> parameter to set the
+        /// peer clusters of a multi-Region cluster. For a cluster that has a witness Region,
+        /// you can also set the witness Region.
         /// 
         ///  <note> 
         /// <para>
@@ -1849,8 +1850,9 @@ namespace Amazon.DSQL
 
         /// <summary>
         /// The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region
-        /// cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set
-        /// the witness Region and peer clusters of a multi-Region cluster.
+        /// cluster configurations. Use the <i>multiRegionProperties</i> parameter to set the
+        /// peer clusters of a multi-Region cluster. For a cluster that has a witness Region,
+        /// you can also set the witness Region.
         /// 
         ///  <note> 
         /// <para>
