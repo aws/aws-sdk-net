@@ -6,6 +6,7 @@ using AWSSDK_DotNet.UnitTests;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Net;
 
 namespace AWSSDK.UnitTests
@@ -454,6 +455,21 @@ namespace AWSSDK.UnitTests
                 Assert.AreEqual(newTokenBucketRate[request - 1], tokenBucket.LastNewTokenBucketRate, .000001);
             }
         }
+
+        [TestMethod]
+        [TestCategory("UnitTest")]
+        [TestCategory("Runtime")]
+        public void TokenBucketTimesWithMonotonicClock()
+        {
+            // The token bucket must read Stopwatch, not the system clock.
+            var tokenBucket = new TimestampTokenBucket();
+            var before = Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
+            var timestamp = tokenBucket.Timestamp;
+            var after = Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
+
+            Assert.IsTrue(before <= timestamp && timestamp <= after,
+                $"TokenBucket read {timestamp:F3} s, outside the Stopwatch readings {before:F3} s to {after:F3} s taken around it.");
+        }
     }
 
     public class MockAdaptiveRetryPolicy : AdaptiveRetryPolicy
@@ -594,5 +610,10 @@ namespace AWSSDK.UnitTests
         /// token bucket state after throttling errors.
         /// </summary>
         public bool IsTokenBucketEnabled => Enabled;
+    }
+
+    public class TimestampTokenBucket : TokenBucket
+    {
+        public double Timestamp => GetTimestamp();
     }
 }

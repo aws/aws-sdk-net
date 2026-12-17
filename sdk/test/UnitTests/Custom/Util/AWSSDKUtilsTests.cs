@@ -72,6 +72,19 @@ namespace AWSSDK.UnitTests
         [DataRow("input \r\ntext", "input text")]
         [DataRow("input\ttext", "input text")]
         [DataRow(" input text ", " input text ")]
+        [DataRow("input\u00A0text", "input text")]
+        [DataRow("input \u3000 text", "input text")]
+        [DataRow("input\u2028text", "input text")]
+        // Non-ASCII characters that are not whitespace, before and after whitespace to compress.
+        [DataRow("caf\u00E9  au\tlait", "caf\u00E9 au lait")]
+        [DataRow("a\u200Bb  c\u00E9", "a\u200Bb c\u00E9")]
+        // Values longer than one vector width, with the whitespace to compress near the end.
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end\tvalue", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end value")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end  value", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end value")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0\u00A0end", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end")]
+        // Existing behavior: a value that starts with a whitespace character other than ' ' is returned unchanged.
+        [DataRow("\tinput  text", "\tinput  text")]
+        [DataRow("\u00A0input\ttext", "\u00A0input\ttext")]
         public void CompressSpaces_ReplacesWhitespaceWithSingleSpace_WhenInputContainsVariousWhitespaceCharacters(string inputText, string expected)
         {
             var compressed = AWSSDKUtils.CompressSpaces(inputText);
@@ -81,9 +94,10 @@ namespace AWSSDK.UnitTests
         [TestMethod]
         [TestCategory("UnitTest")]
         [TestCategory("Util")]
-        public void CompressSpaces_ReturnsSameString_WhenInputContainsSingleSpaceOnly()
+        [DataRow("input text")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0")]
+        public void CompressSpaces_ReturnsSameString_WhenInputContainsSingleSpaceOnly(string input)
         {
-            const string input = "input text";
             var compressed = AWSSDKUtils.CompressSpaces(input);
             Assert.AreSame(input, compressed);
         }
@@ -99,6 +113,11 @@ namespace AWSSDK.UnitTests
         [DataRow("   AB  C D  ", "AB C D")]
         [DataRow("A  B C  D  ", "A B C D")]
         [DataRow("  ", "")]
+        [DataRow("hello\u00A0world", "hello world")]
+        [DataRow("  \u00A0hello\u2003 world\t", "hello world")]
+        [DataRow("aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end\tvalue  ", "aws-sdk-dotnet-coreclr/4.0.0.0 ua/2.0 os/linux lang/.NET_Core#10.0 md/aws-sdk-dotnet-core#4.0.0.0 end value")]
+        // Existing behavior: a value that starts with a whitespace character other than ' ' is only trimmed.
+        [DataRow("\thello  world", "hello  world")]
         public void CompressSpaces_TrimsLeadingAndTrailing_WhenTrimIsTrue(string inputText, string expected)
         {
             var compressed = AWSSDKUtils.CompressSpaces(inputText, trim: true);
@@ -593,6 +612,60 @@ namespace AWSSDK.UnitTests
             Assert.AreEqual(
                 AWSSDKUtils.ConvertToUnixEpochSecondsString(timestamp),
                 AWSSDKUtils.ConvertToUnixEpochSecondsDecimal(timestamp).ToString(CultureInfo.InvariantCulture));
+        }
+
+        /// <summary>
+        /// ResolveResourcePathV2 must give the same result as SplitResourcePathIntoSegmentsV2 followed by
+        /// JoinResourcePathSegmentsV2, which is how it was implemented before it was rewritten as a single pass.
+        /// </summary>
+        [TestCategory("UnitTest")]
+        [TestCategory("Util")]
+        [TestMethod]
+        public void ResolveResourcePathV2_WithPathResources_MatchesSplitAndJoin()
+        {
+            var paths = new[]
+            {
+                "/", "//", "a", "/a/b/c", "a/b/",
+                "2015-03-31/functions/{FunctionName}/invocations",
+                "{Bucket}/{Key+}", "{Key+}", "/{Key+}", "{Key+}/",
+                "prefix/{Id}/{Id}/suffix",
+                "literal with space/\u00FCmlaut/%25/+/:/~-._",
+                "{NotAKey}/{Id}", "Id/{Id}/ID", "a//{Id}//b",
+                "\uD83D\uDE00/{Id}/\uD800",
+            };
+            var values = new[]
+            {
+                null, "", "my-function", "photos/2024/summer/beach day.jpg", "/leading/and/trailing/", "//",
+                "a+b:c~d!e*f'g(h)i", "\u00FCmlaut/\u65E5\u672C/\uD83D\uDE00", "%2F already/encoded", "\uDC00lone/\uD800",
+                new string('x', 300) + "/" + new string('\u00E9', 200),
+            };
+
+            foreach (var path in paths)
+            {
+                foreach (var value in values)
+                {
+                    var dictionaries = new List<IDictionary<string, string>>
+                    {
+                        null,
+                        new Dictionary<string, string>(StringComparer.Ordinal) { { "{FunctionName}", value }, { "{Bucket}", "x/y z" }, { "{Id}", value } },
+                        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { "{id}", value }, { "{bucket}", "other" } },
+                        new SortedDictionary<string, string>(StringComparer.Ordinal) { { "{Id}", value }, { "{FunctionName}", "other" } },
+                        new Dictionary<string, string> { { "Id", value }, { "a", "other" } },
+                    };
+                    // A null greedy value throws on both paths, so greedy keys only get non-null values here.
+                    if (value != null)
+                    {
+                        dictionaries.Add(new Dictionary<string, string> { { "{Key+}", value }, { "{Bucket}", "x/y z" } });
+                        dictionaries.Add(new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { "{key+}", value } });
+                    }
+
+                    foreach (var d in dictionaries)
+                    {
+                        var expected = AWSSDKUtils.JoinResourcePathSegmentsV2(AWSSDKUtils.SplitResourcePathIntoSegmentsV2(path, d));
+                        Assert.AreEqual(expected, AWSSDKUtils.ResolveResourcePathV2(path, d), $"path '{path}'");
+                    }
+                }
+            }
         }
     }
 }
