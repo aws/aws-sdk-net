@@ -613,5 +613,59 @@ namespace AWSSDK.UnitTests
                 AWSSDKUtils.ConvertToUnixEpochSecondsString(timestamp),
                 AWSSDKUtils.ConvertToUnixEpochSecondsDecimal(timestamp).ToString(CultureInfo.InvariantCulture));
         }
+
+        /// <summary>
+        /// ResolveResourcePathV2 must give the same result as SplitResourcePathIntoSegmentsV2 followed by
+        /// JoinResourcePathSegmentsV2, which is how it was implemented before it was rewritten as a single pass.
+        /// </summary>
+        [TestCategory("UnitTest")]
+        [TestCategory("Util")]
+        [TestMethod]
+        public void ResolveResourcePathV2_WithPathResources_MatchesSplitAndJoin()
+        {
+            var paths = new[]
+            {
+                "/", "//", "a", "/a/b/c", "a/b/",
+                "2015-03-31/functions/{FunctionName}/invocations",
+                "{Bucket}/{Key+}", "{Key+}", "/{Key+}", "{Key+}/",
+                "prefix/{Id}/{Id}/suffix",
+                "literal with space/\u00FCmlaut/%25/+/:/~-._",
+                "{NotAKey}/{Id}", "Id/{Id}/ID", "a//{Id}//b",
+                "\uD83D\uDE00/{Id}/\uD800",
+            };
+            var values = new[]
+            {
+                null, "", "my-function", "photos/2024/summer/beach day.jpg", "/leading/and/trailing/", "//",
+                "a+b:c~d!e*f'g(h)i", "\u00FCmlaut/\u65E5\u672C/\uD83D\uDE00", "%2F already/encoded", "\uDC00lone/\uD800",
+                new string('x', 300) + "/" + new string('\u00E9', 200),
+            };
+
+            foreach (var path in paths)
+            {
+                foreach (var value in values)
+                {
+                    var dictionaries = new List<IDictionary<string, string>>
+                    {
+                        null,
+                        new Dictionary<string, string>(StringComparer.Ordinal) { { "{FunctionName}", value }, { "{Bucket}", "x/y z" }, { "{Id}", value } },
+                        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { "{id}", value }, { "{bucket}", "other" } },
+                        new SortedDictionary<string, string>(StringComparer.Ordinal) { { "{Id}", value }, { "{FunctionName}", "other" } },
+                        new Dictionary<string, string> { { "Id", value }, { "a", "other" } },
+                    };
+                    // A null greedy value throws on both paths, so greedy keys only get non-null values here.
+                    if (value != null)
+                    {
+                        dictionaries.Add(new Dictionary<string, string> { { "{Key+}", value }, { "{Bucket}", "x/y z" } });
+                        dictionaries.Add(new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { "{key+}", value } });
+                    }
+
+                    foreach (var d in dictionaries)
+                    {
+                        var expected = AWSSDKUtils.JoinResourcePathSegmentsV2(AWSSDKUtils.SplitResourcePathIntoSegmentsV2(path, d));
+                        Assert.AreEqual(expected, AWSSDKUtils.ResolveResourcePathV2(path, d), $"path '{path}'");
+                    }
+                }
+            }
+        }
     }
 }

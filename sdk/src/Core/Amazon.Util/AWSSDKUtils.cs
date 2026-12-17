@@ -836,7 +836,19 @@ namespace Amazon.Util
             {
                 return resourcePath; 
             }
-            return JoinResourcePathSegmentsV2(SplitResourcePathIntoSegmentsV2(resourcePath, pathResources));
+
+            // With no labels to resolve every segment is a literal, encoded with the path character set. That set
+            // keeps '/', and the encoder works byte by byte, so encoding the whole path at once gives the same string
+            // as splitting it at '/', encoding each segment and joining them with '/'.
+            if (pathResources == null || pathResources.Count == 0)
+            {
+                return UrlEncode(resourcePath, true);
+            }
+
+            // Same one-pass builder the signer uses, without the second encoding. It returns null for a null
+            // greedy label value, and the segment-list path then throws exactly as before.
+            return TryBuildCanonicalResourcePath(resourcePath, false, pathResources)
+                ?? JoinResourcePathSegmentsV2(SplitResourcePathIntoSegmentsV2(resourcePath, pathResources));
         }
 
         /// <summary>
