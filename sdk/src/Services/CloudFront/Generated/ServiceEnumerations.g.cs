@@ -2248,6 +2248,72 @@ namespace Amazon.CloudFront
     }
 
     /// <summary>
+    /// Constants used for properties of type StatusReasonCode.
+    /// </summary>
+    public class StatusReasonCode : ConstantClass
+    {
+        /// <summary>
+        /// Constant DomainControlNotEstablished for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode DomainControlNotEstablished = new StatusReasonCode("domain-control-not-established");
+
+        /// <summary>
+        /// Constant HttpOnlyExpiredDistributionCertificate for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode HttpOnlyExpiredDistributionCertificate = new StatusReasonCode("http-only-expired-distribution-certificate");
+
+        /// <summary>
+        /// Constant HttpOnlyExpiredTenantCertificate for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode HttpOnlyExpiredTenantCertificate = new StatusReasonCode("http-only-expired-tenant-certificate");
+
+        /// <summary>
+        /// Constant HttpOnlyNoCoveringCertificate for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode HttpOnlyNoCoveringCertificate = new StatusReasonCode("http-only-no-covering-certificate");
+
+        /// <summary>
+        /// Constant HttpsDistributionCertificate for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode HttpsDistributionCertificate = new StatusReasonCode("https-distribution-certificate");
+
+        /// <summary>
+        /// Constant HttpsTenantCertificate for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode HttpsTenantCertificate = new StatusReasonCode("https-tenant-certificate");
+
+        /// <summary>
+        /// Constant NotEvaluated for StatusReasonCode
+        /// </summary>
+        public static readonly StatusReasonCode NotEvaluated = new StatusReasonCode("not-evaluated");
+
+        /// <summary>
+        /// Constructs a custom StatusReasonCode for a value not among the defined constants.
+        /// </summary>
+        public StatusReasonCode(string value) : base(value) { }
+
+        /// <summary>
+        /// Finds the constant for the unique value.
+        /// </summary>
+        /// <param name="value">The unique value for the constant</param>
+        /// <returns>The constant for the unique value</returns>
+        public static StatusReasonCode FindValue(string value)
+        {
+            return FindValue<StatusReasonCode>(value);
+        }
+
+        /// <summary>
+        /// Utility method to convert strings to the constant class.
+        /// </summary>
+        /// <param name="value">The string value to convert to the constant class.</param>
+        /// <returns></returns>
+        public static implicit operator StatusReasonCode(string value)
+        {
+            return FindValue(value);
+        }
+    }
+
+    /// <summary>
     /// Constants used for properties of type TrustStoreStatus.
     /// </summary>
     public class TrustStoreStatus : ConstantClass

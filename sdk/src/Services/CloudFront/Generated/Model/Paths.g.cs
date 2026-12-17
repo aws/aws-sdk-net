@@ -30,8 +30,8 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CloudFront.Model
 {
     /// <summary>
-    /// A complex type that contains information about the objects that you want to invalidate.
-    /// For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects">Specifying
+    /// A complex type that contains information about the objects that you want to invalidate
+    /// using paths and tags. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects">Specifying
     /// the Objects to Invalidate</a> in the <i>Amazon CloudFront Developer Guide</i>.
     /// </summary>
     public partial class Paths
@@ -39,7 +39,7 @@ namespace Amazon.CloudFront.Model
         /// <summary>
         /// Gets and sets the property Items. 
         /// <para>
-        /// A complex type that contains a list of the paths that you want to invalidate.
+        /// A complex type that contains a list of the paths and tags that you want to invalidate.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

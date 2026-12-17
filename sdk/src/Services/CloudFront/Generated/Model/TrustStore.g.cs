@@ -128,8 +128,8 @@ namespace Amazon.CloudFront.Model
         /// <summary>
         /// Gets and sets the property UseClientCertificateOCSPEndpoint. 
         /// <para>
-        /// A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint
-        /// to check certificate revocation status.
+        /// A boolean. When true, performs real-time certificate revocation checks by querying
+        /// the OCSP endpoint specified within the client certificate.
         /// </para>
         /// </summary>
         public bool? UseClientCertificateOCSPEndpoint { get; set; }

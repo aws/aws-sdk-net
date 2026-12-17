@@ -37,7 +37,7 @@ namespace Amazon.CloudFront.Model
         /// <summary>
         /// Gets and sets the property Comment. 
         /// <para>
-        /// A comment to describe the function.
+        /// A comment to describe the function. The comment cannot be longer than 128 characters.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]
