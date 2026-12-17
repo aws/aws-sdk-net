@@ -559,6 +559,11 @@ namespace Amazon.Invoicing
         public static readonly ProcurementPortalName CUSTOM = new ProcurementPortalName("CUSTOM");
 
         /// <summary>
+        /// Constant JAGGAER for ProcurementPortalName
+        /// </summary>
+        public static readonly ProcurementPortalName JAGGAER = new ProcurementPortalName("JAGGAER");
+
+        /// <summary>
         /// Constant SAP_BUSINESS_NETWORK for ProcurementPortalName
         /// </summary>
         public static readonly ProcurementPortalName SAP_BUSINESS_NETWORK = new ProcurementPortalName("SAP_BUSINESS_NETWORK");
