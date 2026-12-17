@@ -36,14 +36,19 @@ namespace Amazon.GameLift.Model
     /// to retrieve results in a set of sequential pages. </para> <para> <b>Request options</b>
     /// </para> <ul> <li> <para> Retrieve a list of all computes in a fleet. Specify a fleet
     /// ID. </para> </li> <li> <para> Retrieve a list of all computes in a specific fleet
-    /// location. Specify a fleet ID and location. </para> </li> </ul> <para> <b>Results</b>
-    /// </para> <para> If successful, this operation returns information on a set of computes.
-    /// Depending on the type of fleet, the result includes the following information: </para>
-    /// <ul> <li> <para> For a managed EC2 fleet (compute type <c>EC2</c>), this operation
-    /// returns information about the EC2 instance. Compute names are EC2 instance IDs. </para>
-    /// </li> <li> <para> For an Anywhere fleet (compute type <c>ANYWHERE</c>), this operation
-    /// returns compute names and details from when the compute was registered with <c>RegisterCompute</c>.
+    /// location. Specify a fleet ID and location. </para> </li> <li> <para> Retrieve a list
+    /// of managed container fleets based on compute status. Specify a fleet ID, status, and
+    /// (optionally) location. </para> </li> </ul> <para> <b>Results</b> </para> <para> If
+    /// successful, this operation returns information on a set of computes. Depending on
+    /// the type of fleet, the result includes the following information: </para> <ul> <li>
+    /// <para> For a managed EC2 fleet (compute type <c>EC2</c>), this operation returns information
+    /// about the EC2 instance. Compute names are EC2 instance IDs. </para> </li> <li> <para>
+    /// For an Anywhere fleet (compute type <c>ANYWHERE</c>), this operation returns compute
+    /// names and details from when the compute was registered with <c>RegisterCompute</c>.
     /// This includes <c>GameLiftServiceSdkEndpoint</c> or <c>GameLiftAgentEndpoint</c>. </para>
+    /// </li> <li> <para> For a managed container fleet, this operation returns information
+    /// about the fleet's container groups and the instances they're running on. Compute names
+    /// refer to game server container groups, which can include multiple containers. </para>
     /// </li> </ul>
     /// </summary>
     public partial class ListComputeRequest : AmazonGameLiftRequest

@@ -44,8 +44,12 @@ namespace Amazon.GameLift.Model
     /// if you're using the Amazon GameLift Servers Agent, auth token retrieval and refresh
     /// is handled automatically for any compute where the Agent is running. If you're not
     /// using the Agent, create a mechanism to retrieve and refresh auth tokens for computes
-    /// that are running game server processes. </para> </li> </ul> <para> <b>Learn more</b>
-    /// </para> <ul> <li> <para> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-creating-anywhere.html">Create
+    /// that are running game server processes. </para> </li> <li> <para> For managed container
+    /// fleets, if you're using the Amazon GameLift Servers Agent, auth token retrieval and
+    /// refresh is handled automatically for any container or Anywhere compute where the Agent
+    /// is running. If you're not using the Agent, use the alternative authentication method
+    /// instead of using this operation. </para> </li> </ul> <para> <b>Learn more</b> </para>
+    /// <ul> <li> <para> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-creating-anywhere.html">Create
     /// an Anywhere fleet</a> </para> </li> <li> <para> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/integration-testing.html">Test
     /// your integration</a> </para> </li> <li> <para> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/reference-serversdk.html">Server
     /// SDK reference guides</a> (for version 5.x) </para> </li> </ul>

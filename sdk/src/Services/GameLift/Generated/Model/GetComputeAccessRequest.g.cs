@@ -46,7 +46,10 @@ namespace Amazon.GameLift.Model
     /// Amazon EC2 Systems Manager (SSM) to start a session with the compute. For more details,
     /// see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli">
     /// Starting a session (CLI)</a> in the <i>Amazon EC2 Systems Manager User Guide</i>.
-    /// </para> </li> </ul>
+    /// </para> </li> <li> <para> With a managed container fleet, use these credentials and
+    /// the target value with SSM to connect to the fleet instance with the container group.
+    /// When connected to the instance, use Docker commands to interact with the container
+    /// using the container name and runtime ID. </para> </li> </ul>
     /// </summary>
     public partial class GetComputeAccessRequest : AmazonGameLiftRequest
     {

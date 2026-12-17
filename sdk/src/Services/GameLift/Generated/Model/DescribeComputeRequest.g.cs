@@ -46,8 +46,10 @@ namespace Amazon.GameLift.Model
     /// requested compute resource. Depending on the fleet's compute type, the result includes
     /// the following information: </para> <ul> <li> <para> For a managed EC2 fleet, this
     /// operation returns information about the EC2 instance. </para> </li> <li> <para> For
-    /// an Anywhere fleet, this operation returns information about the registered compute.
-    /// </para> </li> </ul>
+    /// a managed container fleet, this operation returns information about the container
+    /// group and the instance it's running on. </para> </li> <li> <para> For an Anywhere
+    /// fleet, this operation returns information about the registered compute. </para> </li>
+    /// </ul>
     /// </summary>
     public partial class DescribeComputeRequest : AmazonGameLiftRequest
     {

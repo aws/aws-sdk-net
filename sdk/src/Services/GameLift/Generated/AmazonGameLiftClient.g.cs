@@ -7960,6 +7960,11 @@ namespace Amazon.GameLift
         /// </para>
         ///  </li> <li> 
         /// <para>
+        /// For a managed container fleet, this operation returns information about the container
+        /// group and the instance it's running on.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
         /// For an Anywhere fleet, this operation returns information about the registered compute.
         /// </para>
         ///  </li> </ul>
@@ -8050,6 +8055,11 @@ namespace Amazon.GameLift
         ///  <ul> <li> 
         /// <para>
         /// For a managed EC2 fleet, this operation returns information about the EC2 instance.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For a managed container fleet, this operation returns information about the container
+        /// group and the instance it's running on.
         /// </para>
         ///  </li> <li> 
         /// <para>
@@ -12915,6 +12925,13 @@ namespace Amazon.GameLift
         /// details, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli">
         /// Starting a session (CLI)</a> in the <i>Amazon EC2 Systems Manager User Guide</i>.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// With a managed container fleet, use these credentials and the target value with SSM
+        /// to connect to the fleet instance with the container group. When connected to the instance,
+        /// use Docker commands to interact with the container using the container name and runtime
+        /// ID.
+        /// </para>
         ///  </li> </ul>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetComputeAccess service method.</param>
@@ -13001,6 +13018,13 @@ namespace Amazon.GameLift
         /// details, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli">
         /// Starting a session (CLI)</a> in the <i>Amazon EC2 Systems Manager User Guide</i>.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// With a managed container fleet, use these credentials and the target value with SSM
+        /// to connect to the fleet instance with the container group. When connected to the instance,
+        /// use Docker commands to interact with the container using the container name and runtime
+        /// ID.
+        /// </para>
         ///  </li> </ul>
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the GetComputeAccess service method.</param>
@@ -13064,6 +13088,13 @@ namespace Amazon.GameLift
         /// Servers Agent, auth token retrieval and refresh is handled automatically for any compute
         /// where the Agent is running. If you're not using the Agent, create a mechanism to retrieve
         /// and refresh auth tokens for computes that are running game server processes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For managed container fleets, if you're using the Amazon GameLift Servers Agent, auth
+        /// token retrieval and refresh is handled automatically for any container or Anywhere
+        /// compute where the Agent is running. If you're not using the Agent, use the alternative
+        /// authentication method instead of using this operation.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -13153,6 +13184,13 @@ namespace Amazon.GameLift
         /// Servers Agent, auth token retrieval and refresh is handled automatically for any compute
         /// where the Agent is running. If you're not using the Agent, create a mechanism to retrieve
         /// and refresh auth tokens for computes that are running game server processes.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For managed container fleets, if you're using the Amazon GameLift Servers Agent, auth
+        /// token retrieval and refresh is handled automatically for any container or Anywhere
+        /// compute where the Agent is running. If you're not using the Agent, use the alternative
+        /// authentication method instead of using this operation.
         /// </para>
         ///  </li> </ul> 
         /// <para>
@@ -14000,6 +14038,11 @@ namespace Amazon.GameLift
         /// Retrieve a list of all computes in a specific fleet location. Specify a fleet ID and
         /// location.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Retrieve a list of managed container fleets based on compute status. Specify a fleet
+        /// ID, status, and (optionally) location.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         ///  <b>Results</b> 
@@ -14019,6 +14062,12 @@ namespace Amazon.GameLift
         /// For an Anywhere fleet (compute type <c>ANYWHERE</c>), this operation returns compute
         /// names and details from when the compute was registered with <c>RegisterCompute</c>.
         /// This includes <c>GameLiftServiceSdkEndpoint</c> or <c>GameLiftAgentEndpoint</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For a managed container fleet, this operation returns information about the fleet's
+        /// container groups and the instances they're running on. Compute names refer to game
+        /// server container groups, which can include multiple containers.
         /// </para>
         ///  </li> </ul>
         /// </summary>
@@ -14079,6 +14128,11 @@ namespace Amazon.GameLift
         /// Retrieve a list of all computes in a specific fleet location. Specify a fleet ID and
         /// location.
         /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// Retrieve a list of managed container fleets based on compute status. Specify a fleet
+        /// ID, status, and (optionally) location.
+        /// </para>
         ///  </li> </ul> 
         /// <para>
         ///  <b>Results</b> 
@@ -14098,6 +14152,12 @@ namespace Amazon.GameLift
         /// For an Anywhere fleet (compute type <c>ANYWHERE</c>), this operation returns compute
         /// names and details from when the compute was registered with <c>RegisterCompute</c>.
         /// This includes <c>GameLiftServiceSdkEndpoint</c> or <c>GameLiftAgentEndpoint</c>.
+        /// </para>
+        ///  </li> <li> 
+        /// <para>
+        /// For a managed container fleet, this operation returns information about the fleet's
+        /// container groups and the instances they're running on. Compute names refer to game
+        /// server container groups, which can include multiple containers.
         /// </para>
         ///  </li> </ul>
         /// </summary>

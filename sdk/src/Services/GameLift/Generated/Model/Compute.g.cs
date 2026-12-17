@@ -43,6 +43,10 @@ namespace Amazon.GameLift.Model
     /// For Anywhere fleets, a compute is a computing resource that you provide and is registered
     /// to the fleet.
     /// </para>
+    ///  </li> <li> 
+    /// <para>
+    /// For managed container fleets, a compute is a container group in the fleet. 
+    /// </para>
     ///  </li> </ul>
     /// </summary>
     public partial class Compute
