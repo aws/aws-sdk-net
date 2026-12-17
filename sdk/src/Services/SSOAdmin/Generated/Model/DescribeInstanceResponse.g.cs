@@ -48,6 +48,30 @@ namespace Amazon.SSOAdmin.Model
         internal bool IsSetCreatedDate() => this.CreatedDate.HasValue;
 
         /// <summary>
+        /// Gets and sets the property DelegatedAdministrators. 
+        /// <para>
+        /// The Amazon Web Services account ID of the member account that is registered as the
+        /// delegated administrator for the IAM Identity Center instance. Identity Center supports
+        /// one delegated administrator at a time. This field is returned only for an organization
+        /// instance that has a registered delegated administrator, and only when the caller is
+        /// the management account or the delegated administrator account.
+        /// </para>
+        /// <para />
+        /// Starting with version 4 of the SDK this property will default to null. If no data
+        /// for this property is returned from the service the property will also be null. This
+        /// was changed to improve performance and allow the SDK and caller to distinguish between
+        /// a property not set or a property being empty to clear out a value. To retain the previous
+        /// SDK behavior set the AWSConfigs.InitializeCollections static property to true.
+        /// </summary>
+        [AWSProperty(Min = 0, Max = 1)]
+        public List<string> DelegatedAdministrators { get; set; } = AWSConfigs.InitializeCollections ? new List<string>() : null;
+
+        /// <summary>
+        /// Checks to see if the DelegatedAdministrators property is set.
+        /// </summary>
+        internal bool IsSetDelegatedAdministrators() => this.DelegatedAdministrators != null && (this.DelegatedAdministrators.Count > 0 || !AWSConfigs.InitializeCollections);
+
+        /// <summary>
         /// Gets and sets the property EncryptionConfigurationDetails. 
         /// <para>
         /// Contains the encryption configuration for your IAM Identity Center instance, including

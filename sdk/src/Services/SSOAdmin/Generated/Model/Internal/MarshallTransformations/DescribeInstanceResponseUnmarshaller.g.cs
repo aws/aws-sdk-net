@@ -59,6 +59,13 @@ namespace Amazon.SSOAdmin.Model.Internal.MarshallTransformations
                     continue;
                 }
 
+                if (context.TestExpression("DelegatedAdministrators", targetDepth, ref reader))
+                {
+                    var unmarshaller = new JsonListUnmarshaller<string, StringUnmarshaller>(StringUnmarshaller.Instance);
+                    unmarshalledObject.DelegatedAdministrators = unmarshaller.Unmarshall(context, ref reader);
+                    continue;
+                }
+
                 if (context.TestExpression("EncryptionConfigurationDetails", targetDepth, ref reader))
                 {
                     var unmarshaller = EncryptionConfigurationDetailsUnmarshaller.Instance;
