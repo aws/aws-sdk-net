@@ -38,7 +38,7 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property AssumableRoleArn. 
         /// <para>
-        /// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this
+        /// The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this
         /// AgentSpace's identity when it calls linked AgentSpaces.
         /// </para>
         /// </summary>

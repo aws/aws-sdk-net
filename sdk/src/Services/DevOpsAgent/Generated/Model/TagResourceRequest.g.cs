@@ -31,7 +31,7 @@ namespace Amazon.DevOpsAgent.Model
 {
     /// <summary>
     /// Container for the parameters to the TagResource operation. Adds or overwrites tags
-    /// for the specified AWS DevOps Agent resource.
+    /// for the specified AWS Ops Agent resource.
     /// </summary>
     public partial class TagResourceRequest : AmazonDevOpsAgentRequest
     {

@@ -52,7 +52,7 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property RuntimeRoleArn. 
         /// <para>
-        /// Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.
+        /// Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]

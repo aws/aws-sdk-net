@@ -38,8 +38,8 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property ExcludedTriageOutcomes. 
         /// <para>
-        /// The triage outcomes whose notices AWS DevOps Agent leaves out. <c>LINKED</c> leaves
-        /// out notices that triage linked an incident to another investigation, and <c>SKIPPED</c>
+        /// The triage outcomes whose notices AWS Ops Agent leaves out. <c>LINKED</c> leaves out
+        /// notices that triage linked an incident to another investigation, and <c>SKIPPED</c>
         /// leaves out notices that triage skipped one. A left-out outcome also leaves out the
         /// later notice when the incident is unlinked, unskipped or canceled.
         /// </para>
@@ -61,8 +61,8 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property Priorities. 
         /// <para>
-        /// The investigation priorities that post to the integration. AWS DevOps Agent doesn't
-        /// post updates about an investigation whose priority isn't in this list.
+        /// The investigation priorities that post to the integration. AWS Ops Agent doesn't post
+        /// updates about an investigation whose priority isn't in this list.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

@@ -31,7 +31,7 @@ namespace Amazon.DevOpsAgent.Model
 {
     /// <summary>
     /// Container for the parameters to the ListTagsForResource operation. Lists tags for
-    /// the specified AWS DevOps Agent resource.
+    /// the specified AWS Ops Agent resource.
     /// </summary>
     public partial class ListTagsForResourceRequest : AmazonDevOpsAgentRequest
     {

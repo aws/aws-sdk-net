@@ -65,7 +65,7 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property WebIdentityRoleArn. 
         /// <para>
-        /// The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.
+        /// The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.
         /// </para>
         /// </summary>
         [AWSProperty(Required = true, Min = 1, Max = 255)]

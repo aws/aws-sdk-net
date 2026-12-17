@@ -30,9 +30,9 @@ namespace Amazon.DevOpsAgent
     /// <summary>
     /// <para>Interface for accessing DevOpsAgent</para>
     ///
-    /// AWS DevOps Agent is your always-available operations teammate. It resolves and proactively
+    /// AWS Ops Agent is your always-available operations teammate. It resolves and proactively
     /// prevents incidents, optimizes application reliability and performance, and handles
-    /// on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps
+    /// on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS Ops
     /// Agent investigates incidents as an experienced DevOps engineer would. It learns your
     /// applications and their relationships. It works with your observability tools, runbooks,
     /// code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and
@@ -3446,7 +3446,7 @@ namespace Amazon.DevOpsAgent
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Lists tags for the specified AWS DevOps Agent resource.
+        /// Lists tags for the specified AWS Ops Agent resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
         /// <returns>The response from the ListTagsForResource service method, as returned by DevOpsAgent.</returns>
@@ -3482,7 +3482,7 @@ namespace Amazon.DevOpsAgent
 #endif
 
         /// <summary>
-        /// Lists tags for the specified AWS DevOps Agent resource.
+        /// Lists tags for the specified AWS Ops Agent resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the ListTagsForResource service method.</param>
         /// <param name="cancellationToken">
@@ -3821,7 +3821,7 @@ namespace Amazon.DevOpsAgent
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Adds or overwrites tags for the specified AWS DevOps Agent resource.
+        /// Adds or overwrites tags for the specified AWS Ops Agent resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <returns>The response from the TagResource service method, as returned by DevOpsAgent.</returns>
@@ -3857,7 +3857,7 @@ namespace Amazon.DevOpsAgent
 #endif
 
         /// <summary>
-        /// Adds or overwrites tags for the specified AWS DevOps Agent resource.
+        /// Adds or overwrites tags for the specified AWS Ops Agent resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the TagResource service method.</param>
         /// <param name="cancellationToken">
@@ -3896,7 +3896,7 @@ namespace Amazon.DevOpsAgent
 
 #if NETFRAMEWORK
         /// <summary>
-        /// Removes tags from the specified AWS DevOps Agent resource.
+        /// Removes tags from the specified AWS Ops Agent resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <returns>The response from the UntagResource service method, as returned by DevOpsAgent.</returns>
@@ -3932,7 +3932,7 @@ namespace Amazon.DevOpsAgent
 #endif
 
         /// <summary>
-        /// Removes tags from the specified AWS DevOps Agent resource.
+        /// Removes tags from the specified AWS Ops Agent resource.
         /// </summary>
         /// <param name="request">Container for the necessary parameters to execute the UntagResource service method.</param>
         /// <param name="cancellationToken">

@@ -30,7 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DevOpsAgent.Model
 {
     /// <summary>
-    /// Capability configuration for the AWS DevOps Agent.
+    /// Capability configuration for the AWS Ops Agent.
     /// </summary>
     public partial class CapabilityConfiguration
     {

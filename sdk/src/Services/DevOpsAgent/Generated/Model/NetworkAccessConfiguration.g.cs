@@ -30,8 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DevOpsAgent.Model
 {
     /// <summary>
-    /// Specifies how AWS DevOps Agent reaches your application using a Release Management
-    /// Environment
+    /// Specifies how AWS Ops Agent reaches your application using a Release Management Environment
     /// </summary>
     public partial class NetworkAccessConfiguration
     {

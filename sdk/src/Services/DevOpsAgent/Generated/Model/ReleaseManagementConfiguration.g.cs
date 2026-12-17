@@ -51,8 +51,7 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property NetworkAccess. 
         /// <para>
-        /// Specifies how AWS DevOps Agent reaches your application using a Release Management
-        /// Environment
+        /// Specifies how AWS Ops Agent reaches your application using a Release Management Environment
         /// </para>
         /// </summary>
         [AWSProperty(Required = true)]

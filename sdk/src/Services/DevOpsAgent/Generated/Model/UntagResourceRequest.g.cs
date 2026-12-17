@@ -31,7 +31,7 @@ namespace Amazon.DevOpsAgent.Model
 {
     /// <summary>
     /// Container for the parameters to the UntagResource operation. Removes tags from the
-    /// specified AWS DevOps Agent resource.
+    /// specified AWS Ops Agent resource.
     /// </summary>
     public partial class UntagResourceRequest : AmazonDevOpsAgentRequest
     {

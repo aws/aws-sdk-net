@@ -53,7 +53,7 @@ namespace Amazon.DevOpsAgent.Model
         /// <summary>
         /// Gets and sets the property RoleArn. 
         /// <para>
-        /// IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace
+        /// IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace
         /// on behalf of this association.
         /// </para>
         /// </summary>

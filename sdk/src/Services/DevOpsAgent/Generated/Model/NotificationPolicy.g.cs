@@ -30,16 +30,16 @@ using Amazon.Runtime.Internal;
 namespace Amazon.DevOpsAgent.Model
 {
     /// <summary>
-    /// Controls the notifications that AWS DevOps Agent posts to an integration: whether
-    /// it posts, and which investigations it posts. An association without a notification
-    /// policy receives every notification.
+    /// Controls the notifications that AWS Ops Agent posts to an integration: whether it
+    /// posts, and which investigations it posts. An association without a notification policy
+    /// receives every notification.
     /// </summary>
     public partial class NotificationPolicy
     {
         /// <summary>
         /// Gets and sets the property Delivery. 
         /// <para>
-        /// Whether AWS DevOps Agent posts notifications to the integration. <c>DISABLED</c> stops
+        /// Whether AWS Ops Agent posts notifications to the integration. <c>DISABLED</c> stops
         /// investigation updates, mitigation updates, custom agent notifications and triage notices.
         /// If you omit this field, notifications are on.
         /// </para>
