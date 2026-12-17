@@ -2,6 +2,22 @@
 <docs>
   <doc>
     <members>
+      <member name="M:Amazon.CloudFront.IAmazonCloudFront.CreateDistribution(Amazon.CloudFront.Model.CreateDistributionRequest)" />
+      <member name="M:Amazon.CloudFront.AmazonCloudFrontClient.CreateDistribution(Amazon.CloudFront.Model.CreateDistributionRequest)" />
+      <member name="T:Amazon.CloudFront.Model.CreateDistributionRequest" />
+      <member name="T:Amazon.CloudFront.Model.CreateDistributionResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following command creates a CloudFront distribution with CacheTagConfig, which enables cache tag extraction from origin responses for tag-based invalidation.
+        </para>
+        <code title="To create a distribution with cache tag invalidation support" source=".\AWSSDKDocSamples\CloudFront\CloudFront.GeneratedSamples.cs" region="CreateDistribution-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
       <member name="M:Amazon.CloudFront.IAmazonCloudFront.CreateFunction(Amazon.CloudFront.Model.CreateFunctionRequest)" />
       <member name="M:Amazon.CloudFront.AmazonCloudFrontClient.CreateFunction(Amazon.CloudFront.Model.CreateFunctionRequest)" />
       <member name="T:Amazon.CloudFront.Model.CreateFunctionRequest" />
@@ -13,6 +29,38 @@
           Use the following command to create a function.
         </para>
         <code title="To create a function" source=".\AWSSDKDocSamples\CloudFront\CloudFront.GeneratedSamples.cs" region="CreateFunction-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudFront.IAmazonCloudFront.CreateInvalidation(Amazon.CloudFront.Model.CreateInvalidationRequest)" />
+      <member name="M:Amazon.CloudFront.AmazonCloudFrontClient.CreateInvalidation(Amazon.CloudFront.Model.CreateInvalidationRequest)" />
+      <member name="T:Amazon.CloudFront.Model.CreateInvalidationRequest" />
+      <member name="T:Amazon.CloudFront.Model.CreateInvalidationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following command creates an invalidation that includes both path items and tag items in the same batch. Path items start with / and tag items start with #.
+        </para>
+        <code title="To create a mixed path and tag invalidation" source=".\AWSSDKDocSamples\CloudFront\CloudFront.GeneratedSamples.cs" region="CreateInvalidation-1" />
+      </example>
+    </value>
+  </doc>
+  <doc>
+    <members>
+      <member name="M:Amazon.CloudFront.IAmazonCloudFront.CreateInvalidation(Amazon.CloudFront.Model.CreateInvalidationRequest)" />
+      <member name="M:Amazon.CloudFront.AmazonCloudFrontClient.CreateInvalidation(Amazon.CloudFront.Model.CreateInvalidationRequest)" />
+      <member name="T:Amazon.CloudFront.Model.CreateInvalidationRequest" />
+      <member name="T:Amazon.CloudFront.Model.CreateInvalidationResponse" />
+    </members>
+    <value>
+      <example>
+        <para>
+          The following command creates an invalidation using cache tags. Tag items are prefixed with # to distinguish them from path items.
+        </para>
+        <code title="To create a tag invalidation" source=".\AWSSDKDocSamples\CloudFront\CloudFront.GeneratedSamples.cs" region="CreateInvalidation-2" />
       </example>
     </value>
   </doc>

@@ -12,6 +12,53 @@ namespace AWSSDKDocSamples.Amazon.CloudFront.Generated
 {
     class CloudFrontSamples : ISample
     {
+        public void CloudFrontCreateDistribution()
+        {
+            #region CreateDistribution-1
+
+            var client = new AmazonCloudFrontClient();
+            var response = client.CreateDistribution(new CreateDistributionRequest
+            {
+                DistributionConfig = new DistributionConfig {
+                    CacheTagConfig = new CacheTagConfig { HeaderName = "x-amz-meta-cache-tag" },
+                    CallerReference = "my-distribution-2025",
+                    Comment = "Distribution with tag invalidation enabled",
+                    DefaultCacheBehavior = new DefaultCacheBehavior {
+                        CachePolicyId = "658327ea-f89d-4fab-a63d-7e88639e58f6",
+                        TargetOriginId = "myOrigin",
+                        ViewerProtocolPolicy = "redirect-to-https"
+                    },
+                    Enabled = true,
+                    Origins = new Origins {
+                        Items = new List<Origin> {
+                            new Origin {
+                                CustomOriginConfig = new CustomOriginConfig {
+                                    HTTPPort = 80,
+                                    HTTPSPort = 443,
+                                    OriginProtocolPolicy = "https-only",
+                                    OriginSslProtocols = new OriginSslProtocols {
+                                        Items = new List<string> {
+                                            "TLSv1.2"
+                                        },
+                                        Quantity = 1
+                                    }
+                                },
+                                DomainName = "example.com",
+                                Id = "myOrigin"
+                            }
+                        },
+                        Quantity = 1
+                    }
+                }
+            });
+
+            Distribution distribution = response.Distribution;
+            string eTag = response.ETag;
+            string location = response.Location;
+
+            #endregion
+        }
+
         public void CloudFrontCreateFunction()
         {
             #region CreateFunction-1
@@ -35,6 +82,61 @@ namespace AWSSDKDocSamples.Amazon.CloudFront.Generated
 
             string eTag = response.ETag;
             FunctionSummary functionSummary = response.FunctionSummary;
+            string location = response.Location;
+
+            #endregion
+        }
+
+        public void CloudFrontCreateInvalidation()
+        {
+            #region CreateInvalidation-1
+
+            var client = new AmazonCloudFrontClient();
+            var response = client.CreateInvalidation(new CreateInvalidationRequest
+            {
+                DistributionId = "E1A2SI6ABUP8J5",
+                InvalidationBatch = new InvalidationBatch {
+                    CallerReference = "my-mixed-invalidation-2025",
+                    Paths = new Paths {
+                        Items = new List<string> {
+                            "/index.html",
+                            "#user1",
+                            "/images/*",
+                            "#product-category:electronics"
+                        },
+                        Quantity = 4
+                    }
+                }
+            });
+
+            Invalidation invalidation = response.Invalidation;
+            string location = response.Location;
+
+            #endregion
+        }
+
+        public void CloudFrontCreateInvalidation()
+        {
+            #region CreateInvalidation-2
+
+            var client = new AmazonCloudFrontClient();
+            var response = client.CreateInvalidation(new CreateInvalidationRequest
+            {
+                DistributionId = "E1A2SI6ABUP8J5",
+                InvalidationBatch = new InvalidationBatch {
+                    CallerReference = "my-tag-invalidation-2025",
+                    Paths = new Paths {
+                        Items = new List<string> {
+                            "#user1",
+                            "#product-category:electronics",
+                            "#image-version:v2"
+                        },
+                        Quantity = 3
+                    }
+                }
+            });
+
+            Invalidation invalidation = response.Invalidation;
             string location = response.Location;
 
             #endregion
