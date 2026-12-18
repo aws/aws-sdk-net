@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Reduced per-response memory allocations in XmlUnmarshallerContext by using a pooled UTF-8 streaming XML reader for UTF-8 XML responses."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}

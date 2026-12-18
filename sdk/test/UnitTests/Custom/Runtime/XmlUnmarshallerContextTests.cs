@@ -241,6 +241,170 @@ namespace AWSSDK.UnitTests
             }
         }
 
+        [TestMethod]
+        public void EntitiesAndNumericCharRefs_IncludingS3ControlCharsAndSurrogates_AreDecoded()
+        {
+            var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n" +
+                      "<Root attr=\"a&amp;b\tc\r\nd&#10;e\" second='x&apos;&quot;&lt;&gt;y'>" +
+                      "<Key>ctrl&#x1;&#x1F;end &amp;&lt;&gt;&quot;&apos; &#65; &#x1F600; line1\r\nline2\rline3&#13;cr</Key>" +
+                      "<Mixed>hello<!-- ignored -->world<![CDATA[ & <tag>\r\n]]>!</Mixed>" +
+                      "<Utf8>héllo 世界 🚀</Utf8>" +
+                      "</Root>";
+
+            using (var context = CreateContext(xml))
+            {
+                var attrs = new Dictionary<string, string>();
+                var values = new Dictionary<string, string>();
+                while (context.Read())
+                {
+                    if (context.IsAttribute)
+                        attrs[context.CurrentPath] = context.ReadText();
+                    else if (context.IsStartElement)
+                        values[context.CurrentPath] = context.ReadText();
+                }
+
+                // Raw CR, LF and tab are kept as-is, matching XmlTextReader with Normalization off.
+                Assert.AreEqual("a&b\tc\r\nd\ne", attrs["/Root/@attr"]);
+                Assert.AreEqual("x'\"<>y", attrs["/Root/@second"]);
+                Assert.AreEqual("ctrl\u0001\u001Fend &<>\"' A \U0001F600 line1\r\nline2\rline3\rcr", values["/Root/Key"]);
+                Assert.AreEqual("helloworld & <tag>\r\n!", values["/Root/Mixed"]);
+                Assert.AreEqual("héllo 世界 🚀", values["/Root/Utf8"]);
+            }
+        }
+
+        [TestMethod]
+        public void OneByteAtATimeStream_WithMultibyteUtf8AndNamespaces_ParsesIdentically()
+        {
+            var xml = "\uFEFF<?xml version=\"1.0\" encoding=\"utf-8\"?><ns:Resp xmlns:ns=\"urn:test\"><ns:Val>日本語🚀&amp;ok</ns:Val></ns:Resp>";
+            var bytes = Encoding.UTF8.GetBytes(xml);
+            using (var stream = new OneByteReadStream(bytes))
+            using (var context = new XmlUnmarshallerContext(stream, false, null))
+            {
+                string val = null;
+                string attrVal = null;
+                while (context.Read())
+                {
+                    if (context.IsAttribute && context.CurrentPath == "/Resp/@ns")
+                        attrVal = context.ReadText();
+                    if (context.IsStartElement && context.CurrentPath == "/Resp/Val")
+                        val = context.ReadText();
+                }
+
+                Assert.AreEqual("urn:test", attrVal);
+                Assert.AreEqual("日本語🚀&ok", val);
+            }
+        }
+
+        [TestMethod]
+        public void InvalidUtf8SplitAcrossReads_DoesNotConsumeMarkup()
+        {
+            // A Latin-1 byte with no encoding declaration, delivered one byte per read.
+            var bytes = Encoding.ASCII.GetBytes("<R><A>caf?&amp;</A><B>x</B></R>");
+            bytes[9] = 0xE9;
+            using (var stream = new OneByteReadStream(bytes))
+            using (var context = new XmlUnmarshallerContext(stream, false, null))
+            {
+                var values = new Dictionary<string, string>();
+                while (context.Read())
+                {
+                    if (context.IsStartElement)
+                        values[context.CurrentPath] = context.ReadText();
+                }
+
+                Assert.AreEqual("caf\uFFFD&", values["/R/A"]);
+                Assert.AreEqual("x", values["/R/B"]);
+            }
+        }
+
+        [TestMethod]
+        public void NonUtf8Encodings_FallbackToXmlTextReader()
+        {
+            var utf16Bytes = Encoding.Unicode.GetPreamble();
+            var body = Encoding.Unicode.GetBytes("<Resp><Item>café</Item></Resp>");
+            var combined = new byte[utf16Bytes.Length + body.Length];
+            System.Buffer.BlockCopy(utf16Bytes, 0, combined, 0, utf16Bytes.Length);
+            System.Buffer.BlockCopy(body, 0, combined, utf16Bytes.Length, body.Length);
+
+            using (var stream = new MemoryStream(combined))
+            using (var context = new XmlUnmarshallerContext(stream, false, null))
+            {
+                string item = null;
+                while (context.Read())
+                {
+                    if (context.IsStartElement && context.CurrentPath == "/Resp/Item")
+                        item = context.ReadText();
+                }
+                Assert.AreEqual("café", item);
+            }
+
+            var latin1Xml = "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?><Resp><Item>hello</Item></Resp>";
+            using (var stream = new MemoryStream(Encoding.GetEncoding("ISO-8859-1").GetBytes(latin1Xml)))
+            using (var context = new XmlUnmarshallerContext(stream, false, null))
+            {
+                string item = null;
+                while (context.Read())
+                {
+                    if (context.IsStartElement && context.CurrentPath == "/Resp/Item")
+                        item = context.ReadText();
+                }
+                Assert.AreEqual("hello", item);
+            }
+        }
+
+        [TestMethod]
+        public void MalformedXml_ThrowsXmlException()
+        {
+            Assert.ThrowsExactly<System.Xml.XmlException>(() =>
+            {
+                using (var context = CreateContext("<Root><Unclosed>text"))
+                {
+                    while (context.Read()) { }
+                }
+            });
+
+            Assert.ThrowsExactly<System.Xml.XmlException>(() =>
+            {
+                using (var context = CreateContext("plain text at root"))
+                {
+                    while (context.Read()) { }
+                }
+            });
+
+            foreach (var mismatched in new[] { "<R><A>v</B></R>", "<R xmlns:p=\"u\"><p:A>v</A></R>" })
+            {
+                Assert.ThrowsExactly<System.Xml.XmlException>(() =>
+                {
+                    using (var context = CreateContext(mismatched))
+                    {
+                        while (context.Read()) { }
+                    }
+                }, mismatched);
+            }
+        }
+
+        private sealed class OneByteReadStream : Stream
+        {
+            private readonly byte[] _data;
+            private int _pos;
+
+            public OneByteReadStream(byte[] data) => _data = data;
+            public override bool CanRead => true;
+            public override bool CanSeek => false;
+            public override bool CanWrite => false;
+            public override long Length => _data.Length;
+            public override long Position { get => _pos; set => throw new System.NotSupportedException(); }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) => throw new System.NotSupportedException();
+            public override void SetLength(long value) => throw new System.NotSupportedException();
+            public override void Write(byte[] buffer, int offset, int count) => throw new System.NotSupportedException();
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                if (_pos >= _data.Length || count == 0) return 0;
+                buffer[offset] = _data[_pos++];
+                return 1;
+            }
+        }
+
         /// <summary>
         /// Reads the whole document and returns a map of every start element's exact CurrentPath to its
         /// CurrentDepth. Assumes distinct paths.
