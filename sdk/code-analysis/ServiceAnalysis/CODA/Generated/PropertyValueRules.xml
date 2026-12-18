@@ -117,11 +117,6 @@
     <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
   </property-value-rule>
   <property-value-rule>
-    <property>Amazon.CODA.Model.CreateDelegationRequest.Message</property>
-    <max>4096</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
-  </property-value-rule>
-  <property-value-rule>
     <property>Amazon.CODA.Model.CreateDelegationRequest.PackageArn</property>
     <min>1</min>
     <max>1011</max>
@@ -143,11 +138,6 @@
     <min>1</min>
     <max>1011</max>
     <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}$</pattern>
-  </property-value-rule>
-  <property-value-rule>
-    <property>Amazon.CODA.Model.CreateDelegationRenewalRequest.Message</property>
-    <max>4096</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CODA.Model.CreatePackageRequest.ClientToken</property>
@@ -393,11 +383,6 @@
     <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}$</pattern>
   </property-value-rule>
   <property-value-rule>
-    <property>Amazon.CODA.Model.RejectDelegationRequest.StatusReason</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
-  </property-value-rule>
-  <property-value-rule>
     <property>Amazon.CODA.Model.RejectDelegationRenewalRequest.ClientToken</property>
     <min>1</min>
     <max>64</max>
@@ -410,11 +395,6 @@
     <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}$</pattern>
   </property-value-rule>
   <property-value-rule>
-    <property>Amazon.CODA.Model.RejectDelegationRenewalRequest.StatusReason</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
-  </property-value-rule>
-  <property-value-rule>
     <property>Amazon.CODA.Model.RevokeDelegationRequest.ClientToken</property>
     <min>1</min>
     <max>64</max>
@@ -425,11 +405,6 @@
     <min>1</min>
     <max>1011</max>
     <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}$</pattern>
-  </property-value-rule>
-  <property-value-rule>
-    <property>Amazon.CODA.Model.RevokeDelegationRequest.StatusReason</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CODA.Model.TagResourceRequest.ClientToken</property>
@@ -704,20 +679,10 @@
     <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
   </property-value-rule>
   <property-value-rule>
-    <property>Amazon.CODA.Model.DelegationDetail.Message</property>
-    <max>4096</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
-  </property-value-rule>
-  <property-value-rule>
     <property>Amazon.CODA.Model.DelegationDetail.PackageArn</property>
     <min>1</min>
     <max>1011</max>
     <pattern>^arn:aws[a-z0-9-]*:coda::(aws|[0-9]{12}):package/[a-z0-9]{1,64}$</pattern>
-  </property-value-rule>
-  <property-value-rule>
-    <property>Amazon.CODA.Model.DelegationDetail.StatusReason</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CODA.Model.DelegationDetail.TargetAccountId</property>
@@ -748,11 +713,6 @@
     <pattern>^arn:aws[a-z0-9-]*:coda::(aws|[0-9]{12}):package/[a-z0-9]{1,64}$</pattern>
   </property-value-rule>
   <property-value-rule>
-    <property>Amazon.CODA.Model.DelegationSummary.StatusReason</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
-  </property-value-rule>
-  <property-value-rule>
     <property>Amazon.CODA.Model.DelegationSummary.TargetAccountId</property>
     <min>12</min>
     <max>12</max>
@@ -776,20 +736,10 @@
     <pattern>^arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}$</pattern>
   </property-value-rule>
   <property-value-rule>
-    <property>Amazon.CODA.Model.DelegationTransition.Description</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
-  </property-value-rule>
-  <property-value-rule>
     <property>Amazon.CODA.Model.DelegationTransition.PackageArn</property>
     <min>1</min>
     <max>1011</max>
     <pattern>^arn:aws[a-z0-9-]*:coda::(aws|[0-9]{12}):package/[a-z0-9]{1,64}$</pattern>
-  </property-value-rule>
-  <property-value-rule>
-    <property>Amazon.CODA.Model.DelegationTransition.StatusReason</property>
-    <max>1024</max>
-    <pattern>^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*$</pattern>
   </property-value-rule>
   <property-value-rule>
     <property>Amazon.CODA.Model.DelegationTransition.TargetAccountId</property>

@@ -85,11 +85,6 @@ namespace Amazon.CODA.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("DelegationArn");
                 context.Writer.WriteStringValue(publicRequest.DelegationArn);
             }
-            if (publicRequest.IsSetStatusReason())
-            {
-                context.Writer.WritePropertyName("StatusReason");
-                context.Writer.WriteStringValue(publicRequest.StatusReason);
-            }
 
             writer.WriteEndObject();
             writer.Flush();

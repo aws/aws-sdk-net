@@ -68,8 +68,8 @@ namespace Amazon.CODA.Model
         /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
-        /// A description of the capability, shown to the customer in each delegation that includes
-        /// the capability.
+        /// A description of the capability. In a delegation that includes the capability, it
+        /// is returned only to the service provider that created the delegation.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 1024)]

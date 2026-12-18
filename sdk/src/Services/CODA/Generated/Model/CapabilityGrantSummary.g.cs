@@ -91,21 +91,6 @@ namespace Amazon.CODA.Model
         internal bool IsSetDelegationArn() => this.DelegationArn != null;
 
         /// <summary>
-        /// Gets and sets the property ExpiresAt. 
-        /// <para>
-        /// The delegation's expiration date and time when the grant was created. A renewal does
-        /// not update this value; for the current expiration, see the delegation's <c>ExpiresAt</c>.
-        /// </para>
-        /// </summary>
-        [AWSProperty(Required = true)]
-        public DateTime? ExpiresAt { get; set; }
-
-        /// <summary>
-        /// Checks to see if the ExpiresAt property is set.
-        /// </summary>
-        internal bool IsSetExpiresAt() => this.ExpiresAt.HasValue;
-
-        /// <summary>
         /// Gets and sets the property LinkedAccountArn. 
         /// <para>
         /// The ARN of the linked account that the grant is for. For a <c>DELEGATION_AND_ACCESS</c>

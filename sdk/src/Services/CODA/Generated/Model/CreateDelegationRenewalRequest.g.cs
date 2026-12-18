@@ -73,20 +73,6 @@ namespace Amazon.CODA.Model
         internal bool IsSetDelegationArn() => this.DelegationArn != null;
 
         /// <summary>
-        /// Gets and sets the property Message. 
-        /// <para>
-        /// A message delivered to the customer with the renewal proposal.
-        /// </para>
-        /// </summary>
-        [AWSProperty(Sensitive = true, Max = 4096)]
-        public string Message { get; set; }
-
-        /// <summary>
-        /// Checks to see if the Message property is set.
-        /// </summary>
-        internal bool IsSetMessage() => this.Message != null;
-
-        /// <summary>
         /// Gets and sets the property ProposedExpiresAt. 
         /// <para>
         /// The proposed expiration date and time. The value must be in the future, after the

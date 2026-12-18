@@ -37,8 +37,7 @@ namespace Amazon.CODA.Model
         /// <summary>
         /// Gets and sets the property Capabilities. 
         /// <para>
-        /// The permissions that each capability of the delegation provisions, shown to the customer
-        /// before acceptance.
+        /// The permissions that each capability of the delegation provisions.
         /// </para>
         /// <para />
         /// Starting with version 4 of the SDK this property will default to null. If no data

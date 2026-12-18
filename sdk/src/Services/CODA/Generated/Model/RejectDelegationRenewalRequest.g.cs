@@ -66,19 +66,5 @@ namespace Amazon.CODA.Model
         /// Checks to see if the DelegationArn property is set.
         /// </summary>
         internal bool IsSetDelegationArn() => this.DelegationArn != null;
-
-        /// <summary>
-        /// Gets and sets the property StatusReason. 
-        /// <para>
-        /// The reason for rejecting the renewal.
-        /// </para>
-        /// </summary>
-        [AWSProperty(Sensitive = true, Max = 1024)]
-        public string StatusReason { get; set; }
-
-        /// <summary>
-        /// Checks to see if the StatusReason property is set.
-        /// </summary>
-        internal bool IsSetStatusReason() => this.StatusReason != null;
     }
 }

@@ -85,11 +85,6 @@ namespace Amazon.CODA.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("DelegationArn");
                 context.Writer.WriteStringValue(publicRequest.DelegationArn);
             }
-            if (publicRequest.IsSetMessage())
-            {
-                context.Writer.WritePropertyName("Message");
-                context.Writer.WriteStringValue(publicRequest.Message);
-            }
             if (publicRequest.IsSetProposedExpiresAt())
             {
                 context.Writer.WritePropertyName("ProposedExpiresAt");

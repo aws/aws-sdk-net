@@ -110,11 +110,6 @@ namespace Amazon.CODA.Model.Internal.MarshallTransformations
                 context.Writer.WritePropertyName("ExpiresAt");
                 context.Writer.WriteNumberValue(Amazon.Util.AWSSDKUtils.ConvertToUnixEpochSecondsDecimal(publicRequest.ExpiresAt.Value));
             }
-            if (publicRequest.IsSetMessage())
-            {
-                context.Writer.WritePropertyName("Message");
-                context.Writer.WriteStringValue(publicRequest.Message);
-            }
             if (publicRequest.IsSetPackageArn())
             {
                 context.Writer.WritePropertyName("PackageArn");

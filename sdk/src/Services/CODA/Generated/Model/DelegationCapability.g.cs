@@ -30,8 +30,7 @@ using Amazon.Runtime.Internal;
 namespace Amazon.CODA.Model
 {
     /// <summary>
-    /// The permissions that a delegation provisions for one capability, shown to the customer
-    /// before acceptance.
+    /// The permissions that a delegation provisions for one capability.
     /// </summary>
     public partial class DelegationCapability
     {
@@ -66,7 +65,8 @@ namespace Amazon.CODA.Model
         /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
-        /// A description of the capability, shown to the customer before acceptance.
+        /// A description of the capability as it was when the delegation was created. It is returned
+        /// only to the service provider that created the delegation.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 1024)]

@@ -121,8 +121,8 @@ namespace Amazon.CODA.Model
         /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
-        /// A description of the delegation, set by the service provider and shown to the customer.
-        /// It cannot be changed after creation.
+        /// A description of the delegation, set by the service provider. It is returned only
+        /// to the service provider that created the delegation and cannot be changed after creation.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 1024)]
@@ -146,21 +146,6 @@ namespace Amazon.CODA.Model
         /// Checks to see if the ExpiresAt property is set.
         /// </summary>
         internal bool IsSetExpiresAt() => this.ExpiresAt.HasValue;
-
-        /// <summary>
-        /// Gets and sets the property Message. 
-        /// <para>
-        /// The message most recently delivered to the customer: from the original offer, or the
-        /// latest renewal proposal.
-        /// </para>
-        /// </summary>
-        [AWSProperty(Sensitive = true, Max = 4096)]
-        public string Message { get; set; }
-
-        /// <summary>
-        /// Checks to see if the Message property is set.
-        /// </summary>
-        internal bool IsSetMessage() => this.Message != null;
 
         /// <summary>
         /// Gets and sets the property PackageArn. 
@@ -252,21 +237,6 @@ namespace Amazon.CODA.Model
         /// Checks to see if the Status property is set.
         /// </summary>
         internal bool IsSetStatus() => this.Status != null;
-
-        /// <summary>
-        /// Gets and sets the property StatusReason. 
-        /// <para>
-        /// The reason most recently given when the delegation was rejected or revoked, or when
-        /// a renewal was rejected.
-        /// </para>
-        /// </summary>
-        [AWSProperty(Sensitive = true, Max = 1024)]
-        public string StatusReason { get; set; }
-
-        /// <summary>
-        /// Checks to see if the StatusReason property is set.
-        /// </summary>
-        internal bool IsSetStatusReason() => this.StatusReason != null;
 
         /// <summary>
         /// Gets and sets the property Tags. 

@@ -97,7 +97,8 @@ namespace Amazon.CODA.Model
         /// <summary>
         /// Gets and sets the property Description. 
         /// <para>
-        /// A description of the delegation, shown to the customer.
+        /// A description of the delegation. It is returned only to you, the service provider
+        /// that created the delegation, and cannot be changed after creation.
         /// </para>
         /// </summary>
         [AWSProperty(Max = 1024)]
@@ -124,20 +125,6 @@ namespace Amazon.CODA.Model
         /// Checks to see if the ExpiresAt property is set.
         /// </summary>
         internal bool IsSetExpiresAt() => this.ExpiresAt.HasValue;
-
-        /// <summary>
-        /// Gets and sets the property Message. 
-        /// <para>
-        /// A message delivered to the customer with the offer.
-        /// </para>
-        /// </summary>
-        [AWSProperty(Sensitive = true, Max = 4096)]
-        public string Message { get; set; }
-
-        /// <summary>
-        /// Checks to see if the Message property is set.
-        /// </summary>
-        internal bool IsSetMessage() => this.Message != null;
 
         /// <summary>
         /// Gets and sets the property PackageArn. 

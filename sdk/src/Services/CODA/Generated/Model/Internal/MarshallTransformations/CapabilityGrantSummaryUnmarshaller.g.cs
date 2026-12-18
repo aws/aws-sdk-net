@@ -81,13 +81,6 @@ namespace Amazon.CODA.Model.Internal.MarshallTransformations
                     continue;
                 }
 
-                if (context.TestExpression("ExpiresAt", targetDepth, ref reader))
-                {
-                    var unmarshaller = NullableDateTimeUnmarshaller.Instance;
-                    unmarshalledObject.ExpiresAt = unmarshaller.Unmarshall(context, ref reader);
-                    continue;
-                }
-
                 if (context.TestExpression("LinkedAccountArn", targetDepth, ref reader))
                 {
                     var unmarshaller = StringUnmarshaller.Instance;
