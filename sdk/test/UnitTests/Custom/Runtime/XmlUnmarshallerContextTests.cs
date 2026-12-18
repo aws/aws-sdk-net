@@ -247,7 +247,7 @@ namespace AWSSDK.UnitTests
             var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n" +
                       "<Root attr=\"a&amp;b\tc\r\nd&#10;e\" second='x&apos;&quot;&lt;&gt;y'>" +
                       "<Key>ctrl&#x1;&#x1F;end &amp;&lt;&gt;&quot;&apos; &#65; &#x1F600; line1\r\nline2\rline3&#13;cr</Key>" +
-                      "<Mixed>hello<!-- ignored -->world<![CDATA[ & <tag> ]]>!</Mixed>" +
+                      "<Mixed>hello<!-- ignored -->world<![CDATA[ & <tag>\r\n]]>!</Mixed>" +
                       "<Utf8>héllo 世界 🚀</Utf8>" +
                       "</Root>";
 
@@ -263,10 +263,11 @@ namespace AWSSDK.UnitTests
                         values[context.CurrentPath] = context.ReadText();
                 }
 
-                Assert.AreEqual("a&b c d\ne", attrs["/Root/@attr"]);
+                // Raw CR, LF and tab are kept as-is, matching XmlTextReader with Normalization off.
+                Assert.AreEqual("a&b\tc\r\nd\ne", attrs["/Root/@attr"]);
                 Assert.AreEqual("x'\"<>y", attrs["/Root/@second"]);
-                Assert.AreEqual("ctrl\u0001\u001Fend &<>\"' A \U0001F600 line1\nline2\nline3\rcr", values["/Root/Key"]);
-                Assert.AreEqual("helloworld & <tag> !", values["/Root/Mixed"]);
+                Assert.AreEqual("ctrl\u0001\u001Fend &<>\"' A \U0001F600 line1\r\nline2\rline3\rcr", values["/Root/Key"]);
+                Assert.AreEqual("helloworld & <tag>\r\n!", values["/Root/Mixed"]);
                 Assert.AreEqual("héllo 世界 🚀", values["/Root/Utf8"]);
             }
         }
@@ -291,6 +292,27 @@ namespace AWSSDK.UnitTests
 
                 Assert.AreEqual("urn:test", attrVal);
                 Assert.AreEqual("日本語🚀&ok", val);
+            }
+        }
+
+        [TestMethod]
+        public void InvalidUtf8SplitAcrossReads_DoesNotConsumeMarkup()
+        {
+            // A Latin-1 byte with no encoding declaration, delivered one byte per read.
+            var bytes = Encoding.ASCII.GetBytes("<R><A>caf?&amp;</A><B>x</B></R>");
+            bytes[9] = 0xE9;
+            using (var stream = new OneByteReadStream(bytes))
+            using (var context = new XmlUnmarshallerContext(stream, false, null))
+            {
+                var values = new Dictionary<string, string>();
+                while (context.Read())
+                {
+                    if (context.IsStartElement)
+                        values[context.CurrentPath] = context.ReadText();
+                }
+
+                Assert.AreEqual("caf\uFFFD&", values["/R/A"]);
+                Assert.AreEqual("x", values["/R/B"]);
             }
         }
 
@@ -347,6 +369,17 @@ namespace AWSSDK.UnitTests
                     while (context.Read()) { }
                 }
             });
+
+            foreach (var mismatched in new[] { "<R><A>v</B></R>", "<R xmlns:p=\"u\"><p:A>v</A></R>" })
+            {
+                Assert.ThrowsExactly<System.Xml.XmlException>(() =>
+                {
+                    using (var context = CreateContext(mismatched))
+                    {
+                        while (context.Read()) { }
+                    }
+                }, mismatched);
+            }
         }
 
         private sealed class OneByteReadStream : Stream

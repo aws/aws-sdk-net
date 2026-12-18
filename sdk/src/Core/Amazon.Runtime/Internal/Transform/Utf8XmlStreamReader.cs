@@ -56,6 +56,11 @@ namespace Amazon.Runtime.Internal.Transform
         private int _depth;
         private bool _disposed;
 
+        // Qualified names of the open elements, so end tags are checked as XmlTextReader does.
+        private char[] _openNames;
+        private int _openNamesLength;
+        private int[] _openNameLengths;
+
         public Utf8XmlStreamReader(Stream stream)
         {
             _stream = stream;
@@ -315,6 +320,7 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 throw new XmlException("Expected element name.");
             }
+            int qualifiedNameLength = _charLen;
 
             while (true)
             {
@@ -331,6 +337,7 @@ namespace Amazon.Runtime.Internal.Transform
                     _pos++;
                     NodeType = XmlNodeType.Element;
                     IsEmptyElement = false;
+                    PushOpenName(qualifiedNameLength);
                     _depth++;
                     return;
                 }
@@ -377,9 +384,47 @@ namespace Amazon.Runtime.Internal.Transform
                 throw new XmlException("Expected '>' at end of closing tag.");
             }
 
+            int openLength = _openNameLengths[_depth - 1];
+            int openStart = _openNamesLength - openLength;
+            if (!_openNames.AsSpan(openStart, openLength).SequenceEqual(_charBuffer.AsSpan(0, _charLen)))
+            {
+                throw new XmlException("The '" + new string(_openNames, openStart, openLength) +
+                    "' start tag does not match the end tag of '" + new string(_charBuffer, 0, _charLen) + "'.");
+            }
+            _openNamesLength = openStart;
+
             _pos++;
             _depth--;
             NodeType = XmlNodeType.EndElement;
+        }
+
+        private void PushOpenName(int length)
+        {
+            if (_openNameLengths == null)
+            {
+                _openNameLengths = ArrayPool<int>.Shared.Rent(16);
+                _openNames = ArrayPool<char>.Shared.Rent(Math.Max(DefaultCharBufferSize, length));
+            }
+
+            if (_depth == _openNameLengths.Length)
+            {
+                int[] lengths = ArrayPool<int>.Shared.Rent(_openNameLengths.Length * 2);
+                Array.Copy(_openNameLengths, lengths, _depth);
+                ArrayPool<int>.Shared.Return(_openNameLengths);
+                _openNameLengths = lengths;
+            }
+
+            if (_openNamesLength + length > _openNames.Length)
+            {
+                char[] names = ArrayPool<char>.Shared.Rent(Math.Max(_openNames.Length * 2, _openNamesLength + length));
+                Array.Copy(_openNames, names, _openNamesLength);
+                ArrayPool<char>.Shared.Return(_openNames);
+                _openNames = names;
+            }
+
+            Array.Copy(_charBuffer, 0, _openNames, _openNamesLength, length);
+            _openNamesLength += length;
+            _openNameLengths[_depth] = length;
         }
 
         private void ReadAttribute()
@@ -478,7 +523,7 @@ namespace Amazon.Runtime.Internal.Transform
                 while (_pos < limit)
                 {
                     byte b = _buffer[_pos];
-                    if (b == quote || b == (byte)'&' || b == (byte)'<' || b == (byte)'\r' || b == (byte)'\n' || b == (byte)'\t')
+                    if (b == quote || b == (byte)'&' || b == (byte)'<')
                     {
                         break;
                     }
@@ -521,21 +566,6 @@ namespace Amazon.Runtime.Internal.Transform
                     _pos++;
                     ReadEntityReference();
                 }
-                else if (stop == (byte)'\r')
-                {
-                    _pos++;
-                    if (EnsureAvailable(1) && _buffer[_pos] == (byte)'\n')
-                    {
-                        _pos++;
-                    }
-                    AppendChar(' ');
-                }
-                else if (stop == (byte)'\n' || stop == (byte)'\t')
-                {
-                    // '\n' or '\t' -> space per XML 1.0 attribute value normalization.
-                    _pos++;
-                    AppendChar(' ');
-                }
             }
         }
 
@@ -558,11 +588,11 @@ namespace Amazon.Runtime.Internal.Transform
                 while (_pos < limit)
                 {
                     byte b = _buffer[_pos];
-                    if (b == (byte)'<' || b == (byte)'&' || b == (byte)'\r')
+                    if (b == (byte)'<' || b == (byte)'&')
                     {
                         break;
                     }
-                    if (allWhitespace && b != (byte)' ' && b != (byte)'\t' && b != (byte)'\n')
+                    if (allWhitespace && !IsXmlWhitespace(b))
                     {
                         allWhitespace = false;
                     }
@@ -595,16 +625,7 @@ namespace Amazon.Runtime.Internal.Transform
                 {
                     break;
                 }
-                if (stop == (byte)'\r')
-                {
-                    _pos++;
-                    if (EnsureAvailable(1) && _buffer[_pos] == (byte)'\n')
-                    {
-                        _pos++;
-                    }
-                    AppendChar('\n');
-                }
-                else if (stop == (byte)'&')
+                if (stop == (byte)'&')
                 {
                     allWhitespace = false;
                     _pos++;
@@ -700,7 +721,7 @@ namespace Amazon.Runtime.Internal.Transform
                 while (_pos < limit)
                 {
                     byte b = _buffer[_pos];
-                    if (b == (byte)']' || b == (byte)'\r')
+                    if (b == (byte)']')
                     {
                         break;
                     }
@@ -729,16 +750,7 @@ namespace Amazon.Runtime.Internal.Transform
                 }
 
                 byte stop = _buffer[_pos];
-                if (stop == (byte)'\r')
-                {
-                    _pos++;
-                    if (EnsureAvailable(1) && _buffer[_pos] == (byte)'\n')
-                    {
-                        _pos++;
-                    }
-                    AppendChar('\n');
-                }
-                else if (stop == (byte)']')
+                if (stop == (byte)']')
                 {
                     if (EnsureAvailable(3) && _buffer[_pos + 1] == (byte)']' && _buffer[_pos + 2] == (byte)'>')
                     {
@@ -1127,7 +1139,12 @@ namespace Amazon.Runtime.Internal.Transform
                         _pos = start;
                         EnsureAvailable(expectedSeqLen);
                         start = _pos;
-                        byteCount = Math.Min(expectedSeqLen, _len - _pos);
+                        // Take only continuation bytes: in invalid UTF-8 the next byte may be markup.
+                        byteCount = 1;
+                        while (byteCount < expectedSeqLen && start + byteCount < _len && (_buffer[start + byteCount] & 0xC0) == 0x80)
+                        {
+                            byteCount++;
+                        }
                         end = start + byteCount;
                     }
                     else
@@ -1276,6 +1293,13 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 ArrayPool<char>.Shared.Return(_charBuffer);
                 _charBuffer = null;
+            }
+            if (_openNames != null)
+            {
+                ArrayPool<char>.Shared.Return(_openNames);
+                ArrayPool<int>.Shared.Return(_openNameLengths);
+                _openNames = null;
+                _openNameLengths = null;
             }
             if (_stream != null)
             {
