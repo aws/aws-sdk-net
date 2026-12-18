@@ -91,9 +91,11 @@ namespace Amazon.Runtime
             // exception if there is one, or report the empty response if there is not.
             for (int i = 1; i <= MaxRetries; i++)
             {
+                var tokenRead = false;
                 try
                 {
                     var headers = CreateAuthorizationHeader();
+                    tokenRead = true;
 
                     // This provider intentionally does not use a proxy when retrieving credentials from the determined endpoint.
                     credentials = GetObjectFromResponse<SecurityCredentials, SecurityCredentialsJsonSerializerContexts>(ResolvedEndpointUri, proxy: null, headers);
@@ -104,7 +106,8 @@ namespace Amazon.Runtime
                 }
                 catch (Exception exception)
                 {
-                    if (i == MaxRetries)
+                    // Reading the token is local, so a failure there is not retried.
+                    if (i == MaxRetries || !tokenRead)
                     {
                         // GetObjectFromResponse returns a "Unable to reach credentials server" generic message, but we'll check if there are inner exceptions available.
                         // They may contain more details about the error (e.g. 500 Internal Server Error).
@@ -138,9 +141,11 @@ namespace Amazon.Runtime
             // exception if there is one, or report the empty response if there is not.
             for (int i = 1; i <= MaxRetries; i++)
             {
+                var tokenRead = false;
                 try
                 {
                     var headers = CreateAuthorizationHeader();
+                    tokenRead = true;
 
                     // This provider intentionally does not use a proxy when retrieving credentials from the determined endpoint.
                     credentials = await GetObjectFromResponseAsync<SecurityCredentials, SecurityCredentialsJsonSerializerContexts>(ResolvedEndpointUri, proxy: null, headers).ConfigureAwait(false);
@@ -151,7 +156,8 @@ namespace Amazon.Runtime
                 }
                 catch (Exception exception)
                 {
-                    if (i == MaxRetries)
+                    // Reading the token is local, so a failure there is not retried.
+                    if (i == MaxRetries || !tokenRead)
                     {
                         // GetObjectFromResponse returns a "Unable to reach credentials server" generic message, but we'll check if there are inner exceptions available.
                         // They may contain more details about the error (e.g. 500 Internal Server Error).

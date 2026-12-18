@@ -331,6 +331,19 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
+        public void GetAssumeRoleCredentialsUsesProfileRegionForSTS()
+        {
+            var profile = new CredentialProfile("assume_role_profile_with_region", AssumeRoleProfileBasicSource.Options)
+            {
+                Region = Amazon.RegionEndpoint.EUWest1
+            };
+
+            var credentials = (AssumeRoleAWSCredentials)AWSCredentialsFactory.GetAWSCredentials(profile, ProfileStore);
+
+            Assert.AreEqual(Amazon.RegionEndpoint.EUWest1, credentials.Options.STSRegion);
+        }
+
+        [TestMethod]
         public void GetAssumeRoleExternalCredentials()
         {
             AssertAssumeRoleCredentialsAreEqual(AssumeRoleExternalCredentials, AWSCredentialsFactory.GetAWSCredentials(AssumeRoleExternalProfile, ProfileStore));
