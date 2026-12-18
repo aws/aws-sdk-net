@@ -289,5 +289,22 @@ $@"{{
             Assert.AreEqual("Authorization", header.Key);
             Assert.AreEqual(staticTokenValue, header.Value);
         }
+
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task TokenFileError_FailsWithoutRetrying(bool useAsync)
+        {
+            Environment.SetEnvironmentVariable(GenericContainerCredentials.RelativeURIEnvVariable, "/endpoint");
+            Environment.SetEnvironmentVariable(GenericContainerCredentials.AuthorizationTokenFileEnvVariable, Guid.NewGuid().ToString());
+
+            var provider = new GenericContainerCredentials { RetryBaseDelay = TimeSpan.Zero };
+
+            var exception = useAsync
+                ? await Assert.ThrowsExactlyAsync<AmazonServiceException>(() => provider.GetCredentialsAsync())
+                : Assert.ThrowsExactly<AmazonServiceException>(() => provider.GetCredentials());
+
+            StringAssert.StartsWith(exception.Message, "Unable to retrieve credentials.");
+        }
     }
 }

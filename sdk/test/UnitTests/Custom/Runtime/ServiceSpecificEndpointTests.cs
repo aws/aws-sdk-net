@@ -38,6 +38,11 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
             .AppendLine("aws_secret_access_key=basic_aws_secret_access_key")
             .AppendLine("endpoint_url=https://global.endpoint.aws")
             .AppendLine("services=service_specific_s3")
+            .AppendLine("[profile global_and_service_specific_dynamo_db]")
+            .AppendLine("aws_access_key_id=basic_aws_access_key_id")
+            .AppendLine("aws_secret_access_key=basic_aws_secret_access_key")
+            .AppendLine("endpoint_url=https://global.endpoint.aws")
+            .AppendLine("services=service_specific_dynamo_db")
             .AppendLine("[services service_specific_s3]")
             .AppendLine("s3=")
             .AppendLine("\tendpoint_url     =     https://s3.endpoint.aws")
@@ -1085,6 +1090,41 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
                         AWSConfigs.AWSProfileName = savedProfileEnv;
                         AWSConfigs.AWSProfilesLocation = savedProfileLocation;
                     }
+                }
+            }
+        }
+
+        [TestMethod]
+        public void GlobalEndpointUrlInConfigAppliesToServiceNotListedInServicesSection()
+        {
+            using (var sharedCredentialsFile = new SharedCredentialsFileTestFixture(credentialsFileContents: null, configFileContents: TestingProfile))
+            {
+                string expectedEndpoint = "https://global.endpoint.aws/"; //We add a slash to the end of all urls, so the expected endpoint should have a /
+                Assert.IsTrue(sharedCredentialsFile.CredentialsFile.TryGetProfile("global_and_service_specific_dynamo_db", out var loadedProfile));
+
+                var savedProfileEnv = AWSConfigs.AWSProfileName;
+                var savedProfileLocation = AWSConfigs.AWSProfilesLocation;
+                var savedGlobalEnvVariable = Environment.GetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE);
+                var savedServiceSpecificS3EnvVariable = Environment.GetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE);
+                try
+                {
+                    AWSConfigs.AWSProfileName = loadedProfile.Name;
+                    AWSConfigs.AWSProfilesLocation = sharedCredentialsFile.ConfigFilePath;
+                    // The environment variables take precedence over the config file, so make sure they are not set.
+                    Environment.SetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE, null);
+                    Environment.SetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE, null);
+
+                    using (var client = new AmazonS3Client())
+                    {
+                        Assert.AreEqual<string>(expectedEndpoint, client.Config.ServiceURL);
+                    }
+                }
+                finally
+                {
+                    AWSConfigs.AWSProfileName = savedProfileEnv;
+                    AWSConfigs.AWSProfilesLocation = savedProfileLocation;
+                    Environment.SetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE, savedGlobalEnvVariable);
+                    Environment.SetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE, savedServiceSpecificS3EnvVariable);
                 }
             }
         }

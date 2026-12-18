@@ -630,17 +630,20 @@ namespace Amazon.Runtime.CredentialManagement
 
                     if (profileDictionary.TryGetValue(ServicesField, out services))
                     {
-                        _configFile.TryGetSection(services, isSsoSession: false, isServicesSection: true, out userProperties, out nestedProperties);
-                        
+                        if (!_configFile.TryGetSection(services, isSsoSession: false, isServicesSection: true,
+                                out userProperties, out nestedProperties))
+                        {
+                            _logger.InfoFormat($"Failed to find services section [{services}]");
+                            throw new AmazonClientException(
+                                $"Invalid Configuration. Profile {profileName} references services section [{services}], which does not exist.");
+                        }
+                    }
 
-                    }
-                    else
-                    {
-                        string endpointUrlTemp;
-                        if (profileDictionary.TryGetValue(EndpointUrlField, out endpointUrlTemp))
-                            endpointUrlString = endpointUrlTemp;
-                            
-                    }
+                    // The profile-level endpoint_url is the fallback for every service that is not listed
+                    // in the [services ...] section, so it must be read whether or not services is configured.
+                    string endpointUrlTemp;
+                    if (profileDictionary.TryGetValue(EndpointUrlField, out endpointUrlTemp))
+                        endpointUrlString = endpointUrlTemp;
                 }
                 string regionString;
                 RegionEndpoint region = null;

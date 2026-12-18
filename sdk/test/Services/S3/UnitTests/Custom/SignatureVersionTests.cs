@@ -107,6 +107,24 @@ namespace AWSSDK.UnitTests
             Assert.ThrowsExactly<System.InvalidOperationException>(() => client.GetPreSignedURL(request));
         }
 
+        [TestMethod]
+        [TestCategory("S3")]
+        [DataRow(-3600)]
+        [DataRow(0.2)] // Rounds to zero seconds.
+        public void GetPreSignedURL_ThrowsWhenExpiryIsNotInTheFuture(double secondsFromNow)
+        {
+            var client = new AmazonS3Client(new BasicAWSCredentials("ACCESS", "SECRET"), RegionEndpoint.USEast1);
+            var request = new GetPreSignedUrlRequest
+            {
+                BucketName = "bucket",
+                Key = "key",
+                Verb = HttpVerb.GET,
+                Expires = AWSSDKUtils.CorrectedUtcNow.AddSeconds(secondsFromNow)
+            };
+
+            Assert.ThrowsExactly<System.ArgumentException>(() => client.GetPreSignedURL(request));
+        }
+
         // Same long expiry without custom parameters still downgrades to SigV2 (legacy behavior preserved).
         [TestMethod]
         [TestCategory("S3")]

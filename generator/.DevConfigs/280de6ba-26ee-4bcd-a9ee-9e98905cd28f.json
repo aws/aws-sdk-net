@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Fixed the profile-level `endpoint_url` being ignored when the profile also sets `services`. Services not listed in the `services` section (including STS and SSO, when the profile uses them to resolve credentials) now use the profile's `endpoint_url`, the same as profiles without a `services` section."
+    ],
+    "type": "patch",
+    "updateMinimum": true
+  }
+}

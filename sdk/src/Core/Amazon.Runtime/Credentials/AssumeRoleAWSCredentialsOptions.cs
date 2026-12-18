@@ -46,6 +46,12 @@ namespace Amazon.Runtime
         public int? MinimumSessionTokenSize { get; set; }
 
         /// <summary>
+        /// The region of the STS endpoint to use when calling AssumeRole.
+        /// If null, the region from <see cref="FallbackRegionFactory"/> is used, or us-east-1 if no region is configured.
+        /// </summary>
+        public RegionEndpoint STSRegion { get; set; }
+
+        /// <summary>
         /// The proxy settings to use when calling AssumeRole.
         /// </summary>
 #if NETFRAMEWORK
