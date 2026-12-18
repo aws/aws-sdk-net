@@ -34,13 +34,13 @@ namespace Amazon.Runtime.Internal
     /// </summary>
     public class DefaultRequest : IRequest
     {
-        readonly ParameterCollection parametersCollection;
-        readonly IDictionary<string, string> parametersFacade;
-        readonly IDictionary<string, string> headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        readonly IDictionary<string, string> trailingHeaders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        readonly IDictionary<string, string> subResources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        readonly IDictionary<string, string> pathResources = new Dictionary<string, string>(StringComparer.Ordinal);
-        readonly List<EventStreamHeader> eventHeaders = new List<EventStreamHeader>();
+        ParameterCollection parametersCollection;
+        IDictionary<string, string> parametersFacade;
+        readonly IDictionary<string, string> headers = new Dictionary<string, string>(10, StringComparer.OrdinalIgnoreCase);
+        IDictionary<string, string> trailingHeaders;
+        IDictionary<string, string> subResources;
+        IDictionary<string, string> pathResources;
+        List<EventStreamHeader> eventHeaders;
 
         Uri endpoint;
         string endpointString;
@@ -74,9 +74,6 @@ namespace Amazon.Runtime.Internal
             this.requestName = this.originalRequest.GetType().Name;
             this.SignatureVersion = ((Amazon.Runtime.Internal.IAmazonWebServiceRequest)this.originalRequest).SignatureVersion;
             this.HostPrefix = string.Empty;
-
-            parametersCollection = new ParameterCollection();
-            parametersFacade = new ParametersDictionaryFacade(parametersCollection);
         }
 
         /// <inheritdoc/>
@@ -168,7 +165,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.eventHeaders;
+                return this.eventHeaders ?? (this.eventHeaders = new List<EventStreamHeader>());
             }
         }
 
@@ -180,7 +177,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.parametersFacade;
+                return this.parametersFacade ?? (this.parametersFacade = new ParametersDictionaryFacade(this.ParameterCollection));
             }
         }
 
@@ -191,9 +188,14 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.parametersCollection;
+                return this.parametersCollection ?? (this.parametersCollection = new ParameterCollection());
             }
         }
+
+        internal bool HasParameters => this.parametersCollection != null && this.parametersCollection.Count > 0;
+        internal IDictionary<string, string> SubResourcesIfCreated => this.subResources;
+        internal IDictionary<string, string> PathResourcesIfCreated => this.pathResources;
+        internal IDictionary<string, string> TrailingHeadersIfCreated => this.trailingHeaders;
 
         /// <summary>
         /// Returns the subresources that should be appended to the resource path.
@@ -205,7 +207,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.subResources;
+                return this.subResources ?? (this.subResources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase));
             }
         }
 
@@ -279,7 +281,7 @@ namespace Amazon.Runtime.Internal
         {
             get
             {
-                return this.pathResources;
+                return this.pathResources ?? (this.pathResources = new Dictionary<string, string>(StringComparer.Ordinal));
             }
         }
 
@@ -376,7 +378,9 @@ namespace Amazon.Runtime.Internal
                 {
                     var memory = pooledStream.Content;
 #if NET8_0_OR_GREATER
-                    byte[] payloadHashBytes = System.Security.Cryptography.SHA256.HashData(memory.Span);
+                    Span<byte> payloadHashBytes = stackalloc byte[System.Security.Cryptography.SHA256.HashSizeInBytes];
+                    System.Security.Cryptography.SHA256.HashData(memory.Span, payloadHashBytes);
+                    this.contentStreamHash = AWSSDKUtils.ToHex(payloadHashBytes, true);
 #else
                     byte[] payloadHashBytes;
                     if (System.Runtime.InteropServices.MemoryMarshal.TryGetArray(memory, out var segment))
@@ -387,8 +391,8 @@ namespace Amazon.Runtime.Internal
                     {
                         payloadHashBytes = CryptoUtilFactory.CryptoInstance.ComputeSHA256Hash(memory.ToArray());
                     }
-#endif
                     this.contentStreamHash = AWSSDKUtils.ToHex(payloadHashBytes, true);
+#endif
                 }
                 else
 #endif
@@ -544,7 +548,7 @@ namespace Amazon.Runtime.Internal
         /// Returns a dictionary of the trailing headers included
         /// after this request's content.
         /// </summary>
-        public IDictionary<string, string> TrailingHeaders => this.trailingHeaders;
+        public IDictionary<string, string> TrailingHeaders => this.trailingHeaders ?? (this.trailingHeaders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase));
 
         /// <summary>
         /// The selected compression algorithm to be used to compress the payload of the request.

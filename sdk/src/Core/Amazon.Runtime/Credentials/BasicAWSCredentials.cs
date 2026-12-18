@@ -16,6 +16,7 @@
 using Amazon.Runtime.Internal.UserAgent;
 using Amazon.Runtime.Internal.Util;
 using Amazon.Util;
+using System.Threading.Tasks;
 
 namespace Amazon.Runtime
 {
@@ -26,7 +27,8 @@ namespace Amazon.Runtime
     {
         #region Private members
 
-        private ImmutableCredentials _credentials;
+        private readonly ImmutableCredentials _credentials;
+        private readonly Task<ImmutableCredentials> _credentialsTask;
 
         #endregion
 
@@ -58,6 +60,7 @@ namespace Amazon.Runtime
                 _credentials = new ImmutableCredentials(accessKey, secretKey, null, accountId);
                 FeatureIdSources.Add(UserAgentFeatureId.CREDENTIALS_CODE);
             }
+            _credentialsTask = Task.FromResult(_credentials);
         }
 
         #endregion
@@ -71,6 +74,11 @@ namespace Amazon.Runtime
         public override ImmutableCredentials GetCredentials()
         {
             return _credentials;
+        }
+
+        public override Task<ImmutableCredentials> GetCredentialsAsync()
+        {
+            return _credentialsTask;
         }
 
         #endregion

@@ -13,6 +13,7 @@
  * permissions and limitations under the License.
  */
 using System;
+using System.Threading.Tasks;
 
 namespace Amazon.Runtime
 {
@@ -22,6 +23,8 @@ namespace Amazon.Runtime
     /// </summary>
     public class AnonymousAWSCredentials : AWSCredentials
     {
+        private static readonly Task<ImmutableCredentials> _nullCredentialsTask = Task.FromResult<ImmutableCredentials>(null);
+
         #region Abstract class overrides
 
         /// <summary>
@@ -31,6 +34,11 @@ namespace Amazon.Runtime
         public override ImmutableCredentials GetCredentials()
         {
             return null;
+        }
+
+        public override Task<ImmutableCredentials> GetCredentialsAsync()
+        {
+            return _nullCredentialsTask;
         }
 
         #endregion

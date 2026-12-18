@@ -422,6 +422,16 @@ namespace Amazon.Runtime.Internal
             return false;
         }
 
+        private static readonly string[] FirstAttemptRetryHeaders =
+        {
+            "attempt=1; max=1",
+            "attempt=1; max=2",
+            "attempt=1; max=3",
+            "attempt=1; max=4",
+            "attempt=1; max=5",
+            "attempt=1; max=6",
+        };
+
         private void SetRetryHeaders(IRequestContext requestContext)
         {
             var request = requestContext.Request;
@@ -433,16 +443,13 @@ namespace Amazon.Runtime.Internal
             }
 
             //Update the amz-sdk-request header with the current retry index.
-            var requestPairs = $"attempt={requestContext.Retries + 1}; max={RetryPolicy.MaxRetries + 1}";
+            int retries = requestContext.Retries;
+            int maxRetries = RetryPolicy.MaxRetries;
+            var requestPairs = (retries == 0 && (uint)maxRetries < (uint)FirstAttemptRetryHeaders.Length)
+                ? FirstAttemptRetryHeaders[maxRetries]
+                : $"attempt={retries + 1}; max={maxRetries + 1}";
 
-            if (request.Headers.ContainsKey(HeaderKeys.AmzSdkRequest))
-            {
-                request.Headers[HeaderKeys.AmzSdkRequest] = requestPairs;
-            }
-            else
-            {
-                request.Headers.Add(HeaderKeys.AmzSdkRequest, requestPairs);
-            }
+            request.Headers[HeaderKeys.AmzSdkRequest] = requestPairs;
         }
     }
 }

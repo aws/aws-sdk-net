@@ -50,7 +50,7 @@ namespace Amazon.Runtime.Internal.Transform
         private Stream baseStream;
         // Created lazily on first Peek() call.
         private StreamReader streamReader = null;
-        private JsonPathStack stack = new JsonPathStack();
+        private JsonPathStack stack;
         private JsonTokenType? currentToken = null;
         private bool disposed = false;
         private bool wasPeeked = false;
@@ -484,17 +484,19 @@ namespace Amazon.Runtime.Internal.Transform
             internal int Length { get; set; }
         }
 
-        private class JsonPathStack : IDisposable
+        private struct JsonPathStack : IDisposable
         {
-            private readonly Stack<PathSegment> stack = new Stack<PathSegment>();
-            int currentDepth = 0;
+            // Packed entries: bit 0 = 1 for Delimiter, 0 for Value; upper bits = UTF-8 byte length.
+            private int[] segments;
+            private int segmentCount;
+            int currentDepth;
             // The current path as UTF-8 bytes. Delimiters and property names are appended as they
             // are read and trimmed back off (by adjusting pathLength) as their scopes close. The
             // path string is only materialized when CurrentPath is read — typically on exception
             // for diagnostics, or by the legacy path-based TestExpression(string, int) overload
             // used by service packages generated before reader-based matching existed.
-            private byte[] pathBytes = ArrayPool<byte>.Shared.Rent(256);
-            private int pathLength = 0;
+            private byte[] pathBytes;
+            private int pathLength;
             private string stackString;
 
             public int CurrentDepth
@@ -506,7 +508,12 @@ namespace Amazon.Runtime.Internal.Transform
             {
                 get
                 {
-                    this.stackString ??= Encoding.UTF8.GetString(pathBytes, 0, pathLength);
+                    if (this.stackString == null)
+                    {
+                        this.stackString = pathLength == 0 || pathBytes == null
+                            ? string.Empty
+                            : Encoding.UTF8.GetString(pathBytes, 0, pathLength);
+                    }
 
                     return this.stackString;
                 }
@@ -518,7 +525,7 @@ namespace Amazon.Runtime.Internal.Transform
                 EnsureCapacity(1);
                 pathBytes[pathLength++] = (byte)'/';
                 stackString = null;
-                stack.Push(new PathSegment { SegmentType = PathSegmentType.Delimiter, Length = 1 });
+                PushSegment(1, isDelimiter: true);
             }
 
             internal void PushPropertyName(ReadOnlySpan<byte> utf8Name)
@@ -527,7 +534,7 @@ namespace Amazon.Runtime.Internal.Transform
                 utf8Name.CopyTo(pathBytes.AsSpan(pathLength));
                 pathLength += utf8Name.Length;
                 stackString = null;
-                stack.Push(new PathSegment { SegmentType = PathSegmentType.Value, Length = utf8Name.Length });
+                PushSegment(utf8Name.Length, isDelimiter: false);
             }
 
             internal void PushPropertyName(string name)
@@ -537,12 +544,13 @@ namespace Amazon.Runtime.Internal.Transform
                 Encoding.UTF8.GetBytes(name, 0, name.Length, pathBytes, pathLength);
                 pathLength += byteCount;
                 stackString = null;
-                stack.Push(new PathSegment { SegmentType = PathSegmentType.Value, Length = byteCount });
+                PushSegment(byteCount, isDelimiter: false);
             }
 
             internal PathSegment Pop()
             {
-                var segment = this.stack.Pop();
+                int packed = this.segments[--segmentCount];
+                var segment = Unpack(packed);
                 if (segment.SegmentType == PathSegmentType.Delimiter)
                 {
                     currentDepth--;
@@ -553,6 +561,32 @@ namespace Amazon.Runtime.Internal.Transform
                 return segment;
             }
 
+            private void PushSegment(int length, bool isDelimiter)
+            {
+                if (segments == null)
+                {
+                    segments = ArrayPool<int>.Shared.Rent(16);
+                }
+                else if (segmentCount == segments.Length)
+                {
+                    var next = ArrayPool<int>.Shared.Rent(segments.Length * 2);
+                    Array.Copy(segments, 0, next, 0, segmentCount);
+                    ArrayPool<int>.Shared.Return(segments);
+                    segments = next;
+                }
+
+                segments[segmentCount++] = (length << 1) | (isDelimiter ? 1 : 0);
+            }
+
+            private static PathSegment Unpack(int packed)
+            {
+                return new PathSegment
+                {
+                    SegmentType = (packed & 1) != 0 ? PathSegmentType.Delimiter : PathSegmentType.Value,
+                    Length = packed >> 1
+                };
+            }
+
             /// <summary>
             /// Grows <see cref="pathBytes"/> if needed to fit <paramref name="additionalBytes"/> more bytes.
             /// The old buffer is returned to the pool and a new one rented. Pop only moves
@@ -560,6 +594,12 @@ namespace Amazon.Runtime.Internal.Transform
             /// </summary>
             private void EnsureCapacity(int additionalBytes)
             {
+                if (pathBytes == null)
+                {
+                    pathBytes = ArrayPool<byte>.Shared.Rent(Math.Max(256, additionalBytes));
+                    return;
+                }
+
                 if (pathLength + additionalBytes <= pathBytes.Length)
                 {
                     return;
@@ -579,16 +619,21 @@ namespace Amazon.Runtime.Internal.Transform
                     ArrayPool<byte>.Shared.Return(pathBytes);
                     pathBytes = null;
                 }
+                if (segments != null)
+                {
+                    ArrayPool<int>.Shared.Return(segments);
+                    segments = null;
+                }
             }
 
             internal PathSegment Peek()
             {
-                return this.stack.Peek();
+                return Unpack(this.segments[segmentCount - 1]);
             }
 
             public int Count
             {
-                get { return this.stack.Count; }
+                get { return this.segmentCount; }
             }
         }
     }

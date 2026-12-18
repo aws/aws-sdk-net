@@ -1038,6 +1038,45 @@ namespace Amazon.Util
             return new TimeSpan(dateTime.ToUniversalTime().Ticks - EPOCH_START.Ticks);
         }
 
+        internal static string ToHex(ReadOnlySpan<byte> data, bool lowercase)
+        {
+#if NET9_0_OR_GREATER
+            return lowercase ? Convert.ToHexStringLower(data) : Convert.ToHexString(data);
+#elif NET8_0_OR_GREATER
+            if (!lowercase)
+            {
+                return Convert.ToHexString(data);
+            }
+            if (data.Length <= 64)
+            {
+                Span<char> chars = stackalloc char[data.Length * 2];
+                ToHexString(data, chars, lowercase: true);
+                return new string(chars);
+            }
+            char[] rented = ArrayPool<char>.Shared.Rent(data.Length * 2);
+            try
+            {
+                ToHexString(data, rented.AsSpan(0, data.Length * 2), lowercase: true);
+                return new string(rented, 0, data.Length * 2);
+            }
+            finally
+            {
+                ArrayPool<char>.Shared.Return(rented);
+            }
+#else
+            char[] chars = ArrayPool<char>.Shared.Rent(data.Length * 2);
+            try
+            {
+                ToHexString(data, chars, lowercase);
+                return new string(chars, 0, data.Length * 2);
+            }
+            finally
+            {
+                ArrayPool<char>.Shared.Return(chars);
+            }
+#endif
+        }
+
         /// <summary>
         /// Helper function to format a byte array into string
         /// </summary>
@@ -1046,32 +1085,7 @@ namespace Amazon.Util
         /// <returns>String version of the data</returns>
         public static string ToHex(byte[] data, bool lowercase)
         {
-#if NET8_0_OR_GREATER
-            if (!lowercase)
-            {
-                return Convert.ToHexString(data);
-            }
-#endif
-
-#if NETCOREAPP3_1_OR_GREATER
-            return string.Create(data.Length * 2, (data, lowercase), static (chars, state) =>
-            {
-                ToHexString(state.data, chars, state.lowercase);
-            });
-#else
-            char[] chars = ArrayPool<char>.Shared.Rent(data.Length * 2);
-
-            try
-            {
-                ToHexString(data, chars, lowercase);
-
-                return new string(chars, 0, data.Length * 2);
-            }
-            finally
-            {
-                ArrayPool<char>.Shared.Return(chars);
-            }
-#endif
+            return ToHex(data.AsSpan(), lowercase);
         }
 
         /// <summary>
@@ -1597,7 +1611,7 @@ namespace Amazon.Util
         private static readonly char[] lowerHex = new char[] { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
         private static readonly char[] upperHex = new char[] { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' };
 
-        private static void ToHexString(ReadOnlySpan<byte> source, Span<char> destination, bool lowercase)
+        internal static void ToHexString(ReadOnlySpan<byte> source, Span<char> destination, bool lowercase)
         {
             var converter = lowercase ? lowerHex : upperHex;
             for (int i = source.Length - 1; i >= 0; i--)
@@ -1609,6 +1623,18 @@ namespace Amazon.Util
                 int loNibble = b & 0xF;
                 destination[i * 2] = converter[hiNibble];
                 destination[i * 2 + 1] = converter[loNibble];
+            }
+        }
+
+        internal static void ToLowerHexAsciiBytes(ReadOnlySpan<byte> source, Span<byte> destination)
+        {
+            for (int i = 0; i < source.Length; i++)
+            {
+                byte b = source[i];
+                int hi = b >> 4;
+                int lo = b & 0xF;
+                destination[i * 2] = (byte)(hi < 10 ? '0' + hi : 'a' + hi - 10);
+                destination[i * 2 + 1] = (byte)(lo < 10 ? '0' + lo : 'a' + lo - 10);
             }
         }
 

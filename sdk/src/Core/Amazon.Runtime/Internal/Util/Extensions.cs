@@ -55,7 +55,30 @@ namespace Amazon.Runtime.Internal.Util
             if (request.ContentStream != null || request.Content != null)
                 return true;
 
-            return request.Parameters.Count > 0;
+            return request.HasParameters();
+        }
+
+        internal static bool HasParameters(this IRequest request)
+        {
+            if (request is DefaultRequest defaultRequest)
+                return defaultRequest.HasParameters;
+
+            return request.Parameters != null && request.Parameters.Count > 0;
+        }
+
+        internal static System.Collections.Generic.IDictionary<string, string> GetSubResourcesIfCreated(this IRequest request)
+        {
+            return request is DefaultRequest defaultRequest ? defaultRequest.SubResourcesIfCreated : request.SubResources;
+        }
+
+        internal static System.Collections.Generic.IDictionary<string, string> GetPathResourcesIfCreated(this IRequest request)
+        {
+            return request is DefaultRequest defaultRequest ? defaultRequest.PathResourcesIfCreated : request.PathResources;
+        }
+
+        internal static System.Collections.Generic.IDictionary<string, string> GetTrailingHeadersIfCreated(this IRequest request)
+        {
+            return request is DefaultRequest defaultRequest ? defaultRequest.TrailingHeadersIfCreated : request.TrailingHeaders;
         }
     }
 }

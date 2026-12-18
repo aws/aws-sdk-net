@@ -16,6 +16,7 @@ using Amazon.Runtime.Internal.UserAgent;
 using Amazon.Runtime.Internal.Util;
 using Amazon.Util;
 using System;
+using System.Threading.Tasks;
 
 namespace Amazon.Runtime
 {
@@ -53,6 +54,7 @@ namespace Amazon.Runtime
             if (string.IsNullOrEmpty(awsSecretAccessKey)) throw new ArgumentNullException("awsSecretAccessKey");
             if (string.IsNullOrEmpty(token)) throw new ArgumentNullException("token");
             _lastCredentials = new ImmutableCredentials(awsAccessKeyId, awsSecretAccessKey, token, accountId);
+            _credentialsTask = Task.FromResult(_lastCredentials);
             FeatureIdSources.Add(UserAgentFeatureId.CREDENTIALS_STS_SESSION_TOKEN);
         }
 
@@ -60,7 +62,8 @@ namespace Amazon.Runtime
 
         #region Credentials data
 
-        private ImmutableCredentials _lastCredentials;
+        private readonly ImmutableCredentials _lastCredentials;
+        private readonly Task<ImmutableCredentials> _credentialsTask;
 
         #endregion
 
@@ -73,6 +76,11 @@ namespace Amazon.Runtime
         public override ImmutableCredentials GetCredentials()
         {
             return _lastCredentials;
+        }
+
+        public override Task<ImmutableCredentials> GetCredentialsAsync()
+        {
+            return _credentialsTask;
         }
 
         #endregion

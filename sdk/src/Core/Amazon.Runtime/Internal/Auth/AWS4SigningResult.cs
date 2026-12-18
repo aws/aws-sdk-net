@@ -89,8 +89,39 @@ namespace Amazon.Runtime.Internal.Auth
         {
             get
             {
-                return $"{AWS4Signer.AWS4AlgorithmTag} {AWS4Signer.Credential}={AccessKeyId}/{Scope}, " +
-                       $"{AWS4Signer.SignedHeaders}={SignedHeaders}, {AWS4Signer.Signature}={Signature}";
+                const string prefix = AWS4Signer.AWS4AlgorithmTag + " " + AWS4Signer.Credential + "=";
+                const string signedHeadersPrefix = ", " + AWS4Signer.SignedHeaders + "=";
+                const string signaturePrefix = ", " + AWS4Signer.Signature + "=";
+
+                int totalLength = prefix.Length + AccessKeyId.Length + 1 + Scope.Length +
+                                  signedHeadersPrefix.Length + SignedHeaders.Length +
+                                  signaturePrefix.Length + _signature.Length * 2;
+
+#if NET8_0_OR_GREATER
+                return string.Create(totalLength, (AccessKeyId, Scope, SignedHeaders, _signature), static (chars, state) =>
+                {
+                    int pos = 0;
+                    prefix.AsSpan().CopyTo(chars.Slice(pos)); pos += prefix.Length;
+                    state.AccessKeyId.AsSpan().CopyTo(chars.Slice(pos)); pos += state.AccessKeyId.Length;
+                    chars[pos++] = '/';
+                    state.Scope.AsSpan().CopyTo(chars.Slice(pos)); pos += state.Scope.Length;
+                    signedHeadersPrefix.AsSpan().CopyTo(chars.Slice(pos)); pos += signedHeadersPrefix.Length;
+                    state.SignedHeaders.AsSpan().CopyTo(chars.Slice(pos)); pos += state.SignedHeaders.Length;
+                    signaturePrefix.AsSpan().CopyTo(chars.Slice(pos)); pos += signaturePrefix.Length;
+                    AWSSDKUtils.ToHexString(state._signature, chars.Slice(pos), lowercase: true);
+                });
+#else
+                var builder = new ThirdParty.RuntimeBackports.ValueStringBuilder(totalLength);
+                builder.Append(prefix);
+                builder.Append(AccessKeyId);
+                builder.Append('/');
+                builder.Append(Scope);
+                builder.Append(signedHeadersPrefix);
+                builder.Append(SignedHeaders);
+                builder.Append(signaturePrefix);
+                AWSSDKUtils.ToHexString(_signature, builder.AppendSpan(_signature.Length * 2), lowercase: true);
+                return builder.ToString();
+#endif
             }
         }
 

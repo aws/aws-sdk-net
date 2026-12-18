@@ -206,9 +206,9 @@ namespace Amazon.Runtime.Internal
             if (!string.IsNullOrEmpty(clientAppId))
                 requestContext.UserAgentDetails.AddUserAgentComponent($"app/{InternalSDKUtils.ReplaceInvalidUserAgentCharacters(clientAppId)}");
 
-            requestContext.UserAgentDetails.AddUserAgentComponent($"md/{(requestContext.IsAsync ? "ClientAsync" : "ClientSync")}");
+            requestContext.UserAgentDetails.AddUserAgentComponent(requestContext.IsAsync ? "md/ClientAsync" : "md/ClientSync");
 
-            requestContext.UserAgentDetails.AddUserAgentComponent($"cfg/init-coll#{(AWSConfigs.InitializeCollections ? '1' : '0')}");
+            requestContext.UserAgentDetails.AddUserAgentComponent(AWSConfigs.InitializeCollections ? "cfg/init-coll#1" : "cfg/init-coll#0");
 
             SetObservabilityFeatureIds(requestContext);
         }

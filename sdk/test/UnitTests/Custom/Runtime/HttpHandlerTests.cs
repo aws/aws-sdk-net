@@ -337,6 +337,48 @@ namespace AWSSDK.UnitTests
         }
 
         [TestMethod]
+        public void HttpClientResponseData_Over16Headers_UsesDictionaryFallbackPreservingOrder()
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Encoding.UTF8.GetBytes("ok")) };
+            for (int i = 0; i < 20; i++)
+            {
+                response.Headers.TryAddWithoutValidation($"x-hdr-{i:D2}", $"val-{i:D2}");
+            }
+            response.Content.Headers.TryAddWithoutValidation("x-hdr-00", "content-dup");
+            response.Content.Headers.TryAddWithoutValidation("Content-Type", "text/plain");
+
+            var data = new HttpClientResponseData(response);
+            var names = data.GetHeaderNames();
+            Assert.AreEqual(22, names.Length); // 20 response headers + Content-Type + Content-Length
+            Assert.AreEqual("x-hdr-00", names[0]);
+            Assert.AreEqual("val-00", data.GetHeaderValue("X-HDR-00"));
+            Assert.AreEqual("val-19", data.GetHeaderValue("x-hdr-19"));
+            Assert.IsTrue(data.IsHeaderPresent("Content-Type"));
+            Assert.IsFalse(data.IsHeaderPresent("x-missing"));
+        }
+
+        [TestMethod]
+        public void HttpWebRequestMessage_GetRequestContentAsync_CachesNullTaskAndSetsContentType()
+        {
+            using (var message = new HttpWebRequestMessage(new HttpClient(), new Uri("https://example.com"), new MockClientConfig()))
+            {
+                Assert.AreSame(message.GetRequestContentAsync(), message.GetRequestContentAsync());
+
+                var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Content-Type"] = "application/x-www-form-urlencoded; charset=utf-8",
+                    ["X-Amz-Target"] = "AmazonSQS.SendMessage"
+                };
+                message.SetRequestHeaders(headers);
+                message.WriteToRequestBody(null, Encoding.UTF8.GetBytes("Action=Publish"), headers);
+
+                Assert.IsTrue(message.Request.Headers.Contains("X-Amz-Target"));
+                Assert.AreEqual("application/x-www-form-urlencoded", message.Request.Content.Headers.ContentType.MediaType);
+                Assert.AreEqual("utf-8", message.Request.Content.Headers.ContentType.CharSet);
+            }
+        }
+
+        [TestMethod]
         public void HttpWebRequestMessage_ReusesStandardHttpMethods()
         {
             foreach (var method in new[] { HttpMethod.Get, HttpMethod.Post, HttpMethod.Put, HttpMethod.Delete, HttpMethod.Head, HttpMethod.Options })

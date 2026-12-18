@@ -27,8 +27,12 @@ namespace Amazon.Runtime.Internal.Transform
 {
     public class HttpClientResponseData : IWebResponseData
     {
+        private const int FlatHeaderThreshold = 16;
+
         HttpResponseMessageBody _response;
         string[] _headerNames;
+        KeyValuePair<string, string>[] _headerEntries;
+        int _headerCount;
         Dictionary<string, string> _headers;
         private Dictionary<string, IEventStreamHeader> _eventHeaders;
 
@@ -36,7 +40,6 @@ namespace Amazon.Runtime.Internal.Transform
         {
             _response = null;
             _eventHeaders = eventHeaders;
-            _headers = new Dictionary<string,string>();
         }
         internal HttpClientResponseData(HttpResponseMessage response)
             : this(response, null, false)
@@ -68,37 +71,162 @@ namespace Amazon.Runtime.Internal.Transform
 
         public string GetHeaderValue(string headerName)
         {
-            string headerValue;
-            if(_headers.TryGetValue(headerName, out headerValue))
-                return headerValue;
+            if (headerName == null)
+                return string.Empty;
+
+            if (_headers != null)
+            {
+                if (_headers.TryGetValue(headerName, out var headerValue))
+                    return headerValue;
+
+                return string.Empty;
+            }
+
+            if (_headerEntries != null)
+            {
+                for (int i = 0; i < _headerCount; i++)
+                {
+                    if (string.Equals(_headerEntries[i].Key, headerName, StringComparison.OrdinalIgnoreCase))
+                        return _headerEntries[i].Value;
+                }
+            }
 
             return string.Empty;
         }
 
         public bool IsHeaderPresent(string headerName)
         {
-            return headerName != null && _headers.ContainsKey(headerName);
+            if (headerName == null)
+                return false;
+
+            if (_headers != null)
+                return _headers.ContainsKey(headerName);
+
+            if (_headerEntries != null)
+            {
+                for (int i = 0; i < _headerCount; i++)
+                {
+                    if (string.Equals(_headerEntries[i].Key, headerName, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+
+            return false;
         }
 
         public string[] GetHeaderNames()
         {
             if (_headerNames == null && _response != null)
             {
-                // Keys enumerate in insertion order (nothing is ever removed), which matches the
-                // response-headers-then-content-headers order they were copied in.
-                var headerNames = new string[_headers.Count];
-                _headers.Keys.CopyTo(headerNames, 0);
-                _headerNames = headerNames;
+                if (_headers != null)
+                {
+                    // Keys enumerate in insertion order (nothing is ever removed), which matches the
+                    // response-headers-then-content-headers order they were copied in.
+                    var headerNames = new string[_headers.Count];
+                    _headers.Keys.CopyTo(headerNames, 0);
+                    _headerNames = headerNames;
+                }
+                else
+                {
+                    var headerNames = new string[_headerCount];
+                    for (int i = 0; i < _headerCount; i++)
+                    {
+                        headerNames[i] = _headerEntries[i].Key;
+                    }
+                    _headerNames = headerNames;
+                }
             }
             return _headerNames;
         }
 
         private void CopyHeaderValues(HttpResponseMessage response)
         {
-            _headers = new Dictionary<string, string>(10, StringComparer.OrdinalIgnoreCase);
+#if NET8_0_OR_GREATER
+            int estimatedCount = response.Headers.NonValidated.Count +
+                                 (response.Content != null ? response.Content.Headers.NonValidated.Count : 0);
+            if (estimatedCount == 0)
+            {
+                return;
+            }
 
+            if (estimatedCount > FlatHeaderThreshold)
+            {
+                CopyHeaderValuesToDictionary(response, estimatedCount);
+                return;
+            }
+
+            var entries = new KeyValuePair<string, string>[estimatedCount];
+            int count = 0;
+#else
+            var entries = new KeyValuePair<string, string>[8];
+            int count = 0;
+#endif
             // The enumerated values are the same parsed values HttpHeaders.TryGetValues returns
             // for the key, so the first value is taken directly instead of looking the key up again.
+            foreach (KeyValuePair<string, IEnumerable<string>> kvp in response.Headers)
+            {
+                AddHeaderEntry(ref entries, ref count, kvp.Key, GetFirstValue(kvp.Value), checkDuplicate: false);
+            }
+
+            if (response.Content != null)
+            {
+                foreach (var kvp in response.Content.Headers)
+                {
+                    AddHeaderEntry(ref entries, ref count, kvp.Key, GetFirstValue(kvp.Value), checkDuplicate: true);
+                }
+            }
+
+            if (_headers == null)
+            {
+                _headerEntries = entries;
+                _headerCount = count;
+            }
+        }
+
+        private void AddHeaderEntry(ref KeyValuePair<string, string>[] entries, ref int count, string key, string value, bool checkDuplicate)
+        {
+            if (_headers != null)
+            {
+                if (!checkDuplicate || !_headers.ContainsKey(key))
+                {
+                    _headers.Add(key, value);
+                }
+                return;
+            }
+
+            if (checkDuplicate)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (string.Equals(entries[i].Key, key, StringComparison.OrdinalIgnoreCase))
+                        return;
+                }
+            }
+
+            if (count == entries.Length)
+            {
+                if (count >= FlatHeaderThreshold)
+                {
+                    _headers = new Dictionary<string, string>(count + 8, StringComparer.OrdinalIgnoreCase);
+                    for (int i = 0; i < count; i++)
+                    {
+                        _headers.Add(entries[i].Key, entries[i].Value);
+                    }
+                    _headers.Add(key, value);
+                    return;
+                }
+
+                Array.Resize(ref entries, Math.Min(entries.Length * 2, FlatHeaderThreshold));
+            }
+
+            entries[count++] = new KeyValuePair<string, string>(key, value);
+        }
+
+#if NET8_0_OR_GREATER
+        private void CopyHeaderValuesToDictionary(HttpResponseMessage response, int capacity)
+        {
+            _headers = new Dictionary<string, string>(capacity, StringComparer.OrdinalIgnoreCase);
+
             foreach (KeyValuePair<string, IEnumerable<string>> kvp in response.Headers)
             {
                 _headers.Add(kvp.Key, GetFirstValue(kvp.Value));
@@ -115,6 +243,7 @@ namespace Amazon.Runtime.Internal.Transform
                 }
             }
         }
+#endif
 
         private static string GetFirstValue(IEnumerable<string> values)
         {
@@ -161,7 +290,11 @@ namespace Amazon.Runtime.Internal.Transform
             if (_disposed)
                 throw new ObjectDisposedException("HttpWebResponseBody");
 
+#if NET8_0_OR_GREATER
+            return _response.Content.ReadAsStream();
+#else
             return _response.Content.ReadAsStreamAsync().Result;
+#endif
         }
 
         public Task<Stream> OpenResponseAsync()

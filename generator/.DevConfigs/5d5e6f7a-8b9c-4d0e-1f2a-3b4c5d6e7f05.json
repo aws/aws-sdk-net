@@ -1,0 +1,9 @@
+{
+  "core": {
+    "changeLogMessages": [
+      "Reduced per-request memory allocations across DefaultRequest, UserAgentDetails, JsonUnmarshallerContext, and core pipeline handlers."
+    ],
+    "type": "patch",
+    "updateMinimum": false
+  }
+}
