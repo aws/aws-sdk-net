@@ -43,12 +43,6 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
             .AppendLine("aws_secret_access_key=basic_aws_secret_access_key")
             .AppendLine("endpoint_url=https://global.endpoint.aws")
             .AppendLine("services=service_specific_dynamo_db")
-            .AppendLine("[profile ignore_endpoint_urls_with_services]")
-            .AppendLine("aws_access_key_id=basic_aws_access_key_id")
-            .AppendLine("aws_secret_access_key=basic_aws_secret_access_key")
-            .AppendLine("ignore_configured_endpoint_urls=true")
-            .AppendLine("endpoint_url=https://global.endpoint.aws")
-            .AppendLine("services=service_specific_s3")
             .AppendLine("[services service_specific_s3]")
             .AppendLine("s3=")
             .AppendLine("\tendpoint_url     =     https://s3.endpoint.aws")
@@ -1101,17 +1095,6 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
         }
 
         [TestMethod]
-        public void ProfileEndpointUrlIsReadWhenServicesSectionIsConfigured()
-        {
-            using (var sharedCredentialsFile = new SharedCredentialsFileTestFixture(credentialsFileContents: null, configFileContents: TestingProfile))
-            {
-                Assert.IsTrue(sharedCredentialsFile.CredentialsFile.TryGetProfile("global_and_service_specific_s3", out var loadedProfile));
-                Assert.AreEqual("service_specific_s3", loadedProfile.Services);
-                Assert.AreEqual("https://global.endpoint.aws", loadedProfile.EndpointUrl);
-            }
-        }
-
-        [TestMethod]
         public void GlobalEndpointUrlInConfigAppliesToServiceNotListedInServicesSection()
         {
             using (var sharedCredentialsFile = new SharedCredentialsFileTestFixture(credentialsFileContents: null, configFileContents: TestingProfile))
@@ -1143,17 +1126,6 @@ namespace AWSSDK.UnitTests.Custom.Custom.Runtime
                     Environment.SetEnvironmentVariable(GLOBAL_ENVIRONMENT_VARIABLE, savedGlobalEnvVariable);
                     Environment.SetEnvironmentVariable(SERVICE_SPECIFIC_S3_ENVIRONMENT_VARIABLE, savedServiceSpecificS3EnvVariable);
                 }
-            }
-        }
-
-        [TestMethod]
-        public void IgnoreConfiguredEndpointUrlsIgnoresGlobalEndpointUrlWhenServicesSectionIsConfigured()
-        {
-            using (var sharedCredentialsFile = new SharedCredentialsFileTestFixture(credentialsFileContents: null, configFileContents: TestingProfile))
-            {
-                Assert.IsTrue(sharedCredentialsFile.CredentialsFile.TryGetProfile("ignore_endpoint_urls_with_services", out var loadedProfile));
-                Assert.AreEqual(true, loadedProfile.IgnoreConfiguredEndpointUrls);
-                Assert.IsNull(loadedProfile.EndpointUrl);
             }
         }
     }

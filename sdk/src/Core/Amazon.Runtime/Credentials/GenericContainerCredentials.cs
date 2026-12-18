@@ -91,14 +91,12 @@ namespace Amazon.Runtime
             // exception if there is one, or report the empty response if there is not.
             for (int i = 1; i <= MaxRetries; i++)
             {
-                // Reading the authorization token is a local operation, so any failure (e.g. a missing token file or a
-                // token containing a newline sequence) will not be fixed by trying again. This call is deliberately
-                // outside the try block so the original exception is thrown to the caller right away instead of being
-                // retried and rewrapped in a generic AmazonServiceException.
-                var headers = CreateAuthorizationHeader();
-
+                var tokenRead = false;
                 try
                 {
+                    var headers = CreateAuthorizationHeader();
+                    tokenRead = true;
+
                     // This provider intentionally does not use a proxy when retrieving credentials from the determined endpoint.
                     credentials = GetObjectFromResponse<SecurityCredentials, SecurityCredentialsJsonSerializerContexts>(ResolvedEndpointUri, proxy: null, headers);
                     if (credentials != null)
@@ -108,7 +106,8 @@ namespace Amazon.Runtime
                 }
                 catch (Exception exception)
                 {
-                    if (i == MaxRetries)
+                    // Reading the token is local, so a failure there is not retried.
+                    if (i == MaxRetries || !tokenRead)
                     {
                         // GetObjectFromResponse returns a "Unable to reach credentials server" generic message, but we'll check if there are inner exceptions available.
                         // They may contain more details about the error (e.g. 500 Internal Server Error).
@@ -142,14 +141,12 @@ namespace Amazon.Runtime
             // exception if there is one, or report the empty response if there is not.
             for (int i = 1; i <= MaxRetries; i++)
             {
-                // Reading the authorization token is a local operation, so any failure (e.g. a missing token file or a
-                // token containing a newline sequence) will not be fixed by trying again. This call is deliberately
-                // outside the try block so the original exception is thrown to the caller right away instead of being
-                // retried and rewrapped in a generic AmazonServiceException.
-                var headers = CreateAuthorizationHeader();
-
+                var tokenRead = false;
                 try
                 {
+                    var headers = CreateAuthorizationHeader();
+                    tokenRead = true;
+
                     // This provider intentionally does not use a proxy when retrieving credentials from the determined endpoint.
                     credentials = await GetObjectFromResponseAsync<SecurityCredentials, SecurityCredentialsJsonSerializerContexts>(ResolvedEndpointUri, proxy: null, headers).ConfigureAwait(false);
                     if (credentials != null)
@@ -159,7 +156,8 @@ namespace Amazon.Runtime
                 }
                 catch (Exception exception)
                 {
-                    if (i == MaxRetries)
+                    // Reading the token is local, so a failure there is not retried.
+                    if (i == MaxRetries || !tokenRead)
                     {
                         // GetObjectFromResponse returns a "Unable to reach credentials server" generic message, but we'll check if there are inner exceptions available.
                         // They may contain more details about the error (e.g. 500 Internal Server Error).

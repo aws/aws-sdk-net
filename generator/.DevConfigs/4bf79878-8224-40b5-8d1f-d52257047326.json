@@ -1,7 +1,7 @@
 {
   "core": {
     "changeLogMessages": [
-      "Fixed `AWSCredentialsFactory` ignoring the profile's `region` when creating `AssumeRoleAWSCredentials` for assume role profiles that use a source profile or a credential source. The STS `AssumeRole` call is now made in the profile's region."
+      "Assume role profiles (`source_profile` or `credential_source`) that set `region` now make the STS `AssumeRole` call in that region. Previously the call was made in the region from `AWS_REGION` or the default profile (us-east-1 if none was set), which could result in an unintended cross-region call."
     ],
     "type": "patch",
     "updateMinimum": true
