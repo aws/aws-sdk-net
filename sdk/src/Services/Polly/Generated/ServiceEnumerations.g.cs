@@ -1050,6 +1050,11 @@ namespace Amazon.Polly
         public static readonly VoiceId Geraint = new VoiceId("Geraint");
 
         /// <summary>
+        /// Constant Gergely for VoiceId
+        /// </summary>
+        public static readonly VoiceId Gergely = new VoiceId("Gergely");
+
+        /// <summary>
         /// Constant Giorgio for VoiceId
         /// </summary>
         public static readonly VoiceId Giorgio = new VoiceId("Giorgio");
@@ -1185,6 +1190,11 @@ namespace Amazon.Polly
         public static readonly VoiceId Kiara = new VoiceId("Kiara");
 
         /// <summary>
+        /// Constant Kieran for VoiceId
+        /// </summary>
+        public static readonly VoiceId Kieran = new VoiceId("Kieran");
+
+        /// <summary>
         /// Constant Kimberly for VoiceId
         /// </summary>
         public static readonly VoiceId Kimberly = new VoiceId("Kimberly");
@@ -1235,6 +1245,11 @@ namespace Amazon.Polly
         public static readonly VoiceId Lotte = new VoiceId("Lotte");
 
         /// <summary>
+        /// Constant Lubomir for VoiceId
+        /// </summary>
+        public static readonly VoiceId Lubomir = new VoiceId("Lubomir");
+
+        /// <summary>
         /// Constant Lucia for VoiceId
         /// </summary>
         public static readonly VoiceId Lucia = new VoiceId("Lucia");
@@ -1248,6 +1263,11 @@ namespace Amazon.Polly
         /// Constant Mads for VoiceId
         /// </summary>
         public static readonly VoiceId Mads = new VoiceId("Mads");
+
+        /// <summary>
+        /// Constant Maitane for VoiceId
+        /// </summary>
+        public static readonly VoiceId Maitane = new VoiceId("Maitane");
 
         /// <summary>
         /// Constant Maja for VoiceId
@@ -1303,6 +1323,11 @@ namespace Amazon.Polly
         /// Constant Niamh for VoiceId
         /// </summary>
         public static readonly VoiceId Niamh = new VoiceId("Niamh");
+
+        /// <summary>
+        /// Constant Nick for VoiceId
+        /// </summary>
+        public static readonly VoiceId Nick = new VoiceId("Nick");
 
         /// <summary>
         /// Constant Nicole for VoiceId
@@ -1365,6 +1390,11 @@ namespace Amazon.Polly
         public static readonly VoiceId Sabrina = new VoiceId("Sabrina");
 
         /// <summary>
+        /// Constant Sadie for VoiceId
+        /// </summary>
+        public static readonly VoiceId Sadie = new VoiceId("Sadie");
+
+        /// <summary>
         /// Constant Salli for VoiceId
         /// </summary>
         public static readonly VoiceId Salli = new VoiceId("Salli");
@@ -1385,6 +1415,11 @@ namespace Amazon.Polly
         public static readonly VoiceId Sofie = new VoiceId("Sofie");
 
         /// <summary>
+        /// Constant Spencer for VoiceId
+        /// </summary>
+        public static readonly VoiceId Spencer = new VoiceId("Spencer");
+
+        /// <summary>
         /// Constant Stephen for VoiceId
         /// </summary>
         public static readonly VoiceId Stephen = new VoiceId("Stephen");
@@ -1403,6 +1438,11 @@ namespace Amazon.Polly
         /// Constant Tatyana for VoiceId
         /// </summary>
         public static readonly VoiceId Tatyana = new VoiceId("Tatyana");
+
+        /// <summary>
+        /// Constant Tereixa for VoiceId
+        /// </summary>
+        public static readonly VoiceId Tereixa = new VoiceId("Tereixa");
 
         /// <summary>
         /// Constant Thiago for VoiceId
