@@ -281,6 +281,36 @@ namespace AWSSDK.UnitTests
                 "a rejection recorded under the lock must expire the credentials, capping the backoff at 90 seconds");
         }
 
+        /// <summary>
+        /// A rejection recorded after the refresh checked its response for a rejected key, and before it published
+        /// the response, must not be lost: the credentials are published expired, as <c>Invalidate()</c> does when it
+        /// gets the lock, so the next call refreshes and a response with the same key is a failed refresh.
+        /// </summary>
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task InvalidateAfterTheRefreshCheckedForARejectedKey_PublishesTheCredentialsExpired(bool useAsync)
+        {
+            var clock = new TestClock(T0);
+            var creds = new ConfigurableExpirationCredentials(clock) { FixedAccessKey = "AKIA_UNROTATED" };
+            var initial = creds.GetCredentials();
+
+            clock.Now = T0 + Lifetime - TimeSpan.FromSeconds(30); // inside the expiration buffer: a mandatory refresh
+            creds.WhileValidatingResponse = () =>
+            {
+                creds.WhileValidatingResponse = null;
+                creds.Invalidate(initial);
+            };
+            await Get(creds, useAsync);
+            Assert.AreEqual(2, creds.SourceCalls);
+            Assert.IsTrue(creds.Expiration <= clock.Now, "the rejected credentials must not be cached as valid");
+
+            await Get(creds, useAsync);
+            await Get(creds, useAsync);
+            Assert.AreEqual(3, creds.SourceCalls,
+                "the next call refreshes, and the same key again is a failed refresh whose backoff holds off the third call");
+        }
+
         // --------------------------------------------- Invalidate() shortens an over-long backoff
 
         /// <summary>
@@ -907,7 +937,20 @@ namespace AWSSDK.UnitTests
             /// <summary>The expiration of the cached state, as the source reported it.</summary>
             public DateTime RawExpirationForTest => currentState.RawExpiration;
 
-            protected override bool AcceptsCredentialsWithoutExpiration => AcceptsResponsesWithoutAnExpiration;
+            protected override bool AcceptsCredentialsWithoutExpiration
+            {
+                get
+                {
+                    WhileValidatingResponse?.Invoke();
+                    return AcceptsResponsesWithoutAnExpiration;
+                }
+            }
+
+            /// <summary>
+            /// Runs when the lifecycle reads <see cref="AcceptsCredentialsWithoutExpiration"/>, which it does while
+            /// validating a response: after checking it for a rejected key and before publishing it.
+            /// </summary>
+            public Action WhileValidatingResponse { get; set; }
 
             /// <summary>When set, every response carries this access key ID, as a source that has not rotated does.</summary>
             public string FixedAccessKey { get; set; }

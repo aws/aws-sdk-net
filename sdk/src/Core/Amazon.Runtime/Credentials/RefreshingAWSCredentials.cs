@@ -259,7 +259,8 @@ namespace Amazon.Runtime
         private readonly AsyncLocal<int?> _fetchResetGeneration = new AsyncLocal<int?>();
 
         // Access key IDs Invalidate() recorded as rejected (invalidated_access_key_ids in the credential refresh
-        // specification; see ThrowIfRefreshReturnedRejectedCredentials). Cleared by a success and by ClearCredentials.
+        // specification; see ThrowIfRefreshReturnedRejectedCredentials). Cleared by a success (see PublishRefreshSuccess)
+        // and by ClearCredentials.
         // An immutable array swapped through Interlocked: Invalidate() records keys without the lock.
         private string[] _invalidatedAccessKeyIds = EmptyAccessKeyIds;
 
@@ -780,7 +781,7 @@ namespace Amazon.Runtime
                 var newState = GenerateNewCredentialsInFetchScope();
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
-                PublishRefreshSuccess(newState);
+                PublishRefreshSuccess(newState, rejectionChecked: true);
                 return newState.Credentials;
             }
             catch (Exception e) when (FindRefreshDeferral(e) != null)
@@ -824,7 +825,7 @@ namespace Amazon.Runtime
                 var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
-                PublishRefreshSuccess(newState);
+                PublishRefreshSuccess(newState, rejectionChecked: true);
                 return newState.Credentials;
             }
             catch (Exception e) when (FindRefreshDeferral(e) != null)
@@ -866,7 +867,7 @@ namespace Amazon.Runtime
                 var newState = GenerateNewCredentialsInFetchScope();
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
-                PublishRefreshSuccess(newState);
+                PublishRefreshSuccess(newState, rejectionChecked: true);
                 return newState.Credentials;
             }
             catch (Exception e) when (FindRefreshDeferral(e) != null)
@@ -903,7 +904,7 @@ namespace Amazon.Runtime
                 var newState = await GenerateNewCredentialsInFetchScopeAsync().ConfigureAwait(false);
                 ThrowIfRefreshReturnedRejectedCredentials(newState);
                 ValidateGeneratedCredentials(newState);
-                PublishRefreshSuccess(newState);
+                PublishRefreshSuccess(newState, rejectionChecked: true);
                 return newState.Credentials;
             }
             catch (Exception e) when (FindRefreshDeferral(e) != null)
@@ -1054,7 +1055,7 @@ namespace Amazon.Runtime
                     ValidateGeneratedCredentials(newState);
                     if (!CachedStateSurvivedTheBackgroundRefresh(state))
                         return;
-                    PublishRefreshSuccess(newState);
+                    PublishRefreshSuccess(newState, rejectionChecked: true);
                 }
                 catch (Exception e) when (FindRefreshDeferral(e) != null)
                 {
@@ -1844,7 +1845,7 @@ namespace Amazon.Runtime
             => !string.IsNullOrEmpty(accessKeyId)
                && Array.IndexOf(Volatile.Read(ref _invalidatedAccessKeyIds), accessKeyId) >= 0;
 
-        // Once new credentials are cached, the rejected ones are no longer served.
+        // For DiscardCachedState; a successful refresh clears the keys in PublishRefreshSuccess.
         private void ClearInvalidatedAccessKeyIds() => Volatile.Write(ref _invalidatedAccessKeyIds, EmptyAccessKeyIds);
 
         /// <summary>
@@ -1930,16 +1931,33 @@ namespace Amazon.Runtime
         /// its cache duration, so a stale error is not raised over fresh credentials, and before
         /// <see cref="currentState"/> is replaced, so a thread that reads the fresh state (an acquiring read of the
         /// volatile field) also sees the cleared error. Not gated by <see cref="UsesManagedRefreshLifecycle"/>:
-        /// installing fresh credentials is right for every provider.
+        /// installing fresh credentials is right for every provider. <paramref name="rejectionChecked"/> is true when
+        /// the caller ran <see cref="ThrowIfRefreshReturnedRejectedCredentials"/> on <paramref name="newState"/>.
         /// </summary>
-        private void PublishRefreshSuccess(CredentialsRefreshState newState)
+        private void PublishRefreshSuccess(CredentialsRefreshState newState, bool rejectionChecked = false)
         {
             Volatile.Write(ref _cachedError, null);
             Volatile.Write(ref _lastRefreshFailedNonRecoverably, false);
+
+            // Invalidate() records keys without the lock, so it can record this key after the check. Then keep it and
+            // publish the credentials expired, as Invalidate() does when it gets the lock. One compare-and-swap, so a
+            // ClearCredentials() that runs meanwhile is not undone.
+            var accessKey = rejectionChecked ? newState.Credentials?.AccessKey : null;
+            string[] recorded;
+            bool rejected;
+            do
+            {
+                recorded = Volatile.Read(ref _invalidatedAccessKeyIds);
+                rejected = accessKey != null && Array.IndexOf(recorded, accessKey) >= 0;
+            }
+            while (!ReferenceEquals(Interlocked.CompareExchange(ref _invalidatedAccessKeyIds,
+                rejected ? new[] { accessKey } : EmptyAccessKeyIds, recorded), recorded));
+            if (rejected)
+                newState = newState.WithExpiredAt(_timeProvider.CorrectedUtcNow);
+
             currentState = newState;
             ClearRefreshBackoff();
             Volatile.Write(ref _backgroundRefreshDeferredState, null);
-            ClearInvalidatedAccessKeyIds();
         }
 
         // Test-only seams; each calls the production method.
@@ -2089,7 +2107,7 @@ namespace Amazon.Runtime
                 LogCredentialsBelowMinimumLifetime(newState, minimumLifetime);
 
                 // The background single-flight guard is left to the background refresh that set it.
-                PublishRefreshSuccess(newState);
+                PublishRefreshSuccess(newState, rejectionChecked: true);
                 return newState.Credentials;
             }
             catch (Exception e) when (FindRefreshDeferral(e) != null)
@@ -2148,7 +2166,7 @@ namespace Amazon.Runtime
                 ValidateGeneratedCredentials(newState);
                 LogCredentialsBelowMinimumLifetime(newState, minimumLifetime);
 
-                PublishRefreshSuccess(newState);
+                PublishRefreshSuccess(newState, rejectionChecked: true);
                 return newState.Credentials;
             }
             catch (Exception e) when (FindRefreshDeferral(e) != null)
