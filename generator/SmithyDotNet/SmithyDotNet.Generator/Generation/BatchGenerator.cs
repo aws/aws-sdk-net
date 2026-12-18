@@ -18,7 +18,8 @@ namespace SmithyDotNet.Generator.Generation;
 /// Generates every service that has a Smithy model under <c>generator/ServiceModels</c> or
 /// <c>generator/TestServiceModels</c> into the real SDK tree, then removes whatever else was left in each service's generated trees so
 /// leftover C2J output (plain <c>.cs</c> names, <c>_bcl/</c>/<c>_netstandard/</c>) can't collide with
-/// the <c>.g.cs</c> output as duplicate types.
+/// the <c>.g.cs</c> output as duplicate types. Services that no longer have a model lose their folders and
+/// doc samples.
 /// </summary>
 public sealed class BatchGenerator(string repoRoot)
 {
@@ -56,7 +57,7 @@ public sealed class BatchGenerator(string repoRoot)
         var discovered = DiscoverModels(ct);
         if (discovered.Count == 0)
         {
-            Log.Info($"No Smithy models found under '{Relative(_modelsRoot)}'; no services to generate.");
+            Log.Info($"No Smithy models found under '{Relative(_modelsRoot)}'; no services to generate or remove.");
         }
 
         // Each service writes to its own roots (and its own files in the shared doc-samples tree) and
@@ -67,6 +68,8 @@ public sealed class BatchGenerator(string repoRoot)
             GenerateService(service, versionManifest, defaultConfigurationModes, unitTestProject, ct);
             generated.Add(service.Name);
         });
+
+        RemoveOrphanedServices(discovered.Values);
 
         GenerateRepoFiles(unitTestProject, ct);
         return generated.ToList();
@@ -310,6 +313,69 @@ public sealed class BatchGenerator(string repoRoot)
             File.Delete(staleSolution);
             Log.Info($"[{serviceName}] Deleted stale C2J solution '{Relative(staleSolution)}'.");
         }
+    }
+
+    // A service whose model was removed would otherwise keep its folders, and the solutions, which list the projects on
+    // disk, would keep building it. Runs only once every service has generated, as a failure throws before it.
+    private void RemoveOrphanedServices(IEnumerable<DiscoveredModel> services)
+    {
+        var allServices = services.Select(service => service.Name).ToHashSet(_pathComparer);
+        var shippingServices = services.Where(service => !service.IsTestService).Select(service => service.Name).ToHashSet(_pathComparer);
+
+        // No shipping model means a broken checkout, not every service removed; test models alone
+        // would mark every shipping service's tests and samples as orphaned.
+        if (shippingServices.Count == 0)
+        {
+            return;
+        }
+
+        (string Root, HashSet<string> Keep)[] roots =
+        [
+            (SdkTreeLayout.SrcServicesRoot(repoRoot), shippingServices),
+            (SdkTreeLayout.ServiceAnalysisRoot(repoRoot), shippingServices),
+            (SdkTreeLayout.TestServicesRoot(repoRoot), allServices),
+        ];
+
+        // Dot-folders are IDE state (.vs/, .idea/), not services.
+        var orphaned = roots
+            .Where(root => Directory.Exists(root.Root))
+            .SelectMany(root => Directory.GetDirectories(root.Root)
+                .Order(StringComparer.Ordinal)
+                .Select(directory => (Path: directory, Name: Path.GetFileName(directory)))
+                .Where(entry => !entry.Name.StartsWith('.') && !root.Keep.Contains(entry.Name)))
+            .ToList();
+
+        // Samples go first: once the service folders are gone, a rerun would no longer know the name.
+        var docSamplesRoot = SdkTreeLayout.DocSamplesRoot(repoRoot);
+        foreach (var name in orphaned.Select(entry => entry.Name).Distinct(_pathComparer))
+        {
+            DeleteOrphan(Path.Combine(docSamplesRoot, name), name);
+            DeleteOrphan(Path.Combine(docSamplesRoot, $"{name}.GeneratedSamples.extra.xml"), name);
+            DeleteOrphan(Path.Combine(docSamplesRoot, $"{name}.extra.xml"), name);
+        }
+
+        foreach (var (path, name) in orphaned)
+        {
+            DeleteOrphan(path, name);
+        }
+    }
+
+    private void DeleteOrphan(string path, string serviceName)
+    {
+        if (Directory.Exists(path))
+        {
+            Directory.Delete(path, recursive: true);
+        }
+        else if (File.Exists(path))
+        {
+            File.Delete(path);
+        }
+        else
+        {
+            return;
+        }
+
+        Log.Info($"Deleted '{Relative(path)}': no model generates '{serviceName}'.");
     }
 
     // Directories a stale C2J layout left behind (_bcl/, _netstandard/) empty out once their files go.

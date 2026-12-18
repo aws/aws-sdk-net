@@ -117,6 +117,20 @@ Each run also writes Core's generated files and the SDK solutions, as C2J did.
   keeps S3's legacy values: `""` for `us-east-1` and `"EU"` for `eu-west-1`.
 - Solution GUIDs are read back from the existing solution by project name, so only a new project
   gets a new one.
+- A folder under `sdk/src/Services`, `sdk/code-analysis/ServiceAnalysis` or `sdk/test/Services`
+  that no model generates is deleted, so deleting a service's model deletes its generated output.
+  Inherited, with fixes: names compare ignoring case on a case-insensitive volume, so a case-only
+  rename cannot delete the folder just generated into; a test service keeps only its
+  `sdk/test/Services` folder; a removed service's doc samples go too, matched by folder name only,
+  because `AWSSDKDocSamples` also holds hand-written folders no service is named after (`SES`,
+  `SNS`, `Util`). With no shipping model nothing is deleted: that is a broken checkout, not every
+  service removed.
+- Removing a service also needs what the generator does not do: drop its `_sdk-versions.json`
+  entry, add its name to `_removed-services.json`, remove its references from hand-written files
+  (such as `sdk/test/IntegrationTests/AWSSDK.IntegrationTests.csproj` and the legacy VSIX project in
+  `sdk/code-analysis/AWSCodeAnalysisTestExtension`), and add a DevConfig. Commit `c67557ff` (Proton
+  and Lookout for Equipment) is an example; it predates the sweep, so it also deletes generated
+  folders by hand.
 
 ## The model
 

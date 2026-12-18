@@ -21,14 +21,23 @@ public static class SdkTreeLayout
 
     public static string SdkRoot(string repoRoot) => Path.Combine(repoRoot, "sdk");
 
+    /// <summary>sdk/src/Services — one source tree per service.</summary>
+    public static string SrcServicesRoot(string repoRoot) => Path.Combine(SdkRoot(repoRoot), "src", "Services");
+
+    /// <summary>sdk/code-analysis/ServiceAnalysis — one code-analysis project per service.</summary>
+    public static string ServiceAnalysisRoot(string repoRoot) => Path.Combine(SdkRoot(repoRoot), "code-analysis", "ServiceAnalysis");
+
+    /// <summary>sdk/test/Services — one test tree per service and per test service.</summary>
+    public static string TestServicesRoot(string repoRoot) => Path.Combine(SdkRoot(repoRoot), "test", "Services");
+
     /// <summary>sdk/src/Services/{Name} — the service source tree; csprojs, nuspec, and slnx land at its root.</summary>
-    public static string ServiceSourceRoot(string repoRoot, string serviceName) => Path.Combine(SdkRoot(repoRoot), "src", "Services", serviceName);
+    public static string ServiceSourceRoot(string repoRoot, string serviceName) => Path.Combine(SrcServicesRoot(repoRoot), serviceName);
 
     /// <summary>sdk/code-analysis/ServiceAnalysis/{Name} — the service's code-analysis project.</summary>
-    public static string ServiceCodeAnalysisRoot(string repoRoot, string serviceName) => Path.Combine(SdkRoot(repoRoot), "code-analysis", "ServiceAnalysis", serviceName);
+    public static string ServiceCodeAnalysisRoot(string repoRoot, string serviceName) => Path.Combine(ServiceAnalysisRoot(repoRoot), serviceName);
 
     /// <summary>sdk/test/Services/{Name} — the service test tree; the unit-test csproj lands under UnitTests/. For a test service this is also its source root (there is no sdk/src tree).</summary>
-    public static string ServiceTestsRoot(string repoRoot, string serviceName) => Path.Combine(SdkRoot(repoRoot), "test", "Services", serviceName);
+    public static string ServiceTestsRoot(string repoRoot, string serviceName) => Path.Combine(TestServicesRoot(repoRoot), serviceName);
 
     /// <summary>Root of the doc-sample tree the API reference builds from (<c>docgenerator/AWSSDKDocSamples</c>).</summary>
     public static string DocSamplesRoot(string repoRoot) => Path.Combine(repoRoot, "docgenerator", "AWSSDKDocSamples");

@@ -115,6 +115,97 @@ public class BatchGeneratorTests : IDisposable
         Assert.True(File.Exists(Path.Combine(sourceRoot, "Custom", "HandWritten.cs")));
     }
 
+    [Fact]
+    public void RemovesServicesWithNoModel()
+    {
+        var docSamplesRoot = SdkTreeLayout.DocSamplesRoot(_repoRoot);
+        string[] orphanedFolders =
+        [
+            SdkTreeLayout.ServiceSourceRoot(_repoRoot, "Removed"),
+            SdkTreeLayout.ServiceCodeAnalysisRoot(_repoRoot, "Removed"),
+            SdkTreeLayout.ServiceTestsRoot(_repoRoot, "Removed"),
+            Path.Combine(docSamplesRoot, "Removed"),
+        ];
+        string[] orphanedFiles =
+        [
+            Path.Combine(docSamplesRoot, "Removed.GeneratedSamples.extra.xml"),
+            Path.Combine(docSamplesRoot, "Removed.extra.xml"),
+        ];
+        string[] kept =
+        [
+            Path.Combine(SdkTreeLayout.ServiceSourceRoot(_repoRoot, "CloudTrailData"), "Custom", "HandWritten.cs"),
+            Path.Combine(SdkTreeLayout.TestServicesRoot(_repoRoot), "ProtocolTestServices.NetStandard.sln"),
+            Path.Combine(SdkTreeLayout.TestServicesRoot(_repoRoot), ".vs", "state"),
+            Path.Combine(docSamplesRoot, ".vs", "state"),
+            Path.Combine(docSamplesRoot, "Util", "HandWritten.cs"),
+            Path.Combine(docSamplesRoot, "AWSSDK.extra.xml"),
+        ];
+        SeedFile(Path.Combine(SdkTreeLayout.ServiceSourceRoot(_repoRoot, "Removed"), "AWSSDK.Removed.NetStandard.csproj"), "seeded");
+        foreach (var file in orphanedFolders.Select(folder => Path.Combine(folder, "Seeded.cs")).Concat(orphanedFiles).Concat(kept))
+        {
+            SeedFile(file, "seeded");
+        }
+
+        new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
+
+        Assert.All(orphanedFolders, folder => Assert.False(Directory.Exists(folder), folder));
+        Assert.All(orphanedFiles, file => Assert.False(File.Exists(file), file));
+        Assert.All(kept, file => Assert.True(File.Exists(file), file));
+        Assert.DoesNotContain("AWSSDK.Removed", File.ReadAllText(Path.Combine(SdkTreeLayout.SdkRoot(_repoRoot), "AWSSDK.NetStandard.sln")), StringComparison.Ordinal);
+    }
+
+    // A test service generates only into sdk/test/Services, so a folder of its name in the shipping trees is left over.
+    [Fact]
+    public void TestServiceKeepsOnlyItsTestTree()
+    {
+        var modelDir = Path.Combine(SdkTreeLayout.TestModelsRoot(_repoRoot), "echo");
+        Directory.CreateDirectory(modelDir);
+        File.Copy("TestData/cloudtrail-data-model.json", Path.Combine(modelDir, SdkTreeLayout.SmithyModelFileName));
+        File.WriteAllText(Path.Combine(modelDir, "metadata.json"), """{ "test-service": true, "namespace": "Amazon.Echo" }""");
+        SeedFile(Path.Combine(SdkTreeLayout.ServiceSourceRoot(_repoRoot, "Echo"), "Custom", "HandWritten.cs"), "seeded");
+
+        new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
+
+        Assert.False(Directory.Exists(SdkTreeLayout.ServiceSourceRoot(_repoRoot, "Echo")));
+        Assert.True(File.Exists(Path.Combine(SdkTreeLayout.ServiceTestsRoot(_repoRoot, "Echo"), "Generated", "IAmazonCloudTrailData.g.cs")));
+    }
+
+    // With only test models found, ServiceModels is broken rather than every service removed.
+    [Fact]
+    public void OnlyTestModelsLeaveTheShippingTreesAlone()
+    {
+        ConvertModelToTestService();
+        var docSamplesRoot = SdkTreeLayout.DocSamplesRoot(_repoRoot);
+        string[] kept =
+        [
+            Path.Combine(SdkTreeLayout.ServiceSourceRoot(_repoRoot, "Removed"), "Custom", "HandWritten.cs"),
+            Path.Combine(SdkTreeLayout.ServiceTestsRoot(_repoRoot, "Removed"), "UnitTests", "Custom", "HandWritten.cs"),
+            Path.Combine(docSamplesRoot, "Removed", "Removed.GeneratedSamples.cs"),
+            Path.Combine(docSamplesRoot, "Removed.extra.xml"),
+        ];
+        foreach (var path in kept)
+        {
+            SeedFile(path, "seeded");
+        }
+
+        new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
+
+        Assert.All(kept, path => Assert.True(File.Exists(path), path));
+    }
+
+    // On a case-insensitive volume the service generates into the differently-cased folder, so it must not be deleted.
+    [Fact]
+    public void ServiceFolderNamesCompareLikeTheVolume()
+    {
+        var handWritten = Path.Combine(SdkTreeLayout.SrcServicesRoot(_repoRoot), "cloudtraildata", "Custom", "HandWritten.cs");
+        SeedFile(handWritten, "seeded");
+        var caseInsensitive = Directory.Exists(_repoRoot.ToUpperInvariant());
+
+        new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken);
+
+        Assert.Equal(caseInsensitive, File.Exists(handWritten));
+    }
+
     // S3Enumerations.cs comes from partitions.json, not S3's model, so S3's own run mustn't delete it as stale.
     [Fact]
     public void S3RunKeepsS3Enumerations()
@@ -164,9 +255,12 @@ public class BatchGeneratorTests : IDisposable
     public void BadCustomizationsFileFailsTheBatch()
     {
         SeedFile(Path.Combine(SdkTreeLayout.ModelsRoot(_repoRoot), "cloudtrail-data", "cloudtrail-data.customizations.json"), """{ "unsupportedHook": {} }""");
+        var orphaned = Path.Combine(SdkTreeLayout.ServiceSourceRoot(_repoRoot, "Removed"), "Custom", "HandWritten.cs");
+        SeedFile(orphaned, "seeded");
 
         var ex = Assert.Throws<GeneratorException>(() => new BatchGenerator(_repoRoot).Run(TestContext.Current.CancellationToken));
         Assert.Contains("[CloudTrailData]", ex.Message);
+        Assert.True(File.Exists(orphaned));
     }
 
     [Fact]
